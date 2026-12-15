@@ -1,0 +1,104 @@
+package runtime_tests
+
+import "base:runtime"
+import "core:c"
+import "core:testing"
+import glib "../../bindings/glib"
+import gobject "../../bindings/gobject"
+import gtk "../../bindings/gtk"
+import gst "../../bindings/gst"
+
+@(test)
+test_glib_string_bytes_error :: proc(t: ^testing.T) {
+	// GString
+	s := glib.string_new("hello")
+	testing.expect(t, s != nil, "g_string_new returned nil")
+	_ = glib.string_append(s, " odin")
+	testing.expect_value(t, s.str, "hello odin")
+	_ = glib.string_free(s, true)
+
+	// GBytes
+	payload := []u8{1, 2, 3, 4, 5}
+	bytes := glib.bytes_new(raw_data(payload), c.size_t(len(payload)))
+	testing.expect(t, bytes != nil, "g_bytes_new returned nil")
+	testing.expect_value(t, glib.bytes_get_size(bytes), c.size_t(5))
+	glib.bytes_unref(bytes)
+
+	// GError
+	q := glib.quark_from_static_string("odin-gir-test")
+	err := glib.error_new_literal(q, 42, "boom")
+	testing.expect(t, err != nil, "g_error_new_literal returned nil")
+	testing.expect_value(t, err.domain, q)
+	testing.expect_value(t, err.code, c.int(42))
+	testing.expect_value(t, err.message, "boom")
+	glib.error_free(err)
+}
+
+Callback_State :: struct {
+	ctx:      runtime.Context,
+	loop:     ^glib.MainLoop,
+	ran:      bool,
+	destroyed: bool,
+}
+
+idle_cb :: proc "c" (user_data: rawptr) -> b32 {
+	state := (^Callback_State)(user_data)
+	context = state.ctx
+	state.ran = true
+	glib.main_loop_quit(state.loop)
+	return false // G_SOURCE_REMOVE
+}
+
+destroy_cb :: proc "c" (user_data: rawptr) {
+	state := (^Callback_State)(user_data)
+	context = state.ctx
+	state.destroyed = true
+}
+
+@(test)
+test_glib_idle_callback_and_destroy_notify :: proc(t: ^testing.T) {
+	loop := glib.main_loop_new(nil, false)
+	defer glib.main_loop_unref(loop)
+
+	state := Callback_State{
+		ctx  = context,
+		loop = loop,
+	}
+	_ = glib.idle_add_full(0, idle_cb, &state, destroy_cb)
+	glib.main_loop_run(loop)
+
+	testing.expect(t, state.ran, "idle callback did not run")
+	testing.expect(t, state.destroyed, "GDestroyNotify did not run")
+}
+
+@(test)
+test_gobject_gvalue_int :: proc(t: ^testing.T) {
+	// G_TYPE_INT = 6 << 2 = 24
+	G_TYPE_INT :: c.size_t(24)
+	val: gobject.Value
+	_ = gobject.value_init(&val, G_TYPE_INT)
+	defer gobject.value_unset(&val)
+	gobject.value_set_int(&val, 12345)
+	testing.expect_value(t, gobject.value_get_int(&val), c.int(12345))
+}
+
+@(test)
+test_gtk_smoke_version :: proc(t: ^testing.T) {
+	major := gtk.get_major_version()
+	minor := gtk.get_minor_version()
+	testing.expect_value(t, major, c.uint(4))
+	testing.expect(t, minor > 0, "expected gtk minor > 0")
+}
+
+@(test)
+test_gst_smoke_init_and_element :: proc(t: ^testing.T) {
+	gst.init(nil, nil)
+	major, minor, micro, nano: c.uint
+	gst.version(&major, &minor, &micro, &nano)
+	testing.expect_value(t, major, c.uint(1))
+	testing.expect(t, minor >= 20, "expected gst minor >= 20")
+
+	elem := gst.element_factory_make("fakesrc", "odin-test-src")
+	testing.expect(t, elem != nil, "gst_element_factory_make(fakesrc) returned nil")
+	gst.object_unref(cast(^gst.Object)elem)
+}

@@ -1,0 +1,56 @@
+package demo
+
+import "core:c"
+
+// Opaque handle alias.
+Handle :: rawptr
+
+// Operating mode.
+Mode :: enum c.int {
+	FAST = 0,
+	SAFE = 1,
+}
+
+Flags_Flag :: enum c.int {
+	READ = 0,
+	WRITE = 1,
+}
+Flags :: bit_set[Flags_Flag; c.uint]
+
+Notify :: #type proc "c" (data: rawptr)
+
+// Rectangle record.
+Rect :: struct {
+	x: c.int,
+	y: c.int,
+}
+
+Value :: struct #raw_union {
+	i: c.int,
+	f: c.float,
+}
+
+// Demo widget class.
+// parent: GObject.Object
+Widget :: struct {}
+
+Runnable :: struct {}
+
+// Library version constant.
+VERSION :: 42
+
+foreign import lib "system:demo-1"
+
+foreign lib {
+	@(link_name="demo_log")
+	log :: proc(fmt: cstring, #c_vararg args: ..any) ---
+	// return transfer: full, nullable: false
+	@(link_name="demo_widget_new")
+	widget_new :: proc(title: cstring) -> ^Widget ---
+	@(link_name="demo_widget_measure")
+	widget_measure :: proc(self: ^Widget, out_w: ^c.int, items: [^]cstring, n_items: c.size_t, error_: ^rawptr) -> b32 ---
+	@(link_name="demo_runnable_run")
+	runnable_run :: proc(self: ^Runnable) ---
+}
+
+SIGNAL_WIDGET_CLICKED :: "clicked"

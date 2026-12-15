@@ -1,0 +1,127 @@
+<?xml version="1.0"?>
+<repository version="1.2" xmlns="http://www.gtk.org/introspection/core/1.0">
+  <include name="GLib" version="2.0"/>
+  <include name="GObject" version="2.0"/>
+  <package name="demo-1.0"/>
+  <c:include name="demo/demo.h"/>
+  <namespace name="Demo" version="1.0" shared-library="libdemo-1.so.0"
+             c:identifier-prefixes="Demo" c:symbol-prefixes="demo">
+    <alias name="Handle" c:type="DemoHandle">
+      <doc>Opaque handle alias.</doc>
+      <type name="gpointer" c:type="gpointer"/>
+    </alias>
+    <constant name="VERSION" value="42" c:type="DEMO_VERSION">
+      <doc>Library version constant.</doc>
+      <type name="gint" c:type="gint"/>
+    </constant>
+    <enumeration name="Mode" c:type="DemoMode" glib:type-name="DemoMode">
+      <doc>Operating mode.</doc>
+      <member name="fast" value="0" c:identifier="DEMO_MODE_FAST" glib:nick="fast"/>
+      <member name="safe" value="1" c:identifier="DEMO_MODE_SAFE" glib:nick="safe"/>
+    </enumeration>
+    <bitfield name="Flags" c:type="DemoFlags">
+      <member name="none" value="0" c:identifier="DEMO_FLAG_NONE"/>
+      <member name="read" value="1" c:identifier="DEMO_FLAG_READ"/>
+      <member name="write" value="2" c:identifier="DEMO_FLAG_WRITE"/>
+    </bitfield>
+    <callback name="Notify" c:type="DemoNotify">
+      <return-value transfer-ownership="none">
+        <type name="none" c:type="void"/>
+      </return-value>
+      <parameters>
+        <parameter name="data" transfer-ownership="none" nullable="1">
+          <type name="gpointer" c:type="gpointer"/>
+        </parameter>
+      </parameters>
+    </callback>
+    <record name="Rect" c:type="DemoRect">
+      <doc>Rectangle record.</doc>
+      <field name="x" writable="1">
+        <type name="gint" c:type="gint"/>
+      </field>
+      <field name="y" writable="1">
+        <type name="gint" c:type="gint"/>
+      </field>
+    </record>
+    <union name="Value" c:type="DemoValue">
+      <field name="i" writable="1">
+        <type name="gint" c:type="gint"/>
+      </field>
+      <field name="f" writable="1">
+        <type name="gfloat" c:type="gfloat"/>
+      </field>
+    </union>
+    <interface name="Runnable" c:type="DemoRunnable" glib:type-name="DemoRunnable">
+      <prerequisite name="GObject.Object"/>
+      <property name="running" readable="1" writable="0">
+        <type name="gboolean" c:type="gboolean"/>
+      </property>
+      <method name="run" c:identifier="demo_runnable_run">
+        <return-value transfer-ownership="none">
+          <type name="none" c:type="void"/>
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none">
+            <type name="Runnable" c:type="DemoRunnable*"/>
+          </instance-parameter>
+        </parameters>
+      </method>
+    </interface>
+    <class name="Widget" c:type="DemoWidget" parent="GObject.Object" glib:type-name="DemoWidget" glib:type-struct="WidgetClass">
+      <doc>Demo widget class.</doc>
+      <implements name="Runnable"/>
+      <constructor name="new" c:identifier="demo_widget_new">
+        <return-value transfer-ownership="full">
+          <type name="Widget" c:type="DemoWidget*"/>
+        </return-value>
+        <parameters>
+          <parameter name="title" transfer-ownership="none" nullable="1">
+            <type name="utf8" c:type="const gchar*"/>
+          </parameter>
+        </parameters>
+      </constructor>
+      <method name="measure" c:identifier="demo_widget_measure" throws="1">
+        <return-value transfer-ownership="none">
+          <type name="gboolean" c:type="gboolean"/>
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none">
+            <type name="Widget" c:type="DemoWidget*"/>
+          </instance-parameter>
+          <parameter name="out_w" direction="out" transfer-ownership="none">
+            <type name="gint" c:type="gint*"/>
+          </parameter>
+          <parameter name="items" transfer-ownership="none">
+            <array zero-terminated="0" length="3" c:type="const gchar**">
+              <type name="utf8"/>
+            </array>
+          </parameter>
+          <parameter name="n_items" transfer-ownership="none">
+            <type name="gsize" c:type="gsize"/>
+          </parameter>
+        </parameters>
+      </method>
+      <property name="title" writable="1" construct="1">
+        <type name="utf8" c:type="gchar*"/>
+      </property>
+      <glib:signal name="clicked" when="last">
+        <return-value transfer-ownership="none">
+          <type name="none" c:type="void"/>
+        </return-value>
+      </glib:signal>
+    </class>
+    <function name="log" c:identifier="demo_log">
+      <return-value transfer-ownership="none">
+        <type name="none" c:type="void"/>
+      </return-value>
+      <parameters>
+        <parameter name="fmt" transfer-ownership="none">
+          <type name="utf8" c:type="const gchar*"/>
+        </parameter>
+        <parameter name="..." transfer-ownership="none">
+          <varargs/>
+        </parameter>
+      </parameters>
+    </function>
+  </namespace>
+</repository>

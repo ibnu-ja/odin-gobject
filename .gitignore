@@ -1,0 +1,4 @@
+odin-gir
+*.o
+tests/abi_probe/probe_c
+tests/abi_probe/probe_odin
