@@ -28,13 +28,13 @@ InterpType :: enum c.int {
 	// Nearest neighbor sampling; this is the fastest
 	//  and lowest quality mode. Quality is normally unacceptable when scaling
 	//  down, but may be OK when scaling up.
-	NEAREST = 0,
+	NEAREST  = 0,
 	// This is an accurate simulation of the PostScript
 	//  image operator without any interpolation enabled.  Each pixel is
 	//  rendered as a tiny parallelogram of solid color, the edges of which
 	//  are implemented with antialiasing.  It resembles nearest neighbor for
 	//  enlargement, and bilinear for reduction.
-	TILES = 1,
+	TILES    = 1,
 	// Best quality/speed balance; use this mode by
 	//  default. Bilinear interpolation.  For enlargement, it is
 	//  equivalent to point-sampling the ideal bilinear-interpolated image.
@@ -49,7 +49,7 @@ InterpType :: enum c.int {
 	//  **Deprecated**: this interpolation filter is deprecated, as in reality
 	//  it has a lower quality than the @GDK_INTERP_BILINEAR filter
 	//  (Since: 2.38)
-	HYPER = 3,
+	HYPER    = 3,
 }
 
 // Control the alpha channel for drawables.
@@ -72,7 +72,7 @@ PixbufAlphaMode :: enum c.int {
 	BILEVEL = 0,
 	// For now falls back to #GDK_PIXBUF_ALPHA_BILEVEL.
 	//  In the future it will do full alpha compositing.
-	FULL = 1,
+	FULL    = 1,
 }
 
 // An error code in the `GDK_PIXBUF_ERROR` domain.
@@ -81,20 +81,20 @@ PixbufAlphaMode :: enum c.int {
 // the `G_FILE_ERROR` domain.
 PixbufError :: enum c.int {
 	// An image file was broken somehow.
-	CORRUPT_IMAGE = 0,
+	CORRUPT_IMAGE         = 0,
 	// Not enough memory.
-	INSUFFICIENT_MEMORY = 1,
+	INSUFFICIENT_MEMORY   = 1,
 	// A bad option was passed to a pixbuf save module.
-	BAD_OPTION = 2,
+	BAD_OPTION            = 2,
 	// Unknown image type.
-	UNKNOWN_TYPE = 3,
+	UNKNOWN_TYPE          = 3,
 	// Don't know how to perform the
 	//  given operation on the type of image at hand.
 	UNSUPPORTED_OPERATION = 4,
 	// Generic failure code, something went wrong.
-	FAILED = 5,
+	FAILED                = 5,
 	// Only part of the animation was loaded.
-	INCOMPLETE_ANIMATION = 6,
+	INCOMPLETE_ANIMATION  = 6,
 }
 
 // The possible rotations which can be passed to gdk_pixbuf_rotate_simple().
@@ -102,27 +102,27 @@ PixbufError :: enum c.int {
 // To make them easier to use, their numerical values are the actual degrees.
 PixbufRotation :: enum c.int {
 	// No rotation.
-	NONE = 0,
+	NONE             = 0,
 	// Rotate by 90 degrees.
 	COUNTERCLOCKWISE = 90,
 	// Rotate by 180 degrees.
-	UPSIDEDOWN = 180,
+	UPSIDEDOWN       = 180,
 	// Rotate by 270 degrees.
-	CLOCKWISE = 270,
+	CLOCKWISE        = 270,
 }
 
 // Flags which allow a module to specify further details about the supported
 // operations.
 PixbufFormatFlags_Flag :: enum c.int {
 	// the module can write out images in the format.
-	WRITABLE = 0,
+	WRITABLE   = 0,
 	// the image format is scalable
-	SCALABLE = 1,
+	SCALABLE   = 1,
 	// the module is threadsafe. gdk-pixbuf
 	//     ignores modules that are not marked as threadsafe. (Since 2.28).
 	THREADSAFE = 2,
 }
-PixbufFormatFlags :: bit_set[PixbufFormatFlags_Flag; c.uint]
+PixbufFormatFlags :: bit_set[PixbufFormatFlags_Flag;c.uint]
 
 // A function of this type is responsible for freeing the pixel array
 // of a pixbuf.
@@ -662,74 +662,74 @@ PIXBUF_VERSION :: "2.44.7"
 foreign import lib "system:gdk_pixbuf-2.0"
 
 foreign lib {
-	@(link_name="gdk_pixbuf_error_quark")
+	@(link_name = "gdk_pixbuf_error_quark")
 	pixbuf_error_quark :: proc() -> glib.Quark ---
-	@(link_name="gdk_colorspace_get_type")
+	@(link_name = "gdk_colorspace_get_type")
 	colorspace_get_type :: proc() -> c.size_t ---
-	@(link_name="gdk_interp_type_get_type")
+	@(link_name = "gdk_interp_type_get_type")
 	interp_type_get_type :: proc() -> c.size_t ---
-	@(link_name="gdk_pixbuf_alpha_mode_get_type")
+	@(link_name = "gdk_pixbuf_alpha_mode_get_type")
 	pixbuf_alpha_mode_get_type :: proc() -> c.size_t ---
-	@(link_name="gdk_pixbuf_error_get_type")
+	@(link_name = "gdk_pixbuf_error_get_type")
 	pixbuf_error_get_type :: proc() -> c.size_t ---
-	@(link_name="gdk_pixbuf_error_quark")
+	@(link_name = "gdk_pixbuf_error_quark")
 	gdk_pixbuf_error_quark :: proc() -> glib.Quark ---
-	@(link_name="gdk_pixbuf_rotation_get_type")
+	@(link_name = "gdk_pixbuf_rotation_get_type")
 	pixbuf_rotation_get_type :: proc() -> c.size_t ---
-	@(link_name="gdk_pixbuf_format_get_type")
+	@(link_name = "gdk_pixbuf_format_get_type")
 	pixbuf_format_get_type :: proc() -> c.size_t ---
 	// Creates a copy of `format`.
 	// return transfer: full, nullable: true
-	@(link_name="gdk_pixbuf_format_copy")
+	@(link_name = "gdk_pixbuf_format_copy")
 	pixbuf_format_copy :: proc(format: ^PixbufFormat) -> ^PixbufFormat ---
 	// Frees the resources allocated when copying a `GdkPixbufFormat`
 	// using gdk_pixbuf_format_copy()
-	@(link_name="gdk_pixbuf_format_free")
+	@(link_name = "gdk_pixbuf_format_free")
 	pixbuf_format_free :: proc(format: ^PixbufFormat) ---
 	// Returns a description of the format.
 	// return transfer: full, nullable: true
-	@(link_name="gdk_pixbuf_format_get_description")
+	@(link_name = "gdk_pixbuf_format_get_description")
 	pixbuf_format_get_description :: proc(format: ^PixbufFormat) -> cstring ---
 	// Returns the filename extensions typically used for files in the
 	// given format.
 	// return transfer: full, nullable: true
-	@(link_name="gdk_pixbuf_format_get_extensions")
+	@(link_name = "gdk_pixbuf_format_get_extensions")
 	pixbuf_format_get_extensions :: proc(format: ^PixbufFormat) -> [^]cstring ---
 	// Returns information about the license of the image loader for the format.
 	//
 	// The returned string should be a shorthand for a well known license, e.g.
 	// "LGPL", "GPL", "QPL", "GPL/QPL", or "other" to indicate some other license.
 	// return transfer: full, nullable: true
-	@(link_name="gdk_pixbuf_format_get_license")
+	@(link_name = "gdk_pixbuf_format_get_license")
 	pixbuf_format_get_license :: proc(format: ^PixbufFormat) -> cstring ---
 	// Returns the mime types supported by the format.
 	// return transfer: full, nullable: true
-	@(link_name="gdk_pixbuf_format_get_mime_types")
+	@(link_name = "gdk_pixbuf_format_get_mime_types")
 	pixbuf_format_get_mime_types :: proc(format: ^PixbufFormat) -> [^]cstring ---
 	// Returns the name of the format.
 	// return transfer: full, nullable: true
-	@(link_name="gdk_pixbuf_format_get_name")
+	@(link_name = "gdk_pixbuf_format_get_name")
 	pixbuf_format_get_name :: proc(format: ^PixbufFormat) -> cstring ---
 	// Returns whether this image format is disabled.
 	//
 	// See gdk_pixbuf_format_set_disabled().
-	@(link_name="gdk_pixbuf_format_is_disabled")
+	@(link_name = "gdk_pixbuf_format_is_disabled")
 	pixbuf_format_is_disabled :: proc(format: ^PixbufFormat) -> b32 ---
 	// Returns `TRUE` if the save option specified by @option_key is supported when
 	// saving a pixbuf using the module implementing @format.
 	//
 	// See gdk_pixbuf_save() for more information about option keys.
-	@(link_name="gdk_pixbuf_format_is_save_option_supported")
+	@(link_name = "gdk_pixbuf_format_is_save_option_supported")
 	pixbuf_format_is_save_option_supported :: proc(format: ^PixbufFormat, option_key: cstring) -> b32 ---
 	// Returns whether this image format is scalable.
 	//
 	// If a file is in a scalable format, it is preferable to load it at
 	// the desired size, rather than loading it at the default size and
 	// scaling the resulting pixbuf to the desired size.
-	@(link_name="gdk_pixbuf_format_is_scalable")
+	@(link_name = "gdk_pixbuf_format_is_scalable")
 	pixbuf_format_is_scalable :: proc(format: ^PixbufFormat) -> b32 ---
 	// Returns whether pixbufs can be saved in the given format.
-	@(link_name="gdk_pixbuf_format_is_writable")
+	@(link_name = "gdk_pixbuf_format_is_writable")
 	pixbuf_format_is_writable :: proc(format: ^PixbufFormat) -> b32 ---
 	// Disables or enables an image format.
 	//
@@ -738,9 +738,9 @@ foreign lib {
 	//
 	// Applications can use this to avoid using image loaders with an
 	// inappropriate license, see gdk_pixbuf_format_get_license().
-	@(link_name="gdk_pixbuf_format_set_disabled")
+	@(link_name = "gdk_pixbuf_format_set_disabled")
 	pixbuf_format_set_disabled :: proc(format: ^PixbufFormat, disabled: b32) ---
-	@(link_name="gdk_pixbuf_get_type")
+	@(link_name = "gdk_pixbuf_get_type")
 	pixbuf_get_type :: proc() -> c.size_t ---
 	// Creates a new `GdkPixbuf` structure and allocates a buffer for it.
 	//
@@ -749,7 +749,7 @@ foreign lib {
 	// The buffer has an optimal rowstride. Note that the buffer is not cleared;
 	// you will have to fill it completely yourself.
 	// return transfer: full, nullable: true
-	@(link_name="gdk_pixbuf_new")
+	@(link_name = "gdk_pixbuf_new")
 	pixbuf_new :: proc(colorspace: Colorspace, has_alpha: b32, bits_per_sample: c.int, width: c.int, height: c.int) -> ^Pixbuf ---
 	// Creates a new #GdkPixbuf out of in-memory readonly image data.
 	//
@@ -758,7 +758,7 @@ foreign lib {
 	// This is the `GBytes` variant of gdk_pixbuf_new_from_data(), useful
 	// for language bindings.
 	// return transfer: full, nullable: false
-	@(link_name="gdk_pixbuf_new_from_bytes")
+	@(link_name = "gdk_pixbuf_new_from_bytes")
 	pixbuf_new_from_bytes :: proc(data: ^glib.Bytes, colorspace: Colorspace, has_alpha: b32, bits_per_sample: c.int, width: c.int, height: c.int, rowstride: c.int) -> ^Pixbuf ---
 	// Creates a new #GdkPixbuf out of in-memory image data.
 	//
@@ -772,7 +772,7 @@ foreign lib {
 	//
 	// See also: [ctor@GdkPixbuf.Pixbuf.new_from_bytes]
 	// return transfer: full, nullable: false
-	@(link_name="gdk_pixbuf_new_from_data")
+	@(link_name = "gdk_pixbuf_new_from_data")
 	pixbuf_new_from_data :: proc(data: [^]u8, colorspace: Colorspace, has_alpha: b32, bits_per_sample: c.int, width: c.int, height: c.int, rowstride: c.int, destroy_fn: PixbufDestroyNotify, destroy_fn_data: rawptr) -> ^Pixbuf ---
 	// Creates a new pixbuf by loading an image from a file.
 	//
@@ -787,7 +787,7 @@ foreign lib {
 	//
 	// The error domains are `GDK_PIXBUF_ERROR` and `G_FILE_ERROR`.
 	// return transfer: full, nullable: true
-	@(link_name="gdk_pixbuf_new_from_file")
+	@(link_name = "gdk_pixbuf_new_from_file")
 	pixbuf_new_from_file :: proc(filename: cstring, error_: ^^glib.Error) -> ^Pixbuf ---
 	// Creates a new pixbuf by loading an image from a file.
 	//
@@ -812,7 +812,7 @@ foreign lib {
 	// at all in that dimension. Negative values for `width` and `height` are
 	// allowed since 2.8.
 	// return transfer: full, nullable: true
-	@(link_name="gdk_pixbuf_new_from_file_at_scale")
+	@(link_name = "gdk_pixbuf_new_from_file_at_scale")
 	pixbuf_new_from_file_at_scale :: proc(filename: cstring, width: c.int, height: c.int, preserve_aspect_ratio: b32, error_: ^^glib.Error) -> ^Pixbuf ---
 	// Creates a new pixbuf by loading an image from a file.
 	//
@@ -833,7 +833,7 @@ foreign lib {
 	// and image at the requested size, regardless of aspect ratio, use
 	// [ctor@GdkPixbuf.Pixbuf.new_from_file_at_scale].
 	// return transfer: full, nullable: true
-	@(link_name="gdk_pixbuf_new_from_file_at_size")
+	@(link_name = "gdk_pixbuf_new_from_file_at_size")
 	pixbuf_new_from_file_at_size :: proc(filename: cstring, width: c.int, height: c.int, error_: ^^glib.Error) -> ^Pixbuf ---
 	// Creates a `GdkPixbuf` from a flat representation that is suitable for
 	// storing as inline data in a program.
@@ -869,14 +869,14 @@ foreign lib {
 	// inline data located at runtime, you could have corrupt inline data in
 	// addition.
 	// return transfer: full, nullable: false
-	@(link_name="gdk_pixbuf_new_from_inline")
+	@(link_name = "gdk_pixbuf_new_from_inline")
 	pixbuf_new_from_inline :: proc(data_length: c.int, data: [^]u8, copy_pixels: b32, error_: ^^glib.Error) -> ^Pixbuf ---
 	// Creates a new pixbuf by loading an image from an resource.
 	//
 	// The file format is detected automatically. If `NULL` is returned, then
 	// @error will be set.
 	// return transfer: full, nullable: true
-	@(link_name="gdk_pixbuf_new_from_resource")
+	@(link_name = "gdk_pixbuf_new_from_resource")
 	pixbuf_new_from_resource :: proc(resource_path: cstring, error_: ^^glib.Error) -> ^Pixbuf ---
 	// Creates a new pixbuf by loading an image from an resource.
 	//
@@ -892,7 +892,7 @@ foreign lib {
 	//
 	// The stream is not closed.
 	// return transfer: full, nullable: true
-	@(link_name="gdk_pixbuf_new_from_resource_at_scale")
+	@(link_name = "gdk_pixbuf_new_from_resource_at_scale")
 	pixbuf_new_from_resource_at_scale :: proc(resource_path: cstring, width: c.int, height: c.int, preserve_aspect_ratio: b32, error_: ^^glib.Error) -> ^Pixbuf ---
 	// Creates a new pixbuf by loading an image from an input stream.
 	//
@@ -907,7 +907,7 @@ foreign lib {
 	//
 	// The stream is not closed.
 	// return transfer: full, nullable: true
-	@(link_name="gdk_pixbuf_new_from_stream")
+	@(link_name = "gdk_pixbuf_new_from_stream")
 	pixbuf_new_from_stream :: proc(stream: ^gio.InputStream, cancellable: ^gio.Cancellable, error_: ^^glib.Error) -> ^Pixbuf ---
 	// Creates a new pixbuf by loading an image from an input stream.
 	//
@@ -931,19 +931,19 @@ foreign lib {
 	//
 	// The stream is not closed.
 	// return transfer: full, nullable: true
-	@(link_name="gdk_pixbuf_new_from_stream_at_scale")
+	@(link_name = "gdk_pixbuf_new_from_stream_at_scale")
 	pixbuf_new_from_stream_at_scale :: proc(stream: ^gio.InputStream, width: c.int, height: c.int, preserve_aspect_ratio: b32, cancellable: ^gio.Cancellable, error_: ^^glib.Error) -> ^Pixbuf ---
 	// Finishes an asynchronous pixbuf creation operation started with
 	// gdk_pixbuf_new_from_stream_async().
 	// return transfer: full, nullable: true
-	@(link_name="gdk_pixbuf_new_from_stream_finish")
+	@(link_name = "gdk_pixbuf_new_from_stream_finish")
 	pixbuf_new_from_stream_finish :: proc(async_result: ^gio.AsyncResult, error_: ^^glib.Error) -> ^Pixbuf ---
 	// Creates a new pixbuf by parsing XPM data in memory.
 	//
 	// This data is commonly the result of including an XPM file into a
 	// program's C source.
 	// return transfer: full, nullable: true
-	@(link_name="gdk_pixbuf_new_from_xpm_data")
+	@(link_name = "gdk_pixbuf_new_from_xpm_data")
 	pixbuf_new_from_xpm_data :: proc(data: [^]cstring) -> ^Pixbuf ---
 	// Takes an existing pixbuf and adds an alpha channel to it.
 	//
@@ -959,7 +959,7 @@ foreign lib {
 	// If `substitute_color` is `FALSE`, then the (`r`, `g`, `b`) arguments
 	// will be ignored.
 	// return transfer: full, nullable: true
-	@(link_name="gdk_pixbuf_add_alpha")
+	@(link_name = "gdk_pixbuf_add_alpha")
 	pixbuf_add_alpha :: proc(pixbuf: ^Pixbuf, substitute_color: b32, r: u8, g: u8, b: u8) -> ^Pixbuf ---
 	// Takes an existing pixbuf and checks for the presence of an
 	// associated "orientation" option.
@@ -972,7 +972,7 @@ foreign lib {
 	// If an orientation option/tag is present, the appropriate transform
 	// will be performed so that the pixbuf is oriented correctly.
 	// return transfer: full, nullable: true
-	@(link_name="gdk_pixbuf_apply_embedded_orientation")
+	@(link_name = "gdk_pixbuf_apply_embedded_orientation")
 	pixbuf_apply_embedded_orientation :: proc(src: ^Pixbuf) -> ^Pixbuf ---
 	// Creates a transformation of the source image @src by scaling by
 	// @scale_x and @scale_y then translating by @offset_x and @offset_y.
@@ -987,7 +987,7 @@ foreign lib {
 	// to infinity.
 	//
 	// ![](composite.png)
-	@(link_name="gdk_pixbuf_composite")
+	@(link_name = "gdk_pixbuf_composite")
 	pixbuf_composite :: proc(src: ^Pixbuf, dest: ^Pixbuf, dest_x: c.int, dest_y: c.int, dest_width: c.int, dest_height: c.int, offset_x: c.double, offset_y: c.double, scale_x: c.double, scale_y: c.double, interp_type: InterpType, overall_alpha: c.int) ---
 	// Creates a transformation of the source image @src by scaling by
 	// @scale_x and @scale_y then translating by @offset_x and @offset_y,
@@ -1001,13 +1001,13 @@ foreign lib {
 	//
 	// See gdk_pixbuf_composite_color_simple() for a simpler variant of this
 	// function suitable for many tasks.
-	@(link_name="gdk_pixbuf_composite_color")
+	@(link_name = "gdk_pixbuf_composite_color")
 	pixbuf_composite_color :: proc(src: ^Pixbuf, dest: ^Pixbuf, dest_x: c.int, dest_y: c.int, dest_width: c.int, dest_height: c.int, offset_x: c.double, offset_y: c.double, scale_x: c.double, scale_y: c.double, interp_type: InterpType, overall_alpha: c.int, check_x: c.int, check_y: c.int, check_size: c.int, color1: u32, color2: u32) ---
 	// Creates a new pixbuf by scaling `src` to `dest_width` x `dest_height`
 	// and alpha blending the result with a checkboard of colors `color1`
 	// and `color2`.
 	// return transfer: full, nullable: true
-	@(link_name="gdk_pixbuf_composite_color_simple")
+	@(link_name = "gdk_pixbuf_composite_color_simple")
 	pixbuf_composite_color_simple :: proc(src: ^Pixbuf, dest_width: c.int, dest_height: c.int, interp_type: InterpType, overall_alpha: c.int, check_size: c.int, color1: u32, color2: u32) -> ^Pixbuf ---
 	// Creates a new `GdkPixbuf` with a copy of the information in the specified
 	// `pixbuf`.
@@ -1015,7 +1015,7 @@ foreign lib {
 	// Note that this does not copy the options set on the original `GdkPixbuf`,
 	// use gdk_pixbuf_copy_options() for this.
 	// return transfer: full, nullable: true
-	@(link_name="gdk_pixbuf_copy")
+	@(link_name = "gdk_pixbuf_copy")
 	pixbuf_copy :: proc(pixbuf: ^Pixbuf) -> ^Pixbuf ---
 	// Copies a rectangular area from `src_pixbuf` to `dest_pixbuf`.
 	//
@@ -1024,7 +1024,7 @@ foreign lib {
 	// If the source rectangle overlaps the destination rectangle on the
 	// same pixbuf, it will be overwritten during the copy operation.
 	// Therefore, you can not use this function to scroll a pixbuf.
-	@(link_name="gdk_pixbuf_copy_area")
+	@(link_name = "gdk_pixbuf_copy_area")
 	pixbuf_copy_area :: proc(src_pixbuf: ^Pixbuf, src_x: c.int, src_y: c.int, width: c.int, height: c.int, dest_pixbuf: ^Pixbuf, dest_x: c.int, dest_y: c.int) ---
 	// Copies the key/value pair options attached to a `GdkPixbuf` to another
 	// `GdkPixbuf`.
@@ -1032,37 +1032,37 @@ foreign lib {
 	// This is useful to keep original metadata after having manipulated
 	// a file. However be careful to remove metadata which you've already
 	// applied, such as the "orientation" option after rotating the image.
-	@(link_name="gdk_pixbuf_copy_options")
+	@(link_name = "gdk_pixbuf_copy_options")
 	pixbuf_copy_options :: proc(src_pixbuf: ^Pixbuf, dest_pixbuf: ^Pixbuf) -> b32 ---
 	// Clears a pixbuf to the given RGBA value, converting the RGBA value into
 	// the pixbuf's pixel format.
 	//
 	// The alpha component will be ignored if the pixbuf doesn't have an alpha
 	// channel.
-	@(link_name="gdk_pixbuf_fill")
+	@(link_name = "gdk_pixbuf_fill")
 	pixbuf_fill :: proc(pixbuf: ^Pixbuf, pixel: u32) ---
 	// Flips a pixbuf horizontally or vertically and returns the
 	// result in a new pixbuf.
 	// return transfer: full, nullable: true
-	@(link_name="gdk_pixbuf_flip")
+	@(link_name = "gdk_pixbuf_flip")
 	pixbuf_flip :: proc(src: ^Pixbuf, horizontal: b32) -> ^Pixbuf ---
 	// Queries the number of bits per color sample in a pixbuf.
-	@(link_name="gdk_pixbuf_get_bits_per_sample")
+	@(link_name = "gdk_pixbuf_get_bits_per_sample")
 	pixbuf_get_bits_per_sample :: proc(pixbuf: ^Pixbuf) -> c.int ---
 	// Returns the length of the pixel data, in bytes.
-	@(link_name="gdk_pixbuf_get_byte_length")
+	@(link_name = "gdk_pixbuf_get_byte_length")
 	pixbuf_get_byte_length :: proc(pixbuf: ^Pixbuf) -> c.size_t ---
 	// Queries the color space of a pixbuf.
-	@(link_name="gdk_pixbuf_get_colorspace")
+	@(link_name = "gdk_pixbuf_get_colorspace")
 	pixbuf_get_colorspace :: proc(pixbuf: ^Pixbuf) -> Colorspace ---
 	// Queries whether a pixbuf has an alpha channel (opacity information).
-	@(link_name="gdk_pixbuf_get_has_alpha")
+	@(link_name = "gdk_pixbuf_get_has_alpha")
 	pixbuf_get_has_alpha :: proc(pixbuf: ^Pixbuf) -> b32 ---
 	// Queries the height of a pixbuf.
-	@(link_name="gdk_pixbuf_get_height")
+	@(link_name = "gdk_pixbuf_get_height")
 	pixbuf_get_height :: proc(pixbuf: ^Pixbuf) -> c.int ---
 	// Queries the number of channels of a pixbuf.
-	@(link_name="gdk_pixbuf_get_n_channels")
+	@(link_name = "gdk_pixbuf_get_n_channels")
 	pixbuf_get_n_channels :: proc(pixbuf: ^Pixbuf) -> c.int ---
 	// Looks up @key in the list of options that may have been attached to the
 	// @pixbuf when it was loaded, or that may have been attached by another
@@ -1080,13 +1080,13 @@ foreign lib {
 	// Since 2.36.6, the JPEG loader sets the "comment" option with the comment
 	// EXIF tag.
 	// return transfer: none, nullable: true
-	@(link_name="gdk_pixbuf_get_option")
+	@(link_name = "gdk_pixbuf_get_option")
 	pixbuf_get_option :: proc(pixbuf: ^Pixbuf, key: cstring) -> cstring ---
 	// Returns a `GHashTable` with a list of all the options that may have been
 	// attached to the `pixbuf` when it was loaded, or that may have been
 	// attached by another function using [method@GdkPixbuf.Pixbuf.set_option].
 	// return transfer: container, nullable: false
-	@(link_name="gdk_pixbuf_get_options")
+	@(link_name = "gdk_pixbuf_get_options")
 	pixbuf_get_options :: proc(pixbuf: ^Pixbuf) -> ^glib.HashTable ---
 	// Queries a pointer to the pixel data of a pixbuf.
 	//
@@ -1095,7 +1095,7 @@ foreign lib {
 	//
 	// Please see the section on [image data](class.Pixbuf.html#image-data) for information
 	// about how the pixel data is stored in memory.
-	@(link_name="gdk_pixbuf_get_pixels")
+	@(link_name = "gdk_pixbuf_get_pixels")
 	pixbuf_get_pixels :: proc(pixbuf: ^Pixbuf) -> [^]u8 ---
 	// Queries a pointer to the pixel data of a pixbuf.
 	//
@@ -1104,14 +1104,14 @@ foreign lib {
 	//
 	// Please see the section on [image data](class.Pixbuf.html#image-data) for information
 	// about how the pixel data is stored in memory.
-	@(link_name="gdk_pixbuf_get_pixels_with_length")
+	@(link_name = "gdk_pixbuf_get_pixels_with_length")
 	pixbuf_get_pixels_with_length :: proc(pixbuf: ^Pixbuf, length: ^c.uint) -> [^]u8 ---
 	// Queries the rowstride of a pixbuf, which is the number of bytes between
 	// the start of a row and the start of the next row.
-	@(link_name="gdk_pixbuf_get_rowstride")
+	@(link_name = "gdk_pixbuf_get_rowstride")
 	pixbuf_get_rowstride :: proc(pixbuf: ^Pixbuf) -> c.int ---
 	// Queries the width of a pixbuf.
-	@(link_name="gdk_pixbuf_get_width")
+	@(link_name = "gdk_pixbuf_get_width")
 	pixbuf_get_width :: proc(pixbuf: ^Pixbuf) -> c.int ---
 	// Creates a new pixbuf which represents a sub-region of `src_pixbuf`.
 	//
@@ -1123,7 +1123,7 @@ foreign lib {
 	// Note that if `src_pixbuf` is read-only, this function will force it
 	// to be mutable.
 	// return transfer: full, nullable: false
-	@(link_name="gdk_pixbuf_new_subpixbuf")
+	@(link_name = "gdk_pixbuf_new_subpixbuf")
 	pixbuf_new_subpixbuf :: proc(src_pixbuf: ^Pixbuf, src_x: c.int, src_y: c.int, width: c.int, height: c.int) -> ^Pixbuf ---
 	// Provides a #GBytes buffer containing the raw pixel data; the data
 	// must not be modified.
@@ -1131,23 +1131,23 @@ foreign lib {
 	// This function allows skipping the implicit copy that must be made
 	// if gdk_pixbuf_get_pixels() is called on a read-only pixbuf.
 	// return transfer: full, nullable: false
-	@(link_name="gdk_pixbuf_read_pixel_bytes")
+	@(link_name = "gdk_pixbuf_read_pixel_bytes")
 	pixbuf_read_pixel_bytes :: proc(pixbuf: ^Pixbuf) -> ^glib.Bytes ---
 	// Provides a read-only pointer to the raw pixel data.
 	//
 	// This function allows skipping the implicit copy that must be made
 	// if gdk_pixbuf_get_pixels() is called on a read-only pixbuf.
-	@(link_name="gdk_pixbuf_read_pixels")
+	@(link_name = "gdk_pixbuf_read_pixels")
 	pixbuf_read_pixels :: proc(pixbuf: ^Pixbuf) -> ^u8 ---
 	// Removes the key/value pair option attached to a `GdkPixbuf`.
-	@(link_name="gdk_pixbuf_remove_option")
+	@(link_name = "gdk_pixbuf_remove_option")
 	pixbuf_remove_option :: proc(pixbuf: ^Pixbuf, key: cstring) -> b32 ---
 	// Rotates a pixbuf by a multiple of 90 degrees, and returns the
 	// result in a new pixbuf.
 	//
 	// If `angle` is 0, this function will return a copy of `src`.
 	// return transfer: full, nullable: true
-	@(link_name="gdk_pixbuf_rotate_simple")
+	@(link_name = "gdk_pixbuf_rotate_simple")
 	pixbuf_rotate_simple :: proc(src: ^Pixbuf, angle: PixbufRotation) -> ^Pixbuf ---
 	// Modifies saturation and optionally pixelates `src`, placing the result in
 	// `dest`.
@@ -1163,7 +1163,7 @@ foreign lib {
 	//
 	// If `pixelate` is `TRUE`, then pixels are faded in a checkerboard pattern to
 	// create a pixelated image.
-	@(link_name="gdk_pixbuf_saturate_and_pixelate")
+	@(link_name = "gdk_pixbuf_saturate_and_pixelate")
 	pixbuf_saturate_and_pixelate :: proc(src: ^Pixbuf, dest: ^Pixbuf, saturation: c.float, pixelate: b32) ---
 	// Vector version of `gdk_pixbuf_save_to_buffer()`.
 	//
@@ -1171,7 +1171,7 @@ foreign lib {
 	// "tiff", "png", "ico" or "bmp".
 	//
 	// See [method@GdkPixbuf.Pixbuf.save_to_buffer] for more details.
-	@(link_name="gdk_pixbuf_save_to_bufferv")
+	@(link_name = "gdk_pixbuf_save_to_bufferv")
 	pixbuf_save_to_bufferv :: proc(pixbuf: ^Pixbuf, buffer: ^[^]u8, buffer_size: ^c.size_t, type_: cstring, option_keys: [^]cstring, option_values: [^]cstring, error_: ^^glib.Error) -> b32 ---
 	// Vector version of `gdk_pixbuf_save_to_callback()`.
 	//
@@ -1181,7 +1181,7 @@ foreign lib {
 	// If @error is set, `FALSE` will be returned.
 	//
 	// See [method@GdkPixbuf.Pixbuf.save_to_callback] for more details.
-	@(link_name="gdk_pixbuf_save_to_callbackv")
+	@(link_name = "gdk_pixbuf_save_to_callbackv")
 	pixbuf_save_to_callbackv :: proc(pixbuf: ^Pixbuf, save_func: PixbufSaveFunc, user_data: rawptr, type_: cstring, option_keys: [^]cstring, option_values: [^]cstring, error_: ^^glib.Error) -> b32 ---
 	// Saves `pixbuf` to an output stream.
 	//
@@ -1189,7 +1189,7 @@ foreign lib {
 	// "bmp".
 	//
 	// See [method@GdkPixbuf.Pixbuf.save_to_stream] for more details.
-	@(link_name="gdk_pixbuf_save_to_streamv")
+	@(link_name = "gdk_pixbuf_save_to_streamv")
 	pixbuf_save_to_streamv :: proc(pixbuf: ^Pixbuf, stream: ^gio.OutputStream, type_: cstring, option_keys: [^]cstring, option_values: [^]cstring, cancellable: ^gio.Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Saves `pixbuf` to an output stream asynchronously.
 	//
@@ -1200,7 +1200,7 @@ foreign lib {
 	//
 	// You can then call gdk_pixbuf_save_to_stream_finish() to get the result of
 	// the operation.
-	@(link_name="gdk_pixbuf_save_to_streamv_async")
+	@(link_name = "gdk_pixbuf_save_to_streamv_async")
 	pixbuf_save_to_streamv_async :: proc(pixbuf: ^Pixbuf, stream: ^gio.OutputStream, type_: cstring, option_keys: [^]cstring, option_values: [^]cstring, cancellable: ^gio.Cancellable, callback: gio.AsyncReadyCallback, user_data: rawptr) ---
 	// Vector version of `gdk_pixbuf_save()`.
 	//
@@ -1209,7 +1209,7 @@ foreign lib {
 	// If @error is set, `FALSE` will be returned.
 	//
 	// See [method@GdkPixbuf.Pixbuf.save] for more details.
-	@(link_name="gdk_pixbuf_savev")
+	@(link_name = "gdk_pixbuf_savev")
 	pixbuf_savev :: proc(pixbuf: ^Pixbuf, filename: cstring, type_: cstring, option_keys: [^]cstring, option_values: [^]cstring, error_: ^^glib.Error) -> b32 ---
 	// Creates a transformation of the source image @src by scaling by
 	// @scale_x and @scale_y then translating by @offset_x and @offset_y,
@@ -1224,7 +1224,7 @@ foreign lib {
 	// If the source rectangle overlaps the destination rectangle on the
 	// same pixbuf, it will be overwritten during the scaling which
 	// results in rendering artifacts.
-	@(link_name="gdk_pixbuf_scale")
+	@(link_name = "gdk_pixbuf_scale")
 	pixbuf_scale :: proc(src: ^Pixbuf, dest: ^Pixbuf, dest_x: c.int, dest_y: c.int, dest_width: c.int, dest_height: c.int, offset_x: c.double, offset_y: c.double, scale_x: c.double, scale_y: c.double, interp_type: InterpType) ---
 	// Create a new pixbuf containing a copy of `src` scaled to
 	// `dest_width` x `dest_height`.
@@ -1245,24 +1245,24 @@ foreign lib {
 	// For more complicated scaling/alpha blending see [method@GdkPixbuf.Pixbuf.scale]
 	// and [method@GdkPixbuf.Pixbuf.composite].
 	// return transfer: full, nullable: true
-	@(link_name="gdk_pixbuf_scale_simple")
+	@(link_name = "gdk_pixbuf_scale_simple")
 	pixbuf_scale_simple :: proc(src: ^Pixbuf, dest_width: c.int, dest_height: c.int, interp_type: InterpType) -> ^Pixbuf ---
 	// Attaches a key/value pair as an option to a `GdkPixbuf`.
 	//
 	// If `key` already exists in the list of options attached to the `pixbuf`,
 	// the new value is ignored and `FALSE` is returned.
-	@(link_name="gdk_pixbuf_set_option")
+	@(link_name = "gdk_pixbuf_set_option")
 	pixbuf_set_option :: proc(pixbuf: ^Pixbuf, key: cstring, value: cstring) -> b32 ---
 	// Calculates the rowstride that an image created with those values would
 	// have.
 	//
 	// This function is useful for front-ends and backends that want to check
 	// image values without needing to create a `GdkPixbuf`.
-	@(link_name="gdk_pixbuf_calculate_rowstride")
+	@(link_name = "gdk_pixbuf_calculate_rowstride")
 	pixbuf_calculate_rowstride :: proc(colorspace: Colorspace, has_alpha: b32, bits_per_sample: c.int, width: c.int, height: c.int) -> c.int ---
 	// Parses an image file far enough to determine its format and size.
 	// return transfer: none, nullable: true
-	@(link_name="gdk_pixbuf_get_file_info")
+	@(link_name = "gdk_pixbuf_get_file_info")
 	pixbuf_get_file_info :: proc(filename: cstring, width: ^c.int, height: ^c.int) -> ^PixbufFormat ---
 	// Asynchronously parses an image file far enough to determine its
 	// format and size.
@@ -1273,17 +1273,17 @@ foreign lib {
 	// When the operation is finished, @callback will be called in the
 	// main thread. You can then call gdk_pixbuf_get_file_info_finish() to
 	// get the result of the operation.
-	@(link_name="gdk_pixbuf_get_file_info_async")
+	@(link_name = "gdk_pixbuf_get_file_info_async")
 	pixbuf_get_file_info_async :: proc(filename: cstring, cancellable: ^gio.Cancellable, callback: gio.AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes an asynchronous pixbuf parsing operation started with
 	// gdk_pixbuf_get_file_info_async().
 	// return transfer: none, nullable: true
-	@(link_name="gdk_pixbuf_get_file_info_finish")
+	@(link_name = "gdk_pixbuf_get_file_info_finish")
 	pixbuf_get_file_info_finish :: proc(async_result: ^gio.AsyncResult, width: ^c.int, height: ^c.int, error_: ^^glib.Error) -> ^PixbufFormat ---
 	// Obtains the available information about the image formats supported
 	// by GdkPixbuf.
 	// return transfer: container, nullable: false
-	@(link_name="gdk_pixbuf_get_formats")
+	@(link_name = "gdk_pixbuf_get_formats")
 	pixbuf_get_formats :: proc() -> ^glib.SList ---
 	// Initalizes the gdk-pixbuf loader modules referenced by the `loaders.cache`
 	// file present inside that directory.
@@ -1298,7 +1298,7 @@ foreign lib {
 	// expected to ship the gdk-pixbuf modules in a separate location, bundled
 	// with the application in a separate directory from the OS or runtime-
 	// provided modules.
-	@(link_name="gdk_pixbuf_init_modules")
+	@(link_name = "gdk_pixbuf_init_modules")
 	pixbuf_init_modules :: proc(path: cstring, error_: ^^glib.Error) -> b32 ---
 	// Creates a new pixbuf by asynchronously loading an image from an input stream.
 	//
@@ -1308,7 +1308,7 @@ foreign lib {
 	// When the operation is finished, @callback will be called in the main thread.
 	// You can then call gdk_pixbuf_new_from_stream_finish() to get the result of
 	// the operation.
-	@(link_name="gdk_pixbuf_new_from_stream_async")
+	@(link_name = "gdk_pixbuf_new_from_stream_async")
 	pixbuf_new_from_stream_async :: proc(stream: ^gio.InputStream, cancellable: ^gio.Cancellable, callback: gio.AsyncReadyCallback, user_data: rawptr) ---
 	// Creates a new pixbuf by asynchronously loading an image from an input stream.
 	//
@@ -1317,13 +1317,13 @@ foreign lib {
 	//
 	// When the operation is finished, @callback will be called in the main thread.
 	// You can then call gdk_pixbuf_new_from_stream_finish() to get the result of the operation.
-	@(link_name="gdk_pixbuf_new_from_stream_at_scale_async")
+	@(link_name = "gdk_pixbuf_new_from_stream_at_scale_async")
 	pixbuf_new_from_stream_at_scale_async :: proc(stream: ^gio.InputStream, width: c.int, height: c.int, preserve_aspect_ratio: b32, cancellable: ^gio.Cancellable, callback: gio.AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes an asynchronous pixbuf save operation started with
 	// gdk_pixbuf_save_to_stream_async().
-	@(link_name="gdk_pixbuf_save_to_stream_finish")
+	@(link_name = "gdk_pixbuf_save_to_stream_finish")
 	pixbuf_save_to_stream_finish :: proc(async_result: ^gio.AsyncResult, error_: ^^glib.Error) -> b32 ---
-	@(link_name="gdk_pixbuf_animation_get_type")
+	@(link_name = "gdk_pixbuf_animation_get_type")
 	pixbuf_animation_get_type :: proc() -> c.size_t ---
 	// Creates a new animation by loading it from a file.
 	//
@@ -1334,14 +1334,14 @@ foreign lib {
 	//
 	// Possible errors are in the `GDK_PIXBUF_ERROR` and `G_FILE_ERROR` domains.
 	// return transfer: full, nullable: true
-	@(link_name="gdk_pixbuf_animation_new_from_file")
+	@(link_name = "gdk_pixbuf_animation_new_from_file")
 	pixbuf_animation_new_from_file :: proc(filename: cstring, error_: ^^glib.Error) -> ^PixbufAnimation ---
 	// Creates a new pixbuf animation by loading an image from an resource.
 	//
 	// The file format is detected automatically. If `NULL` is returned, then
 	// @error will be set.
 	// return transfer: full, nullable: true
-	@(link_name="gdk_pixbuf_animation_new_from_resource")
+	@(link_name = "gdk_pixbuf_animation_new_from_resource")
 	pixbuf_animation_new_from_resource :: proc(resource_path: cstring, error_: ^^glib.Error) -> ^PixbufAnimation ---
 	// Creates a new animation by loading it from an input stream.
 	//
@@ -1356,15 +1356,15 @@ foreign lib {
 	//
 	// The stream is not closed.
 	// return transfer: full, nullable: true
-	@(link_name="gdk_pixbuf_animation_new_from_stream")
+	@(link_name = "gdk_pixbuf_animation_new_from_stream")
 	pixbuf_animation_new_from_stream :: proc(stream: ^gio.InputStream, cancellable: ^gio.Cancellable, error_: ^^glib.Error) -> ^PixbufAnimation ---
 	// Finishes an asynchronous pixbuf animation creation operation started with
 	// [func@GdkPixbuf.PixbufAnimation.new_from_stream_async].
 	// return transfer: full, nullable: true
-	@(link_name="gdk_pixbuf_animation_new_from_stream_finish")
+	@(link_name = "gdk_pixbuf_animation_new_from_stream_finish")
 	pixbuf_animation_new_from_stream_finish :: proc(async_result: ^gio.AsyncResult, error_: ^^glib.Error) -> ^PixbufAnimation ---
 	// Queries the height of the bounding box of a pixbuf animation.
-	@(link_name="gdk_pixbuf_animation_get_height")
+	@(link_name = "gdk_pixbuf_animation_get_height")
 	pixbuf_animation_get_height :: proc(animation: ^PixbufAnimation) -> c.int ---
 	// Get an iterator for displaying an animation.
 	//
@@ -1401,7 +1401,7 @@ foreign lib {
 	//
 	// A delay time of -1 is possible, indicating "infinite".
 	// return transfer: full, nullable: false
-	@(link_name="gdk_pixbuf_animation_get_iter")
+	@(link_name = "gdk_pixbuf_animation_get_iter")
 	pixbuf_animation_get_iter :: proc(animation: ^PixbufAnimation, start_time: ^glib.TimeVal) -> ^PixbufAnimationIter ---
 	// Retrieves a static image for the animation.
 	//
@@ -1414,10 +1414,10 @@ foreign lib {
 	//
 	// If an animation hasn't loaded any frames yet, this function will
 	// return `NULL`.
-	@(link_name="gdk_pixbuf_animation_get_static_image")
+	@(link_name = "gdk_pixbuf_animation_get_static_image")
 	pixbuf_animation_get_static_image :: proc(animation: ^PixbufAnimation) -> ^Pixbuf ---
 	// Queries the width of the bounding box of a pixbuf animation.
-	@(link_name="gdk_pixbuf_animation_get_width")
+	@(link_name = "gdk_pixbuf_animation_get_width")
 	pixbuf_animation_get_width :: proc(animation: ^PixbufAnimation) -> c.int ---
 	// Checks whether the animation is a static image.
 	//
@@ -1425,7 +1425,7 @@ foreign lib {
 	// turns out to be a plain, unanimated image, then this function will
 	// return `TRUE`. Use gdk_pixbuf_animation_get_static_image() to retrieve
 	// the image.
-	@(link_name="gdk_pixbuf_animation_is_static_image")
+	@(link_name = "gdk_pixbuf_animation_is_static_image")
 	pixbuf_animation_is_static_image :: proc(animation: ^PixbufAnimation) -> b32 ---
 	// Creates a new animation by asynchronously loading an image from an input stream.
 	//
@@ -1435,9 +1435,9 @@ foreign lib {
 	// When the operation is finished, `callback` will be called in the main thread.
 	// You can then call gdk_pixbuf_animation_new_from_stream_finish() to get the
 	// result of the operation.
-	@(link_name="gdk_pixbuf_animation_new_from_stream_async")
+	@(link_name = "gdk_pixbuf_animation_new_from_stream_async")
 	pixbuf_animation_new_from_stream_async :: proc(stream: ^gio.InputStream, cancellable: ^gio.Cancellable, callback: gio.AsyncReadyCallback, user_data: rawptr) ---
-	@(link_name="gdk_pixbuf_animation_iter_get_type")
+	@(link_name = "gdk_pixbuf_animation_iter_get_type")
 	pixbuf_animation_iter_get_type :: proc() -> c.size_t ---
 	// Possibly advances an animation to a new frame.
 	//
@@ -1460,7 +1460,7 @@ foreign lib {
 	// display, assuming the display had been rendered prior to advancing;
 	// if `TRUE`, you need to call gdk_pixbuf_animation_iter_get_pixbuf()
 	// and update the display with the new pixbuf.
-	@(link_name="gdk_pixbuf_animation_iter_advance")
+	@(link_name = "gdk_pixbuf_animation_iter_advance")
 	pixbuf_animation_iter_advance :: proc(iter: ^PixbufAnimationIter, current_time: ^glib.TimeVal) -> b32 ---
 	// Gets the number of milliseconds the current pixbuf should be displayed,
 	// or -1 if the current pixbuf should be displayed forever.
@@ -1471,7 +1471,7 @@ foreign lib {
 	// Note that some formats, like GIF, might clamp the timeout values in the
 	// image file to avoid updates that are just too quick. The minimum timeout
 	// for GIF images is currently 20 milliseconds.
-	@(link_name="gdk_pixbuf_animation_iter_get_delay_time")
+	@(link_name = "gdk_pixbuf_animation_iter_get_delay_time")
 	pixbuf_animation_iter_get_delay_time :: proc(iter: ^PixbufAnimationIter) -> c.int ---
 	// Gets the current pixbuf which should be displayed.
 	//
@@ -1488,7 +1488,7 @@ foreign lib {
 	//
 	// Copy the pixbuf to keep it (don't just add a reference), as it may get
 	// recycled as you advance the iterator.
-	@(link_name="gdk_pixbuf_animation_iter_get_pixbuf")
+	@(link_name = "gdk_pixbuf_animation_iter_get_pixbuf")
 	pixbuf_animation_iter_get_pixbuf :: proc(iter: ^PixbufAnimationIter) -> ^Pixbuf ---
 	// Used to determine how to respond to the area_updated signal on
 	// #GdkPixbufLoader when loading an animation.
@@ -1496,13 +1496,13 @@ foreign lib {
 	// The `::area_updated` signal is emitted for an area of the frame currently
 	// streaming in to the loader. So if you're on the currently loading frame,
 	// you will need to redraw the screen for the updated area.
-	@(link_name="gdk_pixbuf_animation_iter_on_currently_loading_frame")
+	@(link_name = "gdk_pixbuf_animation_iter_on_currently_loading_frame")
 	pixbuf_animation_iter_on_currently_loading_frame :: proc(iter: ^PixbufAnimationIter) -> b32 ---
-	@(link_name="gdk_pixbuf_loader_get_type")
+	@(link_name = "gdk_pixbuf_loader_get_type")
 	pixbuf_loader_get_type :: proc() -> c.size_t ---
 	// Creates a new pixbuf loader object.
 	// return transfer: full, nullable: false
-	@(link_name="gdk_pixbuf_loader_new")
+	@(link_name = "gdk_pixbuf_loader_new")
 	pixbuf_loader_new :: proc() -> ^PixbufLoader ---
 	// Creates a new pixbuf loader object that always attempts to parse
 	// image data as if it were an image of MIME type @mime_type, instead of
@@ -1520,7 +1520,7 @@ foreign lib {
 	// gdk_pixbuf_format_get_mime_types() on each of the #GdkPixbufFormat
 	// structs returned by gdk_pixbuf_get_formats().
 	// return transfer: full, nullable: false
-	@(link_name="gdk_pixbuf_loader_new_with_mime_type")
+	@(link_name = "gdk_pixbuf_loader_new_with_mime_type")
 	pixbuf_loader_new_with_mime_type :: proc(mime_type: cstring, error_: ^^glib.Error) -> ^PixbufLoader ---
 	// Creates a new pixbuf loader object that always attempts to parse
 	// image data as if it were an image of type @image_type, instead of
@@ -1537,7 +1537,7 @@ foreign lib {
 	// supported image formats, call gdk_pixbuf_format_get_name() on each
 	// of the #GdkPixbufFormat structs returned by gdk_pixbuf_get_formats().
 	// return transfer: full, nullable: false
-	@(link_name="gdk_pixbuf_loader_new_with_type")
+	@(link_name = "gdk_pixbuf_loader_new_with_type")
 	pixbuf_loader_new_with_type :: proc(image_type: cstring, error_: ^^glib.Error) -> ^PixbufLoader ---
 	// Informs a pixbuf loader that no further writes with
 	// gdk_pixbuf_loader_write() will occur, so that it can free its
@@ -1554,7 +1554,7 @@ foreign lib {
 	//
 	// Remember that this function does not release a reference on the loader, so
 	// you will need to explicitly release any reference you hold.
-	@(link_name="gdk_pixbuf_loader_close")
+	@(link_name = "gdk_pixbuf_loader_close")
 	pixbuf_loader_close :: proc(loader: ^PixbufLoader, error_: ^^glib.Error) -> b32 ---
 	// Queries the #GdkPixbufAnimation that a pixbuf loader is currently creating.
 	//
@@ -1565,12 +1565,12 @@ foreign lib {
 	// If the loader doesn't have enough bytes yet, and hasn't emitted the `area-prepared`
 	// signal, this function will return `NULL`.
 	// return transfer: none, nullable: true
-	@(link_name="gdk_pixbuf_loader_get_animation")
+	@(link_name = "gdk_pixbuf_loader_get_animation")
 	pixbuf_loader_get_animation :: proc(loader: ^PixbufLoader) -> ^PixbufAnimation ---
 	// Obtains the available information about the format of the
 	// currently loading image file.
 	// return transfer: none, nullable: true
-	@(link_name="gdk_pixbuf_loader_get_format")
+	@(link_name = "gdk_pixbuf_loader_get_format")
 	pixbuf_loader_get_format :: proc(loader: ^PixbufLoader) -> ^PixbufFormat ---
 	// Queries the #GdkPixbuf that a pixbuf loader is currently creating.
 	//
@@ -1588,7 +1588,7 @@ foreign lib {
 	// Additionally, if the loader is an animation, it will return the "static
 	// image" of the animation (see gdk_pixbuf_animation_get_static_image()).
 	// return transfer: none, nullable: true
-	@(link_name="gdk_pixbuf_loader_get_pixbuf")
+	@(link_name = "gdk_pixbuf_loader_get_pixbuf")
 	pixbuf_loader_get_pixbuf :: proc(loader: ^PixbufLoader) -> ^Pixbuf ---
 	// Causes the image to be scaled while it is loaded.
 	//
@@ -1598,37 +1598,37 @@ foreign lib {
 	//
 	// Attempts to set the desired image size  are ignored after the
 	// emission of the ::size-prepared signal.
-	@(link_name="gdk_pixbuf_loader_set_size")
+	@(link_name = "gdk_pixbuf_loader_set_size")
 	pixbuf_loader_set_size :: proc(loader: ^PixbufLoader, width: c.int, height: c.int) ---
 	// Parses the next `count` bytes in the given image buffer.
-	@(link_name="gdk_pixbuf_loader_write")
+	@(link_name = "gdk_pixbuf_loader_write")
 	pixbuf_loader_write :: proc(loader: ^PixbufLoader, buf: [^]u8, count: c.size_t, error_: ^^glib.Error) -> b32 ---
 	// Parses the next contents of the given image buffer.
-	@(link_name="gdk_pixbuf_loader_write_bytes")
+	@(link_name = "gdk_pixbuf_loader_write_bytes")
 	pixbuf_loader_write_bytes :: proc(loader: ^PixbufLoader, buffer: ^glib.Bytes, error_: ^^glib.Error) -> b32 ---
-	@(link_name="gdk_pixbuf_non_anim_get_type")
+	@(link_name = "gdk_pixbuf_non_anim_get_type")
 	pixbuf_non_anim_get_type :: proc() -> c.size_t ---
 	// return transfer: full, nullable: false
-	@(link_name="gdk_pixbuf_non_anim_new")
+	@(link_name = "gdk_pixbuf_non_anim_new")
 	pixbuf_non_anim_new :: proc(pixbuf: ^Pixbuf) -> ^PixbufAnimation ---
-	@(link_name="gdk_pixbuf_simple_anim_get_type")
+	@(link_name = "gdk_pixbuf_simple_anim_get_type")
 	pixbuf_simple_anim_get_type :: proc() -> c.size_t ---
 	// Creates a new, empty animation.
 	// return transfer: full, nullable: false
-	@(link_name="gdk_pixbuf_simple_anim_new")
+	@(link_name = "gdk_pixbuf_simple_anim_new")
 	pixbuf_simple_anim_new :: proc(width: c.int, height: c.int, rate: c.float) -> ^PixbufSimpleAnim ---
 	// Adds a new frame to @animation. The @pixbuf must
 	// have the dimensions specified when the animation
 	// was constructed.
-	@(link_name="gdk_pixbuf_simple_anim_add_frame")
+	@(link_name = "gdk_pixbuf_simple_anim_add_frame")
 	pixbuf_simple_anim_add_frame :: proc(animation: ^PixbufSimpleAnim, pixbuf: ^Pixbuf) ---
 	// Gets whether @animation should loop indefinitely when it reaches the end.
-	@(link_name="gdk_pixbuf_simple_anim_get_loop")
+	@(link_name = "gdk_pixbuf_simple_anim_get_loop")
 	pixbuf_simple_anim_get_loop :: proc(animation: ^PixbufSimpleAnim) -> b32 ---
 	// Sets whether @animation should loop indefinitely when it reaches the end.
-	@(link_name="gdk_pixbuf_simple_anim_set_loop")
+	@(link_name = "gdk_pixbuf_simple_anim_set_loop")
 	pixbuf_simple_anim_set_loop :: proc(animation: ^PixbufSimpleAnim, loop: b32) ---
-	@(link_name="gdk_pixbuf_simple_anim_iter_get_type")
+	@(link_name = "gdk_pixbuf_simple_anim_iter_get_type")
 	pixbuf_simple_anim_iter_get_type :: proc() -> c.size_t ---
 }
 

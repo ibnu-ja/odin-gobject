@@ -37,11 +37,11 @@ LayoutRun :: GlyphItem
 // the interpretation of `PangoAlignment` values.
 Alignment :: enum c.int {
 	// Put all available space on the right
-	LEFT = 0,
+	LEFT   = 0,
 	// Center the line within the available space
 	CENTER = 1,
 	// Put all available space on the left
-	RIGHT = 2,
+	RIGHT  = 2,
 }
 
 // The `PangoAttrType` distinguishes between different types of attributes.
@@ -52,92 +52,92 @@ Alignment :: enum c.int {
 // listed in parentheses after the description.
 AttrType :: enum c.int {
 	// does not happen
-	INVALID = 0,
+	INVALID              = 0,
 	// language ([struct@Pango.AttrLanguage])
-	LANGUAGE = 1,
+	LANGUAGE             = 1,
 	// font family name list ([struct@Pango.AttrString])
-	FAMILY = 2,
+	FAMILY               = 2,
 	// font slant style ([struct@Pango.AttrInt])
-	STYLE = 3,
+	STYLE                = 3,
 	// font weight ([struct@Pango.AttrInt])
-	WEIGHT = 4,
+	WEIGHT               = 4,
 	// font variant (normal or small caps) ([struct@Pango.AttrInt])
-	VARIANT = 5,
+	VARIANT              = 5,
 	// font stretch ([struct@Pango.AttrInt])
-	STRETCH = 6,
+	STRETCH              = 6,
 	// font size in points scaled by %PANGO_SCALE ([struct@Pango.AttrInt])
-	SIZE = 7,
+	SIZE                 = 7,
 	// font description ([struct@Pango.AttrFontDesc])
-	FONT_DESC = 8,
+	FONT_DESC            = 8,
 	// foreground color ([struct@Pango.AttrColor])
-	FOREGROUND = 9,
+	FOREGROUND           = 9,
 	// background color ([struct@Pango.AttrColor])
-	BACKGROUND = 10,
+	BACKGROUND           = 10,
 	// whether the text has an underline ([struct@Pango.AttrInt])
-	UNDERLINE = 11,
+	UNDERLINE            = 11,
 	// whether the text is struck-through ([struct@Pango.AttrInt])
-	STRIKETHROUGH = 12,
+	STRIKETHROUGH        = 12,
 	// baseline displacement ([struct@Pango.AttrInt])
-	RISE = 13,
+	RISE                 = 13,
 	// shape ([struct@Pango.AttrShape])
-	SHAPE = 14,
+	SHAPE                = 14,
 	// font size scale factor ([struct@Pango.AttrFloat])
-	SCALE = 15,
+	SCALE                = 15,
 	// whether fallback is enabled ([struct@Pango.AttrInt])
-	FALLBACK = 16,
+	FALLBACK             = 16,
 	// letter spacing ([struct@PangoAttrInt])
-	LETTER_SPACING = 17,
+	LETTER_SPACING       = 17,
 	// underline color ([struct@Pango.AttrColor])
-	UNDERLINE_COLOR = 18,
+	UNDERLINE_COLOR      = 18,
 	// strikethrough color ([struct@Pango.AttrColor])
-	STRIKETHROUGH_COLOR = 19,
+	STRIKETHROUGH_COLOR  = 19,
 	// font size in pixels scaled by %PANGO_SCALE ([struct@Pango.AttrInt])
-	ABSOLUTE_SIZE = 20,
+	ABSOLUTE_SIZE        = 20,
 	// base text gravity ([struct@Pango.AttrInt])
-	GRAVITY = 21,
+	GRAVITY              = 21,
 	// gravity hint ([struct@Pango.AttrInt])
-	GRAVITY_HINT = 22,
+	GRAVITY_HINT         = 22,
 	// OpenType font features ([struct@Pango.AttrFontFeatures]). Since 1.38
-	FONT_FEATURES = 23,
+	FONT_FEATURES        = 23,
 	// foreground alpha ([struct@Pango.AttrInt]). Since 1.38
-	FOREGROUND_ALPHA = 24,
+	FOREGROUND_ALPHA     = 24,
 	// background alpha ([struct@Pango.AttrInt]). Since 1.38
-	BACKGROUND_ALPHA = 25,
+	BACKGROUND_ALPHA     = 25,
 	// whether breaks are allowed ([struct@Pango.AttrInt]). Since 1.44
-	ALLOW_BREAKS = 26,
+	ALLOW_BREAKS         = 26,
 	// how to render invisible characters ([struct@Pango.AttrInt]). Since 1.44
-	SHOW = 27,
+	SHOW                 = 27,
 	// whether to insert hyphens at intra-word line breaks ([struct@Pango.AttrInt]). Since 1.44
-	INSERT_HYPHENS = 28,
+	INSERT_HYPHENS       = 28,
 	// whether the text has an overline ([struct@Pango.AttrInt]). Since 1.46
-	OVERLINE = 29,
+	OVERLINE             = 29,
 	// overline color ([struct@Pango.AttrColor]). Since 1.46
-	OVERLINE_COLOR = 30,
+	OVERLINE_COLOR       = 30,
 	// line height factor ([struct@Pango.AttrFloat]). Since: 1.50
-	LINE_HEIGHT = 31,
+	LINE_HEIGHT          = 31,
 	// line height ([struct@Pango.AttrInt]). Since: 1.50
 	ABSOLUTE_LINE_HEIGHT = 32,
-	TEXT_TRANSFORM = 33,
+	TEXT_TRANSFORM       = 33,
 	// override segmentation to classify the range of the attribute as a single word ([struct@Pango.AttrInt]). Since 1.50
-	WORD = 34,
+	WORD                 = 34,
 	// override segmentation to classify the range of the attribute as a single sentence ([struct@Pango.AttrInt]). Since 1.50
-	SENTENCE = 35,
+	SENTENCE             = 35,
 	// baseline displacement ([struct@Pango.AttrInt]). Since 1.50
-	BASELINE_SHIFT = 36,
+	BASELINE_SHIFT       = 36,
 	// font-relative size change ([struct@Pango.AttrInt]). Since 1.50
-	FONT_SCALE = 37,
+	FONT_SCALE           = 37,
 }
 
 // An enumeration that affects baseline shifts between runs.
 BaselineShift :: enum c.int {
 	// Leave the baseline unchanged
-	NONE = 0,
+	NONE        = 0,
 	// Shift the baseline to the superscript position,
 	//   relative to the previous run
 	SUPERSCRIPT = 1,
 	// Shift the baseline to the subscript position,
 	//   relative to the previous run
-	SUBSCRIPT = 2,
+	SUBSCRIPT   = 2,
 }
 
 // `PangoBidiType` represents the bidirectional character
@@ -147,15 +147,15 @@ BaselineShift :: enum c.int {
 // [Unicode bidirectional algorithm](http://www.unicode.org/reports/tr9/).
 BidiType :: enum c.int {
 	// Left-to-Right
-	L = 0,
+	L   = 0,
 	// Left-to-Right Embedding
 	LRE = 1,
 	// Left-to-Right Override
 	LRO = 2,
 	// Right-to-Left
-	R = 3,
+	R   = 3,
 	// Right-to-Left Arabic
-	AL = 4,
+	AL  = 4,
 	// Right-to-Left Embedding
 	RLE = 5,
 	// Right-to-Left Override
@@ -163,27 +163,27 @@ BidiType :: enum c.int {
 	// Pop Directional Format
 	PDF = 7,
 	// European Number
-	EN = 8,
+	EN  = 8,
 	// European Number Separator
-	ES = 9,
+	ES  = 9,
 	// European Number Terminator
-	ET = 10,
+	ET  = 10,
 	// Arabic Number
-	AN = 11,
+	AN  = 11,
 	// Common Number Separator
-	CS = 12,
+	CS  = 12,
 	// Nonspacing Mark
 	NSM = 13,
 	// Boundary Neutral
-	BN = 14,
+	BN  = 14,
 	// Paragraph Separator
-	B = 15,
+	B   = 15,
 	// Segment Separator
-	S = 16,
+	S   = 16,
 	// Whitespace
-	WS = 17,
+	WS  = 17,
 	// Other Neutrals
-	ON = 18,
+	ON  = 18,
 	// Left-to-Right isolate. Since 1.48.6
 	LRI = 19,
 	// Right-to-Left isolate. Since 1.48.6
@@ -202,20 +202,20 @@ BidiType :: enum c.int {
 CoverageLevel :: enum c.int {
 	// The character is not representable with
 	//   the font.
-	NONE = 0,
+	NONE        = 0,
 	// The character is represented in a
 	//   way that may be comprehensible but is not the correct
 	//   graphical form. For instance, a Hangul character represented
 	//   as a a sequence of Jamos, or a Latin transliteration of a
 	//   Cyrillic word.
-	FALLBACK = 1,
+	FALLBACK    = 1,
 	// The character is represented as
 	//   basically the correct graphical form, but with a stylistic
 	//   variant inappropriate for the current script.
 	APPROXIMATE = 2,
 	// The character is represented as the
 	//   correct graphical form.
-	EXACT = 3,
+	EXACT       = 3,
 }
 
 // `PangoDirection` represents a direction in the Unicode bidirectional
@@ -238,21 +238,21 @@ CoverageLevel :: enum c.int {
 // public apis.
 Direction :: enum c.int {
 	// A strong left-to-right direction
-	LTR = 0,
+	LTR      = 0,
 	// A strong right-to-left direction
-	RTL = 1,
+	RTL      = 1,
 	// Deprecated value; treated the
 	//   same as `PANGO_DIRECTION_RTL`.
-	TTB_LTR = 2,
+	TTB_LTR  = 2,
 	// Deprecated value; treated the
 	//   same as `PANGO_DIRECTION_LTR`
-	TTB_RTL = 3,
+	TTB_RTL  = 3,
 	// A weak left-to-right direction
 	WEAK_LTR = 4,
 	// A weak right-to-left direction
 	WEAK_RTL = 5,
 	// No direction specified
-	NEUTRAL = 6,
+	NEUTRAL  = 6,
 }
 
 // `PangoEllipsizeMode` describes what sort of ellipsization
@@ -263,13 +263,13 @@ Direction :: enum c.int {
 // with an ellipsis.
 EllipsizeMode :: enum c.int {
 	// No ellipsization
-	NONE = 0,
+	NONE   = 0,
 	// Omit characters at the start of the text
-	START = 1,
+	START  = 1,
 	// Omit characters in the middle of the text
 	MIDDLE = 2,
 	// Omit characters at the end of the text
-	END = 3,
+	END    = 3,
 }
 
 // Specifies whether a font should or should not have color glyphs.
@@ -277,7 +277,7 @@ FontColor :: enum c.int {
 	// The font should not have color glyphs
 	FORBIDDEN = 0,
 	// The font should have color glyphs
-	REQUIRED = 1,
+	REQUIRED  = 1,
 	// The font may or may not use color
 	DONT_CARE = 2,
 }
@@ -286,13 +286,13 @@ FontColor :: enum c.int {
 // and subscript positioning and for (emulated) Small Caps.
 FontScale :: enum c.int {
 	// Leave the font size unchanged
-	NONE = 0,
+	NONE        = 0,
 	// Change the font to a size suitable for superscripts
 	SUPERSCRIPT = 1,
 	// Change the font to a size suitable for subscripts
-	SUBSCRIPT = 2,
+	SUBSCRIPT   = 2,
 	// Change the font to a size suitable for Small Caps
-	SMALL_CAPS = 3,
+	SMALL_CAPS  = 3,
 }
 
 // `PangoGravity` represents the orientation of glyphs in a segment
@@ -312,13 +312,13 @@ Gravity :: enum c.int {
 	// Glyphs stand upright (default) <img align="right" valign="center" src="m-south.png">
 	SOUTH = 0,
 	// Glyphs are rotated 90 degrees counter-clockwise. <img align="right" valign="center" src="m-east.png">
-	EAST = 1,
+	EAST  = 1,
 	// Glyphs are upside-down. <img align="right" valign="cener" src="m-north.png">
 	NORTH = 2,
 	// Glyphs are rotated 90 degrees clockwise. <img align="right" valign="center" src="m-west.png">
-	WEST = 3,
+	WEST  = 3,
 	// Gravity is resolved from the context matrix
-	AUTO = 4,
+	AUTO  = 4,
 }
 
 // `PangoGravityHint` defines how horizontal scripts should behave in a
@@ -333,18 +333,18 @@ GravityHint :: enum c.int {
 	NATURAL = 0,
 	// always use the base gravity set, regardless of
 	//   the script.
-	STRONG = 1,
+	STRONG  = 1,
 	// for scripts not in their natural direction (eg.
 	//   Latin in East gravity), choose per-script gravity such that every script
 	//   respects the line progression. This means, Latin and Arabic will take
 	//   opposite gravities and both flow top-to-bottom for example.
-	LINE = 2,
+	LINE    = 2,
 }
 
 // Errors that can be returned by [func@Pango.Layout.deserialize].
 LayoutDeserializeError :: enum c.int {
 	// Unspecified error
-	INVALID = 0,
+	INVALID       = 0,
 	// A JSon value could not be
 	//   interpreted
 	INVALID_VALUE = 1,
@@ -357,7 +357,7 @@ LayoutDeserializeError :: enum c.int {
 // should be overlined, and if so, the type of line.
 Overline :: enum c.int {
 	// no overline should be drawn
-	NONE = 0,
+	NONE   = 0,
 	// Draw a single line above the ink
 	//   extents of the text being underlined.
 	SINGLE = 1,
@@ -367,15 +367,15 @@ Overline :: enum c.int {
 // purposes as setting colors.
 RenderPart :: enum c.int {
 	// the text itself
-	FOREGROUND = 0,
+	FOREGROUND    = 0,
 	// the area behind the text
-	BACKGROUND = 1,
+	BACKGROUND    = 1,
 	// underlines
-	UNDERLINE = 2,
+	UNDERLINE     = 2,
 	// strikethrough lines
 	STRIKETHROUGH = 3,
 	// overlines
-	OVERLINE = 4,
+	OVERLINE      = 4,
 }
 
 // The `PangoScript` enumeration identifies different writing
@@ -390,242 +390,242 @@ RenderPart :: enum c.int {
 // whose values are interchangeable with `PangoScript`.
 Script :: enum c.int {
 	// a value never returned from pango_script_for_unichar()
-	INVALID_CODE = -1,
+	INVALID_CODE          = -1,
 	// a character used by multiple different scripts
-	COMMON = 0,
+	COMMON                = 0,
 	// a mark glyph that takes its script from the
 	// base glyph to which it is attached
-	INHERITED = 1,
+	INHERITED             = 1,
 	// Arabic
-	ARABIC = 2,
+	ARABIC                = 2,
 	// Armenian
-	ARMENIAN = 3,
+	ARMENIAN              = 3,
 	// Bengali
-	BENGALI = 4,
+	BENGALI               = 4,
 	// Bopomofo
-	BOPOMOFO = 5,
+	BOPOMOFO              = 5,
 	// Cherokee
-	CHEROKEE = 6,
+	CHEROKEE              = 6,
 	// Coptic
-	COPTIC = 7,
+	COPTIC                = 7,
 	// Cyrillic
-	CYRILLIC = 8,
+	CYRILLIC              = 8,
 	// Deseret
-	DESERET = 9,
+	DESERET               = 9,
 	// Devanagari
-	DEVANAGARI = 10,
+	DEVANAGARI            = 10,
 	// Ethiopic
-	ETHIOPIC = 11,
+	ETHIOPIC              = 11,
 	// Georgian
-	GEORGIAN = 12,
+	GEORGIAN              = 12,
 	// Gothic
-	GOTHIC = 13,
+	GOTHIC                = 13,
 	// Greek
-	GREEK = 14,
+	GREEK                 = 14,
 	// Gujarati
-	GUJARATI = 15,
+	GUJARATI              = 15,
 	// Gurmukhi
-	GURMUKHI = 16,
+	GURMUKHI              = 16,
 	// Han
-	HAN = 17,
+	HAN                   = 17,
 	// Hangul
-	HANGUL = 18,
+	HANGUL                = 18,
 	// Hebrew
-	HEBREW = 19,
+	HEBREW                = 19,
 	// Hiragana
-	HIRAGANA = 20,
+	HIRAGANA              = 20,
 	// Kannada
-	KANNADA = 21,
+	KANNADA               = 21,
 	// Katakana
-	KATAKANA = 22,
+	KATAKANA              = 22,
 	// Khmer
-	KHMER = 23,
+	KHMER                 = 23,
 	// Lao
-	LAO = 24,
+	LAO                   = 24,
 	// Latin
-	LATIN = 25,
+	LATIN                 = 25,
 	// Malayalam
-	MALAYALAM = 26,
+	MALAYALAM             = 26,
 	// Mongolian
-	MONGOLIAN = 27,
+	MONGOLIAN             = 27,
 	// Myanmar
-	MYANMAR = 28,
+	MYANMAR               = 28,
 	// Ogham
-	OGHAM = 29,
+	OGHAM                 = 29,
 	// Old Italic
-	OLD_ITALIC = 30,
+	OLD_ITALIC            = 30,
 	// Oriya
-	ORIYA = 31,
+	ORIYA                 = 31,
 	// Runic
-	RUNIC = 32,
+	RUNIC                 = 32,
 	// Sinhala
-	SINHALA = 33,
+	SINHALA               = 33,
 	// Syriac
-	SYRIAC = 34,
+	SYRIAC                = 34,
 	// Tamil
-	TAMIL = 35,
+	TAMIL                 = 35,
 	// Telugu
-	TELUGU = 36,
+	TELUGU                = 36,
 	// Thaana
-	THAANA = 37,
+	THAANA                = 37,
 	// Thai
-	THAI = 38,
+	THAI                  = 38,
 	// Tibetan
-	TIBETAN = 39,
+	TIBETAN               = 39,
 	// Canadian Aboriginal
-	CANADIAN_ABORIGINAL = 40,
+	CANADIAN_ABORIGINAL   = 40,
 	// Yi
-	YI = 41,
+	YI                    = 41,
 	// Tagalog
-	TAGALOG = 42,
+	TAGALOG               = 42,
 	// Hanunoo
-	HANUNOO = 43,
+	HANUNOO               = 43,
 	// Buhid
-	BUHID = 44,
+	BUHID                 = 44,
 	// Tagbanwa
-	TAGBANWA = 45,
+	TAGBANWA              = 45,
 	// Braille
-	BRAILLE = 46,
+	BRAILLE               = 46,
 	// Cypriot
-	CYPRIOT = 47,
+	CYPRIOT               = 47,
 	// Limbu
-	LIMBU = 48,
+	LIMBU                 = 48,
 	// Osmanya
-	OSMANYA = 49,
+	OSMANYA               = 49,
 	// Shavian
-	SHAVIAN = 50,
+	SHAVIAN               = 50,
 	// Linear B
-	LINEAR_B = 51,
+	LINEAR_B              = 51,
 	// Tai Le
-	TAI_LE = 52,
+	TAI_LE                = 52,
 	// Ugaritic
-	UGARITIC = 53,
+	UGARITIC              = 53,
 	// New Tai Lue. Since 1.10
-	NEW_TAI_LUE = 54,
+	NEW_TAI_LUE           = 54,
 	// Buginese. Since 1.10
-	BUGINESE = 55,
+	BUGINESE              = 55,
 	// Glagolitic. Since 1.10
-	GLAGOLITIC = 56,
+	GLAGOLITIC            = 56,
 	// Tifinagh. Since 1.10
-	TIFINAGH = 57,
+	TIFINAGH              = 57,
 	// Syloti Nagri. Since 1.10
-	SYLOTI_NAGRI = 58,
+	SYLOTI_NAGRI          = 58,
 	// Old Persian. Since 1.10
-	OLD_PERSIAN = 59,
+	OLD_PERSIAN           = 59,
 	// Kharoshthi. Since 1.10
-	KHAROSHTHI = 60,
+	KHAROSHTHI            = 60,
 	// an unassigned code point. Since 1.14
-	UNKNOWN = 61,
+	UNKNOWN               = 61,
 	// Balinese. Since 1.14
-	BALINESE = 62,
+	BALINESE              = 62,
 	// Cuneiform. Since 1.14
-	CUNEIFORM = 63,
+	CUNEIFORM             = 63,
 	// Phoenician. Since 1.14
-	PHOENICIAN = 64,
+	PHOENICIAN            = 64,
 	// Phags-pa. Since 1.14
-	PHAGS_PA = 65,
+	PHAGS_PA              = 65,
 	// N'Ko. Since 1.14
-	NKO = 66,
+	NKO                   = 66,
 	// Kayah Li. Since 1.20.1
-	KAYAH_LI = 67,
+	KAYAH_LI              = 67,
 	// Lepcha. Since 1.20.1
-	LEPCHA = 68,
+	LEPCHA                = 68,
 	// Rejang. Since 1.20.1
-	REJANG = 69,
+	REJANG                = 69,
 	// Sundanese. Since 1.20.1
-	SUNDANESE = 70,
+	SUNDANESE             = 70,
 	// Saurashtra. Since 1.20.1
-	SAURASHTRA = 71,
+	SAURASHTRA            = 71,
 	// Cham. Since 1.20.1
-	CHAM = 72,
+	CHAM                  = 72,
 	// Ol Chiki. Since 1.20.1
-	OL_CHIKI = 73,
+	OL_CHIKI              = 73,
 	// Vai. Since 1.20.1
-	VAI = 74,
+	VAI                   = 74,
 	// Carian. Since 1.20.1
-	CARIAN = 75,
+	CARIAN                = 75,
 	// Lycian. Since 1.20.1
-	LYCIAN = 76,
+	LYCIAN                = 76,
 	// Lydian. Since 1.20.1
-	LYDIAN = 77,
+	LYDIAN                = 77,
 	// Batak. Since 1.32
-	BATAK = 78,
+	BATAK                 = 78,
 	// Brahmi. Since 1.32
-	BRAHMI = 79,
+	BRAHMI                = 79,
 	// Mandaic. Since 1.32
-	MANDAIC = 80,
+	MANDAIC               = 80,
 	// Chakma. Since: 1.32
-	CHAKMA = 81,
+	CHAKMA                = 81,
 	// Meroitic Cursive. Since: 1.32
-	MEROITIC_CURSIVE = 82,
+	MEROITIC_CURSIVE      = 82,
 	// Meroitic Hieroglyphs. Since: 1.32
-	MEROITIC_HIEROGLYPHS = 83,
+	MEROITIC_HIEROGLYPHS  = 83,
 	// Miao. Since: 1.32
-	MIAO = 84,
+	MIAO                  = 84,
 	// Sharada. Since: 1.32
-	SHARADA = 85,
+	SHARADA               = 85,
 	// Sora Sompeng. Since: 1.32
-	SORA_SOMPENG = 86,
+	SORA_SOMPENG          = 86,
 	// Takri. Since: 1.32
-	TAKRI = 87,
+	TAKRI                 = 87,
 	// Bassa. Since: 1.40
-	BASSA_VAH = 88,
+	BASSA_VAH             = 88,
 	// Caucasian Albanian. Since: 1.40
-	CAUCASIAN_ALBANIAN = 89,
+	CAUCASIAN_ALBANIAN    = 89,
 	// Duployan. Since: 1.40
-	DUPLOYAN = 90,
+	DUPLOYAN              = 90,
 	// Elbasan. Since: 1.40
-	ELBASAN = 91,
+	ELBASAN               = 91,
 	// Grantha. Since: 1.40
-	GRANTHA = 92,
+	GRANTHA               = 92,
 	// Kjohki. Since: 1.40
-	KHOJKI = 93,
+	KHOJKI                = 93,
 	// Khudawadi, Sindhi. Since: 1.40
-	KHUDAWADI = 94,
+	KHUDAWADI             = 94,
 	// Linear A. Since: 1.40
-	LINEAR_A = 95,
+	LINEAR_A              = 95,
 	// Mahajani. Since: 1.40
-	MAHAJANI = 96,
+	MAHAJANI              = 96,
 	// Manichaean. Since: 1.40
-	MANICHAEAN = 97,
+	MANICHAEAN            = 97,
 	// Mende Kikakui. Since: 1.40
-	MENDE_KIKAKUI = 98,
+	MENDE_KIKAKUI         = 98,
 	// Modi. Since: 1.40
-	MODI = 99,
+	MODI                  = 99,
 	// Mro. Since: 1.40
-	MRO = 100,
+	MRO                   = 100,
 	// Nabataean. Since: 1.40
-	NABATAEAN = 101,
+	NABATAEAN             = 101,
 	// Old North Arabian. Since: 1.40
-	OLD_NORTH_ARABIAN = 102,
+	OLD_NORTH_ARABIAN     = 102,
 	// Old Permic. Since: 1.40
-	OLD_PERMIC = 103,
+	OLD_PERMIC            = 103,
 	// Pahawh Hmong. Since: 1.40
-	PAHAWH_HMONG = 104,
+	PAHAWH_HMONG          = 104,
 	// Palmyrene. Since: 1.40
-	PALMYRENE = 105,
+	PALMYRENE             = 105,
 	// Pau Cin Hau. Since: 1.40
-	PAU_CIN_HAU = 106,
+	PAU_CIN_HAU           = 106,
 	// Psalter Pahlavi. Since: 1.40
-	PSALTER_PAHLAVI = 107,
+	PSALTER_PAHLAVI       = 107,
 	// Siddham. Since: 1.40
-	SIDDHAM = 108,
+	SIDDHAM               = 108,
 	// Tirhuta. Since: 1.40
-	TIRHUTA = 109,
+	TIRHUTA               = 109,
 	// Warang Citi. Since: 1.40
-	WARANG_CITI = 110,
+	WARANG_CITI           = 110,
 	// Ahom. Since: 1.40
-	AHOM = 111,
+	AHOM                  = 111,
 	// Anatolian Hieroglyphs. Since: 1.40
 	ANATOLIAN_HIEROGLYPHS = 112,
 	// Hatran. Since: 1.40
-	HATRAN = 113,
+	HATRAN                = 113,
 	// Multani. Since: 1.40
-	MULTANI = 114,
+	MULTANI               = 114,
 	// Old Hungarian. Since: 1.40
-	OLD_HUNGARIAN = 115,
+	OLD_HUNGARIAN         = 115,
 	// Signwriting. Since: 1.40
-	SIGNWRITING = 116,
+	SIGNWRITING           = 116,
 }
 
 // An enumeration specifying the width of the font relative to other designs
@@ -636,42 +636,42 @@ Stretch :: enum c.int {
 	// extra condensed width
 	EXTRA_CONDENSED = 1,
 	// condensed width
-	CONDENSED = 2,
+	CONDENSED       = 2,
 	// semi condensed width
-	SEMI_CONDENSED = 3,
+	SEMI_CONDENSED  = 3,
 	// the normal width
-	NORMAL = 4,
+	NORMAL          = 4,
 	// semi expanded width
-	SEMI_EXPANDED = 5,
+	SEMI_EXPANDED   = 5,
 	// expanded width
-	EXPANDED = 6,
+	EXPANDED        = 6,
 	// extra expanded width
-	EXTRA_EXPANDED = 7,
+	EXTRA_EXPANDED  = 7,
 	// ultra expanded width
-	ULTRA_EXPANDED = 8,
+	ULTRA_EXPANDED  = 8,
 }
 
 // An enumeration specifying the various slant styles possible for a font.
 Style :: enum c.int {
 	// the font is upright.
-	NORMAL = 0,
+	NORMAL  = 0,
 	// the font is slanted, but in a roman style.
 	OBLIQUE = 1,
 	// the font is slanted in an italic style.
-	ITALIC = 2,
+	ITALIC  = 2,
 }
 
 // `PangoTabAlign` specifies where the text appears relative to the tab stop
 // position.
 TabAlign :: enum c.int {
 	// the text appears to the right of the tab stop position
-	LEFT = 0,
+	LEFT    = 0,
 	// the text appears to the left of the tab stop position
 	//   until the available space is filled. Since: 1.50
-	RIGHT = 1,
+	RIGHT   = 1,
 	// the text is centered at the tab stop position
 	//   until the available space is filled. Since: 1.50
-	CENTER = 2,
+	CENTER  = 2,
 	// text before the first occurrence of the decimal point
 	//   character appears to the left of the tab stop position (until the available
 	//   space is filled), the rest to the right. Since: 1.50
@@ -681,11 +681,11 @@ TabAlign :: enum c.int {
 // An enumeration that affects how Pango treats characters during shaping.
 TextTransform :: enum c.int {
 	// Leave text unchanged
-	NONE = 0,
+	NONE       = 0,
 	// Display letters and numbers as lowercase
-	LOWERCASE = 1,
+	LOWERCASE  = 1,
 	// Display letters and numbers as uppercase
-	UPPERCASE = 2,
+	UPPERCASE  = 2,
 	// Display the first character of a word
 	//   in titlecase
 	CAPITALIZE = 3,
@@ -695,18 +695,18 @@ TextTransform :: enum c.int {
 // should be underlined, and if so, the type of underlining.
 Underline :: enum c.int {
 	// no underline should be drawn
-	NONE = 0,
+	NONE        = 0,
 	// a single underline should be drawn
-	SINGLE = 1,
+	SINGLE      = 1,
 	// a double underline should be drawn
-	DOUBLE = 2,
+	DOUBLE      = 2,
 	// a single underline should be drawn at a
 	//   position beneath the ink extents of the text being
 	//   underlined. This should be used only for underlining
 	//   single characters, such as for keyboard accelerators.
 	//   %PANGO_UNDERLINE_SINGLE should be used for extended
 	//   portions of text.
-	LOW = 3,
+	LOW         = 3,
 	// an underline indicating an error should
 	//   be drawn below. The exact style of rendering is up to the
 	//   `PangoRenderer` in use, but typical styles include wavy
@@ -715,7 +715,7 @@ Underline :: enum c.int {
 	//   as a possible mispelling; in some cases a contrasting color
 	//   may automatically be used. This type of underlining is
 	//   available since Pango 1.4.
-	ERROR = 4,
+	ERROR       = 4,
 	// Like @PANGO_UNDERLINE_SINGLE, but
 	//   drawn continuously across multiple runs. This type
 	//   of underlining is available since Pango 1.46.
@@ -727,33 +727,33 @@ Underline :: enum c.int {
 	// Like @PANGO_UNDERLINE_ERROR, but
 	//   drawn continuously across multiple runs. This type
 	//   of underlining is available since Pango 1.46.
-	ERROR_LINE = 7,
+	ERROR_LINE  = 7,
 }
 
 // An enumeration specifying capitalization variant of the font.
 Variant :: enum c.int {
 	// A normal font.
-	NORMAL = 0,
+	NORMAL          = 0,
 	// A font with the lower case characters
 	//   replaced by smaller variants of the capital characters.
-	SMALL_CAPS = 1,
+	SMALL_CAPS      = 1,
 	// A font with all characters
 	//   replaced by smaller variants of the capital characters. Since: 1.50
-	ALL_SMALL_CAPS = 2,
+	ALL_SMALL_CAPS  = 2,
 	// A font with the lower case characters
 	//   replaced by smaller variants of the capital characters.
 	//   Petite Caps can be even smaller than Small Caps. Since: 1.50
-	PETITE_CAPS = 3,
+	PETITE_CAPS     = 3,
 	// A font with all characters
 	//   replaced by smaller variants of the capital characters.
 	//   Petite Caps can be even smaller than Small Caps. Since: 1.50
 	ALL_PETITE_CAPS = 4,
 	// A font with the upper case characters
 	//   replaced by smaller variants of the capital letters. Since: 1.50
-	UNICASE = 5,
+	UNICASE         = 5,
 	// A font with capital letters that
 	//   are more suitable for all-uppercase titles. Since: 1.50
-	TITLE_CAPS = 6,
+	TITLE_CAPS      = 6,
 }
 
 // An enumeration specifying the weight (boldness) of a font.
@@ -762,27 +762,27 @@ Variant :: enum c.int {
 // This enumeration simply provides some common, predefined values.
 Weight :: enum c.int {
 	// the thin weight (= 100) Since: 1.24
-	THIN = 100,
+	THIN       = 100,
 	// the ultralight weight (= 200)
 	ULTRALIGHT = 200,
 	// the light weight (= 300)
-	LIGHT = 300,
+	LIGHT      = 300,
 	// the semilight weight (= 350) Since: 1.36.7
-	SEMILIGHT = 350,
+	SEMILIGHT  = 350,
 	// the book weight (= 380) Since: 1.24)
-	BOOK = 380,
+	BOOK       = 380,
 	// the default weight (= 400)
-	NORMAL = 400,
+	NORMAL     = 400,
 	// the medium weight (= 500) Since: 1.24
-	MEDIUM = 500,
+	MEDIUM     = 500,
 	// the semibold weight (= 600)
-	SEMIBOLD = 600,
+	SEMIBOLD   = 600,
 	// the bold weight (= 700)
-	BOLD = 700,
+	BOLD       = 700,
 	// the ultrabold weight (= 800)
-	ULTRABOLD = 800,
+	ULTRABOLD  = 800,
 	// the heavy weight (= 900)
-	HEAVY = 900,
+	HEAVY      = 900,
 	// the ultraheavy weight (= 1000) Since: 1.24
 	ULTRAHEAVY = 1000,
 }
@@ -796,41 +796,41 @@ Weight :: enum c.int {
 // segmentation algorithm.
 WrapMode :: enum c.int {
 	// wrap lines at word boundaries.
-	WORD = 0,
+	WORD      = 0,
 	// wrap lines at character boundaries.
-	CHAR = 1,
+	CHAR      = 1,
 	// wrap lines at word boundaries, but fall back to
 	//   character boundaries if there is not enough space for a full word.
 	WORD_CHAR = 2,
 	// do not wrap.
-	NONE = 3,
+	NONE      = 3,
 }
 
 // The bits in a `PangoFontMask` correspond to the set fields in a
 // `PangoFontDescription`.
 FontMask_Flag :: enum c.int {
 	// the font family is specified.
-	FAMILY = 0,
+	FAMILY     = 0,
 	// the font style is specified.
-	STYLE = 1,
+	STYLE      = 1,
 	// the font variant is specified.
-	VARIANT = 2,
+	VARIANT    = 2,
 	// the font weight is specified.
-	WEIGHT = 3,
+	WEIGHT     = 3,
 	// the font stretch is specified.
-	STRETCH = 4,
+	STRETCH    = 4,
 	// the font size is specified.
-	SIZE = 5,
+	SIZE       = 5,
 	// The font gravity is specified.
-	GRAVITY = 6,
+	GRAVITY    = 6,
 	// OpenType font variations are specified.
 	VARIATIONS = 7,
 	// OpenType font features are specified.
-	FEATURES = 8,
+	FEATURES   = 8,
 	// Font color is specified.
-	COLOR = 9,
+	COLOR      = 9,
 }
-FontMask :: bit_set[FontMask_Flag; c.uint]
+FontMask :: bit_set[FontMask_Flag;c.uint]
 
 // Flags that influence the behavior of [func@Pango.Layout.deserialize].
 //
@@ -840,7 +840,7 @@ LayoutDeserializeFlags_Flag :: enum c.int {
 	//   from the serialization to the `PangoContext`
 	CONTEXT = 0,
 }
-LayoutDeserializeFlags :: bit_set[LayoutDeserializeFlags_Flag; c.uint]
+LayoutDeserializeFlags :: bit_set[LayoutDeserializeFlags_Flag;c.uint]
 LayoutDeserializeFlags_DEFAULT :: LayoutDeserializeFlags{}
 
 // Flags that influence the behavior of [method@Pango.Layout.serialize].
@@ -850,9 +850,9 @@ LayoutSerializeFlags_Flag :: enum c.int {
 	// Include context information
 	CONTEXT = 0,
 	// Include information about the formatted output
-	OUTPUT = 1,
+	OUTPUT  = 1,
 }
-LayoutSerializeFlags :: bit_set[LayoutSerializeFlags_Flag; c.uint]
+LayoutSerializeFlags :: bit_set[LayoutSerializeFlags_Flag;c.uint]
 LayoutSerializeFlags_DEFAULT :: LayoutSerializeFlags{}
 
 // Flags influencing the shaping process.
@@ -863,21 +863,21 @@ ShapeFlags_Flag :: enum c.int {
 	//   This option should be set if the target renderer can't do subpixel positioning of glyphs
 	ROUND_POSITIONS = 0,
 }
-ShapeFlags :: bit_set[ShapeFlags_Flag; c.uint]
+ShapeFlags :: bit_set[ShapeFlags_Flag;c.uint]
 ShapeFlags_NONE :: ShapeFlags{}
 
 // These flags affect how Pango treats characters that are normally
 // not visible in the output.
 ShowFlags_Flag :: enum c.int {
 	// Render spaces, tabs and newlines visibly
-	SPACES = 0,
+	SPACES      = 0,
 	// Render line breaks visibly
 	LINE_BREAKS = 1,
 	// Render default-ignorable Unicode
 	//   characters visibly
-	IGNORABLES = 2,
+	IGNORABLES  = 2,
 }
-ShowFlags :: bit_set[ShowFlags_Flag; c.uint]
+ShowFlags :: bit_set[ShowFlags_Flag;c.uint]
 ShowFlags_NONE :: ShowFlags{}
 
 // Type of a function that can duplicate user data for an attribute.
@@ -1711,15 +1711,15 @@ foreign lib {
 	// If breaks are disabled, the range will be kept in a
 	// single run, as far as possible.
 	// return transfer: full, nullable: false
-	@(link_name="pango_attr_allow_breaks_new")
+	@(link_name = "pango_attr_allow_breaks_new")
 	attr_allow_breaks_new :: proc(allow_breaks: b32) -> ^Attribute ---
 	// Create a new background alpha attribute.
 	// return transfer: full, nullable: false
-	@(link_name="pango_attr_background_alpha_new")
+	@(link_name = "pango_attr_background_alpha_new")
 	attr_background_alpha_new :: proc(alpha: u16) -> ^Attribute ---
 	// Create a new background color attribute.
 	// return transfer: full, nullable: false
-	@(link_name="pango_attr_background_new")
+	@(link_name = "pango_attr_background_new")
 	attr_background_new :: proc(red: u16, green: u16, blue: u16) -> ^Attribute ---
 	// Create a new baseline displacement attribute.
 	//
@@ -1731,13 +1731,13 @@ foreign lib {
 	//   <img alt="Baseline Shift" src="baseline-shift-light.png">
 	// </picture>
 	// return transfer: full, nullable: false
-	@(link_name="pango_attr_baseline_shift_new")
+	@(link_name = "pango_attr_baseline_shift_new")
 	attr_baseline_shift_new :: proc(shift: c.int) -> ^Attribute ---
 	// Apply customization from attributes to the breaks in @attrs.
 	//
 	// The line breaks are assumed to have been produced
 	// by [func@Pango.default_break] and [func@Pango.tailor_break].
-	@(link_name="pango_attr_break")
+	@(link_name = "pango_attr_break")
 	attr_break :: proc(text: cstring, length: c.int, attr_list: ^AttrList, offset: c.int, attrs: [^]LogAttr, attrs_len: c.int) ---
 	// Create a new font fallback attribute.
 	//
@@ -1746,48 +1746,48 @@ foreign lib {
 	// No fallback will be done to other fonts on the system
 	// that might contain the characters in the text.
 	// return transfer: full, nullable: false
-	@(link_name="pango_attr_fallback_new")
+	@(link_name = "pango_attr_fallback_new")
 	attr_fallback_new :: proc(enable_fallback: b32) -> ^Attribute ---
 	// Create a new font family attribute.
 	// return transfer: full, nullable: false
-	@(link_name="pango_attr_family_new")
+	@(link_name = "pango_attr_family_new")
 	attr_family_new :: proc(family: cstring) -> ^Attribute ---
 	// Create a new font description attribute.
 	//
 	// This attribute allows setting family, style, weight, variant,
 	// stretch, and size simultaneously.
 	// return transfer: full, nullable: false
-	@(link_name="pango_attr_font_desc_new")
+	@(link_name = "pango_attr_font_desc_new")
 	attr_font_desc_new :: proc(desc: ^FontDescription) -> ^Attribute ---
 	// Create a new font features tag attribute.
 	//
 	// You can use this attribute to select OpenType font features like small-caps,
 	// alternative glyphs, ligatures, etc. for fonts that support them.
 	// return transfer: full, nullable: false
-	@(link_name="pango_attr_font_features_new")
+	@(link_name = "pango_attr_font_features_new")
 	attr_font_features_new :: proc(features: cstring) -> ^Attribute ---
 	// Create a new font scale attribute.
 	//
 	// The effect of this attribute is to change the font size of a run,
 	// relative to the size of preceding run.
 	// return transfer: full, nullable: false
-	@(link_name="pango_attr_font_scale_new")
+	@(link_name = "pango_attr_font_scale_new")
 	attr_font_scale_new :: proc(scale: FontScale) -> ^Attribute ---
 	// Create a new foreground alpha attribute.
 	// return transfer: full, nullable: false
-	@(link_name="pango_attr_foreground_alpha_new")
+	@(link_name = "pango_attr_foreground_alpha_new")
 	attr_foreground_alpha_new :: proc(alpha: u16) -> ^Attribute ---
 	// Create a new foreground color attribute.
 	// return transfer: full, nullable: false
-	@(link_name="pango_attr_foreground_new")
+	@(link_name = "pango_attr_foreground_new")
 	attr_foreground_new :: proc(red: u16, green: u16, blue: u16) -> ^Attribute ---
 	// Create a new gravity hint attribute.
 	// return transfer: full, nullable: false
-	@(link_name="pango_attr_gravity_hint_new")
+	@(link_name = "pango_attr_gravity_hint_new")
 	attr_gravity_hint_new :: proc(hint: GravityHint) -> ^Attribute ---
 	// Create a new gravity attribute.
 	// return transfer: full, nullable: false
-	@(link_name="pango_attr_gravity_new")
+	@(link_name = "pango_attr_gravity_new")
 	attr_gravity_new :: proc(gravity: Gravity) -> ^Attribute ---
 	// Create a new insert-hyphens attribute.
 	//
@@ -1795,15 +1795,15 @@ foreign lib {
 	// the middle of a word. This attribute can be used
 	// to suppress the hyphen.
 	// return transfer: full, nullable: false
-	@(link_name="pango_attr_insert_hyphens_new")
+	@(link_name = "pango_attr_insert_hyphens_new")
 	attr_insert_hyphens_new :: proc(insert_hyphens: b32) -> ^Attribute ---
 	// Create a new language tag attribute.
 	// return transfer: full, nullable: false
-	@(link_name="pango_attr_language_new")
+	@(link_name = "pango_attr_language_new")
 	attr_language_new :: proc(language: ^Language) -> ^Attribute ---
 	// Create a new letter-spacing attribute.
 	// return transfer: full, nullable: false
-	@(link_name="pango_attr_letter_spacing_new")
+	@(link_name = "pango_attr_letter_spacing_new")
 	attr_letter_spacing_new :: proc(letter_spacing: c.int) -> ^Attribute ---
 	// Modify the height of logical line extents by a factor.
 	//
@@ -1812,7 +1812,7 @@ foreign lib {
 	// [method@Pango.LayoutLine.get_pixel_extents] and
 	// [method@Pango.LayoutIter.get_line_extents].
 	// return transfer: full, nullable: false
-	@(link_name="pango_attr_line_height_new")
+	@(link_name = "pango_attr_line_height_new")
 	attr_line_height_new :: proc(factor: c.double) -> ^Attribute ---
 	// Override the height of logical line extents to be @height.
 	//
@@ -1821,43 +1821,43 @@ foreign lib {
 	// [method@Pango.LayoutLine.get_pixel_extents] and
 	// [method@Pango.LayoutIter.get_line_extents].
 	// return transfer: full, nullable: false
-	@(link_name="pango_attr_line_height_new_absolute")
+	@(link_name = "pango_attr_line_height_new_absolute")
 	attr_line_height_new_absolute :: proc(height: c.int) -> ^Attribute ---
 	// Deserializes a `PangoAttrList` from a string.
 	//
 	// This is the counterpart to [method@Pango.AttrList.to_string].
 	// See that functions for details about the format.
 	// return transfer: full, nullable: true
-	@(link_name="pango_attr_list_from_string")
+	@(link_name = "pango_attr_list_from_string")
 	attr_list_from_string :: proc(text: cstring) -> ^AttrList ---
 	// Create a new overline color attribute.
 	//
 	// This attribute modifies the color of overlines.
 	// If not set, overlines will use the foreground color.
 	// return transfer: full, nullable: false
-	@(link_name="pango_attr_overline_color_new")
+	@(link_name = "pango_attr_overline_color_new")
 	attr_overline_color_new :: proc(red: u16, green: u16, blue: u16) -> ^Attribute ---
 	// Create a new overline-style attribute.
 	// return transfer: full, nullable: false
-	@(link_name="pango_attr_overline_new")
+	@(link_name = "pango_attr_overline_new")
 	attr_overline_new :: proc(overline: Overline) -> ^Attribute ---
 	// Create a new baseline displacement attribute.
 	// return transfer: full, nullable: false
-	@(link_name="pango_attr_rise_new")
+	@(link_name = "pango_attr_rise_new")
 	attr_rise_new :: proc(rise: c.int) -> ^Attribute ---
 	// Create a new font size scale attribute.
 	//
 	// The base font for the affected text will have
 	// its size multiplied by @scale_factor.
 	// return transfer: full, nullable: false
-	@(link_name="pango_attr_scale_new")
+	@(link_name = "pango_attr_scale_new")
 	attr_scale_new :: proc(scale_factor: c.double) -> ^Attribute ---
 	// Marks the range of the attribute as a single sentence.
 	//
 	// Note that this may require adjustments to word and
 	// sentence classification around the range.
 	// return transfer: full, nullable: false
-	@(link_name="pango_attr_sentence_new")
+	@(link_name = "pango_attr_sentence_new")
 	attr_sentence_new :: proc() -> ^Attribute ---
 	// Create a new shape attribute.
 	//
@@ -1866,7 +1866,7 @@ foreign lib {
 	// This might be used, for instance, for embedding a picture
 	// or a widget inside a `PangoLayout`.
 	// return transfer: full, nullable: false
-	@(link_name="pango_attr_shape_new")
+	@(link_name = "pango_attr_shape_new")
 	attr_shape_new :: proc(ink_rect: ^Rectangle, logical_rect: ^Rectangle) -> ^Attribute ---
 	// Creates a new shape attribute.
 	//
@@ -1874,44 +1874,44 @@ foreign lib {
 	// is also provided; this pointer can be accessed when later
 	// rendering the glyph.
 	// return transfer: full, nullable: false
-	@(link_name="pango_attr_shape_new_with_data")
+	@(link_name = "pango_attr_shape_new_with_data")
 	attr_shape_new_with_data :: proc(ink_rect: ^Rectangle, logical_rect: ^Rectangle, data: rawptr, copy_func: AttrDataCopyFunc, destroy_func: glib.DestroyNotify) -> ^Attribute ---
 	// Create a new attribute that influences how invisible
 	// characters are rendered.
 	// return transfer: full, nullable: false
-	@(link_name="pango_attr_show_new")
+	@(link_name = "pango_attr_show_new")
 	attr_show_new :: proc(flags: ShowFlags) -> ^Attribute ---
 	// Create a new font-size attribute in fractional points.
 	// return transfer: full, nullable: false
-	@(link_name="pango_attr_size_new")
+	@(link_name = "pango_attr_size_new")
 	attr_size_new :: proc(size: c.int) -> ^Attribute ---
 	// Create a new font-size attribute in device units.
 	// return transfer: full, nullable: false
-	@(link_name="pango_attr_size_new_absolute")
+	@(link_name = "pango_attr_size_new_absolute")
 	attr_size_new_absolute :: proc(size: c.int) -> ^Attribute ---
 	// Create a new font stretch attribute.
 	// return transfer: full, nullable: false
-	@(link_name="pango_attr_stretch_new")
+	@(link_name = "pango_attr_stretch_new")
 	attr_stretch_new :: proc(stretch: Stretch) -> ^Attribute ---
 	// Create a new strikethrough color attribute.
 	//
 	// This attribute modifies the color of strikethrough lines.
 	// If not set, strikethrough lines will use the foreground color.
 	// return transfer: full, nullable: false
-	@(link_name="pango_attr_strikethrough_color_new")
+	@(link_name = "pango_attr_strikethrough_color_new")
 	attr_strikethrough_color_new :: proc(red: u16, green: u16, blue: u16) -> ^Attribute ---
 	// Create a new strike-through attribute.
 	// return transfer: full, nullable: false
-	@(link_name="pango_attr_strikethrough_new")
+	@(link_name = "pango_attr_strikethrough_new")
 	attr_strikethrough_new :: proc(strikethrough: b32) -> ^Attribute ---
 	// Create a new font slant style attribute.
 	// return transfer: full, nullable: false
-	@(link_name="pango_attr_style_new")
+	@(link_name = "pango_attr_style_new")
 	attr_style_new :: proc(style: Style) -> ^Attribute ---
 	// Create a new attribute that influences how characters
 	// are transformed during shaping.
 	// return transfer: full, nullable: false
-	@(link_name="pango_attr_text_transform_new")
+	@(link_name = "pango_attr_text_transform_new")
 	attr_text_transform_new :: proc(transform: TextTransform) -> ^Attribute ---
 	// Fetches the attribute type name.
 	//
@@ -1923,52 +1923,52 @@ foreign lib {
 	// g_intern_string() for what that means) that should
 	// not be modified or freed.
 	// return transfer: none, nullable: true
-	@(link_name="pango_attr_type_get_name")
+	@(link_name = "pango_attr_type_get_name")
 	attr_type_get_name :: proc(type_: AttrType) -> cstring ---
 	// Allocate a new attribute type ID.
 	//
 	// The attribute type name can be accessed later
 	// by using [func@Pango.AttrType.get_name].
-	@(link_name="pango_attr_type_register")
+	@(link_name = "pango_attr_type_register")
 	attr_type_register :: proc(name: cstring) -> AttrType ---
 	// Create a new underline color attribute.
 	//
 	// This attribute modifies the color of underlines.
 	// If not set, underlines will use the foreground color.
 	// return transfer: full, nullable: false
-	@(link_name="pango_attr_underline_color_new")
+	@(link_name = "pango_attr_underline_color_new")
 	attr_underline_color_new :: proc(red: u16, green: u16, blue: u16) -> ^Attribute ---
 	// Create a new underline-style attribute.
 	// return transfer: full, nullable: false
-	@(link_name="pango_attr_underline_new")
+	@(link_name = "pango_attr_underline_new")
 	attr_underline_new :: proc(underline: Underline) -> ^Attribute ---
 	// Create a new font variant attribute (normal or small caps).
 	// return transfer: full, nullable: false
-	@(link_name="pango_attr_variant_new")
+	@(link_name = "pango_attr_variant_new")
 	attr_variant_new :: proc(variant: Variant) -> ^Attribute ---
 	// Create a new font weight attribute.
 	// return transfer: full, nullable: false
-	@(link_name="pango_attr_weight_new")
+	@(link_name = "pango_attr_weight_new")
 	attr_weight_new :: proc(weight: Weight) -> ^Attribute ---
 	// Marks the range of the attribute as a single word.
 	//
 	// Note that this may require adjustments to word and
 	// sentence classification around the range.
 	// return transfer: full, nullable: false
-	@(link_name="pango_attr_word_new")
+	@(link_name = "pango_attr_word_new")
 	attr_word_new :: proc() -> ^Attribute ---
 	// Determines the bidirectional type of a character.
 	//
 	// The bidirectional type is specified in the Unicode Character Database.
 	//
 	// A simplified version of this function is available as [func@unichar_direction].
-	@(link_name="pango_bidi_type_for_unichar")
+	@(link_name = "pango_bidi_type_for_unichar")
 	bidi_type_for_unichar :: proc(ch: rune) -> BidiType ---
 	// Determines possible line, word, and character breaks
 	// for a string of Unicode text with a single analysis.
 	//
 	// For most purposes you may want to use [func@Pango.get_log_attrs].
-	@(link_name="pango_break")
+	@(link_name = "pango_break")
 	break_ :: proc(text: cstring, length: c.int, analysis: ^Analysis, attrs: [^]LogAttr, attrs_len: c.int) ---
 	// This is the default break algorithm.
 	//
@@ -1979,7 +1979,7 @@ foreign lib {
 	// See [func@Pango.tailor_break] for language-specific breaks.
 	//
 	// See [func@Pango.attr_break] for attribute-based customization.
-	@(link_name="pango_default_break")
+	@(link_name = "pango_default_break")
 	default_break :: proc(text: cstring, length: c.int, analysis: ^Analysis, attrs: [^]LogAttr, attrs_len: c.int) ---
 	// Converts extents from Pango units to device units.
 	//
@@ -1998,11 +1998,11 @@ foreign lib {
 	// @inclusive. If you want two touching-but-not-overlapping rectangles stay
 	// touching-but-not-overlapping after rounding to device units, pass them in
 	// as @nearest.
-	@(link_name="pango_extents_to_pixels")
+	@(link_name = "pango_extents_to_pixels")
 	extents_to_pixels :: proc(inclusive: ^Rectangle, nearest: ^Rectangle) ---
 	// Searches a string the first character that has a strong
 	// direction, according to the Unicode bidirectional algorithm.
-	@(link_name="pango_find_base_dir")
+	@(link_name = "pango_find_base_dir")
 	find_base_dir :: proc(text: cstring, length: c.int) -> Direction ---
 	// Locates a paragraph boundary in @text.
 	//
@@ -2018,7 +2018,7 @@ foreign lib {
 	// If no delimiters are found, both @paragraph_delimiter_index
 	// and @next_paragraph_start are filled with the length of @text
 	// (an index one off the end).
-	@(link_name="pango_find_paragraph_boundary")
+	@(link_name = "pango_find_paragraph_boundary")
 	find_paragraph_boundary :: proc(text: cstring, length: c.int, paragraph_delimiter_index: ^c.int, next_paragraph_start: ^c.int) ---
 	// Creates a new font description from a string representation.
 	//
@@ -2073,7 +2073,7 @@ foreign lib {
 	//
 	//     Cantarell Italic Light 15 @‍wght=200 #‍tnum=1
 	// return transfer: full, nullable: false
-	@(link_name="pango_font_description_from_string")
+	@(link_name = "pango_font_description_from_string")
 	font_description_from_string :: proc(str: cstring) -> ^FontDescription ---
 	// Computes a `PangoLogAttr` for each character in @text.
 	//
@@ -2084,16 +2084,16 @@ foreign lib {
 	// logical attributes can't be computed without context
 	// (for example you need to see spaces on either side of
 	// a word to know the word is a word).
-	@(link_name="pango_get_log_attrs")
+	@(link_name = "pango_get_log_attrs")
 	get_log_attrs :: proc(text: cstring, length: c.int, level: c.int, language: ^Language, attrs: [^]LogAttr, attrs_len: c.int) ---
 	// Returns the mirrored character of a Unicode character.
 	//
 	// Mirror characters are determined by the Unicode mirrored property.
-	@(link_name="pango_get_mirror_char")
+	@(link_name = "pango_get_mirror_char")
 	get_mirror_char :: proc(ch: rune, mirrored_ch: ^rune) -> b32 ---
 	// Finds the gravity that best matches the rotation component
 	// in a `PangoMatrix`.
-	@(link_name="pango_gravity_get_for_matrix")
+	@(link_name = "pango_gravity_get_for_matrix")
 	gravity_get_for_matrix :: proc(matrix_: ^Matrix) -> Gravity ---
 	// Returns the gravity to use in laying out a `PangoItem`.
 	//
@@ -2102,7 +2102,7 @@ foreign lib {
 	// If @base_gravity is %PANGO_GRAVITY_AUTO, it is first replaced with the
 	// preferred gravity of @script.  To get the preferred gravity of a script,
 	// pass %PANGO_GRAVITY_AUTO and %PANGO_GRAVITY_HINT_STRONG in.
-	@(link_name="pango_gravity_get_for_script")
+	@(link_name = "pango_gravity_get_for_script")
 	gravity_get_for_script :: proc(script: Script, base_gravity: Gravity, hint: GravityHint) -> Gravity ---
 	// Returns the gravity to use in laying out a single character
 	// or `PangoItem`.
@@ -2119,14 +2119,14 @@ foreign lib {
 	//
 	// If @base_gravity is %PANGO_GRAVITY_AUTO, it is first replaced with the
 	// preferred gravity of @script.
-	@(link_name="pango_gravity_get_for_script_and_width")
+	@(link_name = "pango_gravity_get_for_script_and_width")
 	gravity_get_for_script_and_width :: proc(script: Script, wide: b32, base_gravity: Gravity, hint: GravityHint) -> Gravity ---
 	// Converts a `PangoGravity` value to its natural rotation in radians.
 	//
 	// Note that [method@Pango.Matrix.rotate] takes angle in degrees, not radians.
 	// So, to call [method@Pango.Matrix,rotate] with the output of this function
 	// you should multiply it by (180. / G_PI).
-	@(link_name="pango_gravity_to_rotation")
+	@(link_name = "pango_gravity_to_rotation")
 	gravity_to_rotation :: proc(gravity: Gravity) -> c.double ---
 	// Checks if a character that should not be normally rendered.
 	//
@@ -2134,7 +2134,7 @@ foreign lib {
 	// as well as *bidi* formatting characters, and a few other ones.
 	//
 	// This is totally different from [func@GLib.unichar_iszerowidth] and is at best misnamed.
-	@(link_name="pango_is_zero_width")
+	@(link_name = "pango_is_zero_width")
 	is_zero_width :: proc(ch: rune) -> b32 ---
 	// Breaks a piece of text into segments with consistent directional
 	// level and font.
@@ -2149,7 +2149,7 @@ foreign lib {
 	// @start_index + @length. (i.e. if itemizing in a loop, just keep passing
 	// in the same @cached_iter).
 	// return transfer: full, nullable: false
-	@(link_name="pango_itemize")
+	@(link_name = "pango_itemize")
 	itemize :: proc(context_: ^Context, text: cstring, start_index: c.int, length: c.int, attrs: ^AttrList, cached_iter: ^AttrIterator) -> ^glib.List ---
 	// Like `pango_itemize()`, but with an explicitly specified base direction.
 	//
@@ -2157,7 +2157,7 @@ foreign lib {
 	// [func@itemize] gets the base direction from the `PangoContext`
 	// (see [method@Pango.Context.set_base_dir]).
 	// return transfer: full, nullable: false
-	@(link_name="pango_itemize_with_base_dir")
+	@(link_name = "pango_itemize_with_base_dir")
 	itemize_with_base_dir :: proc(context_: ^Context, base_dir: Direction, text: cstring, start_index: c.int, length: c.int, attrs: ^AttrList, cached_iter: ^AttrIterator) -> ^glib.List ---
 	// Convert a language tag to a `PangoLanguage`.
 	//
@@ -2172,7 +2172,7 @@ foreign lib {
 	// Use [func@Pango.Language.get_default] if you want to get the
 	// `PangoLanguage` for the current locale of the process.
 	// return transfer: none, nullable: true
-	@(link_name="pango_language_from_string")
+	@(link_name = "pango_language_from_string")
 	language_from_string :: proc(language: cstring) -> ^Language ---
 	// Returns the `PangoLanguage` for the current locale of the process.
 	//
@@ -2205,7 +2205,7 @@ foreign lib {
 	// Also note that this function will not do the right thing if you
 	// use per-thread locales with uselocale(). In that case, you should
 	// just call pango_language_from_string() yourself.
-	@(link_name="pango_language_get_default")
+	@(link_name = "pango_language_get_default")
 	language_get_default :: proc() -> ^Language ---
 	// Returns the list of languages that the user prefers.
 	//
@@ -2219,9 +2219,9 @@ foreign lib {
 	// you should first try the default language, followed by the
 	// languages returned by this function.
 	// return transfer: none, nullable: true
-	@(link_name="pango_language_get_preferred")
+	@(link_name = "pango_language_get_preferred")
 	language_get_preferred :: proc() -> [^]^Language ---
-	@(link_name="pango_layout_deserialize_error_quark")
+	@(link_name = "pango_layout_deserialize_error_quark")
 	layout_deserialize_error_quark :: proc() -> glib.Quark ---
 	// Return the bidirectional embedding levels of the input paragraph.
 	//
@@ -2231,7 +2231,7 @@ foreign lib {
 	// If the input base direction is a weak direction, the direction of the
 	// characters in the text will determine the final resolved direction.
 	// return transfer: full, nullable: false
-	@(link_name="pango_log2vis_get_embedding_levels")
+	@(link_name = "pango_log2vis_get_embedding_levels")
 	log2vis_get_embedding_levels :: proc(text: cstring, length: c.int, pbase_dir: ^Direction) -> [^]u8 ---
 	// Finishes parsing markup.
 	//
@@ -2239,7 +2239,7 @@ foreign lib {
 	// use this function to get the list of attributes and text out of the
 	// markup. This function will not free @context, use [method@GLib.MarkupParseContext.free]
 	// to do so.
-	@(link_name="pango_markup_parser_finish")
+	@(link_name = "pango_markup_parser_finish")
 	markup_parser_finish :: proc(context_: ^glib.MarkupParseContext, attr_list: ^^AttrList, text: ^cstring, accel_char: ^rune, error_: ^^glib.Error) -> b32 ---
 	// Incrementally parses marked-up text to create a plain-text string
 	// and an attribute list.
@@ -2263,7 +2263,7 @@ foreign lib {
 	// This function is designed for applications that read Pango markup
 	// from streams. To simply parse a string containing Pango markup,
 	// the [func@Pango.parse_markup] API is recommended instead.
-	@(link_name="pango_markup_parser_new")
+	@(link_name = "pango_markup_parser_new")
 	markup_parser_new :: proc(accel_marker: rune) -> ^glib.MarkupParseContext ---
 	// Parses an enum type and stores the result in @value.
 	//
@@ -2275,7 +2275,7 @@ foreign lib {
 	//
 	// If failed and @possible_values is not %NULL, returned string should
 	// be freed using g_free().
-	@(link_name="pango_parse_enum")
+	@(link_name = "pango_parse_enum")
 	parse_enum :: proc(type_: c.size_t, str: cstring, value: ^c.int, warn: b32, possible_values: ^cstring) -> b32 ---
 	// Parses marked-up text to create a plain-text string and an attribute list.
 	//
@@ -2294,7 +2294,7 @@ foreign lib {
 	//
 	// If any error happens, none of the output arguments are touched except
 	// for @error.
-	@(link_name="pango_parse_markup")
+	@(link_name = "pango_parse_markup")
 	parse_markup :: proc(markup_text: cstring, length: c.int, accel_marker: rune, attr_list: ^^AttrList, text: ^cstring, accel_char: ^rune, error_: ^^glib.Error) -> b32 ---
 	// Parses a font stretch.
 	//
@@ -2303,28 +2303,28 @@ foreign lib {
 	// "semi_condensed", "normal", "semi_expanded", "expanded",
 	// "extra_expanded" and "ultra_expanded". Case variations are
 	// ignored and the '_' characters may be omitted.
-	@(link_name="pango_parse_stretch")
+	@(link_name = "pango_parse_stretch")
 	parse_stretch :: proc(str: cstring, stretch: ^Stretch, warn: b32) -> b32 ---
 	// Parses a font style.
 	//
 	// The allowed values are "normal", "italic" and "oblique", case
 	// variations being
 	// ignored.
-	@(link_name="pango_parse_style")
+	@(link_name = "pango_parse_style")
 	parse_style :: proc(str: cstring, style: ^Style, warn: b32) -> b32 ---
 	// Parses a font variant.
 	//
 	// The allowed values are "normal", "small-caps", "all-small-caps",
 	// "petite-caps", "all-petite-caps", "unicase" and "title-caps",
 	// case variations being ignored.
-	@(link_name="pango_parse_variant")
+	@(link_name = "pango_parse_variant")
 	parse_variant :: proc(str: cstring, variant: ^Variant, warn: b32) -> b32 ---
 	// Parses a font weight.
 	//
 	// The allowed values are "heavy",
 	// "ultrabold", "bold", "normal", "light", "ultraleight"
 	// and integers. Case variations are ignored.
-	@(link_name="pango_parse_weight")
+	@(link_name = "pango_parse_weight")
 	parse_weight :: proc(str: cstring, weight: ^Weight, warn: b32) -> b32 ---
 	// Quantizes the thickness and position of a line to whole device pixels.
 	//
@@ -2334,7 +2334,7 @@ foreign lib {
 	// Care is taken to make sure @thickness is at least one pixel when this
 	// function returns, but returned @position may become zero as a result
 	// of rounding.
-	@(link_name="pango_quantize_line_geometry")
+	@(link_name = "pango_quantize_line_geometry")
 	quantize_line_geometry :: proc(thickness: ^c.int, position: ^c.int) ---
 	// Reads an entire line from a file into a buffer.
 	//
@@ -2344,7 +2344,7 @@ foreign lib {
 	// '\' proceeding a line delimiter combines adjacent lines. A '\' proceeding
 	// any other character is ignored and written into the output buffer
 	// unmodified.
-	@(link_name="pango_read_line")
+	@(link_name = "pango_read_line")
 	read_line :: proc(stream: ^rawptr, str: ^glib.String) -> c.int ---
 	// Reorder items from logical order to visual order.
 	//
@@ -2355,25 +2355,25 @@ foreign lib {
 	//  It is not a particularly convenient interface, and the code
 	//  is duplicated elsewhere in Pango for that reason.)
 	// return transfer: full, nullable: false
-	@(link_name="pango_reorder_items")
+	@(link_name = "pango_reorder_items")
 	reorder_items :: proc(items: ^glib.List) -> ^glib.List ---
 	// Scans an integer.
 	//
 	// Leading white space is skipped.
-	@(link_name="pango_scan_int")
+	@(link_name = "pango_scan_int")
 	scan_int :: proc(pos: ^cstring, out: ^c.int) -> b32 ---
 	// Scans a string into a `GString` buffer.
 	//
 	// The string may either be a sequence of non-white-space characters,
 	// or a quoted string with '"'. Instead a quoted string, '\"' represents
 	// a literal quote. Leading white space outside of quotes is skipped.
-	@(link_name="pango_scan_string")
+	@(link_name = "pango_scan_string")
 	scan_string :: proc(pos: ^cstring, out: ^glib.String) -> b32 ---
 	// Scans a word into a `GString` buffer.
 	//
 	// A word consists of [A-Za-z_] followed by zero or more
 	// [A-Za-z_0-9]. Leading white space is skipped.
-	@(link_name="pango_scan_word")
+	@(link_name = "pango_scan_word")
 	scan_word :: proc(pos: ^cstring, out: ^glib.String) -> b32 ---
 	// Looks up the script for a particular character.
 	//
@@ -2387,7 +2387,7 @@ foreign lib {
 	// as `PangoScript`, as of Pango 1.18, this function simply returns
 	// the return value of [func@GLib.unichar_get_script]. Callers must be
 	// prepared to handle unknown values.
-	@(link_name="pango_script_for_unichar")
+	@(link_name = "pango_script_for_unichar")
 	script_for_unichar :: proc(ch: rune) -> Script ---
 	// Finds a language tag that is reasonably representative of @script.
 	//
@@ -2419,7 +2419,7 @@ foreign lib {
 	// choose a default language for %PANGO_SCRIPT_HAN when setting
 	// context language is not feasible.
 	// return transfer: full, nullable: true
-	@(link_name="pango_script_get_sample_language")
+	@(link_name = "pango_script_get_sample_language")
 	script_get_sample_language :: proc(script: Script) -> ^Language ---
 	// Convert the characters in @text into glyphs.
 	//
@@ -2439,7 +2439,7 @@ foreign lib {
 	// [func@Pango.itemize] have indices that are relative to the entire paragraph,
 	// so you need to subtract the item offset from their indices before
 	// calling [func@Pango.shape].
-	@(link_name="pango_shape")
+	@(link_name = "pango_shape")
 	shape :: proc(text: cstring, length: c.int, analysis: ^Analysis, glyphs: ^GlyphString) ---
 	// Convert the characters in @text into glyphs.
 	//
@@ -2462,7 +2462,7 @@ foreign lib {
 	// so you do not pass the full paragraph text as @paragraph_text, you need
 	// to subtract the item offset from their indices before calling
 	// [func@Pango.shape_full].
-	@(link_name="pango_shape_full")
+	@(link_name = "pango_shape_full")
 	shape_full :: proc(item_text: cstring, item_length: c.int, paragraph_text: cstring, paragraph_length: c.int, analysis: ^Analysis, glyphs: ^GlyphString) ---
 	// Convert the characters in @item into glyphs.
 	//
@@ -2477,7 +2477,7 @@ foreign lib {
 	// so you do not pass the full paragraph text as @paragraph_text, you need
 	// to subtract the item offset from their indices before calling
 	// [func@Pango.shape_with_flags].
-	@(link_name="pango_shape_item")
+	@(link_name = "pango_shape_item")
 	shape_item :: proc(item: ^Item, paragraph_text: cstring, paragraph_length: c.int, log_attrs: ^LogAttr, glyphs: ^GlyphString, flags: ShapeFlags) ---
 	// Convert the characters in @text into glyphs.
 	//
@@ -2497,22 +2497,22 @@ foreign lib {
 	// so you do not pass the full paragraph text as @paragraph_text, you need
 	// to subtract the item offset from their indices before calling
 	// [func@Pango.shape_with_flags].
-	@(link_name="pango_shape_with_flags")
+	@(link_name = "pango_shape_with_flags")
 	shape_with_flags :: proc(item_text: cstring, item_length: c.int, paragraph_text: cstring, paragraph_length: c.int, analysis: ^Analysis, glyphs: ^GlyphString, flags: ShapeFlags) ---
 	// Skips 0 or more characters of white space.
-	@(link_name="pango_skip_space")
+	@(link_name = "pango_skip_space")
 	skip_space :: proc(pos: ^cstring) -> b32 ---
 	// Splits a %G_SEARCHPATH_SEPARATOR-separated list of files, stripping
 	// white space and substituting ~/ with $HOME/.
 	// return transfer: full, nullable: false
-	@(link_name="pango_split_file_list")
+	@(link_name = "pango_split_file_list")
 	split_file_list :: proc(str: cstring) -> [^]cstring ---
 	// Deserializes a `PangoTabArray` from a string.
 	//
 	// This is the counterpart to [method@Pango.TabArray.to_string].
 	// See that functions for details about the format.
 	// return transfer: full, nullable: true
-	@(link_name="pango_tab_array_from_string")
+	@(link_name = "pango_tab_array_from_string")
 	tab_array_from_string :: proc(text: cstring) -> ^TabArray ---
 	// Apply language-specific tailoring to the breaks in @attrs.
 	//
@@ -2523,11 +2523,11 @@ foreign lib {
 	//
 	// Note that it is better to pass -1 for @offset and use [func@Pango.attr_break]
 	// to apply attributes to the whole paragraph.
-	@(link_name="pango_tailor_break")
+	@(link_name = "pango_tailor_break")
 	tailor_break :: proc(text: cstring, length: c.int, analysis: ^Analysis, offset: c.int, attrs: [^]LogAttr, attrs_len: c.int) ---
 	// Trims leading and trailing whitespace from a string.
 	// return transfer: full, nullable: false
-	@(link_name="pango_trim_string")
+	@(link_name = "pango_trim_string")
 	trim_string :: proc(str: cstring) -> cstring ---
 	// Determines the inherent direction of a character.
 	//
@@ -2538,25 +2538,25 @@ foreign lib {
 	// letters, right-to-left letters, and everything else. If full Unicode
 	// bidirectional type of a character is needed, [func@Pango.BidiType.for_unichar]
 	// can be used instead.
-	@(link_name="pango_unichar_direction")
+	@(link_name = "pango_unichar_direction")
 	unichar_direction :: proc(ch: rune) -> Direction ---
 	// Converts a floating-point number to Pango units.
 	//
 	// The conversion is done by multiplying @d by %PANGO_SCALE and
 	// rounding the result to nearest integer.
-	@(link_name="pango_units_from_double")
+	@(link_name = "pango_units_from_double")
 	units_from_double :: proc(d: c.double) -> c.int ---
 	// Converts a number in Pango units to floating-point.
 	//
 	// The conversion is done by dividing @i by %PANGO_SCALE.
-	@(link_name="pango_units_to_double")
+	@(link_name = "pango_units_to_double")
 	units_to_double :: proc(i: c.int) -> c.double ---
 	// Returns the encoded version of Pango available at run-time.
 	//
 	// This is similar to the macro %PANGO_VERSION except that the macro
 	// returns the encoded version available at compile-time. A version
 	// number can be encoded into an integer using PANGO_VERSION_ENCODE().
-	@(link_name="pango_version")
+	@(link_name = "pango_version")
 	version :: proc() -> c.int ---
 	// Checks that the Pango library in use is compatible with the
 	// given version.
@@ -2576,17 +2576,17 @@ foreign lib {
 	//
 	// For compile-time version checking use PANGO_VERSION_CHECK().
 	// return transfer: none, nullable: true
-	@(link_name="pango_version_check")
+	@(link_name = "pango_version_check")
 	version_check :: proc(required_major: c.int, required_minor: c.int, required_micro: c.int) -> cstring ---
 	// Returns the version of Pango available at run-time.
 	//
 	// This is similar to the macro %PANGO_VERSION_STRING except that the
 	// macro returns the version available at compile-time.
-	@(link_name="pango_version_string")
+	@(link_name = "pango_version_string")
 	version_string :: proc() -> cstring ---
-	@(link_name="pango_alignment_get_type")
+	@(link_name = "pango_alignment_get_type")
 	alignment_get_type :: proc() -> c.size_t ---
-	@(link_name="pango_attr_type_get_type")
+	@(link_name = "pango_attr_type_get_type")
 	attr_type_get_type :: proc() -> c.size_t ---
 	// Fetches the attribute type name.
 	//
@@ -2598,40 +2598,40 @@ foreign lib {
 	// g_intern_string() for what that means) that should
 	// not be modified or freed.
 	// return transfer: none, nullable: true
-	@(link_name="pango_attr_type_get_name")
+	@(link_name = "pango_attr_type_get_name")
 	pango_attr_type_get_name :: proc(type_: AttrType) -> cstring ---
 	// Allocate a new attribute type ID.
 	//
 	// The attribute type name can be accessed later
 	// by using [func@Pango.AttrType.get_name].
-	@(link_name="pango_attr_type_register")
+	@(link_name = "pango_attr_type_register")
 	pango_attr_type_register :: proc(name: cstring) -> AttrType ---
-	@(link_name="pango_baseline_shift_get_type")
+	@(link_name = "pango_baseline_shift_get_type")
 	baseline_shift_get_type :: proc() -> c.size_t ---
-	@(link_name="pango_bidi_type_get_type")
+	@(link_name = "pango_bidi_type_get_type")
 	bidi_type_get_type :: proc() -> c.size_t ---
 	// Determines the bidirectional type of a character.
 	//
 	// The bidirectional type is specified in the Unicode Character Database.
 	//
 	// A simplified version of this function is available as [func@unichar_direction].
-	@(link_name="pango_bidi_type_for_unichar")
+	@(link_name = "pango_bidi_type_for_unichar")
 	pango_bidi_type_for_unichar :: proc(ch: rune) -> BidiType ---
-	@(link_name="pango_coverage_level_get_type")
+	@(link_name = "pango_coverage_level_get_type")
 	coverage_level_get_type :: proc() -> c.size_t ---
-	@(link_name="pango_direction_get_type")
+	@(link_name = "pango_direction_get_type")
 	direction_get_type :: proc() -> c.size_t ---
-	@(link_name="pango_ellipsize_mode_get_type")
+	@(link_name = "pango_ellipsize_mode_get_type")
 	ellipsize_mode_get_type :: proc() -> c.size_t ---
-	@(link_name="pango_font_color_get_type")
+	@(link_name = "pango_font_color_get_type")
 	font_color_get_type :: proc() -> c.size_t ---
-	@(link_name="pango_font_scale_get_type")
+	@(link_name = "pango_font_scale_get_type")
 	font_scale_get_type :: proc() -> c.size_t ---
-	@(link_name="pango_gravity_get_type")
+	@(link_name = "pango_gravity_get_type")
 	gravity_get_type :: proc() -> c.size_t ---
 	// Finds the gravity that best matches the rotation component
 	// in a `PangoMatrix`.
-	@(link_name="pango_gravity_get_for_matrix")
+	@(link_name = "pango_gravity_get_for_matrix")
 	pango_gravity_get_for_matrix :: proc(matrix_: ^Matrix) -> Gravity ---
 	// Returns the gravity to use in laying out a `PangoItem`.
 	//
@@ -2640,7 +2640,7 @@ foreign lib {
 	// If @base_gravity is %PANGO_GRAVITY_AUTO, it is first replaced with the
 	// preferred gravity of @script.  To get the preferred gravity of a script,
 	// pass %PANGO_GRAVITY_AUTO and %PANGO_GRAVITY_HINT_STRONG in.
-	@(link_name="pango_gravity_get_for_script")
+	@(link_name = "pango_gravity_get_for_script")
 	pango_gravity_get_for_script :: proc(script: Script, base_gravity: Gravity, hint: GravityHint) -> Gravity ---
 	// Returns the gravity to use in laying out a single character
 	// or `PangoItem`.
@@ -2657,26 +2657,26 @@ foreign lib {
 	//
 	// If @base_gravity is %PANGO_GRAVITY_AUTO, it is first replaced with the
 	// preferred gravity of @script.
-	@(link_name="pango_gravity_get_for_script_and_width")
+	@(link_name = "pango_gravity_get_for_script_and_width")
 	pango_gravity_get_for_script_and_width :: proc(script: Script, wide: b32, base_gravity: Gravity, hint: GravityHint) -> Gravity ---
 	// Converts a `PangoGravity` value to its natural rotation in radians.
 	//
 	// Note that [method@Pango.Matrix.rotate] takes angle in degrees, not radians.
 	// So, to call [method@Pango.Matrix,rotate] with the output of this function
 	// you should multiply it by (180. / G_PI).
-	@(link_name="pango_gravity_to_rotation")
+	@(link_name = "pango_gravity_to_rotation")
 	pango_gravity_to_rotation :: proc(gravity: Gravity) -> c.double ---
-	@(link_name="pango_gravity_hint_get_type")
+	@(link_name = "pango_gravity_hint_get_type")
 	gravity_hint_get_type :: proc() -> c.size_t ---
-	@(link_name="pango_layout_deserialize_error_get_type")
+	@(link_name = "pango_layout_deserialize_error_get_type")
 	layout_deserialize_error_get_type :: proc() -> c.size_t ---
-	@(link_name="pango_layout_deserialize_error_quark")
+	@(link_name = "pango_layout_deserialize_error_quark")
 	pango_layout_deserialize_error_quark :: proc() -> glib.Quark ---
-	@(link_name="pango_overline_get_type")
+	@(link_name = "pango_overline_get_type")
 	overline_get_type :: proc() -> c.size_t ---
-	@(link_name="pango_render_part_get_type")
+	@(link_name = "pango_render_part_get_type")
 	render_part_get_type :: proc() -> c.size_t ---
-	@(link_name="pango_script_get_type")
+	@(link_name = "pango_script_get_type")
 	script_get_type :: proc() -> c.size_t ---
 	// Looks up the script for a particular character.
 	//
@@ -2690,7 +2690,7 @@ foreign lib {
 	// as `PangoScript`, as of Pango 1.18, this function simply returns
 	// the return value of [func@GLib.unichar_get_script]. Callers must be
 	// prepared to handle unknown values.
-	@(link_name="pango_script_for_unichar")
+	@(link_name = "pango_script_for_unichar")
 	pango_script_for_unichar :: proc(ch: rune) -> Script ---
 	// Finds a language tag that is reasonably representative of @script.
 	//
@@ -2722,56 +2722,56 @@ foreign lib {
 	// choose a default language for %PANGO_SCRIPT_HAN when setting
 	// context language is not feasible.
 	// return transfer: full, nullable: true
-	@(link_name="pango_script_get_sample_language")
+	@(link_name = "pango_script_get_sample_language")
 	pango_script_get_sample_language :: proc(script: Script) -> ^Language ---
-	@(link_name="pango_stretch_get_type")
+	@(link_name = "pango_stretch_get_type")
 	stretch_get_type :: proc() -> c.size_t ---
-	@(link_name="pango_style_get_type")
+	@(link_name = "pango_style_get_type")
 	style_get_type :: proc() -> c.size_t ---
-	@(link_name="pango_tab_align_get_type")
+	@(link_name = "pango_tab_align_get_type")
 	tab_align_get_type :: proc() -> c.size_t ---
-	@(link_name="pango_text_transform_get_type")
+	@(link_name = "pango_text_transform_get_type")
 	text_transform_get_type :: proc() -> c.size_t ---
-	@(link_name="pango_underline_get_type")
+	@(link_name = "pango_underline_get_type")
 	underline_get_type :: proc() -> c.size_t ---
-	@(link_name="pango_variant_get_type")
+	@(link_name = "pango_variant_get_type")
 	variant_get_type :: proc() -> c.size_t ---
-	@(link_name="pango_weight_get_type")
+	@(link_name = "pango_weight_get_type")
 	weight_get_type :: proc() -> c.size_t ---
-	@(link_name="pango_wrap_mode_get_type")
+	@(link_name = "pango_wrap_mode_get_type")
 	wrap_mode_get_type :: proc() -> c.size_t ---
-	@(link_name="pango_font_mask_get_type")
+	@(link_name = "pango_font_mask_get_type")
 	font_mask_get_type :: proc() -> c.size_t ---
-	@(link_name="pango_layout_deserialize_flags_get_type")
+	@(link_name = "pango_layout_deserialize_flags_get_type")
 	layout_deserialize_flags_get_type :: proc() -> c.size_t ---
-	@(link_name="pango_layout_serialize_flags_get_type")
+	@(link_name = "pango_layout_serialize_flags_get_type")
 	layout_serialize_flags_get_type :: proc() -> c.size_t ---
-	@(link_name="pango_shape_flags_get_type")
+	@(link_name = "pango_shape_flags_get_type")
 	shape_flags_get_type :: proc() -> c.size_t ---
-	@(link_name="pango_show_flags_get_type")
+	@(link_name = "pango_show_flags_get_type")
 	show_flags_get_type :: proc() -> c.size_t ---
 	// Create a new font description attribute.
 	//
 	// This attribute allows setting family, style, weight, variant,
 	// stretch, and size simultaneously.
 	// return transfer: full, nullable: false
-	@(link_name="pango_attr_font_desc_new")
+	@(link_name = "pango_attr_font_desc_new")
 	pango_attr_font_desc_new :: proc(desc: ^FontDescription) -> ^Attribute ---
 	// Create a new font features tag attribute.
 	//
 	// You can use this attribute to select OpenType font features like small-caps,
 	// alternative glyphs, ligatures, etc. for fonts that support them.
 	// return transfer: full, nullable: false
-	@(link_name="pango_attr_font_features_new")
+	@(link_name = "pango_attr_font_features_new")
 	pango_attr_font_features_new :: proc(features: cstring) -> ^Attribute ---
-	@(link_name="pango_attr_iterator_get_type")
+	@(link_name = "pango_attr_iterator_get_type")
 	attr_iterator_get_type :: proc() -> c.size_t ---
 	// Copy a `PangoAttrIterator`.
 	// return transfer: full, nullable: false
-	@(link_name="pango_attr_iterator_copy")
+	@(link_name = "pango_attr_iterator_copy")
 	attr_iterator_copy :: proc(iterator: ^AttrIterator) -> ^AttrIterator ---
 	// Destroy a `PangoAttrIterator` and free all associated memory.
-	@(link_name="pango_attr_iterator_destroy")
+	@(link_name = "pango_attr_iterator_destroy")
 	attr_iterator_destroy :: proc(iterator: ^AttrIterator) ---
 	// Find the current attribute of a particular type
 	// at the iterator location.
@@ -2780,19 +2780,19 @@ foreign lib {
 	// the attribute whose range starts closest to the
 	// current location is used.
 	// return transfer: none, nullable: true
-	@(link_name="pango_attr_iterator_get")
+	@(link_name = "pango_attr_iterator_get")
 	attr_iterator_get :: proc(iterator: ^AttrIterator, type_: AttrType) -> ^Attribute ---
 	// Gets a list of all attributes at the current position of the
 	// iterator.
 	// return transfer: full, nullable: false
-	@(link_name="pango_attr_iterator_get_attrs")
+	@(link_name = "pango_attr_iterator_get_attrs")
 	attr_iterator_get_attrs :: proc(iterator: ^AttrIterator) -> ^glib.SList ---
 	// Get the font and other attributes at the current
 	// iterator position.
-	@(link_name="pango_attr_iterator_get_font")
+	@(link_name = "pango_attr_iterator_get_font")
 	attr_iterator_get_font :: proc(iterator: ^AttrIterator, desc: ^FontDescription, language: ^^Language, extra_attrs: ^^glib.SList) ---
 	// Advance the iterator until the next change of style.
-	@(link_name="pango_attr_iterator_next")
+	@(link_name = "pango_attr_iterator_next")
 	attr_iterator_next :: proc(iterator: ^AttrIterator) -> b32 ---
 	// Get the range of the current segment.
 	//
@@ -2800,18 +2800,18 @@ foreign lib {
 	// like the values in `PangoAttribute`. To deal with this API
 	// oversight, stored return values that wouldn't fit into
 	// a signed integer are clamped to %G_MAXINT.
-	@(link_name="pango_attr_iterator_range")
+	@(link_name = "pango_attr_iterator_range")
 	attr_iterator_range :: proc(iterator: ^AttrIterator, start: ^c.int, end: ^c.int) ---
 	// Create a new language tag attribute.
 	// return transfer: full, nullable: false
-	@(link_name="pango_attr_language_new")
+	@(link_name = "pango_attr_language_new")
 	pango_attr_language_new :: proc(language: ^Language) -> ^Attribute ---
-	@(link_name="pango_attr_list_get_type")
+	@(link_name = "pango_attr_list_get_type")
 	attr_list_get_type :: proc() -> c.size_t ---
 	// Create a new empty attribute list with a reference
 	// count of one.
 	// return transfer: full, nullable: false
-	@(link_name="pango_attr_list_new")
+	@(link_name = "pango_attr_list_new")
 	attr_list_new :: proc() -> ^AttrList ---
 	// Insert the given attribute into the `PangoAttrList`.
 	//
@@ -2825,11 +2825,11 @@ foreign lib {
 	// [method@Pango.AttrList.insert] is not suitable for
 	// continually changing a set of attributes since it
 	// never removes or combines existing attributes.
-	@(link_name="pango_attr_list_change")
+	@(link_name = "pango_attr_list_change")
 	attr_list_change :: proc(list: ^AttrList, attr: ^Attribute) ---
 	// Copy @list and return an identical new list.
 	// return transfer: full, nullable: true
-	@(link_name="pango_attr_list_copy")
+	@(link_name = "pango_attr_list_copy")
 	attr_list_copy :: proc(list: ^AttrList) -> ^AttrList ---
 	// Checks whether @list and @other_list contain the same
 	// attributes and whether those attributes apply to the
@@ -2837,40 +2837,40 @@ foreign lib {
 	//
 	// Beware that this will return wrong values if any list
 	// contains duplicates.
-	@(link_name="pango_attr_list_equal")
+	@(link_name = "pango_attr_list_equal")
 	attr_list_equal :: proc(list: ^AttrList, other_list: ^AttrList) -> b32 ---
 	// Given a `PangoAttrList` and callback function, removes
 	// any elements of @list for which @func returns %TRUE and
 	// inserts them into a new list.
 	// return transfer: full, nullable: true
-	@(link_name="pango_attr_list_filter")
+	@(link_name = "pango_attr_list_filter")
 	attr_list_filter :: proc(list: ^AttrList, func: AttrFilterFunc, data: rawptr) -> ^AttrList ---
 	// Gets a list of all attributes in @list.
 	// return transfer: full, nullable: false
-	@(link_name="pango_attr_list_get_attributes")
+	@(link_name = "pango_attr_list_get_attributes")
 	attr_list_get_attributes :: proc(list: ^AttrList) -> ^glib.SList ---
 	// Create a iterator initialized to the beginning of the list.
 	//
 	// @list must not be modified until this iterator is freed.
 	// return transfer: full, nullable: false
-	@(link_name="pango_attr_list_get_iterator")
+	@(link_name = "pango_attr_list_get_iterator")
 	attr_list_get_iterator :: proc(list: ^AttrList) -> ^AttrIterator ---
 	// Insert the given attribute into the `PangoAttrList`.
 	//
 	// It will be inserted after all other attributes with a
 	// matching @start_index.
-	@(link_name="pango_attr_list_insert")
+	@(link_name = "pango_attr_list_insert")
 	attr_list_insert :: proc(list: ^AttrList, attr: ^Attribute) ---
 	// Insert the given attribute into the `PangoAttrList`.
 	//
 	// It will be inserted before all other attributes with a
 	// matching @start_index.
-	@(link_name="pango_attr_list_insert_before")
+	@(link_name = "pango_attr_list_insert_before")
 	attr_list_insert_before :: proc(list: ^AttrList, attr: ^Attribute) ---
 	// Increase the reference count of the given attribute
 	// list by one.
 	// return transfer: full, nullable: false
-	@(link_name="pango_attr_list_ref")
+	@(link_name = "pango_attr_list_ref")
 	attr_list_ref :: proc(list: ^AttrList) -> ^AttrList ---
 	// This function opens up a hole in @list, fills it
 	// in with attributes from the left, and then merges
@@ -2890,7 +2890,7 @@ foreign lib {
 	// not imited to @len, and are just overlayed on top of @list.
 	//
 	// This mode is useful for merging two lists of attributes together.
-	@(link_name="pango_attr_list_splice")
+	@(link_name = "pango_attr_list_splice")
 	attr_list_splice :: proc(list: ^AttrList, other: ^AttrList, pos: c.int, len_: c.int) ---
 	// Serializes a `PangoAttrList` to a string.
 	//
@@ -2927,14 +2927,14 @@ foreign lib {
 	//
 	// Note that shape attributes can not be serialized.
 	// return transfer: full, nullable: false
-	@(link_name="pango_attr_list_to_string")
+	@(link_name = "pango_attr_list_to_string")
 	attr_list_to_string :: proc(list: ^AttrList) -> cstring ---
 	// Decrease the reference count of the given attribute
 	// list by one.
 	//
 	// If the result is zero, free the attribute list
 	// and the attributes it contains.
-	@(link_name="pango_attr_list_unref")
+	@(link_name = "pango_attr_list_unref")
 	attr_list_unref :: proc(list: ^AttrList) ---
 	// Update indices of attributes in @list for a change in the
 	// text they refer to.
@@ -2950,14 +2950,14 @@ foreign lib {
 	//
 	// Attributes start and end positions are updated if they are
 	// behind @pos + @remove.
-	@(link_name="pango_attr_list_update")
+	@(link_name = "pango_attr_list_update")
 	attr_list_update :: proc(list: ^AttrList, pos: c.int, remove: c.int, add: c.int) ---
 	// Deserializes a `PangoAttrList` from a string.
 	//
 	// This is the counterpart to [method@Pango.AttrList.to_string].
 	// See that functions for details about the format.
 	// return transfer: full, nullable: true
-	@(link_name="pango_attr_list_from_string")
+	@(link_name = "pango_attr_list_from_string")
 	pango_attr_list_from_string :: proc(text: cstring) -> ^AttrList ---
 	// Create a new shape attribute.
 	//
@@ -2966,7 +2966,7 @@ foreign lib {
 	// This might be used, for instance, for embedding a picture
 	// or a widget inside a `PangoLayout`.
 	// return transfer: full, nullable: false
-	@(link_name="pango_attr_shape_new")
+	@(link_name = "pango_attr_shape_new")
 	pango_attr_shape_new :: proc(ink_rect: ^Rectangle, logical_rect: ^Rectangle) -> ^Attribute ---
 	// Creates a new shape attribute.
 	//
@@ -2974,93 +2974,93 @@ foreign lib {
 	// is also provided; this pointer can be accessed when later
 	// rendering the glyph.
 	// return transfer: full, nullable: false
-	@(link_name="pango_attr_shape_new_with_data")
+	@(link_name = "pango_attr_shape_new_with_data")
 	pango_attr_shape_new_with_data :: proc(ink_rect: ^Rectangle, logical_rect: ^Rectangle, data: rawptr, copy_func: AttrDataCopyFunc, destroy_func: glib.DestroyNotify) -> ^Attribute ---
 	// Create a new font-size attribute in fractional points.
 	// return transfer: full, nullable: false
-	@(link_name="pango_attr_size_new")
+	@(link_name = "pango_attr_size_new")
 	pango_attr_size_new :: proc(size: c.int) -> ^Attribute ---
 	// Create a new font-size attribute in device units.
 	// return transfer: full, nullable: false
-	@(link_name="pango_attr_size_new_absolute")
+	@(link_name = "pango_attr_size_new_absolute")
 	pango_attr_size_new_absolute :: proc(size: c.int) -> ^Attribute ---
-	@(link_name="pango_attribute_get_type")
+	@(link_name = "pango_attribute_get_type")
 	attribute_get_type :: proc() -> c.size_t ---
 	// Returns the attribute cast to `PangoAttrColor`.
 	//
 	// This is mainly useful for language bindings.
 	// return transfer: none, nullable: true
-	@(link_name="pango_attribute_as_color")
+	@(link_name = "pango_attribute_as_color")
 	attribute_as_color :: proc(attr: ^Attribute) -> ^AttrColor ---
 	// Returns the attribute cast to `PangoAttrFloat`.
 	//
 	// This is mainly useful for language bindings.
 	// return transfer: none, nullable: true
-	@(link_name="pango_attribute_as_float")
+	@(link_name = "pango_attribute_as_float")
 	attribute_as_float :: proc(attr: ^Attribute) -> ^AttrFloat ---
 	// Returns the attribute cast to `PangoAttrFontDesc`.
 	//
 	// This is mainly useful for language bindings.
 	// return transfer: none, nullable: true
-	@(link_name="pango_attribute_as_font_desc")
+	@(link_name = "pango_attribute_as_font_desc")
 	attribute_as_font_desc :: proc(attr: ^Attribute) -> ^AttrFontDesc ---
 	// Returns the attribute cast to `PangoAttrFontFeatures`.
 	//
 	// This is mainly useful for language bindings.
 	// return transfer: none, nullable: true
-	@(link_name="pango_attribute_as_font_features")
+	@(link_name = "pango_attribute_as_font_features")
 	attribute_as_font_features :: proc(attr: ^Attribute) -> ^AttrFontFeatures ---
 	// Returns the attribute cast to `PangoAttrInt`.
 	//
 	// This is mainly useful for language bindings.
 	// return transfer: none, nullable: true
-	@(link_name="pango_attribute_as_int")
+	@(link_name = "pango_attribute_as_int")
 	attribute_as_int :: proc(attr: ^Attribute) -> ^AttrInt ---
 	// Returns the attribute cast to `PangoAttrLanguage`.
 	//
 	// This is mainly useful for language bindings.
 	// return transfer: none, nullable: true
-	@(link_name="pango_attribute_as_language")
+	@(link_name = "pango_attribute_as_language")
 	attribute_as_language :: proc(attr: ^Attribute) -> ^AttrLanguage ---
 	// Returns the attribute cast to `PangoAttrShape`.
 	//
 	// This is mainly useful for language bindings.
 	// return transfer: none, nullable: true
-	@(link_name="pango_attribute_as_shape")
+	@(link_name = "pango_attribute_as_shape")
 	attribute_as_shape :: proc(attr: ^Attribute) -> ^AttrShape ---
 	// Returns the attribute cast to `PangoAttrSize`.
 	//
 	// This is mainly useful for language bindings.
 	// return transfer: none, nullable: true
-	@(link_name="pango_attribute_as_size")
+	@(link_name = "pango_attribute_as_size")
 	attribute_as_size :: proc(attr: ^Attribute) -> ^AttrSize ---
 	// Returns the attribute cast to `PangoAttrString`.
 	//
 	// This is mainly useful for language bindings.
 	// return transfer: none, nullable: true
-	@(link_name="pango_attribute_as_string")
+	@(link_name = "pango_attribute_as_string")
 	attribute_as_string :: proc(attr: ^Attribute) -> ^AttrString ---
 	// Make a copy of an attribute.
 	// return transfer: full, nullable: false
-	@(link_name="pango_attribute_copy")
+	@(link_name = "pango_attribute_copy")
 	attribute_copy :: proc(attr: ^Attribute) -> ^Attribute ---
 	// Destroy a `PangoAttribute` and free all associated memory.
-	@(link_name="pango_attribute_destroy")
+	@(link_name = "pango_attribute_destroy")
 	attribute_destroy :: proc(attr: ^Attribute) ---
 	// Compare two attributes for equality.
 	//
 	// This compares only the actual value of the two
 	// attributes and not the ranges that the attributes
 	// apply to.
-	@(link_name="pango_attribute_equal")
+	@(link_name = "pango_attribute_equal")
 	attribute_equal :: proc(attr1: ^Attribute, attr2: ^Attribute) -> b32 ---
 	// Initializes @attr's klass to @klass, it's start_index to
 	// %PANGO_ATTR_INDEX_FROM_TEXT_BEGINNING and end_index to
 	// %PANGO_ATTR_INDEX_TO_TEXT_END such that the attribute applies
 	// to the entire text by default.
-	@(link_name="pango_attribute_init")
+	@(link_name = "pango_attribute_init")
 	attribute_init :: proc(attr: ^Attribute, klass: ^AttrClass) ---
-	@(link_name="pango_color_get_type")
+	@(link_name = "pango_color_get_type")
 	color_get_type :: proc() -> c.size_t ---
 	// Creates a copy of @src.
 	//
@@ -3069,10 +3069,10 @@ foreign lib {
 	// otherwise (since colors can just be copied by assignment
 	// in C).
 	// return transfer: full, nullable: true
-	@(link_name="pango_color_copy")
+	@(link_name = "pango_color_copy")
 	color_copy :: proc(src: ^Color) -> ^Color ---
 	// Frees a color allocated by [method@Pango.Color.copy].
-	@(link_name="pango_color_free")
+	@(link_name = "pango_color_free")
 	color_free :: proc(color: ^Color) ---
 	// Fill in the fields of a color from a string specification.
 	//
@@ -3083,7 +3083,7 @@ foreign lib {
 	// are hex digits of the red, green, and blue components
 	// of the color, respectively. (White in the four forms is
 	// `#fff`, `#ffffff`, `#fffffffff` and `#ffffffffffff`.)
-	@(link_name="pango_color_parse")
+	@(link_name = "pango_color_parse")
 	color_parse :: proc(color: ^Color, spec: cstring) -> b32 ---
 	// Fill in the fields of a color from a string specification.
 	//
@@ -3100,7 +3100,7 @@ foreign lib {
 	// to the value specified by the hex digits for `a`. If no alpha
 	// component is found in @spec, @alpha is set to 0xffff (for a
 	// solid color).
-	@(link_name="pango_color_parse_with_alpha")
+	@(link_name = "pango_color_parse_with_alpha")
 	color_parse_with_alpha :: proc(color: ^Color, alpha: ^u16, spec: cstring) -> b32 ---
 	// Returns a textual specification of @color.
 	//
@@ -3108,13 +3108,13 @@ foreign lib {
 	// where `r`, `g` and `b` are hex digits representing the
 	// red, green, and blue components respectively.
 	// return transfer: full, nullable: false
-	@(link_name="pango_color_to_string")
+	@(link_name = "pango_color_to_string")
 	color_to_string :: proc(color: ^Color) -> cstring ---
-	@(link_name="pango_font_description_get_type")
+	@(link_name = "pango_font_description_get_type")
 	font_description_get_type :: proc() -> c.size_t ---
 	// Creates a new font description structure with all fields unset.
 	// return transfer: full, nullable: false
-	@(link_name="pango_font_description_new")
+	@(link_name = "pango_font_description_new")
 	font_description_new :: proc() -> ^FontDescription ---
 	// Determines if the style attributes of @new_match are a closer match
 	// for @desc than those of @old_match are, or if @old_match is %NULL,
@@ -3127,11 +3127,11 @@ foreign lib {
 	// a match as when the styles are equal.
 	//
 	// Note that @old_match must match @desc.
-	@(link_name="pango_font_description_better_match")
+	@(link_name = "pango_font_description_better_match")
 	font_description_better_match :: proc(desc: ^FontDescription, old_match: ^FontDescription, new_match: ^FontDescription) -> b32 ---
 	// Make a copy of a `PangoFontDescription`.
 	// return transfer: full, nullable: true
-	@(link_name="pango_font_description_copy")
+	@(link_name = "pango_font_description_copy")
 	font_description_copy :: proc(desc: ^FontDescription) -> ^FontDescription ---
 	// Make a copy of a `PangoFontDescription`, but don't duplicate
 	// allocated fields.
@@ -3141,7 +3141,7 @@ foreign lib {
 	// can only be used until @desc is modified or freed. This is meant
 	// to be used when the copy is only needed temporarily.
 	// return transfer: full, nullable: true
-	@(link_name="pango_font_description_copy_static")
+	@(link_name = "pango_font_description_copy_static")
 	font_description_copy_static :: proc(desc: ^FontDescription) -> ^FontDescription ---
 	// Compares two font descriptions for equality.
 	//
@@ -3149,80 +3149,80 @@ foreign lib {
 	// are provably identical. This means that their masks do not have to match,
 	// as long as other fields are all the same. (Two font descriptions may
 	// result in identical fonts being loaded, but still compare %FALSE.)
-	@(link_name="pango_font_description_equal")
+	@(link_name = "pango_font_description_equal")
 	font_description_equal :: proc(desc1: ^FontDescription, desc2: ^FontDescription) -> b32 ---
 	// Frees a font description.
-	@(link_name="pango_font_description_free")
+	@(link_name = "pango_font_description_free")
 	font_description_free :: proc(desc: ^FontDescription) ---
 	// Returns the color field of the font description.
 	//
 	// This field determines whether the font description should
 	// match fonts that have color glyphs, or fonts that don't.
-	@(link_name="pango_font_description_get_color")
+	@(link_name = "pango_font_description_get_color")
 	font_description_get_color :: proc(desc: ^FontDescription) -> FontColor ---
 	// Gets the family name field of a font description.
 	//
 	// See [method@Pango.FontDescription.set_family].
 	// return transfer: none, nullable: true
-	@(link_name="pango_font_description_get_family")
+	@(link_name = "pango_font_description_get_family")
 	font_description_get_family :: proc(desc: ^FontDescription) -> cstring ---
 	// Gets the features field of a font description.
 	//
 	// See [method@Pango.FontDescription.set_features].
 	// return transfer: none, nullable: true
-	@(link_name="pango_font_description_get_features")
+	@(link_name = "pango_font_description_get_features")
 	font_description_get_features :: proc(desc: ^FontDescription) -> cstring ---
 	// Gets the gravity field of a font description.
 	//
 	// See [method@Pango.FontDescription.set_gravity].
-	@(link_name="pango_font_description_get_gravity")
+	@(link_name = "pango_font_description_get_gravity")
 	font_description_get_gravity :: proc(desc: ^FontDescription) -> Gravity ---
 	// Determines which fields in a font description have been set.
-	@(link_name="pango_font_description_get_set_fields")
+	@(link_name = "pango_font_description_get_set_fields")
 	font_description_get_set_fields :: proc(desc: ^FontDescription) -> FontMask ---
 	// Gets the size field of a font description.
 	//
 	// See [method@Pango.FontDescription.set_size].
-	@(link_name="pango_font_description_get_size")
+	@(link_name = "pango_font_description_get_size")
 	font_description_get_size :: proc(desc: ^FontDescription) -> c.int ---
 	// Determines whether the size of the font is in points (not absolute)
 	// or device units (absolute).
 	//
 	// See [method@Pango.FontDescription.set_size]
 	// and [method@Pango.FontDescription.set_absolute_size].
-	@(link_name="pango_font_description_get_size_is_absolute")
+	@(link_name = "pango_font_description_get_size_is_absolute")
 	font_description_get_size_is_absolute :: proc(desc: ^FontDescription) -> b32 ---
 	// Gets the stretch field of a font description.
 	//
 	// See [method@Pango.FontDescription.set_stretch].
-	@(link_name="pango_font_description_get_stretch")
+	@(link_name = "pango_font_description_get_stretch")
 	font_description_get_stretch :: proc(desc: ^FontDescription) -> Stretch ---
 	// Gets the style field of a `PangoFontDescription`.
 	//
 	// See [method@Pango.FontDescription.set_style].
-	@(link_name="pango_font_description_get_style")
+	@(link_name = "pango_font_description_get_style")
 	font_description_get_style :: proc(desc: ^FontDescription) -> Style ---
 	// Gets the variant field of a `PangoFontDescription`.
 	//
 	// See [method@Pango.FontDescription.set_variant].
-	@(link_name="pango_font_description_get_variant")
+	@(link_name = "pango_font_description_get_variant")
 	font_description_get_variant :: proc(desc: ^FontDescription) -> Variant ---
 	// Gets the variations field of a font description.
 	//
 	// See [method@Pango.FontDescription.set_variations].
 	// return transfer: none, nullable: true
-	@(link_name="pango_font_description_get_variations")
+	@(link_name = "pango_font_description_get_variations")
 	font_description_get_variations :: proc(desc: ^FontDescription) -> cstring ---
 	// Gets the weight field of a font description.
 	//
 	// See [method@Pango.FontDescription.set_weight].
-	@(link_name="pango_font_description_get_weight")
+	@(link_name = "pango_font_description_get_weight")
 	font_description_get_weight :: proc(desc: ^FontDescription) -> Weight ---
 	// Computes a hash of a `PangoFontDescription` structure.
 	//
 	// This is suitable to be used, for example, as an argument
 	// to g_hash_table_new(). The hash value is independent of @desc->mask.
-	@(link_name="pango_font_description_hash")
+	@(link_name = "pango_font_description_hash")
 	font_description_hash :: proc(desc: ^FontDescription) -> c.uint ---
 	// Merges the fields that are set in @desc_to_merge into the fields in
 	// @desc.
@@ -3232,7 +3232,7 @@ foreign lib {
 	// already set will be replaced as well.
 	//
 	// If @desc_to_merge is %NULL, this function performs nothing.
-	@(link_name="pango_font_description_merge")
+	@(link_name = "pango_font_description_merge")
 	font_description_merge :: proc(desc: ^FontDescription, desc_to_merge: ^FontDescription, replace_existing: b32) ---
 	// Merges the fields that are set in @desc_to_merge into the fields in
 	// @desc, without copying allocated fields.
@@ -3241,19 +3241,19 @@ foreign lib {
 	// is made of the family name and other allocated fields. @desc can only
 	// be used until @desc_to_merge is modified or freed. This is meant to
 	// be used when the merged font description is only needed temporarily.
-	@(link_name="pango_font_description_merge_static")
+	@(link_name = "pango_font_description_merge_static")
 	font_description_merge_static :: proc(desc: ^FontDescription, desc_to_merge: ^FontDescription, replace_existing: b32) ---
 	// Sets the size field of a font description, in device units.
 	//
 	// This is mutually exclusive with [method@Pango.FontDescription.set_size]
 	// which sets the font size in points.
-	@(link_name="pango_font_description_set_absolute_size")
+	@(link_name = "pango_font_description_set_absolute_size")
 	font_description_set_absolute_size :: proc(desc: ^FontDescription, size: c.double) ---
 	// Sets the color field of a font description.
 	//
 	// This field determines whether the font description should
 	// match fonts that have color glyphs, or fonts that don't.
-	@(link_name="pango_font_description_set_color")
+	@(link_name = "pango_font_description_set_color")
 	font_description_set_color :: proc(desc: ^FontDescription, color: FontColor) ---
 	// Sets the family name field of a font description.
 	//
@@ -3262,7 +3262,7 @@ foreign lib {
 	// resolve to a particular `PangoFontFamily`. In some uses of
 	// `PangoFontDescription`, it is also possible to use a comma
 	// separated list of family names for this field.
-	@(link_name="pango_font_description_set_family")
+	@(link_name = "pango_font_description_set_family")
 	font_description_set_family :: proc(desc: ^FontDescription, family: cstring) ---
 	// Sets the family name field of a font description, without copying the string.
 	//
@@ -3271,7 +3271,7 @@ foreign lib {
 	// string passed in stays around until @desc has been freed or the
 	// name is set again. This function can be used if @family is a static
 	// string such as a C string literal, or if @desc is only needed temporarily.
-	@(link_name="pango_font_description_set_family_static")
+	@(link_name = "pango_font_description_set_family_static")
 	font_description_set_family_static :: proc(desc: ^FontDescription, family: cstring) ---
 	// Sets the features field of a font description.
 	//
@@ -3297,7 +3297,7 @@ foreign lib {
 	// [hb_ot_layout_table_get_feature_tags](https://harfbuzz.github.io/harfbuzz-hb-ot-layout.html#hb-ot-layout-table-get-feature-tags).
 	//
 	// Features that are not supported by the font are silently ignored.
-	@(link_name="pango_font_description_set_features")
+	@(link_name = "pango_font_description_set_features")
 	font_description_set_features :: proc(desc: ^FontDescription, features: cstring) ---
 	// Sets the features field of a font description.
 	//
@@ -3307,7 +3307,7 @@ foreign lib {
 	// or the name is set again. This function can be used if
 	// @features is a static string such as a C string literal,
 	// or if @desc is only needed temporarily.
-	@(link_name="pango_font_description_set_features_static")
+	@(link_name = "pango_font_description_set_features_static")
 	font_description_set_features_static :: proc(desc: ^FontDescription, features: cstring) ---
 	// Sets the gravity field of a font description.
 	//
@@ -3318,19 +3318,19 @@ foreign lib {
 	//
 	// This function is seldom useful to the user. Gravity should normally
 	// be set on a `PangoContext`.
-	@(link_name="pango_font_description_set_gravity")
+	@(link_name = "pango_font_description_set_gravity")
 	font_description_set_gravity :: proc(desc: ^FontDescription, gravity: Gravity) ---
 	// Sets the size field of a font description in fractional points.
 	//
 	// This is mutually exclusive with
 	// [method@Pango.FontDescription.set_absolute_size].
-	@(link_name="pango_font_description_set_size")
+	@(link_name = "pango_font_description_set_size")
 	font_description_set_size :: proc(desc: ^FontDescription, size: c.int) ---
 	// Sets the stretch field of a font description.
 	//
 	// The [enum@Pango.Stretch] field specifies how narrow or
 	// wide the font should be.
-	@(link_name="pango_font_description_set_stretch")
+	@(link_name = "pango_font_description_set_stretch")
 	font_description_set_stretch :: proc(desc: ^FontDescription, stretch: Stretch) ---
 	// Sets the style field of a `PangoFontDescription`.
 	//
@@ -3342,13 +3342,13 @@ foreign lib {
 	// but not both, and font matching in Pango will match italic
 	// specifications with oblique fonts and vice-versa if an exact
 	// match is not found.
-	@(link_name="pango_font_description_set_style")
+	@(link_name = "pango_font_description_set_style")
 	font_description_set_style :: proc(desc: ^FontDescription, style: Style) ---
 	// Sets the variant field of a font description.
 	//
 	// The [enum@Pango.Variant] can either be %PANGO_VARIANT_NORMAL
 	// or %PANGO_VARIANT_SMALL_CAPS.
-	@(link_name="pango_font_description_set_variant")
+	@(link_name = "pango_font_description_set_variant")
 	font_description_set_variant :: proc(desc: ^FontDescription, variant: Variant) ---
 	// Sets the variations field of a font description.
 	//
@@ -3366,7 +3366,7 @@ foreign lib {
 	// Pango does not currently have a way to find supported axes of
 	// a font. Both harfbuzz and freetype have API for this. See
 	// for example [hb_ot_var_get_axis_infos](https://harfbuzz.github.io/harfbuzz-hb-ot-var.html#hb-ot-var-get-axis-infos).
-	@(link_name="pango_font_description_set_variations")
+	@(link_name = "pango_font_description_set_variations")
 	font_description_set_variations :: proc(desc: ^FontDescription, variations: cstring) ---
 	// Sets the variations field of a font description.
 	//
@@ -3376,7 +3376,7 @@ foreign lib {
 	// or the name is set again. This function can be used if
 	// @variations is a static string such as a C string literal,
 	// or if @desc is only needed temporarily.
-	@(link_name="pango_font_description_set_variations_static")
+	@(link_name = "pango_font_description_set_variations_static")
 	font_description_set_variations_static :: proc(desc: ^FontDescription, variations: cstring) ---
 	// Sets the weight field of a font description.
 	//
@@ -3384,7 +3384,7 @@ foreign lib {
 	// specifies how bold or light the font should be. In addition
 	// to the values of the [enum@Pango.Weight] enumeration, other
 	// intermediate numeric values are possible.
-	@(link_name="pango_font_description_set_weight")
+	@(link_name = "pango_font_description_set_weight")
 	font_description_set_weight :: proc(desc: ^FontDescription, weight: Weight) ---
 	// Creates a filename representation of a font description.
 	//
@@ -3393,7 +3393,7 @@ foreign lib {
 	// instead of characters that are untypical in filenames, and in
 	// lower case only.
 	// return transfer: full, nullable: true
-	@(link_name="pango_font_description_to_filename")
+	@(link_name = "pango_font_description_to_filename")
 	font_description_to_filename :: proc(desc: ^FontDescription) -> cstring ---
 	// Creates a string representation of a font description.
 	//
@@ -3402,12 +3402,12 @@ foreign lib {
 	// the string description will only have a terminating comma if
 	// the last word of the list is a valid style option.
 	// return transfer: full, nullable: false
-	@(link_name="pango_font_description_to_string")
+	@(link_name = "pango_font_description_to_string")
 	font_description_to_string :: proc(desc: ^FontDescription) -> cstring ---
 	// Unsets some of the fields in a `PangoFontDescription`.
 	//
 	// The unset fields will get back to their default values.
-	@(link_name="pango_font_description_unset_fields")
+	@(link_name = "pango_font_description_unset_fields")
 	font_description_unset_fields :: proc(desc: ^FontDescription, to_unset: FontMask) ---
 	// Creates a new font description from a string representation.
 	//
@@ -3462,16 +3462,16 @@ foreign lib {
 	//
 	//     Cantarell Italic Light 15 @‍wght=200 #‍tnum=1
 	// return transfer: full, nullable: false
-	@(link_name="pango_font_description_from_string")
+	@(link_name = "pango_font_description_from_string")
 	pango_font_description_from_string :: proc(str: cstring) -> ^FontDescription ---
-	@(link_name="pango_font_metrics_get_type")
+	@(link_name = "pango_font_metrics_get_type")
 	font_metrics_get_type :: proc() -> c.size_t ---
 	// Gets the approximate character width for a font metrics structure.
 	//
 	// This is merely a representative value useful, for example, for
 	// determining the initial size for a window. Actual characters in
 	// text will be wider and narrower than this.
-	@(link_name="pango_font_metrics_get_approximate_char_width")
+	@(link_name = "pango_font_metrics_get_approximate_char_width")
 	font_metrics_get_approximate_char_width :: proc(metrics: ^FontMetrics) -> c.int ---
 	// Gets the approximate digit width for a font metrics structure.
 	//
@@ -3480,7 +3480,7 @@ foreign lib {
 	// text can be wider or narrower than this, though this value
 	// is generally somewhat more accurate than the result of
 	// pango_font_metrics_get_approximate_char_width() for digits.
-	@(link_name="pango_font_metrics_get_approximate_digit_width")
+	@(link_name = "pango_font_metrics_get_approximate_digit_width")
 	font_metrics_get_approximate_digit_width :: proc(metrics: ^FontMetrics) -> c.int ---
 	// Gets the ascent from a font metrics structure.
 	//
@@ -3488,7 +3488,7 @@ foreign lib {
 	// of a line of text. (The logical top may be above or below the top
 	// of the actual drawn ink. It is necessary to lay out the text to
 	// figure where the ink will be.)
-	@(link_name="pango_font_metrics_get_ascent")
+	@(link_name = "pango_font_metrics_get_ascent")
 	font_metrics_get_ascent :: proc(metrics: ^FontMetrics) -> c.int ---
 	// Gets the descent from a font metrics structure.
 	//
@@ -3496,7 +3496,7 @@ foreign lib {
 	// of a line of text. (The logical bottom may be above or below the
 	// bottom of the actual drawn ink. It is necessary to lay out the text
 	// to figure where the ink will be.)
-	@(link_name="pango_font_metrics_get_descent")
+	@(link_name = "pango_font_metrics_get_descent")
 	font_metrics_get_descent :: proc(metrics: ^FontMetrics) -> c.int ---
 	// Gets the line height from a font metrics structure.
 	//
@@ -3504,37 +3504,37 @@ foreign lib {
 	// baselines in wrapped text using this font.
 	//
 	// If the line height is not available, 0 is returned.
-	@(link_name="pango_font_metrics_get_height")
+	@(link_name = "pango_font_metrics_get_height")
 	font_metrics_get_height :: proc(metrics: ^FontMetrics) -> c.int ---
 	// Gets the suggested position to draw the strikethrough.
 	//
 	// The value returned is the distance *above* the
 	// baseline of the top of the strikethrough.
-	@(link_name="pango_font_metrics_get_strikethrough_position")
+	@(link_name = "pango_font_metrics_get_strikethrough_position")
 	font_metrics_get_strikethrough_position :: proc(metrics: ^FontMetrics) -> c.int ---
 	// Gets the suggested thickness to draw for the strikethrough.
-	@(link_name="pango_font_metrics_get_strikethrough_thickness")
+	@(link_name = "pango_font_metrics_get_strikethrough_thickness")
 	font_metrics_get_strikethrough_thickness :: proc(metrics: ^FontMetrics) -> c.int ---
 	// Gets the suggested position to draw the underline.
 	//
 	// The value returned is the distance *above* the baseline of the top
 	// of the underline. Since most fonts have underline positions beneath
 	// the baseline, this value is typically negative.
-	@(link_name="pango_font_metrics_get_underline_position")
+	@(link_name = "pango_font_metrics_get_underline_position")
 	font_metrics_get_underline_position :: proc(metrics: ^FontMetrics) -> c.int ---
 	// Gets the suggested thickness to draw for the underline.
-	@(link_name="pango_font_metrics_get_underline_thickness")
+	@(link_name = "pango_font_metrics_get_underline_thickness")
 	font_metrics_get_underline_thickness :: proc(metrics: ^FontMetrics) -> c.int ---
 	// Increase the reference count of a font metrics structure by one.
 	// return transfer: full, nullable: true
-	@(link_name="pango_font_metrics_ref")
+	@(link_name = "pango_font_metrics_ref")
 	font_metrics_ref :: proc(metrics: ^FontMetrics) -> ^FontMetrics ---
 	// Decrease the reference count of a font metrics structure by one.
 	//
 	// If the result is zero, frees the structure and any associated memory.
-	@(link_name="pango_font_metrics_unref")
+	@(link_name = "pango_font_metrics_unref")
 	font_metrics_unref :: proc(metrics: ^FontMetrics) ---
-	@(link_name="pango_glyph_item_get_type")
+	@(link_name = "pango_glyph_item_get_type")
 	glyph_item_get_type :: proc() -> c.size_t ---
 	// Splits a shaped item (`PangoGlyphItem`) into multiple items based
 	// on an attribute list.
@@ -3554,14 +3554,14 @@ foreign lib {
 	// This function takes ownership of @glyph_item; it will be reused
 	// as one of the elements in the list.
 	// return transfer: full, nullable: false
-	@(link_name="pango_glyph_item_apply_attrs")
+	@(link_name = "pango_glyph_item_apply_attrs")
 	glyph_item_apply_attrs :: proc(glyph_item: ^GlyphItem, text: cstring, list: ^AttrList) -> ^glib.SList ---
 	// Make a deep copy of an existing `PangoGlyphItem` structure.
 	// return transfer: full, nullable: true
-	@(link_name="pango_glyph_item_copy")
+	@(link_name = "pango_glyph_item_copy")
 	glyph_item_copy :: proc(orig: ^GlyphItem) -> ^GlyphItem ---
 	// Frees a `PangoGlyphItem` and resources to which it points.
-	@(link_name="pango_glyph_item_free")
+	@(link_name = "pango_glyph_item_free")
 	glyph_item_free :: proc(glyph_item: ^GlyphItem) ---
 	// Given a `PangoGlyphItem` and the corresponding text, determine the
 	// width corresponding to each character.
@@ -3570,11 +3570,11 @@ foreign lib {
 	// entire cluster is divided equally among the characters.
 	//
 	// See also [method@Pango.GlyphString.get_logical_widths].
-	@(link_name="pango_glyph_item_get_logical_widths")
+	@(link_name = "pango_glyph_item_get_logical_widths")
 	glyph_item_get_logical_widths :: proc(glyph_item: ^GlyphItem, text: cstring, logical_widths: [^]c.int) ---
 	// Adds spacing between the graphemes of @glyph_item to
 	// give the effect of typographic letter spacing.
-	@(link_name="pango_glyph_item_letter_space")
+	@(link_name = "pango_glyph_item_letter_space")
 	glyph_item_letter_space :: proc(glyph_item: ^GlyphItem, text: cstring, log_attrs: [^]LogAttr, letter_spacing: c.int) ---
 	// Modifies @orig to cover only the text after @split_index, and
 	// returns a new item that covers the text before @split_index that
@@ -3588,47 +3588,47 @@ foreign lib {
 	// This function is similar in function to pango_item_split() (and uses
 	// it internally.)
 	// return transfer: full, nullable: true
-	@(link_name="pango_glyph_item_split")
+	@(link_name = "pango_glyph_item_split")
 	glyph_item_split :: proc(orig: ^GlyphItem, text: cstring, split_index: c.int) -> ^GlyphItem ---
-	@(link_name="pango_glyph_item_iter_get_type")
+	@(link_name = "pango_glyph_item_iter_get_type")
 	glyph_item_iter_get_type :: proc() -> c.size_t ---
 	// Make a shallow copy of an existing `PangoGlyphItemIter` structure.
 	// return transfer: full, nullable: true
-	@(link_name="pango_glyph_item_iter_copy")
+	@(link_name = "pango_glyph_item_iter_copy")
 	glyph_item_iter_copy :: proc(orig: ^GlyphItemIter) -> ^GlyphItemIter ---
 	// Frees a `PangoGlyphItem`Iter.
-	@(link_name="pango_glyph_item_iter_free")
+	@(link_name = "pango_glyph_item_iter_free")
 	glyph_item_iter_free :: proc(iter: ^GlyphItemIter) ---
 	// Initializes a `PangoGlyphItemIter` structure to point to the
 	// last cluster in a glyph item.
 	//
 	// See `PangoGlyphItemIter` for details of cluster orders.
-	@(link_name="pango_glyph_item_iter_init_end")
+	@(link_name = "pango_glyph_item_iter_init_end")
 	glyph_item_iter_init_end :: proc(iter: ^GlyphItemIter, glyph_item: ^GlyphItem, text: cstring) -> b32 ---
 	// Initializes a `PangoGlyphItemIter` structure to point to the
 	// first cluster in a glyph item.
 	//
 	// See `PangoGlyphItemIter` for details of cluster orders.
-	@(link_name="pango_glyph_item_iter_init_start")
+	@(link_name = "pango_glyph_item_iter_init_start")
 	glyph_item_iter_init_start :: proc(iter: ^GlyphItemIter, glyph_item: ^GlyphItem, text: cstring) -> b32 ---
 	// Advances the iterator to the next cluster in the glyph item.
 	//
 	// See `PangoGlyphItemIter` for details of cluster orders.
-	@(link_name="pango_glyph_item_iter_next_cluster")
+	@(link_name = "pango_glyph_item_iter_next_cluster")
 	glyph_item_iter_next_cluster :: proc(iter: ^GlyphItemIter) -> b32 ---
 	// Moves the iterator to the preceding cluster in the glyph item.
 	// See `PangoGlyphItemIter` for details of cluster orders.
-	@(link_name="pango_glyph_item_iter_prev_cluster")
+	@(link_name = "pango_glyph_item_iter_prev_cluster")
 	glyph_item_iter_prev_cluster :: proc(iter: ^GlyphItemIter) -> b32 ---
-	@(link_name="pango_glyph_string_get_type")
+	@(link_name = "pango_glyph_string_get_type")
 	glyph_string_get_type :: proc() -> c.size_t ---
 	// Create a new `PangoGlyphString`.
 	// return transfer: full, nullable: false
-	@(link_name="pango_glyph_string_new")
+	@(link_name = "pango_glyph_string_new")
 	glyph_string_new :: proc() -> ^GlyphString ---
 	// Copy a glyph string and associated storage.
 	// return transfer: full, nullable: true
-	@(link_name="pango_glyph_string_copy")
+	@(link_name = "pango_glyph_string_copy")
 	glyph_string_copy :: proc(string_: ^GlyphString) -> ^GlyphString ---
 	// Compute the logical and ink extents of a glyph string.
 	//
@@ -3638,17 +3638,17 @@ foreign lib {
 	// Examples of logical (red) and ink (green) rects:
 	//
 	// ![](rects1.png) ![](rects2.png)
-	@(link_name="pango_glyph_string_extents")
+	@(link_name = "pango_glyph_string_extents")
 	glyph_string_extents :: proc(glyphs: ^GlyphString, font: ^Font, ink_rect: ^Rectangle, logical_rect: ^Rectangle) ---
 	// Computes the extents of a sub-portion of a glyph string.
 	//
 	// The extents are relative to the start of the glyph string range
 	// (the origin of their coordinate system is at the start of the range,
 	// not at the start of the entire glyph string).
-	@(link_name="pango_glyph_string_extents_range")
+	@(link_name = "pango_glyph_string_extents_range")
 	glyph_string_extents_range :: proc(glyphs: ^GlyphString, start: c.int, end: c.int, font: ^Font, ink_rect: ^Rectangle, logical_rect: ^Rectangle) ---
 	// Free a glyph string and associated storage.
-	@(link_name="pango_glyph_string_free")
+	@(link_name = "pango_glyph_string_free")
 	glyph_string_free :: proc(string_: ^GlyphString) ---
 	// Given a `PangoGlyphString` and corresponding text, determine the width
 	// corresponding to each character.
@@ -3657,7 +3657,7 @@ foreign lib {
 	// entire cluster is divided equally among the characters.
 	//
 	// See also [method@Pango.GlyphItem.get_logical_widths].
-	@(link_name="pango_glyph_string_get_logical_widths")
+	@(link_name = "pango_glyph_string_get_logical_widths")
 	glyph_string_get_logical_widths :: proc(glyphs: ^GlyphString, text: cstring, length: c.int, embedding_level: c.int, logical_widths: [^]c.int) ---
 	// Computes the logical width of the glyph string.
 	//
@@ -3665,7 +3665,7 @@ foreign lib {
 	// However, since this only computes the width, it's much faster. This
 	// is in fact only a convenience function that computes the sum of
 	// @geometry.width for each glyph in the @glyphs.
-	@(link_name="pango_glyph_string_get_width")
+	@(link_name = "pango_glyph_string_get_width")
 	glyph_string_get_width :: proc(glyphs: ^GlyphString) -> c.int ---
 	// Converts from character position to x position.
 	//
@@ -3678,7 +3678,7 @@ foreign lib {
 	//   <source srcset="glyphstring-positions-dark.png" media="(prefers-color-scheme: dark)">
 	//   <img alt="Glyph positions" src="glyphstring-positions-light.png">
 	// </picture>
-	@(link_name="pango_glyph_string_index_to_x")
+	@(link_name = "pango_glyph_string_index_to_x")
 	glyph_string_index_to_x :: proc(glyphs: ^GlyphString, text: cstring, length: c.int, analysis: ^Analysis, index_: c.int, trailing: b32, x_pos: ^c.int) ---
 	// Converts from character position to x position.
 	//
@@ -3686,10 +3686,10 @@ foreign lib {
 	// accepts a `PangoLogAttr` array. The grapheme boundary information
 	// in it can be used to disambiguate positioning inside some complex
 	// clusters.
-	@(link_name="pango_glyph_string_index_to_x_full")
+	@(link_name = "pango_glyph_string_index_to_x_full")
 	glyph_string_index_to_x_full :: proc(glyphs: ^GlyphString, text: cstring, length: c.int, analysis: ^Analysis, attrs: ^LogAttr, index_: c.int, trailing: b32, x_pos: ^c.int) ---
 	// Resize a glyph string to the given length.
-	@(link_name="pango_glyph_string_set_size")
+	@(link_name = "pango_glyph_string_set_size")
 	glyph_string_set_size :: proc(string_: ^GlyphString, new_len: c.int) ---
 	// Convert from x offset to character position.
 	//
@@ -3698,13 +3698,13 @@ foreign lib {
 	// not allowed (such as Thai), the returned value may not be a valid
 	// cursor position; the caller must combine the result with the logical
 	// attributes for the text to compute the valid cursor position.
-	@(link_name="pango_glyph_string_x_to_index")
+	@(link_name = "pango_glyph_string_x_to_index")
 	glyph_string_x_to_index :: proc(glyphs: ^GlyphString, text: cstring, length: c.int, analysis: ^Analysis, x_pos: c.int, index_: ^c.int, trailing: ^c.int) ---
-	@(link_name="pango_item_get_type")
+	@(link_name = "pango_item_get_type")
 	item_get_type :: proc() -> c.size_t ---
 	// Creates a new `PangoItem` structure initialized to default values.
 	// return transfer: full, nullable: false
-	@(link_name="pango_item_new")
+	@(link_name = "pango_item_new")
 	item_new :: proc() -> ^Item ---
 	// Add attributes to a `PangoItem`.
 	//
@@ -3717,14 +3717,14 @@ foreign lib {
 	// and will be advanced past it. This function is meant to be called
 	// in a loop over the items resulting from itemization, while passing
 	// the iter to each call.
-	@(link_name="pango_item_apply_attrs")
+	@(link_name = "pango_item_apply_attrs")
 	item_apply_attrs :: proc(item: ^Item, iter: ^AttrIterator) ---
 	// Copy an existing `PangoItem` structure.
 	// return transfer: full, nullable: true
-	@(link_name="pango_item_copy")
+	@(link_name = "pango_item_copy")
 	item_copy :: proc(item: ^Item) -> ^Item ---
 	// Free a `PangoItem` and all associated memory.
-	@(link_name="pango_item_free")
+	@(link_name = "pango_item_free")
 	item_free :: proc(item: ^Item) ---
 	// Returns the character offset of the item from the beginning
 	// of the itemized text.
@@ -3732,7 +3732,7 @@ foreign lib {
 	// If the item has not been obtained from Pango's itemization
 	// machinery, then the character offset is not available. In
 	// that case, this function returns -1.
-	@(link_name="pango_item_get_char_offset")
+	@(link_name = "pango_item_get_char_offset")
 	item_get_char_offset :: proc(item: ^Item) -> c.int ---
 	// Modifies @orig to cover only the text after @split_index, and
 	// returns a new item that covers the text before @split_index that
@@ -3747,9 +3747,9 @@ foreign lib {
 	// so `pango_item_split()` can't count the char length of the split items
 	// itself.
 	// return transfer: full, nullable: false
-	@(link_name="pango_item_split")
+	@(link_name = "pango_item_split")
 	item_split :: proc(orig: ^Item, split_index: c.int, split_offset: c.int) -> ^Item ---
-	@(link_name="pango_language_get_type")
+	@(link_name = "pango_language_get_type")
 	language_get_type :: proc() -> c.size_t ---
 	// Get a string that is representative of the characters needed to
 	// render a particular language.
@@ -3770,7 +3770,7 @@ foreign lib {
 	// ```
 	// pango_language_get_sample_string (pango_language_from_string ("xx"))
 	// ```
-	@(link_name="pango_language_get_sample_string")
+	@(link_name = "pango_language_get_sample_string")
 	language_get_sample_string :: proc(language: ^Language) -> cstring ---
 	// Determines the scripts used to to write @language.
 	//
@@ -3796,7 +3796,7 @@ foreign lib {
 	// returned values are from the `GUnicodeScript` enumeration, which
 	// may have more values. Callers need to handle unknown values.
 	// return transfer: none, nullable: true
-	@(link_name="pango_language_get_scripts")
+	@(link_name = "pango_language_get_scripts")
 	language_get_scripts :: proc(language: ^Language, num_scripts: ^c.int) -> [^]Script ---
 	// Determines if @script is one of the scripts used to
 	// write @language.
@@ -3811,7 +3811,7 @@ foreign lib {
 	// for applications in most circumstances.
 	//
 	// This function uses [method@Pango.Language.get_scripts] internally.
-	@(link_name="pango_language_includes_script")
+	@(link_name = "pango_language_includes_script")
 	language_includes_script :: proc(language: ^Language, script: Script) -> b32 ---
 	// Checks if a language tag matches one of the elements in a list of
 	// language ranges.
@@ -3819,12 +3819,12 @@ foreign lib {
 	// A language tag is considered to match a range in the list if the
 	// range is '*', the range is exactly the tag, or the range is a prefix
 	// of the tag, and the character after it in the tag is '-'.
-	@(link_name="pango_language_matches")
+	@(link_name = "pango_language_matches")
 	language_matches :: proc(language: ^Language, range_list: cstring) -> b32 ---
 	// Gets the RFC-3066 format string representing the given language tag.
 	//
 	// Returns (transfer none): a string representing the language tag
-	@(link_name="pango_language_to_string")
+	@(link_name = "pango_language_to_string")
 	language_to_string :: proc(language: ^Language) -> cstring ---
 	// Convert a language tag to a `PangoLanguage`.
 	//
@@ -3839,7 +3839,7 @@ foreign lib {
 	// Use [func@Pango.Language.get_default] if you want to get the
 	// `PangoLanguage` for the current locale of the process.
 	// return transfer: none, nullable: true
-	@(link_name="pango_language_from_string")
+	@(link_name = "pango_language_from_string")
 	pango_language_from_string :: proc(language: cstring) -> ^Language ---
 	// Returns the `PangoLanguage` for the current locale of the process.
 	//
@@ -3872,7 +3872,7 @@ foreign lib {
 	// Also note that this function will not do the right thing if you
 	// use per-thread locales with uselocale(). In that case, you should
 	// just call pango_language_from_string() yourself.
-	@(link_name="pango_language_get_default")
+	@(link_name = "pango_language_get_default")
 	pango_language_get_default :: proc() -> ^Language ---
 	// Returns the list of languages that the user prefers.
 	//
@@ -3886,25 +3886,25 @@ foreign lib {
 	// you should first try the default language, followed by the
 	// languages returned by this function.
 	// return transfer: none, nullable: true
-	@(link_name="pango_language_get_preferred")
+	@(link_name = "pango_language_get_preferred")
 	pango_language_get_preferred :: proc() -> [^]^Language ---
-	@(link_name="pango_layout_iter_get_type")
+	@(link_name = "pango_layout_iter_get_type")
 	layout_iter_get_type :: proc() -> c.size_t ---
 	// Determines whether @iter is on the last line of the layout.
-	@(link_name="pango_layout_iter_at_last_line")
+	@(link_name = "pango_layout_iter_at_last_line")
 	layout_iter_at_last_line :: proc(iter: ^LayoutIter) -> b32 ---
 	// Copies a `PangoLayoutIter`.
 	// return transfer: full, nullable: true
-	@(link_name="pango_layout_iter_copy")
+	@(link_name = "pango_layout_iter_copy")
 	layout_iter_copy :: proc(iter: ^LayoutIter) -> ^LayoutIter ---
 	// Frees an iterator that's no longer in use.
-	@(link_name="pango_layout_iter_free")
+	@(link_name = "pango_layout_iter_free")
 	layout_iter_free :: proc(iter: ^LayoutIter) ---
 	// Gets the Y position of the current line's baseline, in layout
 	// coordinates.
 	//
 	// Layout coordinates have the origin at the top left of the entire layout.
-	@(link_name="pango_layout_iter_get_baseline")
+	@(link_name = "pango_layout_iter_get_baseline")
 	layout_iter_get_baseline :: proc(iter: ^LayoutIter) -> c.int ---
 	// Gets the extents of the current character, in layout coordinates.
 	//
@@ -3912,12 +3912,12 @@ foreign lib {
 	//
 	// Only logical extents can sensibly be obtained for characters;
 	// ink extents make sense only down to the level of clusters.
-	@(link_name="pango_layout_iter_get_char_extents")
+	@(link_name = "pango_layout_iter_get_char_extents")
 	layout_iter_get_char_extents :: proc(iter: ^LayoutIter, logical_rect: ^Rectangle) ---
 	// Gets the extents of the current cluster, in layout coordinates.
 	//
 	// Layout coordinates have the origin at the top left of the entire layout.
-	@(link_name="pango_layout_iter_get_cluster_extents")
+	@(link_name = "pango_layout_iter_get_cluster_extents")
 	layout_iter_get_cluster_extents :: proc(iter: ^LayoutIter, ink_rect: ^Rectangle, logical_rect: ^Rectangle) ---
 	// Gets the current byte index.
 	//
@@ -3925,14 +3925,14 @@ foreign lib {
 	// not logical order, so indexes may not be sequential. Also,
 	// the index may be equal to the length of the text in the
 	// layout, if on the %NULL run (see [method@Pango.LayoutIter.get_run]).
-	@(link_name="pango_layout_iter_get_index")
+	@(link_name = "pango_layout_iter_get_index")
 	layout_iter_get_index :: proc(iter: ^LayoutIter) -> c.int ---
 	// Gets the layout associated with a `PangoLayoutIter`.
 	// return transfer: none, nullable: true
-	@(link_name="pango_layout_iter_get_layout")
+	@(link_name = "pango_layout_iter_get_layout")
 	layout_iter_get_layout :: proc(iter: ^LayoutIter) -> ^Layout ---
 	// Obtains the extents of the `PangoLayout` being iterated over.
-	@(link_name="pango_layout_iter_get_layout_extents")
+	@(link_name = "pango_layout_iter_get_layout_extents")
 	layout_iter_get_layout_extents :: proc(iter: ^LayoutIter, ink_rect: ^Rectangle, logical_rect: ^Rectangle) ---
 	// Gets the current line.
 	//
@@ -3940,7 +3940,7 @@ foreign lib {
 	// you do not plan to modify the contents of the line (glyphs,
 	// glyph widths, etc.).
 	// return transfer: none, nullable: true
-	@(link_name="pango_layout_iter_get_line")
+	@(link_name = "pango_layout_iter_get_line")
 	layout_iter_get_line :: proc(iter: ^LayoutIter) -> ^LayoutLine ---
 	// Obtains the extents of the current line.
 	//
@@ -3948,7 +3948,7 @@ foreign lib {
 	// of the entire `PangoLayout`). Thus the extents returned by this
 	// function will be the same width/height but not at the same x/y
 	// as the extents returned from [method@Pango.LayoutLine.get_extents].
-	@(link_name="pango_layout_iter_get_line_extents")
+	@(link_name = "pango_layout_iter_get_line_extents")
 	layout_iter_get_line_extents :: proc(iter: ^LayoutIter, ink_rect: ^Rectangle, logical_rect: ^Rectangle) ---
 	// Gets the current line for read-only access.
 	//
@@ -3956,7 +3956,7 @@ foreign lib {
 	// but the user is not expected to modify the contents of the line
 	// (glyphs, glyph widths, etc.).
 	// return transfer: none, nullable: true
-	@(link_name="pango_layout_iter_get_line_readonly")
+	@(link_name = "pango_layout_iter_get_line_readonly")
 	layout_iter_get_line_readonly :: proc(iter: ^LayoutIter) -> ^LayoutLine ---
 	// Divides the vertical space in the `PangoLayout` being iterated over
 	// between the lines in the layout, and returns the space belonging to
@@ -3969,7 +3969,7 @@ foreign lib {
 	//
 	// Note: Since 1.44, Pango uses line heights for placing lines, and there
 	// may be gaps between the ranges returned by this function.
-	@(link_name="pango_layout_iter_get_line_yrange")
+	@(link_name = "pango_layout_iter_get_line_yrange")
 	layout_iter_get_line_yrange :: proc(iter: ^LayoutIter, y0_: ^c.int, y1_: ^c.int) ---
 	// Gets the current run.
 	//
@@ -3981,7 +3981,7 @@ foreign lib {
 	// Use the faster [method@Pango.LayoutIter.get_run_readonly] if you do not
 	// plan to modify the contents of the run (glyphs, glyph widths, etc.).
 	// return transfer: none, nullable: true
-	@(link_name="pango_layout_iter_get_run")
+	@(link_name = "pango_layout_iter_get_run")
 	layout_iter_get_run :: proc(iter: ^LayoutIter) -> ^LayoutRun ---
 	// Gets the Y position of the current run's baseline, in layout
 	// coordinates.
@@ -3990,12 +3990,12 @@ foreign lib {
 	//
 	// The run baseline can be different from the line baseline, for
 	// example due to superscript or subscript positioning.
-	@(link_name="pango_layout_iter_get_run_baseline")
+	@(link_name = "pango_layout_iter_get_run_baseline")
 	layout_iter_get_run_baseline :: proc(iter: ^LayoutIter) -> c.int ---
 	// Gets the extents of the current run in layout coordinates.
 	//
 	// Layout coordinates have the origin at the top left of the entire layout.
-	@(link_name="pango_layout_iter_get_run_extents")
+	@(link_name = "pango_layout_iter_get_run_extents")
 	layout_iter_get_run_extents :: proc(iter: ^LayoutIter, ink_rect: ^Rectangle, logical_rect: ^Rectangle) ---
 	// Gets the current run for read-only access.
 	//
@@ -4008,35 +4008,35 @@ foreign lib {
 	// but the user is not expected to modify the contents of the run (glyphs,
 	// glyph widths, etc.).
 	// return transfer: none, nullable: true
-	@(link_name="pango_layout_iter_get_run_readonly")
+	@(link_name = "pango_layout_iter_get_run_readonly")
 	layout_iter_get_run_readonly :: proc(iter: ^LayoutIter) -> ^LayoutRun ---
 	// Moves @iter forward to the next character in visual order.
 	//
 	// If @iter was already at the end of the layout, returns %FALSE.
-	@(link_name="pango_layout_iter_next_char")
+	@(link_name = "pango_layout_iter_next_char")
 	layout_iter_next_char :: proc(iter: ^LayoutIter) -> b32 ---
 	// Moves @iter forward to the next cluster in visual order.
 	//
 	// If @iter was already at the end of the layout, returns %FALSE.
-	@(link_name="pango_layout_iter_next_cluster")
+	@(link_name = "pango_layout_iter_next_cluster")
 	layout_iter_next_cluster :: proc(iter: ^LayoutIter) -> b32 ---
 	// Moves @iter forward to the start of the next line.
 	//
 	// If @iter is already on the last line, returns %FALSE.
-	@(link_name="pango_layout_iter_next_line")
+	@(link_name = "pango_layout_iter_next_line")
 	layout_iter_next_line :: proc(iter: ^LayoutIter) -> b32 ---
 	// Moves @iter forward to the next run in visual order.
 	//
 	// If @iter was already at the end of the layout, returns %FALSE.
-	@(link_name="pango_layout_iter_next_run")
+	@(link_name = "pango_layout_iter_next_run")
 	layout_iter_next_run :: proc(iter: ^LayoutIter) -> b32 ---
-	@(link_name="pango_layout_line_get_type")
+	@(link_name = "pango_layout_line_get_type")
 	layout_line_get_type :: proc() -> c.size_t ---
 	// Computes the logical and ink extents of a layout line.
 	//
 	// See [method@Pango.Font.get_glyph_extents] for details
 	// about the interpretation of the rectangles.
-	@(link_name="pango_layout_line_get_extents")
+	@(link_name = "pango_layout_line_get_extents")
 	layout_line_get_extents :: proc(line: ^LayoutLine, ink_rect: ^Rectangle, logical_rect: ^Rectangle) ---
 	// Computes the height of the line, as the maximum of the heights
 	// of fonts used in this line.
@@ -4045,10 +4045,10 @@ foreign lib {
 	// of text is influenced by other factors, such as
 	// [method@Pango.Layout.set_spacing] and
 	// [method@Pango.Layout.set_line_spacing].
-	@(link_name="pango_layout_line_get_height")
+	@(link_name = "pango_layout_line_get_height")
 	layout_line_get_height :: proc(line: ^LayoutLine, height: ^c.int) ---
 	// Returns the length of the line, in bytes.
-	@(link_name="pango_layout_line_get_length")
+	@(link_name = "pango_layout_line_get_length")
 	layout_line_get_length :: proc(line: ^LayoutLine) -> c.int ---
 	// Computes the logical and ink extents of @layout_line in device units.
 	//
@@ -4056,14 +4056,14 @@ foreign lib {
 	// two [func@extents_to_pixels] calls, rounding @ink_rect and @logical_rect
 	// such that the rounded rectangles fully contain the unrounded one (that is,
 	// passes them as first argument to [func@extents_to_pixels]).
-	@(link_name="pango_layout_line_get_pixel_extents")
+	@(link_name = "pango_layout_line_get_pixel_extents")
 	layout_line_get_pixel_extents :: proc(layout_line: ^LayoutLine, ink_rect: ^Rectangle, logical_rect: ^Rectangle) ---
 	// Returns the resolved direction of the line.
-	@(link_name="pango_layout_line_get_resolved_direction")
+	@(link_name = "pango_layout_line_get_resolved_direction")
 	layout_line_get_resolved_direction :: proc(line: ^LayoutLine) -> Direction ---
 	// Returns the start index of the line, as byte index
 	// into the text of the layout.
-	@(link_name="pango_layout_line_get_start_index")
+	@(link_name = "pango_layout_line_get_start_index")
 	layout_line_get_start_index :: proc(line: ^LayoutLine) -> c.int ---
 	// Gets a list of visual ranges corresponding to a given logical range.
 	//
@@ -4071,23 +4071,23 @@ foreign lib {
 	// ranges which are adjacent. The ranges will be sorted from left to
 	// right. The ranges are with respect to the left edge of the entire
 	// layout, not with respect to the line.
-	@(link_name="pango_layout_line_get_x_ranges")
+	@(link_name = "pango_layout_line_get_x_ranges")
 	layout_line_get_x_ranges :: proc(line: ^LayoutLine, start_index: c.int, end_index: c.int, ranges: [^]^c.int, n_ranges: ^c.int) ---
 	// Converts an index within a line to a X position.
-	@(link_name="pango_layout_line_index_to_x")
+	@(link_name = "pango_layout_line_index_to_x")
 	layout_line_index_to_x :: proc(line: ^LayoutLine, index_: c.int, trailing: b32, x_pos: ^c.int) ---
 	// Returns whether this is the first line of the paragraph.
-	@(link_name="pango_layout_line_is_paragraph_start")
+	@(link_name = "pango_layout_line_is_paragraph_start")
 	layout_line_is_paragraph_start :: proc(line: ^LayoutLine) -> b32 ---
 	// Increase the reference count of a `PangoLayoutLine` by one.
 	// return transfer: full, nullable: true
-	@(link_name="pango_layout_line_ref")
+	@(link_name = "pango_layout_line_ref")
 	layout_line_ref :: proc(line: ^LayoutLine) -> ^LayoutLine ---
 	// Decrease the reference count of a `PangoLayoutLine` by one.
 	//
 	// If the result is zero, the line and all associated memory
 	// will be freed.
-	@(link_name="pango_layout_line_unref")
+	@(link_name = "pango_layout_line_unref")
 	layout_line_unref :: proc(line: ^LayoutLine) ---
 	// Converts from x offset to the byte index of the corresponding character
 	// within the text of the layout.
@@ -4100,28 +4100,28 @@ foreign lib {
 	// left of the line results in @index_ pointing to the (logical) last grapheme
 	// in the line and @trailing being set to the number of characters in that
 	// grapheme. The reverse is true for a left-to-right line.
-	@(link_name="pango_layout_line_x_to_index")
+	@(link_name = "pango_layout_line_x_to_index")
 	layout_line_x_to_index :: proc(line: ^LayoutLine, x_pos: c.int, index_: ^c.int, trailing: ^c.int) -> b32 ---
-	@(link_name="pango_matrix_get_type")
+	@(link_name = "pango_matrix_get_type")
 	matrix_get_type :: proc() -> c.size_t ---
 	// Changes the transformation represented by @matrix to be the
 	// transformation given by first applying transformation
 	// given by @new_matrix then applying the original transformation.
-	@(link_name="pango_matrix_concat")
+	@(link_name = "pango_matrix_concat")
 	matrix_concat :: proc(matrix_: ^Matrix, new_matrix: ^Matrix) ---
 	// Copies a `PangoMatrix`.
 	// return transfer: full, nullable: true
-	@(link_name="pango_matrix_copy")
+	@(link_name = "pango_matrix_copy")
 	matrix_copy :: proc(matrix_: ^Matrix) -> ^Matrix ---
 	// Free a `PangoMatrix`.
-	@(link_name="pango_matrix_free")
+	@(link_name = "pango_matrix_free")
 	matrix_free :: proc(matrix_: ^Matrix) ---
 	// Returns the scale factor of a matrix on the height of the font.
 	//
 	// That is, the scale factor in the direction perpendicular to the
 	// vector that the X coordinate is mapped to.  If the scale in the X
 	// coordinate is needed as well, use [method@Pango.Matrix.get_font_scale_factors].
-	@(link_name="pango_matrix_get_font_scale_factor")
+	@(link_name = "pango_matrix_get_font_scale_factor")
 	matrix_get_font_scale_factor :: proc(matrix_: ^Matrix) -> c.double ---
 	// Calculates the scale factor of a matrix on the width and height of the font.
 	//
@@ -4130,7 +4130,7 @@ foreign lib {
 	// vector that the X coordinate is mapped to.
 	//
 	// Note that output numbers will always be non-negative.
-	@(link_name="pango_matrix_get_font_scale_factors")
+	@(link_name = "pango_matrix_get_font_scale_factors")
 	matrix_get_font_scale_factors :: proc(matrix_: ^Matrix, xscale: ^c.double, yscale: ^c.double) ---
 	// Gets the slant ratio of a matrix.
 	//
@@ -4140,18 +4140,18 @@ foreign lib {
 	//     0 1
 	//
 	// this is simply λ.
-	@(link_name="pango_matrix_get_slant_ratio")
+	@(link_name = "pango_matrix_get_slant_ratio")
 	matrix_get_slant_ratio :: proc(matrix_: ^Matrix) -> c.double ---
 	// Changes the transformation represented by @matrix to be the
 	// transformation given by first rotating by @degrees degrees
 	// counter-clockwise then applying the original transformation.
-	@(link_name="pango_matrix_rotate")
+	@(link_name = "pango_matrix_rotate")
 	matrix_rotate :: proc(matrix_: ^Matrix, degrees: c.double) ---
 	// Changes the transformation represented by @matrix to be the
 	// transformation given by first scaling by @sx in the X direction
 	// and @sy in the Y direction then applying the original
 	// transformation.
-	@(link_name="pango_matrix_scale")
+	@(link_name = "pango_matrix_scale")
 	matrix_scale :: proc(matrix_: ^Matrix, scale_x: c.double, scale_y: c.double) ---
 	// Transforms the distance vector (@dx,@dy) by @matrix.
 	//
@@ -4168,7 +4168,7 @@ foreign lib {
 	// always transforms to the same vector. If (@x1,@y1) transforms
 	// to (@x2,@y2) then (@x1+@dx1,@y1+@dy1) will transform to
 	// (@x1+@dx2,@y1+@dy2) for all values of @x1 and @x2.
-	@(link_name="pango_matrix_transform_distance")
+	@(link_name = "pango_matrix_transform_distance")
 	matrix_transform_distance :: proc(matrix_: ^Matrix, dx: ^c.double, dy: ^c.double) ---
 	// First transforms the @rect using @matrix, then calculates the bounding box
 	// of the transformed rectangle.
@@ -4180,10 +4180,10 @@ foreign lib {
 	// For better accuracy, you should use [method@Pango.Matrix.transform_rectangle]
 	// on original rectangle in Pango units and convert to pixels afterward
 	// using [func@extents_to_pixels]'s first argument.
-	@(link_name="pango_matrix_transform_pixel_rectangle")
+	@(link_name = "pango_matrix_transform_pixel_rectangle")
 	matrix_transform_pixel_rectangle :: proc(matrix_: ^Matrix, rect: ^Rectangle) ---
 	// Transforms the point (@x, @y) by @matrix.
-	@(link_name="pango_matrix_transform_point")
+	@(link_name = "pango_matrix_transform_point")
 	matrix_transform_point :: proc(matrix_: ^Matrix, x: ^c.double, y: ^c.double) ---
 	// First transforms @rect using @matrix, then calculates the bounding box
 	// of the transformed rectangle.
@@ -4203,14 +4203,14 @@ foreign lib {
 	// to pixels first and then transform, for example when the transformed
 	// coordinates may overflow in Pango units (large matrix translation for
 	// example).
-	@(link_name="pango_matrix_transform_rectangle")
+	@(link_name = "pango_matrix_transform_rectangle")
 	matrix_transform_rectangle :: proc(matrix_: ^Matrix, rect: ^Rectangle) ---
 	// Changes the transformation represented by @matrix to be the
 	// transformation given by first translating by (@tx, @ty)
 	// then applying the original transformation.
-	@(link_name="pango_matrix_translate")
+	@(link_name = "pango_matrix_translate")
 	matrix_translate :: proc(matrix_: ^Matrix, tx: c.double, ty: c.double) ---
-	@(link_name="pango_script_iter_get_type")
+	@(link_name = "pango_script_iter_get_type")
 	script_iter_get_type :: proc() -> c.size_t ---
 	// Create a new `PangoScriptIter`, used to break a string of
 	// Unicode text into runs by Unicode script.
@@ -4219,10 +4219,10 @@ foreign lib {
 	// sure it remains valid until the iterator is freed with
 	// [method@Pango.ScriptIter.free].
 	// return transfer: full, nullable: false
-	@(link_name="pango_script_iter_new")
+	@(link_name = "pango_script_iter_new")
 	script_iter_new :: proc(text: cstring, length: c.int) -> ^ScriptIter ---
 	// Frees a `PangoScriptIter`.
-	@(link_name="pango_script_iter_free")
+	@(link_name = "pango_script_iter_free")
 	script_iter_free :: proc(iter: ^ScriptIter) ---
 	// Gets information about the range to which @iter currently points.
 	//
@@ -4233,29 +4233,29 @@ foreign lib {
 	// as `PangoScript`, as of Pango 1.18, this function simply returns
 	// `GUnicodeScript` values. Callers must be prepared to handle unknown
 	// values.
-	@(link_name="pango_script_iter_get_range")
+	@(link_name = "pango_script_iter_get_range")
 	script_iter_get_range :: proc(iter: ^ScriptIter, start: ^cstring, end: ^cstring, script: ^Script) ---
 	// Advances a `PangoScriptIter` to the next range.
 	//
 	// If @iter is already at the end, it is left unchanged
 	// and %FALSE is returned.
-	@(link_name="pango_script_iter_next")
+	@(link_name = "pango_script_iter_next")
 	script_iter_next :: proc(iter: ^ScriptIter) -> b32 ---
-	@(link_name="pango_tab_array_get_type")
+	@(link_name = "pango_tab_array_get_type")
 	tab_array_get_type :: proc() -> c.size_t ---
 	// Creates an array of @initial_size tab stops.
 	//
 	// Tab stops are specified in pixel units if @positions_in_pixels is %TRUE,
 	// otherwise in Pango units. All stops are initially at position 0.
 	// return transfer: full, nullable: false
-	@(link_name="pango_tab_array_new")
+	@(link_name = "pango_tab_array_new")
 	tab_array_new :: proc(initial_size: c.int, positions_in_pixels: b32) -> ^TabArray ---
 	// Copies a `PangoTabArray`.
 	// return transfer: full, nullable: false
-	@(link_name="pango_tab_array_copy")
+	@(link_name = "pango_tab_array_copy")
 	tab_array_copy :: proc(src: ^TabArray) -> ^TabArray ---
 	// Frees a tab array and associated resources.
-	@(link_name="pango_tab_array_free")
+	@(link_name = "pango_tab_array_free")
 	tab_array_free :: proc(tab_array: ^TabArray) ---
 	// Gets the Unicode character to use as decimal point.
 	//
@@ -4265,30 +4265,30 @@ foreign lib {
 	//
 	// The default value of 0 means that Pango will use the
 	// decimal point according to the current locale.
-	@(link_name="pango_tab_array_get_decimal_point")
+	@(link_name = "pango_tab_array_get_decimal_point")
 	tab_array_get_decimal_point :: proc(tab_array: ^TabArray, tab_index: c.int) -> rune ---
 	// Returns %TRUE if the tab positions are in pixels,
 	// %FALSE if they are in Pango units.
-	@(link_name="pango_tab_array_get_positions_in_pixels")
+	@(link_name = "pango_tab_array_get_positions_in_pixels")
 	tab_array_get_positions_in_pixels :: proc(tab_array: ^TabArray) -> b32 ---
 	// Gets the number of tab stops in @tab_array.
-	@(link_name="pango_tab_array_get_size")
+	@(link_name = "pango_tab_array_get_size")
 	tab_array_get_size :: proc(tab_array: ^TabArray) -> c.int ---
 	// Gets the alignment and position of a tab stop.
-	@(link_name="pango_tab_array_get_tab")
+	@(link_name = "pango_tab_array_get_tab")
 	tab_array_get_tab :: proc(tab_array: ^TabArray, tab_index: c.int, alignment: ^TabAlign, location: ^c.int) ---
 	// If non-%NULL, @alignments and @locations are filled with allocated
 	// arrays.
 	//
 	// The arrays are of length [method@Pango.TabArray.get_size].
 	// You must free the returned array.
-	@(link_name="pango_tab_array_get_tabs")
+	@(link_name = "pango_tab_array_get_tabs")
 	tab_array_get_tabs :: proc(tab_array: ^TabArray, alignments: ^^TabAlign, locations: [^]^c.int) ---
 	// Resizes a tab array.
 	//
 	// You must subsequently initialize any tabs
 	// that were added as a result of growing the array.
-	@(link_name="pango_tab_array_resize")
+	@(link_name = "pango_tab_array_resize")
 	tab_array_resize :: proc(tab_array: ^TabArray, new_size: c.int) ---
 	// Sets the Unicode character to use as decimal point.
 	//
@@ -4298,17 +4298,17 @@ foreign lib {
 	//
 	// By default, Pango uses the decimal point according
 	// to the current locale.
-	@(link_name="pango_tab_array_set_decimal_point")
+	@(link_name = "pango_tab_array_set_decimal_point")
 	tab_array_set_decimal_point :: proc(tab_array: ^TabArray, tab_index: c.int, decimal_point: rune) ---
 	// Sets whether positions in this array are specified in
 	// pixels.
-	@(link_name="pango_tab_array_set_positions_in_pixels")
+	@(link_name = "pango_tab_array_set_positions_in_pixels")
 	tab_array_set_positions_in_pixels :: proc(tab_array: ^TabArray, positions_in_pixels: b32) ---
 	// Sets the alignment and location of a tab stop.
-	@(link_name="pango_tab_array_set_tab")
+	@(link_name = "pango_tab_array_set_tab")
 	tab_array_set_tab :: proc(tab_array: ^TabArray, tab_index: c.int, alignment: TabAlign, location: c.int) ---
 	// Utility function to ensure that the tab stops are in increasing order.
-	@(link_name="pango_tab_array_sort")
+	@(link_name = "pango_tab_array_sort")
 	tab_array_sort :: proc(tab_array: ^TabArray) ---
 	// Serializes a `PangoTabArray` to a string.
 	//
@@ -4329,16 +4329,16 @@ foreign lib {
 	//
 	//     100px 200px center:300px right:400px
 	// return transfer: full, nullable: false
-	@(link_name="pango_tab_array_to_string")
+	@(link_name = "pango_tab_array_to_string")
 	tab_array_to_string :: proc(tab_array: ^TabArray) -> cstring ---
 	// Deserializes a `PangoTabArray` from a string.
 	//
 	// This is the counterpart to [method@Pango.TabArray.to_string].
 	// See that functions for details about the format.
 	// return transfer: full, nullable: true
-	@(link_name="pango_tab_array_from_string")
+	@(link_name = "pango_tab_array_from_string")
 	pango_tab_array_from_string :: proc(text: cstring) -> ^TabArray ---
-	@(link_name="pango_context_get_type")
+	@(link_name = "pango_context_get_type")
 	context_get_type :: proc() -> c.size_t ---
 	// Creates a new `PangoContext` initialized to default values.
 	//
@@ -4352,7 +4352,7 @@ foreign lib {
 	// For instance, the GTK toolkit has, among others,
 	// `gtk_widget_get_pango_context()`. Use those instead.
 	// return transfer: full, nullable: false
-	@(link_name="pango_context_new")
+	@(link_name = "pango_context_new")
 	context_new :: proc() -> ^Context ---
 	// Forces a change in the context, which will cause any `PangoLayout`
 	// using this context to re-layout.
@@ -4361,25 +4361,25 @@ foreign lib {
 	// for Pango, something applications won't do. Backends should
 	// call this function if they have attached extra data to the context
 	// and such data is changed.
-	@(link_name="pango_context_changed")
+	@(link_name = "pango_context_changed")
 	context_changed :: proc(context_: ^Context) ---
 	// Retrieves the base direction for the context.
 	//
 	// See [method@Pango.Context.set_base_dir].
-	@(link_name="pango_context_get_base_dir")
+	@(link_name = "pango_context_get_base_dir")
 	context_get_base_dir :: proc(context_: ^Context) -> Direction ---
 	// Retrieves the base gravity for the context.
 	//
 	// See [method@Pango.Context.set_base_gravity].
-	@(link_name="pango_context_get_base_gravity")
+	@(link_name = "pango_context_get_base_gravity")
 	context_get_base_gravity :: proc(context_: ^Context) -> Gravity ---
 	// Retrieve the default font description for the context.
 	// return transfer: none, nullable: true
-	@(link_name="pango_context_get_font_description")
+	@(link_name = "pango_context_get_font_description")
 	context_get_font_description :: proc(context_: ^Context) -> ^FontDescription ---
 	// Gets the `PangoFontMap` used to look up fonts for this context.
 	// return transfer: none, nullable: true
-	@(link_name="pango_context_get_font_map")
+	@(link_name = "pango_context_get_font_map")
 	context_get_font_map :: proc(context_: ^Context) -> ^FontMap ---
 	// Retrieves the gravity for the context.
 	//
@@ -4387,22 +4387,22 @@ foreign lib {
 	// except for when the base gravity is %PANGO_GRAVITY_AUTO for
 	// which [func@Pango.Gravity.get_for_matrix] is used to return the
 	// gravity from the current context matrix.
-	@(link_name="pango_context_get_gravity")
+	@(link_name = "pango_context_get_gravity")
 	context_get_gravity :: proc(context_: ^Context) -> Gravity ---
 	// Retrieves the gravity hint for the context.
 	//
 	// See [method@Pango.Context.set_gravity_hint] for details.
-	@(link_name="pango_context_get_gravity_hint")
+	@(link_name = "pango_context_get_gravity_hint")
 	context_get_gravity_hint :: proc(context_: ^Context) -> GravityHint ---
 	// Retrieves the global language tag for the context.
-	@(link_name="pango_context_get_language")
+	@(link_name = "pango_context_get_language")
 	context_get_language :: proc(context_: ^Context) -> ^Language ---
 	// Gets the transformation matrix that will be applied when
 	// rendering with this context.
 	//
 	// See [method@Pango.Context.set_matrix].
 	// return transfer: none, nullable: true
-	@(link_name="pango_context_get_matrix")
+	@(link_name = "pango_context_get_matrix")
 	context_get_matrix :: proc(context_: ^Context) -> ^Matrix ---
 	// Get overall metric information for a particular font description.
 	//
@@ -4416,11 +4416,11 @@ foreign lib {
 	// the returned fonts would be a composite of the metrics for the fonts loaded
 	// for the individual families.
 	// return transfer: full, nullable: false
-	@(link_name="pango_context_get_metrics")
+	@(link_name = "pango_context_get_metrics")
 	context_get_metrics :: proc(context_: ^Context, desc: ^FontDescription, language: ^Language) -> ^FontMetrics ---
 	// Returns whether font rendering with this context should
 	// round glyph positions and widths.
-	@(link_name="pango_context_get_round_glyph_positions")
+	@(link_name = "pango_context_get_round_glyph_positions")
 	context_get_round_glyph_positions :: proc(context_: ^Context) -> b32 ---
 	// Returns the current serial number of @context.
 	//
@@ -4434,20 +4434,20 @@ foreign lib {
 	// This can be used to automatically detect changes to a `PangoContext`,
 	// and is only useful when implementing objects that need update when their
 	// `PangoContext` changes, like `PangoLayout`.
-	@(link_name="pango_context_get_serial")
+	@(link_name = "pango_context_get_serial")
 	context_get_serial :: proc(context_: ^Context) -> c.uint ---
 	// List all families for a context.
-	@(link_name="pango_context_list_families")
+	@(link_name = "pango_context_list_families")
 	context_list_families :: proc(context_: ^Context, families: [^]^^FontFamily, n_families: ^c.int) ---
 	// Loads the font in one of the fontmaps in the context
 	// that is the closest match for @desc.
 	// return transfer: full, nullable: true
-	@(link_name="pango_context_load_font")
+	@(link_name = "pango_context_load_font")
 	context_load_font :: proc(context_: ^Context, desc: ^FontDescription) -> ^Font ---
 	// Load a set of fonts in the context that can be used to render
 	// a font matching @desc.
 	// return transfer: full, nullable: true
-	@(link_name="pango_context_load_fontset")
+	@(link_name = "pango_context_load_fontset")
 	context_load_fontset :: proc(context_: ^Context, desc: ^FontDescription, language: ^Language) -> ^Fontset ---
 	// Sets the base direction for the context.
 	//
@@ -4457,15 +4457,15 @@ foreign lib {
 	// direction in the Unicode bidirectional algorithm. A value of
 	// %PANGO_DIRECTION_WEAK_LTR or %PANGO_DIRECTION_WEAK_RTL is used only
 	// for paragraphs that do not contain any strong characters themselves.
-	@(link_name="pango_context_set_base_dir")
+	@(link_name = "pango_context_set_base_dir")
 	context_set_base_dir :: proc(context_: ^Context, direction: Direction) ---
 	// Sets the base gravity for the context.
 	//
 	// The base gravity is used in laying vertical text out.
-	@(link_name="pango_context_set_base_gravity")
+	@(link_name = "pango_context_set_base_gravity")
 	context_set_base_gravity :: proc(context_: ^Context, gravity: Gravity) ---
 	// Set the default font description for the context
-	@(link_name="pango_context_set_font_description")
+	@(link_name = "pango_context_set_font_description")
 	context_set_font_description :: proc(context_: ^Context, desc: ^FontDescription) ---
 	// Sets the font map to be searched when fonts are looked-up
 	// in this context.
@@ -4473,7 +4473,7 @@ foreign lib {
 	// This is only for internal use by Pango backends, a `PangoContext`
 	// obtained via one of the recommended methods should already have a
 	// suitable font map.
-	@(link_name="pango_context_set_font_map")
+	@(link_name = "pango_context_set_font_map")
 	context_set_font_map :: proc(context_: ^Context, font_map: ^FontMap) ---
 	// Sets the gravity hint for the context.
 	//
@@ -4481,13 +4481,13 @@ foreign lib {
 	// is only relevant if gravity of the context as returned by
 	// [method@Pango.Context.get_gravity] is set to %PANGO_GRAVITY_EAST
 	// or %PANGO_GRAVITY_WEST.
-	@(link_name="pango_context_set_gravity_hint")
+	@(link_name = "pango_context_set_gravity_hint")
 	context_set_gravity_hint :: proc(context_: ^Context, hint: GravityHint) ---
 	// Sets the global language tag for the context.
 	//
 	// The default language for the locale of the running process
 	// can be found using [func@Pango.Language.get_default].
-	@(link_name="pango_context_set_language")
+	@(link_name = "pango_context_set_language")
 	context_set_language :: proc(context_: ^Context, language: ^Language) ---
 	// Sets the transformation matrix that will be applied when rendering
 	// with this context.
@@ -4497,7 +4497,7 @@ foreign lib {
 	// application of the matrix. So, they don't scale with the matrix, though
 	// they may change slightly for different matrices, depending on how the
 	// text is fit to the pixel grid.
-	@(link_name="pango_context_set_matrix")
+	@(link_name = "pango_context_set_matrix")
 	context_set_matrix :: proc(context_: ^Context, matrix_: ^Matrix) ---
 	// Sets whether font rendering with this context should
 	// round glyph positions and widths to integral positions,
@@ -4508,72 +4508,72 @@ foreign lib {
 	//
 	// The default value is to round glyph positions, to remain
 	// compatible with previous Pango behavior.
-	@(link_name="pango_context_set_round_glyph_positions")
+	@(link_name = "pango_context_set_round_glyph_positions")
 	context_set_round_glyph_positions :: proc(context_: ^Context, round_positions: b32) ---
-	@(link_name="pango_coverage_get_type")
+	@(link_name = "pango_coverage_get_type")
 	coverage_get_type :: proc() -> c.size_t ---
 	// Create a new `PangoCoverage`
 	// return transfer: full, nullable: false
-	@(link_name="pango_coverage_new")
+	@(link_name = "pango_coverage_new")
 	coverage_new :: proc() -> ^Coverage ---
 	// Copy an existing `PangoCoverage`.
 	// return transfer: full, nullable: false
-	@(link_name="pango_coverage_copy")
+	@(link_name = "pango_coverage_copy")
 	coverage_copy :: proc(coverage: ^Coverage) -> ^Coverage ---
 	// Determine whether a particular index is covered by @coverage.
-	@(link_name="pango_coverage_get")
+	@(link_name = "pango_coverage_get")
 	coverage_get :: proc(coverage: ^Coverage, index_: c.int) -> CoverageLevel ---
 	// Set the coverage for each index in @coverage to be the max (better)
 	// value of the current coverage for the index and the coverage for
 	// the corresponding index in @other.
-	@(link_name="pango_coverage_max")
+	@(link_name = "pango_coverage_max")
 	coverage_max :: proc(coverage: ^Coverage, other: ^Coverage) ---
 	// Increase the reference count on the `PangoCoverage` by one.
 	// return transfer: full, nullable: false
-	@(link_name="pango_coverage_ref")
+	@(link_name = "pango_coverage_ref")
 	coverage_ref :: proc(coverage: ^Coverage) -> ^Coverage ---
 	// Modify a particular index within @coverage
-	@(link_name="pango_coverage_set")
+	@(link_name = "pango_coverage_set")
 	coverage_set :: proc(coverage: ^Coverage, index_: c.int, level: CoverageLevel) ---
 	// Convert a `PangoCoverage` structure into a flat binary format.
-	@(link_name="pango_coverage_to_bytes")
+	@(link_name = "pango_coverage_to_bytes")
 	coverage_to_bytes :: proc(coverage: ^Coverage, bytes: ^[^]u8, n_bytes: ^c.int) ---
 	// Decrease the reference count on the `PangoCoverage` by one.
 	//
 	// If the result is zero, free the coverage and all associated memory.
-	@(link_name="pango_coverage_unref")
+	@(link_name = "pango_coverage_unref")
 	coverage_unref :: proc(coverage: ^Coverage) ---
 	// Convert data generated from [method@Pango.Coverage.to_bytes]
 	// back to a `PangoCoverage`.
 	// return transfer: full, nullable: true
-	@(link_name="pango_coverage_from_bytes")
+	@(link_name = "pango_coverage_from_bytes")
 	coverage_from_bytes :: proc(bytes: [^]u8, n_bytes: c.int) -> ^Coverage ---
-	@(link_name="pango_font_get_type")
+	@(link_name = "pango_font_get_type")
 	font_get_type :: proc() -> c.size_t ---
 	// Returns a description of the font, with font size set in points.
 	//
 	// Use [method@Pango.Font.describe_with_absolute_size] if you want
 	// the font size in device units.
 	// return transfer: full, nullable: false
-	@(link_name="pango_font_describe")
+	@(link_name = "pango_font_describe")
 	font_describe :: proc(font: ^Font) -> ^FontDescription ---
 	// Returns a description of the font, with absolute font size set
 	// in device units.
 	//
 	// Use [method@Pango.Font.describe] if you want the font size in points.
 	// return transfer: full, nullable: false
-	@(link_name="pango_font_describe_with_absolute_size")
+	@(link_name = "pango_font_describe_with_absolute_size")
 	font_describe_with_absolute_size :: proc(font: ^Font) -> ^FontDescription ---
 	// Computes the coverage map for a given font and language tag.
 	// return transfer: full, nullable: false
-	@(link_name="pango_font_get_coverage")
+	@(link_name = "pango_font_get_coverage")
 	font_get_coverage :: proc(font: ^Font, language: ^Language) -> ^Coverage ---
 	// Gets the `PangoFontFace` to which @font belongs.
 	//
 	// Note that this function can return `NULL` in cases
 	// where the font outlives its font map.
 	// return transfer: none, nullable: true
-	@(link_name="pango_font_get_face")
+	@(link_name = "pango_font_get_face")
 	font_get_face :: proc(font: ^Font) -> ^FontFace ---
 	// Obtain the OpenType features that are provided by the font.
 	//
@@ -4582,7 +4582,7 @@ foreign lib {
 	//
 	// Note that this does not include OpenType features which the
 	// rendering system enables by default.
-	@(link_name="pango_font_get_features")
+	@(link_name = "pango_font_get_features")
 	font_get_features :: proc(font: ^Font, features: [^]harfbuzz.feature_t, len_: c.uint, num_features: ^c.uint) ---
 	// Gets the font map for which the font was created.
 	//
@@ -4596,7 +4596,7 @@ foreign lib {
 	// font map is kept alive. In most uses this is not an issue
 	// as a `PangoContext` holds a reference to the font map.
 	// return transfer: none, nullable: true
-	@(link_name="pango_font_get_font_map")
+	@(link_name = "pango_font_get_font_map")
 	font_get_font_map :: proc(font: ^Font) -> ^FontMap ---
 	// Gets the logical and ink extents of a glyph within a font.
 	//
@@ -4609,7 +4609,7 @@ foreign lib {
 	//
 	// If @font is %NULL, this function gracefully sets some sane values in the
 	// output variables and returns.
-	@(link_name="pango_font_get_glyph_extents")
+	@(link_name = "pango_font_get_glyph_extents")
 	font_get_glyph_extents :: proc(font: ^Font, glyph: Glyph, ink_rect: ^Rectangle, logical_rect: ^Rectangle) ---
 	// Returns the languages that are supported by @font.
 	//
@@ -4620,7 +4620,7 @@ foreign lib {
 	// The returned array is only valid as long as the font
 	// and its fontmap are valid.
 	// return transfer: none, nullable: true
-	@(link_name="pango_font_get_languages")
+	@(link_name = "pango_font_get_languages")
 	font_get_languages :: proc(font: ^Font) -> ^[^]Language ---
 	// Gets overall metric information for a font.
 	//
@@ -4631,10 +4631,10 @@ foreign lib {
 	// If @font is %NULL, this function gracefully sets some sane values in the
 	// output variables and returns.
 	// return transfer: full, nullable: false
-	@(link_name="pango_font_get_metrics")
+	@(link_name = "pango_font_get_metrics")
 	font_get_metrics :: proc(font: ^Font, language: ^Language) -> ^FontMetrics ---
 	// Returns whether the font provides a glyph for this character.
-	@(link_name="pango_font_has_char")
+	@(link_name = "pango_font_has_char")
 	font_has_char :: proc(font: ^Font, wc: rune) -> b32 ---
 	// Serializes the @font in a way that can be uniquely identified.
 	//
@@ -4646,10 +4646,10 @@ foreign lib {
 	//
 	// To recreate a font from its serialized form, use [func@Pango.Font.deserialize].
 	// return transfer: full, nullable: false
-	@(link_name="pango_font_serialize")
+	@(link_name = "pango_font_serialize")
 	font_serialize :: proc(font: ^Font) -> ^glib.Bytes ---
 	// Frees an array of font descriptions.
-	@(link_name="pango_font_descriptions_free")
+	@(link_name = "pango_font_descriptions_free")
 	font_descriptions_free :: proc(descs: [^]^FontDescription, n_descs: c.int) ---
 	// Loads data previously created via [method@Pango.Font.serialize].
 	//
@@ -4659,9 +4659,9 @@ foreign lib {
 	// the one that was serialized, you can compare @bytes to the
 	// result of serializing the font again.
 	// return transfer: full, nullable: true
-	@(link_name="pango_font_deserialize")
+	@(link_name = "pango_font_deserialize")
 	font_deserialize :: proc(context_: ^Context, bytes: ^glib.Bytes, error_: ^^glib.Error) -> ^Font ---
-	@(link_name="pango_font_face_get_type")
+	@(link_name = "pango_font_face_get_type")
 	font_face_get_type :: proc() -> c.size_t ---
 	// Returns a font description that matches the face.
 	//
@@ -4669,24 +4669,24 @@ foreign lib {
 	// variant, weight and stretch of the face, but its size field
 	// will be unset.
 	// return transfer: full, nullable: false
-	@(link_name="pango_font_face_describe")
+	@(link_name = "pango_font_face_describe")
 	font_face_describe :: proc(face: ^FontFace) -> ^FontDescription ---
 	// Gets a name representing the style of this face.
 	//
 	// Note that a font family may contain multiple faces
 	// with the same name (e.g. a variable and a non-variable
 	// face for the same style).
-	@(link_name="pango_font_face_get_face_name")
+	@(link_name = "pango_font_face_get_face_name")
 	font_face_get_face_name :: proc(face: ^FontFace) -> cstring ---
 	// Gets the `PangoFontFamily` that @face belongs to.
-	@(link_name="pango_font_face_get_family")
+	@(link_name = "pango_font_face_get_family")
 	font_face_get_family :: proc(face: ^FontFace) -> ^FontFamily ---
 	// Returns whether a `PangoFontFace` is synthesized.
 	//
 	// This will be the case if the underlying font rendering engine
 	// creates this face from another face, by shearing, emboldening,
 	// lightening or modifying it in some other way.
-	@(link_name="pango_font_face_is_synthesized")
+	@(link_name = "pango_font_face_is_synthesized")
 	font_face_is_synthesized :: proc(face: ^FontFace) -> b32 ---
 	// List the available sizes for a font.
 	//
@@ -4694,20 +4694,20 @@ foreign lib {
 	// %NULL at the location pointed to by @sizes and 0 at the location pointed
 	// to by @n_sizes. The sizes returned are in Pango units and are sorted
 	// in ascending order.
-	@(link_name="pango_font_face_list_sizes")
+	@(link_name = "pango_font_face_list_sizes")
 	font_face_list_sizes :: proc(face: ^FontFace, sizes: [^]^c.int, n_sizes: ^c.int) ---
-	@(link_name="pango_font_family_get_type")
+	@(link_name = "pango_font_family_get_type")
 	font_family_get_type :: proc() -> c.size_t ---
 	// Gets the `PangoFontFace` of @family with the given name.
 	// return transfer: none, nullable: true
-	@(link_name="pango_font_family_get_face")
+	@(link_name = "pango_font_family_get_face")
 	font_family_get_face :: proc(family: ^FontFamily, name: cstring) -> ^FontFace ---
 	// Gets the name of the family.
 	//
 	// The name is unique among all fonts for the font backend and can
 	// be used in a `PangoFontDescription` to specify that a face from
 	// this family is desired.
-	@(link_name="pango_font_family_get_name")
+	@(link_name = "pango_font_family_get_name")
 	font_family_get_name :: proc(family: ^FontFamily) -> cstring ---
 	// A monospace font is a font designed for text display where the the
 	// characters form a regular grid.
@@ -4723,14 +4723,14 @@ foreign lib {
 	// [method@Pango.FontMetrics.get_approximate_digit_width], since the
 	// results of [method@Pango.FontMetrics.get_approximate_char_width] may
 	// be affected by double-width characters.
-	@(link_name="pango_font_family_is_monospace")
+	@(link_name = "pango_font_family_is_monospace")
 	font_family_is_monospace :: proc(family: ^FontFamily) -> b32 ---
 	// A variable font is a font which has axes that can be modified to
 	// produce different faces.
 	//
 	// Such axes are also known as _variations_; see
 	// [method@Pango.FontDescription.set_variations] for more information.
-	@(link_name="pango_font_family_is_variable")
+	@(link_name = "pango_font_family_is_variable")
 	font_family_is_variable :: proc(family: ^FontFamily) -> b32 ---
 	// Lists the different font faces that make up @family.
 	//
@@ -4742,15 +4742,15 @@ foreign lib {
 	//
 	// `PangoFontFamily` also implemented the [iface@Gio.ListModel] interface
 	// for enumerating faces.
-	@(link_name="pango_font_family_list_faces")
+	@(link_name = "pango_font_family_list_faces")
 	font_family_list_faces :: proc(family: ^FontFamily, faces: [^]^^FontFace, n_faces: ^c.int) ---
-	@(link_name="pango_font_map_get_type")
+	@(link_name = "pango_font_map_get_type")
 	font_map_get_type :: proc() -> c.size_t ---
 	// Loads a font file with one or more fonts into the `PangoFontMap`.
 	//
 	// The added fonts will take precedence over preexisting
 	// fonts with the same name.
-	@(link_name="pango_font_map_add_font_file")
+	@(link_name = "pango_font_map_add_font_file")
 	font_map_add_font_file :: proc(fontmap: ^FontMap, filename: cstring, error_: ^^glib.Error) -> b32 ---
 	// Forces a change in the fontmap, which will cause any `PangoContext`
 	// using this fontmap to change.
@@ -4759,7 +4759,7 @@ foreign lib {
 	// for Pango, something applications won't do. Backends should
 	// call this function if they have attached extra data to the
 	// fontmap and such data is changed.
-	@(link_name="pango_font_map_changed")
+	@(link_name = "pango_font_map_changed")
 	font_map_changed :: proc(fontmap: ^FontMap) ---
 	// Creates a `PangoContext` connected to @fontmap.
 	//
@@ -4771,11 +4771,11 @@ foreign lib {
 	// For instance, the GTK toolkit has, among others,
 	// gtk_widget_get_pango_context(). Use those instead.
 	// return transfer: full, nullable: false
-	@(link_name="pango_font_map_create_context")
+	@(link_name = "pango_font_map_create_context")
 	font_map_create_context :: proc(fontmap: ^FontMap) -> ^Context ---
 	// Gets a font family by name.
 	// return transfer: none, nullable: true
-	@(link_name="pango_font_map_get_family")
+	@(link_name = "pango_font_map_get_family")
 	font_map_get_family :: proc(fontmap: ^FontMap, name: cstring) -> ^FontFamily ---
 	// Returns the current serial number of @fontmap.
 	//
@@ -4789,7 +4789,7 @@ foreign lib {
 	//
 	// This can be used to automatically detect changes to a `PangoFontMap`,
 	// like in `PangoContext`.
-	@(link_name="pango_font_map_get_serial")
+	@(link_name = "pango_font_map_get_serial")
 	font_map_get_serial :: proc(fontmap: ^FontMap) -> c.uint ---
 	// List all families for a fontmap.
 	//
@@ -4797,16 +4797,16 @@ foreign lib {
 	//
 	// `PangoFontMap` also implemented the [iface@Gio.ListModel] interface
 	// for enumerating families.
-	@(link_name="pango_font_map_list_families")
+	@(link_name = "pango_font_map_list_families")
 	font_map_list_families :: proc(fontmap: ^FontMap, families: [^]^^FontFamily, n_families: ^c.int) ---
 	// Load the font in the fontmap that is the closest match for @desc.
 	// return transfer: full, nullable: true
-	@(link_name="pango_font_map_load_font")
+	@(link_name = "pango_font_map_load_font")
 	font_map_load_font :: proc(fontmap: ^FontMap, context_: ^Context, desc: ^FontDescription) -> ^Font ---
 	// Load a set of fonts in the fontmap that can be used to render
 	// a font matching @desc.
 	// return transfer: full, nullable: true
-	@(link_name="pango_font_map_load_fontset")
+	@(link_name = "pango_font_map_load_fontset")
 	font_map_load_fontset :: proc(fontmap: ^FontMap, context_: ^Context, desc: ^FontDescription, language: ^Language) -> ^Fontset ---
 	// Returns a new font that is like @font, except that it is scaled
 	// by @scale, its backend-dependent configuration (e.g. cairo font options)
@@ -4817,76 +4817,76 @@ foreign lib {
 	// scaling can be used to render a font on a hi-dpi display
 	// without changing its optical size.
 	// return transfer: full, nullable: false
-	@(link_name="pango_font_map_reload_font")
+	@(link_name = "pango_font_map_reload_font")
 	font_map_reload_font :: proc(fontmap: ^FontMap, font: ^Font, scale: c.double, context_: ^Context, variations: cstring) -> ^Font ---
-	@(link_name="pango_fontset_get_type")
+	@(link_name = "pango_fontset_get_type")
 	fontset_get_type :: proc() -> c.size_t ---
 	// Iterates through all the fonts in a fontset, calling @func for
 	// each one.
 	//
 	// If @func returns %TRUE, that stops the iteration.
-	@(link_name="pango_fontset_foreach")
+	@(link_name = "pango_fontset_foreach")
 	fontset_foreach :: proc(fontset: ^Fontset, func: FontsetForeachFunc, data: rawptr) ---
 	// Returns the font in the fontset that contains the best
 	// glyph for a Unicode character.
 	// return transfer: full, nullable: false
-	@(link_name="pango_fontset_get_font")
+	@(link_name = "pango_fontset_get_font")
 	fontset_get_font :: proc(fontset: ^Fontset, wc: c.uint) -> ^Font ---
 	// Get overall metric information for the fonts in the fontset.
 	// return transfer: full, nullable: false
-	@(link_name="pango_fontset_get_metrics")
+	@(link_name = "pango_fontset_get_metrics")
 	fontset_get_metrics :: proc(fontset: ^Fontset) -> ^FontMetrics ---
-	@(link_name="pango_fontset_simple_get_type")
+	@(link_name = "pango_fontset_simple_get_type")
 	fontset_simple_get_type :: proc() -> c.size_t ---
 	// Creates a new `PangoFontsetSimple` for the given language.
 	// return transfer: full, nullable: false
-	@(link_name="pango_fontset_simple_new")
+	@(link_name = "pango_fontset_simple_new")
 	fontset_simple_new :: proc(language: ^Language) -> ^FontsetSimple ---
 	// Adds a font to the fontset.
 	//
 	// The fontset takes ownership of @font.
-	@(link_name="pango_fontset_simple_append")
+	@(link_name = "pango_fontset_simple_append")
 	fontset_simple_append :: proc(fontset: ^FontsetSimple, font: ^Font) ---
 	// Returns the number of fonts in the fontset.
-	@(link_name="pango_fontset_simple_size")
+	@(link_name = "pango_fontset_simple_size")
 	fontset_simple_size :: proc(fontset: ^FontsetSimple) -> c.int ---
-	@(link_name="pango_layout_get_type")
+	@(link_name = "pango_layout_get_type")
 	layout_get_type :: proc() -> c.size_t ---
 	// Create a new `PangoLayout` object with attributes initialized to
 	// default values for a particular `PangoContext`.
 	// return transfer: full, nullable: false
-	@(link_name="pango_layout_new")
+	@(link_name = "pango_layout_new")
 	layout_new :: proc(context_: ^Context) -> ^Layout ---
 	// Forces recomputation of any state in the `PangoLayout` that
 	// might depend on the layout's context.
 	//
 	// This function should be called if you make changes to the context
 	// subsequent to creating the layout.
-	@(link_name="pango_layout_context_changed")
+	@(link_name = "pango_layout_context_changed")
 	layout_context_changed :: proc(layout: ^Layout) ---
 	// Creates a deep copy-by-value of the layout.
 	//
 	// The attribute list, tab array, and text from the original layout
 	// are all copied by value.
 	// return transfer: full, nullable: false
-	@(link_name="pango_layout_copy")
+	@(link_name = "pango_layout_copy")
 	layout_copy :: proc(src: ^Layout) -> ^Layout ---
 	// Gets the alignment for the layout: how partial lines are
 	// positioned within the horizontal space available.
-	@(link_name="pango_layout_get_alignment")
+	@(link_name = "pango_layout_get_alignment")
 	layout_get_alignment :: proc(layout: ^Layout) -> Alignment ---
 	// Gets the attribute list for the layout, if any.
 	// return transfer: none, nullable: true
-	@(link_name="pango_layout_get_attributes")
+	@(link_name = "pango_layout_get_attributes")
 	layout_get_attributes :: proc(layout: ^Layout) -> ^AttrList ---
 	// Gets whether to calculate the base direction for the layout
 	// according to its contents.
 	//
 	// See [method@Pango.Layout.set_auto_dir].
-	@(link_name="pango_layout_get_auto_dir")
+	@(link_name = "pango_layout_get_auto_dir")
 	layout_get_auto_dir :: proc(layout: ^Layout) -> b32 ---
 	// Gets the Y position of baseline of the first line in @layout.
-	@(link_name="pango_layout_get_baseline")
+	@(link_name = "pango_layout_get_baseline")
 	layout_get_baseline :: proc(layout: ^Layout) -> c.int ---
 	// Given an index within a layout, determines the positions that of the
 	// strong and weak cursors if the insertion point is at that index.
@@ -4899,14 +4899,14 @@ foreign lib {
 	//   <source srcset="caret-metrics-dark.png" media="(prefers-color-scheme: dark)">
 	//   <img alt="Caret metrics" src="caret-metrics-light.png">
 	// </picture>
-	@(link_name="pango_layout_get_caret_pos")
+	@(link_name = "pango_layout_get_caret_pos")
 	layout_get_caret_pos :: proc(layout: ^Layout, index_: c.int, strong_pos: ^Rectangle, weak_pos: ^Rectangle) ---
 	// Returns the number of Unicode characters in the
 	// the text of @layout.
-	@(link_name="pango_layout_get_character_count")
+	@(link_name = "pango_layout_get_character_count")
 	layout_get_character_count :: proc(layout: ^Layout) -> c.int ---
 	// Retrieves the `PangoContext` used for this layout.
-	@(link_name="pango_layout_get_context")
+	@(link_name = "pango_layout_get_context")
 	layout_get_context :: proc(layout: ^Layout) -> ^Context ---
 	// Given an index within a layout, determines the positions that of the
 	// strong and weak cursors if the insertion point is at that index.
@@ -4935,10 +4935,10 @@ foreign lib {
 	// cursor to the left. Typing a 'c' in this situation will insert the
 	// character after the 'b', and typing another Hebrew character, like 'ג',
 	// will insert it at the end.
-	@(link_name="pango_layout_get_cursor_pos")
+	@(link_name = "pango_layout_get_cursor_pos")
 	layout_get_cursor_pos :: proc(layout: ^Layout, index_: c.int, strong_pos: ^Rectangle, weak_pos: ^Rectangle) ---
 	// Gets the text direction at the given character position in @layout.
-	@(link_name="pango_layout_get_direction")
+	@(link_name = "pango_layout_get_direction")
 	layout_get_direction :: proc(layout: ^Layout, index: c.int) -> Direction ---
 	// Gets the type of ellipsization being performed for @layout.
 	//
@@ -4946,7 +4946,7 @@ foreign lib {
 	//
 	// Use [method@Pango.Layout.is_ellipsized] to query whether any
 	// paragraphs were actually ellipsized.
-	@(link_name="pango_layout_get_ellipsize")
+	@(link_name = "pango_layout_get_ellipsize")
 	layout_get_ellipsize :: proc(layout: ^Layout) -> EllipsizeMode ---
 	// Computes the logical and ink extents of @layout.
 	//
@@ -4958,43 +4958,43 @@ foreign lib {
 	//
 	// The extents are given in layout coordinates and in Pango units; layout
 	// coordinates begin at the top left corner of the layout.
-	@(link_name="pango_layout_get_extents")
+	@(link_name = "pango_layout_get_extents")
 	layout_get_extents :: proc(layout: ^Layout, ink_rect: ^Rectangle, logical_rect: ^Rectangle) ---
 	// Gets the font description for the layout, if any.
 	// return transfer: none, nullable: true
-	@(link_name="pango_layout_get_font_description")
+	@(link_name = "pango_layout_get_font_description")
 	layout_get_font_description :: proc(layout: ^Layout) -> ^FontDescription ---
 	// Gets the height of layout used for ellipsization.
 	//
 	// See [method@Pango.Layout.set_height] for details.
-	@(link_name="pango_layout_get_height")
+	@(link_name = "pango_layout_get_height")
 	layout_get_height :: proc(layout: ^Layout) -> c.int ---
 	// Gets the paragraph indent width in Pango units.
 	//
 	// A negative value indicates a hanging indentation.
-	@(link_name="pango_layout_get_indent")
+	@(link_name = "pango_layout_get_indent")
 	layout_get_indent :: proc(layout: ^Layout) -> c.int ---
 	// Returns an iterator to iterate over the visual extents of the layout.
 	// return transfer: full, nullable: false
-	@(link_name="pango_layout_get_iter")
+	@(link_name = "pango_layout_get_iter")
 	layout_get_iter :: proc(layout: ^Layout) -> ^LayoutIter ---
 	// Gets whether each complete line should be stretched to fill the entire
 	// width of the layout.
-	@(link_name="pango_layout_get_justify")
+	@(link_name = "pango_layout_get_justify")
 	layout_get_justify :: proc(layout: ^Layout) -> b32 ---
 	// Gets whether the last line should be stretched
 	// to fill the entire width of the layout.
-	@(link_name="pango_layout_get_justify_last_line")
+	@(link_name = "pango_layout_get_justify_last_line")
 	layout_get_justify_last_line :: proc(layout: ^Layout) -> b32 ---
 	// Retrieves a particular line from a `PangoLayout`.
 	//
 	// Use the faster [method@Pango.Layout.get_line_readonly] if you do not
 	// plan to modify the contents of the line (glyphs, glyph widths, etc.).
 	// return transfer: none, nullable: true
-	@(link_name="pango_layout_get_line")
+	@(link_name = "pango_layout_get_line")
 	layout_get_line :: proc(layout: ^Layout, line: c.int) -> ^LayoutLine ---
 	// Retrieves the count of lines for the @layout.
-	@(link_name="pango_layout_get_line_count")
+	@(link_name = "pango_layout_get_line_count")
 	layout_get_line_count :: proc(layout: ^Layout) -> c.int ---
 	// Retrieves a particular line from a `PangoLayout`.
 	//
@@ -5002,29 +5002,29 @@ foreign lib {
 	// but the user is not expected to modify the contents of the line
 	// (glyphs, glyph widths, etc.).
 	// return transfer: none, nullable: true
-	@(link_name="pango_layout_get_line_readonly")
+	@(link_name = "pango_layout_get_line_readonly")
 	layout_get_line_readonly :: proc(layout: ^Layout, line: c.int) -> ^LayoutLine ---
 	// Gets the line spacing factor of @layout.
 	//
 	// See [method@Pango.Layout.set_line_spacing].
-	@(link_name="pango_layout_get_line_spacing")
+	@(link_name = "pango_layout_get_line_spacing")
 	layout_get_line_spacing :: proc(layout: ^Layout) -> c.float ---
 	// Returns the lines of the @layout as a list.
 	//
 	// Use the faster [method@Pango.Layout.get_lines_readonly] if you do not
 	// plan to modify the contents of the lines (glyphs, glyph widths, etc.).
-	@(link_name="pango_layout_get_lines")
+	@(link_name = "pango_layout_get_lines")
 	layout_get_lines :: proc(layout: ^Layout) -> ^glib.SList ---
 	// Returns the lines of the @layout as a list.
 	//
 	// This is a faster alternative to [method@Pango.Layout.get_lines],
 	// but the user is not expected to modify the contents of the lines
 	// (glyphs, glyph widths, etc.).
-	@(link_name="pango_layout_get_lines_readonly")
+	@(link_name = "pango_layout_get_lines_readonly")
 	layout_get_lines_readonly :: proc(layout: ^Layout) -> ^glib.SList ---
 	// Retrieves an array of logical attributes for each character in
 	// the @layout.
-	@(link_name="pango_layout_get_log_attrs")
+	@(link_name = "pango_layout_get_log_attrs")
 	layout_get_log_attrs :: proc(layout: ^Layout, attrs: [^]^LogAttr, n_attrs: ^c.int) ---
 	// Retrieves an array of logical attributes for each character in
 	// the @layout.
@@ -5037,7 +5037,7 @@ foreign lib {
 	// than the total number of characters in the layout, since there
 	// need to be attributes corresponding to both the position before
 	// the first character and the position after the last character.
-	@(link_name="pango_layout_get_log_attrs_readonly")
+	@(link_name = "pango_layout_get_log_attrs_readonly")
 	layout_get_log_attrs_readonly :: proc(layout: ^Layout, n_attrs: ^c.int) -> [^]LogAttr ---
 	// Computes the logical and ink extents of @layout in device units.
 	//
@@ -5045,7 +5045,7 @@ foreign lib {
 	// two [func@extents_to_pixels] calls, rounding @ink_rect and @logical_rect
 	// such that the rounded rectangles fully contain the unrounded one (that is,
 	// passes them as first argument to [func@Pango.extents_to_pixels]).
-	@(link_name="pango_layout_get_pixel_extents")
+	@(link_name = "pango_layout_get_pixel_extents")
 	layout_get_pixel_extents :: proc(layout: ^Layout, ink_rect: ^Rectangle, logical_rect: ^Rectangle) ---
 	// Determines the logical width and height of a `PangoLayout` in device
 	// units.
@@ -5053,7 +5053,7 @@ foreign lib {
 	// [method@Pango.Layout.get_size] returns the width and height
 	// scaled by %PANGO_SCALE. This is simply a convenience function
 	// around [method@Pango.Layout.get_pixel_extents].
-	@(link_name="pango_layout_get_pixel_size")
+	@(link_name = "pango_layout_get_pixel_size")
 	layout_get_pixel_size :: proc(layout: ^Layout, width: ^c.int, height: ^c.int) ---
 	// Returns the current serial number of @layout.
 	//
@@ -5067,21 +5067,21 @@ foreign lib {
 	// and is useful for example to decide whether a layout needs redrawing.
 	// To force the serial to be increased, use
 	// [method@Pango.Layout.context_changed].
-	@(link_name="pango_layout_get_serial")
+	@(link_name = "pango_layout_get_serial")
 	layout_get_serial :: proc(layout: ^Layout) -> c.uint ---
 	// Obtains whether @layout is in single paragraph mode.
 	//
 	// See [method@Pango.Layout.set_single_paragraph_mode].
-	@(link_name="pango_layout_get_single_paragraph_mode")
+	@(link_name = "pango_layout_get_single_paragraph_mode")
 	layout_get_single_paragraph_mode :: proc(layout: ^Layout) -> b32 ---
 	// Determines the logical width and height of a `PangoLayout` in Pango
 	// units.
 	//
 	// This is simply a convenience function around [method@Pango.Layout.get_extents].
-	@(link_name="pango_layout_get_size")
+	@(link_name = "pango_layout_get_size")
 	layout_get_size :: proc(layout: ^Layout, width: ^c.int, height: ^c.int) ---
 	// Gets the amount of spacing between the lines of the layout.
-	@(link_name="pango_layout_get_spacing")
+	@(link_name = "pango_layout_get_spacing")
 	layout_get_spacing :: proc(layout: ^Layout) -> c.int ---
 	// Gets the current `PangoTabArray` used by this layout.
 	//
@@ -5090,12 +5090,12 @@ foreign lib {
 	//
 	// The return value should be freed with [method@Pango.TabArray.free].
 	// return transfer: full, nullable: true
-	@(link_name="pango_layout_get_tabs")
+	@(link_name = "pango_layout_get_tabs")
 	layout_get_tabs :: proc(layout: ^Layout) -> ^TabArray ---
 	// Gets the text in the layout.
 	//
 	// The returned text should not be freed or modified.
-	@(link_name="pango_layout_get_text")
+	@(link_name = "pango_layout_get_text")
 	layout_get_text :: proc(layout: ^Layout) -> cstring ---
 	// Counts the number of unknown glyphs in @layout.
 	//
@@ -5103,21 +5103,21 @@ foreign lib {
 	// available to render all characters in a certain string, or when
 	// used in combination with %PANGO_ATTR_FALLBACK, to check if a
 	// certain font supports all the characters in the string.
-	@(link_name="pango_layout_get_unknown_glyphs_count")
+	@(link_name = "pango_layout_get_unknown_glyphs_count")
 	layout_get_unknown_glyphs_count :: proc(layout: ^Layout) -> c.int ---
 	// Gets the width to which the lines of the `PangoLayout` should wrap.
-	@(link_name="pango_layout_get_width")
+	@(link_name = "pango_layout_get_width")
 	layout_get_width :: proc(layout: ^Layout) -> c.int ---
 	// Gets the wrap mode for the layout.
 	//
 	// Use [method@Pango.Layout.is_wrapped] to query whether
 	// any paragraphs were actually wrapped.
-	@(link_name="pango_layout_get_wrap")
+	@(link_name = "pango_layout_get_wrap")
 	layout_get_wrap :: proc(layout: ^Layout) -> WrapMode ---
 	// Converts from byte @index_ within the @layout to line and X position.
 	//
 	// The X position is measured from the left edge of the line.
-	@(link_name="pango_layout_index_to_line_x")
+	@(link_name = "pango_layout_index_to_line_x")
 	layout_index_to_line_x :: proc(layout: ^Layout, index_: c.int, trailing: b32, line: ^c.int, x_pos: ^c.int) ---
 	// Converts from an index within a `PangoLayout` to the onscreen position
 	// corresponding to the grapheme at that index.
@@ -5126,7 +5126,7 @@ foreign lib {
 	// always the leading edge of the grapheme and `pos->x + pos->width` the
 	// trailing edge of the grapheme. If the directionality of the grapheme
 	// is right-to-left, then `pos->width` will be negative.
-	@(link_name="pango_layout_index_to_pos")
+	@(link_name = "pango_layout_index_to_pos")
 	layout_index_to_pos :: proc(layout: ^Layout, index_: c.int, pos: ^Rectangle) ---
 	// Queries whether the layout had to ellipsize any paragraphs.
 	//
@@ -5134,14 +5134,14 @@ foreign lib {
 	// is not %PANGO_ELLIPSIZE_NONE, a positive width is set on @layout,
 	// and there are paragraphs exceeding that width that have to be
 	// ellipsized.
-	@(link_name="pango_layout_is_ellipsized")
+	@(link_name = "pango_layout_is_ellipsized")
 	layout_is_ellipsized :: proc(layout: ^Layout) -> b32 ---
 	// Queries whether the layout had to wrap any paragraphs.
 	//
 	// This returns %TRUE if a positive width is set on @layout,
 	// and there are paragraphs exceeding the layout width that have
 	// to be wrapped.
-	@(link_name="pango_layout_is_wrapped")
+	@(link_name = "pango_layout_is_wrapped")
 	layout_is_wrapped :: proc(layout: ^Layout) -> b32 ---
 	// Computes a new cursor position from an old position and a direction.
 	//
@@ -5158,7 +5158,7 @@ foreign lib {
 	// Motion here is in cursor positions, not in characters, so a single
 	// call to this function may move the cursor over multiple characters
 	// when multiple characters combine to form a single grapheme.
-	@(link_name="pango_layout_move_cursor_visually")
+	@(link_name = "pango_layout_move_cursor_visually")
 	layout_move_cursor_visually :: proc(layout: ^Layout, strong: b32, old_index: c.int, old_trailing: c.int, direction: c.int, new_index: ^c.int, new_trailing: ^c.int) ---
 	// Serializes the @layout for later deserialization via [func@Pango.Layout.deserialize].
 	//
@@ -5169,18 +5169,18 @@ foreign lib {
 	// The intended use of this function is testing, benchmarking and debugging.
 	// The format is not meant as a permanent storage format.
 	// return transfer: full, nullable: false
-	@(link_name="pango_layout_serialize")
+	@(link_name = "pango_layout_serialize")
 	layout_serialize :: proc(layout: ^Layout, flags: LayoutSerializeFlags) -> ^glib.Bytes ---
 	// Sets the alignment for the layout: how partial lines are
 	// positioned within the horizontal space available.
 	//
 	// The default alignment is %PANGO_ALIGN_LEFT.
-	@(link_name="pango_layout_set_alignment")
+	@(link_name = "pango_layout_set_alignment")
 	layout_set_alignment :: proc(layout: ^Layout, alignment: Alignment) ---
 	// Sets the text attributes for a layout object.
 	//
 	// References @attrs, so the caller can unref its reference.
-	@(link_name="pango_layout_set_attributes")
+	@(link_name = "pango_layout_set_attributes")
 	layout_set_attributes :: proc(layout: ^Layout, attrs: ^AttrList) ---
 	// Sets whether to calculate the base direction
 	// for the layout according to its contents.
@@ -5198,7 +5198,7 @@ foreign lib {
 	// When the auto-computed direction of a paragraph differs from the
 	// base direction of the context, the interpretation of
 	// %PANGO_ALIGN_LEFT and %PANGO_ALIGN_RIGHT are swapped.
-	@(link_name="pango_layout_set_auto_dir")
+	@(link_name = "pango_layout_set_auto_dir")
 	layout_set_auto_dir :: proc(layout: ^Layout, auto_dir: b32) ---
 	// Sets the type of ellipsization being performed for @layout.
 	//
@@ -5215,13 +5215,13 @@ foreign lib {
 	// The default value is %PANGO_ELLIPSIZE_NONE.
 	//
 	// See [method@Pango.Layout.set_height] for details.
-	@(link_name="pango_layout_set_ellipsize")
+	@(link_name = "pango_layout_set_ellipsize")
 	layout_set_ellipsize :: proc(layout: ^Layout, ellipsize: EllipsizeMode) ---
 	// Sets the default font description for the layout.
 	//
 	// If no font description is set on the layout, the
 	// font description from the layout's context is used.
-	@(link_name="pango_layout_set_font_description")
+	@(link_name = "pango_layout_set_font_description")
 	layout_set_font_description :: proc(layout: ^Layout, desc: ^FontDescription) ---
 	// Sets the height to which the `PangoLayout` should be ellipsized at.
 	//
@@ -5248,7 +5248,7 @@ foreign lib {
 	// The behavior is undefined if a height other than -1 is set and
 	// ellipsization mode is set to %PANGO_ELLIPSIZE_NONE, and may change in the
 	// future.
-	@(link_name="pango_layout_set_height")
+	@(link_name = "pango_layout_set_height")
 	layout_set_height :: proc(layout: ^Layout, height: c.int) ---
 	// Sets the width in Pango units to indent each paragraph.
 	//
@@ -5260,7 +5260,7 @@ foreign lib {
 	// %PANGO_ALIGN_CENTER.
 	//
 	// The default value is 0.
-	@(link_name="pango_layout_set_indent")
+	@(link_name = "pango_layout_set_indent")
 	layout_set_indent :: proc(layout: ^Layout, indent: c.int) ---
 	// Sets whether each complete line should be stretched to fill the
 	// entire width of the layout.
@@ -5279,7 +5279,7 @@ foreign lib {
 	// The default value is %FALSE.
 	//
 	// Also see [method@Pango.Layout.set_justify_last_line].
-	@(link_name="pango_layout_set_justify")
+	@(link_name = "pango_layout_set_justify")
 	layout_set_justify :: proc(layout: ^Layout, justify: b32) ---
 	// Sets whether the last line should be stretched to fill the
 	// entire width of the layout.
@@ -5288,7 +5288,7 @@ foreign lib {
 	// been called as well.
 	//
 	// The default value is %FALSE.
-	@(link_name="pango_layout_set_justify_last_line")
+	@(link_name = "pango_layout_set_justify_last_line")
 	layout_set_justify_last_line :: proc(layout: ^Layout, justify: b32) ---
 	// Sets a factor for line spacing.
 	//
@@ -5306,7 +5306,7 @@ foreign lib {
 	//
 	// Note: for semantics that are closer to the CSS line-height
 	// property, see [func@Pango.attr_line_height_new].
-	@(link_name="pango_layout_set_line_spacing")
+	@(link_name = "pango_layout_set_line_spacing")
 	layout_set_line_spacing :: proc(layout: ^Layout, factor: c.float) ---
 	// Sets the layout text and attribute list from marked-up text.
 	//
@@ -5316,7 +5316,7 @@ foreign lib {
 	//
 	// This is the same as [method@Pango.Layout.set_markup_with_accel],
 	// but the markup text isn't scanned for accelerators.
-	@(link_name="pango_layout_set_markup")
+	@(link_name = "pango_layout_set_markup")
 	layout_set_markup :: proc(layout: ^Layout, markup: cstring, length: c.int) ---
 	// Sets the layout text and attribute list from marked-up text.
 	//
@@ -5331,7 +5331,7 @@ foreign lib {
 	// and the first character so marked will be returned in @accel_char.
 	// Two @accel_marker characters following each other produce a single
 	// literal @accel_marker character.
-	@(link_name="pango_layout_set_markup_with_accel")
+	@(link_name = "pango_layout_set_markup_with_accel")
 	layout_set_markup_with_accel :: proc(layout: ^Layout, markup: cstring, length: c.int, accel_marker: rune, accel_char: ^rune) ---
 	// Sets the single paragraph mode of @layout.
 	//
@@ -5341,7 +5341,7 @@ foreign lib {
 	// you want to allow editing of newlines on a single text line.
 	//
 	// The default value is %FALSE.
-	@(link_name="pango_layout_set_single_paragraph_mode")
+	@(link_name = "pango_layout_set_single_paragraph_mode")
 	layout_set_single_paragraph_mode :: proc(layout: ^Layout, setting: b32) ---
 	// Sets the amount of spacing in Pango units between
 	// the lines of the layout.
@@ -5359,7 +5359,7 @@ foreign lib {
 	//
 	// Note: for semantics that are closer to the CSS line-height
 	// property, see [func@Pango.attr_line_height_new].
-	@(link_name="pango_layout_set_spacing")
+	@(link_name = "pango_layout_set_spacing")
 	layout_set_spacing :: proc(layout: ^Layout, spacing: c.int) ---
 	// Sets the tabs to use for @layout, overriding the default tabs.
 	//
@@ -5374,7 +5374,7 @@ foreign lib {
 	// Justification will move content away from its tab-aligned
 	// positions. The same is true for alignments other than
 	// %PANGO_ALIGN_LEFT.
-	@(link_name="pango_layout_set_tabs")
+	@(link_name = "pango_layout_set_tabs")
 	layout_set_tabs :: proc(layout: ^Layout, tabs: ^TabArray) ---
 	// Sets the text of the layout.
 	//
@@ -5386,13 +5386,13 @@ foreign lib {
 	// may want to call [method@Pango.Layout.set_attributes] to clear the
 	// attributes set on the layout from the markup as this function does
 	// not clear attributes.
-	@(link_name="pango_layout_set_text")
+	@(link_name = "pango_layout_set_text")
 	layout_set_text :: proc(layout: ^Layout, text: cstring, length: c.int) ---
 	// Sets the width to which the lines of the `PangoLayout` should wrap or
 	// get ellipsized.
 	//
 	// The default value is -1: no width set.
-	@(link_name="pango_layout_set_width")
+	@(link_name = "pango_layout_set_width")
 	layout_set_width :: proc(layout: ^Layout, width: c.int) ---
 	// Sets the wrap mode.
 	//
@@ -5401,7 +5401,7 @@ foreign lib {
 	// set the width to -1.
 	//
 	// The default value is %PANGO_WRAP_WORD.
-	@(link_name="pango_layout_set_wrap")
+	@(link_name = "pango_layout_set_wrap")
 	layout_set_wrap :: proc(layout: ^Layout, wrap: WrapMode) ---
 	// A convenience method to serialize a layout to a file.
 	//
@@ -5412,7 +5412,7 @@ foreign lib {
 	//
 	// It is mostly intended for use inside a debugger to quickly dump
 	// a layout to a file for later inspection.
-	@(link_name="pango_layout_write_to_file")
+	@(link_name = "pango_layout_write_to_file")
 	layout_write_to_file :: proc(layout: ^Layout, flags: LayoutSerializeFlags, filename: cstring, error_: ^^glib.Error) -> b32 ---
 	// Converts from X and Y position within a layout to the byte index to the
 	// character at that logical position.
@@ -5423,7 +5423,7 @@ foreign lib {
 	// chosen as described for [method@Pango.LayoutLine.x_to_index]. If either
 	// the X or Y positions were not inside the layout, then the function returns
 	// %FALSE; on an exact hit, it returns %TRUE.
-	@(link_name="pango_layout_xy_to_index")
+	@(link_name = "pango_layout_xy_to_index")
 	layout_xy_to_index :: proc(layout: ^Layout, x: c.int, y: c.int, index_: ^c.int, trailing: ^c.int) -> b32 ---
 	// Loads data previously created via [method@Pango.Layout.serialize].
 	//
@@ -5433,9 +5433,9 @@ foreign lib {
 	// the one that was serialized, you can compare @bytes to the
 	// result of serializing the layout again.
 	// return transfer: full, nullable: true
-	@(link_name="pango_layout_deserialize")
+	@(link_name = "pango_layout_deserialize")
 	layout_deserialize :: proc(context_: ^Context, bytes: ^glib.Bytes, flags: LayoutDeserializeFlags, error_: ^^glib.Error) -> ^Layout ---
-	@(link_name="pango_renderer_get_type")
+	@(link_name = "pango_renderer_get_type")
 	renderer_get_type :: proc() -> c.size_t ---
 	// Does initial setup before rendering operations on @renderer.
 	//
@@ -5446,12 +5446,12 @@ foreign lib {
 	// Calls to [method@Pango.Renderer.activate] and
 	// [method@Pango.Renderer.deactivate] can be nested and the
 	// renderer will only be initialized and deinitialized once.
-	@(link_name="pango_renderer_activate")
+	@(link_name = "pango_renderer_activate")
 	renderer_activate :: proc(renderer: ^Renderer) ---
 	// Cleans up after rendering operations on @renderer.
 	//
 	// See docs for [method@Pango.Renderer.activate].
-	@(link_name="pango_renderer_deactivate")
+	@(link_name = "pango_renderer_deactivate")
 	renderer_deactivate :: proc(renderer: ^Renderer) ---
 	// Draw a squiggly line that approximately covers the given rectangle
 	// in the style of an underline used to indicate a spelling error.
@@ -5462,10 +5462,10 @@ foreign lib {
 	//
 	// This should be called while @renderer is already active.
 	// Use [method@Pango.Renderer.activate] to activate a renderer.
-	@(link_name="pango_renderer_draw_error_underline")
+	@(link_name = "pango_renderer_draw_error_underline")
 	renderer_draw_error_underline :: proc(renderer: ^Renderer, x: c.int, y: c.int, width: c.int, height: c.int) ---
 	// Draws a single glyph with coordinates in device space.
-	@(link_name="pango_renderer_draw_glyph")
+	@(link_name = "pango_renderer_draw_glyph")
 	renderer_draw_glyph :: proc(renderer: ^Renderer, font: ^Font, glyph: Glyph, x: c.double, y: c.double) ---
 	// Draws the glyphs in @glyph_item with the specified `PangoRenderer`,
 	// embedding the text associated with the glyphs in the output if the
@@ -5485,41 +5485,41 @@ foreign lib {
 	//
 	// The default implementation of this method simply falls back to
 	// [method@Pango.Renderer.draw_glyphs].
-	@(link_name="pango_renderer_draw_glyph_item")
+	@(link_name = "pango_renderer_draw_glyph_item")
 	renderer_draw_glyph_item :: proc(renderer: ^Renderer, text: cstring, glyph_item: ^GlyphItem, x: c.int, y: c.int) ---
 	// Draws the glyphs in @glyphs with the specified `PangoRenderer`.
-	@(link_name="pango_renderer_draw_glyphs")
+	@(link_name = "pango_renderer_draw_glyphs")
 	renderer_draw_glyphs :: proc(renderer: ^Renderer, font: ^Font, glyphs: ^GlyphString, x: c.int, y: c.int) ---
 	// Draws @layout with the specified `PangoRenderer`.
 	//
 	// This is equivalent to drawing the lines of the layout, at their
 	// respective positions relative to @x, @y.
-	@(link_name="pango_renderer_draw_layout")
+	@(link_name = "pango_renderer_draw_layout")
 	renderer_draw_layout :: proc(renderer: ^Renderer, layout: ^Layout, x: c.int, y: c.int) ---
 	// Draws @line with the specified `PangoRenderer`.
 	//
 	// This draws the glyph items that make up the line, as well as
 	// shapes, backgrounds and lines that are specified by the attributes
 	// of those items.
-	@(link_name="pango_renderer_draw_layout_line")
+	@(link_name = "pango_renderer_draw_layout_line")
 	renderer_draw_layout_line :: proc(renderer: ^Renderer, line: ^LayoutLine, x: c.int, y: c.int) ---
 	// Draws an axis-aligned rectangle in user space coordinates with the
 	// specified `PangoRenderer`.
 	//
 	// This should be called while @renderer is already active.
 	// Use [method@Pango.Renderer.activate] to activate a renderer.
-	@(link_name="pango_renderer_draw_rectangle")
+	@(link_name = "pango_renderer_draw_rectangle")
 	renderer_draw_rectangle :: proc(renderer: ^Renderer, part: RenderPart, x: c.int, y: c.int, width: c.int, height: c.int) ---
 	// Draws a trapezoid with the parallel sides aligned with the X axis
 	// using the given `PangoRenderer`; coordinates are in device space.
-	@(link_name="pango_renderer_draw_trapezoid")
+	@(link_name = "pango_renderer_draw_trapezoid")
 	renderer_draw_trapezoid :: proc(renderer: ^Renderer, part: RenderPart, y1_: c.double, x11: c.double, x21: c.double, y2: c.double, x12: c.double, x22: c.double) ---
 	// Gets the current alpha for the specified part.
-	@(link_name="pango_renderer_get_alpha")
+	@(link_name = "pango_renderer_get_alpha")
 	renderer_get_alpha :: proc(renderer: ^Renderer, part: RenderPart) -> u16 ---
 	// Gets the current rendering color for the specified part.
 	// return transfer: none, nullable: true
-	@(link_name="pango_renderer_get_color")
+	@(link_name = "pango_renderer_get_color")
 	renderer_get_color :: proc(renderer: ^Renderer, part: RenderPart) -> ^Color ---
 	// Gets the layout currently being rendered using @renderer.
 	//
@@ -5529,7 +5529,7 @@ foreign lib {
 	// The returned layout should not be modified while still being
 	// rendered.
 	// return transfer: none, nullable: true
-	@(link_name="pango_renderer_get_layout")
+	@(link_name = "pango_renderer_get_layout")
 	renderer_get_layout :: proc(renderer: ^Renderer) -> ^Layout ---
 	// Gets the layout line currently being rendered using @renderer.
 	//
@@ -5539,14 +5539,14 @@ foreign lib {
 	// The returned layout line should not be modified while still being
 	// rendered.
 	// return transfer: none, nullable: true
-	@(link_name="pango_renderer_get_layout_line")
+	@(link_name = "pango_renderer_get_layout_line")
 	renderer_get_layout_line :: proc(renderer: ^Renderer) -> ^LayoutLine ---
 	// Gets the transformation matrix that will be applied when
 	// rendering.
 	//
 	// See [method@Pango.Renderer.set_matrix].
 	// return transfer: none, nullable: true
-	@(link_name="pango_renderer_get_matrix")
+	@(link_name = "pango_renderer_get_matrix")
 	renderer_get_matrix :: proc(renderer: ^Renderer) -> ^Matrix ---
 	// Informs Pango that the way that the rendering is done
 	// for @part has changed.
@@ -5563,21 +5563,21 @@ foreign lib {
 	// When the stipple changes or underlines with different stipples
 	// might be joined together. Pango automatically calls this for
 	// changes to colors. (See [method@Pango.Renderer.set_color])
-	@(link_name="pango_renderer_part_changed")
+	@(link_name = "pango_renderer_part_changed")
 	renderer_part_changed :: proc(renderer: ^Renderer, part: RenderPart) ---
 	// Sets the alpha for part of the rendering.
 	//
 	// Note that the alpha may only be used if a color is
 	// specified for @part as well.
-	@(link_name="pango_renderer_set_alpha")
+	@(link_name = "pango_renderer_set_alpha")
 	renderer_set_alpha :: proc(renderer: ^Renderer, part: RenderPart, alpha: u16) ---
 	// Sets the color for part of the rendering.
 	//
 	// Also see [method@Pango.Renderer.set_alpha].
-	@(link_name="pango_renderer_set_color")
+	@(link_name = "pango_renderer_set_color")
 	renderer_set_color :: proc(renderer: ^Renderer, part: RenderPart, color: ^Color) ---
 	// Sets the transformation matrix that will be applied when rendering.
-	@(link_name="pango_renderer_set_matrix")
+	@(link_name = "pango_renderer_set_matrix")
 	renderer_set_matrix :: proc(renderer: ^Renderer, matrix_: ^Matrix) ---
 }
 

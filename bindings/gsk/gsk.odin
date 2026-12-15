@@ -17,52 +17,52 @@ import cairo "../cairo"
 // on blending and blend modes.
 BlendMode :: enum c.int {
 	// The default blend mode, which specifies no blending
-	DEFAULT = 0,
+	DEFAULT     = 0,
 	// The source color is multiplied by the destination
 	//   and replaces the destination
-	MULTIPLY = 1,
+	MULTIPLY    = 1,
 	// Multiplies the complements of the destination and source
 	//   color values, then complements the result.
-	SCREEN = 2,
+	SCREEN      = 2,
 	// Multiplies or screens the colors, depending on the
 	//   destination color value. This is the inverse of hard-list
-	OVERLAY = 3,
+	OVERLAY     = 3,
 	// Selects the darker of the destination and source colors
-	DARKEN = 4,
+	DARKEN      = 4,
 	// Selects the lighter of the destination and source colors
-	LIGHTEN = 5,
+	LIGHTEN     = 5,
 	// Brightens the destination color to reflect the source color
 	COLOR_DODGE = 6,
 	// Darkens the destination color to reflect the source color
-	COLOR_BURN = 7,
+	COLOR_BURN  = 7,
 	// Multiplies or screens the colors, depending on the source color value
-	HARD_LIGHT = 8,
+	HARD_LIGHT  = 8,
 	// Darkens or lightens the colors, depending on the source color value
-	SOFT_LIGHT = 9,
+	SOFT_LIGHT  = 9,
 	// Subtracts the darker of the two constituent colors from the lighter color
-	DIFFERENCE = 10,
+	DIFFERENCE  = 10,
 	// Produces an effect similar to that of the difference mode but lower in contrast
-	EXCLUSION = 11,
+	EXCLUSION   = 11,
 	// Creates a color with the hue and saturation of the source color and the luminosity of the destination color
-	COLOR = 12,
+	COLOR       = 12,
 	// Creates a color with the hue of the source color and the saturation and luminosity of the destination color
-	HUE = 13,
+	HUE         = 13,
 	// Creates a color with the saturation of the source color and the hue and luminosity of the destination color
-	SATURATION = 14,
+	SATURATION  = 14,
 	// Creates a color with the luminosity of the source color and the hue and saturation of the destination color
-	LUMINOSITY = 15,
+	LUMINOSITY  = 15,
 }
 
 // The corner indices used by `GskRoundedRect`.
 Corner :: enum c.int {
 	// The top left corner
-	TOP_LEFT = 0,
+	TOP_LEFT     = 0,
 	// The top right corner
-	TOP_RIGHT = 1,
+	TOP_RIGHT    = 1,
 	// The bottom right corner
 	BOTTOM_RIGHT = 2,
 	// The bottom left corner
-	BOTTOM_LEFT = 3,
+	BOTTOM_LEFT  = 3,
 }
 
 // Specifies how paths are filled.
@@ -83,7 +83,7 @@ FillRule :: enum c.int {
 	//   from right to left, counts -1. (Left and right are determined
 	//   from the perspective of looking along the ray from the starting
 	//   point.) If the total count is non-zero, the point will be filled.
-	WINDING = 0,
+	WINDING  = 0,
 	// Counts the total number of
 	//   intersections, without regard to the orientation of the contour. If
 	//   the total number of intersections is odd, the point will be
@@ -97,21 +97,21 @@ FillRule :: enum c.int {
 // code, and what the corresponding C type is on the Gtk side.
 GLUniformType :: enum c.int {
 	// No type, used for uninitialized or unspecified values.
-	NONE = 0,
+	NONE  = 0,
 	// A float uniform
 	FLOAT = 1,
 	// A GLSL int / gint32 uniform
-	INT = 2,
+	INT   = 2,
 	// A GLSL uint / guint32 uniform
-	UINT = 3,
+	UINT  = 3,
 	// A GLSL bool / gboolean uniform
-	BOOL = 4,
+	BOOL  = 4,
 	// A GLSL vec2 / graphene_vec2_t uniform
-	VEC2 = 5,
+	VEC2  = 5,
 	// A GLSL vec3 / graphene_vec3_t uniform
-	VEC3 = 6,
+	VEC3  = 6,
 	// A GLSL vec4 / graphene_vec4_t uniform
-	VEC4 = 7,
+	VEC4  = 7,
 }
 
 // Specifies how to render the start and end points of contours or
@@ -131,10 +131,10 @@ GLUniformType :: enum c.int {
 LineCap :: enum c.int {
 	// Start and stop the line exactly at the start
 	//   and end point
-	BUTT = 0,
+	BUTT   = 0,
 	// Use a round ending, the center of the circle
 	//   is the start or end point
-	ROUND = 1,
+	ROUND  = 1,
 	// use squared ending, the center of the square
 	//   is the start or end point
 	SQUARE = 2,
@@ -167,12 +167,12 @@ LineJoin :: enum c.int {
 // The mask modes available for mask nodes.
 MaskMode :: enum c.int {
 	// Use the alpha channel of the mask
-	ALPHA = 0,
+	ALPHA              = 0,
 	// Use the inverted alpha channel of the mask
-	INVERTED_ALPHA = 1,
+	INVERTED_ALPHA     = 1,
 	// Use the luminance of the mask,
 	//     multiplied by mask alpha
-	LUMINANCE = 2,
+	LUMINANCE          = 2,
 	// Use the inverted luminance of the mask,
 	//     multiplied by mask alpha
 	INVERTED_LUMINANCE = 3,
@@ -194,27 +194,27 @@ PathDirection :: enum c.int {
 	FROM_START = 0,
 	// The tangent against path direction of the incoming side
 	//   of the path
-	TO_START = 1,
+	TO_START   = 1,
 	// The tangent in path direction of the outgoing side
 	//   of the path
-	TO_END = 2,
+	TO_END     = 2,
 	// The tangent against path direction of the outgoing
 	//   side of the path
-	FROM_END = 3,
+	FROM_END   = 3,
 }
 
 // The values of this enumeration classify intersections
 // between paths.
 PathIntersection :: enum c.int {
 	// No intersection
-	NONE = 0,
+	NONE   = 0,
 	// A normal intersection, where the two paths
 	//   cross each other
 	NORMAL = 1,
 	// The start of a segment where the two paths coincide
-	START = 2,
+	START  = 2,
 	// The end of a segment where the two paths coincide
-	END = 3,
+	END    = 3,
 }
 
 // Describes the segments of a `GskPath`.
@@ -222,17 +222,17 @@ PathIntersection :: enum c.int {
 // More values may be added in the future.
 PathOperation :: enum c.int {
 	// A move-to operation, with 1 point describing the target point.
-	MOVE = 0,
+	MOVE  = 0,
 	// A close operation ending the current contour with a line back
 	//   to the starting point. Two points describe the start and end of the line.
 	CLOSE = 1,
 	// A line-to operation, with 2 points describing the start and
 	//   end point of a straight line.
-	LINE = 2,
+	LINE  = 2,
 	// A curve-to operation describing a quadratic Bézier curve
 	//   with 3 points describing the start point, the control point and the end
 	//   point of the curve.
-	QUAD = 3,
+	QUAD  = 3,
 	// A curve-to operation describing a cubic Bézier curve with 4
 	//   points describing the start point, the two control points and the end point
 	//   of the curve.
@@ -260,99 +260,99 @@ PathOperation :: enum c.int {
 //
 // They are used in SVG, PDF and in Cairo with `cairo_operator_t`.
 PorterDuff :: enum c.int {
-	SOURCE = 0,
-	DEST = 1,
+	SOURCE           = 0,
+	DEST             = 1,
 	SOURCE_OVER_DEST = 2,
 	DEST_OVER_SOURCE = 3,
-	SOURCE_IN_DEST = 4,
-	DEST_IN_SOURCE = 5,
-	SOURCE_OUT_DEST = 6,
-	DEST_OUT_SOURCE = 7,
+	SOURCE_IN_DEST   = 4,
+	DEST_IN_SOURCE   = 5,
+	SOURCE_OUT_DEST  = 6,
+	DEST_OUT_SOURCE  = 7,
 	SOURCE_ATOP_DEST = 8,
 	DEST_ATOP_SOURCE = 9,
-	XOR = 10,
-	CLEAR = 11,
+	XOR              = 10,
+	CLEAR            = 11,
 }
 
 // The type of a node determines what the node is rendering.
 RenderNodeType :: enum c.int {
 	// Error type. No node will ever have this type.
-	NOT_A_RENDER_NODE = 0,
+	NOT_A_RENDER_NODE              = 0,
 	// A node containing a stack of children
-	CONTAINER_NODE = 1,
+	CONTAINER_NODE                 = 1,
 	// A node drawing a `cairo_surface_t`
-	CAIRO_NODE = 2,
+	CAIRO_NODE                     = 2,
 	// A node drawing a single color rectangle
-	COLOR_NODE = 3,
+	COLOR_NODE                     = 3,
 	// A node drawing a linear gradient
-	LINEAR_GRADIENT_NODE = 4,
+	LINEAR_GRADIENT_NODE           = 4,
 	// A node drawing a repeating linear gradient
 	REPEATING_LINEAR_GRADIENT_NODE = 5,
 	// A node drawing a radial gradient
-	RADIAL_GRADIENT_NODE = 6,
+	RADIAL_GRADIENT_NODE           = 6,
 	// A node drawing a repeating radial gradient
 	REPEATING_RADIAL_GRADIENT_NODE = 7,
 	// A node drawing a conic gradient
-	CONIC_GRADIENT_NODE = 8,
+	CONIC_GRADIENT_NODE            = 8,
 	// A node stroking a border around an area
-	BORDER_NODE = 9,
+	BORDER_NODE                    = 9,
 	// A node drawing a `GdkTexture`
-	TEXTURE_NODE = 10,
+	TEXTURE_NODE                   = 10,
 	// A node drawing an inset shadow
-	INSET_SHADOW_NODE = 11,
+	INSET_SHADOW_NODE              = 11,
 	// A node drawing an outset shadow
-	OUTSET_SHADOW_NODE = 12,
+	OUTSET_SHADOW_NODE             = 12,
 	// A node that renders its child after applying a matrix transform
-	TRANSFORM_NODE = 13,
+	TRANSFORM_NODE                 = 13,
 	// A node that changes the opacity of its child
-	OPACITY_NODE = 14,
+	OPACITY_NODE                   = 14,
 	// A node that applies a color matrix to every pixel
-	COLOR_MATRIX_NODE = 15,
+	COLOR_MATRIX_NODE              = 15,
 	// A node that repeats the child's contents
-	REPEAT_NODE = 16,
+	REPEAT_NODE                    = 16,
 	// A node that clips its child to a rectangular area
-	CLIP_NODE = 17,
+	CLIP_NODE                      = 17,
 	// A node that clips its child to a rounded rectangle
-	ROUNDED_CLIP_NODE = 18,
+	ROUNDED_CLIP_NODE              = 18,
 	// A node that draws a shadow below its child
-	SHADOW_NODE = 19,
+	SHADOW_NODE                    = 19,
 	// A node that blends two children together
-	BLEND_NODE = 20,
+	BLEND_NODE                     = 20,
 	// A node that cross-fades between two children
-	CROSS_FADE_NODE = 21,
+	CROSS_FADE_NODE                = 21,
 	// A node containing a glyph string
-	TEXT_NODE = 22,
+	TEXT_NODE                      = 22,
 	// A node that applies a blur
-	BLUR_NODE = 23,
+	BLUR_NODE                      = 23,
 	// Debug information that does not affect the rendering
-	DEBUG_NODE = 24,
+	DEBUG_NODE                     = 24,
 	// A node that uses OpenGL fragment shaders to render
-	GL_SHADER_NODE = 25,
+	GL_SHADER_NODE                 = 25,
 	// A node drawing a `GdkTexture` scaled and filtered.
-	TEXTURE_SCALE_NODE = 26,
+	TEXTURE_SCALE_NODE             = 26,
 	// A node that masks one child with another.
-	MASK_NODE = 27,
+	MASK_NODE                      = 27,
 	// A node that fills a path.
-	FILL_NODE = 28,
+	FILL_NODE                      = 28,
 	// A node that strokes a path.
-	STROKE_NODE = 29,
+	STROKE_NODE                    = 29,
 	// A node that possibly redirects part of the scene graph to a subsurface.
-	SUBSURFACE_NODE = 30,
+	SUBSURFACE_NODE                = 30,
 	// A node that applies some function to each color component.
-	COMPONENT_TRANSFER_NODE = 31,
+	COMPONENT_TRANSFER_NODE        = 31,
 	// A node that copies the rendering canvas to be pasted later.
-	COPY_NODE = 32,
+	COPY_NODE                      = 32,
 	// A node that pastes a previously copied canvas.
-	PASTE_NODE = 33,
+	PASTE_NODE                     = 33,
 	// A node that combines a child with the background using Porter/Duff
 	// operations.
-	COMPOSITE_NODE = 34,
+	COMPOSITE_NODE                 = 34,
 	// A node that isolated content of its child from previous content.
-	ISOLATION_NODE = 35,
+	ISOLATION_NODE                 = 35,
 	// A node that displaces content according to some mask.
-	DISPLACEMENT_NODE = 36,
+	DISPLACEMENT_NODE              = 36,
 	// A node that combines two child nodes in an arithmetic way.
-	ARITHMETIC_NODE = 37,
+	ARITHMETIC_NODE                = 37,
 }
 
 // The filters used when scaling texture data.
@@ -361,9 +361,9 @@ RenderNodeType :: enum c.int {
 // rendering pipeline.
 ScalingFilter :: enum c.int {
 	// linear interpolation filter
-	LINEAR = 0,
+	LINEAR    = 0,
 	// nearest neighbor interpolation filter
-	NEAREST = 1,
+	NEAREST   = 1,
 	// linear interpolation along each axis,
 	//   plus mipmap generation, with linear interpolation along the mipmap
 	//   levels
@@ -373,13 +373,13 @@ ScalingFilter :: enum c.int {
 // Errors that can happen during (de)serialization.
 SerializationError :: enum c.int {
 	// The format can not be identified
-	UNSUPPORTED_FORMAT = 0,
+	UNSUPPORTED_FORMAT  = 0,
 	// The version of the data is not
 	//   understood
 	UNSUPPORTED_VERSION = 1,
 	// The given data may not exist in
 	//   a proper serialization
-	INVALID_DATA = 2,
+	INVALID_DATA        = 2,
 }
 
 // The categories of matrices relevant for GSK and GTK.
@@ -395,25 +395,25 @@ SerializationError :: enum c.int {
 TransformCategory :: enum c.int {
 	// The category of the matrix has not been
 	//   determined.
-	UNKNOWN = 0,
+	UNKNOWN       = 0,
 	// Analyzing the matrix concluded that it does
 	//   not fit in any other category.
-	ANY = 1,
+	ANY           = 1,
 	// The matrix is a 3D matrix. This means that
 	//   the w column (the last column) has the values (0, 0, 0, 1).
-	_3D = 2,
+	_3D           = 2,
 	// The matrix is a 2D matrix. This is equivalent
 	//   to graphene_matrix_is_2d() returning %TRUE. In particular, this
 	//   means that Cairo can deal with the matrix.
-	_2D = 3,
+	_2D           = 3,
 	// The matrix is a combination of 2D scale
 	//   and 2D translation operations. In particular, this means that any
 	//   rectangle can be transformed exactly using this matrix.
-	_2D_AFFINE = 4,
+	_2D_AFFINE    = 4,
 	// The matrix is a 2D translation.
 	_2D_TRANSLATE = 5,
 	// The matrix is the identity matrix.
-	IDENTITY = 6,
+	IDENTITY      = 6,
 }
 
 // These flags describe the types of isolations possible with a
@@ -430,7 +430,7 @@ Isolation_Flag :: enum c.int {
 	//   are made inside the isolated contents.
 	COPY_PASTE = 1,
 }
-Isolation :: bit_set[Isolation_Flag; c.uint]
+Isolation :: bit_set[Isolation_Flag;c.uint]
 Isolation_NONE :: Isolation{}
 Isolation_ALL :: c.uint(0xffffffff)
 
@@ -443,13 +443,13 @@ Isolation_ALL :: c.uint(0xffffffff)
 // `GSK_PATH_CLOSE`.
 PathForeachFlags_Flag :: enum c.int {
 	// Allow emission of `GSK_PATH_QUAD` operations
-	QUAD = 0,
+	QUAD  = 0,
 	// Allow emission of `GSK_PATH_CUBIC` operations.
 	CUBIC = 1,
 	// Allow emission of `GSK_PATH_CONIC` operations.
 	CONIC = 2,
 }
-PathForeachFlags :: bit_set[PathForeachFlags_Flag; c.uint]
+PathForeachFlags :: bit_set[PathForeachFlags_Flag;c.uint]
 PathForeachFlags_ONLY_LINES :: PathForeachFlags{}
 
 // Type of callback that is called when an error occurs
@@ -1100,7 +1100,7 @@ foreign import lib "system:gtk-4"
 
 foreign lib {
 	// Compares two component transfers for equality.
-	@(link_name="gsk_component_transfer_equal")
+	@(link_name = "gsk_component_transfer_equal")
 	component_transfer_equal :: proc(self: rawptr, other: rawptr) -> b32 ---
 	// Constructs a path from a serialized form.
 	//
@@ -1127,13 +1127,13 @@ foreign lib {
 	//
 	// The `O` command is an extension that is not supported in SVG.
 	// return transfer: full, nullable: true
-	@(link_name="gsk_path_parse")
+	@(link_name = "gsk_path_parse")
 	path_parse :: proc(string_: cstring) -> ^Path ---
 	// Registers an error quark for [class@Gsk.RenderNode] errors.
-	@(link_name="gsk_serialization_error_quark")
+	@(link_name = "gsk_serialization_error_quark")
 	serialization_error_quark :: proc() -> glib.Quark ---
 	// Checks if two strokes are identical.
-	@(link_name="gsk_stroke_equal")
+	@(link_name = "gsk_stroke_equal")
 	stroke_equal :: proc(stroke1: rawptr, stroke2: rawptr) -> b32 ---
 	// Parses a given into a transform.
 	//
@@ -1142,67 +1142,67 @@ foreign lib {
 	//
 	// If @string does not describe a valid transform, false
 	// is returned and `NULL` is put in @out_transform.
-	@(link_name="gsk_transform_parse")
+	@(link_name = "gsk_transform_parse")
 	transform_parse :: proc(string_: cstring, out_transform: ^^Transform) -> b32 ---
 	// Retrieves the render node stored inside a `GValue`,
 	// and acquires a reference to it.
 	// return transfer: full, nullable: true
-	@(link_name="gsk_value_dup_render_node")
+	@(link_name = "gsk_value_dup_render_node")
 	value_dup_render_node :: proc(value: ^gobject.Value) -> ^RenderNode ---
 	// Retrieves the render node stored inside a `GValue`.
 	// return transfer: none, nullable: true
-	@(link_name="gsk_value_get_render_node")
+	@(link_name = "gsk_value_get_render_node")
 	value_get_render_node :: proc(value: ^gobject.Value) -> ^RenderNode ---
 	// Stores the given render node inside a `GValue`.
 	//
 	// The [struct@GObject.Value] will acquire a reference
 	// to the render node.
-	@(link_name="gsk_value_set_render_node")
+	@(link_name = "gsk_value_set_render_node")
 	value_set_render_node :: proc(value: ^gobject.Value, node: ^RenderNode) ---
 	// Stores the given render node inside a `GValue`.
 	//
 	// This function transfers the ownership of the
 	// render node to the `GValue`.
-	@(link_name="gsk_value_take_render_node")
+	@(link_name = "gsk_value_take_render_node")
 	value_take_render_node :: proc(value: ^gobject.Value, node: ^RenderNode) ---
-	@(link_name="gsk_blend_mode_get_type")
+	@(link_name = "gsk_blend_mode_get_type")
 	blend_mode_get_type :: proc() -> c.size_t ---
-	@(link_name="gsk_corner_get_type")
+	@(link_name = "gsk_corner_get_type")
 	corner_get_type :: proc() -> c.size_t ---
-	@(link_name="gsk_fill_rule_get_type")
+	@(link_name = "gsk_fill_rule_get_type")
 	fill_rule_get_type :: proc() -> c.size_t ---
-	@(link_name="gsk_gl_uniform_type_get_type")
+	@(link_name = "gsk_gl_uniform_type_get_type")
 	gl_uniform_type_get_type :: proc() -> c.size_t ---
-	@(link_name="gsk_line_cap_get_type")
+	@(link_name = "gsk_line_cap_get_type")
 	line_cap_get_type :: proc() -> c.size_t ---
-	@(link_name="gsk_line_join_get_type")
+	@(link_name = "gsk_line_join_get_type")
 	line_join_get_type :: proc() -> c.size_t ---
-	@(link_name="gsk_mask_mode_get_type")
+	@(link_name = "gsk_mask_mode_get_type")
 	mask_mode_get_type :: proc() -> c.size_t ---
-	@(link_name="gsk_path_direction_get_type")
+	@(link_name = "gsk_path_direction_get_type")
 	path_direction_get_type :: proc() -> c.size_t ---
-	@(link_name="gsk_path_intersection_get_type")
+	@(link_name = "gsk_path_intersection_get_type")
 	path_intersection_get_type :: proc() -> c.size_t ---
-	@(link_name="gsk_path_operation_get_type")
+	@(link_name = "gsk_path_operation_get_type")
 	path_operation_get_type :: proc() -> c.size_t ---
-	@(link_name="gsk_porter_duff_get_type")
+	@(link_name = "gsk_porter_duff_get_type")
 	porter_duff_get_type :: proc() -> c.size_t ---
-	@(link_name="gsk_render_node_type_get_type")
+	@(link_name = "gsk_render_node_type_get_type")
 	render_node_type_get_type :: proc() -> c.size_t ---
-	@(link_name="gsk_scaling_filter_get_type")
+	@(link_name = "gsk_scaling_filter_get_type")
 	scaling_filter_get_type :: proc() -> c.size_t ---
-	@(link_name="gsk_serialization_error_get_type")
+	@(link_name = "gsk_serialization_error_get_type")
 	serialization_error_get_type :: proc() -> c.size_t ---
 	// Registers an error quark for [class@Gsk.RenderNode] errors.
-	@(link_name="gsk_serialization_error_quark")
+	@(link_name = "gsk_serialization_error_quark")
 	gsk_serialization_error_quark :: proc() -> glib.Quark ---
-	@(link_name="gsk_transform_category_get_type")
+	@(link_name = "gsk_transform_category_get_type")
 	transform_category_get_type :: proc() -> c.size_t ---
-	@(link_name="gsk_isolation_get_type")
+	@(link_name = "gsk_isolation_get_type")
 	isolation_get_type :: proc() -> c.size_t ---
-	@(link_name="gsk_path_foreach_flags_get_type")
+	@(link_name = "gsk_path_foreach_flags_get_type")
 	path_foreach_flags_get_type :: proc() -> c.size_t ---
-	@(link_name="gsk_component_transfer_get_type")
+	@(link_name = "gsk_component_transfer_get_type")
 	component_transfer_get_type :: proc() -> c.size_t ---
 	// Creates a new component transfer that applies
 	// a step function.
@@ -1222,7 +1222,7 @@ foreign lib {
 	//   </picture>
 	// </figure>
 	// return transfer: full, nullable: false
-	@(link_name="gsk_component_transfer_new_discrete")
+	@(link_name = "gsk_component_transfer_new_discrete")
 	component_transfer_new_discrete :: proc(n: c.uint, values: [^]c.float) -> ^ComponentTransfer ---
 	// Creates a new component transfer that applies
 	// a gamma transform.
@@ -1238,7 +1238,7 @@ foreign lib {
 	//   </picture>
 	// </figure>
 	// return transfer: full, nullable: false
-	@(link_name="gsk_component_transfer_new_gamma")
+	@(link_name = "gsk_component_transfer_new_gamma")
 	component_transfer_new_gamma :: proc(amp: c.float, exp: c.float, ofs: c.float) -> ^ComponentTransfer ---
 	// Creates a new component transfer that doesn't
 	// change the component value.
@@ -1250,7 +1250,7 @@ foreign lib {
 	//   </picture>
 	// </figure>
 	// return transfer: full, nullable: false
-	@(link_name="gsk_component_transfer_new_identity")
+	@(link_name = "gsk_component_transfer_new_identity")
 	component_transfer_new_identity :: proc() -> ^ComponentTransfer ---
 	// Creates a new component transfer that limits
 	// the values of the component to `n` levels.
@@ -1266,7 +1266,7 @@ foreign lib {
 	//   </picture>
 	// </figure>
 	// return transfer: full, nullable: false
-	@(link_name="gsk_component_transfer_new_levels")
+	@(link_name = "gsk_component_transfer_new_levels")
 	component_transfer_new_levels :: proc(n: c.float) -> ^ComponentTransfer ---
 	// Creates a new component transfer that applies
 	// a linear transform.
@@ -1282,7 +1282,7 @@ foreign lib {
 	//   </picture>
 	// </figure>
 	// return transfer: full, nullable: false
-	@(link_name="gsk_component_transfer_new_linear")
+	@(link_name = "gsk_component_transfer_new_linear")
 	component_transfer_new_linear :: proc(m: c.float, b: c.float) -> ^ComponentTransfer ---
 	// Creates a new component transfer that applies
 	// a piecewise linear function.
@@ -1302,25 +1302,25 @@ foreign lib {
 	//   </picture>
 	// </figure>
 	// return transfer: full, nullable: false
-	@(link_name="gsk_component_transfer_new_table")
+	@(link_name = "gsk_component_transfer_new_table")
 	component_transfer_new_table :: proc(n: c.uint, values: [^]c.float) -> ^ComponentTransfer ---
 	// Creates a copy of @other.
 	// return transfer: full, nullable: false
-	@(link_name="gsk_component_transfer_copy")
+	@(link_name = "gsk_component_transfer_copy")
 	component_transfer_copy :: proc(other: ^ComponentTransfer) -> ^ComponentTransfer ---
 	// Frees a component transfer.
-	@(link_name="gsk_component_transfer_free")
+	@(link_name = "gsk_component_transfer_free")
 	component_transfer_free :: proc(self: ^ComponentTransfer) ---
 	// Compares two component transfers for equality.
-	@(link_name="gsk_component_transfer_equal")
+	@(link_name = "gsk_component_transfer_equal")
 	gsk_component_transfer_equal :: proc(self: rawptr, other: rawptr) -> b32 ---
-	@(link_name="gsk_path_get_type")
+	@(link_name = "gsk_path_get_type")
 	path_get_type :: proc() -> c.size_t ---
 	// Returns whether two paths have identical structure.
 	//
 	// Note that it is possible to construct paths that render
 	// identical even though they don't have the same structure.
-	@(link_name="gsk_path_equal")
+	@(link_name = "gsk_path_equal")
 	path_equal :: proc(path1: ^Path, path2: ^Path) -> b32 ---
 	// Calls @func for every operation of the path.
 	//
@@ -1335,7 +1335,7 @@ foreign lib {
 	//   unmodified data of the path.
 	// - When the @flags disallow certain operations, it provides
 	//   an approximation of the path using just the allowed operations.
-	@(link_name="gsk_path_foreach")
+	@(link_name = "gsk_path_foreach")
 	path_foreach :: proc(self: ^Path, flags: PathForeachFlags, func: PathForeachFunc, user_data: rawptr) -> b32 ---
 	// Finds intersections between two paths.
 	//
@@ -1352,7 +1352,7 @@ foreign lib {
 	// of such a segment.
 	//
 	// If @func returns `FALSE`, the iteration is stopped.
-	@(link_name="gsk_path_foreach_intersection")
+	@(link_name = "gsk_path_foreach_intersection")
 	path_foreach_intersection :: proc(path1: ^Path, path2: ^Path, func: PathIntersectionFunc, user_data: rawptr) -> b32 ---
 	// Computes the bounds of the given path.
 	//
@@ -1369,37 +1369,37 @@ foreign lib {
 	// graphene_rect_zero(). This is different from the case where the path
 	// is a single point at the origin, where the @bounds will also be set to
 	// the zero rectangle but true will be returned.
-	@(link_name="gsk_path_get_bounds")
+	@(link_name = "gsk_path_get_bounds")
 	path_get_bounds :: proc(self: ^Path, bounds: ^graphene.Rect) -> b32 ---
 	// Computes the closest point on the path to the given point.
 	//
 	// If there is no point closer than the given threshold,
 	// false is returned.
-	@(link_name="gsk_path_get_closest_point")
+	@(link_name = "gsk_path_get_closest_point")
 	path_get_closest_point :: proc(self: ^Path, point: ^graphene.Point, threshold: c.float, result: ^PathPoint, distance: ^c.float) -> b32 ---
 	// Gets the end point of the path.
 	//
 	// An empty path has no points, so false
 	// is returned in this case.
-	@(link_name="gsk_path_get_end_point")
+	@(link_name = "gsk_path_get_end_point")
 	path_get_end_point :: proc(self: ^Path, result: ^PathPoint) -> b32 ---
 	// Moves @point to the next vertex.
 	//
 	// An empty path has no points, so false
 	// is returned in this case.
-	@(link_name="gsk_path_get_next")
+	@(link_name = "gsk_path_get_next")
 	path_get_next :: proc(self: ^Path, point: ^PathPoint) -> b32 ---
 	// Moves @point to the previous vertex.
 	//
 	// An empty path has no points, so false
 	// is returned in this case.
-	@(link_name="gsk_path_get_previous")
+	@(link_name = "gsk_path_get_previous")
 	path_get_previous :: proc(self: ^Path, point: ^PathPoint) -> b32 ---
 	// Gets the start point of the path.
 	//
 	// An empty path has no points, so false
 	// is returned in this case.
-	@(link_name="gsk_path_get_start_point")
+	@(link_name = "gsk_path_get_start_point")
 	path_get_start_point :: proc(self: ^Path, result: ^PathPoint) -> b32 ---
 	// Computes the bounds for stroking the given path with the
 	// given parameters.
@@ -1408,36 +1408,36 @@ foreign lib {
 	// function aims to be fast, not accurate. The bounds are guaranteed
 	// to contain the area affected by the stroke, including protrusions
 	// like miters.
-	@(link_name="gsk_path_get_stroke_bounds")
+	@(link_name = "gsk_path_get_stroke_bounds")
 	path_get_stroke_bounds :: proc(self: ^Path, stroke: ^Stroke, bounds: ^graphene.Rect) -> b32 ---
 	// Computes the tight bounds of the given path.
 	//
 	// This function works harder than [method@Gsk.Path.get_bounds] to
 	// produce the smallest possible bounds.
-	@(link_name="gsk_path_get_tight_bounds")
+	@(link_name = "gsk_path_get_tight_bounds")
 	path_get_tight_bounds :: proc(self: ^Path, bounds: ^graphene.Rect) -> b32 ---
 	// Returns whether a point is inside the fill area of a path.
 	//
 	// Note that this function assumes that filling a contour
 	// implicitly closes it.
-	@(link_name="gsk_path_in_fill")
+	@(link_name = "gsk_path_in_fill")
 	path_in_fill :: proc(self: ^Path, point: ^graphene.Point, fill_rule: FillRule) -> b32 ---
 	// Returns if the path represents a single closed contour.
-	@(link_name="gsk_path_is_closed")
+	@(link_name = "gsk_path_is_closed")
 	path_is_closed :: proc(self: ^Path) -> b32 ---
 	// Checks if the path is empty, i.e. contains no lines or curves.
-	@(link_name="gsk_path_is_empty")
+	@(link_name = "gsk_path_is_empty")
 	path_is_empty :: proc(self: ^Path) -> b32 ---
 	// Converts the path into a human-readable representation.
 	//
 	// The string is compatible with (a superset of)
 	// [SVG path syntax](https://www.w3.org/TR/SVG11/paths.html#PathData),
 	// see [func@Gsk.Path.parse] for a summary of the syntax.
-	@(link_name="gsk_path_print")
+	@(link_name = "gsk_path_print")
 	path_print :: proc(self: ^Path, string_: ^glib.String) ---
 	// Increases the reference count of a path by one.
 	// return transfer: full, nullable: false
-	@(link_name="gsk_path_ref")
+	@(link_name = "gsk_path_ref")
 	path_ref :: proc(self: ^Path) -> ^Path ---
 	// Appends the path to a cairo context for drawing with Cairo.
 	//
@@ -1446,7 +1446,7 @@ foreign lib {
 	//
 	// This function does not clear the existing Cairo path. Call
 	// cairo_new_path() if you want this.
-	@(link_name="gsk_path_to_cairo")
+	@(link_name = "gsk_path_to_cairo")
 	path_to_cairo :: proc(self: ^Path, cr: ^cairo.Context) ---
 	// Converts the path into a human-readable string.
 	//
@@ -1456,12 +1456,12 @@ foreign lib {
 	// This is a wrapper around [method@Gsk.Path.print], see that function
 	// for details.
 	// return transfer: full, nullable: false
-	@(link_name="gsk_path_to_string")
+	@(link_name = "gsk_path_to_string")
 	path_to_string :: proc(self: ^Path) -> cstring ---
 	// Decreases the reference count of a path by one.
 	//
 	// If the resulting reference count is zero, frees the path.
-	@(link_name="gsk_path_unref")
+	@(link_name = "gsk_path_unref")
 	path_unref :: proc(self: ^Path) ---
 	// Constructs a path from a serialized form.
 	//
@@ -1488,35 +1488,35 @@ foreign lib {
 	//
 	// The `O` command is an extension that is not supported in SVG.
 	// return transfer: full, nullable: true
-	@(link_name="gsk_path_parse")
+	@(link_name = "gsk_path_parse")
 	gsk_path_parse :: proc(string_: cstring) -> ^Path ---
-	@(link_name="gsk_path_builder_get_type")
+	@(link_name = "gsk_path_builder_get_type")
 	path_builder_get_type :: proc() -> c.size_t ---
 	// Create a new `GskPathBuilder` object.
 	//
 	// The resulting builder would create an empty `GskPath`.
 	// Use addition functions to add types to it.
 	// return transfer: full, nullable: false
-	@(link_name="gsk_path_builder_new")
+	@(link_name = "gsk_path_builder_new")
 	path_builder_new :: proc() -> ^PathBuilder ---
 	// Adds a Cairo path to the builder.
 	//
 	// You can use cairo_copy_path() to access the path
 	// from a Cairo context.
-	@(link_name="gsk_path_builder_add_cairo_path")
+	@(link_name = "gsk_path_builder_add_cairo_path")
 	path_builder_add_cairo_path :: proc(self: ^PathBuilder, path: ^cairo.Path) ---
 	// Adds a circle as a new contour.
 	//
 	// The path is going around the circle in clockwise direction.
 	//
 	// If @radius is zero, the contour will be a closed point.
-	@(link_name="gsk_path_builder_add_circle")
+	@(link_name = "gsk_path_builder_add_circle")
 	path_builder_add_circle :: proc(self: ^PathBuilder, center: ^graphene.Point, radius: c.float) ---
 	// Adds the outlines for the glyphs in @layout to the builder.
-	@(link_name="gsk_path_builder_add_layout")
+	@(link_name = "gsk_path_builder_add_layout")
 	path_builder_add_layout :: proc(self: ^PathBuilder, layout: ^pango.Layout) ---
 	// Appends all of @path to the builder.
-	@(link_name="gsk_path_builder_add_path")
+	@(link_name = "gsk_path_builder_add_path")
 	path_builder_add_path :: proc(self: ^PathBuilder, path: ^Path) ---
 	// Adds a rectangle as a new contour.
 	//
@@ -1524,15 +1524,15 @@ foreign lib {
 	//
 	// If the the width or height are 0, the path will be a closed
 	// horizontal or vertical line. If both are 0, it'll be a closed dot.
-	@(link_name="gsk_path_builder_add_rect")
+	@(link_name = "gsk_path_builder_add_rect")
 	path_builder_add_rect :: proc(self: ^PathBuilder, rect: ^graphene.Rect) ---
 	// Appends all of @path to the builder, in reverse order.
-	@(link_name="gsk_path_builder_add_reverse_path")
+	@(link_name = "gsk_path_builder_add_reverse_path")
 	path_builder_add_reverse_path :: proc(self: ^PathBuilder, path: ^Path) ---
 	// Adds a rounded rectangle as a new contour.
 	//
 	// The path is going around the rectangle in clockwise direction.
-	@(link_name="gsk_path_builder_add_rounded_rect")
+	@(link_name = "gsk_path_builder_add_rounded_rect")
 	path_builder_add_rounded_rect :: proc(self: ^PathBuilder, rect: ^RoundedRect) ---
 	// Adds a segment of a path to the builder.
 	//
@@ -1543,7 +1543,7 @@ foreign lib {
 	//
 	// Note that this method always adds a path with the given start point
 	// and end point. To add a closed path, use [method@Gsk.PathBuilder.add_path].
-	@(link_name="gsk_path_builder_add_segment")
+	@(link_name = "gsk_path_builder_add_segment")
 	path_builder_add_segment :: proc(self: ^PathBuilder, path: ^Path, start: ^PathPoint, end: ^PathPoint) ---
 	// Adds an elliptical arc from the current point to @x2, @y2
 	// with @x1, @y1 determining the tangent directions.
@@ -1559,7 +1559,7 @@ foreign lib {
 	//   <source srcset="arc-dark.png" media="(prefers-color-scheme: dark)">
 	//   <img alt="Arc To" src="arc-light.png">
 	// </picture>
-	@(link_name="gsk_path_builder_arc_to")
+	@(link_name = "gsk_path_builder_arc_to")
 	path_builder_arc_to :: proc(self: ^PathBuilder, x1: c.float, y1: c.float, x2: c.float, y2: c.float) ---
 	// Ends the current contour with a line back to the start point.
 	//
@@ -1568,7 +1568,7 @@ foreign lib {
 	// contour behaves differently from an open one. When stroking, its
 	// start and end point are considered connected, so they will be
 	// joined via the line join, and not ended with line caps.
-	@(link_name="gsk_path_builder_close")
+	@(link_name = "gsk_path_builder_close")
 	path_builder_close :: proc(self: ^PathBuilder) ---
 	// Adds a [conic curve](https://en.wikipedia.org/wiki/Non-uniform_rational_B-spline)
 	// from the current point to @x2, @y2 with the given @weight and @x1, @y1 as the
@@ -1586,7 +1586,7 @@ foreign lib {
 	//   <source srcset="conic-dark.png" media="(prefers-color-scheme: dark)">
 	//   <img alt="Conic To" src="conic-light.png">
 	// </picture>
-	@(link_name="gsk_path_builder_conic_to")
+	@(link_name = "gsk_path_builder_conic_to")
 	path_builder_conic_to :: proc(self: ^PathBuilder, x1: c.float, y1: c.float, x2: c.float, y2: c.float, weight: c.float) ---
 	// Adds a [cubic Bézier curve](https://en.wikipedia.org/wiki/B%C3%A9zier_curve)
 	// from the current point to @x3, @y3 with @x1, @y1 and @x2, @y2 as the control
@@ -1598,7 +1598,7 @@ foreign lib {
 	//   <source srcset="cubic-dark.png" media="(prefers-color-scheme: dark)">
 	//   <img alt="Cubic To" src="cubic-light.png">
 	// </picture>
-	@(link_name="gsk_path_builder_cubic_to")
+	@(link_name = "gsk_path_builder_cubic_to")
 	path_builder_cubic_to :: proc(self: ^PathBuilder, x1: c.float, y1: c.float, x2: c.float, y2: c.float, x3: c.float, y3: c.float) ---
 	// Gets the current point.
 	//
@@ -1608,7 +1608,7 @@ foreign lib {
 	// When the builder is created, the default current point is set
 	// to `0, 0`. Note that this is different from cairo, which starts
 	// out without a current point.
-	@(link_name="gsk_path_builder_get_current_point")
+	@(link_name = "gsk_path_builder_get_current_point")
 	path_builder_get_current_point :: proc(self: ^PathBuilder) -> ^graphene.Point ---
 	// Implements arc-to according to the HTML Canvas spec.
 	//
@@ -1619,7 +1619,7 @@ foreign lib {
 	// After this, the current point will be the point where
 	// the circle with the given radius touches the line from
 	// @x1, @y1 to @x2, @y2.
-	@(link_name="gsk_path_builder_html_arc_to")
+	@(link_name = "gsk_path_builder_html_arc_to")
 	path_builder_html_arc_to :: proc(self: ^PathBuilder, x1: c.float, y1: c.float, x2: c.float, y2: c.float, radius: c.float) ---
 	// Draws a line from the current point to @x, @y and makes it
 	// the new current point.
@@ -1628,14 +1628,14 @@ foreign lib {
 	//   <source srcset="line-dark.png" media="(prefers-color-scheme: dark)">
 	//   <img alt="Line To" src="line-light.png">
 	// </picture>
-	@(link_name="gsk_path_builder_line_to")
+	@(link_name = "gsk_path_builder_line_to")
 	path_builder_line_to :: proc(self: ^PathBuilder, x: c.float, y: c.float) ---
 	// Starts a new contour by placing the pen at @x, @y.
 	//
 	// If this function is called twice in succession, the first
 	// call will result in a contour made up of a single point.
 	// The second call will start a new contour.
-	@(link_name="gsk_path_builder_move_to")
+	@(link_name = "gsk_path_builder_move_to")
 	path_builder_move_to :: proc(self: ^PathBuilder, x: c.float, y: c.float) ---
 	// Adds a [quadratic Bézier curve](https://en.wikipedia.org/wiki/B%C3%A9zier_curve)
 	// from the current point to @x2, @y2 with @x1, @y1 as the control point.
@@ -1646,13 +1646,13 @@ foreign lib {
 	//   <source srcset="quad-dark.png" media="(prefers-color-scheme: dark)">
 	//   <img alt="Quad To" src="quad-light.png">
 	// </picture>
-	@(link_name="gsk_path_builder_quad_to")
+	@(link_name = "gsk_path_builder_quad_to")
 	path_builder_quad_to :: proc(self: ^PathBuilder, x1: c.float, y1: c.float, x2: c.float, y2: c.float) ---
 	// Acquires a reference on the given builder.
 	//
 	// This function is intended primarily for language bindings.
 	// `GskPathBuilder` objects should not be kept around.
-	@(link_name="gsk_path_builder_ref")
+	@(link_name = "gsk_path_builder_ref")
 	path_builder_ref :: proc(self: ^PathBuilder) -> ^PathBuilder ---
 	// Adds an elliptical arc from the current point to @x2, @y2
 	// with @x1, @y1 determining the tangent directions.
@@ -1660,7 +1660,7 @@ foreign lib {
 	// All coordinates are given relative to the current point.
 	//
 	// This is the relative version of [method@Gsk.PathBuilder.arc_to].
-	@(link_name="gsk_path_builder_rel_arc_to")
+	@(link_name = "gsk_path_builder_rel_arc_to")
 	path_builder_rel_arc_to :: proc(self: ^PathBuilder, x1: c.float, y1: c.float, x2: c.float, y2: c.float) ---
 	// Adds a [conic curve](https://en.wikipedia.org/wiki/Non-uniform_rational_B-spline)
 	// from the current point to @x2, @y2 with the given @weight and @x1, @y1 as the
@@ -1669,7 +1669,7 @@ foreign lib {
 	// All coordinates are given relative to the current point.
 	//
 	// This is the relative version of [method@Gsk.PathBuilder.conic_to].
-	@(link_name="gsk_path_builder_rel_conic_to")
+	@(link_name = "gsk_path_builder_rel_conic_to")
 	path_builder_rel_conic_to :: proc(self: ^PathBuilder, x1: c.float, y1: c.float, x2: c.float, y2: c.float, weight: c.float) ---
 	// Adds a [cubic Bézier curve](https://en.wikipedia.org/wiki/B%C3%A9zier_curve)
 	// from the current point to @x3, @y3 with @x1, @y1 and @x2, @y2 as the control
@@ -1678,26 +1678,26 @@ foreign lib {
 	// All coordinates are given relative to the current point.
 	//
 	// This is the relative version of [method@Gsk.PathBuilder.cubic_to].
-	@(link_name="gsk_path_builder_rel_cubic_to")
+	@(link_name = "gsk_path_builder_rel_cubic_to")
 	path_builder_rel_cubic_to :: proc(self: ^PathBuilder, x1: c.float, y1: c.float, x2: c.float, y2: c.float, x3: c.float, y3: c.float) ---
 	// Implements arc-to according to the HTML Canvas spec.
 	//
 	// All coordinates are given relative to the current point.
 	//
 	// This is the relative version of [method@Gsk.PathBuilder.html_arc_to].
-	@(link_name="gsk_path_builder_rel_html_arc_to")
+	@(link_name = "gsk_path_builder_rel_html_arc_to")
 	path_builder_rel_html_arc_to :: proc(self: ^PathBuilder, x1: c.float, y1: c.float, x2: c.float, y2: c.float, radius: c.float) ---
 	// Draws a line from the current point to a point offset from it
 	// by @x, @y and makes it the new current point.
 	//
 	// This is the relative version of [method@Gsk.PathBuilder.line_to].
-	@(link_name="gsk_path_builder_rel_line_to")
+	@(link_name = "gsk_path_builder_rel_line_to")
 	path_builder_rel_line_to :: proc(self: ^PathBuilder, x: c.float, y: c.float) ---
 	// Starts a new contour by placing the pen at @x, @y
 	// relative to the current point.
 	//
 	// This is the relative version of [method@Gsk.PathBuilder.move_to].
-	@(link_name="gsk_path_builder_rel_move_to")
+	@(link_name = "gsk_path_builder_rel_move_to")
 	path_builder_rel_move_to :: proc(self: ^PathBuilder, x: c.float, y: c.float) ---
 	// Adds a [quadratic Bézier curve](https://en.wikipedia.org/wiki/B%C3%A9zier_curve)
 	// from the current point to @x2, @y2 with @x1, @y1 the control point.
@@ -1705,14 +1705,14 @@ foreign lib {
 	// All coordinates are given relative to the current point.
 	//
 	// This is the relative version of [method@Gsk.PathBuilder.quad_to].
-	@(link_name="gsk_path_builder_rel_quad_to")
+	@(link_name = "gsk_path_builder_rel_quad_to")
 	path_builder_rel_quad_to :: proc(self: ^PathBuilder, x1: c.float, y1: c.float, x2: c.float, y2: c.float) ---
 	// Implements arc-to according to the SVG spec.
 	//
 	// All coordinates are given relative to the current point.
 	//
 	// This is the relative version of [method@Gsk.PathBuilder.svg_arc_to].
-	@(link_name="gsk_path_builder_rel_svg_arc_to")
+	@(link_name = "gsk_path_builder_rel_svg_arc_to")
 	path_builder_rel_svg_arc_to :: proc(self: ^PathBuilder, rx: c.float, ry: c.float, x_axis_rotation: c.float, large_arc: b32, positive_sweep: b32, x: c.float, y: c.float) ---
 	// Implements arc-to according to the SVG spec.
 	//
@@ -1721,7 +1721,7 @@ foreign lib {
 	// functionality.
 	//
 	// After this, @x, @y will be the new current point.
-	@(link_name="gsk_path_builder_svg_arc_to")
+	@(link_name = "gsk_path_builder_svg_arc_to")
 	path_builder_svg_arc_to :: proc(self: ^PathBuilder, rx: c.float, ry: c.float, x_axis_rotation: c.float, large_arc: b32, positive_sweep: b32, x: c.float, y: c.float) ---
 	// Creates a new path from the given builder.
 	//
@@ -1733,55 +1733,55 @@ foreign lib {
 	// This function is intended primarily for language bindings.
 	// C code should use [method@Gsk.PathBuilder.free_to_path].
 	// return transfer: full, nullable: false
-	@(link_name="gsk_path_builder_to_path")
+	@(link_name = "gsk_path_builder_to_path")
 	path_builder_to_path :: proc(self: ^PathBuilder) -> ^Path ---
 	// Releases a reference on the given builder.
-	@(link_name="gsk_path_builder_unref")
+	@(link_name = "gsk_path_builder_unref")
 	path_builder_unref :: proc(self: ^PathBuilder) ---
-	@(link_name="gsk_path_measure_get_type")
+	@(link_name = "gsk_path_measure_get_type")
 	path_measure_get_type :: proc() -> c.size_t ---
 	// Creates a measure object for the given @path with the
 	// default tolerance.
 	// return transfer: full, nullable: false
-	@(link_name="gsk_path_measure_new")
+	@(link_name = "gsk_path_measure_new")
 	path_measure_new :: proc(path: ^Path) -> ^PathMeasure ---
 	// Creates a measure object for the given @path and @tolerance.
 	// return transfer: full, nullable: false
-	@(link_name="gsk_path_measure_new_with_tolerance")
+	@(link_name = "gsk_path_measure_new_with_tolerance")
 	path_measure_new_with_tolerance :: proc(path: ^Path, tolerance: c.float) -> ^PathMeasure ---
 	// Gets the length of the path being measured.
 	//
 	// The length is cached, so this function does not do any work.
-	@(link_name="gsk_path_measure_get_length")
+	@(link_name = "gsk_path_measure_get_length")
 	path_measure_get_length :: proc(self: ^PathMeasure) -> c.float ---
 	// Returns the path that the measure was created for.
-	@(link_name="gsk_path_measure_get_path")
+	@(link_name = "gsk_path_measure_get_path")
 	path_measure_get_path :: proc(self: ^PathMeasure) -> ^Path ---
 	// Gets the point at the given distance into the path.
 	//
 	// An empty path has no points, so false is returned in that case.
-	@(link_name="gsk_path_measure_get_point")
+	@(link_name = "gsk_path_measure_get_point")
 	path_measure_get_point :: proc(self: ^PathMeasure, distance: c.float, result: ^PathPoint) -> b32 ---
 	// Returns the tolerance that the measure was created with.
-	@(link_name="gsk_path_measure_get_tolerance")
+	@(link_name = "gsk_path_measure_get_tolerance")
 	path_measure_get_tolerance :: proc(self: ^PathMeasure) -> c.float ---
 	// Increases the reference count of a `GskPathMeasure` by one.
 	// return transfer: full, nullable: false
-	@(link_name="gsk_path_measure_ref")
+	@(link_name = "gsk_path_measure_ref")
 	path_measure_ref :: proc(self: ^PathMeasure) -> ^PathMeasure ---
 	// Decreases the reference count of a `GskPathMeasure` by one.
 	//
 	// If the resulting reference count is zero, frees the object.
-	@(link_name="gsk_path_measure_unref")
+	@(link_name = "gsk_path_measure_unref")
 	path_measure_unref :: proc(self: ^PathMeasure) ---
-	@(link_name="gsk_path_point_get_type")
+	@(link_name = "gsk_path_point_get_type")
 	path_point_get_type :: proc() -> c.size_t ---
 	// Returns whether @point1 is before or after @point2.
-	@(link_name="gsk_path_point_compare")
+	@(link_name = "gsk_path_point_compare")
 	path_point_compare :: proc(point1: ^PathPoint, point2: ^PathPoint) -> c.int ---
 	// Copies a path point.
 	// return transfer: full, nullable: false
-	@(link_name="gsk_path_point_copy")
+	@(link_name = "gsk_path_point_copy")
 	path_point_copy :: proc(point: ^PathPoint) -> ^PathPoint ---
 	// Returns whether the two path points refer to the same
 	// location on all paths.
@@ -1791,10 +1791,10 @@ foreign lib {
 	// Use [method@Gsk.Path.is_closed] to find out if the
 	// start- and endpoint of a concrete path refer to the
 	// same location.
-	@(link_name="gsk_path_point_equal")
+	@(link_name = "gsk_path_point_equal")
 	path_point_equal :: proc(point1: ^PathPoint, point2: ^PathPoint) -> b32 ---
 	// Frees a path point copied by [method@Gsk.PathPoint.copy].
-	@(link_name="gsk_path_point_free")
+	@(link_name = "gsk_path_point_free")
 	path_point_free :: proc(point: ^PathPoint) ---
 	// Calculates the curvature of the path at the point.
 	//
@@ -1816,14 +1816,14 @@ foreign lib {
 	//   <source srcset="curvature-dark.png" media="(prefers-color-scheme: dark)">
 	//   <img alt="Osculating circle" src="curvature-light.png">
 	// </picture>
-	@(link_name="gsk_path_point_get_curvature")
+	@(link_name = "gsk_path_point_get_curvature")
 	path_point_get_curvature :: proc(point: ^PathPoint, path: ^Path, direction: PathDirection, center: ^graphene.Point) -> c.float ---
 	// Returns the distance from the beginning of the path
 	// to the point.
-	@(link_name="gsk_path_point_get_distance")
+	@(link_name = "gsk_path_point_get_distance")
 	path_point_get_distance :: proc(point: ^PathPoint, measure: ^PathMeasure) -> c.float ---
 	// Gets the position of the point.
-	@(link_name="gsk_path_point_get_position")
+	@(link_name = "gsk_path_point_get_position")
 	path_point_get_position :: proc(point: ^PathPoint, path: ^Path, position: ^graphene.Point) ---
 	// Gets the direction of the tangent at a given point.
 	//
@@ -1831,7 +1831,7 @@ foreign lib {
 	// that returns the angle between the tangent and the X axis. The angle
 	// can e.g. be used in
 	// [gtk_snapshot_rotate()](../gtk4/method.Snapshot.rotate.html).
-	@(link_name="gsk_path_point_get_rotation")
+	@(link_name = "gsk_path_point_get_rotation")
 	path_point_get_rotation :: proc(point: ^PathPoint, path: ^Path, direction: PathDirection) -> c.float ---
 	// Gets the tangent of the path at the point.
 	//
@@ -1847,13 +1847,13 @@ foreign lib {
 	// If you want to orient something in the direction of the
 	// path, [method@Gsk.PathPoint.get_rotation] may be more
 	// convenient to use.
-	@(link_name="gsk_path_point_get_tangent")
+	@(link_name = "gsk_path_point_get_tangent")
 	path_point_get_tangent :: proc(point: ^PathPoint, path: ^Path, direction: PathDirection, tangent: ^graphene.Vec2) ---
-	@(link_name="gsk_render_replay_get_type")
+	@(link_name = "gsk_render_replay_get_type")
 	render_replay_get_type :: proc() -> c.size_t ---
 	// Creates a new replay object to replay nodes.
 	// return transfer: full, nullable: false
-	@(link_name="gsk_render_replay_new")
+	@(link_name = "gsk_render_replay_new")
 	render_replay_new :: proc() -> ^RenderReplay ---
 	// Replays the node using the default method.
 	//
@@ -1867,11 +1867,11 @@ foreign lib {
 	// callbacks return NULL. In that case, this function will return
 	// NULL, too.
 	// return transfer: full, nullable: true
-	@(link_name="gsk_render_replay_default")
+	@(link_name = "gsk_render_replay_default")
 	render_replay_default :: proc(self: ^RenderReplay, node: ^RenderNode) -> ^RenderNode ---
 	// Filters a font using the current filter function.
 	// return transfer: full, nullable: false
-	@(link_name="gsk_render_replay_filter_font")
+	@(link_name = "gsk_render_replay_filter_font")
 	render_replay_filter_font :: proc(self: ^RenderReplay, font: ^pango.Font) -> ^pango.Font ---
 	// Replays a node using the replay's filter function.
 	//
@@ -1881,21 +1881,21 @@ foreign lib {
 	// If no filter node is set, [method@Gsk.RenderReplay.default] is
 	// called instead.
 	// return transfer: full, nullable: true
-	@(link_name="gsk_render_replay_filter_node")
+	@(link_name = "gsk_render_replay_filter_node")
 	render_replay_filter_node :: proc(self: ^RenderReplay, node: ^RenderNode) -> ^RenderNode ---
 	// Filters a texture using the current filter function.
 	// return transfer: full, nullable: false
-	@(link_name="gsk_render_replay_filter_texture")
+	@(link_name = "gsk_render_replay_filter_texture")
 	render_replay_filter_texture :: proc(self: ^RenderReplay, texture: ^gdk.Texture) -> ^gdk.Texture ---
 	// Frees a `GskRenderReplay`.
-	@(link_name="gsk_render_replay_free")
+	@(link_name = "gsk_render_replay_free")
 	render_replay_free :: proc(self: ^RenderReplay) ---
 	// Sets a filter function to be called by [method@Gsk.RenderReplay.default]
 	// for nodes that contain fonts.
 	//
 	// You can call [method@GskRenderReplay.filter_font] to filter
 	// a font yourself.
-	@(link_name="gsk_render_replay_set_font_filter")
+	@(link_name = "gsk_render_replay_set_font_filter")
 	render_replay_set_font_filter :: proc(self: ^RenderReplay, filter: RenderReplayFontFilter, user_data: rawptr, user_destroy: glib.DestroyNotify) ---
 	// Sets the function to use as a node filter.
 	//
@@ -1910,59 +1910,59 @@ foreign lib {
 	//
 	// * call [method@Gsk.RenderReplay.default] to have the default handler
 	//   run for this node, which calls your function on its children
-	@(link_name="gsk_render_replay_set_node_filter")
+	@(link_name = "gsk_render_replay_set_node_filter")
 	render_replay_set_node_filter :: proc(self: ^RenderReplay, filter: RenderReplayNodeFilter, user_data: rawptr, user_destroy: glib.DestroyNotify) ---
 	// Sets a filter function to be called by [method@Gsk.RenderReplay.default]
 	// for nodes that contain textures.
 	//
 	// You can call [method@GskRenderReplay.filter_texture] to filter
 	// a texture yourself.
-	@(link_name="gsk_render_replay_set_texture_filter")
+	@(link_name = "gsk_render_replay_set_texture_filter")
 	render_replay_set_texture_filter :: proc(self: ^RenderReplay, filter: RenderReplayTextureFilter, user_data: rawptr, user_destroy: glib.DestroyNotify) ---
 	// Checks if the given point is inside the rounded rectangle.
-	@(link_name="gsk_rounded_rect_contains_point")
+	@(link_name = "gsk_rounded_rect_contains_point")
 	rounded_rect_contains_point :: proc(self: ^RoundedRect, point: ^graphene.Point) -> b32 ---
 	// Checks if the given rectangle is contained inside the rounded rectangle.
-	@(link_name="gsk_rounded_rect_contains_rect")
+	@(link_name = "gsk_rounded_rect_contains_rect")
 	rounded_rect_contains_rect :: proc(self: ^RoundedRect, rect: ^graphene.Rect) -> b32 ---
 	// Initializes a rounded rectangle with the given values.
 	//
 	// This function will implicitly normalize the rounded rectangle
 	// before returning.
-	@(link_name="gsk_rounded_rect_init")
+	@(link_name = "gsk_rounded_rect_init")
 	rounded_rect_init :: proc(self: ^RoundedRect, bounds: ^graphene.Rect, top_left: ^graphene.Size, top_right: ^graphene.Size, bottom_right: ^graphene.Size, bottom_left: ^graphene.Size) -> ^RoundedRect ---
 	// Initializes a rounded rectangle with a copy.
 	//
 	// This function will not normalize the rounded rectangle,
 	// so make sure the source is normalized.
-	@(link_name="gsk_rounded_rect_init_copy")
+	@(link_name = "gsk_rounded_rect_init_copy")
 	rounded_rect_init_copy :: proc(self: ^RoundedRect, src: ^RoundedRect) -> ^RoundedRect ---
 	// Initializes a rounded rectangle to the given bounds
 	// and sets the radius of all four corners equally.
-	@(link_name="gsk_rounded_rect_init_from_rect")
+	@(link_name = "gsk_rounded_rect_init_from_rect")
 	rounded_rect_init_from_rect :: proc(self: ^RoundedRect, bounds: ^graphene.Rect, radius: c.float) -> ^RoundedRect ---
 	// Checks if part a rectangle is contained
 	// inside the rounded rectangle.
-	@(link_name="gsk_rounded_rect_intersects_rect")
+	@(link_name = "gsk_rounded_rect_intersects_rect")
 	rounded_rect_intersects_rect :: proc(self: ^RoundedRect, rect: ^graphene.Rect) -> b32 ---
 	// Checks if all corners of a rounded rectangle are right angles
 	// and the rectangle covers all of its bounds.
 	//
 	// This information can be used to decide if [ctor@Gsk.ClipNode.new]
 	// or [ctor@Gsk.RoundedClipNode.new] should be called.
-	@(link_name="gsk_rounded_rect_is_rectilinear")
+	@(link_name = "gsk_rounded_rect_is_rectilinear")
 	rounded_rect_is_rectilinear :: proc(self: ^RoundedRect) -> b32 ---
 	// Normalizes a rounded rectangle.
 	//
 	// This function will ensure that the bounds of the rounded rectangle
 	// are normalized and ensure that the corner values are positive
 	// and the corners do not overlap.
-	@(link_name="gsk_rounded_rect_normalize")
+	@(link_name = "gsk_rounded_rect_normalize")
 	rounded_rect_normalize :: proc(self: ^RoundedRect) -> ^RoundedRect ---
 	// Offsets the rounded rectangle's origin by @dx and @dy.
 	//
 	// The size and corners of the rounded rectangle are unchanged.
-	@(link_name="gsk_rounded_rect_offset")
+	@(link_name = "gsk_rounded_rect_offset")
 	rounded_rect_offset :: proc(self: ^RoundedRect, dx: c.float, dy: c.float) -> ^RoundedRect ---
 	// Shrinks (or grows) a rounded rectangle by moving the 4 sides
 	// according to the offsets given.
@@ -1972,53 +1972,53 @@ foreign lib {
 	//
 	// This function also works for growing rounded rectangles
 	// if you pass negative values for the @top, @right, @bottom or @left.
-	@(link_name="gsk_rounded_rect_shrink")
+	@(link_name = "gsk_rounded_rect_shrink")
 	rounded_rect_shrink :: proc(self: ^RoundedRect, top: c.float, right: c.float, bottom: c.float, left: c.float) -> ^RoundedRect ---
-	@(link_name="gsk_shader_args_builder_get_type")
+	@(link_name = "gsk_shader_args_builder_get_type")
 	shader_args_builder_get_type :: proc() -> c.size_t ---
 	// Allocates a builder that can be used to construct a new uniform data
 	// chunk.
 	// return transfer: full, nullable: false
-	@(link_name="gsk_shader_args_builder_new")
+	@(link_name = "gsk_shader_args_builder_new")
 	shader_args_builder_new :: proc(shader: ^GLShader, initial_values: ^glib.Bytes) -> ^ShaderArgsBuilder ---
 	// Increases the reference count of a `GskShaderArgsBuilder` by one.
 	// return transfer: full, nullable: false
-	@(link_name="gsk_shader_args_builder_ref")
+	@(link_name = "gsk_shader_args_builder_ref")
 	shader_args_builder_ref :: proc(builder: ^ShaderArgsBuilder) -> ^ShaderArgsBuilder ---
 	// Sets the value of the uniform @idx.
 	//
 	// The uniform must be of bool type.
-	@(link_name="gsk_shader_args_builder_set_bool")
+	@(link_name = "gsk_shader_args_builder_set_bool")
 	shader_args_builder_set_bool :: proc(builder: ^ShaderArgsBuilder, idx: c.int, value: b32) ---
 	// Sets the value of the uniform @idx.
 	//
 	// The uniform must be of float type.
-	@(link_name="gsk_shader_args_builder_set_float")
+	@(link_name = "gsk_shader_args_builder_set_float")
 	shader_args_builder_set_float :: proc(builder: ^ShaderArgsBuilder, idx: c.int, value: c.float) ---
 	// Sets the value of the uniform @idx.
 	//
 	// The uniform must be of int type.
-	@(link_name="gsk_shader_args_builder_set_int")
+	@(link_name = "gsk_shader_args_builder_set_int")
 	shader_args_builder_set_int :: proc(builder: ^ShaderArgsBuilder, idx: c.int, value: i32) ---
 	// Sets the value of the uniform @idx.
 	//
 	// The uniform must be of uint type.
-	@(link_name="gsk_shader_args_builder_set_uint")
+	@(link_name = "gsk_shader_args_builder_set_uint")
 	shader_args_builder_set_uint :: proc(builder: ^ShaderArgsBuilder, idx: c.int, value: u32) ---
 	// Sets the value of the uniform @idx.
 	//
 	// The uniform must be of vec2 type.
-	@(link_name="gsk_shader_args_builder_set_vec2")
+	@(link_name = "gsk_shader_args_builder_set_vec2")
 	shader_args_builder_set_vec2 :: proc(builder: ^ShaderArgsBuilder, idx: c.int, value: ^graphene.Vec2) ---
 	// Sets the value of the uniform @idx.
 	//
 	// The uniform must be of vec3 type.
-	@(link_name="gsk_shader_args_builder_set_vec3")
+	@(link_name = "gsk_shader_args_builder_set_vec3")
 	shader_args_builder_set_vec3 :: proc(builder: ^ShaderArgsBuilder, idx: c.int, value: ^graphene.Vec3) ---
 	// Sets the value of the uniform @idx.
 	//
 	// The uniform must be of vec4 type.
-	@(link_name="gsk_shader_args_builder_set_vec4")
+	@(link_name = "gsk_shader_args_builder_set_vec4")
 	shader_args_builder_set_vec4 :: proc(builder: ^ShaderArgsBuilder, idx: c.int, value: ^graphene.Vec4) ---
 	// Creates a new `GBytes` args from the current state of the
 	// given @builder.
@@ -2032,48 +2032,48 @@ foreign lib {
 	// This function is intended primarily for bindings. C code should use
 	// [method@Gsk.ShaderArgsBuilder.free_to_args].
 	// return transfer: full, nullable: false
-	@(link_name="gsk_shader_args_builder_to_args")
+	@(link_name = "gsk_shader_args_builder_to_args")
 	shader_args_builder_to_args :: proc(builder: ^ShaderArgsBuilder) -> ^glib.Bytes ---
 	// Decreases the reference count of a `GskShaderArgBuilder` by one.
 	//
 	// If the resulting reference count is zero, frees the builder.
-	@(link_name="gsk_shader_args_builder_unref")
+	@(link_name = "gsk_shader_args_builder_unref")
 	shader_args_builder_unref :: proc(builder: ^ShaderArgsBuilder) ---
-	@(link_name="gsk_stroke_get_type")
+	@(link_name = "gsk_stroke_get_type")
 	stroke_get_type :: proc() -> c.size_t ---
 	// Creates a new `GskStroke` with the given @line_width.
 	// return transfer: full, nullable: false
-	@(link_name="gsk_stroke_new")
+	@(link_name = "gsk_stroke_new")
 	stroke_new :: proc(line_width: c.float) -> ^Stroke ---
 	// Creates a copy of a `GskStroke`.
 	// return transfer: full, nullable: false
-	@(link_name="gsk_stroke_copy")
+	@(link_name = "gsk_stroke_copy")
 	stroke_copy :: proc(other: ^Stroke) -> ^Stroke ---
 	// Frees a `GskStroke`.
-	@(link_name="gsk_stroke_free")
+	@(link_name = "gsk_stroke_free")
 	stroke_free :: proc(self: ^Stroke) ---
 	// Gets the dash array in use.
 	// return transfer: none, nullable: true
-	@(link_name="gsk_stroke_get_dash")
+	@(link_name = "gsk_stroke_get_dash")
 	stroke_get_dash :: proc(self: ^Stroke, n_dash: ^c.size_t) -> [^]c.float ---
 	// Gets the dash offset.
-	@(link_name="gsk_stroke_get_dash_offset")
+	@(link_name = "gsk_stroke_get_dash_offset")
 	stroke_get_dash_offset :: proc(self: ^Stroke) -> c.float ---
 	// Gets the line cap used.
 	//
 	// See [enum@Gsk.LineCap] for details.
-	@(link_name="gsk_stroke_get_line_cap")
+	@(link_name = "gsk_stroke_get_line_cap")
 	stroke_get_line_cap :: proc(self: ^Stroke) -> LineCap ---
 	// Gets the line join used.
 	//
 	// See [enum@Gsk.LineJoin] for details.
-	@(link_name="gsk_stroke_get_line_join")
+	@(link_name = "gsk_stroke_get_line_join")
 	stroke_get_line_join :: proc(self: ^Stroke) -> LineJoin ---
 	// Gets the line width used.
-	@(link_name="gsk_stroke_get_line_width")
+	@(link_name = "gsk_stroke_get_line_width")
 	stroke_get_line_width :: proc(self: ^Stroke) -> c.float ---
 	// Gets the miter limit.
-	@(link_name="gsk_stroke_get_miter_limit")
+	@(link_name = "gsk_stroke_get_miter_limit")
 	stroke_get_miter_limit :: proc(self: ^Stroke) -> c.float ---
 	// Sets the dash pattern to use.
 	//
@@ -2098,7 +2098,7 @@ foreign lib {
 	//
 	// You can specify a starting offset into the dash with
 	// [method@Gsk.Stroke.set_dash_offset].
-	@(link_name="gsk_stroke_set_dash")
+	@(link_name = "gsk_stroke_set_dash")
 	stroke_set_dash :: proc(self: ^Stroke, dash: [^]c.float, n_dash: c.size_t) ---
 	// Sets the offset into the dash pattern where dashing should begin.
 	//
@@ -2106,22 +2106,22 @@ foreign lib {
 	// the array values of the dash array.
 	//
 	// See [method@Gsk.Stroke.set_dash] for more details on dashing.
-	@(link_name="gsk_stroke_set_dash_offset")
+	@(link_name = "gsk_stroke_set_dash_offset")
 	stroke_set_dash_offset :: proc(self: ^Stroke, offset: c.float) ---
 	// Sets the line cap to be used when stroking.
 	//
 	// See [enum@Gsk.LineCap] for details.
-	@(link_name="gsk_stroke_set_line_cap")
+	@(link_name = "gsk_stroke_set_line_cap")
 	stroke_set_line_cap :: proc(self: ^Stroke, line_cap: LineCap) ---
 	// Sets the line join to be used when stroking.
 	//
 	// See [enum@Gsk.LineJoin] for details.
-	@(link_name="gsk_stroke_set_line_join")
+	@(link_name = "gsk_stroke_set_line_join")
 	stroke_set_line_join :: proc(self: ^Stroke, line_join: LineJoin) ---
 	// Sets the line width to be used when stroking.
 	//
 	// The line width must be >= 0.
-	@(link_name="gsk_stroke_set_line_width")
+	@(link_name = "gsk_stroke_set_line_width")
 	stroke_set_line_width :: proc(self: ^Stroke, line_width: c.float) ---
 	// Sets the miter limit to be used when stroking.
 	//
@@ -2132,29 +2132,29 @@ foreign lib {
 	//
 	// For joins of type [enum@Gsk.LineJoin.miter] that exceed the miter limit,
 	// the join gets rendered as if it was of type [enum@Gsk.LineJoin.bevel].
-	@(link_name="gsk_stroke_set_miter_limit")
+	@(link_name = "gsk_stroke_set_miter_limit")
 	stroke_set_miter_limit :: proc(self: ^Stroke, limit: c.float) ---
 	// A helper function that sets the stroke parameters
 	// of a cairo context from a `GskStroke`.
-	@(link_name="gsk_stroke_to_cairo")
+	@(link_name = "gsk_stroke_to_cairo")
 	stroke_to_cairo :: proc(self: ^Stroke, cr: ^cairo.Context) ---
 	// Checks if two strokes are identical.
-	@(link_name="gsk_stroke_equal")
+	@(link_name = "gsk_stroke_equal")
 	gsk_stroke_equal :: proc(stroke1: rawptr, stroke2: rawptr) -> b32 ---
-	@(link_name="gsk_transform_get_type")
+	@(link_name = "gsk_transform_get_type")
 	transform_get_type :: proc() -> c.size_t ---
 	// Creates a new identity transform.
 	//
 	// This function is meant to be used by language
 	// bindings. For C code, this is equivalent to using `NULL`.
 	// return transfer: full, nullable: false
-	@(link_name="gsk_transform_new")
+	@(link_name = "gsk_transform_new")
 	transform_new :: proc() -> ^Transform ---
 	// Checks two transforms for equality.
-	@(link_name="gsk_transform_equal")
+	@(link_name = "gsk_transform_equal")
 	transform_equal :: proc(first: ^Transform, second: ^Transform) -> b32 ---
 	// Returns the category this transform belongs to.
-	@(link_name="gsk_transform_get_category")
+	@(link_name = "gsk_transform_get_category")
 	transform_get_category :: proc(self: ^Transform) -> TransformCategory ---
 	// Inverts the given transform.
 	//
@@ -2167,14 +2167,14 @@ foreign lib {
 	// This function consumes @self. Use [method@Gsk.Transform.ref] first
 	// if you want to keep it around.
 	// return transfer: full, nullable: true
-	@(link_name="gsk_transform_invert")
+	@(link_name = "gsk_transform_invert")
 	transform_invert :: proc(self: ^Transform) -> ^Transform ---
 	// Multiplies @next with the given @matrix.
 	//
 	// This function consumes @next. Use [method@Gsk.Transform.ref] first
 	// if you want to keep it around.
 	// return transfer: full, nullable: false
-	@(link_name="gsk_transform_matrix")
+	@(link_name = "gsk_transform_matrix")
 	transform_matrix :: proc(next: ^Transform, matrix_: ^graphene.Matrix) -> ^Transform ---
 	// Multiplies @next with the matrix [ xx yx x0; xy yy y0; 0 0 1 ].
 	//
@@ -2185,7 +2185,7 @@ foreign lib {
 	// This function consumes @next. Use [method@Gsk.Transform.ref] first
 	// if you want to keep it around.
 	// return transfer: full, nullable: true
-	@(link_name="gsk_transform_matrix_2d")
+	@(link_name = "gsk_transform_matrix_2d")
 	transform_matrix_2d :: proc(next: ^Transform, xx: c.float, yx: c.float, xy: c.float, yy: c.float, dx: c.float, dy: c.float) -> ^Transform ---
 	// Applies a perspective projection transform.
 	//
@@ -2197,17 +2197,17 @@ foreign lib {
 	// This function consumes @next. Use [method@Gsk.Transform.ref] first
 	// if you want to keep it around.
 	// return transfer: full, nullable: false
-	@(link_name="gsk_transform_perspective")
+	@(link_name = "gsk_transform_perspective")
 	transform_perspective :: proc(next: ^Transform, depth: c.float) -> ^Transform ---
 	// Converts the transform into a human-readable representation.
 	//
 	// The result of this function can later be parsed with
 	// [func@Gsk.Transform.parse].
-	@(link_name="gsk_transform_print")
+	@(link_name = "gsk_transform_print")
 	transform_print :: proc(self: ^Transform, string_: ^glib.String) ---
 	// Acquires a reference on the given transform.
 	// return transfer: none, nullable: true
-	@(link_name="gsk_transform_ref")
+	@(link_name = "gsk_transform_ref")
 	transform_ref :: proc(self: ^Transform) -> ^Transform ---
 	// Rotates @next by an angle around the Z axis.
 	//
@@ -2216,7 +2216,7 @@ foreign lib {
 	// This function consumes @next. Use [method@Gsk.Transform.ref] first
 	// if you want to keep it around.
 	// return transfer: full, nullable: true
-	@(link_name="gsk_transform_rotate")
+	@(link_name = "gsk_transform_rotate")
 	transform_rotate :: proc(next: ^Transform, angle: c.float) -> ^Transform ---
 	// Rotates @next @angle degrees around @axis.
 	//
@@ -2225,7 +2225,7 @@ foreign lib {
 	// This function consumes @next. Use [method@Gsk.Transform.ref] first
 	// if you want to keep it around.
 	// return transfer: full, nullable: true
-	@(link_name="gsk_transform_rotate_3d")
+	@(link_name = "gsk_transform_rotate_3d")
 	transform_rotate_3d :: proc(next: ^Transform, angle: c.float, axis: ^graphene.Vec3) -> ^Transform ---
 	// Scales @next in 2-dimensional space by the given factors.
 	//
@@ -2234,21 +2234,21 @@ foreign lib {
 	// This function consumes @next. Use [method@Gsk.Transform.ref] first
 	// if you want to keep it around.
 	// return transfer: full, nullable: true
-	@(link_name="gsk_transform_scale")
+	@(link_name = "gsk_transform_scale")
 	transform_scale :: proc(next: ^Transform, factor_x: c.float, factor_y: c.float) -> ^Transform ---
 	// Scales @next by the given factors.
 	//
 	// This function consumes @next. Use [method@Gsk.Transform.ref] first
 	// if you want to keep it around.
 	// return transfer: full, nullable: true
-	@(link_name="gsk_transform_scale_3d")
+	@(link_name = "gsk_transform_scale_3d")
 	transform_scale_3d :: proc(next: ^Transform, factor_x: c.float, factor_y: c.float, factor_z: c.float) -> ^Transform ---
 	// Applies a skew transform.
 	//
 	// This function consumes @next. Use [method@Gsk.Transform.ref] first
 	// if you want to keep it around.
 	// return transfer: full, nullable: true
-	@(link_name="gsk_transform_skew")
+	@(link_name = "gsk_transform_skew")
 	transform_skew :: proc(next: ^Transform, skew_x: c.float, skew_y: c.float) -> ^Transform ---
 	// Converts a transform to a 2D transformation matrix.
 	//
@@ -2272,7 +2272,7 @@ foreign lib {
 	// This function can be used to convert between a `GskTransform`
 	// and a matrix type from other 2D drawing libraries, in particular
 	// Cairo.
-	@(link_name="gsk_transform_to_2d")
+	@(link_name = "gsk_transform_to_2d")
 	transform_to_2d :: proc(self: ^Transform, out_xx: ^c.float, out_yx: ^c.float, out_xy: ^c.float, out_yy: ^c.float, out_dx: ^c.float, out_dy: ^c.float) ---
 	// Converts a transform to 2D transformation factors.
 	//
@@ -2292,7 +2292,7 @@ foreign lib {
 	//     gsk_transform_get_category() >= GSK_TRANSFORM_CATEGORY_2D
 	//
 	// to check.
-	@(link_name="gsk_transform_to_2d_components")
+	@(link_name = "gsk_transform_to_2d_components")
 	transform_to_2d_components :: proc(self: ^Transform, out_skew_x: ^c.float, out_skew_y: ^c.float, out_scale_x: ^c.float, out_scale_y: ^c.float, out_angle: ^c.float, out_dx: ^c.float, out_dy: ^c.float) ---
 	// Converts a transform to 2D affine transformation factors.
 	//
@@ -2311,12 +2311,12 @@ foreign lib {
 	//     gsk_transform_get_category() >= GSK_TRANSFORM_CATEGORY_2D_AFFINE
 	//
 	// to check.
-	@(link_name="gsk_transform_to_affine")
+	@(link_name = "gsk_transform_to_affine")
 	transform_to_affine :: proc(self: ^Transform, out_scale_x: ^c.float, out_scale_y: ^c.float, out_dx: ^c.float, out_dy: ^c.float) ---
 	// Computes the 4x4 matrix for the transform.
 	//
 	// The previous value of @out_matrix will be ignored.
-	@(link_name="gsk_transform_to_matrix")
+	@(link_name = "gsk_transform_to_matrix")
 	transform_to_matrix :: proc(self: ^Transform, out_matrix: ^graphene.Matrix) ---
 	// Converts the transform into a human-readable string.
 	//
@@ -2324,7 +2324,7 @@ foreign lib {
 	//
 	// This is a wrapper around [method@Gsk.Transform.print].
 	// return transfer: full, nullable: false
-	@(link_name="gsk_transform_to_string")
+	@(link_name = "gsk_transform_to_string")
 	transform_to_string :: proc(self: ^Transform) -> cstring ---
 	// Converts a transform to a translation operation.
 	//
@@ -2334,44 +2334,44 @@ foreign lib {
 	//     gsk_transform_get_category() >= GSK_TRANSFORM_CATEGORY_2D_TRANSLATE
 	//
 	// to check.
-	@(link_name="gsk_transform_to_translate")
+	@(link_name = "gsk_transform_to_translate")
 	transform_to_translate :: proc(self: ^Transform, out_dx: ^c.float, out_dy: ^c.float) ---
 	// Applies all the operations from @other to @next.
 	//
 	// This function consumes @next. Use [method@Gsk.Transform.ref] first
 	// if you want to keep it around.
 	// return transfer: full, nullable: true
-	@(link_name="gsk_transform_transform")
+	@(link_name = "gsk_transform_transform")
 	transform_transform :: proc(next: ^Transform, other: ^Transform) -> ^Transform ---
 	// Transforms a rectangle using the given transform.
 	//
 	// The result is the bounding box containing the coplanar quad.
 	//
 	// The input and output rect may point to the same rectangle.
-	@(link_name="gsk_transform_transform_bounds")
+	@(link_name = "gsk_transform_transform_bounds")
 	transform_transform_bounds :: proc(self: ^Transform, rect: ^graphene.Rect, out_rect: ^graphene.Rect) ---
 	// Transforms a point using the given transform.
-	@(link_name="gsk_transform_transform_point")
+	@(link_name = "gsk_transform_transform_point")
 	transform_transform_point :: proc(self: ^Transform, point: ^graphene.Point, out_point: ^graphene.Point) ---
 	// Translates @next in 2-dimensional space by @point.
 	//
 	// This function consumes @next. Use [method@Gsk.Transform.ref] first
 	// if you want to keep it around.
 	// return transfer: full, nullable: true
-	@(link_name="gsk_transform_translate")
+	@(link_name = "gsk_transform_translate")
 	transform_translate :: proc(next: ^Transform, point: ^graphene.Point) -> ^Transform ---
 	// Translates @next by @point.
 	//
 	// This function consumes @next. Use [method@Gsk.Transform.ref] first
 	// if you want to keep it around.
 	// return transfer: full, nullable: true
-	@(link_name="gsk_transform_translate_3d")
+	@(link_name = "gsk_transform_translate_3d")
 	transform_translate_3d :: proc(next: ^Transform, point: ^graphene.Point3D) -> ^Transform ---
 	// Releases a reference on the given transform.
 	//
 	// If the reference was the last, the resources associated to the @self are
 	// freed.
-	@(link_name="gsk_transform_unref")
+	@(link_name = "gsk_transform_unref")
 	transform_unref :: proc(self: ^Transform) ---
 	// Parses a given into a transform.
 	//
@@ -2380,55 +2380,55 @@ foreign lib {
 	//
 	// If @string does not describe a valid transform, false
 	// is returned and `NULL` is put in @out_transform.
-	@(link_name="gsk_transform_parse")
+	@(link_name = "gsk_transform_parse")
 	gsk_transform_parse :: proc(string_: cstring, out_transform: ^^Transform) -> b32 ---
-	@(link_name="gsk_blend_node_get_type")
+	@(link_name = "gsk_blend_node_get_type")
 	blend_node_get_type :: proc() -> c.size_t ---
 	// Creates a `GskRenderNode` that will use @blend_mode to blend the @top
 	// node onto the @bottom node.
 	// return transfer: full, nullable: false
-	@(link_name="gsk_blend_node_new")
+	@(link_name = "gsk_blend_node_new")
 	blend_node_new :: proc(bottom: ^RenderNode, top: ^RenderNode, blend_mode: BlendMode) -> ^BlendNode ---
 	// Retrieves the blend mode used by @node.
-	@(link_name="gsk_blend_node_get_blend_mode")
+	@(link_name = "gsk_blend_node_get_blend_mode")
 	blend_node_get_blend_mode :: proc(node: ^BlendNode) -> BlendMode ---
 	// Retrieves the bottom `GskRenderNode` child of the @node.
-	@(link_name="gsk_blend_node_get_bottom_child")
+	@(link_name = "gsk_blend_node_get_bottom_child")
 	blend_node_get_bottom_child :: proc(node: ^BlendNode) -> ^RenderNode ---
 	// Retrieves the top `GskRenderNode` child of the @node.
-	@(link_name="gsk_blend_node_get_top_child")
+	@(link_name = "gsk_blend_node_get_top_child")
 	blend_node_get_top_child :: proc(node: ^BlendNode) -> ^RenderNode ---
-	@(link_name="gsk_blur_node_get_type")
+	@(link_name = "gsk_blur_node_get_type")
 	blur_node_get_type :: proc() -> c.size_t ---
 	// Creates a render node that blurs the child.
 	// return transfer: full, nullable: false
-	@(link_name="gsk_blur_node_new")
+	@(link_name = "gsk_blur_node_new")
 	blur_node_new :: proc(child: ^RenderNode, radius: c.float) -> ^BlurNode ---
 	// Retrieves the child `GskRenderNode` of the blur @node.
-	@(link_name="gsk_blur_node_get_child")
+	@(link_name = "gsk_blur_node_get_child")
 	blur_node_get_child :: proc(node: ^BlurNode) -> ^RenderNode ---
 	// Retrieves the blur radius of the @node.
-	@(link_name="gsk_blur_node_get_radius")
+	@(link_name = "gsk_blur_node_get_radius")
 	blur_node_get_radius :: proc(node: ^BlurNode) -> c.float ---
-	@(link_name="gsk_border_node_get_type")
+	@(link_name = "gsk_border_node_get_type")
 	border_node_get_type :: proc() -> c.size_t ---
 	// Creates a `GskRenderNode` that will stroke a border rectangle inside the
 	// given @outline.
 	//
 	// The 4 sides of the border can have different widths and colors.
 	// return transfer: full, nullable: false
-	@(link_name="gsk_border_node_new")
+	@(link_name = "gsk_border_node_new")
 	border_node_new :: proc(outline: ^RoundedRect, border_width: ^[4]c.float, border_color: ^[4]gdk.RGBA) -> ^BorderNode ---
 	// Retrieves the colors of the border.
-	@(link_name="gsk_border_node_get_colors")
+	@(link_name = "gsk_border_node_get_colors")
 	border_node_get_colors :: proc(node: ^BorderNode) -> ^[4]gdk.RGBA ---
 	// Retrieves the outline of the border.
-	@(link_name="gsk_border_node_get_outline")
+	@(link_name = "gsk_border_node_get_outline")
 	border_node_get_outline :: proc(node: ^BorderNode) -> ^RoundedRect ---
 	// Retrieves the stroke widths of the border.
-	@(link_name="gsk_border_node_get_widths")
+	@(link_name = "gsk_border_node_get_widths")
 	border_node_get_widths :: proc(node: ^BorderNode) -> ^[4]c.float ---
-	@(link_name="gsk_broadway_renderer_get_type")
+	@(link_name = "gsk_broadway_renderer_get_type")
 	broadway_renderer_get_type :: proc() -> c.size_t ---
 	// Creates a new Broadway renderer.
 	//
@@ -2439,16 +2439,16 @@ foreign lib {
 	// This function is only available when GTK was compiled with Broadway
 	// support.
 	// return transfer: full, nullable: false
-	@(link_name="gsk_broadway_renderer_new")
+	@(link_name = "gsk_broadway_renderer_new")
 	broadway_renderer_new :: proc() -> ^Renderer ---
-	@(link_name="gsk_cairo_node_get_type")
+	@(link_name = "gsk_cairo_node_get_type")
 	cairo_node_get_type :: proc() -> c.size_t ---
 	// Creates a `GskRenderNode` that will render a cairo surface
 	// into the area given by @bounds.
 	//
 	// You can draw to the cairo surface using [method@Gsk.CairoNode.get_draw_context].
 	// return transfer: full, nullable: false
-	@(link_name="gsk_cairo_node_new")
+	@(link_name = "gsk_cairo_node_new")
 	cairo_node_new :: proc(bounds: ^graphene.Rect) -> ^CairoNode ---
 	// Creates a Cairo context for drawing using the surface associated
 	// to the render node.
@@ -2456,12 +2456,12 @@ foreign lib {
 	// If no surface exists yet, a surface will be created optimized for
 	// rendering to @renderer.
 	// return transfer: full, nullable: false
-	@(link_name="gsk_cairo_node_get_draw_context")
+	@(link_name = "gsk_cairo_node_get_draw_context")
 	cairo_node_get_draw_context :: proc(node: ^CairoNode) -> ^cairo.Context ---
 	// Retrieves the Cairo surface used by the render node.
-	@(link_name="gsk_cairo_node_get_surface")
+	@(link_name = "gsk_cairo_node_get_surface")
 	cairo_node_get_surface :: proc(node: ^CairoNode) -> ^cairo.Surface ---
-	@(link_name="gsk_cairo_renderer_get_type")
+	@(link_name = "gsk_cairo_renderer_get_type")
 	cairo_renderer_get_type :: proc() -> c.size_t ---
 	// Creates a new Cairo renderer.
 	//
@@ -2472,22 +2472,22 @@ foreign lib {
 	// content and will instead render an error marker. Its usage should be
 	// avoided.
 	// return transfer: full, nullable: false
-	@(link_name="gsk_cairo_renderer_new")
+	@(link_name = "gsk_cairo_renderer_new")
 	cairo_renderer_new :: proc() -> ^Renderer ---
-	@(link_name="gsk_clip_node_get_type")
+	@(link_name = "gsk_clip_node_get_type")
 	clip_node_get_type :: proc() -> c.size_t ---
 	// Creates a `GskRenderNode` that will clip the @child to the area
 	// given by @clip.
 	// return transfer: full, nullable: false
-	@(link_name="gsk_clip_node_new")
+	@(link_name = "gsk_clip_node_new")
 	clip_node_new :: proc(child: ^RenderNode, clip: ^graphene.Rect) -> ^ClipNode ---
 	// Gets the child node that is getting clipped by the given @node.
-	@(link_name="gsk_clip_node_get_child")
+	@(link_name = "gsk_clip_node_get_child")
 	clip_node_get_child :: proc(node: ^ClipNode) -> ^RenderNode ---
 	// Retrieves the clip rectangle for @node.
-	@(link_name="gsk_clip_node_get_clip")
+	@(link_name = "gsk_clip_node_get_clip")
 	clip_node_get_clip :: proc(node: ^ClipNode) -> ^graphene.Rect ---
-	@(link_name="gsk_color_matrix_node_get_type")
+	@(link_name = "gsk_color_matrix_node_get_type")
 	color_matrix_node_get_type :: proc() -> c.size_t ---
 	// Creates a `GskRenderNode` that will drawn the @child with
 	// @color_matrix.
@@ -2499,44 +2499,44 @@ foreign lib {
 	// for every pixel. The transformation operates on unpremultiplied
 	// colors, with color components ordered R, G, B, A.
 	// return transfer: full, nullable: false
-	@(link_name="gsk_color_matrix_node_new")
+	@(link_name = "gsk_color_matrix_node_new")
 	color_matrix_node_new :: proc(child: ^RenderNode, color_matrix: ^graphene.Matrix, color_offset: ^graphene.Vec4) -> ^ColorMatrixNode ---
 	// Gets the child node that is getting its colors modified by the given @node.
-	@(link_name="gsk_color_matrix_node_get_child")
+	@(link_name = "gsk_color_matrix_node_get_child")
 	color_matrix_node_get_child :: proc(node: ^ColorMatrixNode) -> ^RenderNode ---
 	// Retrieves the color matrix used by the @node.
-	@(link_name="gsk_color_matrix_node_get_color_matrix")
+	@(link_name = "gsk_color_matrix_node_get_color_matrix")
 	color_matrix_node_get_color_matrix :: proc(node: ^ColorMatrixNode) -> ^graphene.Matrix ---
 	// Retrieves the color offset used by the @node.
-	@(link_name="gsk_color_matrix_node_get_color_offset")
+	@(link_name = "gsk_color_matrix_node_get_color_offset")
 	color_matrix_node_get_color_offset :: proc(node: ^ColorMatrixNode) -> ^graphene.Vec4 ---
-	@(link_name="gsk_color_node_get_type")
+	@(link_name = "gsk_color_node_get_type")
 	color_node_get_type :: proc() -> c.size_t ---
 	// Creates a `GskRenderNode` that will render the color specified by @rgba into
 	// the area given by @bounds.
 	// return transfer: full, nullable: false
-	@(link_name="gsk_color_node_new")
+	@(link_name = "gsk_color_node_new")
 	color_node_new :: proc(rgba: ^gdk.RGBA, bounds: ^graphene.Rect) -> ^ColorNode ---
 	// Retrieves the color of the given @node.
 	//
 	// The value returned by this function will not be correct
 	// if the render node was created for a non-sRGB color.
-	@(link_name="gsk_color_node_get_color")
+	@(link_name = "gsk_color_node_get_color")
 	color_node_get_color :: proc(node: ^ColorNode) -> ^gdk.RGBA ---
-	@(link_name="gsk_component_transfer_node_get_type")
+	@(link_name = "gsk_component_transfer_node_get_type")
 	component_transfer_node_get_type :: proc() -> c.size_t ---
 	// Creates a render node that will apply component
 	// transfers to a child node.
 	// return transfer: full, nullable: false
-	@(link_name="gsk_component_transfer_node_new")
+	@(link_name = "gsk_component_transfer_node_new")
 	component_transfer_node_new :: proc(child: ^RenderNode, r: ^ComponentTransfer, g: ^ComponentTransfer, b: ^ComponentTransfer, a: ^ComponentTransfer) -> ^ComponentTransferNode ---
 	// Gets the child node that is getting drawn by the given @node.
-	@(link_name="gsk_component_transfer_node_get_child")
+	@(link_name = "gsk_component_transfer_node_get_child")
 	component_transfer_node_get_child :: proc(node: ^ComponentTransferNode) -> ^RenderNode ---
 	// Gets the component transfer for one of the components.
-	@(link_name="gsk_component_transfer_node_get_transfer")
+	@(link_name = "gsk_component_transfer_node_get_transfer")
 	component_transfer_node_get_transfer :: proc(node: ^ComponentTransferNode, component: gdk.ColorChannel) -> ^ComponentTransfer ---
-	@(link_name="gsk_composite_node_get_type")
+	@(link_name = "gsk_composite_node_get_type")
 	composite_node_get_type :: proc() -> c.size_t ---
 	// Creates a `GskRenderNode` that will composite the child onto the
 	// background with the given operator wherever the mask is set.
@@ -2545,19 +2545,19 @@ foreign lib {
 	// the child's bounds, so the mask may cause visual changes outside
 	// of the child.
 	// return transfer: full, nullable: false
-	@(link_name="gsk_composite_node_new")
+	@(link_name = "gsk_composite_node_new")
 	composite_node_new :: proc(child: ^RenderNode, mask: ^RenderNode, op: PorterDuff) -> ^CompositeNode ---
 	// Gets the child node that is getting composited by the given @node.
-	@(link_name="gsk_composite_node_get_child")
+	@(link_name = "gsk_composite_node_get_child")
 	composite_node_get_child :: proc(node: ^CompositeNode) -> ^RenderNode ---
 	// Gets the mask node that describes the region where the compositing
 	// applies.
-	@(link_name="gsk_composite_node_get_mask")
+	@(link_name = "gsk_composite_node_get_mask")
 	composite_node_get_mask :: proc(node: ^CompositeNode) -> ^RenderNode ---
 	// Gets the compositing operator used by this node.
-	@(link_name="gsk_composite_node_get_operator")
+	@(link_name = "gsk_composite_node_get_operator")
 	composite_node_get_operator :: proc(node: ^CompositeNode) -> PorterDuff ---
-	@(link_name="gsk_conic_gradient_node_get_type")
+	@(link_name = "gsk_conic_gradient_node_get_type")
 	conic_gradient_node_get_type :: proc() -> c.size_t ---
 	// Creates a `GskRenderNode` that draws a conic gradient.
 	//
@@ -2565,7 +2565,7 @@ foreign lib {
 	// starts around @center in the direction of @rotation. A rotation of 0 means
 	// that the gradient points up. Color stops are then added clockwise.
 	// return transfer: full, nullable: false
-	@(link_name="gsk_conic_gradient_node_new")
+	@(link_name = "gsk_conic_gradient_node_new")
 	conic_gradient_node_new :: proc(bounds: ^graphene.Rect, center: ^graphene.Point, rotation: c.float, color_stops: [^]ColorStop, n_color_stops: c.size_t) -> ^ConicGradientNode ---
 	// Retrieves the angle for the gradient in radians, normalized in [0, 2 * PI].
 	//
@@ -2573,105 +2573,105 @@ foreign lib {
 	// in the css specification:
 	//
 	//     angle = 90 - gsk_conic_gradient_node_get_rotation()
-	@(link_name="gsk_conic_gradient_node_get_angle")
+	@(link_name = "gsk_conic_gradient_node_get_angle")
 	conic_gradient_node_get_angle :: proc(node: ^ConicGradientNode) -> c.float ---
 	// Retrieves the center pointer for the gradient.
-	@(link_name="gsk_conic_gradient_node_get_center")
+	@(link_name = "gsk_conic_gradient_node_get_center")
 	conic_gradient_node_get_center :: proc(node: ^ConicGradientNode) -> ^graphene.Point ---
 	// Retrieves the color stops in the gradient.
-	@(link_name="gsk_conic_gradient_node_get_color_stops")
+	@(link_name = "gsk_conic_gradient_node_get_color_stops")
 	conic_gradient_node_get_color_stops :: proc(node: ^ConicGradientNode, n_stops: ^c.size_t) -> [^]ColorStop ---
 	// Retrieves the number of color stops in the gradient.
-	@(link_name="gsk_conic_gradient_node_get_n_color_stops")
+	@(link_name = "gsk_conic_gradient_node_get_n_color_stops")
 	conic_gradient_node_get_n_color_stops :: proc(node: ^ConicGradientNode) -> c.size_t ---
 	// Retrieves the rotation for the gradient in degrees.
-	@(link_name="gsk_conic_gradient_node_get_rotation")
+	@(link_name = "gsk_conic_gradient_node_get_rotation")
 	conic_gradient_node_get_rotation :: proc(node: ^ConicGradientNode) -> c.float ---
-	@(link_name="gsk_container_node_get_type")
+	@(link_name = "gsk_container_node_get_type")
 	container_node_get_type :: proc() -> c.size_t ---
 	// Creates a new `GskRenderNode` instance for holding the given @children.
 	//
 	// The new node will acquire a reference to each of the children.
 	// return transfer: full, nullable: false
-	@(link_name="gsk_container_node_new")
+	@(link_name = "gsk_container_node_new")
 	container_node_new :: proc(children: [^]^RenderNode, n_children: c.uint) -> ^ContainerNode ---
 	// Gets one of the children of @container.
-	@(link_name="gsk_container_node_get_child")
+	@(link_name = "gsk_container_node_get_child")
 	container_node_get_child :: proc(node: ^ContainerNode, idx: c.uint) -> ^RenderNode ---
 	// Retrieves the number of direct children of @node.
-	@(link_name="gsk_container_node_get_n_children")
+	@(link_name = "gsk_container_node_get_n_children")
 	container_node_get_n_children :: proc(node: ^ContainerNode) -> c.uint ---
-	@(link_name="gsk_copy_node_get_type")
+	@(link_name = "gsk_copy_node_get_type")
 	copy_node_get_type :: proc() -> c.size_t ---
 	// Creates a `GskRenderNode` that copies the current rendering
 	// canvas for playback by paste nodes that are part of the child.
 	// return transfer: full, nullable: false
-	@(link_name="gsk_copy_node_new")
+	@(link_name = "gsk_copy_node_new")
 	copy_node_new :: proc(child: ^RenderNode) -> ^CopyNode ---
 	// Gets the child node that is getting drawn by the given @node.
-	@(link_name="gsk_copy_node_get_child")
+	@(link_name = "gsk_copy_node_get_child")
 	copy_node_get_child :: proc(node: ^CopyNode) -> ^RenderNode ---
-	@(link_name="gsk_cross_fade_node_get_type")
+	@(link_name = "gsk_cross_fade_node_get_type")
 	cross_fade_node_get_type :: proc() -> c.size_t ---
 	// Creates a `GskRenderNode` that will do a cross-fade between @start and @end.
 	// return transfer: full, nullable: false
-	@(link_name="gsk_cross_fade_node_new")
+	@(link_name = "gsk_cross_fade_node_new")
 	cross_fade_node_new :: proc(start: ^RenderNode, end: ^RenderNode, progress: c.float) -> ^CrossFadeNode ---
 	// Retrieves the child `GskRenderNode` at the end of the cross-fade.
-	@(link_name="gsk_cross_fade_node_get_end_child")
+	@(link_name = "gsk_cross_fade_node_get_end_child")
 	cross_fade_node_get_end_child :: proc(node: ^CrossFadeNode) -> ^RenderNode ---
 	// Retrieves the progress value of the cross fade.
-	@(link_name="gsk_cross_fade_node_get_progress")
+	@(link_name = "gsk_cross_fade_node_get_progress")
 	cross_fade_node_get_progress :: proc(node: ^CrossFadeNode) -> c.float ---
 	// Retrieves the child `GskRenderNode` at the beginning of the cross-fade.
-	@(link_name="gsk_cross_fade_node_get_start_child")
+	@(link_name = "gsk_cross_fade_node_get_start_child")
 	cross_fade_node_get_start_child :: proc(node: ^CrossFadeNode) -> ^RenderNode ---
-	@(link_name="gsk_debug_node_get_type")
+	@(link_name = "gsk_debug_node_get_type")
 	debug_node_get_type :: proc() -> c.size_t ---
 	// Creates a `GskRenderNode` that will add debug information about
 	// the given @child.
 	//
 	// Adding this node has no visual effect.
 	// return transfer: full, nullable: false
-	@(link_name="gsk_debug_node_new")
+	@(link_name = "gsk_debug_node_new")
 	debug_node_new :: proc(child: ^RenderNode, message: cstring) -> ^DebugNode ---
 	// Gets the child node that is getting drawn by the given @node.
-	@(link_name="gsk_debug_node_get_child")
+	@(link_name = "gsk_debug_node_get_child")
 	debug_node_get_child :: proc(node: ^DebugNode) -> ^RenderNode ---
 	// Gets the debug message that was set on this node
-	@(link_name="gsk_debug_node_get_message")
+	@(link_name = "gsk_debug_node_get_message")
 	debug_node_get_message :: proc(node: ^DebugNode) -> cstring ---
-	@(link_name="gsk_fill_node_get_type")
+	@(link_name = "gsk_fill_node_get_type")
 	fill_node_get_type :: proc() -> c.size_t ---
 	// Creates a `GskRenderNode` that will fill the @child in the area
 	// given by @path and @fill_rule.
-	@(link_name="gsk_fill_node_new")
+	@(link_name = "gsk_fill_node_new")
 	fill_node_new :: proc(child: ^RenderNode, path: ^Path, fill_rule: FillRule) -> ^FillNode ---
 	// Gets the child node that is getting drawn by the given @node.
-	@(link_name="gsk_fill_node_get_child")
+	@(link_name = "gsk_fill_node_get_child")
 	fill_node_get_child :: proc(node: ^FillNode) -> ^RenderNode ---
 	// Retrieves the fill rule used to determine how the path is filled.
-	@(link_name="gsk_fill_node_get_fill_rule")
+	@(link_name = "gsk_fill_node_get_fill_rule")
 	fill_node_get_fill_rule :: proc(node: ^FillNode) -> FillRule ---
 	// Retrieves the path used to describe the area filled with the contents of
 	// the @node.
-	@(link_name="gsk_fill_node_get_path")
+	@(link_name = "gsk_fill_node_get_path")
 	fill_node_get_path :: proc(node: ^FillNode) -> ^Path ---
-	@(link_name="gsk_gl_renderer_get_type")
+	@(link_name = "gsk_gl_renderer_get_type")
 	gl_renderer_get_type :: proc() -> c.size_t ---
 	// Creates an instance of the GL renderer.
 	// return transfer: full, nullable: false
-	@(link_name="gsk_gl_renderer_new")
+	@(link_name = "gsk_gl_renderer_new")
 	gl_renderer_new :: proc() -> ^Renderer ---
-	@(link_name="gsk_gl_shader_get_type")
+	@(link_name = "gsk_gl_shader_get_type")
 	gl_shader_get_type :: proc() -> c.size_t ---
 	// Creates a `GskGLShader` that will render pixels using the specified code.
 	// return transfer: full, nullable: false
-	@(link_name="gsk_gl_shader_new_from_bytes")
+	@(link_name = "gsk_gl_shader_new_from_bytes")
 	gl_shader_new_from_bytes :: proc(sourcecode: ^glib.Bytes) -> ^GLShader ---
 	// Creates a `GskGLShader` that will render pixels using the specified code.
 	// return transfer: full, nullable: false
-	@(link_name="gsk_gl_shader_new_from_resource")
+	@(link_name = "gsk_gl_shader_new_from_resource")
 	gl_shader_new_from_resource :: proc(resource_path: cstring) -> ^GLShader ---
 	// Tries to compile the @shader for the given @renderer.
 	//
@@ -2685,78 +2685,78 @@ foreign lib {
 	// set up. This means that the widget has to be realized. Commonly you
 	// want to call this from the realize signal of a widget, or during
 	// widget snapshot.
-	@(link_name="gsk_gl_shader_compile")
+	@(link_name = "gsk_gl_shader_compile")
 	gl_shader_compile :: proc(shader: ^GLShader, renderer: ^Renderer, error_: ^^glib.Error) -> b32 ---
 	// Looks for a uniform by the name @name, and returns the index
 	// of the uniform, or -1 if it was not found.
-	@(link_name="gsk_gl_shader_find_uniform_by_name")
+	@(link_name = "gsk_gl_shader_find_uniform_by_name")
 	gl_shader_find_uniform_by_name :: proc(shader: ^GLShader, name: cstring) -> c.int ---
 	// Gets the value of the uniform @idx in the @args block.
 	//
 	// The uniform must be of bool type.
-	@(link_name="gsk_gl_shader_get_arg_bool")
+	@(link_name = "gsk_gl_shader_get_arg_bool")
 	gl_shader_get_arg_bool :: proc(shader: ^GLShader, args: ^glib.Bytes, idx: c.int) -> b32 ---
 	// Gets the value of the uniform @idx in the @args block.
 	//
 	// The uniform must be of float type.
-	@(link_name="gsk_gl_shader_get_arg_float")
+	@(link_name = "gsk_gl_shader_get_arg_float")
 	gl_shader_get_arg_float :: proc(shader: ^GLShader, args: ^glib.Bytes, idx: c.int) -> c.float ---
 	// Gets the value of the uniform @idx in the @args block.
 	//
 	// The uniform must be of int type.
-	@(link_name="gsk_gl_shader_get_arg_int")
+	@(link_name = "gsk_gl_shader_get_arg_int")
 	gl_shader_get_arg_int :: proc(shader: ^GLShader, args: ^glib.Bytes, idx: c.int) -> i32 ---
 	// Gets the value of the uniform @idx in the @args block.
 	//
 	// The uniform must be of uint type.
-	@(link_name="gsk_gl_shader_get_arg_uint")
+	@(link_name = "gsk_gl_shader_get_arg_uint")
 	gl_shader_get_arg_uint :: proc(shader: ^GLShader, args: ^glib.Bytes, idx: c.int) -> u32 ---
 	// Gets the value of the uniform @idx in the @args block.
 	//
 	// The uniform must be of vec2 type.
-	@(link_name="gsk_gl_shader_get_arg_vec2")
+	@(link_name = "gsk_gl_shader_get_arg_vec2")
 	gl_shader_get_arg_vec2 :: proc(shader: ^GLShader, args: ^glib.Bytes, idx: c.int, out_value: ^graphene.Vec2) ---
 	// Gets the value of the uniform @idx in the @args block.
 	//
 	// The uniform must be of vec3 type.
-	@(link_name="gsk_gl_shader_get_arg_vec3")
+	@(link_name = "gsk_gl_shader_get_arg_vec3")
 	gl_shader_get_arg_vec3 :: proc(shader: ^GLShader, args: ^glib.Bytes, idx: c.int, out_value: ^graphene.Vec3) ---
 	// Gets the value of the uniform @idx in the @args block.
 	//
 	// The uniform must be of vec4 type.
-	@(link_name="gsk_gl_shader_get_arg_vec4")
+	@(link_name = "gsk_gl_shader_get_arg_vec4")
 	gl_shader_get_arg_vec4 :: proc(shader: ^GLShader, args: ^glib.Bytes, idx: c.int, out_value: ^graphene.Vec4) ---
 	// Get the size of the data block used to specify arguments for this shader.
-	@(link_name="gsk_gl_shader_get_args_size")
+	@(link_name = "gsk_gl_shader_get_args_size")
 	gl_shader_get_args_size :: proc(shader: ^GLShader) -> c.size_t ---
 	// Returns the number of textures that the shader requires.
 	//
 	// This can be used to check that the a passed shader works
 	// in your usecase. It is determined by looking at the highest
 	// u_textureN value that the shader defines.
-	@(link_name="gsk_gl_shader_get_n_textures")
+	@(link_name = "gsk_gl_shader_get_n_textures")
 	gl_shader_get_n_textures :: proc(shader: ^GLShader) -> c.int ---
 	// Get the number of declared uniforms for this shader.
-	@(link_name="gsk_gl_shader_get_n_uniforms")
+	@(link_name = "gsk_gl_shader_get_n_uniforms")
 	gl_shader_get_n_uniforms :: proc(shader: ^GLShader) -> c.int ---
 	// Gets the resource path for the GLSL sourcecode being used
 	// to render this shader.
 	// return transfer: none, nullable: true
-	@(link_name="gsk_gl_shader_get_resource")
+	@(link_name = "gsk_gl_shader_get_resource")
 	gl_shader_get_resource :: proc(shader: ^GLShader) -> cstring ---
 	// Gets the GLSL sourcecode being used to render this shader.
-	@(link_name="gsk_gl_shader_get_source")
+	@(link_name = "gsk_gl_shader_get_source")
 	gl_shader_get_source :: proc(shader: ^GLShader) -> ^glib.Bytes ---
 	// Get the name of the declared uniform for this shader at index @idx.
-	@(link_name="gsk_gl_shader_get_uniform_name")
+	@(link_name = "gsk_gl_shader_get_uniform_name")
 	gl_shader_get_uniform_name :: proc(shader: ^GLShader, idx: c.int) -> cstring ---
 	// Get the offset into the data block where data for this uniforms is stored.
-	@(link_name="gsk_gl_shader_get_uniform_offset")
+	@(link_name = "gsk_gl_shader_get_uniform_offset")
 	gl_shader_get_uniform_offset :: proc(shader: ^GLShader, idx: c.int) -> c.int ---
 	// Get the type of the declared uniform for this shader at index @idx.
-	@(link_name="gsk_gl_shader_get_uniform_type")
+	@(link_name = "gsk_gl_shader_get_uniform_type")
 	gl_shader_get_uniform_type :: proc(shader: ^GLShader, idx: c.int) -> GLUniformType ---
-	@(link_name="gsk_gl_shader_node_get_type")
+	@(link_name = "gsk_gl_shader_node_get_type")
 	gl_shader_node_get_type :: proc() -> c.size_t ---
 	// Creates a `GskRenderNode` that will render the given @shader into the
 	// area given by @bounds.
@@ -2776,49 +2776,49 @@ foreign lib {
 	// [method@Gsk.GLShader.compile] to ensure the @shader will work for the
 	// renderer before using it.
 	// return transfer: full, nullable: false
-	@(link_name="gsk_gl_shader_node_new")
+	@(link_name = "gsk_gl_shader_node_new")
 	gl_shader_node_new :: proc(shader: ^GLShader, bounds: ^graphene.Rect, args: ^glib.Bytes, children: [^]^RenderNode, n_children: c.uint) -> ^GLShaderNode ---
 	// Gets args for the node.
-	@(link_name="gsk_gl_shader_node_get_args")
+	@(link_name = "gsk_gl_shader_node_get_args")
 	gl_shader_node_get_args :: proc(node: ^GLShaderNode) -> ^glib.Bytes ---
 	// Gets one of the children.
-	@(link_name="gsk_gl_shader_node_get_child")
+	@(link_name = "gsk_gl_shader_node_get_child")
 	gl_shader_node_get_child :: proc(node: ^GLShaderNode, idx: c.uint) -> ^RenderNode ---
 	// Returns the number of children
-	@(link_name="gsk_gl_shader_node_get_n_children")
+	@(link_name = "gsk_gl_shader_node_get_n_children")
 	gl_shader_node_get_n_children :: proc(node: ^GLShaderNode) -> c.uint ---
 	// Gets shader code for the node.
-	@(link_name="gsk_gl_shader_node_get_shader")
+	@(link_name = "gsk_gl_shader_node_get_shader")
 	gl_shader_node_get_shader :: proc(node: ^GLShaderNode) -> ^GLShader ---
-	@(link_name="gsk_inset_shadow_node_get_type")
+	@(link_name = "gsk_inset_shadow_node_get_type")
 	inset_shadow_node_get_type :: proc() -> c.size_t ---
 	// Creates a `GskRenderNode` that will render an inset shadow
 	// into the box given by @outline.
 	// return transfer: full, nullable: false
-	@(link_name="gsk_inset_shadow_node_new")
+	@(link_name = "gsk_inset_shadow_node_new")
 	inset_shadow_node_new :: proc(outline: ^RoundedRect, color: ^gdk.RGBA, dx: c.float, dy: c.float, spread: c.float, blur_radius: c.float) -> ^InsetShadowNode ---
 	// Retrieves the blur radius to apply to the shadow.
-	@(link_name="gsk_inset_shadow_node_get_blur_radius")
+	@(link_name = "gsk_inset_shadow_node_get_blur_radius")
 	inset_shadow_node_get_blur_radius :: proc(node: ^InsetShadowNode) -> c.float ---
 	// Retrieves the color of the inset shadow.
 	//
 	// The value returned by this function will not be correct
 	// if the render node was created for a non-sRGB color.
-	@(link_name="gsk_inset_shadow_node_get_color")
+	@(link_name = "gsk_inset_shadow_node_get_color")
 	inset_shadow_node_get_color :: proc(node: ^InsetShadowNode) -> ^gdk.RGBA ---
 	// Retrieves the horizontal offset of the inset shadow.
-	@(link_name="gsk_inset_shadow_node_get_dx")
+	@(link_name = "gsk_inset_shadow_node_get_dx")
 	inset_shadow_node_get_dx :: proc(node: ^InsetShadowNode) -> c.float ---
 	// Retrieves the vertical offset of the inset shadow.
-	@(link_name="gsk_inset_shadow_node_get_dy")
+	@(link_name = "gsk_inset_shadow_node_get_dy")
 	inset_shadow_node_get_dy :: proc(node: ^InsetShadowNode) -> c.float ---
 	// Retrieves the outline rectangle of the inset shadow.
-	@(link_name="gsk_inset_shadow_node_get_outline")
+	@(link_name = "gsk_inset_shadow_node_get_outline")
 	inset_shadow_node_get_outline :: proc(node: ^InsetShadowNode) -> ^RoundedRect ---
 	// Retrieves how much the shadow spreads inwards.
-	@(link_name="gsk_inset_shadow_node_get_spread")
+	@(link_name = "gsk_inset_shadow_node_get_spread")
 	inset_shadow_node_get_spread :: proc(node: ^InsetShadowNode) -> c.float ---
-	@(link_name="gsk_isolation_node_get_type")
+	@(link_name = "gsk_isolation_node_get_type")
 	isolation_node_get_type :: proc() -> c.size_t ---
 	// Creates a `GskRenderNode` that isolates the drawing operations of
 	// the child from surrounding ones.
@@ -2830,34 +2830,34 @@ foreign lib {
 	//
 	// For the available isolations, see [flags@Gsk.Isolation].
 	// return transfer: full, nullable: false
-	@(link_name="gsk_isolation_node_new")
+	@(link_name = "gsk_isolation_node_new")
 	isolation_node_new :: proc(child: ^RenderNode, isolations: Isolation) -> ^IsolationNode ---
 	// Gets the child node that is getting drawn by the given @node.
-	@(link_name="gsk_isolation_node_get_child")
+	@(link_name = "gsk_isolation_node_get_child")
 	isolation_node_get_child :: proc(node: ^IsolationNode) -> ^RenderNode ---
 	// Gets the isolation features that are enforced by this node.
-	@(link_name="gsk_isolation_node_get_isolations")
+	@(link_name = "gsk_isolation_node_get_isolations")
 	isolation_node_get_isolations :: proc(node: ^IsolationNode) -> Isolation ---
-	@(link_name="gsk_linear_gradient_node_get_type")
+	@(link_name = "gsk_linear_gradient_node_get_type")
 	linear_gradient_node_get_type :: proc() -> c.size_t ---
 	// Creates a `GskRenderNode` that will create a linear gradient from the given
 	// points and color stops, and render that into the area given by @bounds.
 	// return transfer: full, nullable: false
-	@(link_name="gsk_linear_gradient_node_new")
+	@(link_name = "gsk_linear_gradient_node_new")
 	linear_gradient_node_new :: proc(bounds: ^graphene.Rect, start: ^graphene.Point, end: ^graphene.Point, color_stops: [^]ColorStop, n_color_stops: c.size_t) -> ^LinearGradientNode ---
 	// Retrieves the color stops in the gradient.
-	@(link_name="gsk_linear_gradient_node_get_color_stops")
+	@(link_name = "gsk_linear_gradient_node_get_color_stops")
 	linear_gradient_node_get_color_stops :: proc(node: ^LinearGradientNode, n_stops: ^c.size_t) -> [^]ColorStop ---
 	// Retrieves the final point of the linear gradient.
-	@(link_name="gsk_linear_gradient_node_get_end")
+	@(link_name = "gsk_linear_gradient_node_get_end")
 	linear_gradient_node_get_end :: proc(node: ^LinearGradientNode) -> ^graphene.Point ---
 	// Retrieves the number of color stops in the gradient.
-	@(link_name="gsk_linear_gradient_node_get_n_color_stops")
+	@(link_name = "gsk_linear_gradient_node_get_n_color_stops")
 	linear_gradient_node_get_n_color_stops :: proc(node: ^LinearGradientNode) -> c.size_t ---
 	// Retrieves the initial point of the linear gradient.
-	@(link_name="gsk_linear_gradient_node_get_start")
+	@(link_name = "gsk_linear_gradient_node_get_start")
 	linear_gradient_node_get_start :: proc(node: ^LinearGradientNode) -> ^graphene.Point ---
-	@(link_name="gsk_mask_node_get_type")
+	@(link_name = "gsk_mask_node_get_type")
 	mask_node_get_type :: proc() -> c.size_t ---
 	// Creates a `GskRenderNode` that will mask a given node by another.
 	//
@@ -2865,74 +2865,74 @@ foreign lib {
 	// the colors of the @mask. Applying the mask consists of multiplying
 	// the 'mask value' with the alpha of the source.
 	// return transfer: full, nullable: false
-	@(link_name="gsk_mask_node_new")
+	@(link_name = "gsk_mask_node_new")
 	mask_node_new :: proc(source: ^RenderNode, mask: ^RenderNode, mask_mode: MaskMode) -> ^MaskNode ---
 	// Retrieves the mask `GskRenderNode` child of the @node.
-	@(link_name="gsk_mask_node_get_mask")
+	@(link_name = "gsk_mask_node_get_mask")
 	mask_node_get_mask :: proc(node: ^MaskNode) -> ^RenderNode ---
 	// Retrieves the mask mode used by @node.
-	@(link_name="gsk_mask_node_get_mask_mode")
+	@(link_name = "gsk_mask_node_get_mask_mode")
 	mask_node_get_mask_mode :: proc(node: ^MaskNode) -> MaskMode ---
 	// Retrieves the source `GskRenderNode` child of the @node.
-	@(link_name="gsk_mask_node_get_source")
+	@(link_name = "gsk_mask_node_get_source")
 	mask_node_get_source :: proc(node: ^MaskNode) -> ^RenderNode ---
-	@(link_name="gsk_ngl_renderer_get_type")
+	@(link_name = "gsk_ngl_renderer_get_type")
 	ngl_renderer_get_type :: proc() -> c.size_t ---
 	// Same as gsk_gl_renderer_new().
 	// return transfer: full, nullable: false
-	@(link_name="gsk_ngl_renderer_new")
+	@(link_name = "gsk_ngl_renderer_new")
 	ngl_renderer_new :: proc() -> ^Renderer ---
-	@(link_name="gsk_opacity_node_get_type")
+	@(link_name = "gsk_opacity_node_get_type")
 	opacity_node_get_type :: proc() -> c.size_t ---
 	// Creates a `GskRenderNode` that will drawn the @child with reduced
 	// @opacity.
 	// return transfer: full, nullable: false
-	@(link_name="gsk_opacity_node_new")
+	@(link_name = "gsk_opacity_node_new")
 	opacity_node_new :: proc(child: ^RenderNode, opacity: c.float) -> ^OpacityNode ---
 	// Gets the child node that is getting opacityed by the given @node.
-	@(link_name="gsk_opacity_node_get_child")
+	@(link_name = "gsk_opacity_node_get_child")
 	opacity_node_get_child :: proc(node: ^OpacityNode) -> ^RenderNode ---
 	// Gets the transparency factor for an opacity node.
-	@(link_name="gsk_opacity_node_get_opacity")
+	@(link_name = "gsk_opacity_node_get_opacity")
 	opacity_node_get_opacity :: proc(node: ^OpacityNode) -> c.float ---
-	@(link_name="gsk_outset_shadow_node_get_type")
+	@(link_name = "gsk_outset_shadow_node_get_type")
 	outset_shadow_node_get_type :: proc() -> c.size_t ---
 	// Creates a `GskRenderNode` that will render an outset shadow
 	// around the box given by @outline.
 	// return transfer: full, nullable: false
-	@(link_name="gsk_outset_shadow_node_new")
+	@(link_name = "gsk_outset_shadow_node_new")
 	outset_shadow_node_new :: proc(outline: ^RoundedRect, color: ^gdk.RGBA, dx: c.float, dy: c.float, spread: c.float, blur_radius: c.float) -> ^OutsetShadowNode ---
 	// Retrieves the blur radius of the shadow.
-	@(link_name="gsk_outset_shadow_node_get_blur_radius")
+	@(link_name = "gsk_outset_shadow_node_get_blur_radius")
 	outset_shadow_node_get_blur_radius :: proc(node: ^OutsetShadowNode) -> c.float ---
 	// Retrieves the color of the outset shadow.
 	//
 	// The value returned by this function will not be correct
 	// if the render node was created for a non-sRGB color.
-	@(link_name="gsk_outset_shadow_node_get_color")
+	@(link_name = "gsk_outset_shadow_node_get_color")
 	outset_shadow_node_get_color :: proc(node: ^OutsetShadowNode) -> ^gdk.RGBA ---
 	// Retrieves the horizontal offset of the outset shadow.
-	@(link_name="gsk_outset_shadow_node_get_dx")
+	@(link_name = "gsk_outset_shadow_node_get_dx")
 	outset_shadow_node_get_dx :: proc(node: ^OutsetShadowNode) -> c.float ---
 	// Retrieves the vertical offset of the outset shadow.
-	@(link_name="gsk_outset_shadow_node_get_dy")
+	@(link_name = "gsk_outset_shadow_node_get_dy")
 	outset_shadow_node_get_dy :: proc(node: ^OutsetShadowNode) -> c.float ---
 	// Retrieves the outline rectangle of the outset shadow.
-	@(link_name="gsk_outset_shadow_node_get_outline")
+	@(link_name = "gsk_outset_shadow_node_get_outline")
 	outset_shadow_node_get_outline :: proc(node: ^OutsetShadowNode) -> ^RoundedRect ---
 	// Retrieves how much the shadow spreads outwards.
-	@(link_name="gsk_outset_shadow_node_get_spread")
+	@(link_name = "gsk_outset_shadow_node_get_spread")
 	outset_shadow_node_get_spread :: proc(node: ^OutsetShadowNode) -> c.float ---
-	@(link_name="gsk_paste_node_get_type")
+	@(link_name = "gsk_paste_node_get_type")
 	paste_node_get_type :: proc() -> c.size_t ---
 	// Creates a `GskRenderNode` that will paste copied contents.
 	// return transfer: full, nullable: false
-	@(link_name="gsk_paste_node_new")
+	@(link_name = "gsk_paste_node_new")
 	paste_node_new :: proc(bounds: ^graphene.Rect, depth: c.size_t) -> ^PasteNode ---
 	// Retrieves the index of the copy that should be pasted.
-	@(link_name="gsk_paste_node_get_depth")
+	@(link_name = "gsk_paste_node_get_depth")
 	paste_node_get_depth :: proc(node: ^PasteNode) -> c.size_t ---
-	@(link_name="gsk_radial_gradient_node_get_type")
+	@(link_name = "gsk_radial_gradient_node_get_type")
 	radial_gradient_node_get_type :: proc() -> c.size_t ---
 	// Creates a `GskRenderNode` that draws a radial gradient.
 	//
@@ -2940,30 +2940,30 @@ foreign lib {
 	// starts around @center. The size of the gradient is dictated by @hradius
 	// in horizontal orientation and by @vradius in vertical orientation.
 	// return transfer: full, nullable: false
-	@(link_name="gsk_radial_gradient_node_new")
+	@(link_name = "gsk_radial_gradient_node_new")
 	radial_gradient_node_new :: proc(bounds: ^graphene.Rect, center: ^graphene.Point, hradius: c.float, vradius: c.float, start: c.float, end: c.float, color_stops: [^]ColorStop, n_color_stops: c.size_t) -> ^RadialGradientNode ---
 	// Retrieves the center pointer for the gradient.
-	@(link_name="gsk_radial_gradient_node_get_center")
+	@(link_name = "gsk_radial_gradient_node_get_center")
 	radial_gradient_node_get_center :: proc(node: ^RadialGradientNode) -> ^graphene.Point ---
 	// Retrieves the color stops in the gradient.
-	@(link_name="gsk_radial_gradient_node_get_color_stops")
+	@(link_name = "gsk_radial_gradient_node_get_color_stops")
 	radial_gradient_node_get_color_stops :: proc(node: ^RadialGradientNode, n_stops: ^c.size_t) -> [^]ColorStop ---
 	// Retrieves the end value for the gradient.
-	@(link_name="gsk_radial_gradient_node_get_end")
+	@(link_name = "gsk_radial_gradient_node_get_end")
 	radial_gradient_node_get_end :: proc(node: ^RadialGradientNode) -> c.float ---
 	// Retrieves the horizontal radius for the gradient.
-	@(link_name="gsk_radial_gradient_node_get_hradius")
+	@(link_name = "gsk_radial_gradient_node_get_hradius")
 	radial_gradient_node_get_hradius :: proc(node: ^RadialGradientNode) -> c.float ---
 	// Retrieves the number of color stops in the gradient.
-	@(link_name="gsk_radial_gradient_node_get_n_color_stops")
+	@(link_name = "gsk_radial_gradient_node_get_n_color_stops")
 	radial_gradient_node_get_n_color_stops :: proc(node: ^RadialGradientNode) -> c.size_t ---
 	// Retrieves the start value for the gradient.
-	@(link_name="gsk_radial_gradient_node_get_start")
+	@(link_name = "gsk_radial_gradient_node_get_start")
 	radial_gradient_node_get_start :: proc(node: ^RadialGradientNode) -> c.float ---
 	// Retrieves the vertical radius for the gradient.
-	@(link_name="gsk_radial_gradient_node_get_vradius")
+	@(link_name = "gsk_radial_gradient_node_get_vradius")
 	radial_gradient_node_get_vradius :: proc(node: ^RadialGradientNode) -> c.float ---
-	@(link_name="gsk_render_node_get_type")
+	@(link_name = "gsk_render_node_get_type")
 	render_node_get_type :: proc() -> c.size_t ---
 	// Draws the contents of a render node on a cairo context.
 	//
@@ -2973,12 +2973,12 @@ foreign lib {
 	//
 	// For advanced nodes that cannot be supported using Cairo, in particular
 	// for nodes doing 3D operations, this function may fail.
-	@(link_name="gsk_render_node_draw")
+	@(link_name = "gsk_render_node_draw")
 	render_node_draw :: proc(node: ^RenderNode, cr: ^cairo.Context) ---
 	// Retrieves the boundaries of the @node.
 	//
 	// The node will not draw outside of its boundaries.
-	@(link_name="gsk_render_node_get_bounds")
+	@(link_name = "gsk_render_node_get_bounds")
 	render_node_get_bounds :: proc(node: ^RenderNode, bounds: ^graphene.Rect) ---
 	// Gets a list of all children nodes of the rendernode.
 	//
@@ -2986,10 +2986,10 @@ foreign lib {
 	// semantics, like the mask vs the source of a mask node. If you care about
 	// thse semantics, don't use this function, use the specific getters instead.
 	// return transfer: none, nullable: true
-	@(link_name="gsk_render_node_get_children")
+	@(link_name = "gsk_render_node_get_children")
 	render_node_get_children :: proc(self: ^RenderNode, n_children: ^c.size_t) -> [^]^RenderNode ---
 	// Returns the type of the render node.
-	@(link_name="gsk_render_node_get_node_type")
+	@(link_name = "gsk_render_node_get_node_type")
 	render_node_get_node_type :: proc(node: ^RenderNode) -> RenderNodeType ---
 	// Gets an opaque rectangle inside the node that GTK can determine to
 	// be fully opaque.
@@ -2999,11 +2999,11 @@ foreign lib {
 	// effort with that goal.
 	//
 	// The rectangle will be fully contained in the bounds of the node.
-	@(link_name="gsk_render_node_get_opaque_rect")
+	@(link_name = "gsk_render_node_get_opaque_rect")
 	render_node_get_opaque_rect :: proc(self: ^RenderNode, out_opaque: ^graphene.Rect) -> b32 ---
 	// Acquires a reference on the given `GskRenderNode`.
 	// return transfer: full, nullable: false
-	@(link_name="gsk_render_node_ref")
+	@(link_name = "gsk_render_node_ref")
 	render_node_ref :: proc(node: ^RenderNode) -> ^RenderNode ---
 	// Serializes the @node for later deserialization via
 	// gsk_render_node_deserialize(). No guarantees are made about the format
@@ -3015,13 +3015,13 @@ foreign lib {
 	// The intended use of this functions is testing, benchmarking and debugging.
 	// The format is not meant as a permanent storage format.
 	// return transfer: full, nullable: false
-	@(link_name="gsk_render_node_serialize")
+	@(link_name = "gsk_render_node_serialize")
 	render_node_serialize :: proc(node: ^RenderNode) -> ^glib.Bytes ---
 	// Releases a reference on the given `GskRenderNode`.
 	//
 	// If the reference was the last, the resources associated to the @node are
 	// freed.
-	@(link_name="gsk_render_node_unref")
+	@(link_name = "gsk_render_node_unref")
 	render_node_unref :: proc(node: ^RenderNode) ---
 	// This function is equivalent to calling [method@Gsk.RenderNode.serialize]
 	// followed by [func@GLib.file_set_contents].
@@ -3030,15 +3030,15 @@ foreign lib {
 	//
 	// It is mostly intended for use inside a debugger to quickly dump a render
 	// node to a file for later inspection.
-	@(link_name="gsk_render_node_write_to_file")
+	@(link_name = "gsk_render_node_write_to_file")
 	render_node_write_to_file :: proc(node: ^RenderNode, filename: cstring, error_: ^^glib.Error) -> b32 ---
 	// Loads data previously created via [method@Gsk.RenderNode.serialize].
 	//
 	// For a discussion of the supported format, see that function.
 	// return transfer: full, nullable: true
-	@(link_name="gsk_render_node_deserialize")
+	@(link_name = "gsk_render_node_deserialize")
 	render_node_deserialize :: proc(bytes: ^glib.Bytes, error_func: ParseErrorFunc, user_data: rawptr) -> ^RenderNode ---
-	@(link_name="gsk_renderer_get_type")
+	@(link_name = "gsk_renderer_get_type")
 	renderer_get_type :: proc() -> c.size_t ---
 	// Creates an appropriate `GskRenderer` instance for the given surface.
 	//
@@ -3048,16 +3048,16 @@ foreign lib {
 	//
 	// The renderer will be realized before it is returned.
 	// return transfer: full, nullable: true
-	@(link_name="gsk_renderer_new_for_surface")
+	@(link_name = "gsk_renderer_new_for_surface")
 	renderer_new_for_surface :: proc(surface: ^gdk.Surface) -> ^Renderer ---
 	// Retrieves the surface that the renderer is associated with.
 	//
 	// If the renderer has not been realized yet, `NULL` will be returned.
 	// return transfer: none, nullable: true
-	@(link_name="gsk_renderer_get_surface")
+	@(link_name = "gsk_renderer_get_surface")
 	renderer_get_surface :: proc(renderer: ^Renderer) -> ^gdk.Surface ---
 	// Checks whether the renderer is realized or not.
-	@(link_name="gsk_renderer_is_realized")
+	@(link_name = "gsk_renderer_is_realized")
 	renderer_is_realized :: proc(renderer: ^Renderer) -> b32 ---
 	// Creates the resources needed by the renderer.
 	//
@@ -3068,13 +3068,13 @@ foreign lib {
 	//
 	// Note that it is mandatory to call [method@Gsk.Renderer.unrealize]
 	// before destroying the renderer.
-	@(link_name="gsk_renderer_realize")
+	@(link_name = "gsk_renderer_realize")
 	renderer_realize :: proc(renderer: ^Renderer, surface: ^gdk.Surface, error_: ^^glib.Error) -> b32 ---
 	// Creates the resources needed by the renderer.
 	//
 	// Note that it is mandatory to call [method@Gsk.Renderer.unrealize]
 	// before destroying the renderer.
-	@(link_name="gsk_renderer_realize_for_display")
+	@(link_name = "gsk_renderer_realize_for_display")
 	renderer_realize_for_display :: proc(renderer: ^Renderer, display: ^gdk.Display, error_: ^^glib.Error) -> b32 ---
 	// Renders the scene graph, described by a tree of `GskRenderNode` instances
 	// to the renderer's surface, ensuring that the given region gets redrawn.
@@ -3088,7 +3088,7 @@ foreign lib {
 	//
 	// The renderer will acquire a reference on the `GskRenderNode` tree while
 	// the rendering is in progress.
-	@(link_name="gsk_renderer_render")
+	@(link_name = "gsk_renderer_render")
 	renderer_render :: proc(renderer: ^Renderer, root: ^RenderNode, region: ^cairo.Region) ---
 	// Renders a scene graph, described by a tree of `GskRenderNode` instances,
 	// to a texture.
@@ -3099,33 +3099,33 @@ foreign lib {
 	// If you want to apply any transformations to @root, you should put it into a
 	// transform node and pass that node instead.
 	// return transfer: full, nullable: false
-	@(link_name="gsk_renderer_render_texture")
+	@(link_name = "gsk_renderer_render_texture")
 	renderer_render_texture :: proc(renderer: ^Renderer, root: ^RenderNode, viewport: ^graphene.Rect) -> ^gdk.Texture ---
 	// Releases all the resources created by [method@Gsk.Renderer.realize].
-	@(link_name="gsk_renderer_unrealize")
+	@(link_name = "gsk_renderer_unrealize")
 	renderer_unrealize :: proc(renderer: ^Renderer) ---
-	@(link_name="gsk_repeat_node_get_type")
+	@(link_name = "gsk_repeat_node_get_type")
 	repeat_node_get_type :: proc() -> c.size_t ---
 	// Creates a `GskRenderNode` that will repeat the drawing of @child across
 	// the given @bounds.
 	// return transfer: full, nullable: false
-	@(link_name="gsk_repeat_node_new")
+	@(link_name = "gsk_repeat_node_new")
 	repeat_node_new :: proc(bounds: ^graphene.Rect, child: ^RenderNode, child_bounds: ^graphene.Rect) -> ^RepeatNode ---
 	// Retrieves the child of @node.
-	@(link_name="gsk_repeat_node_get_child")
+	@(link_name = "gsk_repeat_node_get_child")
 	repeat_node_get_child :: proc(node: ^RepeatNode) -> ^RenderNode ---
 	// Retrieves the bounding rectangle of the child of @node.
-	@(link_name="gsk_repeat_node_get_child_bounds")
+	@(link_name = "gsk_repeat_node_get_child_bounds")
 	repeat_node_get_child_bounds :: proc(node: ^RepeatNode) -> ^graphene.Rect ---
-	@(link_name="gsk_repeating_linear_gradient_node_get_type")
+	@(link_name = "gsk_repeating_linear_gradient_node_get_type")
 	repeating_linear_gradient_node_get_type :: proc() -> c.size_t ---
 	// Creates a `GskRenderNode` that will create a repeating linear gradient
 	// from the given points and color stops, and render that into the area
 	// given by @bounds.
 	// return transfer: full, nullable: false
-	@(link_name="gsk_repeating_linear_gradient_node_new")
+	@(link_name = "gsk_repeating_linear_gradient_node_new")
 	repeating_linear_gradient_node_new :: proc(bounds: ^graphene.Rect, start: ^graphene.Point, end: ^graphene.Point, color_stops: [^]ColorStop, n_color_stops: c.size_t) -> ^RepeatingLinearGradientNode ---
-	@(link_name="gsk_repeating_radial_gradient_node_get_type")
+	@(link_name = "gsk_repeating_radial_gradient_node_get_type")
 	repeating_radial_gradient_node_get_type :: proc() -> c.size_t ---
 	// Creates a `GskRenderNode` that draws a repeating radial gradient.
 	//
@@ -3133,38 +3133,38 @@ foreign lib {
 	// is dictated by @hradius in horizontal orientation and by @vradius
 	// in vertical orientation.
 	// return transfer: full, nullable: false
-	@(link_name="gsk_repeating_radial_gradient_node_new")
+	@(link_name = "gsk_repeating_radial_gradient_node_new")
 	repeating_radial_gradient_node_new :: proc(bounds: ^graphene.Rect, center: ^graphene.Point, hradius: c.float, vradius: c.float, start: c.float, end: c.float, color_stops: [^]ColorStop, n_color_stops: c.size_t) -> ^RepeatingRadialGradientNode ---
-	@(link_name="gsk_rounded_clip_node_get_type")
+	@(link_name = "gsk_rounded_clip_node_get_type")
 	rounded_clip_node_get_type :: proc() -> c.size_t ---
 	// Creates a `GskRenderNode` that will clip the @child to the area
 	// given by @clip.
 	// return transfer: full, nullable: false
-	@(link_name="gsk_rounded_clip_node_new")
+	@(link_name = "gsk_rounded_clip_node_new")
 	rounded_clip_node_new :: proc(child: ^RenderNode, clip: ^RoundedRect) -> ^RoundedClipNode ---
 	// Gets the child node that is getting clipped by the given @node.
-	@(link_name="gsk_rounded_clip_node_get_child")
+	@(link_name = "gsk_rounded_clip_node_get_child")
 	rounded_clip_node_get_child :: proc(node: ^RoundedClipNode) -> ^RenderNode ---
 	// Retrieves the rounded rectangle used to clip the contents of the @node.
-	@(link_name="gsk_rounded_clip_node_get_clip")
+	@(link_name = "gsk_rounded_clip_node_get_clip")
 	rounded_clip_node_get_clip :: proc(node: ^RoundedClipNode) -> ^RoundedRect ---
-	@(link_name="gsk_shadow_node_get_type")
+	@(link_name = "gsk_shadow_node_get_type")
 	shadow_node_get_type :: proc() -> c.size_t ---
 	// Creates a `GskRenderNode` that will draw a @child with the given
 	// @shadows below it.
 	// return transfer: full, nullable: false
-	@(link_name="gsk_shadow_node_new")
+	@(link_name = "gsk_shadow_node_new")
 	shadow_node_new :: proc(child: ^RenderNode, shadows: [^]Shadow, n_shadows: c.size_t) -> ^ShadowNode ---
 	// Retrieves the child `GskRenderNode` of the shadow @node.
-	@(link_name="gsk_shadow_node_get_child")
+	@(link_name = "gsk_shadow_node_get_child")
 	shadow_node_get_child :: proc(node: ^ShadowNode) -> ^RenderNode ---
 	// Retrieves the number of shadows in the @node.
-	@(link_name="gsk_shadow_node_get_n_shadows")
+	@(link_name = "gsk_shadow_node_get_n_shadows")
 	shadow_node_get_n_shadows :: proc(node: ^ShadowNode) -> c.size_t ---
 	// Retrieves the shadow data at the given index @i.
-	@(link_name="gsk_shadow_node_get_shadow")
+	@(link_name = "gsk_shadow_node_get_shadow")
 	shadow_node_get_shadow :: proc(node: ^ShadowNode, i: c.size_t) -> ^Shadow ---
-	@(link_name="gsk_stroke_node_get_type")
+	@(link_name = "gsk_stroke_node_get_type")
 	stroke_node_get_type :: proc() -> c.size_t ---
 	// Creates a #GskRenderNode that will fill the outline generated by stroking
 	// the given @path using the attributes defined in @stroke.
@@ -3174,54 +3174,54 @@ foreign lib {
 	// GSK aims to follow the SVG semantics for stroking paths.
 	// E.g. zero-length contours will get round or square line
 	// caps drawn, regardless whether they are closed or not.
-	@(link_name="gsk_stroke_node_new")
+	@(link_name = "gsk_stroke_node_new")
 	stroke_node_new :: proc(child: ^RenderNode, path: ^Path, stroke: ^Stroke) -> ^StrokeNode ---
 	// Gets the child node that is getting drawn by the given @node.
-	@(link_name="gsk_stroke_node_get_child")
+	@(link_name = "gsk_stroke_node_get_child")
 	stroke_node_get_child :: proc(node: ^StrokeNode) -> ^RenderNode ---
 	// Retrieves the path that will be stroked with the contents of
 	// the @node.
-	@(link_name="gsk_stroke_node_get_path")
+	@(link_name = "gsk_stroke_node_get_path")
 	stroke_node_get_path :: proc(node: ^StrokeNode) -> ^Path ---
 	// Retrieves the stroke attributes used in this @node.
-	@(link_name="gsk_stroke_node_get_stroke")
+	@(link_name = "gsk_stroke_node_get_stroke")
 	stroke_node_get_stroke :: proc(node: ^StrokeNode) -> ^Stroke ---
-	@(link_name="gsk_subsurface_node_get_type")
+	@(link_name = "gsk_subsurface_node_get_type")
 	subsurface_node_get_type :: proc() -> c.size_t ---
 	// Gets the child node that is getting drawn by the given @node.
-	@(link_name="gsk_subsurface_node_get_child")
+	@(link_name = "gsk_subsurface_node_get_child")
 	subsurface_node_get_child :: proc(node: ^SubsurfaceNode) -> ^RenderNode ---
-	@(link_name="gsk_text_node_get_type")
+	@(link_name = "gsk_text_node_get_type")
 	text_node_get_type :: proc() -> c.size_t ---
 	// Creates a render node that renders the given glyphs.
 	//
 	// Note that @color may not be used if the font contains
 	// color glyphs.
 	// return transfer: full, nullable: true
-	@(link_name="gsk_text_node_new")
+	@(link_name = "gsk_text_node_new")
 	text_node_new :: proc(font: ^pango.Font, glyphs: ^pango.GlyphString, color: ^gdk.RGBA, offset: ^graphene.Point) -> ^TextNode ---
 	// Retrieves the color used by the text @node.
 	//
 	// The value returned by this function will not be correct
 	// if the render node was created for a non-sRGB color.
-	@(link_name="gsk_text_node_get_color")
+	@(link_name = "gsk_text_node_get_color")
 	text_node_get_color :: proc(node: ^TextNode) -> ^gdk.RGBA ---
 	// Returns the font used by the text @node.
-	@(link_name="gsk_text_node_get_font")
+	@(link_name = "gsk_text_node_get_font")
 	text_node_get_font :: proc(node: ^TextNode) -> ^pango.Font ---
 	// Retrieves the glyph information in the @node.
-	@(link_name="gsk_text_node_get_glyphs")
+	@(link_name = "gsk_text_node_get_glyphs")
 	text_node_get_glyphs :: proc(node: ^TextNode, n_glyphs: ^c.uint) -> [^]pango.GlyphInfo ---
 	// Retrieves the number of glyphs in the text node.
-	@(link_name="gsk_text_node_get_num_glyphs")
+	@(link_name = "gsk_text_node_get_num_glyphs")
 	text_node_get_num_glyphs :: proc(node: ^TextNode) -> c.uint ---
 	// Retrieves the offset applied to the text.
-	@(link_name="gsk_text_node_get_offset")
+	@(link_name = "gsk_text_node_get_offset")
 	text_node_get_offset :: proc(node: ^TextNode) -> ^graphene.Point ---
 	// Checks whether the text @node has color glyphs.
-	@(link_name="gsk_text_node_has_color_glyphs")
+	@(link_name = "gsk_text_node_has_color_glyphs")
 	text_node_has_color_glyphs :: proc(node: ^TextNode) -> b32 ---
-	@(link_name="gsk_texture_node_get_type")
+	@(link_name = "gsk_texture_node_get_type")
 	texture_node_get_type :: proc() -> c.size_t ---
 	// Creates a `GskRenderNode` that will render the given
 	// @texture into the area given by @bounds.
@@ -3230,12 +3230,12 @@ foreign lib {
 	// scaled and transformed. See [class@Gsk.TextureScaleNode]
 	// for a way to influence filtering.
 	// return transfer: full, nullable: false
-	@(link_name="gsk_texture_node_new")
+	@(link_name = "gsk_texture_node_new")
 	texture_node_new :: proc(texture: ^gdk.Texture, bounds: ^graphene.Rect) -> ^TextureNode ---
 	// Retrieves the `GdkTexture` used when creating this `GskRenderNode`.
-	@(link_name="gsk_texture_node_get_texture")
+	@(link_name = "gsk_texture_node_get_texture")
 	texture_node_get_texture :: proc(node: ^TextureNode) -> ^gdk.Texture ---
-	@(link_name="gsk_texture_scale_node_get_type")
+	@(link_name = "gsk_texture_scale_node_get_type")
 	texture_scale_node_get_type :: proc() -> c.size_t ---
 	// Creates a node that scales the texture to the size given by the
 	// bounds using the filter and then places it at the bounds' position.
@@ -3250,28 +3250,28 @@ foreign lib {
 	// transforms may be applied that conflict with the desired effect
 	// of this node.
 	// return transfer: full, nullable: false
-	@(link_name="gsk_texture_scale_node_new")
+	@(link_name = "gsk_texture_scale_node_new")
 	texture_scale_node_new :: proc(texture: ^gdk.Texture, bounds: ^graphene.Rect, filter: ScalingFilter) -> ^TextureScaleNode ---
 	// Retrieves the `GskScalingFilter` used when creating this `GskRenderNode`.
-	@(link_name="gsk_texture_scale_node_get_filter")
+	@(link_name = "gsk_texture_scale_node_get_filter")
 	texture_scale_node_get_filter :: proc(node: ^TextureScaleNode) -> ScalingFilter ---
 	// Retrieves the `GdkTexture` used when creating this `GskRenderNode`.
-	@(link_name="gsk_texture_scale_node_get_texture")
+	@(link_name = "gsk_texture_scale_node_get_texture")
 	texture_scale_node_get_texture :: proc(node: ^TextureScaleNode) -> ^gdk.Texture ---
-	@(link_name="gsk_transform_node_get_type")
+	@(link_name = "gsk_transform_node_get_type")
 	transform_node_get_type :: proc() -> c.size_t ---
 	// Creates a `GskRenderNode` that will transform the given @child
 	// with the given @transform.
 	// return transfer: full, nullable: false
-	@(link_name="gsk_transform_node_new")
+	@(link_name = "gsk_transform_node_new")
 	transform_node_new :: proc(child: ^RenderNode, transform: ^Transform) -> ^TransformNode ---
 	// Gets the child node that is getting transformed by the given @node.
-	@(link_name="gsk_transform_node_get_child")
+	@(link_name = "gsk_transform_node_get_child")
 	transform_node_get_child :: proc(node: ^TransformNode) -> ^RenderNode ---
 	// Retrieves the `GskTransform` used by the @node.
-	@(link_name="gsk_transform_node_get_transform")
+	@(link_name = "gsk_transform_node_get_transform")
 	transform_node_get_transform :: proc(node: ^TransformNode) -> ^Transform ---
-	@(link_name="gsk_vulkan_renderer_get_type")
+	@(link_name = "gsk_vulkan_renderer_get_type")
 	vulkan_renderer_get_type :: proc() -> c.size_t ---
 	// Creates a new Vulkan renderer.
 	//
@@ -3281,7 +3281,7 @@ foreign lib {
 	// This renderer will fail to realize when GTK was not compiled with
 	// Vulkan support.
 	// return transfer: full, nullable: false
-	@(link_name="gsk_vulkan_renderer_new")
+	@(link_name = "gsk_vulkan_renderer_new")
 	vulkan_renderer_new :: proc() -> ^Renderer ---
 }
 

@@ -1,8 +1,8 @@
 package helper
 
+import glib "../bindings/glib"
 import "core:log"
 import "core:testing"
-import glib "../bindings/glib"
 
 @(test)
 test_glib_logger_level_map :: proc(t: ^testing.T) {
@@ -22,10 +22,10 @@ test_glib_logger_default_and_structured :: proc(t: ^testing.T) {
 	l1.procedure(l1.data, .Info, "default handler message", l1.options)
 
 	// Structured backend with custom level_map override
-	cfg := Glib_Logger_Config{
-		lowest    = .Debug,
-		opts      = DEFAULT_GLIB_LOGGER_OPTS,
-		backend   = .Structured,
+	cfg := Glib_Logger_Config {
+		lowest = .Debug,
+		opts = DEFAULT_GLIB_LOGGER_OPTS,
+		backend = .Structured,
 		level_map = proc(level: log.Level) -> glib.LogLevelFlags {
 			return {.LEVEL_DEBUG}
 		},

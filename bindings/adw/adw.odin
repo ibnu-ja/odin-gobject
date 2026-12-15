@@ -11,23 +11,23 @@ import pango "../pango"
 // Describes the available system accent colors.
 AccentColor :: enum c.int {
 	// Use a blue color (`#3584e4`). This is the default value.
-	BLUE = 0,
+	BLUE   = 0,
 	// Use a teal color (`#2190a4`).
-	TEAL = 1,
+	TEAL   = 1,
 	// Use a green color (`#3a944a`).
-	GREEN = 2,
+	GREEN  = 2,
 	// Use a yellow color (`#c88800`).
 	YELLOW = 3,
 	// Use a orange color (`#ed5b00`).
 	ORANGE = 4,
 	// Use a red color (`#e62d42`).
-	RED = 5,
+	RED    = 5,
 	// Use a pink color (`#d56199`).
-	PINK = 6,
+	PINK   = 6,
 	// Use a purple color (`#9141ac`).
 	PURPLE = 7,
 	// Use a slate color (`#6f8396`).
-	SLATE = 8,
+	SLATE  = 8,
 }
 
 // Describes the possible states of an [class@Animation].
@@ -37,11 +37,11 @@ AccentColor :: enum c.int {
 // [method@Animation.reset] and [method@Animation.skip].
 AnimationState :: enum c.int {
 	// The animation hasn't started yet.
-	IDLE = 0,
+	IDLE     = 0,
 	// The animation has been paused.
-	PAUSED = 1,
+	PAUSED   = 1,
 	// The animation is currently playing.
-	PLAYING = 2,
+	PLAYING  = 2,
 	// The animation has finished.
 	FINISHED = 3,
 }
@@ -53,7 +53,7 @@ AnimationState :: enum c.int {
 // See [property@Banner:button-style].
 BannerButtonStyle :: enum c.int {
 	// The default button style.
-	DEFAULT = 0,
+	DEFAULT   = 0,
 	// A button in the suggested action style.
 	SUGGESTED = 1,
 }
@@ -66,10 +66,10 @@ BannerButtonStyle :: enum c.int {
 BreakpointConditionLengthType :: enum c.int {
 	// true if the width is greater than or
 	//   equal to the condition value
-	MIN_WIDTH = 0,
+	MIN_WIDTH  = 0,
 	// true if the width is less than or
 	//   equal to the condition value
-	MAX_WIDTH = 1,
+	MAX_WIDTH  = 1,
 	// true if the height is greater than or
 	//   equal to the condition value
 	MIN_HEIGHT = 2,
@@ -95,7 +95,7 @@ BreakpointConditionRatioType :: enum c.int {
 // Describes title centering behavior of a [class@HeaderBar] widget.
 CenteringPolicy :: enum c.int {
 	// Keep the title centered when possible
-	LOOSE = 0,
+	LOOSE  = 0,
 	// Keep the title centered at all cost
 	STRICT = 1,
 }
@@ -105,17 +105,17 @@ ColorScheme :: enum c.int {
 	// Inherit the parent color-scheme. When set on the
 	//   `AdwStyleManager` returned by [func@StyleManager.get_default], it's
 	//   equivalent to [enum@Adw.ColorScheme.prefer-light].
-	DEFAULT = 0,
+	DEFAULT      = 0,
 	// Always use light appearance.
-	FORCE_LIGHT = 1,
+	FORCE_LIGHT  = 1,
 	// Use light appearance unless the system
 	//   prefers dark colors.
 	PREFER_LIGHT = 2,
 	// Use dark appearance unless the system prefers
 	//   prefers light colors.
-	PREFER_DARK = 3,
+	PREFER_DARK  = 3,
 	// Always use dark appearance.
-	FORCE_DARK = 4,
+	FORCE_DARK   = 4,
 }
 
 // Describes the available presentation modes for [class@Dialog].
@@ -127,9 +127,9 @@ DialogPresentationMode :: enum c.int {
 	// Switch between [enum@Adw.DialogPresentationMode.floating]
 	//   and [enum@Adw.DialogPresentationMode.bottom-sheet] depending on available
 	//   size.
-	AUTO = 0,
+	AUTO         = 0,
 	// Present dialog as a centered floating window.
-	FLOATING = 1,
+	FLOATING     = 1,
 	// Present dialog as a bottom sheet.
 	BOTTOM_SHEET = 2,
 }
@@ -140,120 +140,120 @@ DialogPresentationMode :: enum c.int {
 // New values may be added to this enumeration over time.
 Easing :: enum c.int {
 	// Linear tweening.
-	LINEAR = 0,
+	LINEAR              = 0,
 	// Quadratic tweening.
-	EASE_IN_QUAD = 1,
+	EASE_IN_QUAD        = 1,
 	// Quadratic tweening, inverse of
 	//   [enum@Adw.Easing.ease-in-quad].
-	EASE_OUT_QUAD = 2,
+	EASE_OUT_QUAD       = 2,
 	// Quadratic tweening, combining
 	//   [enum@Adw.Easing.ease-in-quad] and [enum@Adw.Easing.ease-out-quad].
-	EASE_IN_OUT_QUAD = 3,
+	EASE_IN_OUT_QUAD    = 3,
 	// Cubic tweening.
-	EASE_IN_CUBIC = 4,
+	EASE_IN_CUBIC       = 4,
 	// Cubic tweening, inverse of
 	//   [enum@Adw.Easing.ease-in-cubic].
-	EASE_OUT_CUBIC = 5,
+	EASE_OUT_CUBIC      = 5,
 	// Cubic tweening, combining
 	//   [enum@Adw.Easing.ease-in-cubic] and [enum@Adw.Easing.ease-out-cubic].
-	EASE_IN_OUT_CUBIC = 6,
+	EASE_IN_OUT_CUBIC   = 6,
 	// Quartic tweening.
-	EASE_IN_QUART = 7,
+	EASE_IN_QUART       = 7,
 	// Quartic tweening, inverse of
 	//   [enum@Adw.Easing.ease-in-quart].
-	EASE_OUT_QUART = 8,
+	EASE_OUT_QUART      = 8,
 	// Quartic tweening, combining
 	//   [enum@Adw.Easing.ease-in-quart] and [enum@Adw.Easing.ease-out-quart].
-	EASE_IN_OUT_QUART = 9,
+	EASE_IN_OUT_QUART   = 9,
 	// Quintic tweening.
-	EASE_IN_QUINT = 10,
+	EASE_IN_QUINT       = 10,
 	// Quintic tweening, inverse of
 	//   [enum@Adw.Easing.ease-in-quint].
-	EASE_OUT_QUINT = 11,
+	EASE_OUT_QUINT      = 11,
 	// Quintic tweening, combining
 	//   [enum@Adw.Easing.ease-in-quint] and [enum@Adw.Easing.ease-out-quint].
-	EASE_IN_OUT_QUINT = 12,
+	EASE_IN_OUT_QUINT   = 12,
 	// Sine wave tweening.
-	EASE_IN_SINE = 13,
+	EASE_IN_SINE        = 13,
 	// Sine wave tweening, inverse of
 	//   [enum@Adw.Easing.ease-in-sine].
-	EASE_OUT_SINE = 14,
+	EASE_OUT_SINE       = 14,
 	// Sine wave tweening, combining
 	//   [enum@Adw.Easing.ease-in-sine] and [enum@Adw.Easing.ease-out-sine].
-	EASE_IN_OUT_SINE = 15,
+	EASE_IN_OUT_SINE    = 15,
 	// Exponential tweening.
-	EASE_IN_EXPO = 16,
+	EASE_IN_EXPO        = 16,
 	// Exponential tweening, inverse of
 	//   [enum@Adw.Easing.ease-in-expo].
-	EASE_OUT_EXPO = 17,
+	EASE_OUT_EXPO       = 17,
 	// Exponential tweening, combining
 	//   [enum@Adw.Easing.ease-in-expo] and [enum@Adw.Easing.ease-out-expo].
-	EASE_IN_OUT_EXPO = 18,
+	EASE_IN_OUT_EXPO    = 18,
 	// Circular tweening.
-	EASE_IN_CIRC = 19,
+	EASE_IN_CIRC        = 19,
 	// Circular tweening, inverse of
 	//   [enum@Adw.Easing.ease-in-circ].
-	EASE_OUT_CIRC = 20,
+	EASE_OUT_CIRC       = 20,
 	// Circular tweening, combining
 	//   [enum@Adw.Easing.ease-in-circ] and [enum@Adw.Easing.ease-out-circ].
-	EASE_IN_OUT_CIRC = 21,
+	EASE_IN_OUT_CIRC    = 21,
 	// Elastic tweening, with offshoot on start.
-	EASE_IN_ELASTIC = 22,
+	EASE_IN_ELASTIC     = 22,
 	// Elastic tweening, with offshoot on end, inverse of
 	//   [enum@Adw.Easing.ease-in-elastic].
-	EASE_OUT_ELASTIC = 23,
+	EASE_OUT_ELASTIC    = 23,
 	// Elastic tweening, with offshoot on both ends,
 	//   combining [enum@Adw.Easing.ease-in-elastic] and
 	//   [enum@Adw.Easing.ease-out-elastic].
 	EASE_IN_OUT_ELASTIC = 24,
 	// Overshooting cubic tweening, with backtracking on start.
-	EASE_IN_BACK = 25,
+	EASE_IN_BACK        = 25,
 	// Overshooting cubic tweening, with backtracking on end,
 	//   inverse of [enum@Adw.Easing.ease-in-back].
-	EASE_OUT_BACK = 26,
+	EASE_OUT_BACK       = 26,
 	// Overshooting cubic tweening, with backtracking on both
 	//   ends, combining [enum@Adw.Easing.ease-in-back] and
 	//   [enum@Adw.Easing.ease-out-back].
-	EASE_IN_OUT_BACK = 27,
+	EASE_IN_OUT_BACK    = 27,
 	// Exponentially decaying parabolic (bounce) tweening,
 	//   on start.
-	EASE_IN_BOUNCE = 28,
+	EASE_IN_BOUNCE      = 28,
 	// Exponentially decaying parabolic (bounce) tweening,
 	//   with bounce on end, inverse of [enum@Adw.Easing.ease-in-bounce].
-	EASE_OUT_BOUNCE = 29,
+	EASE_OUT_BOUNCE     = 29,
 	// Exponentially decaying parabolic (bounce) tweening,
 	//   with bounce on both ends, combining [enum@Adw.Easing.ease-in-bounce] and
 	//   [enum@Adw.Easing.ease-out-bounce].
-	EASE_IN_OUT_BOUNCE = 30,
+	EASE_IN_OUT_BOUNCE  = 30,
 	// Cubic bezier tweening, with control points in (0.25, 0.1) and (0.25, 1.0).
 	//
 	// Increases in velocity towards the middle of the animation, slowing back down
 	// at the end.
-	EASE = 31,
+	EASE                = 31,
 	// Cubic bezier tweening, with control points in (0.42, 0.0) and (1.0, 1.0).
 	//
 	// Starts off slowly, with the speed of the animation increasing until complete.
-	EASE_IN = 32,
+	EASE_IN             = 32,
 	// Cubic bezier tweening, with control points in (0.0, 0.0) and (0.58, 1.0).
 	//
 	// Starts quickly, slowing down the animation until complete.
-	EASE_OUT = 33,
+	EASE_OUT            = 33,
 	// Cubic bezier tweening, with control points in (0.42, 0.0) and (0.58, 1.0).
 	//
 	// Starts off slowly, speeds up in the middle, and then slows down again.
-	EASE_IN_OUT = 34,
+	EASE_IN_OUT         = 34,
 }
 
 // Describes the possible folding behavior of a [class@Flap] widget.
 FlapFoldPolicy :: enum c.int {
 	// Disable folding, the flap cannot reach narrow
 	//   sizes.
-	NEVER = 0,
+	NEVER  = 0,
 	// Keep the flap always folded.
 	ALWAYS = 1,
 	// Fold and unfold the flap based on available
 	//   space.
-	AUTO = 2,
+	AUTO   = 2,
 }
 
 // Describes transitions types of a [class@Flap] widget.
@@ -264,7 +264,7 @@ FlapFoldPolicy :: enum c.int {
 FlapTransitionType :: enum c.int {
 	// The flap slides over the content, which is
 	//   dimmed. When folded, only the flap can be swiped.
-	OVER = 0,
+	OVER  = 0,
 	// The content slides over the flap. Only the
 	//   content can be swiped.
 	UNDER = 1,
@@ -292,9 +292,9 @@ InlineViewSwitcherDisplayMode :: enum c.int {
 	// Toggles only display labels.
 	LABELS = 0,
 	// Toggles only display icons.
-	ICONS = 1,
+	ICONS  = 1,
 	// Toggles display both icons and labels.
-	BOTH = 2,
+	BOTH   = 2,
 }
 
 // Describes line justify behaviors in a [class@WrapLayout] or [class@WrapBox].
@@ -302,10 +302,10 @@ InlineViewSwitcherDisplayMode :: enum c.int {
 // See [property@WrapLayout:justify] and [property@WrapBox:justify].
 JustifyMode :: enum c.int {
 	// Don't justify children within a line.
-	NONE = 0,
+	NONE   = 0,
 	// Stretch each child within the line, keeping consistent
 	//     spacing, so that the line fills the entire length.
-	FILL = 1,
+	FILL   = 1,
 	// Increase spacing between children, moving the children
 	//     so that the first and last child are aligned with the beginning and end
 	//     of the line. If the line only contains a single widget, it will be
@@ -318,7 +318,7 @@ JustifyMode :: enum c.int {
 // New values may be added to this enumeration over time.
 LeafletTransitionType :: enum c.int {
 	// Cover the old page or uncover the new page, sliding from or towards the end according to orientation, text direction and children order
-	OVER = 0,
+	OVER  = 0,
 	// Uncover the new page or cover the old page, sliding from or towards the start according to orientation, text direction and children order
 	UNDER = 1,
 	// Slide from left, right, up or down according to the orientation, text direction and the children order
@@ -346,7 +346,7 @@ LengthUnit :: enum c.int {
 // Describes the direction of a swipe navigation gesture.
 NavigationDirection :: enum c.int {
 	// Corresponds to start or top, depending on orientation and text direction
-	BACK = 0,
+	BACK    = 0,
 	// Corresponds to end or bottom, depending on orientation and text direction
 	FORWARD = 1,
 }
@@ -369,10 +369,10 @@ PackDirection :: enum c.int {
 // See [method@AlertDialog.set_response_appearance].
 ResponseAppearance :: enum c.int {
 	// the default appearance.
-	DEFAULT = 0,
+	DEFAULT     = 0,
 	// used to denote important responses such as the
 	//     affirmative action.
-	SUGGESTED = 1,
+	SUGGESTED   = 1,
 	// used to draw attention to the potentially damaging
 	//     consequences of using the response. This appearance acts as a warning to
 	//     the user.
@@ -386,13 +386,13 @@ SidebarMode :: enum c.int {
 	// The sidebar should be displayed as a sidebar
 	SIDEBAR = 0,
 	// The sidebar should be displayed as boxed lists page
-	PAGE = 1,
+	PAGE    = 1,
 }
 
 // Describes the possible transitions in a [class@Squeezer] widget.
 SqueezerTransitionType :: enum c.int {
 	// No transition
-	NONE = 0,
+	NONE      = 0,
 	// A cross-fade
 	CROSSFADE = 1,
 }
@@ -404,7 +404,7 @@ ToastPriority :: enum c.int {
 	NORMAL = 0,
 	// the toast will be displayed immediately, pushing
 	//   the previous toast into the queue instead.
-	HIGH = 1,
+	HIGH   = 1,
 }
 
 // Describes the possible top or bottom bar styles in an [class@ToolbarView]
@@ -449,9 +449,9 @@ ToastPriority :: enum c.int {
 // New values may be added to this enumeration over time.
 ToolbarStyle :: enum c.int {
 	// No background, shadow only for scrolled content
-	FLAT = 0,
+	FLAT          = 0,
 	// Opaque background with a persistent shadow
-	RAISED = 1,
+	RAISED        = 1,
 	// Opaque background with a persistent border
 	RAISED_BORDER = 2,
 }
@@ -461,7 +461,7 @@ ViewSwitcherPolicy :: enum c.int {
 	// Force the narrow mode
 	NARROW = 0,
 	// Force the wide mode
-	WIDE = 1,
+	WIDE   = 1,
 }
 
 // Describes line wrapping behavior in a [class@WrapLayout] or [class@WrapBox].
@@ -485,36 +485,36 @@ WrapPolicy :: enum c.int {
 // New values may be added to this enumeration over time.
 TabViewShortcuts_Flag :: enum c.int {
 	// <kbd>Ctrl</kbd>+<kbd>Tab</kbd> - switch to the next page
-	CONTROL_TAB = 0,
+	CONTROL_TAB             = 0,
 	// <kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>Tab</kbd> - switch to the previous
 	//   page
-	CONTROL_SHIFT_TAB = 1,
+	CONTROL_SHIFT_TAB       = 1,
 	// <kbd>Ctrl</kbd>+<kbd>Page Up</kbd> - switch to the previous page
-	CONTROL_PAGE_UP = 2,
+	CONTROL_PAGE_UP         = 2,
 	// <kbd>Ctrl</kbd>+<kbd>Page Down</kbd> - switch to the next page
-	CONTROL_PAGE_DOWN = 3,
+	CONTROL_PAGE_DOWN       = 3,
 	// <kbd>Ctrl</kbd>+<kbd>Home</kbd> - switch to the first page
-	CONTROL_HOME = 4,
+	CONTROL_HOME            = 4,
 	// <kbd>Ctrl</kbd>+<kbd>End</kbd> - switch to the last page
-	CONTROL_END = 5,
+	CONTROL_END             = 5,
 	// <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Page Up</kbd> - move the selected
 	//   page backward
-	CONTROL_SHIFT_PAGE_UP = 6,
+	CONTROL_SHIFT_PAGE_UP   = 6,
 	// <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Page Down</kbd> - move the selected
 	//   page forward
 	CONTROL_SHIFT_PAGE_DOWN = 7,
 	// <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Home</kbd> - move the selected page
 	//   at the start
-	CONTROL_SHIFT_HOME = 8,
+	CONTROL_SHIFT_HOME      = 8,
 	// <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>End</kbd> - move the current page at
 	//   the end
-	CONTROL_SHIFT_END = 9,
+	CONTROL_SHIFT_END       = 9,
 	// <kbd>Alt</kbd>+<kbd>1</kbd>⋯<kbd>9</kbd> - switch to pages 1-9
-	ALT_DIGITS = 10,
+	ALT_DIGITS              = 10,
 	// <kbd>Alt</kbd>+<kbd>0</kbd> - switch to page 10
-	ALT_ZERO = 11,
+	ALT_ZERO                = 11,
 }
-TabViewShortcuts :: bit_set[TabViewShortcuts_Flag; c.uint]
+TabViewShortcuts :: bit_set[TabViewShortcuts_Flag;c.uint]
 TabViewShortcuts_NONE :: TabViewShortcuts{}
 TabViewShortcuts_ALL_SHORTCUTS :: TabViewShortcuts{.CONTROL_TAB, .CONTROL_SHIFT_TAB, .CONTROL_PAGE_UP, .CONTROL_PAGE_DOWN, .CONTROL_HOME, .CONTROL_END, .CONTROL_SHIFT_PAGE_UP, .CONTROL_SHIFT_PAGE_DOWN, .CONTROL_SHIFT_HOME, .CONTROL_SHIFT_END, .ALT_DIGITS, .ALT_ZERO}
 
@@ -5461,13 +5461,13 @@ foreign lib {
 	// Converts @self to a `GdkRGBA` representing its background color.
 	//
 	// The matching foreground color is white.
-	@(link_name="adw_accent_color_to_rgba")
+	@(link_name = "adw_accent_color_to_rgba")
 	accent_color_to_rgba :: proc(self: AccentColor, rgba: ^gdk.RGBA) ---
 	// Converts @self to a `GdkRGBA` representing its standalone color.
 	//
 	// It will typically be darker for light background, and lighter for dark
 	// background, ensuring contrast.
-	@(link_name="adw_accent_color_to_standalone_rgba")
+	@(link_name = "adw_accent_color_to_standalone_rgba")
 	accent_color_to_standalone_rgba :: proc(self: AccentColor, dark: b32, rgba: ^gdk.RGBA) ---
 	// Parses a condition from a string.
 	//
@@ -5525,18 +5525,18 @@ foreign lib {
 	//
 	// If parentheses are omitted, the first operator takes priority.
 	// return transfer: full, nullable: false
-	@(link_name="adw_breakpoint_condition_parse")
+	@(link_name = "adw_breakpoint_condition_parse")
 	breakpoint_condition_parse :: proc(str: cstring) -> ^BreakpointCondition ---
 	// Computes easing with @easing for @value.
 	//
 	// @value should generally be in the [0, 1] range.
-	@(link_name="adw_easing_ease")
+	@(link_name = "adw_easing_ease")
 	easing_ease :: proc(self: Easing, value: c.double) -> c.double ---
 	// Checks whether animations are enabled for @widget.
 	//
 	// This should be used when implementing an animated widget to know whether to
 	// animate it or not.
-	@(link_name="adw_get_enable_animations")
+	@(link_name = "adw_get_enable_animations")
 	get_enable_animations :: proc(widget: ^gtk.Widget) -> b32 ---
 	// Returns the major version number of the Adwaita library.
 	//
@@ -5546,7 +5546,7 @@ foreign lib {
 	// code is running against. Contrast with the [const@MAJOR_VERSION] constant,
 	// which represents the major version of the libadwaita headers you have
 	// included when compiling your code.
-	@(link_name="adw_get_major_version")
+	@(link_name = "adw_get_major_version")
 	get_major_version :: proc() -> c.uint ---
 	// Returns the micro version number of the Adwaita library.
 	//
@@ -5556,7 +5556,7 @@ foreign lib {
 	// code is running against. Contrast with the [const@MAJOR_VERSION] constant,
 	// which represents the micro version of the libadwaita headers you have
 	// included when compiling your code.
-	@(link_name="adw_get_micro_version")
+	@(link_name = "adw_get_micro_version")
 	get_micro_version :: proc() -> c.uint ---
 	// Returns the minor version number of the Adwaita library.
 	//
@@ -5566,7 +5566,7 @@ foreign lib {
 	// code is running against. Contrast with the [const@MAJOR_VERSION] constant,
 	// which represents the minor version of the libadwaita headers you have
 	// included when compiling your code.
-	@(link_name="adw_get_minor_version")
+	@(link_name = "adw_get_minor_version")
 	get_minor_version :: proc() -> c.uint ---
 	// Initializes Libadwaita.
 	//
@@ -5579,135 +5579,135 @@ foreign lib {
 	//
 	// This makes sure translations, types, themes, and icons for the Adwaita
 	// library are set up properly.
-	@(link_name="adw_init")
+	@(link_name = "adw_init")
 	init :: proc() ---
 	// Use this function to check if libadwaita has been initialized with
 	// [func@init].
-	@(link_name="adw_is_initialized")
+	@(link_name = "adw_is_initialized")
 	is_initialized :: proc() -> b32 ---
 	// Converts @value from pixels to @unit.
-	@(link_name="adw_length_unit_from_px")
+	@(link_name = "adw_length_unit_from_px")
 	length_unit_from_px :: proc(unit: LengthUnit, value: c.double, settings: ^gtk.Settings) -> c.double ---
 	// Converts @value from @unit to pixels.
-	@(link_name="adw_length_unit_to_px")
+	@(link_name = "adw_length_unit_to_px")
 	length_unit_to_px :: proc(unit: LengthUnit, value: c.double, settings: ^gtk.Settings) -> c.double ---
 	// Computes the linear interpolation between @a and @b for @t.
-	@(link_name="adw_lerp")
+	@(link_name = "adw_lerp")
 	lerp :: proc(a: c.double, b: c.double, t: c.double) -> c.double ---
 	// Adjusts @rgba to be suitable as a standalone color.
 	//
 	// It will typically be darker for light background, and lighter for dark
 	// background, ensuring contrast.
-	@(link_name="adw_rgba_to_standalone")
+	@(link_name = "adw_rgba_to_standalone")
 	rgba_to_standalone :: proc(rgba: ^gdk.RGBA, dark: b32, standalone_rgba: ^gdk.RGBA) ---
-	@(link_name="adw_accent_color_get_type")
+	@(link_name = "adw_accent_color_get_type")
 	accent_color_get_type :: proc() -> c.size_t ---
 	// Converts @self to a `GdkRGBA` representing its background color.
 	//
 	// The matching foreground color is white.
-	@(link_name="adw_accent_color_to_rgba")
+	@(link_name = "adw_accent_color_to_rgba")
 	adw_accent_color_to_rgba :: proc(self: AccentColor, rgba: ^gdk.RGBA) ---
 	// Converts @self to a `GdkRGBA` representing its standalone color.
 	//
 	// It will typically be darker for light background, and lighter for dark
 	// background, ensuring contrast.
-	@(link_name="adw_accent_color_to_standalone_rgba")
+	@(link_name = "adw_accent_color_to_standalone_rgba")
 	adw_accent_color_to_standalone_rgba :: proc(self: AccentColor, dark: b32, rgba: ^gdk.RGBA) ---
-	@(link_name="adw_animation_state_get_type")
+	@(link_name = "adw_animation_state_get_type")
 	animation_state_get_type :: proc() -> c.size_t ---
-	@(link_name="adw_banner_button_style_get_type")
+	@(link_name = "adw_banner_button_style_get_type")
 	banner_button_style_get_type :: proc() -> c.size_t ---
-	@(link_name="adw_breakpoint_condition_length_type_get_type")
+	@(link_name = "adw_breakpoint_condition_length_type_get_type")
 	breakpoint_condition_length_type_get_type :: proc() -> c.size_t ---
-	@(link_name="adw_breakpoint_condition_ratio_type_get_type")
+	@(link_name = "adw_breakpoint_condition_ratio_type_get_type")
 	breakpoint_condition_ratio_type_get_type :: proc() -> c.size_t ---
-	@(link_name="adw_centering_policy_get_type")
+	@(link_name = "adw_centering_policy_get_type")
 	centering_policy_get_type :: proc() -> c.size_t ---
-	@(link_name="adw_color_scheme_get_type")
+	@(link_name = "adw_color_scheme_get_type")
 	color_scheme_get_type :: proc() -> c.size_t ---
-	@(link_name="adw_dialog_presentation_mode_get_type")
+	@(link_name = "adw_dialog_presentation_mode_get_type")
 	dialog_presentation_mode_get_type :: proc() -> c.size_t ---
-	@(link_name="adw_easing_get_type")
+	@(link_name = "adw_easing_get_type")
 	easing_get_type :: proc() -> c.size_t ---
 	// Computes easing with @easing for @value.
 	//
 	// @value should generally be in the [0, 1] range.
-	@(link_name="adw_easing_ease")
+	@(link_name = "adw_easing_ease")
 	adw_easing_ease :: proc(self: Easing, value: c.double) -> c.double ---
-	@(link_name="adw_flap_fold_policy_get_type")
+	@(link_name = "adw_flap_fold_policy_get_type")
 	flap_fold_policy_get_type :: proc() -> c.size_t ---
-	@(link_name="adw_flap_transition_type_get_type")
+	@(link_name = "adw_flap_transition_type_get_type")
 	flap_transition_type_get_type :: proc() -> c.size_t ---
-	@(link_name="adw_fold_threshold_policy_get_type")
+	@(link_name = "adw_fold_threshold_policy_get_type")
 	fold_threshold_policy_get_type :: proc() -> c.size_t ---
-	@(link_name="adw_inline_view_switcher_display_mode_get_type")
+	@(link_name = "adw_inline_view_switcher_display_mode_get_type")
 	inline_view_switcher_display_mode_get_type :: proc() -> c.size_t ---
-	@(link_name="adw_justify_mode_get_type")
+	@(link_name = "adw_justify_mode_get_type")
 	justify_mode_get_type :: proc() -> c.size_t ---
-	@(link_name="adw_leaflet_transition_type_get_type")
+	@(link_name = "adw_leaflet_transition_type_get_type")
 	leaflet_transition_type_get_type :: proc() -> c.size_t ---
-	@(link_name="adw_length_unit_get_type")
+	@(link_name = "adw_length_unit_get_type")
 	length_unit_get_type :: proc() -> c.size_t ---
 	// Converts @value from pixels to @unit.
-	@(link_name="adw_length_unit_from_px")
+	@(link_name = "adw_length_unit_from_px")
 	adw_length_unit_from_px :: proc(unit: LengthUnit, value: c.double, settings: ^gtk.Settings) -> c.double ---
 	// Converts @value from @unit to pixels.
-	@(link_name="adw_length_unit_to_px")
+	@(link_name = "adw_length_unit_to_px")
 	adw_length_unit_to_px :: proc(unit: LengthUnit, value: c.double, settings: ^gtk.Settings) -> c.double ---
-	@(link_name="adw_navigation_direction_get_type")
+	@(link_name = "adw_navigation_direction_get_type")
 	navigation_direction_get_type :: proc() -> c.size_t ---
-	@(link_name="adw_pack_direction_get_type")
+	@(link_name = "adw_pack_direction_get_type")
 	pack_direction_get_type :: proc() -> c.size_t ---
-	@(link_name="adw_response_appearance_get_type")
+	@(link_name = "adw_response_appearance_get_type")
 	response_appearance_get_type :: proc() -> c.size_t ---
-	@(link_name="adw_sidebar_mode_get_type")
+	@(link_name = "adw_sidebar_mode_get_type")
 	sidebar_mode_get_type :: proc() -> c.size_t ---
-	@(link_name="adw_squeezer_transition_type_get_type")
+	@(link_name = "adw_squeezer_transition_type_get_type")
 	squeezer_transition_type_get_type :: proc() -> c.size_t ---
-	@(link_name="adw_toast_priority_get_type")
+	@(link_name = "adw_toast_priority_get_type")
 	toast_priority_get_type :: proc() -> c.size_t ---
-	@(link_name="adw_toolbar_style_get_type")
+	@(link_name = "adw_toolbar_style_get_type")
 	toolbar_style_get_type :: proc() -> c.size_t ---
-	@(link_name="adw_view_switcher_policy_get_type")
+	@(link_name = "adw_view_switcher_policy_get_type")
 	view_switcher_policy_get_type :: proc() -> c.size_t ---
-	@(link_name="adw_wrap_policy_get_type")
+	@(link_name = "adw_wrap_policy_get_type")
 	wrap_policy_get_type :: proc() -> c.size_t ---
-	@(link_name="adw_tab_view_shortcuts_get_type")
+	@(link_name = "adw_tab_view_shortcuts_get_type")
 	tab_view_shortcuts_get_type :: proc() -> c.size_t ---
-	@(link_name="adw_breakpoint_condition_get_type")
+	@(link_name = "adw_breakpoint_condition_get_type")
 	breakpoint_condition_get_type :: proc() -> c.size_t ---
 	// Creates a condition that triggers when @condition_1 and @condition_2 are both
 	// true.
 	// return transfer: full, nullable: false
-	@(link_name="adw_breakpoint_condition_new_and")
+	@(link_name = "adw_breakpoint_condition_new_and")
 	breakpoint_condition_new_and :: proc(condition_1: ^BreakpointCondition, condition_2: ^BreakpointCondition) -> ^BreakpointCondition ---
 	// Creates a condition that triggers on length changes.
 	// return transfer: full, nullable: false
-	@(link_name="adw_breakpoint_condition_new_length")
+	@(link_name = "adw_breakpoint_condition_new_length")
 	breakpoint_condition_new_length :: proc(type_: BreakpointConditionLengthType, value: c.double, unit: LengthUnit) -> ^BreakpointCondition ---
 	// Creates a condition that triggers when either @condition_1 or @condition_2 is
 	// true.
 	// return transfer: full, nullable: false
-	@(link_name="adw_breakpoint_condition_new_or")
+	@(link_name = "adw_breakpoint_condition_new_or")
 	breakpoint_condition_new_or :: proc(condition_1: ^BreakpointCondition, condition_2: ^BreakpointCondition) -> ^BreakpointCondition ---
 	// Creates a condition that triggers on ratio changes.
 	//
 	// The ratio is represented as @width divided by @height.
 	// return transfer: full, nullable: false
-	@(link_name="adw_breakpoint_condition_new_ratio")
+	@(link_name = "adw_breakpoint_condition_new_ratio")
 	breakpoint_condition_new_ratio :: proc(type_: BreakpointConditionRatioType, width: c.int, height: c.int) -> ^BreakpointCondition ---
 	// Copies @self.
 	// return transfer: full, nullable: false
-	@(link_name="adw_breakpoint_condition_copy")
+	@(link_name = "adw_breakpoint_condition_copy")
 	breakpoint_condition_copy :: proc(self: ^BreakpointCondition) -> ^BreakpointCondition ---
 	// Frees @self.
-	@(link_name="adw_breakpoint_condition_free")
+	@(link_name = "adw_breakpoint_condition_free")
 	breakpoint_condition_free :: proc(self: ^BreakpointCondition) ---
 	// Returns a textual representation of @self.
 	//
 	// The returned string can be parsed by [func@BreakpointCondition.parse].
 	// return transfer: full, nullable: false
-	@(link_name="adw_breakpoint_condition_to_string")
+	@(link_name = "adw_breakpoint_condition_to_string")
 	breakpoint_condition_to_string :: proc(self: ^BreakpointCondition) -> cstring ---
 	// Parses a condition from a string.
 	//
@@ -5765,9 +5765,9 @@ foreign lib {
 	//
 	// If parentheses are omitted, the first operator takes priority.
 	// return transfer: full, nullable: false
-	@(link_name="adw_breakpoint_condition_parse")
+	@(link_name = "adw_breakpoint_condition_parse")
 	adw_breakpoint_condition_parse :: proc(str: cstring) -> ^BreakpointCondition ---
-	@(link_name="adw_spring_params_get_type")
+	@(link_name = "adw_spring_params_get_type")
 	spring_params_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwSpringParams` from @mass, @stiffness and @damping_ratio.
 	//
@@ -5785,40 +5785,40 @@ foreign lib {
 	//
 	// [ctor@SpringParams.new_full] allows to pass a raw damping value instead.
 	// return transfer: full, nullable: false
-	@(link_name="adw_spring_params_new")
+	@(link_name = "adw_spring_params_new")
 	spring_params_new :: proc(damping_ratio: c.double, mass: c.double, stiffness: c.double) -> ^SpringParams ---
 	// Creates a new `AdwSpringParams` from @mass, @stiffness and @damping.
 	//
 	// See [ctor@SpringParams.new] for a simplified constructor using damping ratio
 	// instead of @damping.
 	// return transfer: full, nullable: false
-	@(link_name="adw_spring_params_new_full")
+	@(link_name = "adw_spring_params_new_full")
 	spring_params_new_full :: proc(damping: c.double, mass: c.double, stiffness: c.double) -> ^SpringParams ---
 	// Gets the damping of @self.
-	@(link_name="adw_spring_params_get_damping")
+	@(link_name = "adw_spring_params_get_damping")
 	spring_params_get_damping :: proc(self: ^SpringParams) -> c.double ---
 	// Gets the damping ratio of @self.
-	@(link_name="adw_spring_params_get_damping_ratio")
+	@(link_name = "adw_spring_params_get_damping_ratio")
 	spring_params_get_damping_ratio :: proc(self: ^SpringParams) -> c.double ---
 	// Gets the mass of @self.
-	@(link_name="adw_spring_params_get_mass")
+	@(link_name = "adw_spring_params_get_mass")
 	spring_params_get_mass :: proc(self: ^SpringParams) -> c.double ---
 	// Gets the stiffness of @self.
-	@(link_name="adw_spring_params_get_stiffness")
+	@(link_name = "adw_spring_params_get_stiffness")
 	spring_params_get_stiffness :: proc(self: ^SpringParams) -> c.double ---
 	// Increases the reference count of @self.
 	// return transfer: full, nullable: false
-	@(link_name="adw_spring_params_ref")
+	@(link_name = "adw_spring_params_ref")
 	spring_params_ref :: proc(self: ^SpringParams) -> ^SpringParams ---
 	// Decreases the reference count of @self.
 	//
 	// If the last reference is dropped, the structure is freed.
-	@(link_name="adw_spring_params_unref")
+	@(link_name = "adw_spring_params_unref")
 	spring_params_unref :: proc(self: ^SpringParams) ---
-	@(link_name="adw_about_dialog_get_type")
+	@(link_name = "adw_about_dialog_get_type")
 	about_dialog_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwAboutDialog`.
-	@(link_name="adw_about_dialog_new")
+	@(link_name = "adw_about_dialog_new")
 	about_dialog_new :: proc() -> ^Dialog ---
 	// Creates a new `AdwAboutDialog` using AppStream metadata.
 	//
@@ -5841,7 +5841,7 @@ foreign lib {
 	// [property@AboutDialog:release-notes-version] is set to match it, while
 	// [property@AboutDialog:release-notes] is set from the AppStream release
 	// description for that version.
-	@(link_name="adw_about_dialog_new_from_appdata")
+	@(link_name = "adw_about_dialog_new_from_appdata")
 	about_dialog_new_from_appdata :: proc(resource_path: cstring, release_notes_version: cstring) -> ^Dialog ---
 	// Adds a section to the Acknowledgements page.
 	//
@@ -5860,7 +5860,7 @@ foreign lib {
 	// * [property@AboutDialog:documenters]
 	// * [property@AboutDialog:translator-credits]
 	// * [method@AboutDialog.add_credit_section]
-	@(link_name="adw_about_dialog_add_acknowledgement_section")
+	@(link_name = "adw_about_dialog_add_acknowledgement_section")
 	about_dialog_add_acknowledgement_section :: proc(self: ^AboutDialog, name: cstring, people: [^]cstring) ---
 	// Adds an extra section to the Credits page.
 	//
@@ -5877,7 +5877,7 @@ foreign lib {
 	// * [property@AboutDialog:documenters]
 	// * [property@AboutDialog:translator-credits]
 	// * [method@AboutDialog.add_acknowledgement_section]
-	@(link_name="adw_about_dialog_add_credit_section")
+	@(link_name = "adw_about_dialog_add_credit_section")
 	about_dialog_add_credit_section :: proc(self: ^AboutDialog, name: cstring, people: [^]cstring) ---
 	// Adds an extra section to the Legal page.
 	//
@@ -5919,7 +5919,7 @@ foreign lib {
 	//                                     GTK_LICENSE_CUSTOM,
 	//                                     "Something completely custom here.");
 	// ```
-	@(link_name="adw_about_dialog_add_legal_section")
+	@(link_name = "adw_about_dialog_add_legal_section")
 	about_dialog_add_legal_section :: proc(self: ^AboutDialog, title: cstring, copyright: cstring, license_type: gtk.License, license: cstring) ---
 	// Adds an extra link to the Details page.
 	//
@@ -5928,7 +5928,7 @@ foreign lib {
 	// Underlines in @title will be interpreted as indicating a mnemonic.
 	//
 	// See [property@AboutDialog:website].
-	@(link_name="adw_about_dialog_add_link")
+	@(link_name = "adw_about_dialog_add_link")
 	about_dialog_add_link :: proc(self: ^AboutDialog, title: cstring, url: cstring) ---
 	// Adds another application to @self.
 	//
@@ -5947,85 +5947,85 @@ foreign lib {
 	//                                 _("Boxes"),
 	//                                 _("Virtualization made simple"));
 	// ```
-	@(link_name="adw_about_dialog_add_other_app")
+	@(link_name = "adw_about_dialog_add_other_app")
 	about_dialog_add_other_app :: proc(self: ^AboutDialog, appid: cstring, name: cstring, summary: cstring) ---
 	// Gets the AppStream metadata resource path for @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_about_dialog_get_appdata_resource_path")
+	@(link_name = "adw_about_dialog_get_appdata_resource_path")
 	about_dialog_get_appdata_resource_path :: proc(self: ^AboutDialog) -> cstring ---
 	// Gets the name of the application icon for @self.
-	@(link_name="adw_about_dialog_get_application_icon")
+	@(link_name = "adw_about_dialog_get_application_icon")
 	about_dialog_get_application_icon :: proc(self: ^AboutDialog) -> cstring ---
 	// Gets the application name for @self.
-	@(link_name="adw_about_dialog_get_application_name")
+	@(link_name = "adw_about_dialog_get_application_name")
 	about_dialog_get_application_name :: proc(self: ^AboutDialog) -> cstring ---
 	// Gets the list of artists of the application.
 	// return transfer: none, nullable: true
-	@(link_name="adw_about_dialog_get_artists")
+	@(link_name = "adw_about_dialog_get_artists")
 	about_dialog_get_artists :: proc(self: ^AboutDialog) -> [^]cstring ---
 	// Gets the comments about the application.
-	@(link_name="adw_about_dialog_get_comments")
+	@(link_name = "adw_about_dialog_get_comments")
 	about_dialog_get_comments :: proc(self: ^AboutDialog) -> cstring ---
 	// Gets the copyright information for @self.
-	@(link_name="adw_about_dialog_get_copyright")
+	@(link_name = "adw_about_dialog_get_copyright")
 	about_dialog_get_copyright :: proc(self: ^AboutDialog) -> cstring ---
 	// Gets the debug information for @self.
-	@(link_name="adw_about_dialog_get_debug_info")
+	@(link_name = "adw_about_dialog_get_debug_info")
 	about_dialog_get_debug_info :: proc(self: ^AboutDialog) -> cstring ---
 	// Gets the debug information filename for @self.
-	@(link_name="adw_about_dialog_get_debug_info_filename")
+	@(link_name = "adw_about_dialog_get_debug_info_filename")
 	about_dialog_get_debug_info_filename :: proc(self: ^AboutDialog) -> cstring ---
 	// Gets the list of designers of the application.
 	// return transfer: none, nullable: true
-	@(link_name="adw_about_dialog_get_designers")
+	@(link_name = "adw_about_dialog_get_designers")
 	about_dialog_get_designers :: proc(self: ^AboutDialog) -> [^]cstring ---
 	// Gets the developer name for @self.
-	@(link_name="adw_about_dialog_get_developer_name")
+	@(link_name = "adw_about_dialog_get_developer_name")
 	about_dialog_get_developer_name :: proc(self: ^AboutDialog) -> cstring ---
 	// Gets the list of developers of the application.
 	// return transfer: none, nullable: true
-	@(link_name="adw_about_dialog_get_developers")
+	@(link_name = "adw_about_dialog_get_developers")
 	about_dialog_get_developers :: proc(self: ^AboutDialog) -> [^]cstring ---
 	// Gets the list of documenters of the application.
 	// return transfer: none, nullable: true
-	@(link_name="adw_about_dialog_get_documenters")
+	@(link_name = "adw_about_dialog_get_documenters")
 	about_dialog_get_documenters :: proc(self: ^AboutDialog) -> [^]cstring ---
 	// Gets the issue tracker URL for @self.
-	@(link_name="adw_about_dialog_get_issue_url")
+	@(link_name = "adw_about_dialog_get_issue_url")
 	about_dialog_get_issue_url :: proc(self: ^AboutDialog) -> cstring ---
 	// Gets the license for @self.
-	@(link_name="adw_about_dialog_get_license")
+	@(link_name = "adw_about_dialog_get_license")
 	about_dialog_get_license :: proc(self: ^AboutDialog) -> cstring ---
 	// Gets the license type for @self.
-	@(link_name="adw_about_dialog_get_license_type")
+	@(link_name = "adw_about_dialog_get_license_type")
 	about_dialog_get_license_type :: proc(self: ^AboutDialog) -> gtk.License ---
 	// Gets the release notes for @self.
-	@(link_name="adw_about_dialog_get_release_notes")
+	@(link_name = "adw_about_dialog_get_release_notes")
 	about_dialog_get_release_notes :: proc(self: ^AboutDialog) -> cstring ---
 	// Gets the version described by the application's release notes.
-	@(link_name="adw_about_dialog_get_release_notes_version")
+	@(link_name = "adw_about_dialog_get_release_notes_version")
 	about_dialog_get_release_notes_version :: proc(self: ^AboutDialog) -> cstring ---
 	// Gets the URL of the support page for @self.
-	@(link_name="adw_about_dialog_get_support_url")
+	@(link_name = "adw_about_dialog_get_support_url")
 	about_dialog_get_support_url :: proc(self: ^AboutDialog) -> cstring ---
 	// Gets the translator credits string.
-	@(link_name="adw_about_dialog_get_translator_credits")
+	@(link_name = "adw_about_dialog_get_translator_credits")
 	about_dialog_get_translator_credits :: proc(self: ^AboutDialog) -> cstring ---
 	// Gets the version for @self.
-	@(link_name="adw_about_dialog_get_version")
+	@(link_name = "adw_about_dialog_get_version")
 	about_dialog_get_version :: proc(self: ^AboutDialog) -> cstring ---
 	// Gets the application website URL for @self.
-	@(link_name="adw_about_dialog_get_website")
+	@(link_name = "adw_about_dialog_get_website")
 	about_dialog_get_website :: proc(self: ^AboutDialog) -> cstring ---
 	// Sets the name of the application icon for @self.
 	//
 	// The icon is displayed at the top of the main page.
-	@(link_name="adw_about_dialog_set_application_icon")
+	@(link_name = "adw_about_dialog_set_application_icon")
 	about_dialog_set_application_icon :: proc(self: ^AboutDialog, application_icon: cstring) ---
 	// Sets the application name for @self.
 	//
 	// The name is displayed at the top of the main page.
-	@(link_name="adw_about_dialog_set_application_name")
+	@(link_name = "adw_about_dialog_set_application_name")
 	about_dialog_set_application_name :: proc(self: ^AboutDialog, application_name: cstring) ---
 	// Sets the list of artists of the application.
 	//
@@ -6042,7 +6042,7 @@ foreign lib {
 	// * [property@AboutDialog:translator-credits]
 	// * [method@AboutDialog.add_credit_section]
 	// * [method@AboutDialog.add_acknowledgement_section]
-	@(link_name="adw_about_dialog_set_artists")
+	@(link_name = "adw_about_dialog_set_artists")
 	about_dialog_set_artists :: proc(self: ^AboutDialog, artists: [^]cstring) ---
 	// Sets the comments about the application.
 	//
@@ -6050,7 +6050,7 @@ foreign lib {
 	//
 	// Unlike [property@Gtk.AboutDialog:comments], this string can be long and
 	// detailed. It can also contain links and Pango markup.
-	@(link_name="adw_about_dialog_set_comments")
+	@(link_name = "adw_about_dialog_set_comments")
 	about_dialog_set_comments :: proc(self: ^AboutDialog, comments: cstring) ---
 	// Sets the copyright information for @self.
 	//
@@ -6062,7 +6062,7 @@ foreign lib {
 	//
 	// [method@AboutDialog.add_legal_section] can be used to add copyright
 	// information for the application dependencies or other components.
-	@(link_name="adw_about_dialog_set_copyright")
+	@(link_name = "adw_about_dialog_set_copyright")
 	about_dialog_set_copyright :: proc(self: ^AboutDialog, copyright: cstring) ---
 	// Sets the debug information for @self.
 	//
@@ -6075,7 +6075,7 @@ foreign lib {
 	// the suggested filename.
 	//
 	// Debug information cannot contain markup or links.
-	@(link_name="adw_about_dialog_set_debug_info")
+	@(link_name = "adw_about_dialog_set_debug_info")
 	about_dialog_set_debug_info :: proc(self: ^AboutDialog, debug_info: cstring) ---
 	// Sets the debug information filename for @self.
 	//
@@ -6083,7 +6083,7 @@ foreign lib {
 	// file.
 	//
 	// See [property@AboutDialog:debug-info].
-	@(link_name="adw_about_dialog_set_debug_info_filename")
+	@(link_name = "adw_about_dialog_set_debug_info_filename")
 	about_dialog_set_debug_info_filename :: proc(self: ^AboutDialog, filename: cstring) ---
 	// Sets the list of designers of the application.
 	//
@@ -6100,7 +6100,7 @@ foreign lib {
 	// * [property@AboutDialog:translator-credits]
 	// * [method@AboutDialog.add_credit_section]
 	// * [method@AboutDialog.add_acknowledgement_section]
-	@(link_name="adw_about_dialog_set_designers")
+	@(link_name = "adw_about_dialog_set_designers")
 	about_dialog_set_designers :: proc(self: ^AboutDialog, designers: [^]cstring) ---
 	// Sets the developer name for @self.
 	//
@@ -6110,7 +6110,7 @@ foreign lib {
 	// set to values like "AppName team", "AppName developers" or
 	// "The AppName project", and the individual contributors can be listed on the
 	// Credits page, with [property@AboutDialog:developers] and related properties.
-	@(link_name="adw_about_dialog_set_developer_name")
+	@(link_name = "adw_about_dialog_set_developer_name")
 	about_dialog_set_developer_name :: proc(self: ^AboutDialog, developer_name: cstring) ---
 	// Sets the list of developers of the application.
 	//
@@ -6127,7 +6127,7 @@ foreign lib {
 	// * [property@AboutDialog:translator-credits]
 	// * [method@AboutDialog.add_credit_section]
 	// * [method@AboutDialog.add_acknowledgement_section]
-	@(link_name="adw_about_dialog_set_developers")
+	@(link_name = "adw_about_dialog_set_developers")
 	about_dialog_set_developers :: proc(self: ^AboutDialog, developers: [^]cstring) ---
 	// Sets the list of documenters of the application.
 	//
@@ -6144,12 +6144,12 @@ foreign lib {
 	// * [property@AboutDialog:translator-credits]
 	// * [method@AboutDialog.add_credit_section]
 	// * [method@AboutDialog.add_acknowledgement_section]
-	@(link_name="adw_about_dialog_set_documenters")
+	@(link_name = "adw_about_dialog_set_documenters")
 	about_dialog_set_documenters :: proc(self: ^AboutDialog, documenters: [^]cstring) ---
 	// Sets the issue tracker URL for @self.
 	//
 	// The issue tracker link is displayed on the main page.
-	@(link_name="adw_about_dialog_set_issue_url")
+	@(link_name = "adw_about_dialog_set_issue_url")
 	about_dialog_set_issue_url :: proc(self: ^AboutDialog, issue_url: cstring) ---
 	// Sets the license for @self.
 	//
@@ -6166,7 +6166,7 @@ foreign lib {
 	//
 	// [method@AboutDialog.add_legal_section] can be used to add license information
 	// for the application dependencies or other components.
-	@(link_name="adw_about_dialog_set_license")
+	@(link_name = "adw_about_dialog_set_license")
 	about_dialog_set_license :: proc(self: ^AboutDialog, license: cstring) ---
 	// Sets the license for @self from a list of known licenses.
 	//
@@ -6185,7 +6185,7 @@ foreign lib {
 	//
 	// [method@AboutDialog.add_legal_section] can be used to add license information
 	// for the application dependencies or other components.
-	@(link_name="adw_about_dialog_set_license_type")
+	@(link_name = "adw_about_dialog_set_license_type")
 	about_dialog_set_license_type :: proc(self: ^AboutDialog, license_type: gtk.License) ---
 	// Sets the release notes for @self.
 	//
@@ -6211,7 +6211,7 @@ foreign lib {
 	// `AdwAboutDialog` displays the version above the release notes. If set, the
 	// [property@AboutDialog:release-notes-version] of the property will be used
 	// as the version; otherwise, [property@AboutDialog:version] is used.
-	@(link_name="adw_about_dialog_set_release_notes")
+	@(link_name = "adw_about_dialog_set_release_notes")
 	about_dialog_set_release_notes :: proc(self: ^AboutDialog, release_notes: cstring) ---
 	// Sets the version described by the application's release notes.
 	//
@@ -6225,12 +6225,12 @@ foreign lib {
 	// accordingly.
 	//
 	// See [property@AboutDialog:release-notes].
-	@(link_name="adw_about_dialog_set_release_notes_version")
+	@(link_name = "adw_about_dialog_set_release_notes_version")
 	about_dialog_set_release_notes_version :: proc(self: ^AboutDialog, version: cstring) ---
 	// Sets the URL of the support page for @self.
 	//
 	// The support page link is displayed on the main page.
-	@(link_name="adw_about_dialog_set_support_url")
+	@(link_name = "adw_about_dialog_set_support_url")
 	about_dialog_set_support_url :: proc(self: ^AboutDialog, support_url: cstring) ---
 	// Sets the translator credits string.
 	//
@@ -6251,7 +6251,7 @@ foreign lib {
 	// * [property@AboutDialog:documenters]
 	// * [method@AboutDialog.add_credit_section]
 	// * [method@AboutDialog.add_acknowledgement_section]
-	@(link_name="adw_about_dialog_set_translator_credits")
+	@(link_name = "adw_about_dialog_set_translator_credits")
 	about_dialog_set_translator_credits :: proc(self: ^AboutDialog, translator_credits: cstring) ---
 	// Sets the version for @self.
 	//
@@ -6259,7 +6259,7 @@ foreign lib {
 	//
 	// If [property@AboutDialog:release-notes-version] is not set, the version will
 	// also be displayed above the release notes on the What's New page.
-	@(link_name="adw_about_dialog_set_version")
+	@(link_name = "adw_about_dialog_set_version")
 	about_dialog_set_version :: proc(self: ^AboutDialog, version: cstring) ---
 	// Sets the application website URL for @self.
 	//
@@ -6267,12 +6267,12 @@ foreign lib {
 	// if the Details page doesn't have any other content.
 	//
 	// Applications can add other links below, see [method@AboutDialog.add_link].
-	@(link_name="adw_about_dialog_set_website")
+	@(link_name = "adw_about_dialog_set_website")
 	about_dialog_set_website :: proc(self: ^AboutDialog, website: cstring) ---
-	@(link_name="adw_about_window_get_type")
+	@(link_name = "adw_about_window_get_type")
 	about_window_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwAboutWindow`.
-	@(link_name="adw_about_window_new")
+	@(link_name = "adw_about_window_new")
 	about_window_new :: proc() -> ^gtk.Widget ---
 	// Creates a new `AdwAboutWindow` using AppStream metadata.
 	//
@@ -6295,7 +6295,7 @@ foreign lib {
 	// [property@AboutWindow:release-notes-version] is set to match it, while
 	// [property@AboutWindow:release-notes] is set from the AppStream release
 	// description for that version.
-	@(link_name="adw_about_window_new_from_appdata")
+	@(link_name = "adw_about_window_new_from_appdata")
 	about_window_new_from_appdata :: proc(resource_path: cstring, release_notes_version: cstring) -> ^gtk.Widget ---
 	// Adds a section to the Acknowledgements page.
 	//
@@ -6314,7 +6314,7 @@ foreign lib {
 	// * [property@AboutWindow:documenters]
 	// * [property@AboutWindow:translator-credits]
 	// * [method@AboutWindow.add_credit_section]
-	@(link_name="adw_about_window_add_acknowledgement_section")
+	@(link_name = "adw_about_window_add_acknowledgement_section")
 	about_window_add_acknowledgement_section :: proc(self: ^AboutWindow, name: cstring, people: [^]cstring) ---
 	// Adds an extra section to the Credits page.
 	//
@@ -6331,7 +6331,7 @@ foreign lib {
 	// * [property@AboutWindow:documenters]
 	// * [property@AboutWindow:translator-credits]
 	// * [method@AboutWindow.add_acknowledgement_section]
-	@(link_name="adw_about_window_add_credit_section")
+	@(link_name = "adw_about_window_add_credit_section")
 	about_window_add_credit_section :: proc(self: ^AboutWindow, name: cstring, people: [^]cstring) ---
 	// Adds an extra section to the Legal page.
 	//
@@ -6373,7 +6373,7 @@ foreign lib {
 	//                                     GTK_LICENSE_CUSTOM,
 	//                                     "Something completely custom here.");
 	// ```
-	@(link_name="adw_about_window_add_legal_section")
+	@(link_name = "adw_about_window_add_legal_section")
 	about_window_add_legal_section :: proc(self: ^AboutWindow, title: cstring, copyright: cstring, license_type: gtk.License, license: cstring) ---
 	// Adds an extra link to the Details page.
 	//
@@ -6382,81 +6382,81 @@ foreign lib {
 	// Underlines in @title will be interpreted as indicating a mnemonic.
 	//
 	// See [property@AboutWindow:website].
-	@(link_name="adw_about_window_add_link")
+	@(link_name = "adw_about_window_add_link")
 	about_window_add_link :: proc(self: ^AboutWindow, title: cstring, url: cstring) ---
 	// Gets the name of the application icon for @self.
-	@(link_name="adw_about_window_get_application_icon")
+	@(link_name = "adw_about_window_get_application_icon")
 	about_window_get_application_icon :: proc(self: ^AboutWindow) -> cstring ---
 	// Gets the application name for @self.
-	@(link_name="adw_about_window_get_application_name")
+	@(link_name = "adw_about_window_get_application_name")
 	about_window_get_application_name :: proc(self: ^AboutWindow) -> cstring ---
 	// Gets the list of artists of the application.
 	// return transfer: none, nullable: true
-	@(link_name="adw_about_window_get_artists")
+	@(link_name = "adw_about_window_get_artists")
 	about_window_get_artists :: proc(self: ^AboutWindow) -> [^]cstring ---
 	// Gets the comments about the application.
-	@(link_name="adw_about_window_get_comments")
+	@(link_name = "adw_about_window_get_comments")
 	about_window_get_comments :: proc(self: ^AboutWindow) -> cstring ---
 	// Gets the copyright information for @self.
-	@(link_name="adw_about_window_get_copyright")
+	@(link_name = "adw_about_window_get_copyright")
 	about_window_get_copyright :: proc(self: ^AboutWindow) -> cstring ---
 	// Gets the debug information for @self.
-	@(link_name="adw_about_window_get_debug_info")
+	@(link_name = "adw_about_window_get_debug_info")
 	about_window_get_debug_info :: proc(self: ^AboutWindow) -> cstring ---
 	// Gets the debug information filename for @self.
-	@(link_name="adw_about_window_get_debug_info_filename")
+	@(link_name = "adw_about_window_get_debug_info_filename")
 	about_window_get_debug_info_filename :: proc(self: ^AboutWindow) -> cstring ---
 	// Gets the list of designers of the application.
 	// return transfer: none, nullable: true
-	@(link_name="adw_about_window_get_designers")
+	@(link_name = "adw_about_window_get_designers")
 	about_window_get_designers :: proc(self: ^AboutWindow) -> [^]cstring ---
 	// Gets the developer name for @self.
-	@(link_name="adw_about_window_get_developer_name")
+	@(link_name = "adw_about_window_get_developer_name")
 	about_window_get_developer_name :: proc(self: ^AboutWindow) -> cstring ---
 	// Gets the list of developers of the application.
 	// return transfer: none, nullable: true
-	@(link_name="adw_about_window_get_developers")
+	@(link_name = "adw_about_window_get_developers")
 	about_window_get_developers :: proc(self: ^AboutWindow) -> [^]cstring ---
 	// Gets the list of documenters of the application.
 	// return transfer: none, nullable: true
-	@(link_name="adw_about_window_get_documenters")
+	@(link_name = "adw_about_window_get_documenters")
 	about_window_get_documenters :: proc(self: ^AboutWindow) -> [^]cstring ---
 	// Gets the issue tracker URL for @self.
-	@(link_name="adw_about_window_get_issue_url")
+	@(link_name = "adw_about_window_get_issue_url")
 	about_window_get_issue_url :: proc(self: ^AboutWindow) -> cstring ---
 	// Gets the license for @self.
-	@(link_name="adw_about_window_get_license")
+	@(link_name = "adw_about_window_get_license")
 	about_window_get_license :: proc(self: ^AboutWindow) -> cstring ---
 	// Gets the license type for @self.
-	@(link_name="adw_about_window_get_license_type")
+	@(link_name = "adw_about_window_get_license_type")
 	about_window_get_license_type :: proc(self: ^AboutWindow) -> gtk.License ---
 	// Gets the release notes for @self.
-	@(link_name="adw_about_window_get_release_notes")
+	@(link_name = "adw_about_window_get_release_notes")
 	about_window_get_release_notes :: proc(self: ^AboutWindow) -> cstring ---
 	// Gets the version described by the application's release notes.
-	@(link_name="adw_about_window_get_release_notes_version")
+	@(link_name = "adw_about_window_get_release_notes_version")
 	about_window_get_release_notes_version :: proc(self: ^AboutWindow) -> cstring ---
 	// Gets the URL of the support page for @self.
-	@(link_name="adw_about_window_get_support_url")
+	@(link_name = "adw_about_window_get_support_url")
 	about_window_get_support_url :: proc(self: ^AboutWindow) -> cstring ---
 	// Gets the translator credits string.
-	@(link_name="adw_about_window_get_translator_credits")
+	@(link_name = "adw_about_window_get_translator_credits")
 	about_window_get_translator_credits :: proc(self: ^AboutWindow) -> cstring ---
 	// Gets the version for @self.
-	@(link_name="adw_about_window_get_version")
+	@(link_name = "adw_about_window_get_version")
 	about_window_get_version :: proc(self: ^AboutWindow) -> cstring ---
 	// Gets the application website URL for @self.
-	@(link_name="adw_about_window_get_website")
+	@(link_name = "adw_about_window_get_website")
 	about_window_get_website :: proc(self: ^AboutWindow) -> cstring ---
 	// Sets the name of the application icon for @self.
 	//
 	// The icon is displayed at the top of the main page.
-	@(link_name="adw_about_window_set_application_icon")
+	@(link_name = "adw_about_window_set_application_icon")
 	about_window_set_application_icon :: proc(self: ^AboutWindow, application_icon: cstring) ---
 	// Sets the application name for @self.
 	//
 	// The name is displayed at the top of the main page.
-	@(link_name="adw_about_window_set_application_name")
+	@(link_name = "adw_about_window_set_application_name")
 	about_window_set_application_name :: proc(self: ^AboutWindow, application_name: cstring) ---
 	// Sets the list of artists of the application.
 	//
@@ -6473,7 +6473,7 @@ foreign lib {
 	// * [property@AboutWindow:translator-credits]
 	// * [method@AboutWindow.add_credit_section]
 	// * [method@AboutWindow.add_acknowledgement_section]
-	@(link_name="adw_about_window_set_artists")
+	@(link_name = "adw_about_window_set_artists")
 	about_window_set_artists :: proc(self: ^AboutWindow, artists: [^]cstring) ---
 	// Sets the comments about the application.
 	//
@@ -6481,7 +6481,7 @@ foreign lib {
 	//
 	// Unlike [property@Gtk.AboutDialog:comments], this string can be long and
 	// detailed. It can also contain links and Pango markup.
-	@(link_name="adw_about_window_set_comments")
+	@(link_name = "adw_about_window_set_comments")
 	about_window_set_comments :: proc(self: ^AboutWindow, comments: cstring) ---
 	// Sets the copyright information for @self.
 	//
@@ -6493,7 +6493,7 @@ foreign lib {
 	//
 	// [method@AboutWindow.add_legal_section] can be used to add copyright
 	// information for the application dependencies or other components.
-	@(link_name="adw_about_window_set_copyright")
+	@(link_name = "adw_about_window_set_copyright")
 	about_window_set_copyright :: proc(self: ^AboutWindow, copyright: cstring) ---
 	// Sets the debug information for @self.
 	//
@@ -6506,7 +6506,7 @@ foreign lib {
 	// the suggested filename.
 	//
 	// Debug information cannot contain markup or links.
-	@(link_name="adw_about_window_set_debug_info")
+	@(link_name = "adw_about_window_set_debug_info")
 	about_window_set_debug_info :: proc(self: ^AboutWindow, debug_info: cstring) ---
 	// Sets the debug information filename for @self.
 	//
@@ -6514,7 +6514,7 @@ foreign lib {
 	// file.
 	//
 	// See [property@AboutWindow:debug-info].
-	@(link_name="adw_about_window_set_debug_info_filename")
+	@(link_name = "adw_about_window_set_debug_info_filename")
 	about_window_set_debug_info_filename :: proc(self: ^AboutWindow, filename: cstring) ---
 	// Sets the list of designers of the application.
 	//
@@ -6531,7 +6531,7 @@ foreign lib {
 	// * [property@AboutWindow:translator-credits]
 	// * [method@AboutWindow.add_credit_section]
 	// * [method@AboutWindow.add_acknowledgement_section]
-	@(link_name="adw_about_window_set_designers")
+	@(link_name = "adw_about_window_set_designers")
 	about_window_set_designers :: proc(self: ^AboutWindow, designers: [^]cstring) ---
 	// Sets the developer name for @self.
 	//
@@ -6541,7 +6541,7 @@ foreign lib {
 	// set to values like "AppName team", "AppName developers" or
 	// "The AppName project", and the individual contributors can be listed on the
 	// Credits page, with [property@AboutWindow:developers] and related properties.
-	@(link_name="adw_about_window_set_developer_name")
+	@(link_name = "adw_about_window_set_developer_name")
 	about_window_set_developer_name :: proc(self: ^AboutWindow, developer_name: cstring) ---
 	// Sets the list of developers of the application.
 	//
@@ -6558,7 +6558,7 @@ foreign lib {
 	// * [property@AboutWindow:translator-credits]
 	// * [method@AboutWindow.add_credit_section]
 	// * [method@AboutWindow.add_acknowledgement_section]
-	@(link_name="adw_about_window_set_developers")
+	@(link_name = "adw_about_window_set_developers")
 	about_window_set_developers :: proc(self: ^AboutWindow, developers: [^]cstring) ---
 	// Sets the list of documenters of the application.
 	//
@@ -6575,12 +6575,12 @@ foreign lib {
 	// * [property@AboutWindow:translator-credits]
 	// * [method@AboutWindow.add_credit_section]
 	// * [method@AboutWindow.add_acknowledgement_section]
-	@(link_name="adw_about_window_set_documenters")
+	@(link_name = "adw_about_window_set_documenters")
 	about_window_set_documenters :: proc(self: ^AboutWindow, documenters: [^]cstring) ---
 	// Sets the issue tracker URL for @self.
 	//
 	// The issue tracker link is displayed on the main page.
-	@(link_name="adw_about_window_set_issue_url")
+	@(link_name = "adw_about_window_set_issue_url")
 	about_window_set_issue_url :: proc(self: ^AboutWindow, issue_url: cstring) ---
 	// Sets the license for @self.
 	//
@@ -6597,7 +6597,7 @@ foreign lib {
 	//
 	// [method@AboutWindow.add_legal_section] can be used to add license information
 	// for the application dependencies or other components.
-	@(link_name="adw_about_window_set_license")
+	@(link_name = "adw_about_window_set_license")
 	about_window_set_license :: proc(self: ^AboutWindow, license: cstring) ---
 	// Sets the license for @self from a list of known licenses.
 	//
@@ -6615,7 +6615,7 @@ foreign lib {
 	//
 	// [method@AboutWindow.add_legal_section] can be used to add license information
 	// for the application dependencies or other components.
-	@(link_name="adw_about_window_set_license_type")
+	@(link_name = "adw_about_window_set_license_type")
 	about_window_set_license_type :: proc(self: ^AboutWindow, license_type: gtk.License) ---
 	// Sets the release notes for @self.
 	//
@@ -6641,7 +6641,7 @@ foreign lib {
 	// `AdwAboutWindow` displays the version above the release notes. If set, the
 	// [property@AboutWindow:release-notes-version] of the property will be used
 	// as the version; otherwise, [property@AboutWindow:version] is used.
-	@(link_name="adw_about_window_set_release_notes")
+	@(link_name = "adw_about_window_set_release_notes")
 	about_window_set_release_notes :: proc(self: ^AboutWindow, release_notes: cstring) ---
 	// Sets the version described by the application's release notes.
 	//
@@ -6655,12 +6655,12 @@ foreign lib {
 	// accordingly.
 	//
 	// See [property@AboutWindow:release-notes].
-	@(link_name="adw_about_window_set_release_notes_version")
+	@(link_name = "adw_about_window_set_release_notes_version")
 	about_window_set_release_notes_version :: proc(self: ^AboutWindow, version: cstring) ---
 	// Sets the URL of the support page for @self.
 	//
 	// The support page link is displayed on the main page.
-	@(link_name="adw_about_window_set_support_url")
+	@(link_name = "adw_about_window_set_support_url")
 	about_window_set_support_url :: proc(self: ^AboutWindow, support_url: cstring) ---
 	// Sets the translator credits string.
 	//
@@ -6681,7 +6681,7 @@ foreign lib {
 	// * [property@AboutWindow:documenters]
 	// * [method@AboutWindow.add_credit_section]
 	// * [method@AboutWindow.add_acknowledgement_section]
-	@(link_name="adw_about_window_set_translator_credits")
+	@(link_name = "adw_about_window_set_translator_credits")
 	about_window_set_translator_credits :: proc(self: ^AboutWindow, translator_credits: cstring) ---
 	// Sets the version for @self.
 	//
@@ -6689,7 +6689,7 @@ foreign lib {
 	//
 	// If [property@AboutWindow:release-notes-version] is not set, the version will
 	// also be displayed above the release notes on the What's New page.
-	@(link_name="adw_about_window_set_version")
+	@(link_name = "adw_about_window_set_version")
 	about_window_set_version :: proc(self: ^AboutWindow, version: cstring) ---
 	// Sets the application website URL for @self.
 	//
@@ -6697,47 +6697,47 @@ foreign lib {
 	// if the Details page doesn't have any other content.
 	//
 	// Applications can add other links below, see [method@AboutWindow.add_link].
-	@(link_name="adw_about_window_set_website")
+	@(link_name = "adw_about_window_set_website")
 	about_window_set_website :: proc(self: ^AboutWindow, website: cstring) ---
-	@(link_name="adw_action_row_get_type")
+	@(link_name = "adw_action_row_get_type")
 	action_row_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwActionRow`.
-	@(link_name="adw_action_row_new")
+	@(link_name = "adw_action_row_new")
 	action_row_new :: proc() -> ^gtk.Widget ---
 	// Activates @self.
-	@(link_name="adw_action_row_activate")
+	@(link_name = "adw_action_row_activate")
 	action_row_activate :: proc(self: ^ActionRow) ---
 	// Adds a prefix widget to @self.
-	@(link_name="adw_action_row_add_prefix")
+	@(link_name = "adw_action_row_add_prefix")
 	action_row_add_prefix :: proc(self: ^ActionRow, widget: ^gtk.Widget) ---
 	// Adds a suffix widget to @self.
-	@(link_name="adw_action_row_add_suffix")
+	@(link_name = "adw_action_row_add_suffix")
 	action_row_add_suffix :: proc(self: ^ActionRow, widget: ^gtk.Widget) ---
 	// Gets the widget activated when @self is activated.
 	// return transfer: none, nullable: true
-	@(link_name="adw_action_row_get_activatable_widget")
+	@(link_name = "adw_action_row_get_activatable_widget")
 	action_row_get_activatable_widget :: proc(self: ^ActionRow) -> ^gtk.Widget ---
 	// Gets the icon name for @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_action_row_get_icon_name")
+	@(link_name = "adw_action_row_get_icon_name")
 	action_row_get_icon_name :: proc(self: ^ActionRow) -> cstring ---
 	// Gets the subtitle for @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_action_row_get_subtitle")
+	@(link_name = "adw_action_row_get_subtitle")
 	action_row_get_subtitle :: proc(self: ^ActionRow) -> cstring ---
 	// Gets the number of lines at the end of which the subtitle label will be
 	// ellipsized.
-	@(link_name="adw_action_row_get_subtitle_lines")
+	@(link_name = "adw_action_row_get_subtitle_lines")
 	action_row_get_subtitle_lines :: proc(self: ^ActionRow) -> c.int ---
 	// Gets whether the user can copy the subtitle from the label
-	@(link_name="adw_action_row_get_subtitle_selectable")
+	@(link_name = "adw_action_row_get_subtitle_selectable")
 	action_row_get_subtitle_selectable :: proc(self: ^ActionRow) -> b32 ---
 	// Gets the number of lines at the end of which the title label will be
 	// ellipsized.
-	@(link_name="adw_action_row_get_title_lines")
+	@(link_name = "adw_action_row_get_title_lines")
 	action_row_get_title_lines :: proc(self: ^ActionRow) -> c.int ---
 	// Removes a child from @self.
-	@(link_name="adw_action_row_remove")
+	@(link_name = "adw_action_row_remove")
 	action_row_remove :: proc(self: ^ActionRow, widget: ^gtk.Widget) ---
 	// Sets the widget to activate when @self is activated.
 	//
@@ -6747,35 +6747,35 @@ foreign lib {
 	//
 	// The target widget will be activated by emitting the
 	// [signal@Gtk.Widget::mnemonic-activate] signal on it.
-	@(link_name="adw_action_row_set_activatable_widget")
+	@(link_name = "adw_action_row_set_activatable_widget")
 	action_row_set_activatable_widget :: proc(self: ^ActionRow, widget: ^gtk.Widget) ---
 	// Sets the icon name for @self.
-	@(link_name="adw_action_row_set_icon_name")
+	@(link_name = "adw_action_row_set_icon_name")
 	action_row_set_icon_name :: proc(self: ^ActionRow, icon_name: cstring) ---
 	// Sets the subtitle for @self.
 	//
 	// The subtitle is interpreted as Pango markup unless
 	// [property@PreferencesRow:use-markup] is set to `FALSE`.
-	@(link_name="adw_action_row_set_subtitle")
+	@(link_name = "adw_action_row_set_subtitle")
 	action_row_set_subtitle :: proc(self: ^ActionRow, subtitle: cstring) ---
 	// Sets the number of lines at the end of which the subtitle label will be
 	// ellipsized.
 	//
 	// If the value is 0, the number of lines won't be limited.
-	@(link_name="adw_action_row_set_subtitle_lines")
+	@(link_name = "adw_action_row_set_subtitle_lines")
 	action_row_set_subtitle_lines :: proc(self: ^ActionRow, subtitle_lines: c.int) ---
 	// Sets whether the user can copy the subtitle from the label
 	//
 	// See also [property@Gtk.Label:selectable].
-	@(link_name="adw_action_row_set_subtitle_selectable")
+	@(link_name = "adw_action_row_set_subtitle_selectable")
 	action_row_set_subtitle_selectable :: proc(self: ^ActionRow, subtitle_selectable: b32) ---
 	// Sets the number of lines at the end of which the title label will be
 	// ellipsized.
 	//
 	// If the value is 0, the number of lines won't be limited.
-	@(link_name="adw_action_row_set_title_lines")
+	@(link_name = "adw_action_row_set_title_lines")
 	action_row_set_title_lines :: proc(self: ^ActionRow, title_lines: c.int) ---
-	@(link_name="adw_alert_dialog_get_type")
+	@(link_name = "adw_alert_dialog_get_type")
 	alert_dialog_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwAlertDialog`.
 	//
@@ -6791,7 +6791,7 @@ foreign lib {
 	//                               _("A file named “%s” already exists.  Do you want to replace it?"),
 	//                               filename);
 	// ```
-	@(link_name="adw_alert_dialog_new")
+	@(link_name = "adw_alert_dialog_new")
 	alert_dialog_new :: proc(heading: cstring, body: cstring) -> ^Dialog ---
 	// Adds a response with @id and @label to @self.
 	//
@@ -6809,72 +6809,72 @@ foreign lib {
 	// [method@AlertDialog.set_response_enabled] and
 	// [method@AlertDialog.set_response_appearance] can be used to customize the
 	// responses further.
-	@(link_name="adw_alert_dialog_add_response")
+	@(link_name = "adw_alert_dialog_add_response")
 	alert_dialog_add_response :: proc(self: ^AlertDialog, id: cstring, label: cstring) ---
 	// This function shows @self to the user.
 	//
 	// If the window is an [class@Window] or [class@ApplicationWindow], the dialog
 	// will be shown within it. Otherwise, it will be a separate window.
-	@(link_name="adw_alert_dialog_choose")
+	@(link_name = "adw_alert_dialog_choose")
 	alert_dialog_choose :: proc(self: ^AlertDialog, parent: ^gtk.Widget, cancellable: ^gio.Cancellable, callback: gio.AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes the [method@AlertDialog.choose] call and returns the response ID.
-	@(link_name="adw_alert_dialog_choose_finish")
+	@(link_name = "adw_alert_dialog_choose_finish")
 	alert_dialog_choose_finish :: proc(self: ^AlertDialog, result: ^gio.AsyncResult) -> cstring ---
 	// Gets the body text of @self.
-	@(link_name="adw_alert_dialog_get_body")
+	@(link_name = "adw_alert_dialog_get_body")
 	alert_dialog_get_body :: proc(self: ^AlertDialog) -> cstring ---
 	// Gets whether the body text of @self includes Pango markup.
-	@(link_name="adw_alert_dialog_get_body_use_markup")
+	@(link_name = "adw_alert_dialog_get_body_use_markup")
 	alert_dialog_get_body_use_markup :: proc(self: ^AlertDialog) -> b32 ---
 	// Gets the ID of the close response of @self.
-	@(link_name="adw_alert_dialog_get_close_response")
+	@(link_name = "adw_alert_dialog_get_close_response")
 	alert_dialog_get_close_response :: proc(self: ^AlertDialog) -> cstring ---
 	// Gets the ID of the default response of @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_alert_dialog_get_default_response")
+	@(link_name = "adw_alert_dialog_get_default_response")
 	alert_dialog_get_default_response :: proc(self: ^AlertDialog) -> cstring ---
 	// Gets the child widget of @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_alert_dialog_get_extra_child")
+	@(link_name = "adw_alert_dialog_get_extra_child")
 	alert_dialog_get_extra_child :: proc(self: ^AlertDialog) -> ^gtk.Widget ---
 	// Gets the heading of @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_alert_dialog_get_heading")
+	@(link_name = "adw_alert_dialog_get_heading")
 	alert_dialog_get_heading :: proc(self: ^AlertDialog) -> cstring ---
 	// Gets whether the heading of @self includes Pango markup.
-	@(link_name="adw_alert_dialog_get_heading_use_markup")
+	@(link_name = "adw_alert_dialog_get_heading_use_markup")
 	alert_dialog_get_heading_use_markup :: proc(self: ^AlertDialog) -> b32 ---
 	// Gets whether @self prefers horizontal button layout.
-	@(link_name="adw_alert_dialog_get_prefer_wide_layout")
+	@(link_name = "adw_alert_dialog_get_prefer_wide_layout")
 	alert_dialog_get_prefer_wide_layout :: proc(self: ^AlertDialog) -> b32 ---
 	// Gets the appearance of @response.
 	//
 	// See [method@AlertDialog.set_response_appearance].
-	@(link_name="adw_alert_dialog_get_response_appearance")
+	@(link_name = "adw_alert_dialog_get_response_appearance")
 	alert_dialog_get_response_appearance :: proc(self: ^AlertDialog, response: cstring) -> ResponseAppearance ---
 	// Gets whether @response is enabled.
 	//
 	// See [method@AlertDialog.set_response_enabled].
-	@(link_name="adw_alert_dialog_get_response_enabled")
+	@(link_name = "adw_alert_dialog_get_response_enabled")
 	alert_dialog_get_response_enabled :: proc(self: ^AlertDialog, response: cstring) -> b32 ---
 	// Gets the label of @response.
 	//
 	// See [method@AlertDialog.set_response_label].
-	@(link_name="adw_alert_dialog_get_response_label")
+	@(link_name = "adw_alert_dialog_get_response_label")
 	alert_dialog_get_response_label :: proc(self: ^AlertDialog, response: cstring) -> cstring ---
 	// Gets whether @self has a response with the ID @response.
-	@(link_name="adw_alert_dialog_has_response")
+	@(link_name = "adw_alert_dialog_has_response")
 	alert_dialog_has_response :: proc(self: ^AlertDialog, response: cstring) -> b32 ---
 	// Removes a response from @self.
-	@(link_name="adw_alert_dialog_remove_response")
+	@(link_name = "adw_alert_dialog_remove_response")
 	alert_dialog_remove_response :: proc(self: ^AlertDialog, id: cstring) ---
 	// Sets the body text of @self.
-	@(link_name="adw_alert_dialog_set_body")
+	@(link_name = "adw_alert_dialog_set_body")
 	alert_dialog_set_body :: proc(self: ^AlertDialog, body: cstring) ---
 	// Sets whether the body text of @self includes Pango markup.
 	//
 	// See [func@Pango.parse_markup].
-	@(link_name="adw_alert_dialog_set_body_use_markup")
+	@(link_name = "adw_alert_dialog_set_body_use_markup")
 	alert_dialog_set_body_use_markup :: proc(self: ^AlertDialog, use_markup: b32) ---
 	// Sets the ID of the close response of @self.
 	//
@@ -6884,7 +6884,7 @@ foreign lib {
 	// It doesn't have to correspond to any of the responses in the dialog.
 	//
 	// The default close response is `close`.
-	@(link_name="adw_alert_dialog_set_close_response")
+	@(link_name = "adw_alert_dialog_set_close_response")
 	alert_dialog_set_close_response :: proc(self: ^AlertDialog, response: cstring) ---
 	// Sets the ID of the default response of @self.
 	//
@@ -6895,20 +6895,20 @@ foreign lib {
 	// will be focused by default.
 	//
 	// See [property@Dialog:default-widget].
-	@(link_name="adw_alert_dialog_set_default_response")
+	@(link_name = "adw_alert_dialog_set_default_response")
 	alert_dialog_set_default_response :: proc(self: ^AlertDialog, response: cstring) ---
 	// Sets the child widget of @self.
 	//
 	// The child widget is displayed below the heading and body.
-	@(link_name="adw_alert_dialog_set_extra_child")
+	@(link_name = "adw_alert_dialog_set_extra_child")
 	alert_dialog_set_extra_child :: proc(self: ^AlertDialog, child: ^gtk.Widget) ---
 	// Sets the heading of @self.
-	@(link_name="adw_alert_dialog_set_heading")
+	@(link_name = "adw_alert_dialog_set_heading")
 	alert_dialog_set_heading :: proc(self: ^AlertDialog, heading: cstring) ---
 	// Sets whether the heading of @self includes Pango markup.
 	//
 	// See [func@Pango.parse_markup].
-	@(link_name="adw_alert_dialog_set_heading_use_markup")
+	@(link_name = "adw_alert_dialog_set_heading_use_markup")
 	alert_dialog_set_heading_use_markup :: proc(self: ^AlertDialog, use_markup: b32) ---
 	// Whether to prefer horizontal button layout.
 	//
@@ -6925,7 +6925,7 @@ foreign lib {
 	//
 	// Does nothing with just one button, or when the buttons are already
 	// horizontal.
-	@(link_name="adw_alert_dialog_set_prefer_wide_layout")
+	@(link_name = "adw_alert_dialog_set_prefer_wide_layout")
 	alert_dialog_set_prefer_wide_layout :: proc(self: ^AlertDialog, prefer_wide_layout: b32) ---
 	// Sets the appearance for @response.
 	//
@@ -6945,7 +6945,7 @@ foreign lib {
 	// The default appearance is [enum@Adw.ResponseAppearance.default].
 	//
 	// Negative responses like Cancel or Close should use the default appearance.
-	@(link_name="adw_alert_dialog_set_response_appearance")
+	@(link_name = "adw_alert_dialog_set_response_appearance")
 	alert_dialog_set_response_appearance :: proc(self: ^AlertDialog, response: cstring, appearance: ResponseAppearance) ---
 	// Sets whether @response is enabled.
 	//
@@ -6957,30 +6957,30 @@ foreign lib {
 	// it's not enabled.
 	//
 	// Responses are enabled by default.
-	@(link_name="adw_alert_dialog_set_response_enabled")
+	@(link_name = "adw_alert_dialog_set_response_enabled")
 	alert_dialog_set_response_enabled :: proc(self: ^AlertDialog, response: cstring, enabled: b32) ---
 	// Sets the label of @response to @label.
 	//
 	// Labels are displayed on the dialog buttons. An embedded underline in @label
 	// indicates a mnemonic.
-	@(link_name="adw_alert_dialog_set_response_label")
+	@(link_name = "adw_alert_dialog_set_response_label")
 	alert_dialog_set_response_label :: proc(self: ^AlertDialog, response: cstring, label: cstring) ---
-	@(link_name="adw_animation_get_type")
+	@(link_name = "adw_animation_get_type")
 	animation_get_type :: proc() -> c.size_t ---
 	// Gets whether @self should be skipped when animations are globally disabled.
-	@(link_name="adw_animation_get_follow_enable_animations_setting")
+	@(link_name = "adw_animation_get_follow_enable_animations_setting")
 	animation_get_follow_enable_animations_setting :: proc(self: ^Animation) -> b32 ---
 	// Gets the current value of @self.
 	//
 	// The state indicates whether @self is currently playing, paused, finished or
 	// hasn't been started yet.
-	@(link_name="adw_animation_get_state")
+	@(link_name = "adw_animation_get_state")
 	animation_get_state :: proc(self: ^Animation) -> AnimationState ---
 	// Gets the target @self animates.
-	@(link_name="adw_animation_get_target")
+	@(link_name = "adw_animation_get_target")
 	animation_get_target :: proc(self: ^Animation) -> ^AnimationTarget ---
 	// Gets the current value of @self.
-	@(link_name="adw_animation_get_value")
+	@(link_name = "adw_animation_get_value")
 	animation_get_value :: proc(self: ^Animation) -> c.double ---
 	// Gets the widget @self was created for.
 	//
@@ -6990,7 +6990,7 @@ foreign lib {
 	// The widget must be mapped in order for the animation to work. If it's not
 	// mapped, or if it gets unmapped during an ongoing animation, the animation
 	// will be automatically skipped.
-	@(link_name="adw_animation_get_widget")
+	@(link_name = "adw_animation_get_widget")
 	animation_get_widget :: proc(self: ^Animation) -> ^gtk.Widget ---
 	// Pauses a playing animation for @self.
 	//
@@ -6998,7 +6998,7 @@ foreign lib {
 	// [enum@Adw.AnimationState.playing].
 	//
 	// Sets [property@Animation:state] to [enum@Adw.AnimationState.paused].
-	@(link_name="adw_animation_pause")
+	@(link_name = "adw_animation_pause")
 	animation_pause :: proc(self: ^Animation) ---
 	// Starts the animation for @self.
 	//
@@ -7015,12 +7015,12 @@ foreign lib {
 	// example, when using [func@GLib.idle_add] and starting an animation
 	// immediately afterwards, it's entirely possible that the idle callback will
 	// run after the animation has already finished, and not while it's playing.
-	@(link_name="adw_animation_play")
+	@(link_name = "adw_animation_play")
 	animation_play :: proc(self: ^Animation) ---
 	// Resets the animation for @self.
 	//
 	// Sets [property@Animation:state] to [enum@Adw.AnimationState.idle].
-	@(link_name="adw_animation_reset")
+	@(link_name = "adw_animation_reset")
 	animation_reset :: proc(self: ^Animation) ---
 	// Resumes a paused animation for @self.
 	//
@@ -7028,7 +7028,7 @@ foreign lib {
 	// [method@Animation.pause].
 	//
 	// Sets [property@Animation:state] to [enum@Adw.AnimationState.playing].
-	@(link_name="adw_animation_resume")
+	@(link_name = "adw_animation_resume")
 	animation_resume :: proc(self: ^Animation) ---
 	// Sets whether to skip @self when animations are globally disabled.
 	//
@@ -7039,10 +7039,10 @@ foreign lib {
 	// in demo applications. Most other animations should keep it enabled.
 	//
 	// See [property@Gtk.Settings:gtk-enable-animations].
-	@(link_name="adw_animation_set_follow_enable_animations_setting")
+	@(link_name = "adw_animation_set_follow_enable_animations_setting")
 	animation_set_follow_enable_animations_setting :: proc(self: ^Animation, setting: b32) ---
 	// Sets the target @self animates to @target.
-	@(link_name="adw_animation_set_target")
+	@(link_name = "adw_animation_set_target")
 	animation_set_target :: proc(self: ^Animation, target: ^AnimationTarget) ---
 	// Skips the animation for @self.
 	//
@@ -7051,11 +7051,11 @@ foreign lib {
 	// emitted.
 	//
 	// Sets [property@Animation:state] to [enum@Adw.AnimationState.finished].
-	@(link_name="adw_animation_skip")
+	@(link_name = "adw_animation_skip")
 	animation_skip :: proc(self: ^Animation) ---
-	@(link_name="adw_animation_target_get_type")
+	@(link_name = "adw_animation_target_get_type")
 	animation_target_get_type :: proc() -> c.size_t ---
-	@(link_name="adw_application_get_type")
+	@(link_name = "adw_application_get_type")
 	application_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwApplication`.
 	//
@@ -7065,44 +7065,44 @@ foreign lib {
 	// If no application ID is given then some features (most notably application
 	// uniqueness) will be disabled.
 	// return transfer: full, nullable: false
-	@(link_name="adw_application_new")
+	@(link_name = "adw_application_new")
 	application_new :: proc(application_id: cstring, flags: gio.ApplicationFlags) -> ^Application ---
 	// Gets the style manager for @self.
 	//
 	// This is a convenience property allowing to access `AdwStyleManager` through
 	// property bindings or expressions.
-	@(link_name="adw_application_get_style_manager")
+	@(link_name = "adw_application_get_style_manager")
 	application_get_style_manager :: proc(self: ^Application) -> ^StyleManager ---
-	@(link_name="adw_application_window_get_type")
+	@(link_name = "adw_application_window_get_type")
 	application_window_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwApplicationWindow` for @app.
-	@(link_name="adw_application_window_new")
+	@(link_name = "adw_application_window_new")
 	application_window_new :: proc(app: ^gtk.Application) -> ^gtk.Widget ---
 	// Adds @breakpoint to @self.
-	@(link_name="adw_application_window_add_breakpoint")
+	@(link_name = "adw_application_window_add_breakpoint")
 	application_window_add_breakpoint :: proc(self: ^ApplicationWindow, breakpoint: ^Breakpoint) ---
 	// Gets whether adaptive preview for @self is currently open.
-	@(link_name="adw_application_window_get_adaptive_preview")
+	@(link_name = "adw_application_window_get_adaptive_preview")
 	application_window_get_adaptive_preview :: proc(self: ^ApplicationWindow) -> b32 ---
 	// Gets the content widget of @self.
 	//
 	// This method should always be used instead of [method@Gtk.Window.get_child].
 	// return transfer: none, nullable: true
-	@(link_name="adw_application_window_get_content")
+	@(link_name = "adw_application_window_get_content")
 	application_window_get_content :: proc(self: ^ApplicationWindow) -> ^gtk.Widget ---
 	// Gets the current breakpoint.
 	// return transfer: none, nullable: true
-	@(link_name="adw_application_window_get_current_breakpoint")
+	@(link_name = "adw_application_window_get_current_breakpoint")
 	application_window_get_current_breakpoint :: proc(self: ^ApplicationWindow) -> ^Breakpoint ---
 	// Returns a [iface@Gio.ListModel] that contains the open dialogs of @self.
 	//
 	// This can be used to keep an up-to-date view.
 	// return transfer: full, nullable: false
-	@(link_name="adw_application_window_get_dialogs")
+	@(link_name = "adw_application_window_get_dialogs")
 	application_window_get_dialogs :: proc(self: ^ApplicationWindow) -> ^gio.ListModel ---
 	// Returns the currently visible dialog in @self, if there's one.
 	// return transfer: none, nullable: true
-	@(link_name="adw_application_window_get_visible_dialog")
+	@(link_name = "adw_application_window_get_visible_dialog")
 	application_window_get_visible_dialog :: proc(self: ^ApplicationWindow) -> ^Dialog ---
 	// Sets whether adaptive preview for @self is currently open.
 	//
@@ -7113,86 +7113,86 @@ foreign lib {
 	// allows applications to open it manually.
 	//
 	// Most applications should not use this function.
-	@(link_name="adw_application_window_set_adaptive_preview")
+	@(link_name = "adw_application_window_set_adaptive_preview")
 	application_window_set_adaptive_preview :: proc(self: ^ApplicationWindow, adaptive_preview: b32) ---
 	// Sets the content widget of @self.
 	//
 	// This method should always be used instead of [method@Gtk.Window.set_child].
-	@(link_name="adw_application_window_set_content")
+	@(link_name = "adw_application_window_set_content")
 	application_window_set_content :: proc(self: ^ApplicationWindow, content: ^gtk.Widget) ---
-	@(link_name="adw_avatar_get_type")
+	@(link_name = "adw_avatar_get_type")
 	avatar_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwAvatar`.
-	@(link_name="adw_avatar_new")
+	@(link_name = "adw_avatar_new")
 	avatar_new :: proc(size: c.int, text: cstring, show_initials: b32) -> ^gtk.Widget ---
 	// Renders @self into a [class@Gdk.Texture] at @scale_factor.
 	//
 	// This can be used to export the fallback avatar.
 	// return transfer: full, nullable: false
-	@(link_name="adw_avatar_draw_to_texture")
+	@(link_name = "adw_avatar_draw_to_texture")
 	avatar_draw_to_texture :: proc(self: ^Avatar, scale_factor: c.int) -> ^gdk.Texture ---
 	// Gets the custom image paintable.
 	// return transfer: none, nullable: true
-	@(link_name="adw_avatar_get_custom_image")
+	@(link_name = "adw_avatar_get_custom_image")
 	avatar_get_custom_image :: proc(self: ^Avatar) -> ^gdk.Paintable ---
 	// Gets the name of an icon to use as a fallback.
 	// return transfer: none, nullable: true
-	@(link_name="adw_avatar_get_icon_name")
+	@(link_name = "adw_avatar_get_icon_name")
 	avatar_get_icon_name :: proc(self: ^Avatar) -> cstring ---
 	// Gets whether initials are used instead of an icon on the fallback avatar.
-	@(link_name="adw_avatar_get_show_initials")
+	@(link_name = "adw_avatar_get_show_initials")
 	avatar_get_show_initials :: proc(self: ^Avatar) -> b32 ---
 	// Gets the size of the avatar.
-	@(link_name="adw_avatar_get_size")
+	@(link_name = "adw_avatar_get_size")
 	avatar_get_size :: proc(self: ^Avatar) -> c.int ---
 	// Gets the text used to generate the fallback initials and color.
 	// return transfer: none, nullable: true
-	@(link_name="adw_avatar_get_text")
+	@(link_name = "adw_avatar_get_text")
 	avatar_get_text :: proc(self: ^Avatar) -> cstring ---
 	// Sets the custom image paintable.
 	//
 	// Custom image is displayed instead of initials or icon.
-	@(link_name="adw_avatar_set_custom_image")
+	@(link_name = "adw_avatar_set_custom_image")
 	avatar_set_custom_image :: proc(self: ^Avatar, custom_image: ^gdk.Paintable) ---
 	// Sets the name of an icon to use as a fallback.
 	//
 	// If no name is set, `adw-avatar-default-symbolic` will be used.
-	@(link_name="adw_avatar_set_icon_name")
+	@(link_name = "adw_avatar_set_icon_name")
 	avatar_set_icon_name :: proc(self: ^Avatar, icon_name: cstring) ---
 	// Sets whether to use initials instead of an icon on the fallback avatar.
 	//
 	// See [property@Avatar:icon-name] for how to change the fallback icon.
-	@(link_name="adw_avatar_set_show_initials")
+	@(link_name = "adw_avatar_set_show_initials")
 	avatar_set_show_initials :: proc(self: ^Avatar, show_initials: b32) ---
 	// Sets the size of the avatar.
-	@(link_name="adw_avatar_set_size")
+	@(link_name = "adw_avatar_set_size")
 	avatar_set_size :: proc(self: ^Avatar, size: c.int) ---
 	// Sets the text used to generate the fallback initials and color.
 	//
 	// It's only used to generate the color if [property@Avatar:show-initials] is
 	// `FALSE`.
-	@(link_name="adw_avatar_set_text")
+	@(link_name = "adw_avatar_set_text")
 	avatar_set_text :: proc(self: ^Avatar, text: cstring) ---
-	@(link_name="adw_banner_get_type")
+	@(link_name = "adw_banner_get_type")
 	banner_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwBanner`.
-	@(link_name="adw_banner_new")
+	@(link_name = "adw_banner_new")
 	banner_new :: proc(title: cstring) -> ^gtk.Widget ---
 	// Gets the button label for @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_banner_get_button_label")
+	@(link_name = "adw_banner_get_button_label")
 	banner_get_button_label :: proc(self: ^Banner) -> cstring ---
 	// Gets the style class in use for the banner button.
-	@(link_name="adw_banner_get_button_style")
+	@(link_name = "adw_banner_get_button_style")
 	banner_get_button_style :: proc(self: ^Banner) -> BannerButtonStyle ---
 	// Gets if a banner is revealed
-	@(link_name="adw_banner_get_revealed")
+	@(link_name = "adw_banner_get_revealed")
 	banner_get_revealed :: proc(self: ^Banner) -> b32 ---
 	// Gets the title for @self.
-	@(link_name="adw_banner_get_title")
+	@(link_name = "adw_banner_get_title")
 	banner_get_title :: proc(self: ^Banner) -> cstring ---
 	// Gets whether to use Pango markup for the banner title.
-	@(link_name="adw_banner_get_use_markup")
+	@(link_name = "adw_banner_get_use_markup")
 	banner_get_use_markup :: proc(self: ^Banner) -> b32 ---
 	// Sets the button label for @self.
 	//
@@ -7200,7 +7200,7 @@ foreign lib {
 	//
 	// The button can be used with a `GAction`, or with the
 	// [signal@Banner::button-clicked] signal.
-	@(link_name="adw_banner_set_button_label")
+	@(link_name = "adw_banner_set_button_label")
 	banner_set_button_label :: proc(self: ^Banner, label: cstring) ---
 	// Sets the style class to use for the banner button.
 	//
@@ -7212,84 +7212,84 @@ foreign lib {
 	//   <source srcset="banner-suggested-dark.png" media="(prefers-color-scheme: dark)">
 	//   <img src="banner-suggested.png" alt="banner with suggested button style">
 	// </picture>
-	@(link_name="adw_banner_set_button_style")
+	@(link_name = "adw_banner_set_button_style")
 	banner_set_button_style :: proc(self: ^Banner, style: BannerButtonStyle) ---
 	// Sets whether a banner should be revealed
-	@(link_name="adw_banner_set_revealed")
+	@(link_name = "adw_banner_set_revealed")
 	banner_set_revealed :: proc(self: ^Banner, revealed: b32) ---
 	// Sets the title for this banner.
 	//
 	// See also: [property@Banner:use-markup].
-	@(link_name="adw_banner_set_title")
+	@(link_name = "adw_banner_set_title")
 	banner_set_title :: proc(self: ^Banner, title: cstring) ---
 	// Sets whether to use Pango markup for the banner title.
 	//
 	// See also [func@Pango.parse_markup].
-	@(link_name="adw_banner_set_use_markup")
+	@(link_name = "adw_banner_set_use_markup")
 	banner_set_use_markup :: proc(self: ^Banner, use_markup: b32) ---
-	@(link_name="adw_bin_get_type")
+	@(link_name = "adw_bin_get_type")
 	bin_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwBin`.
-	@(link_name="adw_bin_new")
+	@(link_name = "adw_bin_new")
 	bin_new :: proc() -> ^gtk.Widget ---
 	// Gets the child widget of @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_bin_get_child")
+	@(link_name = "adw_bin_get_child")
 	bin_get_child :: proc(self: ^Bin) -> ^gtk.Widget ---
 	// Sets the child widget of @self.
-	@(link_name="adw_bin_set_child")
+	@(link_name = "adw_bin_set_child")
 	bin_set_child :: proc(self: ^Bin, child: ^gtk.Widget) ---
-	@(link_name="adw_bottom_sheet_get_type")
+	@(link_name = "adw_bottom_sheet_get_type")
 	bottom_sheet_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwBottomSheet`.
-	@(link_name="adw_bottom_sheet_new")
+	@(link_name = "adw_bottom_sheet_new")
 	bottom_sheet_new :: proc() -> ^gtk.Widget ---
 	// Gets horizontal alignment of the bottom sheet.
-	@(link_name="adw_bottom_sheet_get_align")
+	@(link_name = "adw_bottom_sheet_get_align")
 	bottom_sheet_get_align :: proc(self: ^BottomSheet) -> c.float ---
 	// Gets the bottom bar widget for @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_bottom_sheet_get_bottom_bar")
+	@(link_name = "adw_bottom_sheet_get_bottom_bar")
 	bottom_sheet_get_bottom_bar :: proc(self: ^BottomSheet) -> ^gtk.Widget ---
 	// Gets the current bottom bar height.
 	//
 	// It can be used to shift the content upwards permanently to accommodate for
 	// the bottom bar.
-	@(link_name="adw_bottom_sheet_get_bottom_bar_height")
+	@(link_name = "adw_bottom_sheet_get_bottom_bar_height")
 	bottom_sheet_get_bottom_bar_height :: proc(self: ^BottomSheet) -> c.int ---
 	// Gets whether the bottom sheet can be closed by user.
-	@(link_name="adw_bottom_sheet_get_can_close")
+	@(link_name = "adw_bottom_sheet_get_can_close")
 	bottom_sheet_get_can_close :: proc(self: ^BottomSheet) -> b32 ---
 	// Gets whether the bottom sheet can be opened by user.
-	@(link_name="adw_bottom_sheet_get_can_open")
+	@(link_name = "adw_bottom_sheet_get_can_open")
 	bottom_sheet_get_can_open :: proc(self: ^BottomSheet) -> b32 ---
 	// Gets the content widget for @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_bottom_sheet_get_content")
+	@(link_name = "adw_bottom_sheet_get_content")
 	bottom_sheet_get_content :: proc(self: ^BottomSheet) -> ^gtk.Widget ---
 	// Gets whether the bottom sheet takes the full width.
-	@(link_name="adw_bottom_sheet_get_full_width")
+	@(link_name = "adw_bottom_sheet_get_full_width")
 	bottom_sheet_get_full_width :: proc(self: ^BottomSheet) -> b32 ---
 	// Gets whether the bottom sheet is modal.
-	@(link_name="adw_bottom_sheet_get_modal")
+	@(link_name = "adw_bottom_sheet_get_modal")
 	bottom_sheet_get_modal :: proc(self: ^BottomSheet) -> b32 ---
 	// Gets whether the bottom sheet is open.
-	@(link_name="adw_bottom_sheet_get_open")
+	@(link_name = "adw_bottom_sheet_get_open")
 	bottom_sheet_get_open :: proc(self: ^BottomSheet) -> b32 ---
 	// Gets whether the bottom bar is revealed.
-	@(link_name="adw_bottom_sheet_get_reveal_bottom_bar")
+	@(link_name = "adw_bottom_sheet_get_reveal_bottom_bar")
 	bottom_sheet_get_reveal_bottom_bar :: proc(self: ^BottomSheet) -> b32 ---
 	// Gets the bottom sheet widget for @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_bottom_sheet_get_sheet")
+	@(link_name = "adw_bottom_sheet_get_sheet")
 	bottom_sheet_get_sheet :: proc(self: ^BottomSheet) -> ^gtk.Widget ---
 	// Gets the current bottom sheet height.
 	//
 	// It can be used to shift the content upwards when the bottom sheet is open.
-	@(link_name="adw_bottom_sheet_get_sheet_height")
+	@(link_name = "adw_bottom_sheet_get_sheet_height")
 	bottom_sheet_get_sheet_height :: proc(self: ^BottomSheet) -> c.int ---
 	// Gets whether to show a drag handle in the bottom sheet.
-	@(link_name="adw_bottom_sheet_get_show_drag_handle")
+	@(link_name = "adw_bottom_sheet_get_show_drag_handle")
 	bottom_sheet_get_show_drag_handle :: proc(self: ^BottomSheet) -> b32 ---
 	// Sets horizontal alignment of the bottom sheet.
 	//
@@ -7297,7 +7297,7 @@ foreign lib {
 	// with the end edge. 0.5 means it's centered.
 	//
 	// Only used when [property@BottomSheet:full-width] is set to `FALSE`.
-	@(link_name="adw_bottom_sheet_set_align")
+	@(link_name = "adw_bottom_sheet_set_align")
 	bottom_sheet_set_align :: proc(self: ^BottomSheet, align: c.float) ---
 	// Sets the bottom bar widget for @self.
 	//
@@ -7306,7 +7306,7 @@ foreign lib {
 	//
 	// Bottom bar can be temporarily hidden using the
 	// [property@BottomSheet:reveal-bottom-bar] property.
-	@(link_name="adw_bottom_sheet_set_bottom_bar")
+	@(link_name = "adw_bottom_sheet_set_bottom_bar")
 	bottom_sheet_set_bottom_bar :: proc(self: ^BottomSheet, bottom_bar: ^gtk.Widget) ---
 	// Sets whether the bottom sheet can be closed by user.
 	//
@@ -7314,7 +7314,7 @@ foreign lib {
 	// <kbd>Escape</kbd> or clicking the content dimming (when modal).
 	//
 	// Bottom sheet can still be closed using [property@BottomSheet:open].
-	@(link_name="adw_bottom_sheet_set_can_close")
+	@(link_name = "adw_bottom_sheet_set_can_close")
 	bottom_sheet_set_can_close :: proc(self: ^BottomSheet, can_close: b32) ---
 	// Sets whether the bottom sheet can be opened by user.
 	//
@@ -7323,17 +7323,17 @@ foreign lib {
 	// Does nothing if [property@BottomSheet:bottom-bar] is not set.
 	//
 	// Bottom sheet can still be opened using [property@BottomSheet:open].
-	@(link_name="adw_bottom_sheet_set_can_open")
+	@(link_name = "adw_bottom_sheet_set_can_open")
 	bottom_sheet_set_can_open :: proc(self: ^BottomSheet, can_open: b32) ---
 	// Sets the content widget for @self.
 	//
 	// It's always shown, and the bottom sheet is overlaid over it.
-	@(link_name="adw_bottom_sheet_set_content")
+	@(link_name = "adw_bottom_sheet_set_content")
 	bottom_sheet_set_content :: proc(self: ^BottomSheet, content: ^gtk.Widget) ---
 	// Sets whether the bottom sheet takes the full width.
 	//
 	// When full width, [property@BottomSheet:align] is ignored.
-	@(link_name="adw_bottom_sheet_set_full_width")
+	@(link_name = "adw_bottom_sheet_set_full_width")
 	bottom_sheet_set_full_width :: proc(self: ^BottomSheet, full_width: b32) ---
 	// Sets whether the bottom sheet is modal.
 	//
@@ -7342,10 +7342,10 @@ foreign lib {
 	// focused with keyboard.
 	//
 	// Otherwise, the content is accessible even when the bottom sheet is open.
-	@(link_name="adw_bottom_sheet_set_modal")
+	@(link_name = "adw_bottom_sheet_set_modal")
 	bottom_sheet_set_modal :: proc(self: ^BottomSheet, modal: b32) ---
 	// Sets whether the bottom sheet is open.
-	@(link_name="adw_bottom_sheet_set_open")
+	@(link_name = "adw_bottom_sheet_set_open")
 	bottom_sheet_set_open :: proc(self: ^BottomSheet, open: b32) ---
 	// Sets whether to reveal the bottom bar.
 	//
@@ -7353,12 +7353,12 @@ foreign lib {
 	//
 	// See [property@BottomSheet:bottom-bar] and
 	// [property@BottomSheet:bottom-bar-height].
-	@(link_name="adw_bottom_sheet_set_reveal_bottom_bar")
+	@(link_name = "adw_bottom_sheet_set_reveal_bottom_bar")
 	bottom_sheet_set_reveal_bottom_bar :: proc(self: ^BottomSheet, reveal: b32) ---
 	// Sets the bottom sheet widget for @self.
 	//
 	// Only shown when [property@BottomSheet:open] is `TRUE`.
-	@(link_name="adw_bottom_sheet_set_sheet")
+	@(link_name = "adw_bottom_sheet_set_sheet")
 	bottom_sheet_set_sheet :: proc(self: ^BottomSheet, sheet: ^gtk.Widget) ---
 	// Sets whether to show a drag handle in the bottom sheet.
 	//
@@ -7369,13 +7369,13 @@ foreign lib {
 	//
 	// Showing drag handle also allows to swipe the bottom sheet down (and to swipe
 	// the bottom bar up) with a pointer, instead of just touchscreen.
-	@(link_name="adw_bottom_sheet_set_show_drag_handle")
+	@(link_name = "adw_bottom_sheet_set_show_drag_handle")
 	bottom_sheet_set_show_drag_handle :: proc(self: ^BottomSheet, show_drag_handle: b32) ---
-	@(link_name="adw_breakpoint_get_type")
+	@(link_name = "adw_breakpoint_get_type")
 	breakpoint_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwBreakpoint` with @condition.
 	// return transfer: full, nullable: false
-	@(link_name="adw_breakpoint_new")
+	@(link_name = "adw_breakpoint_new")
 	breakpoint_new :: proc(condition: ^BreakpointCondition) -> ^Breakpoint ---
 	// Adds a setter to @self.
 	//
@@ -7413,7 +7413,7 @@ foreign lib {
 	// g_signal_connect_swapped (breakpoint, "unapply",
 	//                           G_CALLBACK (breakpoint_unapply_cb), self);
 	// ```
-	@(link_name="adw_breakpoint_add_setter")
+	@(link_name = "adw_breakpoint_add_setter")
 	breakpoint_add_setter :: proc(self: ^Breakpoint, object: ^gobject.Object, property: cstring, value: ^gobject.Value) ---
 	// Adds @n_setters setters to @self.
 	//
@@ -7422,192 +7422,192 @@ foreign lib {
 	// See [method@Breakpoint.add_setter].
 	//
 	// This function is meant to be used by language bindings.
-	@(link_name="adw_breakpoint_add_settersv")
+	@(link_name = "adw_breakpoint_add_settersv")
 	breakpoint_add_settersv :: proc(self: ^Breakpoint, n_setters: c.int, objects: [^]^gobject.Object, names: [^]cstring, values: [^]^gobject.Value) ---
 	// Gets the condition for @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_breakpoint_get_condition")
+	@(link_name = "adw_breakpoint_get_condition")
 	breakpoint_get_condition :: proc(self: ^Breakpoint) -> ^BreakpointCondition ---
 	// Sets the condition for @self.
-	@(link_name="adw_breakpoint_set_condition")
+	@(link_name = "adw_breakpoint_set_condition")
 	breakpoint_set_condition :: proc(self: ^Breakpoint, condition: ^BreakpointCondition) ---
-	@(link_name="adw_breakpoint_bin_get_type")
+	@(link_name = "adw_breakpoint_bin_get_type")
 	breakpoint_bin_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwBreakpointBin`.
-	@(link_name="adw_breakpoint_bin_new")
+	@(link_name = "adw_breakpoint_bin_new")
 	breakpoint_bin_new :: proc() -> ^gtk.Widget ---
 	// Adds @breakpoint to @self.
-	@(link_name="adw_breakpoint_bin_add_breakpoint")
+	@(link_name = "adw_breakpoint_bin_add_breakpoint")
 	breakpoint_bin_add_breakpoint :: proc(self: ^BreakpointBin, breakpoint: ^Breakpoint) ---
 	// Gets the child widget of @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_breakpoint_bin_get_child")
+	@(link_name = "adw_breakpoint_bin_get_child")
 	breakpoint_bin_get_child :: proc(self: ^BreakpointBin) -> ^gtk.Widget ---
 	// Gets the current breakpoint.
 	// return transfer: none, nullable: true
-	@(link_name="adw_breakpoint_bin_get_current_breakpoint")
+	@(link_name = "adw_breakpoint_bin_get_current_breakpoint")
 	breakpoint_bin_get_current_breakpoint :: proc(self: ^BreakpointBin) -> ^Breakpoint ---
 	// Removes @breakpoint from @self.
-	@(link_name="adw_breakpoint_bin_remove_breakpoint")
+	@(link_name = "adw_breakpoint_bin_remove_breakpoint")
 	breakpoint_bin_remove_breakpoint :: proc(self: ^BreakpointBin, breakpoint: ^Breakpoint) ---
 	// Sets the child widget of @self.
-	@(link_name="adw_breakpoint_bin_set_child")
+	@(link_name = "adw_breakpoint_bin_set_child")
 	breakpoint_bin_set_child :: proc(self: ^BreakpointBin, child: ^gtk.Widget) ---
-	@(link_name="adw_button_content_get_type")
+	@(link_name = "adw_button_content_get_type")
 	button_content_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwButtonContent`.
-	@(link_name="adw_button_content_new")
+	@(link_name = "adw_button_content_new")
 	button_content_new :: proc() -> ^gtk.Widget ---
 	// gets whether the button can be smaller than the natural size of its contents.
-	@(link_name="adw_button_content_get_can_shrink")
+	@(link_name = "adw_button_content_get_can_shrink")
 	button_content_get_can_shrink :: proc(self: ^ButtonContent) -> b32 ---
 	// Gets the name of the displayed icon.
-	@(link_name="adw_button_content_get_icon_name")
+	@(link_name = "adw_button_content_get_icon_name")
 	button_content_get_icon_name :: proc(self: ^ButtonContent) -> cstring ---
 	// Gets the displayed label.
-	@(link_name="adw_button_content_get_label")
+	@(link_name = "adw_button_content_get_label")
 	button_content_get_label :: proc(self: ^ButtonContent) -> cstring ---
 	// Gets whether an underline in the text indicates a mnemonic.
-	@(link_name="adw_button_content_get_use_underline")
+	@(link_name = "adw_button_content_get_use_underline")
 	button_content_get_use_underline :: proc(self: ^ButtonContent) -> b32 ---
 	// Sets whether the button can be smaller than the natural size of its contents.
 	//
 	// If set to `TRUE`, the label will ellipsize.
 	//
 	// See [method@Gtk.Button.set_can_shrink].
-	@(link_name="adw_button_content_set_can_shrink")
+	@(link_name = "adw_button_content_set_can_shrink")
 	button_content_set_can_shrink :: proc(self: ^ButtonContent, can_shrink: b32) ---
 	// Sets the name of the displayed icon.
 	//
 	// If empty, the icon is not shown.
-	@(link_name="adw_button_content_set_icon_name")
+	@(link_name = "adw_button_content_set_icon_name")
 	button_content_set_icon_name :: proc(self: ^ButtonContent, icon_name: cstring) ---
 	// Sets the displayed label.
-	@(link_name="adw_button_content_set_label")
+	@(link_name = "adw_button_content_set_label")
 	button_content_set_label :: proc(self: ^ButtonContent, label: cstring) ---
 	// Sets whether an underline in the text indicates a mnemonic.
 	//
 	// The mnemonic can be used to activate the parent button.
 	//
 	// See [property@ButtonContent:label].
-	@(link_name="adw_button_content_set_use_underline")
+	@(link_name = "adw_button_content_set_use_underline")
 	button_content_set_use_underline :: proc(self: ^ButtonContent, use_underline: b32) ---
-	@(link_name="adw_button_row_get_type")
+	@(link_name = "adw_button_row_get_type")
 	button_row_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwButtonRow`.
-	@(link_name="adw_button_row_new")
+	@(link_name = "adw_button_row_new")
 	button_row_new :: proc() -> ^gtk.Widget ---
 	// Gets the end icon name for @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_button_row_get_end_icon_name")
+	@(link_name = "adw_button_row_get_end_icon_name")
 	button_row_get_end_icon_name :: proc(self: ^ButtonRow) -> cstring ---
 	// Gets the start icon name for @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_button_row_get_start_icon_name")
+	@(link_name = "adw_button_row_get_start_icon_name")
 	button_row_get_start_icon_name :: proc(self: ^ButtonRow) -> cstring ---
 	// Sets the end icon name for @self.
-	@(link_name="adw_button_row_set_end_icon_name")
+	@(link_name = "adw_button_row_set_end_icon_name")
 	button_row_set_end_icon_name :: proc(self: ^ButtonRow, icon_name: cstring) ---
 	// Sets the start icon name for @self.
-	@(link_name="adw_button_row_set_start_icon_name")
+	@(link_name = "adw_button_row_set_start_icon_name")
 	button_row_set_start_icon_name :: proc(self: ^ButtonRow, icon_name: cstring) ---
-	@(link_name="adw_callback_animation_target_get_type")
+	@(link_name = "adw_callback_animation_target_get_type")
 	callback_animation_target_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwAnimationTarget` that calls the given @callback during
 	// the animation.
 	// return transfer: full, nullable: false
-	@(link_name="adw_callback_animation_target_new")
+	@(link_name = "adw_callback_animation_target_new")
 	callback_animation_target_new :: proc(callback: AnimationTargetFunc, user_data: rawptr, destroy: glib.DestroyNotify) -> ^AnimationTarget ---
-	@(link_name="adw_carousel_get_type")
+	@(link_name = "adw_carousel_get_type")
 	carousel_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwCarousel`.
-	@(link_name="adw_carousel_new")
+	@(link_name = "adw_carousel_new")
 	carousel_new :: proc() -> ^gtk.Widget ---
 	// Appends @child to @self.
-	@(link_name="adw_carousel_append")
+	@(link_name = "adw_carousel_append")
 	carousel_append :: proc(self: ^Carousel, child: ^gtk.Widget) ---
 	// Gets whether to allow swiping for more than one page at a time.
-	@(link_name="adw_carousel_get_allow_long_swipes")
+	@(link_name = "adw_carousel_get_allow_long_swipes")
 	carousel_get_allow_long_swipes :: proc(self: ^Carousel) -> b32 ---
 	// Sets whether @self can be dragged with mouse pointer.
-	@(link_name="adw_carousel_get_allow_mouse_drag")
+	@(link_name = "adw_carousel_get_allow_mouse_drag")
 	carousel_get_allow_mouse_drag :: proc(self: ^Carousel) -> b32 ---
 	// Gets whether @self will respond to scroll wheel events.
-	@(link_name="adw_carousel_get_allow_scroll_wheel")
+	@(link_name = "adw_carousel_get_allow_scroll_wheel")
 	carousel_get_allow_scroll_wheel :: proc(self: ^Carousel) -> b32 ---
 	// Gets whether @self can be navigated.
-	@(link_name="adw_carousel_get_interactive")
+	@(link_name = "adw_carousel_get_interactive")
 	carousel_get_interactive :: proc(self: ^Carousel) -> b32 ---
 	// Gets the number of pages in @self.
-	@(link_name="adw_carousel_get_n_pages")
+	@(link_name = "adw_carousel_get_n_pages")
 	carousel_get_n_pages :: proc(self: ^Carousel) -> c.uint ---
 	// Gets the page at position @n.
-	@(link_name="adw_carousel_get_nth_page")
+	@(link_name = "adw_carousel_get_nth_page")
 	carousel_get_nth_page :: proc(self: ^Carousel, n: c.uint) -> ^gtk.Widget ---
 	// Gets current scroll position in @self, unitless.
 	//
 	// 1 matches 1 page. Use [method@Carousel.scroll_to] for changing it.
-	@(link_name="adw_carousel_get_position")
+	@(link_name = "adw_carousel_get_position")
 	carousel_get_position :: proc(self: ^Carousel) -> c.double ---
 	// Gets the page reveal duration, in milliseconds.
-	@(link_name="adw_carousel_get_reveal_duration")
+	@(link_name = "adw_carousel_get_reveal_duration")
 	carousel_get_reveal_duration :: proc(self: ^Carousel) -> c.uint ---
 	// Gets the scroll animation spring parameters for @self.
 	// return transfer: full, nullable: false
-	@(link_name="adw_carousel_get_scroll_params")
+	@(link_name = "adw_carousel_get_scroll_params")
 	carousel_get_scroll_params :: proc(self: ^Carousel) -> ^SpringParams ---
 	// Gets spacing between pages in pixels.
-	@(link_name="adw_carousel_get_spacing")
+	@(link_name = "adw_carousel_get_spacing")
 	carousel_get_spacing :: proc(self: ^Carousel) -> c.uint ---
 	// Inserts @child into @self at position @position.
 	//
 	// If position is -1, or larger than the number of pages,
 	// @child will be appended to the end.
-	@(link_name="adw_carousel_insert")
+	@(link_name = "adw_carousel_insert")
 	carousel_insert :: proc(self: ^Carousel, child: ^gtk.Widget, position: c.int) ---
 	// Prepends @child to @self.
-	@(link_name="adw_carousel_prepend")
+	@(link_name = "adw_carousel_prepend")
 	carousel_prepend :: proc(self: ^Carousel, child: ^gtk.Widget) ---
 	// Removes @child from @self.
-	@(link_name="adw_carousel_remove")
+	@(link_name = "adw_carousel_remove")
 	carousel_remove :: proc(self: ^Carousel, child: ^gtk.Widget) ---
 	// Moves @child into position @position.
 	//
 	// If position is -1, or larger than the number of pages, @child will be moved
 	// at the end.
-	@(link_name="adw_carousel_reorder")
+	@(link_name = "adw_carousel_reorder")
 	carousel_reorder :: proc(self: ^Carousel, child: ^gtk.Widget, position: c.int) ---
 	// Scrolls to @widget.
 	//
 	// If @animate is `TRUE`, the transition will be animated.
-	@(link_name="adw_carousel_scroll_to")
+	@(link_name = "adw_carousel_scroll_to")
 	carousel_scroll_to :: proc(self: ^Carousel, widget: ^gtk.Widget, animate: b32) ---
 	// Sets whether to allow swiping for more than one page at a time.
 	//
 	// If @allow_long_swipes is `FALSE`, each swipe can only move to the adjacent
 	// pages.
-	@(link_name="adw_carousel_set_allow_long_swipes")
+	@(link_name = "adw_carousel_set_allow_long_swipes")
 	carousel_set_allow_long_swipes :: proc(self: ^Carousel, allow_long_swipes: b32) ---
 	// Sets whether @self can be dragged with mouse pointer.
 	//
 	// If @allow_mouse_drag is `FALSE`, dragging is only available on touch.
-	@(link_name="adw_carousel_set_allow_mouse_drag")
+	@(link_name = "adw_carousel_set_allow_mouse_drag")
 	carousel_set_allow_mouse_drag :: proc(self: ^Carousel, allow_mouse_drag: b32) ---
 	// Sets whether @self will respond to scroll wheel events.
 	//
 	// If @allow_scroll_wheel is `FALSE`, wheel events will be ignored.
-	@(link_name="adw_carousel_set_allow_scroll_wheel")
+	@(link_name = "adw_carousel_set_allow_scroll_wheel")
 	carousel_set_allow_scroll_wheel :: proc(self: ^Carousel, allow_scroll_wheel: b32) ---
 	// Sets whether @self can be navigated.
 	//
 	// This can be used to temporarily disable the carousel to only allow navigating
 	// it in a certain state.
-	@(link_name="adw_carousel_set_interactive")
+	@(link_name = "adw_carousel_set_interactive")
 	carousel_set_interactive :: proc(self: ^Carousel, interactive: b32) ---
 	// Sets the page reveal duration, in milliseconds.
 	//
 	// Reveal duration is used when animating adding or removing pages.
-	@(link_name="adw_carousel_set_reveal_duration")
+	@(link_name = "adw_carousel_set_reveal_duration")
 	carousel_set_reveal_duration :: proc(self: ^Carousel, reveal_duration: c.uint) ---
 	// Sets the scroll animation spring parameters for @self.
 	//
@@ -7616,60 +7616,60 @@ foreign lib {
 	// ```c
 	// adw_spring_params_new (1, 0.5, 500)
 	// ```
-	@(link_name="adw_carousel_set_scroll_params")
+	@(link_name = "adw_carousel_set_scroll_params")
 	carousel_set_scroll_params :: proc(self: ^Carousel, params: ^SpringParams) ---
 	// Sets spacing between pages in pixels.
-	@(link_name="adw_carousel_set_spacing")
+	@(link_name = "adw_carousel_set_spacing")
 	carousel_set_spacing :: proc(self: ^Carousel, spacing: c.uint) ---
-	@(link_name="adw_carousel_indicator_dots_get_type")
+	@(link_name = "adw_carousel_indicator_dots_get_type")
 	carousel_indicator_dots_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwCarouselIndicatorDots`.
-	@(link_name="adw_carousel_indicator_dots_new")
+	@(link_name = "adw_carousel_indicator_dots_new")
 	carousel_indicator_dots_new :: proc() -> ^gtk.Widget ---
 	// Gets the displayed carousel.
 	// return transfer: none, nullable: true
-	@(link_name="adw_carousel_indicator_dots_get_carousel")
+	@(link_name = "adw_carousel_indicator_dots_get_carousel")
 	carousel_indicator_dots_get_carousel :: proc(self: ^CarouselIndicatorDots) -> ^Carousel ---
 	// Sets the displayed carousel.
-	@(link_name="adw_carousel_indicator_dots_set_carousel")
+	@(link_name = "adw_carousel_indicator_dots_set_carousel")
 	carousel_indicator_dots_set_carousel :: proc(self: ^CarouselIndicatorDots, carousel: ^Carousel) ---
-	@(link_name="adw_carousel_indicator_lines_get_type")
+	@(link_name = "adw_carousel_indicator_lines_get_type")
 	carousel_indicator_lines_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwCarouselIndicatorLines`.
-	@(link_name="adw_carousel_indicator_lines_new")
+	@(link_name = "adw_carousel_indicator_lines_new")
 	carousel_indicator_lines_new :: proc() -> ^gtk.Widget ---
 	// Gets the displayed carousel.
 	// return transfer: none, nullable: true
-	@(link_name="adw_carousel_indicator_lines_get_carousel")
+	@(link_name = "adw_carousel_indicator_lines_get_carousel")
 	carousel_indicator_lines_get_carousel :: proc(self: ^CarouselIndicatorLines) -> ^Carousel ---
 	// Sets the displayed carousel.
-	@(link_name="adw_carousel_indicator_lines_set_carousel")
+	@(link_name = "adw_carousel_indicator_lines_set_carousel")
 	carousel_indicator_lines_set_carousel :: proc(self: ^CarouselIndicatorLines, carousel: ^Carousel) ---
-	@(link_name="adw_clamp_get_type")
+	@(link_name = "adw_clamp_get_type")
 	clamp_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwClamp`.
-	@(link_name="adw_clamp_new")
+	@(link_name = "adw_clamp_new")
 	clamp_new :: proc() -> ^gtk.Widget ---
 	// Gets the child widget of @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_clamp_get_child")
+	@(link_name = "adw_clamp_get_child")
 	clamp_get_child :: proc(self: ^Clamp) -> ^gtk.Widget ---
 	// Gets the maximum size allocated to the child.
-	@(link_name="adw_clamp_get_maximum_size")
+	@(link_name = "adw_clamp_get_maximum_size")
 	clamp_get_maximum_size :: proc(self: ^Clamp) -> c.int ---
 	// Gets the size above which the child is clamped.
-	@(link_name="adw_clamp_get_tightening_threshold")
+	@(link_name = "adw_clamp_get_tightening_threshold")
 	clamp_get_tightening_threshold :: proc(self: ^Clamp) -> c.int ---
 	// Gets the length unit for maximum size and tightening threshold.
-	@(link_name="adw_clamp_get_unit")
+	@(link_name = "adw_clamp_get_unit")
 	clamp_get_unit :: proc(self: ^Clamp) -> LengthUnit ---
 	// Sets the child widget of @self.
-	@(link_name="adw_clamp_set_child")
+	@(link_name = "adw_clamp_set_child")
 	clamp_set_child :: proc(self: ^Clamp, child: ^gtk.Widget) ---
 	// Sets the maximum size allocated to the child.
 	//
 	// It is the width if the clamp is horizontal, or the height if it is vertical.
-	@(link_name="adw_clamp_set_maximum_size")
+	@(link_name = "adw_clamp_set_maximum_size")
 	clamp_set_maximum_size :: proc(self: ^Clamp, maximum_size: c.int) ---
 	// Sets the size above which the child is clamped.
 	//
@@ -7685,32 +7685,32 @@ foreign lib {
 	//
 	// Effectively, tightening the grip on the child before it reaches its maximum
 	// size makes transitions to and from the maximum size smoother when resizing.
-	@(link_name="adw_clamp_set_tightening_threshold")
+	@(link_name = "adw_clamp_set_tightening_threshold")
 	clamp_set_tightening_threshold :: proc(self: ^Clamp, tightening_threshold: c.int) ---
 	// Sets the length unit for maximum size and tightening threshold.
 	//
 	// Allows the sizes to vary depending on the text scale factor.
-	@(link_name="adw_clamp_set_unit")
+	@(link_name = "adw_clamp_set_unit")
 	clamp_set_unit :: proc(self: ^Clamp, unit: LengthUnit) ---
-	@(link_name="adw_clamp_layout_get_type")
+	@(link_name = "adw_clamp_layout_get_type")
 	clamp_layout_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwClampLayout`.
 	// return transfer: full, nullable: false
-	@(link_name="adw_clamp_layout_new")
+	@(link_name = "adw_clamp_layout_new")
 	clamp_layout_new :: proc() -> ^gtk.LayoutManager ---
 	// Gets the maximum size allocated to the children.
-	@(link_name="adw_clamp_layout_get_maximum_size")
+	@(link_name = "adw_clamp_layout_get_maximum_size")
 	clamp_layout_get_maximum_size :: proc(self: ^ClampLayout) -> c.int ---
 	// Gets the size above which the children are clamped.
-	@(link_name="adw_clamp_layout_get_tightening_threshold")
+	@(link_name = "adw_clamp_layout_get_tightening_threshold")
 	clamp_layout_get_tightening_threshold :: proc(self: ^ClampLayout) -> c.int ---
 	// Gets the length unit for maximum size and tightening threshold.
-	@(link_name="adw_clamp_layout_get_unit")
+	@(link_name = "adw_clamp_layout_get_unit")
 	clamp_layout_get_unit :: proc(self: ^ClampLayout) -> LengthUnit ---
 	// Sets the maximum size allocated to the children.
 	//
 	// It is the width if the layout is horizontal, or the height if it is vertical.
-	@(link_name="adw_clamp_layout_set_maximum_size")
+	@(link_name = "adw_clamp_layout_set_maximum_size")
 	clamp_layout_set_maximum_size :: proc(self: ^ClampLayout, maximum_size: c.int) ---
 	// Sets the size above which the children are clamped.
 	//
@@ -7726,38 +7726,38 @@ foreign lib {
 	//
 	// Effectively, tightening the grip on a child before it reaches its maximum
 	// size makes transitions to and from the maximum size smoother when resizing.
-	@(link_name="adw_clamp_layout_set_tightening_threshold")
+	@(link_name = "adw_clamp_layout_set_tightening_threshold")
 	clamp_layout_set_tightening_threshold :: proc(self: ^ClampLayout, tightening_threshold: c.int) ---
 	// Sets the length unit for maximum size and tightening threshold.
 	//
 	// Allows the sizes to vary depending on the text scale factor.
-	@(link_name="adw_clamp_layout_set_unit")
+	@(link_name = "adw_clamp_layout_set_unit")
 	clamp_layout_set_unit :: proc(self: ^ClampLayout, unit: LengthUnit) ---
-	@(link_name="adw_clamp_scrollable_get_type")
+	@(link_name = "adw_clamp_scrollable_get_type")
 	clamp_scrollable_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwClampScrollable`.
-	@(link_name="adw_clamp_scrollable_new")
+	@(link_name = "adw_clamp_scrollable_new")
 	clamp_scrollable_new :: proc() -> ^gtk.Widget ---
 	// Gets the child widget of @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_clamp_scrollable_get_child")
+	@(link_name = "adw_clamp_scrollable_get_child")
 	clamp_scrollable_get_child :: proc(self: ^ClampScrollable) -> ^gtk.Widget ---
 	// Gets the maximum size allocated to the child.
-	@(link_name="adw_clamp_scrollable_get_maximum_size")
+	@(link_name = "adw_clamp_scrollable_get_maximum_size")
 	clamp_scrollable_get_maximum_size :: proc(self: ^ClampScrollable) -> c.int ---
 	// Gets the size above which the child is clamped.
-	@(link_name="adw_clamp_scrollable_get_tightening_threshold")
+	@(link_name = "adw_clamp_scrollable_get_tightening_threshold")
 	clamp_scrollable_get_tightening_threshold :: proc(self: ^ClampScrollable) -> c.int ---
 	// Gets the length unit for maximum size and tightening threshold.
-	@(link_name="adw_clamp_scrollable_get_unit")
+	@(link_name = "adw_clamp_scrollable_get_unit")
 	clamp_scrollable_get_unit :: proc(self: ^ClampScrollable) -> LengthUnit ---
 	// Sets the child widget of @self.
-	@(link_name="adw_clamp_scrollable_set_child")
+	@(link_name = "adw_clamp_scrollable_set_child")
 	clamp_scrollable_set_child :: proc(self: ^ClampScrollable, child: ^gtk.Widget) ---
 	// Sets the maximum size allocated to the child.
 	//
 	// It is the width if the clamp is horizontal, or the height if it is vertical.
-	@(link_name="adw_clamp_scrollable_set_maximum_size")
+	@(link_name = "adw_clamp_scrollable_set_maximum_size")
 	clamp_scrollable_set_maximum_size :: proc(self: ^ClampScrollable, maximum_size: c.int) ---
 	// Sets the size above which the child is clamped.
 	//
@@ -7773,17 +7773,17 @@ foreign lib {
 	//
 	// Effectively, tightening the grip on the child before it reaches its maximum
 	// size makes transitions to and from the maximum size smoother when resizing.
-	@(link_name="adw_clamp_scrollable_set_tightening_threshold")
+	@(link_name = "adw_clamp_scrollable_set_tightening_threshold")
 	clamp_scrollable_set_tightening_threshold :: proc(self: ^ClampScrollable, tightening_threshold: c.int) ---
 	// Sets the length unit for maximum size and tightening threshold.
 	//
 	// Allows the sizes to vary depending on the text scale factor.
-	@(link_name="adw_clamp_scrollable_set_unit")
+	@(link_name = "adw_clamp_scrollable_set_unit")
 	clamp_scrollable_set_unit :: proc(self: ^ClampScrollable, unit: LengthUnit) ---
-	@(link_name="adw_combo_row_get_type")
+	@(link_name = "adw_combo_row_get_type")
 	combo_row_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwComboRow`.
-	@(link_name="adw_combo_row_new")
+	@(link_name = "adw_combo_row_new")
 	combo_row_new :: proc() -> ^gtk.Widget ---
 	// Gets whether search is enabled.
 	//
@@ -7791,40 +7791,40 @@ foreign lib {
 	// allows to search for items in the list.
 	//
 	// Search requires [property@ComboRow:expression] to be set.
-	@(link_name="adw_combo_row_get_enable_search")
+	@(link_name = "adw_combo_row_get_enable_search")
 	combo_row_get_enable_search :: proc(self: ^ComboRow) -> b32 ---
 	// Gets the expression used to obtain strings from items.
 	// return transfer: none, nullable: true
-	@(link_name="adw_combo_row_get_expression")
+	@(link_name = "adw_combo_row_get_expression")
 	combo_row_get_expression :: proc(self: ^ComboRow) -> ^gtk.Expression ---
 	// Gets the factory for populating list items.
 	// return transfer: none, nullable: true
-	@(link_name="adw_combo_row_get_factory")
+	@(link_name = "adw_combo_row_get_factory")
 	combo_row_get_factory :: proc(self: ^ComboRow) -> ^gtk.ListItemFactory ---
 	// Gets the factory that's currently used to create header widgets for the popup.
 	// return transfer: none, nullable: true
-	@(link_name="adw_combo_row_get_header_factory")
+	@(link_name = "adw_combo_row_get_header_factory")
 	combo_row_get_header_factory :: proc(self: ^ComboRow) -> ^gtk.ListItemFactory ---
 	// Gets the factory for populating list items in the popup.
 	// return transfer: none, nullable: true
-	@(link_name="adw_combo_row_get_list_factory")
+	@(link_name = "adw_combo_row_get_list_factory")
 	combo_row_get_list_factory :: proc(self: ^ComboRow) -> ^gtk.ListItemFactory ---
 	// Gets the model that provides the displayed items.
 	// return transfer: none, nullable: true
-	@(link_name="adw_combo_row_get_model")
+	@(link_name = "adw_combo_row_get_model")
 	combo_row_get_model :: proc(self: ^ComboRow) -> ^gio.ListModel ---
 	// Returns the match mode that the search filter is using.
-	@(link_name="adw_combo_row_get_search_match_mode")
+	@(link_name = "adw_combo_row_get_search_match_mode")
 	combo_row_get_search_match_mode :: proc(self: ^ComboRow) -> gtk.StringFilterMatchMode ---
 	// Gets the position of the selected item.
-	@(link_name="adw_combo_row_get_selected")
+	@(link_name = "adw_combo_row_get_selected")
 	combo_row_get_selected :: proc(self: ^ComboRow) -> c.uint ---
 	// Gets the selected item.
 	// return transfer: none, nullable: true
-	@(link_name="adw_combo_row_get_selected_item")
+	@(link_name = "adw_combo_row_get_selected_item")
 	combo_row_get_selected_item :: proc(self: ^ComboRow) -> ^gobject.Object ---
 	// Gets whether to use the current value as the subtitle.
-	@(link_name="adw_combo_row_get_use_subtitle")
+	@(link_name = "adw_combo_row_get_use_subtitle")
 	combo_row_get_use_subtitle :: proc(self: ^ComboRow) -> b32 ---
 	// Sets whether to enable search.
 	//
@@ -7832,7 +7832,7 @@ foreign lib {
 	// allows to search for items in the list.
 	//
 	// Search requires [property@ComboRow:expression] to be set.
-	@(link_name="adw_combo_row_set_enable_search")
+	@(link_name = "adw_combo_row_set_enable_search")
 	combo_row_set_enable_search :: proc(self: ^ComboRow, enable_search: b32) ---
 	// Sets the expression used to obtain strings from items.
 	//
@@ -7841,30 +7841,30 @@ foreign lib {
 	// It's used to bind strings to labels produced by the default factory if
 	// [property@ComboRow:factory] is not set, or when
 	// [property@ComboRow:use-subtitle] is set to `TRUE`.
-	@(link_name="adw_combo_row_set_expression")
+	@(link_name = "adw_combo_row_set_expression")
 	combo_row_set_expression :: proc(self: ^ComboRow, expression: ^gtk.Expression) ---
 	// Sets the factory for populating list items.
 	//
 	// This factory is always used for the item in the row. It is also used for
 	// items in the popup unless [property@ComboRow:list-factory] is set.
-	@(link_name="adw_combo_row_set_factory")
+	@(link_name = "adw_combo_row_set_factory")
 	combo_row_set_factory :: proc(self: ^ComboRow, factory: ^gtk.ListItemFactory) ---
 	// Sets the factory to use for creating header widgets for the popup.
-	@(link_name="adw_combo_row_set_header_factory")
+	@(link_name = "adw_combo_row_set_header_factory")
 	combo_row_set_header_factory :: proc(self: ^ComboRow, factory: ^gtk.ListItemFactory) ---
 	// Sets the factory for populating list items in the popup.
 	//
 	// If this is not set, [property@ComboRow:factory] is used.
-	@(link_name="adw_combo_row_set_list_factory")
+	@(link_name = "adw_combo_row_set_list_factory")
 	combo_row_set_list_factory :: proc(self: ^ComboRow, factory: ^gtk.ListItemFactory) ---
 	// Sets the model that provides the displayed items.
-	@(link_name="adw_combo_row_set_model")
+	@(link_name = "adw_combo_row_set_model")
 	combo_row_set_model :: proc(self: ^ComboRow, model: ^gio.ListModel) ---
 	// Sets the match mode for the search filter.
-	@(link_name="adw_combo_row_set_search_match_mode")
+	@(link_name = "adw_combo_row_set_search_match_mode")
 	combo_row_set_search_match_mode :: proc(self: ^ComboRow, search_match_mode: gtk.StringFilterMatchMode) ---
 	// Selects the item at the given position.
-	@(link_name="adw_combo_row_set_selected")
+	@(link_name = "adw_combo_row_set_selected")
 	combo_row_set_selected :: proc(self: ^ComboRow, position: c.uint) ---
 	// Sets whether to use the current value as the subtitle.
 	//
@@ -7875,15 +7875,15 @@ foreign lib {
 	//
 	// The subtitle is interpreted as Pango markup if
 	// [property@PreferencesRow:use-markup] is set to `TRUE`.
-	@(link_name="adw_combo_row_set_use_subtitle")
+	@(link_name = "adw_combo_row_set_use_subtitle")
 	combo_row_set_use_subtitle :: proc(self: ^ComboRow, use_subtitle: b32) ---
-	@(link_name="adw_dialog_get_type")
+	@(link_name = "adw_dialog_get_type")
 	dialog_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwDialog`.
-	@(link_name="adw_dialog_new")
+	@(link_name = "adw_dialog_new")
 	dialog_new :: proc() -> ^Dialog ---
 	// Adds @breakpoint to @self.
-	@(link_name="adw_dialog_add_breakpoint")
+	@(link_name = "adw_dialog_add_breakpoint")
 	dialog_add_breakpoint :: proc(self: ^Dialog, breakpoint: ^Breakpoint) ---
 	// Attempts to close @self.
 	//
@@ -7891,47 +7891,47 @@ foreign lib {
 	// [signal@Dialog::close-attempt] signal is emitted.
 	//
 	// See also: [method@Dialog.force_close].
-	@(link_name="adw_dialog_close")
+	@(link_name = "adw_dialog_close")
 	dialog_close :: proc(self: ^Dialog) -> b32 ---
 	// Closes @self.
 	//
 	// Unlike [method@Dialog.close], it succeeds even if [property@Dialog:can-close]
 	// is set to `FALSE`.
-	@(link_name="adw_dialog_force_close")
+	@(link_name = "adw_dialog_force_close")
 	dialog_force_close :: proc(self: ^Dialog) ---
 	// Gets whether @self can be closed.
-	@(link_name="adw_dialog_get_can_close")
+	@(link_name = "adw_dialog_get_can_close")
 	dialog_get_can_close :: proc(self: ^Dialog) -> b32 ---
 	// Gets the child widget of @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_dialog_get_child")
+	@(link_name = "adw_dialog_get_child")
 	dialog_get_child :: proc(self: ^Dialog) -> ^gtk.Widget ---
 	// Gets the height of the dialog's contents.
-	@(link_name="adw_dialog_get_content_height")
+	@(link_name = "adw_dialog_get_content_height")
 	dialog_get_content_height :: proc(self: ^Dialog) -> c.int ---
 	// Gets the width of the dialog's contents.
-	@(link_name="adw_dialog_get_content_width")
+	@(link_name = "adw_dialog_get_content_width")
 	dialog_get_content_width :: proc(self: ^Dialog) -> c.int ---
 	// Gets the current breakpoint.
 	// return transfer: none, nullable: true
-	@(link_name="adw_dialog_get_current_breakpoint")
+	@(link_name = "adw_dialog_get_current_breakpoint")
 	dialog_get_current_breakpoint :: proc(self: ^Dialog) -> ^Breakpoint ---
 	// Gets the default widget for @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_dialog_get_default_widget")
+	@(link_name = "adw_dialog_get_default_widget")
 	dialog_get_default_widget :: proc(self: ^Dialog) -> ^gtk.Widget ---
 	// Gets the focus widget for @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_dialog_get_focus")
+	@(link_name = "adw_dialog_get_focus")
 	dialog_get_focus :: proc(self: ^Dialog) -> ^gtk.Widget ---
 	// Gets whether to size content of @self automatically.
-	@(link_name="adw_dialog_get_follows_content_size")
+	@(link_name = "adw_dialog_get_follows_content_size")
 	dialog_get_follows_content_size :: proc(self: ^Dialog) -> b32 ---
 	// Gets presentation mode for @self.
-	@(link_name="adw_dialog_get_presentation_mode")
+	@(link_name = "adw_dialog_get_presentation_mode")
 	dialog_get_presentation_mode :: proc(self: ^Dialog) -> DialogPresentationMode ---
 	// Gets the title of @self.
-	@(link_name="adw_dialog_get_title")
+	@(link_name = "adw_dialog_get_title")
 	dialog_get_title :: proc(self: ^Dialog) -> cstring ---
 	// Presents @self within @parent's window.
 	//
@@ -7939,7 +7939,7 @@ foreign lib {
 	//
 	// If the window is an [class@Window] or [class@ApplicationWindow], the dialog
 	// will be shown within it. Otherwise, it will be a separate window.
-	@(link_name="adw_dialog_present")
+	@(link_name = "adw_dialog_present")
 	dialog_present :: proc(self: ^Dialog, parent: ^gtk.Widget) ---
 	// Sets whether @self can be closed.
 	//
@@ -7947,29 +7947,29 @@ foreign lib {
 	// [method@Dialog.close] will result in [signal@Dialog::close-attempt] being
 	// emitted instead, and bottom sheet close swipe will be disabled.
 	// [method@Dialog.force_close] still works.
-	@(link_name="adw_dialog_set_can_close")
+	@(link_name = "adw_dialog_set_can_close")
 	dialog_set_can_close :: proc(self: ^Dialog, can_close: b32) ---
 	// Sets the child widget of @self.
-	@(link_name="adw_dialog_set_child")
+	@(link_name = "adw_dialog_set_child")
 	dialog_set_child :: proc(self: ^Dialog, child: ^gtk.Widget) ---
 	// Sets the height of the dialog's contents.
 	//
 	// Set it to -1 to reset it to the content's natural height.
 	//
 	// See also: [property@Gtk.Window:default-height]
-	@(link_name="adw_dialog_set_content_height")
+	@(link_name = "adw_dialog_set_content_height")
 	dialog_set_content_height :: proc(self: ^Dialog, content_height: c.int) ---
 	// Sets the width of the dialog's contents.
 	//
 	// Set it to -1 to reset it to the content's natural width.
 	//
 	// See also: [property@Gtk.Window:default-width]
-	@(link_name="adw_dialog_set_content_width")
+	@(link_name = "adw_dialog_set_content_width")
 	dialog_set_content_width :: proc(self: ^Dialog, content_width: c.int) ---
 	// Sets the default widget for @self.
 	//
 	// It's activated when the user presses Enter.
-	@(link_name="adw_dialog_set_default_widget")
+	@(link_name = "adw_dialog_set_default_widget")
 	dialog_set_default_widget :: proc(self: ^Dialog, default_widget: ^gtk.Widget) ---
 	// Sets the focus widget for @self.
 	//
@@ -7979,7 +7979,7 @@ foreign lib {
 	// If focus is `NULL`, unsets the focus widget for this dialog. To set the focus
 	// to a particular widget in the dialog, it is usually more convenient to use
 	// [method@Gtk.Widget.grab_focus] instead of this function.
-	@(link_name="adw_dialog_set_focus")
+	@(link_name = "adw_dialog_set_focus")
 	dialog_set_focus :: proc(self: ^Dialog, focus: ^gtk.Widget) ---
 	// Sets whether to size content of @self automatically.
 	//
@@ -7988,7 +7988,7 @@ foreign lib {
 	// the content resizes, the dialog will immediately resize as well.
 	//
 	// See also: [property@Gtk.Window:resizable]
-	@(link_name="adw_dialog_set_follows_content_size")
+	@(link_name = "adw_dialog_set_follows_content_size")
 	dialog_set_follows_content_size :: proc(self: ^Dialog, follows_content_size: b32) ---
 	// Sets presentation mode for @self.
 	//
@@ -8001,83 +8001,83 @@ foreign lib {
 	// floating window or a bottom sheet respectively, regardless of available size.
 	//
 	// Presentation mode does nothing for dialogs presented as a window.
-	@(link_name="adw_dialog_set_presentation_mode")
+	@(link_name = "adw_dialog_set_presentation_mode")
 	dialog_set_presentation_mode :: proc(self: ^Dialog, presentation_mode: DialogPresentationMode) ---
 	// Sets the title of @self.
-	@(link_name="adw_dialog_set_title")
+	@(link_name = "adw_dialog_set_title")
 	dialog_set_title :: proc(self: ^Dialog, title: cstring) ---
-	@(link_name="adw_entry_row_get_type")
+	@(link_name = "adw_entry_row_get_type")
 	entry_row_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwEntryRow`.
-	@(link_name="adw_entry_row_new")
+	@(link_name = "adw_entry_row_new")
 	entry_row_new :: proc() -> ^gtk.Widget ---
 	// Adds a prefix widget to @self.
-	@(link_name="adw_entry_row_add_prefix")
+	@(link_name = "adw_entry_row_add_prefix")
 	entry_row_add_prefix :: proc(self: ^EntryRow, widget: ^gtk.Widget) ---
 	// Adds a suffix widget to @self.
-	@(link_name="adw_entry_row_add_suffix")
+	@(link_name = "adw_entry_row_add_suffix")
 	entry_row_add_suffix :: proc(self: ^EntryRow, widget: ^gtk.Widget) ---
 	// Gets whether activating the embedded entry can activate the default widget.
-	@(link_name="adw_entry_row_get_activates_default")
+	@(link_name = "adw_entry_row_get_activates_default")
 	entry_row_get_activates_default :: proc(self: ^EntryRow) -> b32 ---
 	// Gets Pango attributes applied to the text of the embedded entry.
 	// return transfer: full, nullable: true
-	@(link_name="adw_entry_row_get_attributes")
+	@(link_name = "adw_entry_row_get_attributes")
 	entry_row_get_attributes :: proc(self: ^EntryRow) -> ^pango.AttrList ---
 	// Gets whether to suggest emoji replacements on @self.
-	@(link_name="adw_entry_row_get_enable_emoji_completion")
+	@(link_name = "adw_entry_row_get_enable_emoji_completion")
 	entry_row_get_enable_emoji_completion :: proc(self: ^EntryRow) -> b32 ---
 	// Gets the additional input hints of @self.
-	@(link_name="adw_entry_row_get_input_hints")
+	@(link_name = "adw_entry_row_get_input_hints")
 	entry_row_get_input_hints :: proc(self: ^EntryRow) -> gtk.InputHints ---
 	// Gets the input purpose of @self.
-	@(link_name="adw_entry_row_get_input_purpose")
+	@(link_name = "adw_entry_row_get_input_purpose")
 	entry_row_get_input_purpose :: proc(self: ^EntryRow) -> gtk.InputPurpose ---
 	// Retrieves the maximum length of the entry.
-	@(link_name="adw_entry_row_get_max_length")
+	@(link_name = "adw_entry_row_get_max_length")
 	entry_row_get_max_length :: proc(self: ^EntryRow) -> c.int ---
 	// Gets whether @self can show the apply button.
-	@(link_name="adw_entry_row_get_show_apply_button")
+	@(link_name = "adw_entry_row_get_show_apply_button")
 	entry_row_get_show_apply_button :: proc(self: ^EntryRow) -> b32 ---
 	// Retrieves the current length of the text in @self.
-	@(link_name="adw_entry_row_get_text_length")
+	@(link_name = "adw_entry_row_get_text_length")
 	entry_row_get_text_length :: proc(self: ^EntryRow) -> c.uint ---
 	// Causes @self to have keyboard focus without selecting the text.
 	//
 	// See [method@Gtk.Text.grab_focus_without_selecting] for more information.
-	@(link_name="adw_entry_row_grab_focus_without_selecting")
+	@(link_name = "adw_entry_row_grab_focus_without_selecting")
 	entry_row_grab_focus_without_selecting :: proc(self: ^EntryRow) -> b32 ---
 	// Removes a child from @self.
-	@(link_name="adw_entry_row_remove")
+	@(link_name = "adw_entry_row_remove")
 	entry_row_remove :: proc(self: ^EntryRow, widget: ^gtk.Widget) ---
 	// Sets whether activating the embedded entry can activate the default widget.
-	@(link_name="adw_entry_row_set_activates_default")
+	@(link_name = "adw_entry_row_set_activates_default")
 	entry_row_set_activates_default :: proc(self: ^EntryRow, activates: b32) ---
 	// Sets Pango attributes to apply to the text of the embedded entry.
 	//
 	// The [struct@Pango.Attribute]'s `start_index` and `end_index` must refer to
 	// the [class@Gtk.EntryBuffer] text, i.e. without the preedit string.
-	@(link_name="adw_entry_row_set_attributes")
+	@(link_name = "adw_entry_row_set_attributes")
 	entry_row_set_attributes :: proc(self: ^EntryRow, attributes: ^pango.AttrList) ---
 	// Sets whether to suggest emoji replacements on @self.
 	//
 	// Emoji replacement is done with :-delimited names, like `:heart:`.
-	@(link_name="adw_entry_row_set_enable_emoji_completion")
+	@(link_name = "adw_entry_row_set_enable_emoji_completion")
 	entry_row_set_enable_emoji_completion :: proc(self: ^EntryRow, enable_emoji_completion: b32) ---
 	// Set additional input hints for @self.
 	//
 	// Input hints allow input methods to fine-tune their behavior.
 	//
 	// See also: [property@AdwEntryRow:input-purpose]
-	@(link_name="adw_entry_row_set_input_hints")
+	@(link_name = "adw_entry_row_set_input_hints")
 	entry_row_set_input_hints :: proc(self: ^EntryRow, hints: gtk.InputHints) ---
 	// Sets the input purpose of @self.
 	//
 	// The input purpose can be used by input methods to adjust their behavior.
-	@(link_name="adw_entry_row_set_input_purpose")
+	@(link_name = "adw_entry_row_set_input_purpose")
 	entry_row_set_input_purpose :: proc(self: ^EntryRow, purpose: gtk.InputPurpose) ---
 	// Sets the maximum length of the entry.
-	@(link_name="adw_entry_row_set_max_length")
+	@(link_name = "adw_entry_row_set_max_length")
 	entry_row_set_max_length :: proc(self: ^EntryRow, max_length: c.int) ---
 	// Sets whether @self can show the apply button.
 	//
@@ -8088,193 +8088,193 @@ foreign lib {
 	// This is useful if changing the entry contents can trigger an expensive
 	// operation, e.g. network activity, to avoid triggering it after typing every
 	// character.
-	@(link_name="adw_entry_row_set_show_apply_button")
+	@(link_name = "adw_entry_row_set_show_apply_button")
 	entry_row_set_show_apply_button :: proc(self: ^EntryRow, show_apply_button: b32) ---
-	@(link_name="adw_enum_list_item_get_type")
+	@(link_name = "adw_enum_list_item_get_type")
 	enum_list_item_get_type :: proc() -> c.size_t ---
 	// Gets the enum value name.
-	@(link_name="adw_enum_list_item_get_name")
+	@(link_name = "adw_enum_list_item_get_name")
 	enum_list_item_get_name :: proc(self: ^EnumListItem) -> cstring ---
 	// Gets the enum value nick.
-	@(link_name="adw_enum_list_item_get_nick")
+	@(link_name = "adw_enum_list_item_get_nick")
 	enum_list_item_get_nick :: proc(self: ^EnumListItem) -> cstring ---
 	// Gets the enum value.
-	@(link_name="adw_enum_list_item_get_value")
+	@(link_name = "adw_enum_list_item_get_value")
 	enum_list_item_get_value :: proc(self: ^EnumListItem) -> c.int ---
-	@(link_name="adw_enum_list_model_get_type")
+	@(link_name = "adw_enum_list_model_get_type")
 	enum_list_model_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwEnumListModel` for @enum_type.
 	// return transfer: full, nullable: false
-	@(link_name="adw_enum_list_model_new")
+	@(link_name = "adw_enum_list_model_new")
 	enum_list_model_new :: proc(enum_type: c.size_t) -> ^EnumListModel ---
 	// Finds the position of a given enum value in @self.
 	//
 	// If the value is not found, [const@Gtk.INVALID_LIST_POSITION] is returned.
-	@(link_name="adw_enum_list_model_find_position")
+	@(link_name = "adw_enum_list_model_find_position")
 	enum_list_model_find_position :: proc(self: ^EnumListModel, value: c.int) -> c.uint ---
 	// Gets the type of the enum represented by @self.
-	@(link_name="adw_enum_list_model_get_enum_type")
+	@(link_name = "adw_enum_list_model_get_enum_type")
 	enum_list_model_get_enum_type :: proc(self: ^EnumListModel) -> c.size_t ---
-	@(link_name="adw_expander_row_get_type")
+	@(link_name = "adw_expander_row_get_type")
 	expander_row_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwExpanderRow`.
-	@(link_name="adw_expander_row_new")
+	@(link_name = "adw_expander_row_new")
 	expander_row_new :: proc() -> ^gtk.Widget ---
 	// Adds an action widget to @self.
-	@(link_name="adw_expander_row_add_action")
+	@(link_name = "adw_expander_row_add_action")
 	expander_row_add_action :: proc(self: ^ExpanderRow, widget: ^gtk.Widget) ---
 	// Adds a prefix widget to @self.
-	@(link_name="adw_expander_row_add_prefix")
+	@(link_name = "adw_expander_row_add_prefix")
 	expander_row_add_prefix :: proc(self: ^ExpanderRow, widget: ^gtk.Widget) ---
 	// Adds a widget to @self.
 	//
 	// The widget will appear in the expanding list below @self.
-	@(link_name="adw_expander_row_add_row")
+	@(link_name = "adw_expander_row_add_row")
 	expander_row_add_row :: proc(self: ^ExpanderRow, child: ^gtk.Widget) ---
 	// Adds an suffix widget to @self.
-	@(link_name="adw_expander_row_add_suffix")
+	@(link_name = "adw_expander_row_add_suffix")
 	expander_row_add_suffix :: proc(self: ^ExpanderRow, widget: ^gtk.Widget) ---
 	// Gets whether the expansion of @self is enabled.
-	@(link_name="adw_expander_row_get_enable_expansion")
+	@(link_name = "adw_expander_row_get_enable_expansion")
 	expander_row_get_enable_expansion :: proc(self: ^ExpanderRow) -> b32 ---
 	// Gets whether @self is expanded.
-	@(link_name="adw_expander_row_get_expanded")
+	@(link_name = "adw_expander_row_get_expanded")
 	expander_row_get_expanded :: proc(self: ^ExpanderRow) -> b32 ---
 	// Gets the icon name for @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_expander_row_get_icon_name")
+	@(link_name = "adw_expander_row_get_icon_name")
 	expander_row_get_icon_name :: proc(self: ^ExpanderRow) -> cstring ---
 	// Gets whether the switch enabling the expansion of @self is visible.
-	@(link_name="adw_expander_row_get_show_enable_switch")
+	@(link_name = "adw_expander_row_get_show_enable_switch")
 	expander_row_get_show_enable_switch :: proc(self: ^ExpanderRow) -> b32 ---
 	// Gets the subtitle for @self.
-	@(link_name="adw_expander_row_get_subtitle")
+	@(link_name = "adw_expander_row_get_subtitle")
 	expander_row_get_subtitle :: proc(self: ^ExpanderRow) -> cstring ---
 	// Gets the number of lines at the end of which the subtitle label will be
 	// ellipsized.
-	@(link_name="adw_expander_row_get_subtitle_lines")
+	@(link_name = "adw_expander_row_get_subtitle_lines")
 	expander_row_get_subtitle_lines :: proc(self: ^ExpanderRow) -> c.int ---
 	// Gets the number of lines at the end of which the title label will be
 	// ellipsized.
-	@(link_name="adw_expander_row_get_title_lines")
+	@(link_name = "adw_expander_row_get_title_lines")
 	expander_row_get_title_lines :: proc(self: ^ExpanderRow) -> c.int ---
 	// Removes a child from @self.
-	@(link_name="adw_expander_row_remove")
+	@(link_name = "adw_expander_row_remove")
 	expander_row_remove :: proc(self: ^ExpanderRow, child: ^gtk.Widget) ---
 	// Sets whether the expansion of @self is enabled.
-	@(link_name="adw_expander_row_set_enable_expansion")
+	@(link_name = "adw_expander_row_set_enable_expansion")
 	expander_row_set_enable_expansion :: proc(self: ^ExpanderRow, enable_expansion: b32) ---
 	// Sets whether @self is expanded.
-	@(link_name="adw_expander_row_set_expanded")
+	@(link_name = "adw_expander_row_set_expanded")
 	expander_row_set_expanded :: proc(self: ^ExpanderRow, expanded: b32) ---
 	// Sets the icon name for @self.
-	@(link_name="adw_expander_row_set_icon_name")
+	@(link_name = "adw_expander_row_set_icon_name")
 	expander_row_set_icon_name :: proc(self: ^ExpanderRow, icon_name: cstring) ---
 	// Sets whether the switch enabling the expansion of @self is visible.
-	@(link_name="adw_expander_row_set_show_enable_switch")
+	@(link_name = "adw_expander_row_set_show_enable_switch")
 	expander_row_set_show_enable_switch :: proc(self: ^ExpanderRow, show_enable_switch: b32) ---
 	// Sets the subtitle for @self.
 	//
 	// The subtitle is interpreted as Pango markup unless
 	// [property@PreferencesRow:use-markup] is set to `FALSE`.
-	@(link_name="adw_expander_row_set_subtitle")
+	@(link_name = "adw_expander_row_set_subtitle")
 	expander_row_set_subtitle :: proc(self: ^ExpanderRow, subtitle: cstring) ---
 	// Sets the number of lines at the end of which the subtitle label will be
 	// ellipsized.
 	//
 	// If the value is 0, the number of lines won't be limited.
-	@(link_name="adw_expander_row_set_subtitle_lines")
+	@(link_name = "adw_expander_row_set_subtitle_lines")
 	expander_row_set_subtitle_lines :: proc(self: ^ExpanderRow, subtitle_lines: c.int) ---
 	// Sets the number of lines at the end of which the title label will be
 	// ellipsized.
 	//
 	// If the value is 0, the number of lines won't be limited.
-	@(link_name="adw_expander_row_set_title_lines")
+	@(link_name = "adw_expander_row_set_title_lines")
 	expander_row_set_title_lines :: proc(self: ^ExpanderRow, title_lines: c.int) ---
-	@(link_name="adw_flap_get_type")
+	@(link_name = "adw_flap_get_type")
 	flap_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwFlap`.
-	@(link_name="adw_flap_new")
+	@(link_name = "adw_flap_new")
 	flap_new :: proc() -> ^gtk.Widget ---
 	// Gets the content widget for @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_flap_get_content")
+	@(link_name = "adw_flap_get_content")
 	flap_get_content :: proc(self: ^Flap) -> ^gtk.Widget ---
 	// Gets the flap widget for @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_flap_get_flap")
+	@(link_name = "adw_flap_get_flap")
 	flap_get_flap :: proc(self: ^Flap) -> ^gtk.Widget ---
 	// Gets the flap position for @self.
-	@(link_name="adw_flap_get_flap_position")
+	@(link_name = "adw_flap_get_flap_position")
 	flap_get_flap_position :: proc(self: ^Flap) -> gtk.PackType ---
 	// Gets the fold transition animation duration for @self, in milliseconds.
-	@(link_name="adw_flap_get_fold_duration")
+	@(link_name = "adw_flap_get_fold_duration")
 	flap_get_fold_duration :: proc(self: ^Flap) -> c.uint ---
 	// Gets the fold policy for @self.
-	@(link_name="adw_flap_get_fold_policy")
+	@(link_name = "adw_flap_get_fold_policy")
 	flap_get_fold_policy :: proc(self: ^Flap) -> FlapFoldPolicy ---
 	// Gets the fold threshold policy for @self.
-	@(link_name="adw_flap_get_fold_threshold_policy")
+	@(link_name = "adw_flap_get_fold_threshold_policy")
 	flap_get_fold_threshold_policy :: proc(self: ^Flap) -> FoldThresholdPolicy ---
 	// Gets whether @self is currently folded.
 	//
 	// See [property@Flap:fold-policy].
-	@(link_name="adw_flap_get_folded")
+	@(link_name = "adw_flap_get_folded")
 	flap_get_folded :: proc(self: ^Flap) -> b32 ---
 	// Gets whether @self is locked.
-	@(link_name="adw_flap_get_locked")
+	@(link_name = "adw_flap_get_locked")
 	flap_get_locked :: proc(self: ^Flap) -> b32 ---
 	// Gets whether @self is modal.
-	@(link_name="adw_flap_get_modal")
+	@(link_name = "adw_flap_get_modal")
 	flap_get_modal :: proc(self: ^Flap) -> b32 ---
 	// Gets whether the flap widget is revealed for @self.
-	@(link_name="adw_flap_get_reveal_flap")
+	@(link_name = "adw_flap_get_reveal_flap")
 	flap_get_reveal_flap :: proc(self: ^Flap) -> b32 ---
 	// Gets the reveal animation spring parameters for @self.
 	// return transfer: full, nullable: false
-	@(link_name="adw_flap_get_reveal_params")
+	@(link_name = "adw_flap_get_reveal_params")
 	flap_get_reveal_params :: proc(self: ^Flap) -> ^SpringParams ---
 	// Gets the current reveal progress for @self.
 	//
 	// 0 means fully hidden, 1 means fully revealed.
 	//
 	// See [property@Flap:reveal-flap].
-	@(link_name="adw_flap_get_reveal_progress")
+	@(link_name = "adw_flap_get_reveal_progress")
 	flap_get_reveal_progress :: proc(self: ^Flap) -> c.double ---
 	// Gets the separator widget for @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_flap_get_separator")
+	@(link_name = "adw_flap_get_separator")
 	flap_get_separator :: proc(self: ^Flap) -> ^gtk.Widget ---
 	// Gets whether @self can be closed with a swipe gesture.
-	@(link_name="adw_flap_get_swipe_to_close")
+	@(link_name = "adw_flap_get_swipe_to_close")
 	flap_get_swipe_to_close :: proc(self: ^Flap) -> b32 ---
 	// Gets whether @self can be opened with a swipe gesture.
-	@(link_name="adw_flap_get_swipe_to_open")
+	@(link_name = "adw_flap_get_swipe_to_open")
 	flap_get_swipe_to_open :: proc(self: ^Flap) -> b32 ---
 	// Gets the type of animation used for reveal and fold transitions in @self.
-	@(link_name="adw_flap_get_transition_type")
+	@(link_name = "adw_flap_get_transition_type")
 	flap_get_transition_type :: proc(self: ^Flap) -> FlapTransitionType ---
 	// Sets the content widget for @self.
 	//
 	// It's always displayed when unfolded, and partially visible when folded.
-	@(link_name="adw_flap_set_content")
+	@(link_name = "adw_flap_set_content")
 	flap_set_content :: proc(self: ^Flap, content: ^gtk.Widget) ---
 	// Sets the flap widget for @self.
 	//
 	// It's only visible when [property@Flap:reveal-progress] is greater than 0.
-	@(link_name="adw_flap_set_flap")
+	@(link_name = "adw_flap_set_flap")
 	flap_set_flap :: proc(self: ^Flap, flap: ^gtk.Widget) ---
 	// Sets the flap position for @self.
 	//
 	// If it's set to [enum@Gtk.PackType.start], the flap is displayed before the
 	// content, if [enum@Gtk.PackType.end], it's displayed after the content.
-	@(link_name="adw_flap_set_flap_position")
+	@(link_name = "adw_flap_set_flap_position")
 	flap_set_flap_position :: proc(self: ^Flap, position: gtk.PackType) ---
 	// Sets the fold transition animation duration for @self, in milliseconds.
-	@(link_name="adw_flap_set_fold_duration")
+	@(link_name = "adw_flap_set_fold_duration")
 	flap_set_fold_duration :: proc(self: ^Flap, duration: c.uint) ---
 	// Sets the fold policy for @self.
-	@(link_name="adw_flap_set_fold_policy")
+	@(link_name = "adw_flap_set_fold_policy")
 	flap_set_fold_policy :: proc(self: ^Flap, policy: FlapFoldPolicy) ---
 	// Sets the fold threshold policy for @self.
 	//
@@ -8284,24 +8284,24 @@ foreign lib {
 	//
 	// This can be useful if you have a long ellipsizing label and want to let it
 	// ellipsize instead of immediately folding.
-	@(link_name="adw_flap_set_fold_threshold_policy")
+	@(link_name = "adw_flap_set_fold_threshold_policy")
 	flap_set_fold_threshold_policy :: proc(self: ^Flap, policy: FoldThresholdPolicy) ---
 	// Sets whether @self is locked.
 	//
 	// If `FALSE`, folding when the flap is revealed automatically closes it, and
 	// unfolding it when the flap is not revealed opens it. If `TRUE`,
 	// [property@Flap:reveal-flap] value never changes on its own.
-	@(link_name="adw_flap_set_locked")
+	@(link_name = "adw_flap_set_locked")
 	flap_set_locked :: proc(self: ^Flap, locked: b32) ---
 	// Sets whether @self is modal.
 	//
 	// If `TRUE`, clicking the content widget while flap is revealed, as well as
 	// pressing the <kbd>Esc</kbd> key, will close the flap. If `FALSE`, clicks are
 	// passed through to the content widget.
-	@(link_name="adw_flap_set_modal")
+	@(link_name = "adw_flap_set_modal")
 	flap_set_modal :: proc(self: ^Flap, modal: b32) ---
 	// Sets whether the flap widget is revealed for @self.
-	@(link_name="adw_flap_set_reveal_flap")
+	@(link_name = "adw_flap_set_reveal_flap")
 	flap_set_reveal_flap :: proc(self: ^Flap, reveal_flap: b32) ---
 	// Sets the reveal animation spring parameters for @self.
 	//
@@ -8310,26 +8310,26 @@ foreign lib {
 	// ```c
 	// adw_spring_params_new (1, 0.5, 500)
 	// ```
-	@(link_name="adw_flap_set_reveal_params")
+	@(link_name = "adw_flap_set_reveal_params")
 	flap_set_reveal_params :: proc(self: ^Flap, params: ^SpringParams) ---
 	// Sets the separator widget for @self.
 	//
 	// It's displayed between content and flap when there's no shadow to display.
 	// When exactly it's visible depends on the [property@Flap:transition-type]
 	// value.
-	@(link_name="adw_flap_set_separator")
+	@(link_name = "adw_flap_set_separator")
 	flap_set_separator :: proc(self: ^Flap, separator: ^gtk.Widget) ---
 	// Sets whether @self can be closed with a swipe gesture.
 	//
 	// The area that can be swiped depends on the [property@Flap:transition-type]
 	// value.
-	@(link_name="adw_flap_set_swipe_to_close")
+	@(link_name = "adw_flap_set_swipe_to_close")
 	flap_set_swipe_to_close :: proc(self: ^Flap, swipe_to_close: b32) ---
 	// Sets whether @self can be opened with a swipe gesture.
 	//
 	// The area that can be swiped depends on the [property@Flap:transition-type]
 	// value.
-	@(link_name="adw_flap_set_swipe_to_open")
+	@(link_name = "adw_flap_set_swipe_to_open")
 	flap_set_swipe_to_open :: proc(self: ^Flap, swipe_to_open: b32) ---
 	// Sets the type of animation used for reveal and fold transitions in @self.
 	//
@@ -8337,50 +8337,50 @@ foreign lib {
 	// be seen through it with [enum@Adw.FlapTransitionType.over] transitions; add
 	// the [`.background`](style-classes.html#background) style class to it if this
 	// is unwanted.
-	@(link_name="adw_flap_set_transition_type")
+	@(link_name = "adw_flap_set_transition_type")
 	flap_set_transition_type :: proc(self: ^Flap, transition_type: FlapTransitionType) ---
-	@(link_name="adw_header_bar_get_type")
+	@(link_name = "adw_header_bar_get_type")
 	header_bar_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwHeaderBar`.
-	@(link_name="adw_header_bar_new")
+	@(link_name = "adw_header_bar_new")
 	header_bar_new :: proc() -> ^gtk.Widget ---
 	// Gets the policy for aligning the center widget.
-	@(link_name="adw_header_bar_get_centering_policy")
+	@(link_name = "adw_header_bar_get_centering_policy")
 	header_bar_get_centering_policy :: proc(self: ^HeaderBar) -> CenteringPolicy ---
 	// Gets the decoration layout for @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_header_bar_get_decoration_layout")
+	@(link_name = "adw_header_bar_get_decoration_layout")
 	header_bar_get_decoration_layout :: proc(self: ^HeaderBar) -> cstring ---
 	// Gets whether @self can show the back button.
-	@(link_name="adw_header_bar_get_show_back_button")
+	@(link_name = "adw_header_bar_get_show_back_button")
 	header_bar_get_show_back_button :: proc(self: ^HeaderBar) -> b32 ---
 	// Gets whether to show title buttons at the end of @self.
-	@(link_name="adw_header_bar_get_show_end_title_buttons")
+	@(link_name = "adw_header_bar_get_show_end_title_buttons")
 	header_bar_get_show_end_title_buttons :: proc(self: ^HeaderBar) -> b32 ---
 	// Gets whether to show title buttons at the start of @self.
-	@(link_name="adw_header_bar_get_show_start_title_buttons")
+	@(link_name = "adw_header_bar_get_show_start_title_buttons")
 	header_bar_get_show_start_title_buttons :: proc(self: ^HeaderBar) -> b32 ---
 	// Gets whether the title widget should be shown.
-	@(link_name="adw_header_bar_get_show_title")
+	@(link_name = "adw_header_bar_get_show_title")
 	header_bar_get_show_title :: proc(self: ^HeaderBar) -> b32 ---
 	// Gets the title widget widget of @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_header_bar_get_title_widget")
+	@(link_name = "adw_header_bar_get_title_widget")
 	header_bar_get_title_widget :: proc(self: ^HeaderBar) -> ^gtk.Widget ---
 	// Adds @child to @self, packed with reference to the end of @self.
-	@(link_name="adw_header_bar_pack_end")
+	@(link_name = "adw_header_bar_pack_end")
 	header_bar_pack_end :: proc(self: ^HeaderBar, child: ^gtk.Widget) ---
 	// Adds @child to @self, packed with reference to the start of the @self.
-	@(link_name="adw_header_bar_pack_start")
+	@(link_name = "adw_header_bar_pack_start")
 	header_bar_pack_start :: proc(self: ^HeaderBar, child: ^gtk.Widget) ---
 	// Removes a child from @self.
 	//
 	// The child must have been added with [method@HeaderBar.pack_start],
 	// [method@HeaderBar.pack_end] or [property@HeaderBar:title-widget].
-	@(link_name="adw_header_bar_remove")
+	@(link_name = "adw_header_bar_remove")
 	header_bar_remove :: proc(self: ^HeaderBar, child: ^gtk.Widget) ---
 	// Sets the policy for aligning the center widget.
-	@(link_name="adw_header_bar_set_centering_policy")
+	@(link_name = "adw_header_bar_set_centering_policy")
 	header_bar_set_centering_policy :: proc(self: ^HeaderBar, centering_policy: CenteringPolicy) ---
 	// Sets the decoration layout for @self.
 	//
@@ -8394,13 +8394,13 @@ foreign lib {
 	//
 	// For example, “icon:minimize,maximize,close” specifies an icon at the start,
 	// and minimize, maximize and close buttons at the end.
-	@(link_name="adw_header_bar_set_decoration_layout")
+	@(link_name = "adw_header_bar_set_decoration_layout")
 	header_bar_set_decoration_layout :: proc(self: ^HeaderBar, layout: cstring) ---
 	// Sets whether @self can show the back button.
 	//
 	// The back button will never be shown unless the header bar is placed inside an
 	// [class@NavigationView]. Usually, there is no reason to set it to `FALSE`.
-	@(link_name="adw_header_bar_set_show_back_button")
+	@(link_name = "adw_header_bar_set_show_back_button")
 	header_bar_set_show_back_button :: proc(self: ^HeaderBar, show_back_button: b32) ---
 	// Sets whether to show title buttons at the end of @self.
 	//
@@ -8409,7 +8409,7 @@ foreign lib {
 	// Which buttons are actually shown and where is determined by the
 	// [property@HeaderBar:decoration-layout] property, and by the state of the
 	// window (e.g. a close button will not be shown if the window can't be closed).
-	@(link_name="adw_header_bar_set_show_end_title_buttons")
+	@(link_name = "adw_header_bar_set_show_end_title_buttons")
 	header_bar_set_show_end_title_buttons :: proc(self: ^HeaderBar, setting: b32) ---
 	// Sets whether to show title buttons at the start of @self.
 	//
@@ -8418,10 +8418,10 @@ foreign lib {
 	// Which buttons are actually shown and where is determined by the
 	// [property@HeaderBar:decoration-layout] property, and by the state of the
 	// window (e.g. a close button will not be shown if the window can't be closed).
-	@(link_name="adw_header_bar_set_show_start_title_buttons")
+	@(link_name = "adw_header_bar_set_show_start_title_buttons")
 	header_bar_set_show_start_title_buttons :: proc(self: ^HeaderBar, setting: b32) ---
 	// Sets whether the title widget should be shown.
-	@(link_name="adw_header_bar_set_show_title")
+	@(link_name = "adw_header_bar_set_show_title")
 	header_bar_set_show_title :: proc(self: ^HeaderBar, show_title: b32) ---
 	// Sets the title widget for @self.
 	//
@@ -8439,26 +8439,26 @@ foreign lib {
 	//   </property>
 	// </object>
 	// ```
-	@(link_name="adw_header_bar_set_title_widget")
+	@(link_name = "adw_header_bar_set_title_widget")
 	header_bar_set_title_widget :: proc(self: ^HeaderBar, title_widget: ^gtk.Widget) ---
-	@(link_name="adw_inline_view_switcher_get_type")
+	@(link_name = "adw_inline_view_switcher_get_type")
 	inline_view_switcher_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwInlineViewSwitcher`.
-	@(link_name="adw_inline_view_switcher_new")
+	@(link_name = "adw_inline_view_switcher_new")
 	inline_view_switcher_new :: proc() -> ^gtk.Widget ---
 	// Gets whether the toggles can be smaller than the natural size of their
 	// contents.
-	@(link_name="adw_inline_view_switcher_get_can_shrink")
+	@(link_name = "adw_inline_view_switcher_get_can_shrink")
 	inline_view_switcher_get_can_shrink :: proc(self: ^InlineViewSwitcher) -> b32 ---
 	// Gets the display mode of @self.
-	@(link_name="adw_inline_view_switcher_get_display_mode")
+	@(link_name = "adw_inline_view_switcher_get_display_mode")
 	inline_view_switcher_get_display_mode :: proc(self: ^InlineViewSwitcher) -> InlineViewSwitcherDisplayMode ---
 	// Gets whether all toggles within @self take the same size.
-	@(link_name="adw_inline_view_switcher_get_homogeneous")
+	@(link_name = "adw_inline_view_switcher_get_homogeneous")
 	inline_view_switcher_get_homogeneous :: proc(self: ^InlineViewSwitcher) -> b32 ---
 	// Gets the stack @self controls.
 	// return transfer: none, nullable: true
-	@(link_name="adw_inline_view_switcher_get_stack")
+	@(link_name = "adw_inline_view_switcher_get_stack")
 	inline_view_switcher_get_stack :: proc(self: ^InlineViewSwitcher) -> ^ViewStack ---
 	// Sets whether the toggles can be smaller than the natural size of their
 	// contents.
@@ -8466,7 +8466,7 @@ foreign lib {
 	// If @can_shrink is `TRUE`, the toggle labels will ellipsize.
 	//
 	// See [property@ToggleGroup:can-shrink].
-	@(link_name="adw_inline_view_switcher_set_can_shrink")
+	@(link_name = "adw_inline_view_switcher_set_can_shrink")
 	inline_view_switcher_set_can_shrink :: proc(self: ^InlineViewSwitcher, can_shrink: b32) ---
 	// Sets the display mode of @self.
 	//
@@ -8476,45 +8476,45 @@ foreign lib {
 	//   <source srcset="inline-view-switcher-display-modes-dark.png" media="(prefers-color-scheme: dark)">
 	//   <img src="inline-view-switcher-display-modes.png" alt="inline-view-switcher-display-modes">
 	// </picture>
-	@(link_name="adw_inline_view_switcher_set_display_mode")
+	@(link_name = "adw_inline_view_switcher_set_display_mode")
 	inline_view_switcher_set_display_mode :: proc(self: ^InlineViewSwitcher, mode: InlineViewSwitcherDisplayMode) ---
 	// Sets whether all toggles within @self take the same size.
-	@(link_name="adw_inline_view_switcher_set_homogeneous")
+	@(link_name = "adw_inline_view_switcher_set_homogeneous")
 	inline_view_switcher_set_homogeneous :: proc(self: ^InlineViewSwitcher, homogeneous: b32) ---
 	// Sets the stack to control.
-	@(link_name="adw_inline_view_switcher_set_stack")
+	@(link_name = "adw_inline_view_switcher_set_stack")
 	inline_view_switcher_set_stack :: proc(self: ^InlineViewSwitcher, stack: ^ViewStack) ---
-	@(link_name="adw_layout_get_type")
+	@(link_name = "adw_layout_get_type")
 	layout_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwLayout` that contains @content.
 	// return transfer: full, nullable: false
-	@(link_name="adw_layout_new")
+	@(link_name = "adw_layout_new")
 	layout_new :: proc(content: ^gtk.Widget) -> ^Layout ---
 	// Gets the content widget.
-	@(link_name="adw_layout_get_content")
+	@(link_name = "adw_layout_get_content")
 	layout_get_content :: proc(self: ^Layout) -> ^gtk.Widget ---
 	// Gets the name of the layout.
 	// return transfer: none, nullable: true
-	@(link_name="adw_layout_get_name")
+	@(link_name = "adw_layout_get_name")
 	layout_get_name :: proc(self: ^Layout) -> cstring ---
 	// Sets the name of the layout.
-	@(link_name="adw_layout_set_name")
+	@(link_name = "adw_layout_set_name")
 	layout_set_name :: proc(self: ^Layout, name: cstring) ---
-	@(link_name="adw_layout_slot_get_type")
+	@(link_name = "adw_layout_slot_get_type")
 	layout_slot_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwLayoutSlot` with its ID set to @id.
-	@(link_name="adw_layout_slot_new")
+	@(link_name = "adw_layout_slot_new")
 	layout_slot_new :: proc(id: cstring) -> ^gtk.Widget ---
 	// Gets the slot id of @self.
-	@(link_name="adw_layout_slot_get_slot_id")
+	@(link_name = "adw_layout_slot_get_slot_id")
 	layout_slot_get_slot_id :: proc(self: ^LayoutSlot) -> cstring ---
-	@(link_name="adw_leaflet_get_type")
+	@(link_name = "adw_leaflet_get_type")
 	leaflet_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwLeaflet`.
-	@(link_name="adw_leaflet_new")
+	@(link_name = "adw_leaflet_new")
 	leaflet_new :: proc() -> ^gtk.Widget ---
 	// Adds a child to @self.
-	@(link_name="adw_leaflet_append")
+	@(link_name = "adw_leaflet_append")
 	leaflet_append :: proc(self: ^Leaflet, child: ^gtk.Widget) -> ^LeafletPage ---
 	// Finds the previous or next navigatable child.
 	//
@@ -8525,16 +8525,16 @@ foreign lib {
 	//
 	// See [property@LeafletPage:navigatable].
 	// return transfer: none, nullable: true
-	@(link_name="adw_leaflet_get_adjacent_child")
+	@(link_name = "adw_leaflet_get_adjacent_child")
 	leaflet_get_adjacent_child :: proc(self: ^Leaflet, direction: NavigationDirection) -> ^gtk.Widget ---
 	// Gets whether gestures and shortcuts for navigating backward are enabled.
-	@(link_name="adw_leaflet_get_can_navigate_back")
+	@(link_name = "adw_leaflet_get_can_navigate_back")
 	leaflet_get_can_navigate_back :: proc(self: ^Leaflet) -> b32 ---
 	// Gets whether gestures and shortcuts for navigating forward are enabled.
-	@(link_name="adw_leaflet_get_can_navigate_forward")
+	@(link_name = "adw_leaflet_get_can_navigate_forward")
 	leaflet_get_can_navigate_forward :: proc(self: ^Leaflet) -> b32 ---
 	// Gets whether @self can unfold.
-	@(link_name="adw_leaflet_get_can_unfold")
+	@(link_name = "adw_leaflet_get_can_unfold")
 	leaflet_get_can_unfold :: proc(self: ^Leaflet) -> b32 ---
 	// Finds the child of @self with @name.
 	//
@@ -8542,33 +8542,33 @@ foreign lib {
 	//
 	// See [property@LeafletPage:name].
 	// return transfer: none, nullable: true
-	@(link_name="adw_leaflet_get_child_by_name")
+	@(link_name = "adw_leaflet_get_child_by_name")
 	leaflet_get_child_by_name :: proc(self: ^Leaflet, name: cstring) -> ^gtk.Widget ---
 	// Gets the child transition spring parameters for @self.
 	// return transfer: full, nullable: false
-	@(link_name="adw_leaflet_get_child_transition_params")
+	@(link_name = "adw_leaflet_get_child_transition_params")
 	leaflet_get_child_transition_params :: proc(self: ^Leaflet) -> ^SpringParams ---
 	// Gets whether a child transition is currently running for @self.
-	@(link_name="adw_leaflet_get_child_transition_running")
+	@(link_name = "adw_leaflet_get_child_transition_running")
 	leaflet_get_child_transition_running :: proc(self: ^Leaflet) -> b32 ---
 	// Gets the fold threshold policy for @self.
-	@(link_name="adw_leaflet_get_fold_threshold_policy")
+	@(link_name = "adw_leaflet_get_fold_threshold_policy")
 	leaflet_get_fold_threshold_policy :: proc(self: ^Leaflet) -> FoldThresholdPolicy ---
 	// Gets whether @self is folded.
 	//
 	// The leaflet will be folded if the size allocated to it is smaller than the
 	// sum of the minimum or natural sizes of the children (see
 	// [property@Leaflet:fold-threshold-policy]), it will be unfolded otherwise.
-	@(link_name="adw_leaflet_get_folded")
+	@(link_name = "adw_leaflet_get_folded")
 	leaflet_get_folded :: proc(self: ^Leaflet) -> b32 ---
 	// Gets whether @self is homogeneous.
-	@(link_name="adw_leaflet_get_homogeneous")
+	@(link_name = "adw_leaflet_get_homogeneous")
 	leaflet_get_homogeneous :: proc(self: ^Leaflet) -> b32 ---
 	// Gets the mode transition animation duration for @self.
-	@(link_name="adw_leaflet_get_mode_transition_duration")
+	@(link_name = "adw_leaflet_get_mode_transition_duration")
 	leaflet_get_mode_transition_duration :: proc(self: ^Leaflet) -> c.uint ---
 	// Returns the [class@LeafletPage] object for @child.
-	@(link_name="adw_leaflet_get_page")
+	@(link_name = "adw_leaflet_get_page")
 	leaflet_get_page :: proc(self: ^Leaflet, child: ^gtk.Widget) -> ^LeafletPage ---
 	// Returns a [iface@Gio.ListModel] that contains the pages of the leaflet.
 	//
@@ -8576,23 +8576,23 @@ foreign lib {
 	// [iface@Gtk.SelectionModel] and can be used to track and change the visible
 	// page.
 	// return transfer: full, nullable: false
-	@(link_name="adw_leaflet_get_pages")
+	@(link_name = "adw_leaflet_get_pages")
 	leaflet_get_pages :: proc(self: ^Leaflet) -> ^gtk.SelectionModel ---
 	// Gets the type of animation used for transitions between modes and children.
-	@(link_name="adw_leaflet_get_transition_type")
+	@(link_name = "adw_leaflet_get_transition_type")
 	leaflet_get_transition_type :: proc(self: ^Leaflet) -> LeafletTransitionType ---
 	// Gets the widget currently visible when the leaflet is folded.
 	// return transfer: none, nullable: true
-	@(link_name="adw_leaflet_get_visible_child")
+	@(link_name = "adw_leaflet_get_visible_child")
 	leaflet_get_visible_child :: proc(self: ^Leaflet) -> ^gtk.Widget ---
 	// Gets the name of the currently visible child widget.
 	// return transfer: none, nullable: true
-	@(link_name="adw_leaflet_get_visible_child_name")
+	@(link_name = "adw_leaflet_get_visible_child_name")
 	leaflet_get_visible_child_name :: proc(self: ^Leaflet) -> cstring ---
 	// Inserts @child in the position after @sibling in the list of children.
 	//
 	// If @sibling is `NULL`, inserts @child at the first position.
-	@(link_name="adw_leaflet_insert_child_after")
+	@(link_name = "adw_leaflet_insert_child_after")
 	leaflet_insert_child_after :: proc(self: ^Leaflet, child: ^gtk.Widget, sibling: ^gtk.Widget) -> ^LeafletPage ---
 	// Navigates to the previous or next child.
 	//
@@ -8601,18 +8601,18 @@ foreign lib {
 	//
 	// This will be the same child as returned by
 	// [method@Leaflet.get_adjacent_child] or navigated to via swipe gestures.
-	@(link_name="adw_leaflet_navigate")
+	@(link_name = "adw_leaflet_navigate")
 	leaflet_navigate :: proc(self: ^Leaflet, direction: NavigationDirection) -> b32 ---
 	// Inserts @child at the first position in @self.
-	@(link_name="adw_leaflet_prepend")
+	@(link_name = "adw_leaflet_prepend")
 	leaflet_prepend :: proc(self: ^Leaflet, child: ^gtk.Widget) -> ^LeafletPage ---
 	// Removes a child widget from @self.
-	@(link_name="adw_leaflet_remove")
+	@(link_name = "adw_leaflet_remove")
 	leaflet_remove :: proc(self: ^Leaflet, child: ^gtk.Widget) ---
 	// Moves @child to the position after @sibling in the list of children.
 	//
 	// If @sibling is `NULL`, moves @child to the first position.
-	@(link_name="adw_leaflet_reorder_child_after")
+	@(link_name = "adw_leaflet_reorder_child_after")
 	leaflet_reorder_child_after :: proc(self: ^Leaflet, child: ^gtk.Widget, sibling: ^gtk.Widget) ---
 	// Sets whether gestures and shortcuts for navigating backward are enabled.
 	//
@@ -8631,7 +8631,7 @@ foreign lib {
 	//
 	// Only children that have [property@LeafletPage:navigatable] set to `TRUE` can
 	// be navigated to.
-	@(link_name="adw_leaflet_set_can_navigate_back")
+	@(link_name = "adw_leaflet_set_can_navigate_back")
 	leaflet_set_can_navigate_back :: proc(self: ^Leaflet, can_navigate_back: b32) ---
 	// Sets whether gestures and shortcuts for navigating forward are enabled.
 	//
@@ -8650,10 +8650,10 @@ foreign lib {
 	//
 	// Only children that have [property@LeafletPage:navigatable] set to `TRUE` can
 	// be navigated to.
-	@(link_name="adw_leaflet_set_can_navigate_forward")
+	@(link_name = "adw_leaflet_set_can_navigate_forward")
 	leaflet_set_can_navigate_forward :: proc(self: ^Leaflet, can_navigate_forward: b32) ---
 	// Sets whether @self can unfold.
-	@(link_name="adw_leaflet_set_can_unfold")
+	@(link_name = "adw_leaflet_set_can_unfold")
 	leaflet_set_can_unfold :: proc(self: ^Leaflet, can_unfold: b32) ---
 	// Sets the child transition spring parameters for @self.
 	//
@@ -8662,7 +8662,7 @@ foreign lib {
 	// ```c
 	// adw_spring_params_new (1, 0.5, 500)
 	// ```
-	@(link_name="adw_leaflet_set_child_transition_params")
+	@(link_name = "adw_leaflet_set_child_transition_params")
 	leaflet_set_child_transition_params :: proc(self: ^Leaflet, params: ^SpringParams) ---
 	// Sets the fold threshold policy for @self.
 	//
@@ -8672,23 +8672,23 @@ foreign lib {
 	//
 	// This can be useful if you have a long ellipsizing label and want to let it
 	// ellipsize instead of immediately folding.
-	@(link_name="adw_leaflet_set_fold_threshold_policy")
+	@(link_name = "adw_leaflet_set_fold_threshold_policy")
 	leaflet_set_fold_threshold_policy :: proc(self: ^Leaflet, policy: FoldThresholdPolicy) ---
 	// Sets @self to be homogeneous or not.
 	//
 	// If set to `FALSE`, different children can have different size along the
 	// opposite orientation.
-	@(link_name="adw_leaflet_set_homogeneous")
+	@(link_name = "adw_leaflet_set_homogeneous")
 	leaflet_set_homogeneous :: proc(self: ^Leaflet, homogeneous: b32) ---
 	// Sets the mode transition animation duration for @self.
-	@(link_name="adw_leaflet_set_mode_transition_duration")
+	@(link_name = "adw_leaflet_set_mode_transition_duration")
 	leaflet_set_mode_transition_duration :: proc(self: ^Leaflet, duration: c.uint) ---
 	// Sets the type of animation used for transitions between modes and children.
 	//
 	// The transition type can be changed without problems at runtime, so it is
 	// possible to change the animation based on the mode or child that is about to
 	// become current.
-	@(link_name="adw_leaflet_set_transition_type")
+	@(link_name = "adw_leaflet_set_transition_type")
 	leaflet_set_transition_type :: proc(self: ^Leaflet, transition: LeafletTransitionType) ---
 	// Sets the widget currently visible when the leaflet is folded.
 	//
@@ -8696,27 +8696,27 @@ foreign lib {
 	// [property@Leaflet:child-transition-params]. The transition can be cancelled
 	// by the user, in which case visible child will change back to the previously
 	// visible child.
-	@(link_name="adw_leaflet_set_visible_child")
+	@(link_name = "adw_leaflet_set_visible_child")
 	leaflet_set_visible_child :: proc(self: ^Leaflet, visible_child: ^gtk.Widget) ---
 	// Makes the child with the name @name visible.
 	//
 	// See [property@Leaflet:visible-child].
-	@(link_name="adw_leaflet_set_visible_child_name")
+	@(link_name = "adw_leaflet_set_visible_child_name")
 	leaflet_set_visible_child_name :: proc(self: ^Leaflet, name: cstring) ---
-	@(link_name="adw_leaflet_page_get_type")
+	@(link_name = "adw_leaflet_page_get_type")
 	leaflet_page_get_type :: proc() -> c.size_t ---
 	// Gets the leaflet child to which @self belongs.
-	@(link_name="adw_leaflet_page_get_child")
+	@(link_name = "adw_leaflet_page_get_child")
 	leaflet_page_get_child :: proc(self: ^LeafletPage) -> ^gtk.Widget ---
 	// Gets the name of @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_leaflet_page_get_name")
+	@(link_name = "adw_leaflet_page_get_name")
 	leaflet_page_get_name :: proc(self: ^LeafletPage) -> cstring ---
 	// Gets whether the child can be navigated to when folded.
-	@(link_name="adw_leaflet_page_get_navigatable")
+	@(link_name = "adw_leaflet_page_get_navigatable")
 	leaflet_page_get_navigatable :: proc(self: ^LeafletPage) -> b32 ---
 	// Sets the name of the @self.
-	@(link_name="adw_leaflet_page_set_name")
+	@(link_name = "adw_leaflet_page_set_name")
 	leaflet_page_set_name :: proc(self: ^LeafletPage, name: cstring) ---
 	// Sets whether @self can be navigated to when folded.
 	//
@@ -8724,9 +8724,9 @@ foreign lib {
 	// [method@Leaflet.navigate], and swipe gestures.
 	//
 	// This can be used used to prevent switching to widgets like separators.
-	@(link_name="adw_leaflet_page_set_navigatable")
+	@(link_name = "adw_leaflet_page_set_navigatable")
 	leaflet_page_set_navigatable :: proc(self: ^LeafletPage, navigatable: b32) ---
-	@(link_name="adw_message_dialog_get_type")
+	@(link_name = "adw_message_dialog_get_type")
 	message_dialog_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwMessageDialog`.
 	//
@@ -8742,7 +8742,7 @@ foreign lib {
 	//                                 _("A file named “%s” already exists.  Do you want to replace it?"),
 	//                                 filename);
 	// ```
-	@(link_name="adw_message_dialog_new")
+	@(link_name = "adw_message_dialog_new")
 	message_dialog_new :: proc(parent: ^gtk.Window, heading: cstring, body: cstring) -> ^gtk.Widget ---
 	// Adds a response with @id and @label to @self.
 	//
@@ -8760,71 +8760,71 @@ foreign lib {
 	// [method@MessageDialog.set_response_enabled] and
 	// [method@MessageDialog.set_response_appearance] can be used to customize the
 	// responses further.
-	@(link_name="adw_message_dialog_add_response")
+	@(link_name = "adw_message_dialog_add_response")
 	message_dialog_add_response :: proc(self: ^MessageDialog, id: cstring, label: cstring) ---
 	// This function shows @self to the user.
-	@(link_name="adw_message_dialog_choose")
+	@(link_name = "adw_message_dialog_choose")
 	message_dialog_choose :: proc(self: ^MessageDialog, cancellable: ^gio.Cancellable, callback: gio.AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes the [method@MessageDialog.choose] call and returns the response ID.
-	@(link_name="adw_message_dialog_choose_finish")
+	@(link_name = "adw_message_dialog_choose_finish")
 	message_dialog_choose_finish :: proc(self: ^MessageDialog, result: ^gio.AsyncResult) -> cstring ---
 	// Gets the body text of @self.
-	@(link_name="adw_message_dialog_get_body")
+	@(link_name = "adw_message_dialog_get_body")
 	message_dialog_get_body :: proc(self: ^MessageDialog) -> cstring ---
 	// Gets whether the body text of @self includes Pango markup.
-	@(link_name="adw_message_dialog_get_body_use_markup")
+	@(link_name = "adw_message_dialog_get_body_use_markup")
 	message_dialog_get_body_use_markup :: proc(self: ^MessageDialog) -> b32 ---
 	// Gets the ID of the close response of @self.
-	@(link_name="adw_message_dialog_get_close_response")
+	@(link_name = "adw_message_dialog_get_close_response")
 	message_dialog_get_close_response :: proc(self: ^MessageDialog) -> cstring ---
 	// Gets the ID of the default response of @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_message_dialog_get_default_response")
+	@(link_name = "adw_message_dialog_get_default_response")
 	message_dialog_get_default_response :: proc(self: ^MessageDialog) -> cstring ---
 	// Gets the child widget of @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_message_dialog_get_extra_child")
+	@(link_name = "adw_message_dialog_get_extra_child")
 	message_dialog_get_extra_child :: proc(self: ^MessageDialog) -> ^gtk.Widget ---
 	// Gets the heading of @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_message_dialog_get_heading")
+	@(link_name = "adw_message_dialog_get_heading")
 	message_dialog_get_heading :: proc(self: ^MessageDialog) -> cstring ---
 	// Gets whether the heading of @self includes Pango markup.
-	@(link_name="adw_message_dialog_get_heading_use_markup")
+	@(link_name = "adw_message_dialog_get_heading_use_markup")
 	message_dialog_get_heading_use_markup :: proc(self: ^MessageDialog) -> b32 ---
 	// Gets the appearance of @response.
 	//
 	// See [method@MessageDialog.set_response_appearance].
-	@(link_name="adw_message_dialog_get_response_appearance")
+	@(link_name = "adw_message_dialog_get_response_appearance")
 	message_dialog_get_response_appearance :: proc(self: ^MessageDialog, response: cstring) -> ResponseAppearance ---
 	// Gets whether @response is enabled.
 	//
 	// See [method@MessageDialog.set_response_enabled].
-	@(link_name="adw_message_dialog_get_response_enabled")
+	@(link_name = "adw_message_dialog_get_response_enabled")
 	message_dialog_get_response_enabled :: proc(self: ^MessageDialog, response: cstring) -> b32 ---
 	// Gets the label of @response.
 	//
 	// See [method@MessageDialog.set_response_label].
-	@(link_name="adw_message_dialog_get_response_label")
+	@(link_name = "adw_message_dialog_get_response_label")
 	message_dialog_get_response_label :: proc(self: ^MessageDialog, response: cstring) -> cstring ---
 	// Gets whether @self has a response with the ID @response.
-	@(link_name="adw_message_dialog_has_response")
+	@(link_name = "adw_message_dialog_has_response")
 	message_dialog_has_response :: proc(self: ^MessageDialog, response: cstring) -> b32 ---
 	// Removes a response from @self.
-	@(link_name="adw_message_dialog_remove_response")
+	@(link_name = "adw_message_dialog_remove_response")
 	message_dialog_remove_response :: proc(self: ^MessageDialog, id: cstring) ---
 	// Emits the [signal@MessageDialog::response] signal with the given response ID.
 	//
 	// Used to indicate that the user has responded to the dialog in some way.
-	@(link_name="adw_message_dialog_response")
+	@(link_name = "adw_message_dialog_response")
 	message_dialog_response :: proc(self: ^MessageDialog, response: cstring) ---
 	// Sets the body text of @self.
-	@(link_name="adw_message_dialog_set_body")
+	@(link_name = "adw_message_dialog_set_body")
 	message_dialog_set_body :: proc(self: ^MessageDialog, body: cstring) ---
 	// Sets whether the body text of @self includes Pango markup.
 	//
 	// See [func@Pango.parse_markup].
-	@(link_name="adw_message_dialog_set_body_use_markup")
+	@(link_name = "adw_message_dialog_set_body_use_markup")
 	message_dialog_set_body_use_markup :: proc(self: ^MessageDialog, use_markup: b32) ---
 	// Sets the ID of the close response of @self.
 	//
@@ -8834,7 +8834,7 @@ foreign lib {
 	// It doesn't have to correspond to any of the responses in the dialog.
 	//
 	// The default close response is `close`.
-	@(link_name="adw_message_dialog_set_close_response")
+	@(link_name = "adw_message_dialog_set_close_response")
 	message_dialog_set_close_response :: proc(self: ^MessageDialog, response: cstring) ---
 	// Sets the ID of the default response of @self.
 	//
@@ -8845,20 +8845,20 @@ foreign lib {
 	// will be focused by default.
 	//
 	// See [property@Gtk.Window:default-widget].
-	@(link_name="adw_message_dialog_set_default_response")
+	@(link_name = "adw_message_dialog_set_default_response")
 	message_dialog_set_default_response :: proc(self: ^MessageDialog, response: cstring) ---
 	// Sets the child widget of @self.
 	//
 	// The child widget is displayed below the heading and body.
-	@(link_name="adw_message_dialog_set_extra_child")
+	@(link_name = "adw_message_dialog_set_extra_child")
 	message_dialog_set_extra_child :: proc(self: ^MessageDialog, child: ^gtk.Widget) ---
 	// Sets the heading of @self.
-	@(link_name="adw_message_dialog_set_heading")
+	@(link_name = "adw_message_dialog_set_heading")
 	message_dialog_set_heading :: proc(self: ^MessageDialog, heading: cstring) ---
 	// Sets whether the heading of @self includes Pango markup.
 	//
 	// See [func@Pango.parse_markup].
-	@(link_name="adw_message_dialog_set_heading_use_markup")
+	@(link_name = "adw_message_dialog_set_heading_use_markup")
 	message_dialog_set_heading_use_markup :: proc(self: ^MessageDialog, use_markup: b32) ---
 	// Sets the appearance for @response.
 	//
@@ -8878,7 +8878,7 @@ foreign lib {
 	// The default appearance is [enum@Adw.ResponseAppearance.default].
 	//
 	// Negative responses like Cancel or Close should use the default appearance.
-	@(link_name="adw_message_dialog_set_response_appearance")
+	@(link_name = "adw_message_dialog_set_response_appearance")
 	message_dialog_set_response_appearance :: proc(self: ^MessageDialog, response: cstring, appearance: ResponseAppearance) ---
 	// Sets whether @response is enabled.
 	//
@@ -8890,77 +8890,77 @@ foreign lib {
 	// it's not enabled.
 	//
 	// Responses are enabled by default.
-	@(link_name="adw_message_dialog_set_response_enabled")
+	@(link_name = "adw_message_dialog_set_response_enabled")
 	message_dialog_set_response_enabled :: proc(self: ^MessageDialog, response: cstring, enabled: b32) ---
 	// Sets the label of @response to @label.
 	//
 	// Labels are displayed on the dialog buttons. An embedded underline in @label
 	// indicates a mnemonic.
-	@(link_name="adw_message_dialog_set_response_label")
+	@(link_name = "adw_message_dialog_set_response_label")
 	message_dialog_set_response_label :: proc(self: ^MessageDialog, response: cstring, label: cstring) ---
-	@(link_name="adw_multi_layout_view_get_type")
+	@(link_name = "adw_multi_layout_view_get_type")
 	multi_layout_view_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwMultiLayoutView`.
-	@(link_name="adw_multi_layout_view_new")
+	@(link_name = "adw_multi_layout_view_new")
 	multi_layout_view_new :: proc() -> ^gtk.Widget ---
 	// Adds @layout to @self.
-	@(link_name="adw_multi_layout_view_add_layout")
+	@(link_name = "adw_multi_layout_view_add_layout")
 	multi_layout_view_add_layout :: proc(self: ^MultiLayoutView, layout: ^Layout) ---
 	// Gets the child for @id to @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_multi_layout_view_get_child")
+	@(link_name = "adw_multi_layout_view_get_child")
 	multi_layout_view_get_child :: proc(self: ^MultiLayoutView, id: cstring) -> ^gtk.Widget ---
 	// Gets the currently used layout of @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_multi_layout_view_get_layout")
+	@(link_name = "adw_multi_layout_view_get_layout")
 	multi_layout_view_get_layout :: proc(self: ^MultiLayoutView) -> ^Layout ---
 	// Gets layout with the name @name from @self, or `NULL` if it doesn't exist.
 	//
 	// See [property@Layout:name].
 	// return transfer: none, nullable: true
-	@(link_name="adw_multi_layout_view_get_layout_by_name")
+	@(link_name = "adw_multi_layout_view_get_layout_by_name")
 	multi_layout_view_get_layout_by_name :: proc(self: ^MultiLayoutView, name: cstring) -> ^Layout ---
 	// Returns the name of the currently used layout of @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_multi_layout_view_get_layout_name")
+	@(link_name = "adw_multi_layout_view_get_layout_name")
 	multi_layout_view_get_layout_name :: proc(self: ^MultiLayoutView) -> cstring ---
 	// Removes @layout from @self.
-	@(link_name="adw_multi_layout_view_remove_layout")
+	@(link_name = "adw_multi_layout_view_remove_layout")
 	multi_layout_view_remove_layout :: proc(self: ^MultiLayoutView, layout: ^Layout) ---
 	// Sets @child as the child for @id in @self.
 	//
 	// When changing layouts, it will be inserted into the slot with @id.
-	@(link_name="adw_multi_layout_view_set_child")
+	@(link_name = "adw_multi_layout_view_set_child")
 	multi_layout_view_set_child :: proc(self: ^MultiLayoutView, id: cstring, child: ^gtk.Widget) ---
 	// Makes @layout the current layout of @self.
-	@(link_name="adw_multi_layout_view_set_layout")
+	@(link_name = "adw_multi_layout_view_set_layout")
 	multi_layout_view_set_layout :: proc(self: ^MultiLayoutView, layout: ^Layout) ---
 	// Makes the layout with @name the current layout of @self.
 	//
 	// See [property@Layout:name].
-	@(link_name="adw_multi_layout_view_set_layout_name")
+	@(link_name = "adw_multi_layout_view_set_layout_name")
 	multi_layout_view_set_layout_name :: proc(self: ^MultiLayoutView, name: cstring) ---
-	@(link_name="adw_navigation_page_get_type")
+	@(link_name = "adw_navigation_page_get_type")
 	navigation_page_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwNavigationPage`.
-	@(link_name="adw_navigation_page_new")
+	@(link_name = "adw_navigation_page_new")
 	navigation_page_new :: proc(child: ^gtk.Widget, title: cstring) -> ^NavigationPage ---
 	// Creates a new `AdwNavigationPage` with provided tag.
-	@(link_name="adw_navigation_page_new_with_tag")
+	@(link_name = "adw_navigation_page_new_with_tag")
 	navigation_page_new_with_tag :: proc(child: ^gtk.Widget, title: cstring, tag: cstring) -> ^NavigationPage ---
 	// Gets whether @self can be popped from navigation stack.
-	@(link_name="adw_navigation_page_get_can_pop")
+	@(link_name = "adw_navigation_page_get_can_pop")
 	navigation_page_get_can_pop :: proc(self: ^NavigationPage) -> b32 ---
 	// Gets the child widget of @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_navigation_page_get_child")
+	@(link_name = "adw_navigation_page_get_child")
 	navigation_page_get_child :: proc(self: ^NavigationPage) -> ^gtk.Widget ---
 	// Gets the tag of @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_navigation_page_get_tag")
+	@(link_name = "adw_navigation_page_get_tag")
 	navigation_page_get_tag :: proc(self: ^NavigationPage) -> cstring ---
 	// Gets the title of @self.
-	@(link_name="adw_navigation_page_get_title")
+	@(link_name = "adw_navigation_page_get_title")
 	navigation_page_get_title :: proc(self: ^NavigationPage) -> cstring ---
 	// Sets whether @self can be popped from navigation stack.
 	//
@@ -8972,10 +8972,10 @@ foreign lib {
 	//
 	// See [property@HeaderBar:show-back-button] for removing only the back button,
 	// but not shortcuts.
-	@(link_name="adw_navigation_page_set_can_pop")
+	@(link_name = "adw_navigation_page_set_can_pop")
 	navigation_page_set_can_pop :: proc(self: ^NavigationPage, can_pop: b32) ---
 	// Sets the child widget of @self.
-	@(link_name="adw_navigation_page_set_child")
+	@(link_name = "adw_navigation_page_set_child")
 	navigation_page_set_child :: proc(self: ^NavigationPage, child: ^gtk.Widget) ---
 	// Sets the tag for @self.
 	//
@@ -8987,47 +8987,47 @@ foreign lib {
 	// Tags must be unique within each [class@NavigationView].
 	//
 	// The tag also must be set to use the `navigation.push` action.
-	@(link_name="adw_navigation_page_set_tag")
+	@(link_name = "adw_navigation_page_set_tag")
 	navigation_page_set_tag :: proc(self: ^NavigationPage, tag: cstring) ---
 	// Sets the title of @self.
 	//
 	// It's displayed in [class@HeaderBar] instead of the window title, and used as
 	// the tooltip on the next page's back button, as well as by screen reader.
-	@(link_name="adw_navigation_page_set_title")
+	@(link_name = "adw_navigation_page_set_title")
 	navigation_page_set_title :: proc(self: ^NavigationPage, title: cstring) ---
-	@(link_name="adw_navigation_split_view_get_type")
+	@(link_name = "adw_navigation_split_view_get_type")
 	navigation_split_view_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwNavigationSplitView`.
-	@(link_name="adw_navigation_split_view_new")
+	@(link_name = "adw_navigation_split_view_new")
 	navigation_split_view_new :: proc() -> ^gtk.Widget ---
 	// Gets whether @self is collapsed.
-	@(link_name="adw_navigation_split_view_get_collapsed")
+	@(link_name = "adw_navigation_split_view_get_collapsed")
 	navigation_split_view_get_collapsed :: proc(self: ^NavigationSplitView) -> b32 ---
 	// Sets the content widget for @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_navigation_split_view_get_content")
+	@(link_name = "adw_navigation_split_view_get_content")
 	navigation_split_view_get_content :: proc(self: ^NavigationSplitView) -> ^NavigationPage ---
 	// Gets the maximum sidebar width for @self.
-	@(link_name="adw_navigation_split_view_get_max_sidebar_width")
+	@(link_name = "adw_navigation_split_view_get_max_sidebar_width")
 	navigation_split_view_get_max_sidebar_width :: proc(self: ^NavigationSplitView) -> c.double ---
 	// Gets the minimum sidebar width for @self.
-	@(link_name="adw_navigation_split_view_get_min_sidebar_width")
+	@(link_name = "adw_navigation_split_view_get_min_sidebar_width")
 	navigation_split_view_get_min_sidebar_width :: proc(self: ^NavigationSplitView) -> c.double ---
 	// Gets which page is visible when @self is collapsed.
-	@(link_name="adw_navigation_split_view_get_show_content")
+	@(link_name = "adw_navigation_split_view_get_show_content")
 	navigation_split_view_get_show_content :: proc(self: ^NavigationSplitView) -> b32 ---
 	// Gets the sidebar widget for @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_navigation_split_view_get_sidebar")
+	@(link_name = "adw_navigation_split_view_get_sidebar")
 	navigation_split_view_get_sidebar :: proc(self: ^NavigationSplitView) -> ^NavigationPage ---
 	// Gets the sidebar position for @self.
-	@(link_name="adw_navigation_split_view_get_sidebar_position")
+	@(link_name = "adw_navigation_split_view_get_sidebar_position")
 	navigation_split_view_get_sidebar_position :: proc(self: ^NavigationSplitView) -> gtk.PackType ---
 	// Gets the preferred sidebar width fraction for @self.
-	@(link_name="adw_navigation_split_view_get_sidebar_width_fraction")
+	@(link_name = "adw_navigation_split_view_get_sidebar_width_fraction")
 	navigation_split_view_get_sidebar_width_fraction :: proc(self: ^NavigationSplitView) -> c.double ---
 	// Gets the length unit for minimum and maximum sidebar widths.
-	@(link_name="adw_navigation_split_view_get_sidebar_width_unit")
+	@(link_name = "adw_navigation_split_view_get_sidebar_width_unit")
 	navigation_split_view_get_sidebar_width_unit :: proc(self: ^NavigationSplitView) -> LengthUnit ---
 	// Sets whether @self is collapsed.
 	//
@@ -9036,10 +9036,10 @@ foreign lib {
 	//
 	// The [property@NavigationSplitView:show-content] controls which child is
 	// visible while collapsed.
-	@(link_name="adw_navigation_split_view_set_collapsed")
+	@(link_name = "adw_navigation_split_view_set_collapsed")
 	navigation_split_view_set_collapsed :: proc(self: ^NavigationSplitView, collapsed: b32) ---
 	// Sets the content widget for @self.
-	@(link_name="adw_navigation_split_view_set_content")
+	@(link_name = "adw_navigation_split_view_set_content")
 	navigation_split_view_set_content :: proc(self: ^NavigationSplitView, content: ^NavigationPage) ---
 	// Sets the maximum sidebar width for @self.
 	//
@@ -9048,7 +9048,7 @@ foreign lib {
 	//
 	// The sidebar widget can still be allocated with larger width if its own
 	// minimum width exceeds it.
-	@(link_name="adw_navigation_split_view_set_max_sidebar_width")
+	@(link_name = "adw_navigation_split_view_set_max_sidebar_width")
 	navigation_split_view_set_max_sidebar_width :: proc(self: ^NavigationSplitView, width: c.double) ---
 	// Sets the minimum sidebar width for @self.
 	//
@@ -9057,7 +9057,7 @@ foreign lib {
 	//
 	// The sidebar widget can still be allocated with larger width if its own
 	// minimum width exceeds it.
-	@(link_name="adw_navigation_split_view_set_min_sidebar_width")
+	@(link_name = "adw_navigation_split_view_set_min_sidebar_width")
 	navigation_split_view_set_min_sidebar_width :: proc(self: ^NavigationSplitView, width: c.double) ---
 	// Sets which page is visible when @self is collapsed.
 	//
@@ -9066,10 +9066,10 @@ foreign lib {
 	// widget will be visible.
 	//
 	// If the split view is already collapsed, the visible page changes immediately.
-	@(link_name="adw_navigation_split_view_set_show_content")
+	@(link_name = "adw_navigation_split_view_set_show_content")
 	navigation_split_view_set_show_content :: proc(self: ^NavigationSplitView, show_content: b32) ---
 	// Sets the sidebar widget for @self.
-	@(link_name="adw_navigation_split_view_set_sidebar")
+	@(link_name = "adw_navigation_split_view_set_sidebar")
 	navigation_split_view_set_sidebar :: proc(self: ^NavigationSplitView, sidebar: ^NavigationPage) ---
 	// Sets the sidebar position for @self.
 	//
@@ -9078,7 +9078,7 @@ foreign lib {
 	//
 	// If set to [enum@Gtk.PackType.end], the sidebar is displayed after the
 	// content, and the content will be the root page.
-	@(link_name="adw_navigation_split_view_set_sidebar_position")
+	@(link_name = "adw_navigation_split_view_set_sidebar_position")
 	navigation_split_view_set_sidebar_position :: proc(self: ^NavigationSplitView, position: gtk.PackType) ---
 	// Sets the preferred sidebar width as a fraction of the total width of @self.
 	//
@@ -9088,18 +9088,18 @@ foreign lib {
 	//
 	// The sidebar widget can be allocated with larger width if its own minimum
 	// width exceeds the preferred width.
-	@(link_name="adw_navigation_split_view_set_sidebar_width_fraction")
+	@(link_name = "adw_navigation_split_view_set_sidebar_width_fraction")
 	navigation_split_view_set_sidebar_width_fraction :: proc(self: ^NavigationSplitView, fraction: c.double) ---
 	// Sets the length unit for minimum and maximum sidebar widths.
 	//
 	// See [property@NavigationSplitView:min-sidebar-width] and
 	// [property@NavigationSplitView:max-sidebar-width].
-	@(link_name="adw_navigation_split_view_set_sidebar_width_unit")
+	@(link_name = "adw_navigation_split_view_set_sidebar_width_unit")
 	navigation_split_view_set_sidebar_width_unit :: proc(self: ^NavigationSplitView, unit: LengthUnit) ---
-	@(link_name="adw_navigation_view_get_type")
+	@(link_name = "adw_navigation_view_get_type")
 	navigation_view_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwNavigationView`.
-	@(link_name="adw_navigation_view_new")
+	@(link_name = "adw_navigation_view_new")
 	navigation_view_new :: proc() -> ^gtk.Widget ---
 	// Permanently adds @page to @self.
 	//
@@ -9110,19 +9110,19 @@ foreign lib {
 	// navigation stack.
 	//
 	// See [method@NavigationView.remove].
-	@(link_name="adw_navigation_view_add")
+	@(link_name = "adw_navigation_view_add")
 	navigation_view_add :: proc(self: ^NavigationView, page: ^NavigationPage) ---
 	// Finds a page in @self by its tag.
 	//
 	// See [property@NavigationPage:tag].
 	// return transfer: none, nullable: true
-	@(link_name="adw_navigation_view_find_page")
+	@(link_name = "adw_navigation_view_find_page")
 	navigation_view_find_page :: proc(self: ^NavigationView, tag: cstring) -> ^NavigationPage ---
 	// Gets whether @self animates page transitions.
-	@(link_name="adw_navigation_view_get_animate_transitions")
+	@(link_name = "adw_navigation_view_get_animate_transitions")
 	navigation_view_get_animate_transitions :: proc(self: ^NavigationView) -> b32 ---
 	// Gets whether @self is horizontally homogeneous.
-	@(link_name="adw_navigation_view_get_hhomogeneous")
+	@(link_name = "adw_navigation_view_get_hhomogeneous")
 	navigation_view_get_hhomogeneous :: proc(self: ^NavigationView) -> b32 ---
 	// Returns a [iface@Gio.ListModel] that contains the pages in navigation stack.
 	//
@@ -9130,10 +9130,10 @@ foreign lib {
 	//
 	// This can be used to keep an up-to-date view.
 	// return transfer: full, nullable: false
-	@(link_name="adw_navigation_view_get_navigation_stack")
+	@(link_name = "adw_navigation_view_get_navigation_stack")
 	navigation_view_get_navigation_stack :: proc(self: ^NavigationView) -> ^gio.ListModel ---
 	// Gets whether pressing Escape pops the current page on @self.
-	@(link_name="adw_navigation_view_get_pop_on_escape")
+	@(link_name = "adw_navigation_view_get_pop_on_escape")
 	navigation_view_get_pop_on_escape :: proc(self: ^NavigationView) -> b32 ---
 	// Gets the previous page for @page.
 	//
@@ -9142,18 +9142,18 @@ foreign lib {
 	//
 	// If @page is the root page or is not in the navigation stack, returns `NULL`.
 	// return transfer: none, nullable: true
-	@(link_name="adw_navigation_view_get_previous_page")
+	@(link_name = "adw_navigation_view_get_previous_page")
 	navigation_view_get_previous_page :: proc(self: ^NavigationView, page: ^NavigationPage) -> ^NavigationPage ---
 	// Gets whether @self is vertically homogeneous.
-	@(link_name="adw_navigation_view_get_vhomogeneous")
+	@(link_name = "adw_navigation_view_get_vhomogeneous")
 	navigation_view_get_vhomogeneous :: proc(self: ^NavigationView) -> b32 ---
 	// Gets the currently visible page in @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_navigation_view_get_visible_page")
+	@(link_name = "adw_navigation_view_get_visible_page")
 	navigation_view_get_visible_page :: proc(self: ^NavigationView) -> ^NavigationPage ---
 	// Gets the tag of the currently visible page in @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_navigation_view_get_visible_page_tag")
+	@(link_name = "adw_navigation_view_get_visible_page_tag")
 	navigation_view_get_visible_page_tag :: proc(self: ^NavigationView) -> cstring ---
 	// Pops the visible page from the navigation stack.
 	//
@@ -9166,7 +9166,7 @@ foreign lib {
 	//
 	// See [method@NavigationView.pop_to_page] and
 	// [method@NavigationView.pop_to_tag].
-	@(link_name="adw_navigation_view_pop")
+	@(link_name = "adw_navigation_view_pop")
 	navigation_view_pop :: proc(self: ^NavigationView) -> b32 ---
 	// Pops pages from the navigation stack until @page is visible.
 	//
@@ -9179,7 +9179,7 @@ foreign lib {
 	// pages.
 	//
 	// See [method@NavigationView.pop] and [method@NavigationView.pop_to_tag].
-	@(link_name="adw_navigation_view_pop_to_page")
+	@(link_name = "adw_navigation_view_pop_to_page")
 	navigation_view_pop_to_page :: proc(self: ^NavigationView, page: ^NavigationPage) -> b32 ---
 	// Pops pages from the navigation stack until page with the tag @tag is visible.
 	//
@@ -9191,7 +9191,7 @@ foreign lib {
 	// [signal@NavigationView::popped] will be emitted for each of the popped pages.
 	//
 	// See [method@NavigationView.pop_to_page] and [property@NavigationPage:tag].
-	@(link_name="adw_navigation_view_pop_to_tag")
+	@(link_name = "adw_navigation_view_pop_to_tag")
 	navigation_view_pop_to_tag :: proc(self: ^NavigationView, tag: cstring) -> b32 ---
 	// Pushes @page onto the navigation stack.
 	//
@@ -9201,7 +9201,7 @@ foreign lib {
 	// [signal@NavigationView::pushed] will be emitted for @page.
 	//
 	// See [method@NavigationView.push_by_tag].
-	@(link_name="adw_navigation_view_push")
+	@(link_name = "adw_navigation_view_push")
 	navigation_view_push :: proc(self: ^NavigationView, page: ^NavigationPage) ---
 	// Pushes the page with the tag @tag onto the navigation stack.
 	//
@@ -9211,7 +9211,7 @@ foreign lib {
 	// [signal@NavigationView::pushed] will be emitted for the page.
 	//
 	// See [method@NavigationView.push] and [property@NavigationPage:tag].
-	@(link_name="adw_navigation_view_push_by_tag")
+	@(link_name = "adw_navigation_view_push_by_tag")
 	navigation_view_push_by_tag :: proc(self: ^NavigationView, tag: cstring) ---
 	// Removes @page from @self.
 	//
@@ -9219,7 +9219,7 @@ foreign lib {
 	// popped. Otherwise, it's removed immediately.
 	//
 	// See [method@NavigationView.add].
-	@(link_name="adw_navigation_view_remove")
+	@(link_name = "adw_navigation_view_remove")
 	navigation_view_remove :: proc(self: ^NavigationView, page: ^NavigationPage) ---
 	// Replaces the current navigation stack with @pages.
 	//
@@ -9236,7 +9236,7 @@ foreign lib {
 	// The [signal@NavigationView::replaced] signal will be emitted.
 	//
 	// See [method@NavigationView.replace_with_tags].
-	@(link_name="adw_navigation_view_replace")
+	@(link_name = "adw_navigation_view_replace")
 	navigation_view_replace :: proc(self: ^NavigationView, pages: [^]^NavigationPage, n_pages: c.int) ---
 	// Replaces the current navigation stack with pages with the tags @tags.
 	//
@@ -9253,12 +9253,12 @@ foreign lib {
 	// The [signal@NavigationView::replaced] signal will be emitted.
 	//
 	// See [method@NavigationView.replace] and [property@NavigationPage:tag].
-	@(link_name="adw_navigation_view_replace_with_tags")
+	@(link_name = "adw_navigation_view_replace_with_tags")
 	navigation_view_replace_with_tags :: proc(self: ^NavigationView, tags: [^]cstring, n_tags: c.int) ---
 	// Sets whether @self should animate page transitions.
 	//
 	// Gesture-based transitions are always animated.
-	@(link_name="adw_navigation_view_set_animate_transitions")
+	@(link_name = "adw_navigation_view_set_animate_transitions")
 	navigation_view_set_animate_transitions :: proc(self: ^NavigationView, animate_transitions: b32) ---
 	// Sets @self to be horizontally homogeneous or not.
 	//
@@ -9266,13 +9266,13 @@ foreign lib {
 	// all pages.
 	//
 	// If it's not, the view may change width when a different page becomes visible.
-	@(link_name="adw_navigation_view_set_hhomogeneous")
+	@(link_name = "adw_navigation_view_set_hhomogeneous")
 	navigation_view_set_hhomogeneous :: proc(self: ^NavigationView, hhomogeneous: b32) ---
 	// Sets whether pressing Escape pops the current page on @self.
 	//
 	// Applications using `AdwNavigationView` to implement a browser may want to
 	// disable it.
-	@(link_name="adw_navigation_view_set_pop_on_escape")
+	@(link_name = "adw_navigation_view_set_pop_on_escape")
 	navigation_view_set_pop_on_escape :: proc(self: ^NavigationView, pop_on_escape: b32) ---
 	// Sets @self to be vertically homogeneous or not.
 	//
@@ -9281,75 +9281,75 @@ foreign lib {
 	//
 	// If it's not, the view may change height when a different page becomes
 	// visible.
-	@(link_name="adw_navigation_view_set_vhomogeneous")
+	@(link_name = "adw_navigation_view_set_vhomogeneous")
 	navigation_view_set_vhomogeneous :: proc(self: ^NavigationView, vhomogeneous: b32) ---
-	@(link_name="adw_none_animation_target_get_type")
+	@(link_name = "adw_none_animation_target_get_type")
 	none_animation_target_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwAnimationTarget` that doesn't do anything.
 	// return transfer: full, nullable: false
-	@(link_name="adw_none_animation_target_new")
+	@(link_name = "adw_none_animation_target_new")
 	none_animation_target_new :: proc() -> ^AnimationTarget ---
-	@(link_name="adw_overlay_split_view_get_type")
+	@(link_name = "adw_overlay_split_view_get_type")
 	overlay_split_view_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwOverlaySplitView`.
-	@(link_name="adw_overlay_split_view_new")
+	@(link_name = "adw_overlay_split_view_new")
 	overlay_split_view_new :: proc() -> ^gtk.Widget ---
 	// Gets whether @self is collapsed.
-	@(link_name="adw_overlay_split_view_get_collapsed")
+	@(link_name = "adw_overlay_split_view_get_collapsed")
 	overlay_split_view_get_collapsed :: proc(self: ^OverlaySplitView) -> b32 ---
 	// Gets the content widget for @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_overlay_split_view_get_content")
+	@(link_name = "adw_overlay_split_view_get_content")
 	overlay_split_view_get_content :: proc(self: ^OverlaySplitView) -> ^gtk.Widget ---
 	// Gets whether @self can be closed with a swipe gesture.
-	@(link_name="adw_overlay_split_view_get_enable_hide_gesture")
+	@(link_name = "adw_overlay_split_view_get_enable_hide_gesture")
 	overlay_split_view_get_enable_hide_gesture :: proc(self: ^OverlaySplitView) -> b32 ---
 	// Gets whether @self can be opened with an edge swipe gesture.
-	@(link_name="adw_overlay_split_view_get_enable_show_gesture")
+	@(link_name = "adw_overlay_split_view_get_enable_show_gesture")
 	overlay_split_view_get_enable_show_gesture :: proc(self: ^OverlaySplitView) -> b32 ---
 	// Gets the maximum sidebar width for @self.
-	@(link_name="adw_overlay_split_view_get_max_sidebar_width")
+	@(link_name = "adw_overlay_split_view_get_max_sidebar_width")
 	overlay_split_view_get_max_sidebar_width :: proc(self: ^OverlaySplitView) -> c.double ---
 	// Gets the minimum sidebar width for @self.
-	@(link_name="adw_overlay_split_view_get_min_sidebar_width")
+	@(link_name = "adw_overlay_split_view_get_min_sidebar_width")
 	overlay_split_view_get_min_sidebar_width :: proc(self: ^OverlaySplitView) -> c.double ---
 	// Gets whether the sidebar widget is pinned for @self.
-	@(link_name="adw_overlay_split_view_get_pin_sidebar")
+	@(link_name = "adw_overlay_split_view_get_pin_sidebar")
 	overlay_split_view_get_pin_sidebar :: proc(self: ^OverlaySplitView) -> b32 ---
 	// Gets whether the sidebar widget is shown for @self.
-	@(link_name="adw_overlay_split_view_get_show_sidebar")
+	@(link_name = "adw_overlay_split_view_get_show_sidebar")
 	overlay_split_view_get_show_sidebar :: proc(self: ^OverlaySplitView) -> b32 ---
 	// Gets the sidebar widget for @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_overlay_split_view_get_sidebar")
+	@(link_name = "adw_overlay_split_view_get_sidebar")
 	overlay_split_view_get_sidebar :: proc(self: ^OverlaySplitView) -> ^gtk.Widget ---
 	// Gets the sidebar position for @self.
-	@(link_name="adw_overlay_split_view_get_sidebar_position")
+	@(link_name = "adw_overlay_split_view_get_sidebar_position")
 	overlay_split_view_get_sidebar_position :: proc(self: ^OverlaySplitView) -> gtk.PackType ---
 	// Gets the preferred sidebar width fraction for @self.
-	@(link_name="adw_overlay_split_view_get_sidebar_width_fraction")
+	@(link_name = "adw_overlay_split_view_get_sidebar_width_fraction")
 	overlay_split_view_get_sidebar_width_fraction :: proc(self: ^OverlaySplitView) -> c.double ---
 	// Gets the length unit for minimum and maximum sidebar widths.
-	@(link_name="adw_overlay_split_view_get_sidebar_width_unit")
+	@(link_name = "adw_overlay_split_view_get_sidebar_width_unit")
 	overlay_split_view_get_sidebar_width_unit :: proc(self: ^OverlaySplitView) -> LengthUnit ---
 	// Sets whether @self view is collapsed.
 	//
 	// When collapsed, the sidebar widget is presented as an overlay above the
 	// content widget, otherwise they are displayed side by side.
-	@(link_name="adw_overlay_split_view_set_collapsed")
+	@(link_name = "adw_overlay_split_view_set_collapsed")
 	overlay_split_view_set_collapsed :: proc(self: ^OverlaySplitView, collapsed: b32) ---
 	// Sets the content widget for @self.
-	@(link_name="adw_overlay_split_view_set_content")
+	@(link_name = "adw_overlay_split_view_set_content")
 	overlay_split_view_set_content :: proc(self: ^OverlaySplitView, content: ^gtk.Widget) ---
 	// Sets whether @self can be closed with a swipe gesture.
 	//
 	// Only touchscreen swipes are supported.
-	@(link_name="adw_overlay_split_view_set_enable_hide_gesture")
+	@(link_name = "adw_overlay_split_view_set_enable_hide_gesture")
 	overlay_split_view_set_enable_hide_gesture :: proc(self: ^OverlaySplitView, enable_hide_gesture: b32) ---
 	// Sets whether @self can be opened with an edge swipe gesture.
 	//
 	// Only touchscreen swipes are supported.
-	@(link_name="adw_overlay_split_view_set_enable_show_gesture")
+	@(link_name = "adw_overlay_split_view_set_enable_show_gesture")
 	overlay_split_view_set_enable_show_gesture :: proc(self: ^OverlaySplitView, enable_show_gesture: b32) ---
 	// Sets the maximum sidebar width for @self.
 	//
@@ -9357,7 +9357,7 @@ foreign lib {
 	//
 	// The sidebar widget can still be allocated with larger width if its own
 	// minimum width exceeds it.
-	@(link_name="adw_overlay_split_view_set_max_sidebar_width")
+	@(link_name = "adw_overlay_split_view_set_max_sidebar_width")
 	overlay_split_view_set_max_sidebar_width :: proc(self: ^OverlaySplitView, width: c.double) ---
 	// Sets the minimum sidebar width for @self.
 	//
@@ -9365,26 +9365,26 @@ foreign lib {
 	//
 	// The sidebar widget can still be allocated with larger width if its own
 	// minimum width exceeds it.
-	@(link_name="adw_overlay_split_view_set_min_sidebar_width")
+	@(link_name = "adw_overlay_split_view_set_min_sidebar_width")
 	overlay_split_view_set_min_sidebar_width :: proc(self: ^OverlaySplitView, width: c.double) ---
 	// Sets whether the sidebar widget is pinned for @self.
 	//
 	// By default, collapsing @self automatically hides the sidebar widget, and
 	// uncollapsing it shows the sidebar. If set to `TRUE`, sidebar visibility never
 	// changes on its own.
-	@(link_name="adw_overlay_split_view_set_pin_sidebar")
+	@(link_name = "adw_overlay_split_view_set_pin_sidebar")
 	overlay_split_view_set_pin_sidebar :: proc(self: ^OverlaySplitView, pin_sidebar: b32) ---
 	// Sets whether the sidebar widget is shown for @self.
-	@(link_name="adw_overlay_split_view_set_show_sidebar")
+	@(link_name = "adw_overlay_split_view_set_show_sidebar")
 	overlay_split_view_set_show_sidebar :: proc(self: ^OverlaySplitView, show_sidebar: b32) ---
 	// Sets the sidebar widget for @self.
-	@(link_name="adw_overlay_split_view_set_sidebar")
+	@(link_name = "adw_overlay_split_view_set_sidebar")
 	overlay_split_view_set_sidebar :: proc(self: ^OverlaySplitView, sidebar: ^gtk.Widget) ---
 	// Sets the sidebar position for @self.
 	//
 	// If it's set to [enum@Gtk.PackType.start], the sidebar is displayed before the
 	// content; if [enum@Gtk.PackType.end], it's displayed after the content.
-	@(link_name="adw_overlay_split_view_set_sidebar_position")
+	@(link_name = "adw_overlay_split_view_set_sidebar_position")
 	overlay_split_view_set_sidebar_position :: proc(self: ^OverlaySplitView, position: gtk.PackType) ---
 	// Sets the preferred sidebar width as a fraction of the total width of @self.
 	//
@@ -9394,280 +9394,280 @@ foreign lib {
 	//
 	// The sidebar widget can be allocated with larger width if its own minimum
 	// width exceeds the preferred width.
-	@(link_name="adw_overlay_split_view_set_sidebar_width_fraction")
+	@(link_name = "adw_overlay_split_view_set_sidebar_width_fraction")
 	overlay_split_view_set_sidebar_width_fraction :: proc(self: ^OverlaySplitView, fraction: c.double) ---
 	// Sets the length unit for minimum and maximum sidebar widths.
 	//
 	// See [property@OverlaySplitView:min-sidebar-width] and
 	// [property@OverlaySplitView:max-sidebar-width].
-	@(link_name="adw_overlay_split_view_set_sidebar_width_unit")
+	@(link_name = "adw_overlay_split_view_set_sidebar_width_unit")
 	overlay_split_view_set_sidebar_width_unit :: proc(self: ^OverlaySplitView, unit: LengthUnit) ---
-	@(link_name="adw_password_entry_row_get_type")
+	@(link_name = "adw_password_entry_row_get_type")
 	password_entry_row_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwPasswordEntryRow`.
-	@(link_name="adw_password_entry_row_new")
+	@(link_name = "adw_password_entry_row_new")
 	password_entry_row_new :: proc() -> ^gtk.Widget ---
-	@(link_name="adw_preferences_dialog_get_type")
+	@(link_name = "adw_preferences_dialog_get_type")
 	preferences_dialog_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwPreferencesDialog`.
-	@(link_name="adw_preferences_dialog_new")
+	@(link_name = "adw_preferences_dialog_new")
 	preferences_dialog_new :: proc() -> ^Dialog ---
 	// Adds a preferences page to @self.
-	@(link_name="adw_preferences_dialog_add")
+	@(link_name = "adw_preferences_dialog_add")
 	preferences_dialog_add :: proc(self: ^PreferencesDialog, page: ^PreferencesPage) ---
 	// Displays @toast.
 	//
 	// See [method@ToastOverlay.add_toast].
-	@(link_name="adw_preferences_dialog_add_toast")
+	@(link_name = "adw_preferences_dialog_add_toast")
 	preferences_dialog_add_toast :: proc(self: ^PreferencesDialog, toast: ^Toast) ---
 	// Gets whether search is enabled for @self.
-	@(link_name="adw_preferences_dialog_get_search_enabled")
+	@(link_name = "adw_preferences_dialog_get_search_enabled")
 	preferences_dialog_get_search_enabled :: proc(self: ^PreferencesDialog) -> b32 ---
 	// Gets the currently visible page of @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_preferences_dialog_get_visible_page")
+	@(link_name = "adw_preferences_dialog_get_visible_page")
 	preferences_dialog_get_visible_page :: proc(self: ^PreferencesDialog) -> ^PreferencesPage ---
 	// Gets the name of currently visible page of @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_preferences_dialog_get_visible_page_name")
+	@(link_name = "adw_preferences_dialog_get_visible_page_name")
 	preferences_dialog_get_visible_page_name :: proc(self: ^PreferencesDialog) -> cstring ---
 	// Pop the visible page from the subpage stack of @self.
-	@(link_name="adw_preferences_dialog_pop_subpage")
+	@(link_name = "adw_preferences_dialog_pop_subpage")
 	preferences_dialog_pop_subpage :: proc(self: ^PreferencesDialog) -> b32 ---
 	// Pushes @page onto the subpage stack of @self.
 	//
 	// The page will be automatically removed when popped.
-	@(link_name="adw_preferences_dialog_push_subpage")
+	@(link_name = "adw_preferences_dialog_push_subpage")
 	preferences_dialog_push_subpage :: proc(self: ^PreferencesDialog, page: ^NavigationPage) ---
 	// Removes a page from @self.
-	@(link_name="adw_preferences_dialog_remove")
+	@(link_name = "adw_preferences_dialog_remove")
 	preferences_dialog_remove :: proc(self: ^PreferencesDialog, page: ^PreferencesPage) ---
 	// Sets whether search is enabled for @self.
-	@(link_name="adw_preferences_dialog_set_search_enabled")
+	@(link_name = "adw_preferences_dialog_set_search_enabled")
 	preferences_dialog_set_search_enabled :: proc(self: ^PreferencesDialog, search_enabled: b32) ---
 	// Makes @page the visible page of @self.
-	@(link_name="adw_preferences_dialog_set_visible_page")
+	@(link_name = "adw_preferences_dialog_set_visible_page")
 	preferences_dialog_set_visible_page :: proc(self: ^PreferencesDialog, page: ^PreferencesPage) ---
 	// Makes the page with the given name visible.
 	//
 	// See [property@PreferencesDialog:visible-page].
-	@(link_name="adw_preferences_dialog_set_visible_page_name")
+	@(link_name = "adw_preferences_dialog_set_visible_page_name")
 	preferences_dialog_set_visible_page_name :: proc(self: ^PreferencesDialog, name: cstring) ---
-	@(link_name="adw_preferences_group_get_type")
+	@(link_name = "adw_preferences_group_get_type")
 	preferences_group_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwPreferencesGroup`.
-	@(link_name="adw_preferences_group_new")
+	@(link_name = "adw_preferences_group_new")
 	preferences_group_new :: proc() -> ^gtk.Widget ---
 	// Adds a child to @self.
-	@(link_name="adw_preferences_group_add")
+	@(link_name = "adw_preferences_group_add")
 	preferences_group_add :: proc(self: ^PreferencesGroup, child: ^gtk.Widget) ---
 	// Binds @model to @self.
 	//
 	// See [method@Gtk.ListBox.bind_model].
-	@(link_name="adw_preferences_group_bind_model")
+	@(link_name = "adw_preferences_group_bind_model")
 	preferences_group_bind_model :: proc(self: ^PreferencesGroup, model: ^gio.ListModel, create_row_func: gtk.ListBoxCreateWidgetFunc, user_data: rawptr, user_data_free_func: glib.DestroyNotify) ---
 	// Gets the description of @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_preferences_group_get_description")
+	@(link_name = "adw_preferences_group_get_description")
 	preferences_group_get_description :: proc(self: ^PreferencesGroup) -> cstring ---
 	// Gets the suffix for @self's header.
 	// return transfer: none, nullable: true
-	@(link_name="adw_preferences_group_get_header_suffix")
+	@(link_name = "adw_preferences_group_get_header_suffix")
 	preferences_group_get_header_suffix :: proc(self: ^PreferencesGroup) -> ^gtk.Widget ---
 	// Gets the row at @index.
 	//
 	// Can return `NULL` if @index is larger than the number of rows in the group.
 	// return transfer: none, nullable: true
-	@(link_name="adw_preferences_group_get_row")
+	@(link_name = "adw_preferences_group_get_row")
 	preferences_group_get_row :: proc(self: ^PreferencesGroup, index: c.uint) -> ^gtk.Widget ---
 	// Gets whether @self's rows are separated.
-	@(link_name="adw_preferences_group_get_separate_rows")
+	@(link_name = "adw_preferences_group_get_separate_rows")
 	preferences_group_get_separate_rows :: proc(self: ^PreferencesGroup) -> b32 ---
 	// Gets the title of @self.
-	@(link_name="adw_preferences_group_get_title")
+	@(link_name = "adw_preferences_group_get_title")
 	preferences_group_get_title :: proc(self: ^PreferencesGroup) -> cstring ---
 	// Removes a child from @self.
-	@(link_name="adw_preferences_group_remove")
+	@(link_name = "adw_preferences_group_remove")
 	preferences_group_remove :: proc(self: ^PreferencesGroup, child: ^gtk.Widget) ---
 	// Sets the description for @self.
-	@(link_name="adw_preferences_group_set_description")
+	@(link_name = "adw_preferences_group_set_description")
 	preferences_group_set_description :: proc(self: ^PreferencesGroup, description: cstring) ---
 	// Sets the suffix for @self's header.
 	//
 	// Displayed above the list, next to the title and description.
 	//
 	// Suffixes are commonly used to show a button or a spinner for the whole group.
-	@(link_name="adw_preferences_group_set_header_suffix")
+	@(link_name = "adw_preferences_group_set_header_suffix")
 	preferences_group_set_header_suffix :: proc(self: ^PreferencesGroup, suffix: ^gtk.Widget) ---
 	// Sets whether @self's rows are separated.
 	//
 	// Equivalent to using the
 	// [`.boxed-list-separate`](style-classes.html#boxed-lists-cards) style class
 	// on a [class@Gtk.ListBox] instead of `.boxed-list`.
-	@(link_name="adw_preferences_group_set_separate_rows")
+	@(link_name = "adw_preferences_group_set_separate_rows")
 	preferences_group_set_separate_rows :: proc(self: ^PreferencesGroup, separate_rows: b32) ---
 	// Sets the title for @self.
-	@(link_name="adw_preferences_group_set_title")
+	@(link_name = "adw_preferences_group_set_title")
 	preferences_group_set_title :: proc(self: ^PreferencesGroup, title: cstring) ---
-	@(link_name="adw_preferences_page_get_type")
+	@(link_name = "adw_preferences_page_get_type")
 	preferences_page_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwPreferencesPage`.
-	@(link_name="adw_preferences_page_new")
+	@(link_name = "adw_preferences_page_new")
 	preferences_page_new :: proc() -> ^gtk.Widget ---
 	// Adds a preferences group to @self.
-	@(link_name="adw_preferences_page_add")
+	@(link_name = "adw_preferences_page_add")
 	preferences_page_add :: proc(self: ^PreferencesPage, group: ^PreferencesGroup) ---
 	// Gets the banner displayed at the top of the page.
 	// return transfer: none, nullable: true
-	@(link_name="adw_preferences_page_get_banner")
+	@(link_name = "adw_preferences_page_get_banner")
 	preferences_page_get_banner :: proc(self: ^PreferencesPage) -> ^Banner ---
 	// Gets the description of @self.
-	@(link_name="adw_preferences_page_get_description")
+	@(link_name = "adw_preferences_page_get_description")
 	preferences_page_get_description :: proc(self: ^PreferencesPage) -> cstring ---
 	// Gets whether the description is centered.
-	@(link_name="adw_preferences_page_get_description_centered")
+	@(link_name = "adw_preferences_page_get_description_centered")
 	preferences_page_get_description_centered :: proc(self: ^PreferencesPage) -> b32 ---
 	// Gets the group at @index.
 	//
 	// Can return `NULL` if @index is larger than the number of groups in the page.
 	// return transfer: none, nullable: true
-	@(link_name="adw_preferences_page_get_group")
+	@(link_name = "adw_preferences_page_get_group")
 	preferences_page_get_group :: proc(self: ^PreferencesPage, index: c.uint) -> ^PreferencesGroup ---
 	// Gets the icon name for @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_preferences_page_get_icon_name")
+	@(link_name = "adw_preferences_page_get_icon_name")
 	preferences_page_get_icon_name :: proc(self: ^PreferencesPage) -> cstring ---
 	// Gets the name of @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_preferences_page_get_name")
+	@(link_name = "adw_preferences_page_get_name")
 	preferences_page_get_name :: proc(self: ^PreferencesPage) -> cstring ---
 	// Gets the title of @self.
-	@(link_name="adw_preferences_page_get_title")
+	@(link_name = "adw_preferences_page_get_title")
 	preferences_page_get_title :: proc(self: ^PreferencesPage) -> cstring ---
 	// Gets whether an embedded underline in the title indicates a mnemonic.
-	@(link_name="adw_preferences_page_get_use_underline")
+	@(link_name = "adw_preferences_page_get_use_underline")
 	preferences_page_get_use_underline :: proc(self: ^PreferencesPage) -> b32 ---
 	// Inserts a preferences group to @self at @index.
 	//
 	// If @index is negative or larger than the number of groups, appends the group,
 	// same as [method@PreferencesPage.add].
-	@(link_name="adw_preferences_page_insert")
+	@(link_name = "adw_preferences_page_insert")
 	preferences_page_insert :: proc(self: ^PreferencesPage, group: ^PreferencesGroup, index: c.int) ---
 	// Removes a group from @self.
-	@(link_name="adw_preferences_page_remove")
+	@(link_name = "adw_preferences_page_remove")
 	preferences_page_remove :: proc(self: ^PreferencesPage, group: ^PreferencesGroup) ---
 	// Scrolls the scrolled window of @self to the top.
-	@(link_name="adw_preferences_page_scroll_to_top")
+	@(link_name = "adw_preferences_page_scroll_to_top")
 	preferences_page_scroll_to_top :: proc(self: ^PreferencesPage) ---
 	// Sets the banner displayed at the top of the page.
-	@(link_name="adw_preferences_page_set_banner")
+	@(link_name = "adw_preferences_page_set_banner")
 	preferences_page_set_banner :: proc(self: ^PreferencesPage, banner: ^Banner) ---
 	// Sets the description of @self.
 	//
 	// The description is displayed at the top of the page.
-	@(link_name="adw_preferences_page_set_description")
+	@(link_name = "adw_preferences_page_set_description")
 	preferences_page_set_description :: proc(self: ^PreferencesPage, description: cstring) ---
 	// Sets whether the description should be centered.
-	@(link_name="adw_preferences_page_set_description_centered")
+	@(link_name = "adw_preferences_page_set_description_centered")
 	preferences_page_set_description_centered :: proc(self: ^PreferencesPage, centered: b32) ---
 	// Sets the icon name for @self.
-	@(link_name="adw_preferences_page_set_icon_name")
+	@(link_name = "adw_preferences_page_set_icon_name")
 	preferences_page_set_icon_name :: proc(self: ^PreferencesPage, icon_name: cstring) ---
 	// Sets the name of @self.
-	@(link_name="adw_preferences_page_set_name")
+	@(link_name = "adw_preferences_page_set_name")
 	preferences_page_set_name :: proc(self: ^PreferencesPage, name: cstring) ---
 	// Sets the title of @self.
-	@(link_name="adw_preferences_page_set_title")
+	@(link_name = "adw_preferences_page_set_title")
 	preferences_page_set_title :: proc(self: ^PreferencesPage, title: cstring) ---
 	// Sets whether an embedded underline in the title indicates a mnemonic.
-	@(link_name="adw_preferences_page_set_use_underline")
+	@(link_name = "adw_preferences_page_set_use_underline")
 	preferences_page_set_use_underline :: proc(self: ^PreferencesPage, use_underline: b32) ---
-	@(link_name="adw_preferences_row_get_type")
+	@(link_name = "adw_preferences_row_get_type")
 	preferences_row_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwPreferencesRow`.
-	@(link_name="adw_preferences_row_new")
+	@(link_name = "adw_preferences_row_new")
 	preferences_row_new :: proc() -> ^gtk.Widget ---
 	// Gets the title of the preference represented by @self.
-	@(link_name="adw_preferences_row_get_title")
+	@(link_name = "adw_preferences_row_get_title")
 	preferences_row_get_title :: proc(self: ^PreferencesRow) -> cstring ---
 	// Gets whether the user can copy the title from the label
-	@(link_name="adw_preferences_row_get_title_selectable")
+	@(link_name = "adw_preferences_row_get_title_selectable")
 	preferences_row_get_title_selectable :: proc(self: ^PreferencesRow) -> b32 ---
 	// Gets whether to use Pango markup for the title label.
-	@(link_name="adw_preferences_row_get_use_markup")
+	@(link_name = "adw_preferences_row_get_use_markup")
 	preferences_row_get_use_markup :: proc(self: ^PreferencesRow) -> b32 ---
 	// Gets whether an embedded underline in the title indicates a mnemonic.
-	@(link_name="adw_preferences_row_get_use_underline")
+	@(link_name = "adw_preferences_row_get_use_underline")
 	preferences_row_get_use_underline :: proc(self: ^PreferencesRow) -> b32 ---
 	// Sets the title of the preference represented by @self.
 	//
 	// The title is interpreted as Pango markup unless
 	// [property@PreferencesRow:use-markup] is set to `FALSE`.
-	@(link_name="adw_preferences_row_set_title")
+	@(link_name = "adw_preferences_row_set_title")
 	preferences_row_set_title :: proc(self: ^PreferencesRow, title: cstring) ---
 	// Sets whether the user can copy the title from the label
 	//
 	// See also [property@Gtk.Label:selectable].
-	@(link_name="adw_preferences_row_set_title_selectable")
+	@(link_name = "adw_preferences_row_set_title_selectable")
 	preferences_row_set_title_selectable :: proc(self: ^PreferencesRow, title_selectable: b32) ---
 	// Sets whether to use Pango markup for the title label.
 	//
 	// Subclasses may also use it for other labels, such as subtitle.
 	//
 	// See also [func@Pango.parse_markup].
-	@(link_name="adw_preferences_row_set_use_markup")
+	@(link_name = "adw_preferences_row_set_use_markup")
 	preferences_row_set_use_markup :: proc(self: ^PreferencesRow, use_markup: b32) ---
 	// Sets whether an embedded underline in the title indicates a mnemonic.
-	@(link_name="adw_preferences_row_set_use_underline")
+	@(link_name = "adw_preferences_row_set_use_underline")
 	preferences_row_set_use_underline :: proc(self: ^PreferencesRow, use_underline: b32) ---
-	@(link_name="adw_preferences_window_get_type")
+	@(link_name = "adw_preferences_window_get_type")
 	preferences_window_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwPreferencesWindow`.
-	@(link_name="adw_preferences_window_new")
+	@(link_name = "adw_preferences_window_new")
 	preferences_window_new :: proc() -> ^gtk.Widget ---
 	// Adds a preferences page to @self.
-	@(link_name="adw_preferences_window_add")
+	@(link_name = "adw_preferences_window_add")
 	preferences_window_add :: proc(self: ^PreferencesWindow, page: ^PreferencesPage) ---
 	// Displays @toast.
 	//
 	// See [method@ToastOverlay.add_toast].
-	@(link_name="adw_preferences_window_add_toast")
+	@(link_name = "adw_preferences_window_add_toast")
 	preferences_window_add_toast :: proc(self: ^PreferencesWindow, toast: ^Toast) ---
 	// Closes the current subpage.
 	//
 	// If there is no presented subpage, this does nothing.
-	@(link_name="adw_preferences_window_close_subpage")
+	@(link_name = "adw_preferences_window_close_subpage")
 	preferences_window_close_subpage :: proc(self: ^PreferencesWindow) ---
 	// Gets whether gestures and shortcuts for closing subpages are enabled.
-	@(link_name="adw_preferences_window_get_can_navigate_back")
+	@(link_name = "adw_preferences_window_get_can_navigate_back")
 	preferences_window_get_can_navigate_back :: proc(self: ^PreferencesWindow) -> b32 ---
 	// Gets whether search is enabled for @self.
-	@(link_name="adw_preferences_window_get_search_enabled")
+	@(link_name = "adw_preferences_window_get_search_enabled")
 	preferences_window_get_search_enabled :: proc(self: ^PreferencesWindow) -> b32 ---
 	// Gets the currently visible page of @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_preferences_window_get_visible_page")
+	@(link_name = "adw_preferences_window_get_visible_page")
 	preferences_window_get_visible_page :: proc(self: ^PreferencesWindow) -> ^PreferencesPage ---
 	// Gets the name of currently visible page of @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_preferences_window_get_visible_page_name")
+	@(link_name = "adw_preferences_window_get_visible_page_name")
 	preferences_window_get_visible_page_name :: proc(self: ^PreferencesWindow) -> cstring ---
 	// Pop the visible page from the subpage stack of @self.
-	@(link_name="adw_preferences_window_pop_subpage")
+	@(link_name = "adw_preferences_window_pop_subpage")
 	preferences_window_pop_subpage :: proc(self: ^PreferencesWindow) -> b32 ---
 	// Sets @subpage as the window's subpage and opens it.
 	//
 	// The transition can be cancelled by the user, in which case visible child will
 	// change back to the previously visible child.
-	@(link_name="adw_preferences_window_present_subpage")
+	@(link_name = "adw_preferences_window_present_subpage")
 	preferences_window_present_subpage :: proc(self: ^PreferencesWindow, subpage: ^gtk.Widget) ---
 	// Pushes @page onto the subpage stack of @self.
 	//
 	// The page will be automatically removed when popped.
-	@(link_name="adw_preferences_window_push_subpage")
+	@(link_name = "adw_preferences_window_push_subpage")
 	preferences_window_push_subpage :: proc(self: ^PreferencesWindow, page: ^NavigationPage) ---
 	// Removes a page from @self.
-	@(link_name="adw_preferences_window_remove")
+	@(link_name = "adw_preferences_window_remove")
 	preferences_window_remove :: proc(self: ^PreferencesWindow, page: ^PreferencesPage) ---
 	// Sets whether gestures and shortcuts for closing subpages are enabled.
 	//
@@ -9683,141 +9683,141 @@ foreign lib {
 	// For right-to-left locales, gestures and shortcuts are reversed.
 	//
 	// Has no effect for subpages added with [method@PreferencesWindow.push_subpage].
-	@(link_name="adw_preferences_window_set_can_navigate_back")
+	@(link_name = "adw_preferences_window_set_can_navigate_back")
 	preferences_window_set_can_navigate_back :: proc(self: ^PreferencesWindow, can_navigate_back: b32) ---
 	// Sets whether search is enabled for @self.
-	@(link_name="adw_preferences_window_set_search_enabled")
+	@(link_name = "adw_preferences_window_set_search_enabled")
 	preferences_window_set_search_enabled :: proc(self: ^PreferencesWindow, search_enabled: b32) ---
 	// Makes @page the visible page of @self.
-	@(link_name="adw_preferences_window_set_visible_page")
+	@(link_name = "adw_preferences_window_set_visible_page")
 	preferences_window_set_visible_page :: proc(self: ^PreferencesWindow, page: ^PreferencesPage) ---
 	// Makes the page with the given name visible.
 	//
 	// See [property@PreferencesWindow:visible-page].
-	@(link_name="adw_preferences_window_set_visible_page_name")
+	@(link_name = "adw_preferences_window_set_visible_page_name")
 	preferences_window_set_visible_page_name :: proc(self: ^PreferencesWindow, name: cstring) ---
-	@(link_name="adw_property_animation_target_get_type")
+	@(link_name = "adw_property_animation_target_get_type")
 	property_animation_target_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwPropertyAnimationTarget` for the @property_name property on
 	// @object.
 	// return transfer: full, nullable: false
-	@(link_name="adw_property_animation_target_new")
+	@(link_name = "adw_property_animation_target_new")
 	property_animation_target_new :: proc(object: ^gobject.Object, property_name: cstring) -> ^AnimationTarget ---
 	// Creates a new `AdwPropertyAnimationTarget` for the @pspec property on
 	// @object.
 	// return transfer: full, nullable: false
-	@(link_name="adw_property_animation_target_new_for_pspec")
+	@(link_name = "adw_property_animation_target_new_for_pspec")
 	property_animation_target_new_for_pspec :: proc(object: ^gobject.Object, pspec: ^gobject.ParamSpec) -> ^AnimationTarget ---
 	// Gets the object animated by @self.
 	//
 	// The `AdwPropertyAnimationTarget` instance does not hold a strong reference on
 	// the object; make sure the object is kept alive throughout the target's
 	// lifetime.
-	@(link_name="adw_property_animation_target_get_object")
+	@(link_name = "adw_property_animation_target_get_object")
 	property_animation_target_get_object :: proc(self: ^PropertyAnimationTarget) -> ^gobject.Object ---
 	// Gets the `GParamSpec` of the property animated by @self.
-	@(link_name="adw_property_animation_target_get_pspec")
+	@(link_name = "adw_property_animation_target_get_pspec")
 	property_animation_target_get_pspec :: proc(self: ^PropertyAnimationTarget) -> ^gobject.ParamSpec ---
-	@(link_name="adw_shortcut_label_get_type")
+	@(link_name = "adw_shortcut_label_get_type")
 	shortcut_label_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwShortcutLabel` showing @accelerator.
-	@(link_name="adw_shortcut_label_new")
+	@(link_name = "adw_shortcut_label_new")
 	shortcut_label_new :: proc(accelerator: cstring) -> ^gtk.Widget ---
 	// Gets the accelerator displayed by @self.
-	@(link_name="adw_shortcut_label_get_accelerator")
+	@(link_name = "adw_shortcut_label_get_accelerator")
 	shortcut_label_get_accelerator :: proc(self: ^ShortcutLabel) -> cstring ---
 	// Gets the text displayed by @self when no accelerator is set.
-	@(link_name="adw_shortcut_label_get_disabled_text")
+	@(link_name = "adw_shortcut_label_get_disabled_text")
 	shortcut_label_get_disabled_text :: proc(self: ^ShortcutLabel) -> cstring ---
 	// Sets the accelerator to be displayed by @self.
-	@(link_name="adw_shortcut_label_set_accelerator")
+	@(link_name = "adw_shortcut_label_set_accelerator")
 	shortcut_label_set_accelerator :: proc(self: ^ShortcutLabel, accelerator: cstring) ---
 	// Sets the text to be displayed by @self when no accelerator is set.
-	@(link_name="adw_shortcut_label_set_disabled_text")
+	@(link_name = "adw_shortcut_label_set_disabled_text")
 	shortcut_label_set_disabled_text :: proc(self: ^ShortcutLabel, disabled_text: cstring) ---
-	@(link_name="adw_shortcuts_dialog_get_type")
+	@(link_name = "adw_shortcuts_dialog_get_type")
 	shortcuts_dialog_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwShortcutsDialog`.
-	@(link_name="adw_shortcuts_dialog_new")
+	@(link_name = "adw_shortcuts_dialog_new")
 	shortcuts_dialog_new :: proc() -> ^Dialog ---
 	// Adds @section to @self.
-	@(link_name="adw_shortcuts_dialog_add")
+	@(link_name = "adw_shortcuts_dialog_add")
 	shortcuts_dialog_add :: proc(self: ^ShortcutsDialog, section: ^ShortcutsSection) ---
-	@(link_name="adw_shortcuts_item_get_type")
+	@(link_name = "adw_shortcuts_item_get_type")
 	shortcuts_item_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwShortcutsItem` with @title and @accelerator.
 	// return transfer: full, nullable: false
-	@(link_name="adw_shortcuts_item_new")
+	@(link_name = "adw_shortcuts_item_new")
 	shortcuts_item_new :: proc(title: cstring, accelerator: cstring) -> ^ShortcutsItem ---
 	// Creates a new `AdwShortcutsItem` with @title and @action_name.
 	// return transfer: full, nullable: false
-	@(link_name="adw_shortcuts_item_new_from_action")
+	@(link_name = "adw_shortcuts_item_new_from_action")
 	shortcuts_item_new_from_action :: proc(title: cstring, action_name: cstring) -> ^ShortcutsItem ---
 	// Gets the accelerator of @self.
-	@(link_name="adw_shortcuts_item_get_accelerator")
+	@(link_name = "adw_shortcuts_item_get_accelerator")
 	shortcuts_item_get_accelerator :: proc(self: ^ShortcutsItem) -> cstring ---
 	// Gets the action name to get the accelerator from.
-	@(link_name="adw_shortcuts_item_get_action_name")
+	@(link_name = "adw_shortcuts_item_get_action_name")
 	shortcuts_item_get_action_name :: proc(self: ^ShortcutsItem) -> cstring ---
 	// Gets the direction of @self.
-	@(link_name="adw_shortcuts_item_get_direction")
+	@(link_name = "adw_shortcuts_item_get_direction")
 	shortcuts_item_get_direction :: proc(self: ^ShortcutsItem) -> gtk.TextDirection ---
 	// Gets the subtitle of @self.
-	@(link_name="adw_shortcuts_item_get_subtitle")
+	@(link_name = "adw_shortcuts_item_get_subtitle")
 	shortcuts_item_get_subtitle :: proc(self: ^ShortcutsItem) -> cstring ---
 	// Gets the title of @self.
-	@(link_name="adw_shortcuts_item_get_title")
+	@(link_name = "adw_shortcuts_item_get_title")
 	shortcuts_item_get_title :: proc(self: ^ShortcutsItem) -> cstring ---
 	// Sets the accelerator of @self.
 	//
 	// @accelerator must be in the format [class@ShortcutLabel] accepts.
-	@(link_name="adw_shortcuts_item_set_accelerator")
+	@(link_name = "adw_shortcuts_item_set_accelerator")
 	shortcuts_item_set_accelerator :: proc(self: ^ShortcutsItem, accelerator: cstring) ---
 	// Sets the action name to get the accelerator from.
-	@(link_name="adw_shortcuts_item_set_action_name")
+	@(link_name = "adw_shortcuts_item_set_action_name")
 	shortcuts_item_set_action_name :: proc(self: ^ShortcutsItem, action_name: cstring) ---
 	// Sets the direction of @self.
 	//
 	// If set to [enum@Gtk.TextDirection.ltr] or [enum@Gtk.TextDirection.rtl], the
 	// shortcut will only be displayed for this direction.
-	@(link_name="adw_shortcuts_item_set_direction")
+	@(link_name = "adw_shortcuts_item_set_direction")
 	shortcuts_item_set_direction :: proc(self: ^ShortcutsItem, direction: gtk.TextDirection) ---
 	// Sets the subtitle of @self.
-	@(link_name="adw_shortcuts_item_set_subtitle")
+	@(link_name = "adw_shortcuts_item_set_subtitle")
 	shortcuts_item_set_subtitle :: proc(self: ^ShortcutsItem, subtitle: cstring) ---
 	// Sets the title of @self.
-	@(link_name="adw_shortcuts_item_set_title")
+	@(link_name = "adw_shortcuts_item_set_title")
 	shortcuts_item_set_title :: proc(self: ^ShortcutsItem, title: cstring) ---
-	@(link_name="adw_shortcuts_section_get_type")
+	@(link_name = "adw_shortcuts_section_get_type")
 	shortcuts_section_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwShortcutsSection` with @title as its title if provided.
 	// return transfer: full, nullable: false
-	@(link_name="adw_shortcuts_section_new")
+	@(link_name = "adw_shortcuts_section_new")
 	shortcuts_section_new :: proc(title: cstring) -> ^ShortcutsSection ---
 	// Adds @item to @self.
-	@(link_name="adw_shortcuts_section_add")
+	@(link_name = "adw_shortcuts_section_add")
 	shortcuts_section_add :: proc(self: ^ShortcutsSection, item: ^ShortcutsItem) ---
 	// Gets the title of @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_shortcuts_section_get_title")
+	@(link_name = "adw_shortcuts_section_get_title")
 	shortcuts_section_get_title :: proc(self: ^ShortcutsSection) -> cstring ---
 	// Sets the title of @self.
-	@(link_name="adw_shortcuts_section_set_title")
+	@(link_name = "adw_shortcuts_section_set_title")
 	shortcuts_section_set_title :: proc(self: ^ShortcutsSection, title: cstring) ---
-	@(link_name="adw_sidebar_get_type")
+	@(link_name = "adw_sidebar_get_type")
 	sidebar_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwSidebar`.
-	@(link_name="adw_sidebar_new")
+	@(link_name = "adw_sidebar_new")
 	sidebar_new :: proc() -> ^gtk.Widget ---
 	// Appends @section to @self.
-	@(link_name="adw_sidebar_append")
+	@(link_name = "adw_sidebar_append")
 	sidebar_append :: proc(self: ^Sidebar, section: ^SidebarSection) ---
 	// Gets whether drop data should be preloaded on hover.
-	@(link_name="adw_sidebar_get_drop_preload")
+	@(link_name = "adw_sidebar_get_drop_preload")
 	sidebar_get_drop_preload :: proc(self: ^Sidebar) -> b32 ---
 	// Gets the item filter for @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_sidebar_get_filter")
+	@(link_name = "adw_sidebar_get_filter")
 	sidebar_get_filter :: proc(self: ^Sidebar) -> ^gtk.Filter ---
 	// Gets the item at @index within @self.
 	//
@@ -9826,7 +9826,7 @@ foreign lib {
 	//
 	// Can return `NULL` if @index is larger or equal to the number of items.
 	// return transfer: none, nullable: true
-	@(link_name="adw_sidebar_get_item")
+	@(link_name = "adw_sidebar_get_item")
 	sidebar_get_item :: proc(self: ^Sidebar, index: c.uint) -> ^SidebarItem ---
 	// Gets a list model with @self's items.
 	//
@@ -9840,24 +9840,24 @@ foreign lib {
 	//
 	// To only track sections, use [property@Sidebar:sections] instead.
 	// return transfer: full, nullable: false
-	@(link_name="adw_sidebar_get_items")
+	@(link_name = "adw_sidebar_get_items")
 	sidebar_get_items :: proc(self: ^Sidebar) -> ^gtk.SelectionModel ---
 	// Gets the context menu model for @self's items.
 	// return transfer: none, nullable: true
-	@(link_name="adw_sidebar_get_menu_model")
+	@(link_name = "adw_sidebar_get_menu_model")
 	sidebar_get_menu_model :: proc(self: ^Sidebar) -> ^gio.MenuModel ---
 	// Gets @self's look and behavior.
-	@(link_name="adw_sidebar_get_mode")
+	@(link_name = "adw_sidebar_get_mode")
 	sidebar_get_mode :: proc(self: ^Sidebar) -> SidebarMode ---
 	// Gets the placeholder widget for @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_sidebar_get_placeholder")
+	@(link_name = "adw_sidebar_get_placeholder")
 	sidebar_get_placeholder :: proc(self: ^Sidebar) -> ^gtk.Widget ---
 	// Gets the section at @index within @self.
 	//
 	// Can return `NULL` if @index is larger or equal to the number of sections.
 	// return transfer: none, nullable: true
-	@(link_name="adw_sidebar_get_section")
+	@(link_name = "adw_sidebar_get_section")
 	sidebar_get_section :: proc(self: ^Sidebar, index: c.uint) -> ^SidebarSection ---
 	// Gets a list model with @self's sections.
 	//
@@ -9865,12 +9865,12 @@ foreign lib {
 	//
 	// To track items, use [property@Sidebar:items] instead.
 	// return transfer: full, nullable: false
-	@(link_name="adw_sidebar_get_sections")
+	@(link_name = "adw_sidebar_get_sections")
 	sidebar_get_sections :: proc(self: ^Sidebar) -> ^gio.ListModel ---
 	// Gets the index of the currently selected item.
 	//
 	// See also: [method@Sidebar.get_selected_item].
-	@(link_name="adw_sidebar_get_selected")
+	@(link_name = "adw_sidebar_get_selected")
 	sidebar_get_selected :: proc(self: ^Sidebar) -> c.uint ---
 	// Gets the currently selected item.
 	//
@@ -9879,34 +9879,34 @@ foreign lib {
 	//
 	// To change selection, use [method@Sidebar.set_selected].
 	// return transfer: none, nullable: true
-	@(link_name="adw_sidebar_get_selected_item")
+	@(link_name = "adw_sidebar_get_selected_item")
 	sidebar_get_selected_item :: proc(self: ^Sidebar) -> ^SidebarItem ---
 	// Inserts @section at @position to @self.
 	//
 	// If @position is -1, or larger than the total number of sections in @self,
 	// the section will be appended to the end.
-	@(link_name="adw_sidebar_insert")
+	@(link_name = "adw_sidebar_insert")
 	sidebar_insert :: proc(self: ^Sidebar, section: ^SidebarSection, position: c.int) ---
 	// Prepends @section to @self.
-	@(link_name="adw_sidebar_prepend")
+	@(link_name = "adw_sidebar_prepend")
 	sidebar_prepend :: proc(self: ^Sidebar, section: ^SidebarSection) ---
 	// Removes @section from @self.
-	@(link_name="adw_sidebar_remove")
+	@(link_name = "adw_sidebar_remove")
 	sidebar_remove :: proc(self: ^Sidebar, section: ^SidebarSection) ---
 	// Removes all sections from @self.
-	@(link_name="adw_sidebar_remove_all")
+	@(link_name = "adw_sidebar_remove_all")
 	sidebar_remove_all :: proc(self: ^Sidebar) ---
 	// Sets whether drop data should be preloaded on hover.
 	//
 	// See [property@Gtk.DropTarget:preload].
-	@(link_name="adw_sidebar_set_drop_preload")
+	@(link_name = "adw_sidebar_set_drop_preload")
 	sidebar_set_drop_preload :: proc(self: ^Sidebar, preload: b32) ---
 	// Sets the item filter for @self.
 	//
 	// Can be used to implement search within the sidebar.
 	//
 	// Use [property@Sidebar:placeholder] to provide an empty state.
-	@(link_name="adw_sidebar_set_filter")
+	@(link_name = "adw_sidebar_set_filter")
 	sidebar_set_filter :: proc(self: ^Sidebar, filter: ^gtk.Filter) ---
 	// Sets the context menu model for @self's items.
 	//
@@ -9915,7 +9915,7 @@ foreign lib {
 	// the menu actions for the particular item.
 	//
 	// [property@Sidebar:menu-model] will be preferred over this model if set.
-	@(link_name="adw_sidebar_set_menu_model")
+	@(link_name = "adw_sidebar_set_menu_model")
 	sidebar_set_menu_model :: proc(self: ^Sidebar, menu_model: ^gio.MenuModel) ---
 	// Sets @self's look and behavior.
 	//
@@ -9936,13 +9936,13 @@ foreign lib {
 	//
 	// When used with [class@OverlaySplitView], the sidebar should stay in sidebar
 	// mode, as the sidebar pane is still a sidebar when collapsed.
-	@(link_name="adw_sidebar_set_mode")
+	@(link_name = "adw_sidebar_set_mode")
 	sidebar_set_mode :: proc(self: ^Sidebar, mode: SidebarMode) ---
 	// Sets the placeholder widget for @self.
 	//
 	// This widget will be shown if @self has no items, or all of its items have
 	// been filtered out by [property@Sidebar:filter].
-	@(link_name="adw_sidebar_set_placeholder")
+	@(link_name = "adw_sidebar_set_placeholder")
 	sidebar_set_placeholder :: proc(self: ^Sidebar, placeholder: ^gtk.Widget) ---
 	// Selects the item at @selected.
 	//
@@ -9953,34 +9953,34 @@ foreign lib {
 	// selected once the mode is changed to [enum@Adw.SidebarMode.sidebar].
 	//
 	// See also: [property@Sidebar:selected-item].
-	@(link_name="adw_sidebar_set_selected")
+	@(link_name = "adw_sidebar_set_selected")
 	sidebar_set_selected :: proc(self: ^Sidebar, selected: c.uint) ---
 	// Sets up a drop target on the items.
 	//
 	// This allows to drag arbitrary content onto items.
 	//
 	// The [signal@Sidebar::drop] signal can be used to handle the drop.
-	@(link_name="adw_sidebar_setup_drop_target")
+	@(link_name = "adw_sidebar_setup_drop_target")
 	sidebar_setup_drop_target :: proc(self: ^Sidebar, actions: gdk.DragAction, types: [^]c.size_t, n_types: c.size_t) ---
-	@(link_name="adw_sidebar_item_get_type")
+	@(link_name = "adw_sidebar_item_get_type")
 	sidebar_item_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwSidebarItem` with @title as its title.
 	// return transfer: full, nullable: false
-	@(link_name="adw_sidebar_item_new")
+	@(link_name = "adw_sidebar_item_new")
 	sidebar_item_new :: proc(title: cstring) -> ^SidebarItem ---
 	// Gets whether @self will be activated on pointer motion during Drag-and-Drop.
-	@(link_name="adw_sidebar_item_get_drag_motion_activate")
+	@(link_name = "adw_sidebar_item_get_drag_motion_activate")
 	sidebar_item_get_drag_motion_activate :: proc(self: ^SidebarItem) -> b32 ---
 	// Gets whether @self is enabled.
-	@(link_name="adw_sidebar_item_get_enabled")
+	@(link_name = "adw_sidebar_item_get_enabled")
 	sidebar_item_get_enabled :: proc(self: ^SidebarItem) -> b32 ---
 	// Gets the icon name for @item.
 	// return transfer: none, nullable: true
-	@(link_name="adw_sidebar_item_get_icon_name")
+	@(link_name = "adw_sidebar_item_get_icon_name")
 	sidebar_item_get_icon_name :: proc(self: ^SidebarItem) -> cstring ---
 	// Gets the paintable used as the icon for @item.
 	// return transfer: none, nullable: true
-	@(link_name="adw_sidebar_item_get_icon_paintable")
+	@(link_name = "adw_sidebar_item_get_icon_paintable")
 	sidebar_item_get_icon_paintable :: proc(self: ^SidebarItem) -> ^gdk.Paintable ---
 	// Gets index of @self within its [class@Sidebar].
 	//
@@ -9991,11 +9991,11 @@ foreign lib {
 	//
 	// The item can later be retrieved by passing this index into
 	// [method@Sidebar.get_item].
-	@(link_name="adw_sidebar_item_get_index")
+	@(link_name = "adw_sidebar_item_get_index")
 	sidebar_item_get_index :: proc(self: ^SidebarItem) -> c.uint ---
 	// Gets the section @self is in.
 	// return transfer: none, nullable: true
-	@(link_name="adw_sidebar_item_get_section")
+	@(link_name = "adw_sidebar_item_get_section")
 	sidebar_item_get_section :: proc(self: ^SidebarItem) -> ^SidebarSection ---
 	// Gets index of @self within its [class@SidebarSection].
 	//
@@ -10003,87 +10003,87 @@ foreign lib {
 	//
 	// The item can later be retrieved by passing this index into
 	// [method@SidebarSection.get_item].
-	@(link_name="adw_sidebar_item_get_section_index")
+	@(link_name = "adw_sidebar_item_get_section_index")
 	sidebar_item_get_section_index :: proc(self: ^SidebarItem) -> c.uint ---
 	// Gets the subtitle of @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_sidebar_item_get_subtitle")
+	@(link_name = "adw_sidebar_item_get_subtitle")
 	sidebar_item_get_subtitle :: proc(self: ^SidebarItem) -> cstring ---
 	// Gets the suffix widget for @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_sidebar_item_get_suffix")
+	@(link_name = "adw_sidebar_item_get_suffix")
 	sidebar_item_get_suffix :: proc(self: ^SidebarItem) -> ^gtk.Widget ---
 	// Gets the title of @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_sidebar_item_get_title")
+	@(link_name = "adw_sidebar_item_get_title")
 	sidebar_item_get_title :: proc(self: ^SidebarItem) -> cstring ---
 	// Gets the tooltip of @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_sidebar_item_get_tooltip")
+	@(link_name = "adw_sidebar_item_get_tooltip")
 	sidebar_item_get_tooltip :: proc(self: ^SidebarItem) -> cstring ---
 	// Gets whether an underline in the title indicates a mnemonic.
-	@(link_name="adw_sidebar_item_get_use_underline")
+	@(link_name = "adw_sidebar_item_get_use_underline")
 	sidebar_item_get_use_underline :: proc(self: ^SidebarItem) -> b32 ---
 	// Gets whether @self is visible.
-	@(link_name="adw_sidebar_item_get_visible")
+	@(link_name = "adw_sidebar_item_get_visible")
 	sidebar_item_get_visible :: proc(self: ^SidebarItem) -> b32 ---
 	// Sets whether to activate @self on pointer motion during Drag-and-Drop.
 	//
 	// This is needed to be able to drag content into the page the item
 	// represents, when the sidebar is used as a page switcher. However, it may be
 	// unwanted when dropping content onto the item itself, so it can be disabled.
-	@(link_name="adw_sidebar_item_set_drag_motion_activate")
+	@(link_name = "adw_sidebar_item_set_drag_motion_activate")
 	sidebar_item_set_drag_motion_activate :: proc(self: ^SidebarItem, drag_motion_activate: b32) ---
 	// Sets whether @self is enabled.
 	//
 	// See [property@Gtk.Widget:sensitive].
-	@(link_name="adw_sidebar_item_set_enabled")
+	@(link_name = "adw_sidebar_item_set_enabled")
 	sidebar_item_set_enabled :: proc(self: ^SidebarItem, enabled: b32) ---
 	// Sets the icon name for @item.
 	//
 	// Mutually exclusive with [property@SidebarItem:icon-paintable].
-	@(link_name="adw_sidebar_item_set_icon_name")
+	@(link_name = "adw_sidebar_item_set_icon_name")
 	sidebar_item_set_icon_name :: proc(self: ^SidebarItem, icon_name: cstring) ---
 	// Sets the paintable to use as the icon for @item.
 	//
 	// Mutually exclusive with [property@SidebarItem:icon-name].
-	@(link_name="adw_sidebar_item_set_icon_paintable")
+	@(link_name = "adw_sidebar_item_set_icon_paintable")
 	sidebar_item_set_icon_paintable :: proc(self: ^SidebarItem, paintable: ^gdk.Paintable) ---
 	// Sets the subtitle of @self.
-	@(link_name="adw_sidebar_item_set_subtitle")
+	@(link_name = "adw_sidebar_item_set_subtitle")
 	sidebar_item_set_subtitle :: proc(self: ^SidebarItem, subtitle: cstring) ---
 	// Sets the suffix widget for @self.
 	//
 	// Suffix will be shown at the end of the item's row, or before the arrow in
 	// the [enum@Adw.SidebarMode.page] mode.
-	@(link_name="adw_sidebar_item_set_suffix")
+	@(link_name = "adw_sidebar_item_set_suffix")
 	sidebar_item_set_suffix :: proc(self: ^SidebarItem, suffix: ^gtk.Widget) ---
 	// Sets the title of @self.
-	@(link_name="adw_sidebar_item_set_title")
+	@(link_name = "adw_sidebar_item_set_title")
 	sidebar_item_set_title :: proc(self: ^SidebarItem, title: cstring) ---
 	// Sets the tooltip of @self.
 	//
 	// The tooltip can be marked up with the Pango text markup language.
-	@(link_name="adw_sidebar_item_set_tooltip")
+	@(link_name = "adw_sidebar_item_set_tooltip")
 	sidebar_item_set_tooltip :: proc(self: ^SidebarItem, tooltip: cstring) ---
 	// Sets whether an underline in the title indicates a mnemonic.
 	//
 	// The mnemonic can be used to activate the item.
-	@(link_name="adw_sidebar_item_set_use_underline")
+	@(link_name = "adw_sidebar_item_set_use_underline")
 	sidebar_item_set_use_underline :: proc(self: ^SidebarItem, use_underline: b32) ---
 	// Sets whether @self is visible.
-	@(link_name="adw_sidebar_item_set_visible")
+	@(link_name = "adw_sidebar_item_set_visible")
 	sidebar_item_set_visible :: proc(self: ^SidebarItem, visible: b32) ---
-	@(link_name="adw_sidebar_section_get_type")
+	@(link_name = "adw_sidebar_section_get_type")
 	sidebar_section_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwSidebarSection`.
 	// return transfer: full, nullable: false
-	@(link_name="adw_sidebar_section_new")
+	@(link_name = "adw_sidebar_section_new")
 	sidebar_section_new :: proc() -> ^SidebarSection ---
 	// Appends @item to @self.
 	//
 	// Cannot be used while a model is bound via [method@SidebarSection.bind_model].
-	@(link_name="adw_sidebar_section_append")
+	@(link_name = "adw_sidebar_section_append")
 	sidebar_section_append :: proc(self: ^SidebarSection, item: ^SidebarItem) ---
 	// Binds @model to @self.
 	//
@@ -10101,7 +10101,7 @@ foreign lib {
 	//
 	// Accessing items and modifying them is allowed, but the changes will be erased
 	// whenever that part of the model changes, so it's not recommended.
-	@(link_name="adw_sidebar_section_bind_model")
+	@(link_name = "adw_sidebar_section_bind_model")
 	sidebar_section_bind_model :: proc(self: ^SidebarSection, model: ^gio.ListModel, create_item_func: SidebarSectionCreateItemFunc, user_data: rawptr, user_data_free_func: glib.DestroyNotify) ---
 	// Gets the item at @index within @self.
 	//
@@ -10110,25 +10110,25 @@ foreign lib {
 	//
 	// Can return `NULL` if @index is larger or equal to the number of items.
 	// return transfer: none, nullable: true
-	@(link_name="adw_sidebar_section_get_item")
+	@(link_name = "adw_sidebar_section_get_item")
 	sidebar_section_get_item :: proc(self: ^SidebarSection, index: c.uint) -> ^SidebarItem ---
 	// Gets a list model with @self's items.
 	//
 	// This can be used to keep an up-to-date view.
 	// return transfer: full, nullable: false
-	@(link_name="adw_sidebar_section_get_items")
+	@(link_name = "adw_sidebar_section_get_items")
 	sidebar_section_get_items :: proc(self: ^SidebarSection) -> ^gio.ListModel ---
 	// Gets the context menu model for @self's items.
 	// return transfer: none, nullable: true
-	@(link_name="adw_sidebar_section_get_menu_model")
+	@(link_name = "adw_sidebar_section_get_menu_model")
 	sidebar_section_get_menu_model :: proc(self: ^SidebarSection) -> ^gio.MenuModel ---
 	// Gets the sidebar @self is in.
 	// return transfer: none, nullable: true
-	@(link_name="adw_sidebar_section_get_sidebar")
+	@(link_name = "adw_sidebar_section_get_sidebar")
 	sidebar_section_get_sidebar :: proc(self: ^SidebarSection) -> ^Sidebar ---
 	// Gets the title of @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_sidebar_section_get_title")
+	@(link_name = "adw_sidebar_section_get_title")
 	sidebar_section_get_title :: proc(self: ^SidebarSection) -> cstring ---
 	// Inserts @item at @position to @self.
 	//
@@ -10136,22 +10136,22 @@ foreign lib {
 	// the item will be appended to the end.
 	//
 	// Cannot be used while a model is bound via [method@SidebarSection.bind_model].
-	@(link_name="adw_sidebar_section_insert")
+	@(link_name = "adw_sidebar_section_insert")
 	sidebar_section_insert :: proc(self: ^SidebarSection, item: ^SidebarItem, position: c.int) ---
 	// Prepends @item to @self.
 	//
 	// Cannot be used while a model is bound via [method@SidebarSection.bind_model].
-	@(link_name="adw_sidebar_section_prepend")
+	@(link_name = "adw_sidebar_section_prepend")
 	sidebar_section_prepend :: proc(self: ^SidebarSection, item: ^SidebarItem) ---
 	// Removes @item from @self.
 	//
 	// Cannot be used while a model is bound via [method@SidebarSection.bind_model].
-	@(link_name="adw_sidebar_section_remove")
+	@(link_name = "adw_sidebar_section_remove")
 	sidebar_section_remove :: proc(self: ^SidebarSection, item: ^SidebarItem) ---
 	// Removes all items from @self.
 	//
 	// Cannot be used while a model is bound via [method@SidebarSection.bind_model].
-	@(link_name="adw_sidebar_section_remove_all")
+	@(link_name = "adw_sidebar_section_remove_all")
 	sidebar_section_remove_all :: proc(self: ^SidebarSection) ---
 	// Sets the context menu model for @self's items.
 	//
@@ -10160,17 +10160,17 @@ foreign lib {
 	// the menu actions for the particular item.
 	//
 	// If not set, [property@Sidebar:menu-model] will be used instead.
-	@(link_name="adw_sidebar_section_set_menu_model")
+	@(link_name = "adw_sidebar_section_set_menu_model")
 	sidebar_section_set_menu_model :: proc(self: ^SidebarSection, menu_model: ^gio.MenuModel) ---
 	// Sets the title of @self.
 	//
 	// If set, it will be displayed instead of the separator before the section.
-	@(link_name="adw_sidebar_section_set_title")
+	@(link_name = "adw_sidebar_section_set_title")
 	sidebar_section_set_title :: proc(self: ^SidebarSection, title: cstring) ---
-	@(link_name="adw_spin_row_get_type")
+	@(link_name = "adw_spin_row_get_type")
 	spin_row_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwSpinRow`.
-	@(link_name="adw_spin_row_new")
+	@(link_name = "adw_spin_row_new")
 	spin_row_new :: proc(adjustment: ^gtk.Adjustment, climb_rate: c.double, digits: c.uint) -> ^gtk.Widget ---
 	// Creates a new `AdwSpinRow` with the given properties.
 	//
@@ -10183,133 +10183,133 @@ foreign lib {
 	//     The way in which the precision is derived works best if @step is a power
 	//     of ten. If the resulting precision is not suitable for your needs, use
 	//     [method@SpinRow.set_digits] to correct it.
-	@(link_name="adw_spin_row_new_with_range")
+	@(link_name = "adw_spin_row_new_with_range")
 	spin_row_new_with_range :: proc(min_: c.double, max_: c.double, step: c.double) -> ^gtk.Widget ---
 	// Changes the properties of an existing spin row.
 	//
 	// The adjustment, climb rate, and number of decimal places are updated
 	// accordingly.
-	@(link_name="adw_spin_row_configure")
+	@(link_name = "adw_spin_row_configure")
 	spin_row_configure :: proc(self: ^SpinRow, adjustment: ^gtk.Adjustment, climb_rate: c.double, digits: c.uint) ---
 	// Gets the adjustment that holds the value for the spin row.
-	@(link_name="adw_spin_row_get_adjustment")
+	@(link_name = "adw_spin_row_get_adjustment")
 	spin_row_get_adjustment :: proc(self: ^SpinRow) -> ^gtk.Adjustment ---
 	// Gets the acceleration rate when you hold down a button or key.
-	@(link_name="adw_spin_row_get_climb_rate")
+	@(link_name = "adw_spin_row_get_climb_rate")
 	spin_row_get_climb_rate :: proc(self: ^SpinRow) -> c.double ---
 	// Gets the number of decimal places to display.
-	@(link_name="adw_spin_row_get_digits")
+	@(link_name = "adw_spin_row_get_digits")
 	spin_row_get_digits :: proc(self: ^SpinRow) -> c.uint ---
 	// Gets whether non-numeric characters should be ignored.
-	@(link_name="adw_spin_row_get_numeric")
+	@(link_name = "adw_spin_row_get_numeric")
 	spin_row_get_numeric :: proc(self: ^SpinRow) -> b32 ---
 	// Gets whether invalid values are snapped to nearest step increment.
-	@(link_name="adw_spin_row_get_snap_to_ticks")
+	@(link_name = "adw_spin_row_get_snap_to_ticks")
 	spin_row_get_snap_to_ticks :: proc(self: ^SpinRow) -> b32 ---
 	// Gets the policy for updating the spin row.
-	@(link_name="adw_spin_row_get_update_policy")
+	@(link_name = "adw_spin_row_get_update_policy")
 	spin_row_get_update_policy :: proc(self: ^SpinRow) -> gtk.SpinButtonUpdatePolicy ---
 	// Gets the current value.
-	@(link_name="adw_spin_row_get_value")
+	@(link_name = "adw_spin_row_get_value")
 	spin_row_get_value :: proc(self: ^SpinRow) -> c.double ---
 	// Gets whether the spin row should wrap upon reaching its limits.
-	@(link_name="adw_spin_row_get_wrap")
+	@(link_name = "adw_spin_row_get_wrap")
 	spin_row_get_wrap :: proc(self: ^SpinRow) -> b32 ---
 	// Sets the adjustment that holds the value for the spin row.
-	@(link_name="adw_spin_row_set_adjustment")
+	@(link_name = "adw_spin_row_set_adjustment")
 	spin_row_set_adjustment :: proc(self: ^SpinRow, adjustment: ^gtk.Adjustment) ---
 	// Sets the acceleration rate when you hold down a button or key.
-	@(link_name="adw_spin_row_set_climb_rate")
+	@(link_name = "adw_spin_row_set_climb_rate")
 	spin_row_set_climb_rate :: proc(self: ^SpinRow, climb_rate: c.double) ---
 	// Sets the number of decimal places to display.
-	@(link_name="adw_spin_row_set_digits")
+	@(link_name = "adw_spin_row_set_digits")
 	spin_row_set_digits :: proc(self: ^SpinRow, digits: c.uint) ---
 	// Sets whether non-numeric characters should be ignored.
-	@(link_name="adw_spin_row_set_numeric")
+	@(link_name = "adw_spin_row_set_numeric")
 	spin_row_set_numeric :: proc(self: ^SpinRow, numeric: b32) ---
 	// Sets the minimum and maximum allowable values for @self.
 	//
 	// If the current value is outside this range, it will be adjusted
 	// to fit within the range, otherwise it will remain unchanged.
-	@(link_name="adw_spin_row_set_range")
+	@(link_name = "adw_spin_row_set_range")
 	spin_row_set_range :: proc(self: ^SpinRow, min_: c.double, max_: c.double) ---
 	// Sets whether invalid values are snapped to the nearest step increment.
-	@(link_name="adw_spin_row_set_snap_to_ticks")
+	@(link_name = "adw_spin_row_set_snap_to_ticks")
 	spin_row_set_snap_to_ticks :: proc(self: ^SpinRow, snap_to_ticks: b32) ---
 	// Sets the policy for updating the spin row.
 	//
 	// The options are always, or only when the value is invalid.
-	@(link_name="adw_spin_row_set_update_policy")
+	@(link_name = "adw_spin_row_set_update_policy")
 	spin_row_set_update_policy :: proc(self: ^SpinRow, policy: gtk.SpinButtonUpdatePolicy) ---
 	// Sets the current value.
-	@(link_name="adw_spin_row_set_value")
+	@(link_name = "adw_spin_row_set_value")
 	spin_row_set_value :: proc(self: ^SpinRow, value: c.double) ---
 	// Sets whether the spin row should wrap upon reaching its limits.
-	@(link_name="adw_spin_row_set_wrap")
+	@(link_name = "adw_spin_row_set_wrap")
 	spin_row_set_wrap :: proc(self: ^SpinRow, wrap: b32) ---
 	// Manually force an update of the spin row.
-	@(link_name="adw_spin_row_update")
+	@(link_name = "adw_spin_row_update")
 	spin_row_update :: proc(self: ^SpinRow) ---
-	@(link_name="adw_spinner_get_type")
+	@(link_name = "adw_spinner_get_type")
 	spinner_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwSpinner`.
-	@(link_name="adw_spinner_new")
+	@(link_name = "adw_spinner_new")
 	spinner_new :: proc() -> ^gtk.Widget ---
-	@(link_name="adw_spinner_paintable_get_type")
+	@(link_name = "adw_spinner_paintable_get_type")
 	spinner_paintable_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwSpinnerPaintable` for @widget.
 	// return transfer: full, nullable: false
-	@(link_name="adw_spinner_paintable_new")
+	@(link_name = "adw_spinner_paintable_new")
 	spinner_paintable_new :: proc(widget: ^gtk.Widget) -> ^SpinnerPaintable ---
 	// Gets the widget used for frame clock.
 	// return transfer: none, nullable: true
-	@(link_name="adw_spinner_paintable_get_widget")
+	@(link_name = "adw_spinner_paintable_get_widget")
 	spinner_paintable_get_widget :: proc(self: ^SpinnerPaintable) -> ^gtk.Widget ---
 	// Sets the widget used for frame clock.
-	@(link_name="adw_spinner_paintable_set_widget")
+	@(link_name = "adw_spinner_paintable_set_widget")
 	spinner_paintable_set_widget :: proc(self: ^SpinnerPaintable, widget: ^gtk.Widget) ---
-	@(link_name="adw_split_button_get_type")
+	@(link_name = "adw_split_button_get_type")
 	split_button_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwSplitButton`.
-	@(link_name="adw_split_button_new")
+	@(link_name = "adw_split_button_new")
 	split_button_new :: proc() -> ^gtk.Widget ---
 	// gets whether the button can be smaller than the natural size of its contents.
-	@(link_name="adw_split_button_get_can_shrink")
+	@(link_name = "adw_split_button_get_can_shrink")
 	split_button_get_can_shrink :: proc(self: ^SplitButton) -> b32 ---
 	// Gets the child widget.
 	// return transfer: none, nullable: true
-	@(link_name="adw_split_button_get_child")
+	@(link_name = "adw_split_button_get_child")
 	split_button_get_child :: proc(self: ^SplitButton) -> ^gtk.Widget ---
 	// Gets the direction in which the popup will be popped up.
-	@(link_name="adw_split_button_get_direction")
+	@(link_name = "adw_split_button_get_direction")
 	split_button_get_direction :: proc(self: ^SplitButton) -> gtk.ArrowType ---
 	// Gets the tooltip of the dropdown button of @self.
-	@(link_name="adw_split_button_get_dropdown_tooltip")
+	@(link_name = "adw_split_button_get_dropdown_tooltip")
 	split_button_get_dropdown_tooltip :: proc(self: ^SplitButton) -> cstring ---
 	// Gets the name of the icon used to automatically populate the button.
 	// return transfer: none, nullable: true
-	@(link_name="adw_split_button_get_icon_name")
+	@(link_name = "adw_split_button_get_icon_name")
 	split_button_get_icon_name :: proc(self: ^SplitButton) -> cstring ---
 	// Gets the label for @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_split_button_get_label")
+	@(link_name = "adw_split_button_get_label")
 	split_button_get_label :: proc(self: ^SplitButton) -> cstring ---
 	// Gets the menu model from which the popup will be created.
 	// return transfer: none, nullable: true
-	@(link_name="adw_split_button_get_menu_model")
+	@(link_name = "adw_split_button_get_menu_model")
 	split_button_get_menu_model :: proc(self: ^SplitButton) -> ^gio.MenuModel ---
 	// Gets the popover that will be popped up when the dropdown is clicked.
 	// return transfer: none, nullable: true
-	@(link_name="adw_split_button_get_popover")
+	@(link_name = "adw_split_button_get_popover")
 	split_button_get_popover :: proc(self: ^SplitButton) -> ^gtk.Popover ---
 	// Gets whether an underline in the text indicates a mnemonic.
-	@(link_name="adw_split_button_get_use_underline")
+	@(link_name = "adw_split_button_get_use_underline")
 	split_button_get_use_underline :: proc(self: ^SplitButton) -> b32 ---
 	// Dismisses the menu.
-	@(link_name="adw_split_button_popdown")
+	@(link_name = "adw_split_button_popdown")
 	split_button_popdown :: proc(self: ^SplitButton) ---
 	// Pops up the menu.
-	@(link_name="adw_split_button_popup")
+	@(link_name = "adw_split_button_popup")
 	split_button_popup :: proc(self: ^SplitButton) ---
 	// Sets whether the button can be smaller than the natural size of its contents.
 	//
@@ -10317,13 +10317,13 @@ foreign lib {
 	//
 	// See [method@Gtk.Button.set_can_shrink] and
 	// [method@Gtk.MenuButton.set_can_shrink].
-	@(link_name="adw_split_button_set_can_shrink")
+	@(link_name = "adw_split_button_set_can_shrink")
 	split_button_set_can_shrink :: proc(self: ^SplitButton, can_shrink: b32) ---
 	// Sets the child widget.
 	//
 	// Setting the child widget will set [property@SplitButton:label] and
 	// [property@SplitButton:icon-name] to `NULL`.
-	@(link_name="adw_split_button_set_child")
+	@(link_name = "adw_split_button_set_child")
 	split_button_set_child :: proc(self: ^SplitButton, child: ^gtk.Widget) ---
 	// Sets the direction in which the popup will be popped up.
 	//
@@ -10333,24 +10333,24 @@ foreign lib {
 	// try its best to keep it inside the screen and fully visible.
 	//
 	// [enum@Gtk.ArrowType.none] behaves same as [enum@Gtk.ArrowType.down].
-	@(link_name="adw_split_button_set_direction")
+	@(link_name = "adw_split_button_set_direction")
 	split_button_set_direction :: proc(self: ^SplitButton, direction: gtk.ArrowType) ---
 	// Sets the tooltip of the dropdown button of @self.
 	//
 	// The tooltip can be marked up with the Pango text markup language.
-	@(link_name="adw_split_button_set_dropdown_tooltip")
+	@(link_name = "adw_split_button_set_dropdown_tooltip")
 	split_button_set_dropdown_tooltip :: proc(self: ^SplitButton, tooltip: cstring) ---
 	// Sets the name of the icon used to automatically populate the button.
 	//
 	// Setting the icon name will set [property@SplitButton:label] and
 	// [property@SplitButton:child] to `NULL`.
-	@(link_name="adw_split_button_set_icon_name")
+	@(link_name = "adw_split_button_set_icon_name")
 	split_button_set_icon_name :: proc(self: ^SplitButton, icon_name: cstring) ---
 	// Sets the label for @self.
 	//
 	// Setting the label will set [property@SplitButton:icon-name] and
 	// [property@SplitButton:child] to `NULL`.
-	@(link_name="adw_split_button_set_label")
+	@(link_name = "adw_split_button_set_label")
 	split_button_set_label :: proc(self: ^SplitButton, label: cstring) ---
 	// Sets the menu model from which the popup will be created.
 	//
@@ -10362,7 +10362,7 @@ foreign lib {
 	//
 	// If [property@SplitButton:popover] is already set, it will be dissociated from
 	// the button, and the property is set to `NULL`.
-	@(link_name="adw_split_button_set_menu_model")
+	@(link_name = "adw_split_button_set_menu_model")
 	split_button_set_menu_model :: proc(self: ^SplitButton, menu_model: ^gio.MenuModel) ---
 	// Sets the popover that will be popped up when the dropdown is clicked.
 	//
@@ -10370,20 +10370,20 @@ foreign lib {
 	//
 	// If [property@SplitButton:menu-model] is set, the menu model is dissociated
 	// from the button, and the property is set to `NULL`.
-	@(link_name="adw_split_button_set_popover")
+	@(link_name = "adw_split_button_set_popover")
 	split_button_set_popover :: proc(self: ^SplitButton, popover: ^gtk.Popover) ---
 	// Sets whether an underline in the text indicates a mnemonic.
 	//
 	// See [property@SplitButton:label].
-	@(link_name="adw_split_button_set_use_underline")
+	@(link_name = "adw_split_button_set_use_underline")
 	split_button_set_use_underline :: proc(self: ^SplitButton, use_underline: b32) ---
-	@(link_name="adw_spring_animation_get_type")
+	@(link_name = "adw_spring_animation_get_type")
 	spring_animation_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwSpringAnimation` on @widget.
 	//
 	// The animation will animate @target from @from to @to with the dynamics of a
 	// spring described by @spring_params.
-	@(link_name="adw_spring_animation_new")
+	@(link_name = "adw_spring_animation_new")
 	spring_animation_new :: proc(widget: ^gtk.Widget, from: c.double, to: c.double, spring_params: ^SpringParams, target: ^AnimationTarget) -> ^Animation ---
 	// Calculates the value @self will have at @time.
 	//
@@ -10391,7 +10391,7 @@ foreign lib {
 	// [property@SpringAnimation:estimated_duration].
 	//
 	// See also [method@SpringAnimation.calculate_velocity].
-	@(link_name="adw_spring_animation_calculate_value")
+	@(link_name = "adw_spring_animation_calculate_value")
 	spring_animation_calculate_value :: proc(self: ^SpringAnimation, time: c.uint) -> c.double ---
 	// Calculates the velocity @self will have at @time.
 	//
@@ -10399,33 +10399,33 @@ foreign lib {
 	// [property@SpringAnimation:estimated_duration].
 	//
 	// See also [method@SpringAnimation.calculate_value].
-	@(link_name="adw_spring_animation_calculate_velocity")
+	@(link_name = "adw_spring_animation_calculate_velocity")
 	spring_animation_calculate_velocity :: proc(self: ^SpringAnimation, time: c.uint) -> c.double ---
 	// Gets whether @self should be clamped.
-	@(link_name="adw_spring_animation_get_clamp")
+	@(link_name = "adw_spring_animation_get_clamp")
 	spring_animation_get_clamp :: proc(self: ^SpringAnimation) -> b32 ---
 	// Gets the precision of the spring.
-	@(link_name="adw_spring_animation_get_epsilon")
+	@(link_name = "adw_spring_animation_get_epsilon")
 	spring_animation_get_epsilon :: proc(self: ^SpringAnimation) -> c.double ---
 	// Gets the estimated duration of @self, in milliseconds.
 	//
 	// Can be [const@DURATION_INFINITE] if the spring damping is set to 0.
-	@(link_name="adw_spring_animation_get_estimated_duration")
+	@(link_name = "adw_spring_animation_get_estimated_duration")
 	spring_animation_get_estimated_duration :: proc(self: ^SpringAnimation) -> c.uint ---
 	// Gets the initial velocity of @self.
-	@(link_name="adw_spring_animation_get_initial_velocity")
+	@(link_name = "adw_spring_animation_get_initial_velocity")
 	spring_animation_get_initial_velocity :: proc(self: ^SpringAnimation) -> c.double ---
 	// Gets the physical parameters of the spring of @self.
-	@(link_name="adw_spring_animation_get_spring_params")
+	@(link_name = "adw_spring_animation_get_spring_params")
 	spring_animation_get_spring_params :: proc(self: ^SpringAnimation) -> ^SpringParams ---
 	// Gets the value @self will animate from.
-	@(link_name="adw_spring_animation_get_value_from")
+	@(link_name = "adw_spring_animation_get_value_from")
 	spring_animation_get_value_from :: proc(self: ^SpringAnimation) -> c.double ---
 	// Gets the value @self will animate to.
-	@(link_name="adw_spring_animation_get_value_to")
+	@(link_name = "adw_spring_animation_get_value_to")
 	spring_animation_get_value_to :: proc(self: ^SpringAnimation) -> c.double ---
 	// Gets the current velocity of @self.
-	@(link_name="adw_spring_animation_get_velocity")
+	@(link_name = "adw_spring_animation_get_velocity")
 	spring_animation_get_velocity :: proc(self: ^SpringAnimation) -> c.double ---
 	// Sets whether @self should be clamped.
 	//
@@ -10434,7 +10434,7 @@ foreign lib {
 	//
 	// It won't prevent overshooting [property@SpringAnimation:value-from] if a
 	// relative negative [property@SpringAnimation:initial-velocity] is set.
-	@(link_name="adw_spring_animation_set_clamp")
+	@(link_name = "adw_spring_animation_set_clamp")
 	spring_animation_set_clamp :: proc(self: ^SpringAnimation, clamp: b32) ---
 	// Sets the precision of the spring.
 	//
@@ -10448,97 +10448,97 @@ foreign lib {
 	// If the epsilon value is too large, the animation will end prematurely.
 	//
 	// The default value is 0.001.
-	@(link_name="adw_spring_animation_set_epsilon")
+	@(link_name = "adw_spring_animation_set_epsilon")
 	spring_animation_set_epsilon :: proc(self: ^SpringAnimation, epsilon: c.double) ---
 	// Sets the initial velocity of @self.
 	//
 	// Initial velocity affects only the animation curve, but not its duration.
-	@(link_name="adw_spring_animation_set_initial_velocity")
+	@(link_name = "adw_spring_animation_set_initial_velocity")
 	spring_animation_set_initial_velocity :: proc(self: ^SpringAnimation, velocity: c.double) ---
 	// Sets the physical parameters of the spring of @self.
-	@(link_name="adw_spring_animation_set_spring_params")
+	@(link_name = "adw_spring_animation_set_spring_params")
 	spring_animation_set_spring_params :: proc(self: ^SpringAnimation, spring_params: ^SpringParams) ---
 	// Sets the value @self will animate from.
 	//
 	// The animation will start at this value and end at
 	// [property@SpringAnimation:value-to].
-	@(link_name="adw_spring_animation_set_value_from")
+	@(link_name = "adw_spring_animation_set_value_from")
 	spring_animation_set_value_from :: proc(self: ^SpringAnimation, value: c.double) ---
 	// Sets the value @self will animate to.
 	//
 	// The animation will start at [property@SpringAnimation:value-from] and end at
 	// this value.
-	@(link_name="adw_spring_animation_set_value_to")
+	@(link_name = "adw_spring_animation_set_value_to")
 	spring_animation_set_value_to :: proc(self: ^SpringAnimation, value: c.double) ---
-	@(link_name="adw_squeezer_get_type")
+	@(link_name = "adw_squeezer_get_type")
 	squeezer_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwSqueezer`.
-	@(link_name="adw_squeezer_new")
+	@(link_name = "adw_squeezer_new")
 	squeezer_new :: proc() -> ^gtk.Widget ---
 	// Adds a child to @self.
-	@(link_name="adw_squeezer_add")
+	@(link_name = "adw_squeezer_add")
 	squeezer_add :: proc(self: ^Squeezer, child: ^gtk.Widget) -> ^SqueezerPage ---
 	// Gets whether to allow squeezing beyond the last child's minimum size.
-	@(link_name="adw_squeezer_get_allow_none")
+	@(link_name = "adw_squeezer_get_allow_none")
 	squeezer_get_allow_none :: proc(self: ^Squeezer) -> b32 ---
 	// Gets whether all children have the same size for the opposite orientation.
-	@(link_name="adw_squeezer_get_homogeneous")
+	@(link_name = "adw_squeezer_get_homogeneous")
 	squeezer_get_homogeneous :: proc(self: ^Squeezer) -> b32 ---
 	// Gets whether @self interpolates its size when changing the visible child.
-	@(link_name="adw_squeezer_get_interpolate_size")
+	@(link_name = "adw_squeezer_get_interpolate_size")
 	squeezer_get_interpolate_size :: proc(self: ^Squeezer) -> b32 ---
 	// Returns the [class@SqueezerPage] object for @child.
-	@(link_name="adw_squeezer_get_page")
+	@(link_name = "adw_squeezer_get_page")
 	squeezer_get_page :: proc(self: ^Squeezer, child: ^gtk.Widget) -> ^SqueezerPage ---
 	// Returns a [iface@Gio.ListModel] that contains the pages of @self.
 	//
 	// This can be used to keep an up-to-date view. The model also implements
 	// [iface@Gtk.SelectionModel] and can be used to track the visible page.
 	// return transfer: full, nullable: false
-	@(link_name="adw_squeezer_get_pages")
+	@(link_name = "adw_squeezer_get_pages")
 	squeezer_get_pages :: proc(self: ^Squeezer) -> ^gtk.SelectionModel ---
 	// Gets the switch threshold policy for @self.
-	@(link_name="adw_squeezer_get_switch_threshold_policy")
+	@(link_name = "adw_squeezer_get_switch_threshold_policy")
 	squeezer_get_switch_threshold_policy :: proc(self: ^Squeezer) -> FoldThresholdPolicy ---
 	// Gets the transition animation duration for @self.
-	@(link_name="adw_squeezer_get_transition_duration")
+	@(link_name = "adw_squeezer_get_transition_duration")
 	squeezer_get_transition_duration :: proc(self: ^Squeezer) -> c.uint ---
 	// Gets whether a transition is currently running for @self.
 	//
 	// If a transition is impossible, the property value will be set to `TRUE` and
 	// then immediately to `FALSE`, so it's possible to rely on its notifications
 	// to know that a transition has happened.
-	@(link_name="adw_squeezer_get_transition_running")
+	@(link_name = "adw_squeezer_get_transition_running")
 	squeezer_get_transition_running :: proc(self: ^Squeezer) -> b32 ---
 	// Gets the type of animation used for transitions between children in @self.
-	@(link_name="adw_squeezer_get_transition_type")
+	@(link_name = "adw_squeezer_get_transition_type")
 	squeezer_get_transition_type :: proc(self: ^Squeezer) -> SqueezerTransitionType ---
 	// Gets the currently visible child of @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_squeezer_get_visible_child")
+	@(link_name = "adw_squeezer_get_visible_child")
 	squeezer_get_visible_child :: proc(self: ^Squeezer) -> ^gtk.Widget ---
 	// Gets the horizontal alignment, from 0 (start) to 1 (end).
-	@(link_name="adw_squeezer_get_xalign")
+	@(link_name = "adw_squeezer_get_xalign")
 	squeezer_get_xalign :: proc(self: ^Squeezer) -> c.float ---
 	// Gets the vertical alignment, from 0 (top) to 1 (bottom).
-	@(link_name="adw_squeezer_get_yalign")
+	@(link_name = "adw_squeezer_get_yalign")
 	squeezer_get_yalign :: proc(self: ^Squeezer) -> c.float ---
 	// Removes a child widget from @self.
-	@(link_name="adw_squeezer_remove")
+	@(link_name = "adw_squeezer_remove")
 	squeezer_remove :: proc(self: ^Squeezer, child: ^gtk.Widget) ---
 	// Sets whether to allow squeezing beyond the last child's minimum size.
 	//
 	// If set to `TRUE`, the squeezer can shrink to the point where no child can be
 	// shown. This is functionally equivalent to appending a widget with 0×0 minimum
 	// size.
-	@(link_name="adw_squeezer_set_allow_none")
+	@(link_name = "adw_squeezer_set_allow_none")
 	squeezer_set_allow_none :: proc(self: ^Squeezer, allow_none: b32) ---
 	// Sets whether all children have the same size for the opposite orientation.
 	//
 	// For example, if a squeezer is horizontal and is homogeneous, it will request
 	// the same height for all its children. If it isn't, the squeezer may change
 	// size when a different child becomes visible.
-	@(link_name="adw_squeezer_set_homogeneous")
+	@(link_name = "adw_squeezer_set_homogeneous")
 	squeezer_set_homogeneous :: proc(self: ^Squeezer, homogeneous: b32) ---
 	// Sets whether @self interpolates its size when changing the visible child.
 	//
@@ -10546,7 +10546,7 @@ foreign lib {
 	// previous visible child and the one of the new visible child, according to the
 	// set transition duration and the orientation, e.g. if the squeezer is
 	// horizontal, it will interpolate the its height.
-	@(link_name="adw_squeezer_set_interpolate_size")
+	@(link_name = "adw_squeezer_set_interpolate_size")
 	squeezer_set_interpolate_size :: proc(self: ^Squeezer, interpolate_size: b32) ---
 	// Sets the switch threshold policy for @self.
 	//
@@ -10558,13 +10558,13 @@ foreign lib {
 	//
 	// This can be useful if you have a long ellipsizing label and want to let it
 	// ellipsize instead of immediately switching.
-	@(link_name="adw_squeezer_set_switch_threshold_policy")
+	@(link_name = "adw_squeezer_set_switch_threshold_policy")
 	squeezer_set_switch_threshold_policy :: proc(self: ^Squeezer, policy: FoldThresholdPolicy) ---
 	// Sets the transition animation duration for @self.
-	@(link_name="adw_squeezer_set_transition_duration")
+	@(link_name = "adw_squeezer_set_transition_duration")
 	squeezer_set_transition_duration :: proc(self: ^Squeezer, duration: c.uint) ---
 	// Sets the type of animation used for transitions between children in @self.
-	@(link_name="adw_squeezer_set_transition_type")
+	@(link_name = "adw_squeezer_set_transition_type")
 	squeezer_set_transition_type :: proc(self: ^Squeezer, transition: SqueezerTransitionType) ---
 	// Sets the horizontal alignment, from 0 (start) to 1 (end).
 	//
@@ -10573,7 +10573,7 @@ foreign lib {
 	//
 	// For example, 0.5 means the child will be centered, 0 means it will keep the
 	// start side aligned and overflow the end side, and 1 means the opposite.
-	@(link_name="adw_squeezer_set_xalign")
+	@(link_name = "adw_squeezer_set_xalign")
 	squeezer_set_xalign :: proc(self: ^Squeezer, xalign: c.float) ---
 	// Sets the vertical alignment, from 0 (top) to 1 (bottom).
 	//
@@ -10582,15 +10582,15 @@ foreign lib {
 	//
 	// For example, 0.5 means the child will be centered, 0 means it will keep the
 	// top side aligned and overflow the bottom side, and 1 means the opposite.
-	@(link_name="adw_squeezer_set_yalign")
+	@(link_name = "adw_squeezer_set_yalign")
 	squeezer_set_yalign :: proc(self: ^Squeezer, yalign: c.float) ---
-	@(link_name="adw_squeezer_page_get_type")
+	@(link_name = "adw_squeezer_page_get_type")
 	squeezer_page_get_type :: proc() -> c.size_t ---
 	// Returns the squeezer child to which @self belongs.
-	@(link_name="adw_squeezer_page_get_child")
+	@(link_name = "adw_squeezer_page_get_child")
 	squeezer_page_get_child :: proc(self: ^SqueezerPage) -> ^gtk.Widget ---
 	// Gets whether @self is enabled.
-	@(link_name="adw_squeezer_page_get_enabled")
+	@(link_name = "adw_squeezer_page_get_enabled")
 	squeezer_page_get_enabled :: proc(self: ^SqueezerPage) -> b32 ---
 	// Sets whether @self is enabled.
 	//
@@ -10602,61 +10602,61 @@ foreign lib {
 	//
 	// This can be used e.g. to ensure a certain child is hidden below a certain
 	// window width, or any other constraint you find suitable.
-	@(link_name="adw_squeezer_page_set_enabled")
+	@(link_name = "adw_squeezer_page_set_enabled")
 	squeezer_page_set_enabled :: proc(self: ^SqueezerPage, enabled: b32) ---
-	@(link_name="adw_status_page_get_type")
+	@(link_name = "adw_status_page_get_type")
 	status_page_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwStatusPage`.
-	@(link_name="adw_status_page_new")
+	@(link_name = "adw_status_page_new")
 	status_page_new :: proc() -> ^gtk.Widget ---
 	// Gets the child widget of @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_status_page_get_child")
+	@(link_name = "adw_status_page_get_child")
 	status_page_get_child :: proc(self: ^StatusPage) -> ^gtk.Widget ---
 	// Gets the description markup for @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_status_page_get_description")
+	@(link_name = "adw_status_page_get_description")
 	status_page_get_description :: proc(self: ^StatusPage) -> cstring ---
 	// Gets the icon name for @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_status_page_get_icon_name")
+	@(link_name = "adw_status_page_get_icon_name")
 	status_page_get_icon_name :: proc(self: ^StatusPage) -> cstring ---
 	// Gets the paintable for @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_status_page_get_paintable")
+	@(link_name = "adw_status_page_get_paintable")
 	status_page_get_paintable :: proc(self: ^StatusPage) -> ^gdk.Paintable ---
 	// Gets the title for @self.
-	@(link_name="adw_status_page_get_title")
+	@(link_name = "adw_status_page_get_title")
 	status_page_get_title :: proc(self: ^StatusPage) -> cstring ---
 	// Sets the child widget of @self.
-	@(link_name="adw_status_page_set_child")
+	@(link_name = "adw_status_page_set_child")
 	status_page_set_child :: proc(self: ^StatusPage, child: ^gtk.Widget) ---
 	// Sets the description markup for @self.
 	//
 	// The description is displayed below the title. It is parsed as Pango markup.
-	@(link_name="adw_status_page_set_description")
+	@(link_name = "adw_status_page_set_description")
 	status_page_set_description :: proc(self: ^StatusPage, description: cstring) ---
 	// Sets the icon name for @self.
 	//
 	// Changing this will set [property@StatusPage:paintable] to `NULL`.
-	@(link_name="adw_status_page_set_icon_name")
+	@(link_name = "adw_status_page_set_icon_name")
 	status_page_set_icon_name :: proc(self: ^StatusPage, icon_name: cstring) ---
 	// Sets the paintable for @self.
 	//
 	// Changing this will set [property@StatusPage:icon-name] to `NULL`.
-	@(link_name="adw_status_page_set_paintable")
+	@(link_name = "adw_status_page_set_paintable")
 	status_page_set_paintable :: proc(self: ^StatusPage, paintable: ^gdk.Paintable) ---
 	// Sets the title for @self.
 	//
 	// The title is displayed below the icon. It is not parsed as Pango markup.
-	@(link_name="adw_status_page_set_title")
+	@(link_name = "adw_status_page_set_title")
 	status_page_set_title :: proc(self: ^StatusPage, title: cstring) ---
-	@(link_name="adw_style_manager_get_type")
+	@(link_name = "adw_style_manager_get_type")
 	style_manager_get_type :: proc() -> c.size_t ---
 	// Gets the current system accent color.
 	//
 	// See also [property@StyleManager:accent-color-rgba].
-	@(link_name="adw_style_manager_get_accent_color")
+	@(link_name = "adw_style_manager_get_accent_color")
 	style_manager_get_accent_color :: proc(self: ^StyleManager) -> AccentColor ---
 	// Gets the current system accent color as a `GdkRGBA`.
 	//
@@ -10665,23 +10665,23 @@ foreign lib {
 	//
 	// This is a background color. The matching foreground color is white.
 	// return transfer: full, nullable: false
-	@(link_name="adw_style_manager_get_accent_color_rgba")
+	@(link_name = "adw_style_manager_get_accent_color_rgba")
 	style_manager_get_accent_color_rgba :: proc(self: ^StyleManager) -> ^gdk.RGBA ---
 	// Gets the requested application color scheme.
-	@(link_name="adw_style_manager_get_color_scheme")
+	@(link_name = "adw_style_manager_get_color_scheme")
 	style_manager_get_color_scheme :: proc(self: ^StyleManager) -> ColorScheme ---
 	// Gets whether the application is using dark appearance.
 	//
 	// This can be used to query the current appearance, as requested via
 	// [property@StyleManager:color-scheme].
-	@(link_name="adw_style_manager_get_dark")
+	@(link_name = "adw_style_manager_get_dark")
 	style_manager_get_dark :: proc(self: ^StyleManager) -> b32 ---
 	// Gets the display the style manager is associated with.
 	//
 	// The display will be `NULL` for the style manager returned by
 	// [func@StyleManager.get_default].
 	// return transfer: none, nullable: true
-	@(link_name="adw_style_manager_get_display")
+	@(link_name = "adw_style_manager_get_display")
 	style_manager_get_display :: proc(self: ^StyleManager) -> ^gdk.Display ---
 	// Gets the system document font.
 	//
@@ -10689,12 +10689,12 @@ foreign lib {
 	// e.g. "Adwaita Sans 12".
 	//
 	// Use [func@Pango.FontDescription.from_string] to parse it.
-	@(link_name="adw_style_manager_get_document_font_name")
+	@(link_name = "adw_style_manager_get_document_font_name")
 	style_manager_get_document_font_name :: proc(self: ^StyleManager) -> cstring ---
 	// Gets whether the application is using high contrast appearance.
 	//
 	// This cannot be overridden by applications.
-	@(link_name="adw_style_manager_get_high_contrast")
+	@(link_name = "adw_style_manager_get_high_contrast")
 	style_manager_get_high_contrast :: proc(self: ^StyleManager) -> b32 ---
 	// Gets the system monospace font.
 	//
@@ -10702,7 +10702,7 @@ foreign lib {
 	// e.g. "Adwaita Mono 11".
 	//
 	// Use [func@Pango.FontDescription.from_string] to parse it.
-	@(link_name="adw_style_manager_get_monospace_font_name")
+	@(link_name = "adw_style_manager_get_monospace_font_name")
 	style_manager_get_monospace_font_name :: proc(self: ^StyleManager) -> cstring ---
 	// Gets whether the system supports accent colors.
 	//
@@ -10711,14 +10711,14 @@ foreign lib {
 	// choosing accent color if it's set to `FALSE`.
 	//
 	// See [property@StyleManager:accent-color].
-	@(link_name="adw_style_manager_get_system_supports_accent_colors")
+	@(link_name = "adw_style_manager_get_system_supports_accent_colors")
 	style_manager_get_system_supports_accent_colors :: proc(self: ^StyleManager) -> b32 ---
 	// Gets whether the system supports color schemes.
 	//
 	// This can be used to check if the current environment provides a color scheme
 	// preference. For example, applications might want to show a separate
 	// appearance switcher if it's set to `FALSE`.
-	@(link_name="adw_style_manager_get_system_supports_color_schemes")
+	@(link_name = "adw_style_manager_get_system_supports_color_schemes")
 	style_manager_get_system_supports_color_schemes :: proc(self: ^StyleManager) -> b32 ---
 	// Sets the requested application color scheme.
 	//
@@ -10751,7 +10751,7 @@ foreign lib {
 	// The [property@StyleManager:system-supports-color-schemes] property can be
 	// used to check if the current environment provides a color scheme
 	// preference.
-	@(link_name="adw_style_manager_set_color_scheme")
+	@(link_name = "adw_style_manager_set_color_scheme")
 	style_manager_set_color_scheme :: proc(self: ^StyleManager, color_scheme: ColorScheme) ---
 	// Gets the default `AdwStyleManager` instance.
 	//
@@ -10759,7 +10759,7 @@ foreign lib {
 	// that display has an override.
 	//
 	// See [func@StyleManager.get_for_display].
-	@(link_name="adw_style_manager_get_default")
+	@(link_name = "adw_style_manager_get_default")
 	style_manager_get_default :: proc() -> ^StyleManager ---
 	// Gets the `AdwStyleManager` instance managing @display.
 	//
@@ -10767,101 +10767,101 @@ foreign lib {
 	// whole application.
 	//
 	// Most applications should use [func@StyleManager.get_default] instead.
-	@(link_name="adw_style_manager_get_for_display")
+	@(link_name = "adw_style_manager_get_for_display")
 	style_manager_get_for_display :: proc(display: ^gdk.Display) -> ^StyleManager ---
-	@(link_name="adw_swipe_tracker_get_type")
+	@(link_name = "adw_swipe_tracker_get_type")
 	swipe_tracker_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwSwipeTracker` for @widget.
 	// return transfer: full, nullable: false
-	@(link_name="adw_swipe_tracker_new")
+	@(link_name = "adw_swipe_tracker_new")
 	swipe_tracker_new :: proc(swipeable: ^Swipeable) -> ^SwipeTracker ---
 	// Gets whether to allow swiping for more than one snap point at a time.
-	@(link_name="adw_swipe_tracker_get_allow_long_swipes")
+	@(link_name = "adw_swipe_tracker_get_allow_long_swipes")
 	swipe_tracker_get_allow_long_swipes :: proc(self: ^SwipeTracker) -> b32 ---
 	// Gets whether @self can be dragged with mouse pointer.
-	@(link_name="adw_swipe_tracker_get_allow_mouse_drag")
+	@(link_name = "adw_swipe_tracker_get_allow_mouse_drag")
 	swipe_tracker_get_allow_mouse_drag :: proc(self: ^SwipeTracker) -> b32 ---
 	// Gets whether to allow touchscreen swiping from `GtkWindowHandle`.
-	@(link_name="adw_swipe_tracker_get_allow_window_handle")
+	@(link_name = "adw_swipe_tracker_get_allow_window_handle")
 	swipe_tracker_get_allow_window_handle :: proc(self: ^SwipeTracker) -> b32 ---
 	// Gets whether @self is enabled.
-	@(link_name="adw_swipe_tracker_get_enabled")
+	@(link_name = "adw_swipe_tracker_get_enabled")
 	swipe_tracker_get_enabled :: proc(self: ^SwipeTracker) -> b32 ---
 	// Gets whether to allow swiping past the first available snap point.
-	@(link_name="adw_swipe_tracker_get_lower_overshoot")
+	@(link_name = "adw_swipe_tracker_get_lower_overshoot")
 	swipe_tracker_get_lower_overshoot :: proc(self: ^SwipeTracker) -> b32 ---
 	// Gets whether @self is reversing the swipe direction.
-	@(link_name="adw_swipe_tracker_get_reversed")
+	@(link_name = "adw_swipe_tracker_get_reversed")
 	swipe_tracker_get_reversed :: proc(self: ^SwipeTracker) -> b32 ---
 	// Get the widget @self is attached to.
-	@(link_name="adw_swipe_tracker_get_swipeable")
+	@(link_name = "adw_swipe_tracker_get_swipeable")
 	swipe_tracker_get_swipeable :: proc(self: ^SwipeTracker) -> ^Swipeable ---
 	// Gets whether to allow swiping past the last available snap point.
-	@(link_name="adw_swipe_tracker_get_upper_overshoot")
+	@(link_name = "adw_swipe_tracker_get_upper_overshoot")
 	swipe_tracker_get_upper_overshoot :: proc(self: ^SwipeTracker) -> b32 ---
 	// Sets whether to allow swiping for more than one snap point at a time.
 	//
 	// If the value is `FALSE`, each swipe can only move to the adjacent snap
 	// points.
-	@(link_name="adw_swipe_tracker_set_allow_long_swipes")
+	@(link_name = "adw_swipe_tracker_set_allow_long_swipes")
 	swipe_tracker_set_allow_long_swipes :: proc(self: ^SwipeTracker, allow_long_swipes: b32) ---
 	// Sets whether @self can be dragged with mouse pointer.
-	@(link_name="adw_swipe_tracker_set_allow_mouse_drag")
+	@(link_name = "adw_swipe_tracker_set_allow_mouse_drag")
 	swipe_tracker_set_allow_mouse_drag :: proc(self: ^SwipeTracker, allow_mouse_drag: b32) ---
 	// Sets whether to allow touchscreen swiping from `GtkWindowHandle`.
 	//
 	// Setting it to `TRUE` will make dragging the window impossible.
-	@(link_name="adw_swipe_tracker_set_allow_window_handle")
+	@(link_name = "adw_swipe_tracker_set_allow_window_handle")
 	swipe_tracker_set_allow_window_handle :: proc(self: ^SwipeTracker, allow_window_handle: b32) ---
 	// Sets whether @self is enabled.
 	//
 	// When it's not enabled, no events will be processed. Usually widgets will want
 	// to expose this via a property.
-	@(link_name="adw_swipe_tracker_set_enabled")
+	@(link_name = "adw_swipe_tracker_set_enabled")
 	swipe_tracker_set_enabled :: proc(self: ^SwipeTracker, enabled: b32) ---
 	// Sets whether to allow swiping past the first available snap point.
-	@(link_name="adw_swipe_tracker_set_lower_overshoot")
+	@(link_name = "adw_swipe_tracker_set_lower_overshoot")
 	swipe_tracker_set_lower_overshoot :: proc(self: ^SwipeTracker, overshoot: b32) ---
 	// Sets whether to reverse the swipe direction.
 	//
 	// If the swipe tracker is horizontal, it can be used for supporting RTL text
 	// direction.
-	@(link_name="adw_swipe_tracker_set_reversed")
+	@(link_name = "adw_swipe_tracker_set_reversed")
 	swipe_tracker_set_reversed :: proc(self: ^SwipeTracker, reversed: b32) ---
 	// Sets whether to allow swiping past the last available snap point.
-	@(link_name="adw_swipe_tracker_set_upper_overshoot")
+	@(link_name = "adw_swipe_tracker_set_upper_overshoot")
 	swipe_tracker_set_upper_overshoot :: proc(self: ^SwipeTracker, overshoot: b32) ---
 	// Moves the current progress value by @delta.
 	//
 	// This can be used to adjust the current position if snap points move during
 	// the gesture.
-	@(link_name="adw_swipe_tracker_shift_position")
+	@(link_name = "adw_swipe_tracker_shift_position")
 	swipe_tracker_shift_position :: proc(self: ^SwipeTracker, delta: c.double) ---
-	@(link_name="adw_switch_row_get_type")
+	@(link_name = "adw_switch_row_get_type")
 	switch_row_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwSwitchRow`.
-	@(link_name="adw_switch_row_new")
+	@(link_name = "adw_switch_row_new")
 	switch_row_new :: proc() -> ^gtk.Widget ---
 	// Gets whether @self is in its "on" or "off" position.
-	@(link_name="adw_switch_row_get_active")
+	@(link_name = "adw_switch_row_get_active")
 	switch_row_get_active :: proc(self: ^SwitchRow) -> b32 ---
 	// Sets whether @self is in its "on" or "off" position
-	@(link_name="adw_switch_row_set_active")
+	@(link_name = "adw_switch_row_set_active")
 	switch_row_set_active :: proc(self: ^SwitchRow, is_active: b32) ---
-	@(link_name="adw_tab_bar_get_type")
+	@(link_name = "adw_tab_bar_get_type")
 	tab_bar_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwTabBar`.
-	@(link_name="adw_tab_bar_new")
+	@(link_name = "adw_tab_bar_new")
 	tab_bar_new :: proc() -> ^TabBar ---
 	// Gets whether the tabs automatically hide.
-	@(link_name="adw_tab_bar_get_autohide")
+	@(link_name = "adw_tab_bar_get_autohide")
 	tab_bar_get_autohide :: proc(self: ^TabBar) -> b32 ---
 	// Gets the widget shown after the tabs.
 	// return transfer: none, nullable: true
-	@(link_name="adw_tab_bar_get_end_action_widget")
+	@(link_name = "adw_tab_bar_get_end_action_widget")
 	tab_bar_get_end_action_widget :: proc(self: ^TabBar) -> ^gtk.Widget ---
 	// Gets whether tabs expand to full width.
-	@(link_name="adw_tab_bar_get_expand_tabs")
+	@(link_name = "adw_tab_bar_get_expand_tabs")
 	tab_bar_get_expand_tabs :: proc(self: ^TabBar) -> b32 ---
 	// Gets the current drag action during a drop.
 	//
@@ -10870,31 +10870,31 @@ foreign lib {
 	//
 	// The action will be a subset of what was originally passed to
 	// [method@TabBar.setup_extra_drop_target].
-	@(link_name="adw_tab_bar_get_extra_drag_preferred_action")
+	@(link_name = "adw_tab_bar_get_extra_drag_preferred_action")
 	tab_bar_get_extra_drag_preferred_action :: proc(self: ^TabBar) -> gdk.DragAction ---
 	// Gets whether drop data should be preloaded on hover.
-	@(link_name="adw_tab_bar_get_extra_drag_preload")
+	@(link_name = "adw_tab_bar_get_extra_drag_preload")
 	tab_bar_get_extra_drag_preload :: proc(self: ^TabBar) -> b32 ---
 	// Gets whether tabs use inverted layout.
-	@(link_name="adw_tab_bar_get_inverted")
+	@(link_name = "adw_tab_bar_get_inverted")
 	tab_bar_get_inverted :: proc(self: ^TabBar) -> b32 ---
 	// Gets whether @self is overflowing.
 	//
 	// If `TRUE`, all tabs cannot be displayed at once and require scrolling.
-	@(link_name="adw_tab_bar_get_is_overflowing")
+	@(link_name = "adw_tab_bar_get_is_overflowing")
 	tab_bar_get_is_overflowing :: proc(self: ^TabBar) -> b32 ---
 	// Gets the widget shown before the tabs.
 	// return transfer: none, nullable: true
-	@(link_name="adw_tab_bar_get_start_action_widget")
+	@(link_name = "adw_tab_bar_get_start_action_widget")
 	tab_bar_get_start_action_widget :: proc(self: ^TabBar) -> ^gtk.Widget ---
 	// Gets whether the tabs are currently revealed.
 	//
 	// See [property@TabBar:autohide].
-	@(link_name="adw_tab_bar_get_tabs_revealed")
+	@(link_name = "adw_tab_bar_get_tabs_revealed")
 	tab_bar_get_tabs_revealed :: proc(self: ^TabBar) -> b32 ---
 	// Gets the tab view @self controls.
 	// return transfer: none, nullable: true
-	@(link_name="adw_tab_bar_get_view")
+	@(link_name = "adw_tab_bar_get_view")
 	tab_bar_get_view :: proc(self: ^TabBar) -> ^TabView ---
 	// Sets whether the tabs automatically hide.
 	//
@@ -10902,33 +10902,33 @@ foreign lib {
 	// or 1 tab, no pinned tabs, and no tab is being transferred.
 	//
 	// See [property@TabBar:tabs-revealed].
-	@(link_name="adw_tab_bar_set_autohide")
+	@(link_name = "adw_tab_bar_set_autohide")
 	tab_bar_set_autohide :: proc(self: ^TabBar, autohide: b32) ---
 	// Sets the widget to show after the tabs.
-	@(link_name="adw_tab_bar_set_end_action_widget")
+	@(link_name = "adw_tab_bar_set_end_action_widget")
 	tab_bar_set_end_action_widget :: proc(self: ^TabBar, widget: ^gtk.Widget) ---
 	// Sets whether tabs expand to full width.
 	//
 	// If set to `TRUE`, the tabs will always vary width filling the whole width
 	// when possible, otherwise tabs will always have the minimum possible size.
-	@(link_name="adw_tab_bar_set_expand_tabs")
+	@(link_name = "adw_tab_bar_set_expand_tabs")
 	tab_bar_set_expand_tabs :: proc(self: ^TabBar, expand_tabs: b32) ---
 	// Sets whether drop data should be preloaded on hover.
 	//
 	// See [property@Gtk.DropTarget:preload].
-	@(link_name="adw_tab_bar_set_extra_drag_preload")
+	@(link_name = "adw_tab_bar_set_extra_drag_preload")
 	tab_bar_set_extra_drag_preload :: proc(self: ^TabBar, preload: b32) ---
 	// Sets whether tabs tabs use inverted layout.
 	//
 	// If set to `TRUE`, non-pinned tabs will have the close button at the beginning
 	// and the indicator at the end rather than the opposite.
-	@(link_name="adw_tab_bar_set_inverted")
+	@(link_name = "adw_tab_bar_set_inverted")
 	tab_bar_set_inverted :: proc(self: ^TabBar, inverted: b32) ---
 	// Sets the widget to show before the tabs.
-	@(link_name="adw_tab_bar_set_start_action_widget")
+	@(link_name = "adw_tab_bar_set_start_action_widget")
 	tab_bar_set_start_action_widget :: proc(self: ^TabBar, widget: ^gtk.Widget) ---
 	// Sets the tab view @self controls.
-	@(link_name="adw_tab_bar_set_view")
+	@(link_name = "adw_tab_bar_set_view")
 	tab_bar_set_view :: proc(self: ^TabBar, view: ^TabView) ---
 	// Sets up an extra drop target on tabs.
 	//
@@ -10939,37 +10939,37 @@ foreign lib {
 	// it will be automatically selected.
 	//
 	// The [signal@TabBar::extra-drag-drop] signal can be used to handle the drop.
-	@(link_name="adw_tab_bar_setup_extra_drop_target")
+	@(link_name = "adw_tab_bar_setup_extra_drop_target")
 	tab_bar_setup_extra_drop_target :: proc(self: ^TabBar, actions: gdk.DragAction, types: [^]c.size_t, n_types: c.size_t) ---
-	@(link_name="adw_tab_button_get_type")
+	@(link_name = "adw_tab_button_get_type")
 	tab_button_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwTabButton`.
-	@(link_name="adw_tab_button_new")
+	@(link_name = "adw_tab_button_new")
 	tab_button_new :: proc() -> ^gtk.Widget ---
 	// Gets the tab view @self displays.
 	// return transfer: none, nullable: true
-	@(link_name="adw_tab_button_get_view")
+	@(link_name = "adw_tab_button_get_view")
 	tab_button_get_view :: proc(self: ^TabButton) -> ^TabView ---
 	// Sets the tab view to display.
-	@(link_name="adw_tab_button_set_view")
+	@(link_name = "adw_tab_button_set_view")
 	tab_button_set_view :: proc(self: ^TabButton, view: ^TabView) ---
-	@(link_name="adw_tab_overview_get_type")
+	@(link_name = "adw_tab_overview_get_type")
 	tab_overview_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwTabOverview`.
-	@(link_name="adw_tab_overview_new")
+	@(link_name = "adw_tab_overview_new")
 	tab_overview_new :: proc() -> ^gtk.Widget ---
 	// Gets the child widget of @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_tab_overview_get_child")
+	@(link_name = "adw_tab_overview_get_child")
 	tab_overview_get_child :: proc(self: ^TabOverview) -> ^gtk.Widget ---
 	// Gets whether to new tab button is enabled for @self.
-	@(link_name="adw_tab_overview_get_enable_new_tab")
+	@(link_name = "adw_tab_overview_get_enable_new_tab")
 	tab_overview_get_enable_new_tab :: proc(self: ^TabOverview) -> b32 ---
 	// Gets whether search in tabs is enabled for @self.
-	@(link_name="adw_tab_overview_get_enable_search")
+	@(link_name = "adw_tab_overview_get_enable_search")
 	tab_overview_get_enable_search :: proc(self: ^TabOverview) -> b32 ---
 	// Gets the current action during a drop on the extra_drop_target.
-	@(link_name="adw_tab_overview_get_extra_drag_preferred_action")
+	@(link_name = "adw_tab_overview_get_extra_drag_preferred_action")
 	tab_overview_get_extra_drag_preferred_action :: proc(self: ^TabOverview) -> gdk.DragAction ---
 	// Gets the current drag action during a drop.
 	//
@@ -10978,40 +10978,40 @@ foreign lib {
 	//
 	// The action will be a subset of what was originally passed to
 	// [method@TabOverview.setup_extra_drop_target].
-	@(link_name="adw_tab_overview_get_extra_drag_preload")
+	@(link_name = "adw_tab_overview_get_extra_drag_preload")
 	tab_overview_get_extra_drag_preload :: proc(self: ^TabOverview) -> b32 ---
 	// Gets whether thumbnails use inverted layout.
-	@(link_name="adw_tab_overview_get_inverted")
+	@(link_name = "adw_tab_overview_get_inverted")
 	tab_overview_get_inverted :: proc(self: ^TabOverview) -> b32 ---
 	// Gets whether @self is open.
-	@(link_name="adw_tab_overview_get_open")
+	@(link_name = "adw_tab_overview_get_open")
 	tab_overview_get_open :: proc(self: ^TabOverview) -> b32 ---
 	// Gets whether search is currently active for @self.
 	//
 	// See [property@TabOverview:enable-search].
-	@(link_name="adw_tab_overview_get_search_active")
+	@(link_name = "adw_tab_overview_get_search_active")
 	tab_overview_get_search_active :: proc(self: ^TabOverview) -> b32 ---
 	// Gets the secondary menu model for @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_tab_overview_get_secondary_menu")
+	@(link_name = "adw_tab_overview_get_secondary_menu")
 	tab_overview_get_secondary_menu :: proc(self: ^TabOverview) -> ^gio.MenuModel ---
 	// Gets whether end title buttons are shown in @self's header bar.
-	@(link_name="adw_tab_overview_get_show_end_title_buttons")
+	@(link_name = "adw_tab_overview_get_show_end_title_buttons")
 	tab_overview_get_show_end_title_buttons :: proc(self: ^TabOverview) -> b32 ---
 	// Gets whether start title buttons are shown in @self's header bar.
-	@(link_name="adw_tab_overview_get_show_start_title_buttons")
+	@(link_name = "adw_tab_overview_get_show_start_title_buttons")
 	tab_overview_get_show_start_title_buttons :: proc(self: ^TabOverview) -> b32 ---
 	// Gets the tab view @self controls.
 	// return transfer: none, nullable: true
-	@(link_name="adw_tab_overview_get_view")
+	@(link_name = "adw_tab_overview_get_view")
 	tab_overview_get_view :: proc(self: ^TabOverview) -> ^TabView ---
 	// Sets the child widget of @self.
-	@(link_name="adw_tab_overview_set_child")
+	@(link_name = "adw_tab_overview_set_child")
 	tab_overview_set_child :: proc(self: ^TabOverview, child: ^gtk.Widget) ---
 	// Sets whether to enable new tab button for @self.
 	//
 	// Connect to the [signal@TabOverview::create-tab] signal to use it.
-	@(link_name="adw_tab_overview_set_enable_new_tab")
+	@(link_name = "adw_tab_overview_set_enable_new_tab")
 	tab_overview_set_enable_new_tab :: proc(self: ^TabOverview, enable_new_tab: b32) ---
 	// Sets whether to enable search in tabs for @self.
 	//
@@ -11023,41 +11023,41 @@ foreign lib {
 	//
 	// Use [property@TabOverview:search-active] to check out if search is currently
 	// active.
-	@(link_name="adw_tab_overview_set_enable_search")
+	@(link_name = "adw_tab_overview_set_enable_search")
 	tab_overview_set_enable_search :: proc(self: ^TabOverview, enable_search: b32) ---
 	// Sets whether drop data should be preloaded on hover.
 	//
 	// See [property@Gtk.DropTarget:preload].
-	@(link_name="adw_tab_overview_set_extra_drag_preload")
+	@(link_name = "adw_tab_overview_set_extra_drag_preload")
 	tab_overview_set_extra_drag_preload :: proc(self: ^TabOverview, preload: b32) ---
 	// Sets whether thumbnails use inverted layout.
 	//
 	// If set to `TRUE`, thumbnails will have the close or unpin button at the
 	// beginning and the indicator at the end rather than the other way around.
-	@(link_name="adw_tab_overview_set_inverted")
+	@(link_name = "adw_tab_overview_set_inverted")
 	tab_overview_set_inverted :: proc(self: ^TabOverview, inverted: b32) ---
 	// Sets whether the to open @self.
-	@(link_name="adw_tab_overview_set_open")
+	@(link_name = "adw_tab_overview_set_open")
 	tab_overview_set_open :: proc(self: ^TabOverview, open: b32) ---
 	// Sets the secondary menu model for @self.
 	//
 	// Use it to add extra actions, e.g. to open a new window or undo closed tab.
-	@(link_name="adw_tab_overview_set_secondary_menu")
+	@(link_name = "adw_tab_overview_set_secondary_menu")
 	tab_overview_set_secondary_menu :: proc(self: ^TabOverview, secondary_menu: ^gio.MenuModel) ---
 	// Sets whether to show end title buttons in @self's header bar.
 	//
 	// See [property@HeaderBar:show-start-title-buttons] for the other side.
-	@(link_name="adw_tab_overview_set_show_end_title_buttons")
+	@(link_name = "adw_tab_overview_set_show_end_title_buttons")
 	tab_overview_set_show_end_title_buttons :: proc(self: ^TabOverview, show_end_title_buttons: b32) ---
 	// Sets whether to show start title buttons in @self's header bar.
 	//
 	// See [property@HeaderBar:show-end-title-buttons] for the other side.
-	@(link_name="adw_tab_overview_set_show_start_title_buttons")
+	@(link_name = "adw_tab_overview_set_show_start_title_buttons")
 	tab_overview_set_show_start_title_buttons :: proc(self: ^TabOverview, show_start_title_buttons: b32) ---
 	// Sets the tab view to control.
 	//
 	// The view must be inside @self, see [property@TabOverview:child].
-	@(link_name="adw_tab_overview_set_view")
+	@(link_name = "adw_tab_overview_set_view")
 	tab_overview_set_view :: proc(self: ^TabOverview, view: ^TabView) ---
 	// Sets up an extra drop target on tabs.
 	//
@@ -11069,66 +11069,66 @@ foreign lib {
 	//
 	// The [signal@TabOverview::extra-drag-drop] signal can be used to handle the
 	// drop.
-	@(link_name="adw_tab_overview_setup_extra_drop_target")
+	@(link_name = "adw_tab_overview_setup_extra_drop_target")
 	tab_overview_setup_extra_drop_target :: proc(self: ^TabOverview, actions: gdk.DragAction, types: [^]c.size_t, n_types: c.size_t) ---
-	@(link_name="adw_tab_page_get_type")
+	@(link_name = "adw_tab_page_get_type")
 	tab_page_get_type :: proc() -> c.size_t ---
 	// Gets the child of @self.
-	@(link_name="adw_tab_page_get_child")
+	@(link_name = "adw_tab_page_get_child")
 	tab_page_get_child :: proc(self: ^TabPage) -> ^gtk.Widget ---
 	// Gets the icon of @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_tab_page_get_icon")
+	@(link_name = "adw_tab_page_get_icon")
 	tab_page_get_icon :: proc(self: ^TabPage) -> ^gio.Icon ---
 	// Gets whether the indicator of @self is activatable.
-	@(link_name="adw_tab_page_get_indicator_activatable")
+	@(link_name = "adw_tab_page_get_indicator_activatable")
 	tab_page_get_indicator_activatable :: proc(self: ^TabPage) -> b32 ---
 	// Gets the indicator icon of @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_tab_page_get_indicator_icon")
+	@(link_name = "adw_tab_page_get_indicator_icon")
 	tab_page_get_indicator_icon :: proc(self: ^TabPage) -> ^gio.Icon ---
 	// Gets the tooltip of the indicator icon of @self.
-	@(link_name="adw_tab_page_get_indicator_tooltip")
+	@(link_name = "adw_tab_page_get_indicator_tooltip")
 	tab_page_get_indicator_tooltip :: proc(self: ^TabPage) -> cstring ---
 	// Gets the search keyword of @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_tab_page_get_keyword")
+	@(link_name = "adw_tab_page_get_keyword")
 	tab_page_get_keyword :: proc(self: ^TabPage) -> cstring ---
 	// Gets whether to live thumbnail is enabled @self.
-	@(link_name="adw_tab_page_get_live_thumbnail")
+	@(link_name = "adw_tab_page_get_live_thumbnail")
 	tab_page_get_live_thumbnail :: proc(self: ^TabPage) -> b32 ---
 	// Gets whether @self is loading.
-	@(link_name="adw_tab_page_get_loading")
+	@(link_name = "adw_tab_page_get_loading")
 	tab_page_get_loading :: proc(self: ^TabPage) -> b32 ---
 	// Gets whether @self needs attention.
-	@(link_name="adw_tab_page_get_needs_attention")
+	@(link_name = "adw_tab_page_get_needs_attention")
 	tab_page_get_needs_attention :: proc(self: ^TabPage) -> b32 ---
 	// Gets the parent page of @self.
 	//
 	// See [method@TabView.add_page] and [method@TabView.close_page].
 	// return transfer: none, nullable: true
-	@(link_name="adw_tab_page_get_parent")
+	@(link_name = "adw_tab_page_get_parent")
 	tab_page_get_parent :: proc(self: ^TabPage) -> ^TabPage ---
 	// Gets whether @self is pinned.
 	//
 	// See [method@TabView.set_page_pinned].
-	@(link_name="adw_tab_page_get_pinned")
+	@(link_name = "adw_tab_page_get_pinned")
 	tab_page_get_pinned :: proc(self: ^TabPage) -> b32 ---
 	// Gets whether @self is selected.
-	@(link_name="adw_tab_page_get_selected")
+	@(link_name = "adw_tab_page_get_selected")
 	tab_page_get_selected :: proc(self: ^TabPage) -> b32 ---
 	// Gets the horizontal alignment of the thumbnail for @self.
-	@(link_name="adw_tab_page_get_thumbnail_xalign")
+	@(link_name = "adw_tab_page_get_thumbnail_xalign")
 	tab_page_get_thumbnail_xalign :: proc(self: ^TabPage) -> c.float ---
 	// Gets the vertical alignment of the thumbnail for @self.
-	@(link_name="adw_tab_page_get_thumbnail_yalign")
+	@(link_name = "adw_tab_page_get_thumbnail_yalign")
 	tab_page_get_thumbnail_yalign :: proc(self: ^TabPage) -> c.float ---
 	// Gets the title of @self.
-	@(link_name="adw_tab_page_get_title")
+	@(link_name = "adw_tab_page_get_title")
 	tab_page_get_title :: proc(self: ^TabPage) -> cstring ---
 	// Gets the tooltip of @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_tab_page_get_tooltip")
+	@(link_name = "adw_tab_page_get_tooltip")
 	tab_page_get_tooltip :: proc(self: ^TabPage) -> cstring ---
 	// Invalidates thumbnail for @self.
 	//
@@ -11138,7 +11138,7 @@ foreign lib {
 	// Does nothing if [property@TabPage:live-thumbnail] is set to `TRUE`.
 	//
 	// See also [method@TabView.invalidate_thumbnails].
-	@(link_name="adw_tab_page_invalidate_thumbnail")
+	@(link_name = "adw_tab_page_invalidate_thumbnail")
 	tab_page_invalidate_thumbnail :: proc(self: ^TabPage) ---
 	// Sets the icon of @self.
 	//
@@ -11147,7 +11147,7 @@ foreign lib {
 	//
 	// `AdwTabBar` also won't show the icon if the page is pinned and
 	// [propertyTabPage:indicator-icon] is set.
-	@(link_name="adw_tab_page_set_icon")
+	@(link_name = "adw_tab_page_set_icon")
 	tab_page_set_icon :: proc(self: ^TabPage, icon: ^gio.Icon) ---
 	// Sets whether the indicator of @self is activatable.
 	//
@@ -11155,7 +11155,7 @@ foreign lib {
 	// when the indicator icon is clicked.
 	//
 	// If [property@TabPage:indicator-icon] is not set, does nothing.
-	@(link_name="adw_tab_page_set_indicator_activatable")
+	@(link_name = "adw_tab_page_set_indicator_activatable")
 	tab_page_set_indicator_activatable :: proc(self: ^TabPage, activatable: b32) ---
 	// Sets the indicator icon of @self.
 	//
@@ -11174,14 +11174,14 @@ foreign lib {
 	//
 	// If [property@TabPage:indicator-activatable] is set to `TRUE`, the
 	// indicator icon can act as a button.
-	@(link_name="adw_tab_page_set_indicator_icon")
+	@(link_name = "adw_tab_page_set_indicator_icon")
 	tab_page_set_indicator_icon :: proc(self: ^TabPage, indicator_icon: ^gio.Icon) ---
 	// Sets the tooltip of the indicator icon of @self.
 	//
 	// The tooltip can be marked up with the Pango text markup language.
 	//
 	// See [property@TabPage:indicator-icon].
-	@(link_name="adw_tab_page_set_indicator_tooltip")
+	@(link_name = "adw_tab_page_set_indicator_tooltip")
 	tab_page_set_indicator_tooltip :: proc(self: ^TabPage, tooltip: cstring) ---
 	// Sets the search keyword for @self.
 	//
@@ -11189,7 +11189,7 @@ foreign lib {
 	// titles and tooltips.
 	//
 	// Keywords allow to include e.g. page URLs into tab search in a web browser.
-	@(link_name="adw_tab_page_set_keyword")
+	@(link_name = "adw_tab_page_set_keyword")
 	tab_page_set_keyword :: proc(self: ^TabPage, keyword: cstring) ---
 	// Sets whether to enable live thumbnail for @self.
 	//
@@ -11200,7 +11200,7 @@ foreign lib {
 	// selected, and otherwise it will be static and will only update when
 	// [method@TabPage.invalidate_thumbnail] or
 	// [method@TabView.invalidate_thumbnails] is called.
-	@(link_name="adw_tab_page_set_live_thumbnail")
+	@(link_name = "adw_tab_page_set_live_thumbnail")
 	tab_page_set_live_thumbnail :: proc(self: ^TabPage, live_thumbnail: b32) ---
 	// Sets whether @self is loading.
 	//
@@ -11209,7 +11209,7 @@ foreign lib {
 	//
 	// If the page is pinned and [property@TabPage:indicator-icon] is set, loading
 	// status will not be visible with `AdwTabBar`.
-	@(link_name="adw_tab_page_set_loading")
+	@(link_name = "adw_tab_page_set_loading")
 	tab_page_set_loading :: proc(self: ^TabPage, loading: b32) ---
 	// Sets whether @self needs attention.
 	//
@@ -11222,7 +11222,7 @@ foreign lib {
 	//
 	// [class@TabButton] will display a dot if any of the pages that aren't
 	// selected have [property@TabPage:needs-attention] set to `TRUE`.
-	@(link_name="adw_tab_page_set_needs_attention")
+	@(link_name = "adw_tab_page_set_needs_attention")
 	tab_page_set_needs_attention :: proc(self: ^TabPage, needs_attention: b32) ---
 	// Sets the horizontal alignment of the thumbnail for @self.
 	//
@@ -11234,7 +11234,7 @@ foreign lib {
 	// start edge will be visible and 1 means the end edge will be visible.
 	//
 	// The default horizontal alignment is 0.
-	@(link_name="adw_tab_page_set_thumbnail_xalign")
+	@(link_name = "adw_tab_page_set_thumbnail_xalign")
 	tab_page_set_thumbnail_xalign :: proc(self: ^TabPage, xalign: c.float) ---
 	// Sets the vertical alignment of the thumbnail for @self.
 	//
@@ -11246,7 +11246,7 @@ foreign lib {
 	// top edge will be visible and 1 means the bottom edge will be visible.
 	//
 	// The default vertical alignment is 0.
-	@(link_name="adw_tab_page_set_thumbnail_yalign")
+	@(link_name = "adw_tab_page_set_thumbnail_yalign")
 	tab_page_set_thumbnail_yalign :: proc(self: ^TabPage, yalign: c.float) ---
 	// [class@TabBar] will display it in the center of the tab unless it's pinned,
 	// and will use it as a tooltip unless [property@TabPage:tooltip] is set.
@@ -11256,7 +11256,7 @@ foreign lib {
 	// [property@TabPage:tooltip] is set.
 	//
 	// Sets the title of @self.
-	@(link_name="adw_tab_page_set_title")
+	@(link_name = "adw_tab_page_set_title")
 	tab_page_set_title :: proc(self: ^TabPage, title: cstring) ---
 	// Sets the tooltip of @self.
 	//
@@ -11264,12 +11264,12 @@ foreign lib {
 	//
 	// If not set, [class@TabBar] and [class@TabOverview] will use
 	// [property@TabPage:title] as a tooltip instead.
-	@(link_name="adw_tab_page_set_tooltip")
+	@(link_name = "adw_tab_page_set_tooltip")
 	tab_page_set_tooltip :: proc(self: ^TabPage, tooltip: cstring) ---
-	@(link_name="adw_tab_view_get_type")
+	@(link_name = "adw_tab_view_get_type")
 	tab_view_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwTabView`.
-	@(link_name="adw_tab_view_new")
+	@(link_name = "adw_tab_view_new")
 	tab_view_new :: proc() -> ^TabView ---
 	// Adds @child to @self with @parent as the parent.
 	//
@@ -11278,21 +11278,21 @@ foreign lib {
 	// [method@TabView.close_page]).
 	//
 	// If @parent is `NULL`, this function is equivalent to [method@TabView.append].
-	@(link_name="adw_tab_view_add_page")
+	@(link_name = "adw_tab_view_add_page")
 	tab_view_add_page :: proc(self: ^TabView, child: ^gtk.Widget, parent: ^TabPage) -> ^TabPage ---
 	// Adds @shortcuts for @self.
 	//
 	// See [property@TabView:shortcuts] for details.
-	@(link_name="adw_tab_view_add_shortcuts")
+	@(link_name = "adw_tab_view_add_shortcuts")
 	tab_view_add_shortcuts :: proc(self: ^TabView, shortcuts: TabViewShortcuts) ---
 	// Inserts @child as the last non-pinned page.
-	@(link_name="adw_tab_view_append")
+	@(link_name = "adw_tab_view_append")
 	tab_view_append :: proc(self: ^TabView, child: ^gtk.Widget) -> ^TabPage ---
 	// Inserts @child as the last pinned page.
-	@(link_name="adw_tab_view_append_pinned")
+	@(link_name = "adw_tab_view_append_pinned")
 	tab_view_append_pinned :: proc(self: ^TabView, child: ^gtk.Widget) -> ^TabPage ---
 	// Requests to close all pages other than @page.
-	@(link_name="adw_tab_view_close_other_pages")
+	@(link_name = "adw_tab_view_close_other_pages")
 	tab_view_close_other_pages :: proc(self: ^TabView, page: ^TabPage) ---
 	// Requests to close @page.
 	//
@@ -11316,7 +11316,7 @@ foreign lib {
 	// If it's not `NULL`, the previous page will be selected if it's a descendant
 	// (possibly indirect) of the parent. If both the previous page and the parent
 	// are pinned, the parent will be selected instead.
-	@(link_name="adw_tab_view_close_page")
+	@(link_name = "adw_tab_view_close_page")
 	tab_view_close_page :: proc(self: ^TabView, page: ^TabPage) ---
 	// Completes a [method@TabView.close_page] call for @page.
 	//
@@ -11326,16 +11326,16 @@ foreign lib {
 	//
 	// This function should not be called unless a custom handler for
 	// [signal@TabView::close-page] is used.
-	@(link_name="adw_tab_view_close_page_finish")
+	@(link_name = "adw_tab_view_close_page_finish")
 	tab_view_close_page_finish :: proc(self: ^TabView, page: ^TabPage, confirm: b32) ---
 	// Requests to close all pages after @page.
-	@(link_name="adw_tab_view_close_pages_after")
+	@(link_name = "adw_tab_view_close_pages_after")
 	tab_view_close_pages_after :: proc(self: ^TabView, page: ^TabPage) ---
 	// Requests to close all pages before @page.
-	@(link_name="adw_tab_view_close_pages_before")
+	@(link_name = "adw_tab_view_close_pages_before")
 	tab_view_close_pages_before :: proc(self: ^TabView, page: ^TabPage) ---
 	// Gets the default icon of @self.
-	@(link_name="adw_tab_view_get_default_icon")
+	@(link_name = "adw_tab_view_get_default_icon")
 	tab_view_get_default_icon :: proc(self: ^TabView) -> ^gio.Icon ---
 	// Whether a page is being transferred.
 	//
@@ -11344,28 +11344,28 @@ foreign lib {
 	//
 	// During the transfer, children cannot receive pointer input and a tab can
 	// be safely dropped on the tab view.
-	@(link_name="adw_tab_view_get_is_transferring_page")
+	@(link_name = "adw_tab_view_get_is_transferring_page")
 	tab_view_get_is_transferring_page :: proc(self: ^TabView) -> b32 ---
 	// Gets the tab context menu model for @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_tab_view_get_menu_model")
+	@(link_name = "adw_tab_view_get_menu_model")
 	tab_view_get_menu_model :: proc(self: ^TabView) -> ^gio.MenuModel ---
 	// Gets the number of pages in @self.
-	@(link_name="adw_tab_view_get_n_pages")
+	@(link_name = "adw_tab_view_get_n_pages")
 	tab_view_get_n_pages :: proc(self: ^TabView) -> c.int ---
 	// Gets the number of pinned pages in @self.
 	//
 	// See [method@TabView.set_page_pinned].
-	@(link_name="adw_tab_view_get_n_pinned_pages")
+	@(link_name = "adw_tab_view_get_n_pinned_pages")
 	tab_view_get_n_pinned_pages :: proc(self: ^TabView) -> c.int ---
 	// Gets the [class@TabPage] representing the child at @position.
-	@(link_name="adw_tab_view_get_nth_page")
+	@(link_name = "adw_tab_view_get_nth_page")
 	tab_view_get_nth_page :: proc(self: ^TabView, position: c.int) -> ^TabPage ---
 	// Gets the [class@TabPage] object representing @child.
-	@(link_name="adw_tab_view_get_page")
+	@(link_name = "adw_tab_view_get_page")
 	tab_view_get_page :: proc(self: ^TabView, child: ^gtk.Widget) -> ^TabPage ---
 	// Finds the position of @page in @self, starting from 0.
-	@(link_name="adw_tab_view_get_page_position")
+	@(link_name = "adw_tab_view_get_page_position")
 	tab_view_get_page_position :: proc(self: ^TabView, page: ^TabPage) -> c.int ---
 	// Returns a [iface@Gio.ListModel] that contains the pages of @self.
 	//
@@ -11377,71 +11377,71 @@ foreign lib {
 	// It also implements [iface@Gtk.SelectionModel] and can be used to track and
 	// change the selected page.
 	// return transfer: full, nullable: false
-	@(link_name="adw_tab_view_get_pages")
+	@(link_name = "adw_tab_view_get_pages")
 	tab_view_get_pages :: proc(self: ^TabView) -> ^gtk.SelectionModel ---
 	// Gets the currently selected page in @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_tab_view_get_selected_page")
+	@(link_name = "adw_tab_view_get_selected_page")
 	tab_view_get_selected_page :: proc(self: ^TabView) -> ^TabPage ---
 	// Gets the enabled shortcuts for @self.
-	@(link_name="adw_tab_view_get_shortcuts")
+	@(link_name = "adw_tab_view_get_shortcuts")
 	tab_view_get_shortcuts :: proc(self: ^TabView) -> TabViewShortcuts ---
 	// Inserts a non-pinned page at @position.
 	//
 	// It's an error to try to insert a page before a pinned page, in that case
 	// [method@TabView.insert_pinned] should be used instead.
-	@(link_name="adw_tab_view_insert")
+	@(link_name = "adw_tab_view_insert")
 	tab_view_insert :: proc(self: ^TabView, child: ^gtk.Widget, position: c.int) -> ^TabPage ---
 	// Inserts a pinned page at @position.
 	//
 	// It's an error to try to insert a pinned page after a non-pinned page, in
 	// that case [method@TabView.insert] should be used instead.
-	@(link_name="adw_tab_view_insert_pinned")
+	@(link_name = "adw_tab_view_insert_pinned")
 	tab_view_insert_pinned :: proc(self: ^TabView, child: ^gtk.Widget, position: c.int) -> ^TabPage ---
 	// Invalidates thumbnails for all pages in @self.
 	//
 	// This is a convenience method, equivalent to calling
 	// [method@TabPage.invalidate_thumbnail] on each page.
-	@(link_name="adw_tab_view_invalidate_thumbnails")
+	@(link_name = "adw_tab_view_invalidate_thumbnails")
 	tab_view_invalidate_thumbnails :: proc(self: ^TabView) ---
 	// Inserts @child as the first non-pinned page.
-	@(link_name="adw_tab_view_prepend")
+	@(link_name = "adw_tab_view_prepend")
 	tab_view_prepend :: proc(self: ^TabView, child: ^gtk.Widget) -> ^TabPage ---
 	// Inserts @child as the first pinned page.
-	@(link_name="adw_tab_view_prepend_pinned")
+	@(link_name = "adw_tab_view_prepend_pinned")
 	tab_view_prepend_pinned :: proc(self: ^TabView, child: ^gtk.Widget) -> ^TabPage ---
 	// Removes @shortcuts from @self.
 	//
 	// See [property@TabView:shortcuts] for details.
-	@(link_name="adw_tab_view_remove_shortcuts")
+	@(link_name = "adw_tab_view_remove_shortcuts")
 	tab_view_remove_shortcuts :: proc(self: ^TabView, shortcuts: TabViewShortcuts) ---
 	// Reorders @page to before its previous page if possible.
-	@(link_name="adw_tab_view_reorder_backward")
+	@(link_name = "adw_tab_view_reorder_backward")
 	tab_view_reorder_backward :: proc(self: ^TabView, page: ^TabPage) -> b32 ---
 	// Reorders @page to the first possible position.
-	@(link_name="adw_tab_view_reorder_first")
+	@(link_name = "adw_tab_view_reorder_first")
 	tab_view_reorder_first :: proc(self: ^TabView, page: ^TabPage) -> b32 ---
 	// Reorders @page to after its next page if possible.
-	@(link_name="adw_tab_view_reorder_forward")
+	@(link_name = "adw_tab_view_reorder_forward")
 	tab_view_reorder_forward :: proc(self: ^TabView, page: ^TabPage) -> b32 ---
 	// Reorders @page to the last possible position.
-	@(link_name="adw_tab_view_reorder_last")
+	@(link_name = "adw_tab_view_reorder_last")
 	tab_view_reorder_last :: proc(self: ^TabView, page: ^TabPage) -> b32 ---
 	// Reorders @page to @position.
 	//
 	// It's a programmer error to try to reorder a pinned page after a non-pinned
 	// one, or a non-pinned page before a pinned one.
-	@(link_name="adw_tab_view_reorder_page")
+	@(link_name = "adw_tab_view_reorder_page")
 	tab_view_reorder_page :: proc(self: ^TabView, page: ^TabPage, position: c.int) -> b32 ---
 	// Selects the page after the currently selected page.
 	//
 	// If the last page was already selected, this function does nothing.
-	@(link_name="adw_tab_view_select_next_page")
+	@(link_name = "adw_tab_view_select_next_page")
 	tab_view_select_next_page :: proc(self: ^TabView) -> b32 ---
 	// Selects the page before the currently selected page.
 	//
 	// If the first page was already selected, this function does nothing.
-	@(link_name="adw_tab_view_select_previous_page")
+	@(link_name = "adw_tab_view_select_previous_page")
 	tab_view_select_previous_page :: proc(self: ^TabView) -> b32 ---
 	// Sets the default page icon for @self.
 	//
@@ -11455,14 +11455,14 @@ foreign lib {
 	// [class@TabOverview] will use default icon for pages with missing thumbnails.
 	//
 	// By default, the `adw-tab-icon-missing-symbolic` icon is used.
-	@(link_name="adw_tab_view_set_default_icon")
+	@(link_name = "adw_tab_view_set_default_icon")
 	tab_view_set_default_icon :: proc(self: ^TabView, default_icon: ^gio.Icon) ---
 	// Sets the tab context menu model for @self.
 	//
 	// When a context menu is shown for a tab, it will be constructed from the
 	// provided menu model. Use the [signal@TabView::setup-menu] signal to set up
 	// the menu actions for the particular tab.
-	@(link_name="adw_tab_view_set_menu_model")
+	@(link_name = "adw_tab_view_set_menu_model")
 	tab_view_set_menu_model :: proc(self: ^TabView, menu_model: ^gio.MenuModel) ---
 	// Pins or unpins @page.
 	//
@@ -11493,10 +11493,10 @@ foreign lib {
 	// for how to override that behavior.
 	//
 	// Changes the value of the [property@TabPage:pinned] property.
-	@(link_name="adw_tab_view_set_page_pinned")
+	@(link_name = "adw_tab_view_set_page_pinned")
 	tab_view_set_page_pinned :: proc(self: ^TabView, page: ^TabPage, pinned: b32) ---
 	// Sets the currently selected page in @self.
-	@(link_name="adw_tab_view_set_selected_page")
+	@(link_name = "adw_tab_view_set_selected_page")
 	tab_view_set_selected_page :: proc(self: ^TabView, selected_page: ^TabPage) ---
 	// Sets the enabled shortcuts for @self.
 	//
@@ -11505,7 +11505,7 @@ foreign lib {
 	//
 	// [method@TabView.add_shortcuts] and [method@TabView.remove_shortcuts] provide
 	// a convenient way to manage individual shortcuts.
-	@(link_name="adw_tab_view_set_shortcuts")
+	@(link_name = "adw_tab_view_set_shortcuts")
 	tab_view_set_shortcuts :: proc(self: ^TabView, shortcuts: TabViewShortcuts) ---
 	// Transfers @page from @self to @other_view.
 	//
@@ -11513,55 +11513,55 @@ foreign lib {
 	//
 	// It's a programmer error to try to insert a pinned page after a non-pinned
 	// one, or a non-pinned page before a pinned one.
-	@(link_name="adw_tab_view_transfer_page")
+	@(link_name = "adw_tab_view_transfer_page")
 	tab_view_transfer_page :: proc(self: ^TabView, page: ^TabPage, other_view: ^TabView, position: c.int) ---
-	@(link_name="adw_timed_animation_get_type")
+	@(link_name = "adw_timed_animation_get_type")
 	timed_animation_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwTimedAnimation` on @widget to animate @target from @from
 	// to @to.
-	@(link_name="adw_timed_animation_new")
+	@(link_name = "adw_timed_animation_new")
 	timed_animation_new :: proc(widget: ^gtk.Widget, from: c.double, to: c.double, duration: c.uint, target: ^AnimationTarget) -> ^Animation ---
 	// Gets whether @self changes direction on every iteration.
-	@(link_name="adw_timed_animation_get_alternate")
+	@(link_name = "adw_timed_animation_get_alternate")
 	timed_animation_get_alternate :: proc(self: ^TimedAnimation) -> b32 ---
 	// Gets the duration of @self.
-	@(link_name="adw_timed_animation_get_duration")
+	@(link_name = "adw_timed_animation_get_duration")
 	timed_animation_get_duration :: proc(self: ^TimedAnimation) -> c.uint ---
 	// Gets the easing function @self uses.
-	@(link_name="adw_timed_animation_get_easing")
+	@(link_name = "adw_timed_animation_get_easing")
 	timed_animation_get_easing :: proc(self: ^TimedAnimation) -> Easing ---
 	// Gets the number of times @self will play.
-	@(link_name="adw_timed_animation_get_repeat_count")
+	@(link_name = "adw_timed_animation_get_repeat_count")
 	timed_animation_get_repeat_count :: proc(self: ^TimedAnimation) -> c.uint ---
 	// Gets whether @self plays backwards.
-	@(link_name="adw_timed_animation_get_reverse")
+	@(link_name = "adw_timed_animation_get_reverse")
 	timed_animation_get_reverse :: proc(self: ^TimedAnimation) -> b32 ---
 	// Gets the value @self will animate from.
-	@(link_name="adw_timed_animation_get_value_from")
+	@(link_name = "adw_timed_animation_get_value_from")
 	timed_animation_get_value_from :: proc(self: ^TimedAnimation) -> c.double ---
 	// Gets the value @self will animate to.
-	@(link_name="adw_timed_animation_get_value_to")
+	@(link_name = "adw_timed_animation_get_value_to")
 	timed_animation_get_value_to :: proc(self: ^TimedAnimation) -> c.double ---
 	// Sets whether @self changes direction on every iteration.
-	@(link_name="adw_timed_animation_set_alternate")
+	@(link_name = "adw_timed_animation_set_alternate")
 	timed_animation_set_alternate :: proc(self: ^TimedAnimation, alternate: b32) ---
 	// Sets the duration of @self.
 	//
 	// If the animation repeats more than once, sets the duration of one iteration.
-	@(link_name="adw_timed_animation_set_duration")
+	@(link_name = "adw_timed_animation_set_duration")
 	timed_animation_set_duration :: proc(self: ^TimedAnimation, duration: c.uint) ---
 	// Sets the easing function @self will use.
 	//
 	// See [enum@Easing] for the description of specific easing functions.
-	@(link_name="adw_timed_animation_set_easing")
+	@(link_name = "adw_timed_animation_set_easing")
 	timed_animation_set_easing :: proc(self: ^TimedAnimation, easing: Easing) ---
 	// Sets the number of times @self will play.
 	//
 	// If set to 0, @self will repeat endlessly.
-	@(link_name="adw_timed_animation_set_repeat_count")
+	@(link_name = "adw_timed_animation_set_repeat_count")
 	timed_animation_set_repeat_count :: proc(self: ^TimedAnimation, repeat_count: c.uint) ---
 	// Sets whether @self plays backwards.
-	@(link_name="adw_timed_animation_set_reverse")
+	@(link_name = "adw_timed_animation_set_reverse")
 	timed_animation_set_reverse :: proc(self: ^TimedAnimation, reverse: b32) ---
 	// Sets the value @self will animate from.
 	//
@@ -11570,7 +11570,7 @@ foreign lib {
 	//
 	// If [property@TimedAnimation:reverse] is `TRUE`, the animation will end at
 	// this value instead.
-	@(link_name="adw_timed_animation_set_value_from")
+	@(link_name = "adw_timed_animation_set_value_from")
 	timed_animation_set_value_from :: proc(self: ^TimedAnimation, value: c.double) ---
 	// Sets the value @self will animate to.
 	//
@@ -11579,9 +11579,9 @@ foreign lib {
 	//
 	// If [property@TimedAnimation:reverse] is `TRUE`, the animation will start
 	// at this value instead.
-	@(link_name="adw_timed_animation_set_value_to")
+	@(link_name = "adw_timed_animation_set_value_to")
 	timed_animation_set_value_to :: proc(self: ^TimedAnimation, value: c.double) ---
-	@(link_name="adw_toast_get_type")
+	@(link_name = "adw_toast_get_type")
 	toast_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwToast`.
 	//
@@ -11589,58 +11589,58 @@ foreign lib {
 	//
 	// @title can be marked up with the Pango text markup language.
 	// return transfer: full, nullable: false
-	@(link_name="adw_toast_new")
+	@(link_name = "adw_toast_new")
 	toast_new :: proc(title: cstring) -> ^Toast ---
 	// Dismisses @self.
 	//
 	// Does nothing if @self has already been dismissed, or hasn't been added to an
 	// [class@ToastOverlay].
-	@(link_name="adw_toast_dismiss")
+	@(link_name = "adw_toast_dismiss")
 	toast_dismiss :: proc(self: ^Toast) ---
 	// Gets the name of the associated action.
 	// return transfer: none, nullable: true
-	@(link_name="adw_toast_get_action_name")
+	@(link_name = "adw_toast_get_action_name")
 	toast_get_action_name :: proc(self: ^Toast) -> cstring ---
 	// Gets the parameter for action invocations.
 	// return transfer: none, nullable: true
-	@(link_name="adw_toast_get_action_target_value")
+	@(link_name = "adw_toast_get_action_target_value")
 	toast_get_action_target_value :: proc(self: ^Toast) -> ^glib.Variant ---
 	// Gets the label to show on the button.
 	// return transfer: none, nullable: true
-	@(link_name="adw_toast_get_button_label")
+	@(link_name = "adw_toast_get_button_label")
 	toast_get_button_label :: proc(self: ^Toast) -> cstring ---
 	// Gets the custom title widget of @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_toast_get_custom_title")
+	@(link_name = "adw_toast_get_custom_title")
 	toast_get_custom_title :: proc(self: ^Toast) -> ^gtk.Widget ---
 	// Gets priority for @self.
-	@(link_name="adw_toast_get_priority")
+	@(link_name = "adw_toast_get_priority")
 	toast_get_priority :: proc(self: ^Toast) -> ToastPriority ---
 	// Gets timeout for @self.
-	@(link_name="adw_toast_get_timeout")
+	@(link_name = "adw_toast_get_timeout")
 	toast_get_timeout :: proc(self: ^Toast) -> c.uint ---
 	// Gets the title that will be displayed on the toast.
 	//
 	// If a custom title has been set with [method@Adw.Toast.set_custom_title]
 	// the return value will be %NULL.
 	// return transfer: none, nullable: true
-	@(link_name="adw_toast_get_title")
+	@(link_name = "adw_toast_get_title")
 	toast_get_title :: proc(self: ^Toast) -> cstring ---
 	// Gets whether to use Pango markup for the toast title.
-	@(link_name="adw_toast_get_use_markup")
+	@(link_name = "adw_toast_get_use_markup")
 	toast_get_use_markup :: proc(self: ^Toast) -> b32 ---
 	// Sets the name of the associated action.
 	//
 	// It will be activated when clicking the button.
 	//
 	// See [property@Toast:action-target].
-	@(link_name="adw_toast_set_action_name")
+	@(link_name = "adw_toast_set_action_name")
 	toast_set_action_name :: proc(self: ^Toast, action_name: cstring) ---
 	// Sets the parameter for action invocations.
 	//
 	// If the @action_target variant has a floating reference this function
 	// will sink it.
-	@(link_name="adw_toast_set_action_target_value")
+	@(link_name = "adw_toast_set_action_target_value")
 	toast_set_action_target_value :: proc(self: ^Toast, action_target: ^glib.Variant) ---
 	// Sets the label to show on the button.
 	//
@@ -11649,7 +11649,7 @@ foreign lib {
 	// If set to `NULL`, the button won't be shown.
 	//
 	// See [property@Toast:action-name].
-	@(link_name="adw_toast_set_button_label")
+	@(link_name = "adw_toast_set_button_label")
 	toast_set_button_label :: proc(self: ^Toast, button_label: cstring) ---
 	// Sets the custom title widget of @self.
 	//
@@ -11657,13 +11657,13 @@ foreign lib {
 	// [property@Toast:title] is ignored.
 	//
 	// Setting a custom title will unset [property@Toast:title].
-	@(link_name="adw_toast_set_custom_title")
+	@(link_name = "adw_toast_set_custom_title")
 	toast_set_custom_title :: proc(self: ^Toast, widget: ^gtk.Widget) ---
 	// Sets the action name and its parameter.
 	//
 	// @detailed_action_name is a string in the format accepted by
 	// [func@Gio.Action.parse_detailed_name].
-	@(link_name="adw_toast_set_detailed_action_name")
+	@(link_name = "adw_toast_set_detailed_action_name")
 	toast_set_detailed_action_name :: proc(self: ^Toast, detailed_action_name: cstring) ---
 	// Sets priority for @self.
 	//
@@ -11674,7 +11674,7 @@ foreign lib {
 	//
 	// If @priority is [enum@Adw.ToastPriority.high], the toast will be displayed
 	// immediately, pushing the previous toast into the queue instead.
-	@(link_name="adw_toast_set_priority")
+	@(link_name = "adw_toast_set_priority")
 	toast_set_priority :: proc(self: ^Toast, priority: ToastPriority) ---
 	// Sets timeout for @self.
 	//
@@ -11683,7 +11683,7 @@ foreign lib {
 	//
 	// Toasts cannot disappear while being hovered, pressed (on touchscreen), or
 	// have keyboard focus inside them.
-	@(link_name="adw_toast_set_timeout")
+	@(link_name = "adw_toast_set_timeout")
 	toast_set_timeout :: proc(self: ^Toast, timeout: c.uint) ---
 	// Sets the title that will be displayed on the toast.
 	//
@@ -11692,17 +11692,17 @@ foreign lib {
 	// Setting a title will unset [property@Toast:custom-title].
 	//
 	// If [property@Toast:custom-title] is set, it will be used instead.
-	@(link_name="adw_toast_set_title")
+	@(link_name = "adw_toast_set_title")
 	toast_set_title :: proc(self: ^Toast, title: cstring) ---
 	// Whether to use Pango markup for the toast title.
 	//
 	// See also [func@Pango.parse_markup].
-	@(link_name="adw_toast_set_use_markup")
+	@(link_name = "adw_toast_set_use_markup")
 	toast_set_use_markup :: proc(self: ^Toast, use_markup: b32) ---
-	@(link_name="adw_toast_overlay_get_type")
+	@(link_name = "adw_toast_overlay_get_type")
 	toast_overlay_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwToastOverlay`.
-	@(link_name="adw_toast_overlay_new")
+	@(link_name = "adw_toast_overlay_new")
 	toast_overlay_new :: proc() -> ^gtk.Widget ---
 	// Displays @toast.
 	//
@@ -11714,55 +11714,55 @@ foreign lib {
 	//
 	// If called on a toast currently in the queue, the toast will be bumped
 	// forward to be shown as soon as possible.
-	@(link_name="adw_toast_overlay_add_toast")
+	@(link_name = "adw_toast_overlay_add_toast")
 	toast_overlay_add_toast :: proc(self: ^ToastOverlay, toast: ^Toast) ---
 	// Dismisses all displayed toasts.
 	//
 	// Use [method@Toast.dismiss] to dismiss a single toast.
-	@(link_name="adw_toast_overlay_dismiss_all")
+	@(link_name = "adw_toast_overlay_dismiss_all")
 	toast_overlay_dismiss_all :: proc(self: ^ToastOverlay) ---
 	// Gets the child widget of @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_toast_overlay_get_child")
+	@(link_name = "adw_toast_overlay_get_child")
 	toast_overlay_get_child :: proc(self: ^ToastOverlay) -> ^gtk.Widget ---
 	// Sets the child widget of @self.
-	@(link_name="adw_toast_overlay_set_child")
+	@(link_name = "adw_toast_overlay_set_child")
 	toast_overlay_set_child :: proc(self: ^ToastOverlay, child: ^gtk.Widget) ---
-	@(link_name="adw_toggle_get_type")
+	@(link_name = "adw_toggle_get_type")
 	toggle_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwToggle`.
 	// return transfer: full, nullable: false
-	@(link_name="adw_toggle_new")
+	@(link_name = "adw_toggle_new")
 	toggle_new :: proc() -> ^Toggle ---
 	// Gets the child widget of @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_toggle_get_child")
+	@(link_name = "adw_toggle_get_child")
 	toggle_get_child :: proc(self: ^Toggle) -> ^gtk.Widget ---
 	// Gets the description of @self.
-	@(link_name="adw_toggle_get_description")
+	@(link_name = "adw_toggle_get_description")
 	toggle_get_description :: proc(self: ^Toggle) -> cstring ---
 	// Gets whether @self is enabled.
-	@(link_name="adw_toggle_get_enabled")
+	@(link_name = "adw_toggle_get_enabled")
 	toggle_get_enabled :: proc(self: ^Toggle) -> b32 ---
 	// Gets the icon name of @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_toggle_get_icon_name")
+	@(link_name = "adw_toggle_get_icon_name")
 	toggle_get_icon_name :: proc(self: ^Toggle) -> cstring ---
 	// Gets the index of @self within its toggle group.
-	@(link_name="adw_toggle_get_index")
+	@(link_name = "adw_toggle_get_index")
 	toggle_get_index :: proc(self: ^Toggle) -> c.uint ---
 	// Gets the label of @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_toggle_get_label")
+	@(link_name = "adw_toggle_get_label")
 	toggle_get_label :: proc(self: ^Toggle) -> cstring ---
 	// Gets the name of @self.
-	@(link_name="adw_toggle_get_name")
+	@(link_name = "adw_toggle_get_name")
 	toggle_get_name :: proc(self: ^Toggle) -> cstring ---
 	// Gets the tooltip of @self.
-	@(link_name="adw_toggle_get_tooltip")
+	@(link_name = "adw_toggle_get_tooltip")
 	toggle_get_tooltip :: proc(self: ^Toggle) -> cstring ---
 	// Gets whether @self uses underlines.
-	@(link_name="adw_toggle_get_use_underline")
+	@(link_name = "adw_toggle_get_use_underline")
 	toggle_get_use_underline :: proc(self: ^Toggle) -> b32 ---
 	// Sets the child of @self to @child.
 	//
@@ -11770,7 +11770,7 @@ foreign lib {
 	//
 	// It's recommended to still set the label, as it can still be used by the
 	// screen reader.
-	@(link_name="adw_toggle_set_child")
+	@(link_name = "adw_toggle_set_child")
 	toggle_set_child :: proc(self: ^Toggle, child: ^gtk.Widget) ---
 	// Sets the description of @self to @description.
 	//
@@ -11778,30 +11778,30 @@ foreign lib {
 	// [property@Toggle:tooltip] will be used instead.
 	//
 	// See [enum@Gtk.AccessibleProperty.description].
-	@(link_name="adw_toggle_set_description")
+	@(link_name = "adw_toggle_set_description")
 	toggle_set_description :: proc(self: ^Toggle, description: cstring) ---
 	// Sets whether @self is enabled.
-	@(link_name="adw_toggle_set_enabled")
+	@(link_name = "adw_toggle_set_enabled")
 	toggle_set_enabled :: proc(self: ^Toggle, enabled: b32) ---
 	// Sets the icon name of @self to @icon_name.
 	//
 	// The icon will be displayed alone or next to the label, unless
 	// [property@Toggle:child] is set.
-	@(link_name="adw_toggle_set_icon_name")
+	@(link_name = "adw_toggle_set_icon_name")
 	toggle_set_icon_name :: proc(self: ^Toggle, icon_name: cstring) ---
 	// Sets the label of @self to @label.
 	//
 	// The label will be displayed alone or next to the icon, unless
 	// [property@Toggle:child] is set, but will still be read out by the screen
 	// reader.
-	@(link_name="adw_toggle_set_label")
+	@(link_name = "adw_toggle_set_label")
 	toggle_set_label :: proc(self: ^Toggle, label: cstring) ---
 	// Sets the name of @self to @name.
 	//
 	// Allows accessing @self by its name instead of index.
 	//
 	// See [property@ToggleGroup:active-name].
-	@(link_name="adw_toggle_set_name")
+	@(link_name = "adw_toggle_set_name")
 	toggle_set_name :: proc(self: ^Toggle, name: cstring) ---
 	// Sets the tooltip of @self to @tooltip.
 	//
@@ -11809,25 +11809,25 @@ foreign lib {
 	//
 	// Tooltip text will also be used as accessible description. Use
 	// [property@Toggle:description] to set it separately.
-	@(link_name="adw_toggle_set_tooltip")
+	@(link_name = "adw_toggle_set_tooltip")
 	toggle_set_tooltip :: proc(self: ^Toggle, tooltip: cstring) ---
 	// Sets whether an embedded underline in the label indicates a mnemonic.
 	//
 	// See [property@Toggle:label].
-	@(link_name="adw_toggle_set_use_underline")
+	@(link_name = "adw_toggle_set_use_underline")
 	toggle_set_use_underline :: proc(self: ^Toggle, use_underline: b32) ---
-	@(link_name="adw_toggle_group_get_type")
+	@(link_name = "adw_toggle_group_get_type")
 	toggle_group_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwToggleGroup`.
-	@(link_name="adw_toggle_group_new")
+	@(link_name = "adw_toggle_group_new")
 	toggle_group_new :: proc() -> ^gtk.Widget ---
 	// Adds a toggle to @self.
-	@(link_name="adw_toggle_group_add")
+	@(link_name = "adw_toggle_group_add")
 	toggle_group_add :: proc(self: ^ToggleGroup, toggle: ^Toggle) ---
 	// Gets the index of the active toggle in @self.
 	//
 	// Returns [const@Gtk.INVALID_LIST_POSITION] if no toggle is active.
-	@(link_name="adw_toggle_group_get_active")
+	@(link_name = "adw_toggle_group_get_active")
 	toggle_group_get_active :: proc(self: ^ToggleGroup) -> c.uint ---
 	// Gets the name of the active toggle in @self.
 	//
@@ -11835,25 +11835,25 @@ foreign lib {
 	//
 	// See [property@Toggle:name].
 	// return transfer: none, nullable: true
-	@(link_name="adw_toggle_group_get_active_name")
+	@(link_name = "adw_toggle_group_get_active_name")
 	toggle_group_get_active_name :: proc(self: ^ToggleGroup) -> cstring ---
 	// Gets whether the toggles can be smaller than the natural size of their
 	// contents.
-	@(link_name="adw_toggle_group_get_can_shrink")
+	@(link_name = "adw_toggle_group_get_can_shrink")
 	toggle_group_get_can_shrink :: proc(self: ^ToggleGroup) -> b32 ---
 	// Gets whether all toggles take the same size.
-	@(link_name="adw_toggle_group_get_homogeneous")
+	@(link_name = "adw_toggle_group_get_homogeneous")
 	toggle_group_get_homogeneous :: proc(self: ^ToggleGroup) -> b32 ---
 	// Gets the number of toggles within @self.
-	@(link_name="adw_toggle_group_get_n_toggles")
+	@(link_name = "adw_toggle_group_get_n_toggles")
 	toggle_group_get_n_toggles :: proc(self: ^ToggleGroup) -> c.uint ---
 	// Gets the toggle with @index from @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_toggle_group_get_toggle")
+	@(link_name = "adw_toggle_group_get_toggle")
 	toggle_group_get_toggle :: proc(self: ^ToggleGroup, index: c.uint) -> ^Toggle ---
 	// Gets the toggle with the name @name from @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_toggle_group_get_toggle_by_name")
+	@(link_name = "adw_toggle_group_get_toggle_by_name")
 	toggle_group_get_toggle_by_name :: proc(self: ^ToggleGroup, name: cstring) -> ^Toggle ---
 	// Returns a [iface@Gio.ListModel] that contains the toggles of the group.
 	//
@@ -11861,26 +11861,26 @@ foreign lib {
 	// [iface@Gtk.SelectionModel] and can be used to track and change the active
 	// toggle.
 	// return transfer: full, nullable: false
-	@(link_name="adw_toggle_group_get_toggles")
+	@(link_name = "adw_toggle_group_get_toggles")
 	toggle_group_get_toggles :: proc(self: ^ToggleGroup) -> ^gtk.SelectionModel ---
 	// Removes @toggle from @self.
-	@(link_name="adw_toggle_group_remove")
+	@(link_name = "adw_toggle_group_remove")
 	toggle_group_remove :: proc(self: ^ToggleGroup, toggle: ^Toggle) ---
 	// Removes all toggles from @self.
-	@(link_name="adw_toggle_group_remove_all")
+	@(link_name = "adw_toggle_group_remove_all")
 	toggle_group_remove_all :: proc(self: ^ToggleGroup) ---
 	// Sets the active toggle for @self.
 	//
 	// If the index is larger than the number of toggles in @self, unsets the
 	// current active toggle.
-	@(link_name="adw_toggle_group_set_active")
+	@(link_name = "adw_toggle_group_set_active")
 	toggle_group_set_active :: proc(self: ^ToggleGroup, active: c.uint) ---
 	// Sets the active toggle for @self.
 	//
 	// The name can be set via [property@Toggle:name].
 	//
 	// If @name is `NULL`, unset the current active toggle instead.
-	@(link_name="adw_toggle_group_set_active_name")
+	@(link_name = "adw_toggle_group_set_active_name")
 	toggle_group_set_active_name :: proc(self: ^ToggleGroup, name: cstring) ---
 	// Sets whether the toggles can be smaller than the natural size of their
 	// contents.
@@ -11888,21 +11888,21 @@ foreign lib {
 	// If @can_shrink is `TRUE`, the toggle labels will ellipsize.
 	//
 	// See [property@Gtk.Button:can-shrink].
-	@(link_name="adw_toggle_group_set_can_shrink")
+	@(link_name = "adw_toggle_group_set_can_shrink")
 	toggle_group_set_can_shrink :: proc(self: ^ToggleGroup, can_shrink: b32) ---
 	// Sets whether all toggles take the same size.
-	@(link_name="adw_toggle_group_set_homogeneous")
+	@(link_name = "adw_toggle_group_set_homogeneous")
 	toggle_group_set_homogeneous :: proc(self: ^ToggleGroup, homogeneous: b32) ---
-	@(link_name="adw_toolbar_view_get_type")
+	@(link_name = "adw_toolbar_view_get_type")
 	toolbar_view_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwToolbarView`.
-	@(link_name="adw_toolbar_view_new")
+	@(link_name = "adw_toolbar_view_new")
 	toolbar_view_new :: proc() -> ^gtk.Widget ---
 	// Adds a bottom bar to @self.
-	@(link_name="adw_toolbar_view_add_bottom_bar")
+	@(link_name = "adw_toolbar_view_add_bottom_bar")
 	toolbar_view_add_bottom_bar :: proc(self: ^ToolbarView, widget: ^gtk.Widget) ---
 	// Adds a top bar to @self.
-	@(link_name="adw_toolbar_view_add_top_bar")
+	@(link_name = "adw_toolbar_view_add_top_bar")
 	toolbar_view_add_top_bar :: proc(self: ^ToolbarView, widget: ^gtk.Widget) ---
 	// Gets the current bottom bar height for @self.
 	//
@@ -11910,26 +11910,26 @@ foreign lib {
 	// [property@ToolbarView:reveal-bottom-bars], including during the transition.
 	//
 	// See [method@ToolbarView.get_top_bar_height].
-	@(link_name="adw_toolbar_view_get_bottom_bar_height")
+	@(link_name = "adw_toolbar_view_get_bottom_bar_height")
 	toolbar_view_get_bottom_bar_height :: proc(self: ^ToolbarView) -> c.int ---
 	// Gets appearance of the bottom bars for @self.
-	@(link_name="adw_toolbar_view_get_bottom_bar_style")
+	@(link_name = "adw_toolbar_view_get_bottom_bar_style")
 	toolbar_view_get_bottom_bar_style :: proc(self: ^ToolbarView) -> ToolbarStyle ---
 	// Gets the content widget for @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_toolbar_view_get_content")
+	@(link_name = "adw_toolbar_view_get_content")
 	toolbar_view_get_content :: proc(self: ^ToolbarView) -> ^gtk.Widget ---
 	// Gets whether the content widget can extend behind bottom bars.
-	@(link_name="adw_toolbar_view_get_extend_content_to_bottom_edge")
+	@(link_name = "adw_toolbar_view_get_extend_content_to_bottom_edge")
 	toolbar_view_get_extend_content_to_bottom_edge :: proc(self: ^ToolbarView) -> b32 ---
 	// Gets whether the content widget can extend behind top bars.
-	@(link_name="adw_toolbar_view_get_extend_content_to_top_edge")
+	@(link_name = "adw_toolbar_view_get_extend_content_to_top_edge")
 	toolbar_view_get_extend_content_to_top_edge :: proc(self: ^ToolbarView) -> b32 ---
 	// Gets whether bottom bars are revealed for @self.
-	@(link_name="adw_toolbar_view_get_reveal_bottom_bars")
+	@(link_name = "adw_toolbar_view_get_reveal_bottom_bars")
 	toolbar_view_get_reveal_bottom_bars :: proc(self: ^ToolbarView) -> b32 ---
 	// Gets whether top bars are revealed for @self.
-	@(link_name="adw_toolbar_view_get_reveal_top_bars")
+	@(link_name = "adw_toolbar_view_get_reveal_top_bars")
 	toolbar_view_get_reveal_top_bars :: proc(self: ^ToolbarView) -> b32 ---
 	// Gets the current top bar height for @self.
 	//
@@ -11937,13 +11937,13 @@ foreign lib {
 	// [property@ToolbarView:reveal-top-bars], including during the transition.
 	//
 	// See [method@ToolbarView.get_bottom_bar_height].
-	@(link_name="adw_toolbar_view_get_top_bar_height")
+	@(link_name = "adw_toolbar_view_get_top_bar_height")
 	toolbar_view_get_top_bar_height :: proc(self: ^ToolbarView) -> c.int ---
 	// Gets appearance of the top bars for @self.
-	@(link_name="adw_toolbar_view_get_top_bar_style")
+	@(link_name = "adw_toolbar_view_get_top_bar_style")
 	toolbar_view_get_top_bar_style :: proc(self: ^ToolbarView) -> ToolbarStyle ---
 	// Removes a child from @self.
-	@(link_name="adw_toolbar_view_remove")
+	@(link_name = "adw_toolbar_view_remove")
 	toolbar_view_remove :: proc(self: ^ToolbarView, widget: ^gtk.Widget) ---
 	// Sets appearance of the bottom bars for @self.
 	//
@@ -11969,10 +11969,10 @@ foreign lib {
 	// border. This can be useful for applications like image viewers.
 	//
 	// See also [method@ToolbarView.set_top_bar_style].
-	@(link_name="adw_toolbar_view_set_bottom_bar_style")
+	@(link_name = "adw_toolbar_view_set_bottom_bar_style")
 	toolbar_view_set_bottom_bar_style :: proc(self: ^ToolbarView, style: ToolbarStyle) ---
 	// Sets the content widget for @self.
-	@(link_name="adw_toolbar_view_set_content")
+	@(link_name = "adw_toolbar_view_set_content")
 	toolbar_view_set_content :: proc(self: ^ToolbarView, content: ^gtk.Widget) ---
 	// Sets whether the content widget can extend behind bottom bars.
 	//
@@ -11980,7 +11980,7 @@ foreign lib {
 	// to show and hide toolbars in fullscreen.
 	//
 	// See [method@ToolbarView.set_extend_content_to_top_edge].
-	@(link_name="adw_toolbar_view_set_extend_content_to_bottom_edge")
+	@(link_name = "adw_toolbar_view_set_extend_content_to_bottom_edge")
 	toolbar_view_set_extend_content_to_bottom_edge :: proc(self: ^ToolbarView, extend: b32) ---
 	// Sets whether the content widget can extend behind top bars.
 	//
@@ -11988,7 +11988,7 @@ foreign lib {
 	// to show and hide toolbars in fullscreen.
 	//
 	// See [method@ToolbarView.set_extend_content_to_bottom_edge].
-	@(link_name="adw_toolbar_view_set_extend_content_to_top_edge")
+	@(link_name = "adw_toolbar_view_set_extend_content_to_top_edge")
 	toolbar_view_set_extend_content_to_top_edge :: proc(self: ^ToolbarView, extend: b32) ---
 	// Sets whether bottom bars are revealed for @self.
 	//
@@ -11999,7 +11999,7 @@ foreign lib {
 	// toolbars in fullscreen.
 	//
 	// See [method@ToolbarView.set_reveal_top_bars].
-	@(link_name="adw_toolbar_view_set_reveal_bottom_bars")
+	@(link_name = "adw_toolbar_view_set_reveal_bottom_bars")
 	toolbar_view_set_reveal_bottom_bars :: proc(self: ^ToolbarView, reveal: b32) ---
 	// Sets whether top bars are revealed for @self.
 	//
@@ -12010,7 +12010,7 @@ foreign lib {
 	// in fullscreen.
 	//
 	// See [method@ToolbarView.set_reveal_bottom_bars].
-	@(link_name="adw_toolbar_view_set_reveal_top_bars")
+	@(link_name = "adw_toolbar_view_set_reveal_top_bars")
 	toolbar_view_set_reveal_top_bars :: proc(self: ^ToolbarView, reveal: b32) ---
 	// Sets appearance of the top bars for @self.
 	//
@@ -12036,49 +12036,49 @@ foreign lib {
 	// border. This can be useful for applications like image viewers.
 	//
 	// See also [method@ToolbarView.set_bottom_bar_style].
-	@(link_name="adw_toolbar_view_set_top_bar_style")
+	@(link_name = "adw_toolbar_view_set_top_bar_style")
 	toolbar_view_set_top_bar_style :: proc(self: ^ToolbarView, style: ToolbarStyle) ---
-	@(link_name="adw_view_stack_get_type")
+	@(link_name = "adw_view_stack_get_type")
 	view_stack_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwViewStack`.
-	@(link_name="adw_view_stack_new")
+	@(link_name = "adw_view_stack_new")
 	view_stack_new :: proc() -> ^gtk.Widget ---
 	// Adds a child to @self.
-	@(link_name="adw_view_stack_add")
+	@(link_name = "adw_view_stack_add")
 	view_stack_add :: proc(self: ^ViewStack, child: ^gtk.Widget) -> ^ViewStackPage ---
 	// Adds a child to @self.
 	//
 	// The child is identified by the @name.
-	@(link_name="adw_view_stack_add_named")
+	@(link_name = "adw_view_stack_add_named")
 	view_stack_add_named :: proc(self: ^ViewStack, child: ^gtk.Widget, name: cstring) -> ^ViewStackPage ---
 	// Adds a child to @self.
 	//
 	// The child is identified by the @name. The @title will be used by
 	// [class@ViewSwitcher] to represent @child, so it should be short.
-	@(link_name="adw_view_stack_add_titled")
+	@(link_name = "adw_view_stack_add_titled")
 	view_stack_add_titled :: proc(self: ^ViewStack, child: ^gtk.Widget, name: cstring, title: cstring) -> ^ViewStackPage ---
 	// Adds a child to @self.
 	//
 	// The child is identified by the @name. The @title and @icon_name will be used
 	// by [class@ViewSwitcher] to represent @child.
-	@(link_name="adw_view_stack_add_titled_with_icon")
+	@(link_name = "adw_view_stack_add_titled_with_icon")
 	view_stack_add_titled_with_icon :: proc(self: ^ViewStack, child: ^gtk.Widget, name: cstring, title: cstring, icon_name: cstring) -> ^ViewStackPage ---
 	// Finds the child with @name in @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_view_stack_get_child_by_name")
+	@(link_name = "adw_view_stack_get_child_by_name")
 	view_stack_get_child_by_name :: proc(self: ^ViewStack, name: cstring) -> ^gtk.Widget ---
 	// Gets whether @self uses a crossfade transition between pages.
 	//
 	// Use [property@ViewStack:transition-duration] to control the duration, and
 	// [property@ViewStack:transition-running] to know when the transition is
 	// running.
-	@(link_name="adw_view_stack_get_enable_transitions")
+	@(link_name = "adw_view_stack_get_enable_transitions")
 	view_stack_get_enable_transitions :: proc(self: ^ViewStack) -> b32 ---
 	// Gets whether @self is horizontally homogeneous.
-	@(link_name="adw_view_stack_get_hhomogeneous")
+	@(link_name = "adw_view_stack_get_hhomogeneous")
 	view_stack_get_hhomogeneous :: proc(self: ^ViewStack) -> b32 ---
 	// Gets the [class@ViewStackPage] object for @child.
-	@(link_name="adw_view_stack_get_page")
+	@(link_name = "adw_view_stack_get_page")
 	view_stack_get_page :: proc(self: ^ViewStack, child: ^gtk.Widget) -> ^ViewStackPage ---
 	// Returns a [iface@Gio.ListModel] that contains the pages of the stack.
 	//
@@ -12090,34 +12090,34 @@ foreign lib {
 	// The model also implements [iface@Gtk.SelectionModel] and can be used to track
 	// and change the visible page.
 	// return transfer: full, nullable: false
-	@(link_name="adw_view_stack_get_pages")
+	@(link_name = "adw_view_stack_get_pages")
 	view_stack_get_pages :: proc(self: ^ViewStack) -> ^gtk.SelectionModel ---
 	// Gets the transition animation duration for @self.
-	@(link_name="adw_view_stack_get_transition_duration")
+	@(link_name = "adw_view_stack_get_transition_duration")
 	view_stack_get_transition_duration :: proc(self: ^ViewStack) -> c.uint ---
 	// Gets whether a transition is currently running for @self.
 	//
 	// If a transition is impossible, the property value will be set to `TRUE` and
 	// then immediately to `FALSE`, so it's possible to rely on its notifications
 	// to know that a transition has happened.
-	@(link_name="adw_view_stack_get_transition_running")
+	@(link_name = "adw_view_stack_get_transition_running")
 	view_stack_get_transition_running :: proc(self: ^ViewStack) -> b32 ---
 	// Gets whether @self is vertically homogeneous.
-	@(link_name="adw_view_stack_get_vhomogeneous")
+	@(link_name = "adw_view_stack_get_vhomogeneous")
 	view_stack_get_vhomogeneous :: proc(self: ^ViewStack) -> b32 ---
 	// Gets the currently visible child of @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_view_stack_get_visible_child")
+	@(link_name = "adw_view_stack_get_visible_child")
 	view_stack_get_visible_child :: proc(self: ^ViewStack) -> ^gtk.Widget ---
 	// Returns the name of the currently visible child of @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_view_stack_get_visible_child_name")
+	@(link_name = "adw_view_stack_get_visible_child_name")
 	view_stack_get_visible_child_name :: proc(self: ^ViewStack) -> cstring ---
 	// Removes a child widget from @self.
-	@(link_name="adw_view_stack_remove")
+	@(link_name = "adw_view_stack_remove")
 	view_stack_remove :: proc(self: ^ViewStack, child: ^gtk.Widget) ---
 	// Sets whether @self uses a crossfade transition between pages.
-	@(link_name="adw_view_stack_set_enable_transitions")
+	@(link_name = "adw_view_stack_set_enable_transitions")
 	view_stack_set_enable_transitions :: proc(self: ^ViewStack, enable_transitions: b32) ---
 	// Sets @self to be horizontally homogeneous or not.
 	//
@@ -12126,12 +12126,12 @@ foreign lib {
 	//
 	// If it's `FALSE`, the stack may change width when a different child becomes
 	// visible.
-	@(link_name="adw_view_stack_set_hhomogeneous")
+	@(link_name = "adw_view_stack_set_hhomogeneous")
 	view_stack_set_hhomogeneous :: proc(self: ^ViewStack, hhomogeneous: b32) ---
 	// Sets the transition animation duration for @self.
 	//
 	// Only used when [property@ViewStack:enable-transitions] is set to `TRUE`.
-	@(link_name="adw_view_stack_set_transition_duration")
+	@(link_name = "adw_view_stack_set_transition_duration")
 	view_stack_set_transition_duration :: proc(self: ^ViewStack, duration: c.uint) ---
 	// Sets @self to be vertically homogeneous or not.
 	//
@@ -12140,54 +12140,54 @@ foreign lib {
 	//
 	// If it's `FALSE`, the stack may change height when a different child becomes
 	// visible.
-	@(link_name="adw_view_stack_set_vhomogeneous")
+	@(link_name = "adw_view_stack_set_vhomogeneous")
 	view_stack_set_vhomogeneous :: proc(self: ^ViewStack, vhomogeneous: b32) ---
 	// Makes @child the visible child of @self.
-	@(link_name="adw_view_stack_set_visible_child")
+	@(link_name = "adw_view_stack_set_visible_child")
 	view_stack_set_visible_child :: proc(self: ^ViewStack, child: ^gtk.Widget) ---
 	// Makes the child with @name visible.
 	//
 	// See [property@ViewStack:visible-child].
-	@(link_name="adw_view_stack_set_visible_child_name")
+	@(link_name = "adw_view_stack_set_visible_child_name")
 	view_stack_set_visible_child_name :: proc(self: ^ViewStack, name: cstring) ---
-	@(link_name="adw_view_stack_page_get_type")
+	@(link_name = "adw_view_stack_page_get_type")
 	view_stack_page_get_type :: proc() -> c.size_t ---
 	// Gets the badge number for this page.
-	@(link_name="adw_view_stack_page_get_badge_number")
+	@(link_name = "adw_view_stack_page_get_badge_number")
 	view_stack_page_get_badge_number :: proc(self: ^ViewStackPage) -> c.uint ---
 	// Gets the stack child to which @self belongs.
-	@(link_name="adw_view_stack_page_get_child")
+	@(link_name = "adw_view_stack_page_get_child")
 	view_stack_page_get_child :: proc(self: ^ViewStackPage) -> ^gtk.Widget ---
 	// Gets the icon name of the page.
 	// return transfer: none, nullable: true
-	@(link_name="adw_view_stack_page_get_icon_name")
+	@(link_name = "adw_view_stack_page_get_icon_name")
 	view_stack_page_get_icon_name :: proc(self: ^ViewStackPage) -> cstring ---
 	// Gets the name of the page.
 	// return transfer: none, nullable: true
-	@(link_name="adw_view_stack_page_get_name")
+	@(link_name = "adw_view_stack_page_get_name")
 	view_stack_page_get_name :: proc(self: ^ViewStackPage) -> cstring ---
 	// Gets whether the page requires the user attention.
-	@(link_name="adw_view_stack_page_get_needs_attention")
+	@(link_name = "adw_view_stack_page_get_needs_attention")
 	view_stack_page_get_needs_attention :: proc(self: ^ViewStackPage) -> b32 ---
 	// Gets the section title for @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_view_stack_page_get_section_title")
+	@(link_name = "adw_view_stack_page_get_section_title")
 	view_stack_page_get_section_title :: proc(self: ^ViewStackPage) -> cstring ---
 	// Gets whether @self starts a section.
-	@(link_name="adw_view_stack_page_get_starts_section")
+	@(link_name = "adw_view_stack_page_get_starts_section")
 	view_stack_page_get_starts_section :: proc(self: ^ViewStackPage) -> b32 ---
 	// Gets the page title.
 	// return transfer: none, nullable: true
-	@(link_name="adw_view_stack_page_get_title")
+	@(link_name = "adw_view_stack_page_get_title")
 	view_stack_page_get_title :: proc(self: ^ViewStackPage) -> cstring ---
 	// Gets whether underlines in the page title indicate mnemonics.
-	@(link_name="adw_view_stack_page_get_use_underline")
+	@(link_name = "adw_view_stack_page_get_use_underline")
 	view_stack_page_get_use_underline :: proc(self: ^ViewStackPage) -> b32 ---
 	// Gets whether @self is visible in its `AdwViewStack`.
 	//
 	// This is independent from the [property@Gtk.Widget:visible]
 	// property of its widget.
-	@(link_name="adw_view_stack_page_get_visible")
+	@(link_name = "adw_view_stack_page_get_visible")
 	view_stack_page_get_visible :: proc(self: ^ViewStackPage) -> b32 ---
 	// Sets the badge number for this page.
 	//
@@ -12195,23 +12195,23 @@ foreign lib {
 	// commonly used to display a number of unread items within the page.
 	//
 	// It can be used together with [property@ViewStack{age}:needs-attention].
-	@(link_name="adw_view_stack_page_set_badge_number")
+	@(link_name = "adw_view_stack_page_set_badge_number")
 	view_stack_page_set_badge_number :: proc(self: ^ViewStackPage, badge_number: c.uint) ---
 	// Sets the icon name of the page.
-	@(link_name="adw_view_stack_page_set_icon_name")
+	@(link_name = "adw_view_stack_page_set_icon_name")
 	view_stack_page_set_icon_name :: proc(self: ^ViewStackPage, icon_name: cstring) ---
 	// Sets the name of the page.
-	@(link_name="adw_view_stack_page_set_name")
+	@(link_name = "adw_view_stack_page_set_name")
 	view_stack_page_set_name :: proc(self: ^ViewStackPage, name: cstring) ---
 	// Sets whether the page requires the user attention.
 	//
 	// [class@ViewSwitcher] will display it as a dot next to the page icon.
-	@(link_name="adw_view_stack_page_set_needs_attention")
+	@(link_name = "adw_view_stack_page_set_needs_attention")
 	view_stack_page_set_needs_attention :: proc(self: ^ViewStackPage, needs_attention: b32) ---
 	// Sets the section title for @self.
 	//
 	// Does nothing unless [property@ViewStackPage:starts-section] is set.
-	@(link_name="adw_view_stack_page_set_section_title")
+	@(link_name = "adw_view_stack_page_set_section_title")
 	view_stack_page_set_section_title :: proc(self: ^ViewStackPage, section_title: cstring) ---
 	// Sets whether @self starts a section.
 	//
@@ -12220,21 +12220,21 @@ foreign lib {
 	//
 	// If [property@ViewStackPage:section-title] is set, it should be used as a
 	// title for the section.
-	@(link_name="adw_view_stack_page_set_starts_section")
+	@(link_name = "adw_view_stack_page_set_starts_section")
 	view_stack_page_set_starts_section :: proc(self: ^ViewStackPage, starts_section: b32) ---
 	// Sets the page title.
-	@(link_name="adw_view_stack_page_set_title")
+	@(link_name = "adw_view_stack_page_set_title")
 	view_stack_page_set_title :: proc(self: ^ViewStackPage, title: cstring) ---
 	// Sets whether underlines in the page title indicate mnemonics.
-	@(link_name="adw_view_stack_page_set_use_underline")
+	@(link_name = "adw_view_stack_page_set_use_underline")
 	view_stack_page_set_use_underline :: proc(self: ^ViewStackPage, use_underline: b32) ---
 	// Sets whether @self is visible in its `AdwViewStack`.
 	//
 	// This is independent from the [property@Gtk.Widget:visible] property of
 	// [property@ViewStackPage:child].
-	@(link_name="adw_view_stack_page_set_visible")
+	@(link_name = "adw_view_stack_page_set_visible")
 	view_stack_page_set_visible :: proc(self: ^ViewStackPage, visible: b32) ---
-	@(link_name="adw_view_stack_pages_get_type")
+	@(link_name = "adw_view_stack_pages_get_type")
 	view_stack_pages_get_type :: proc() -> c.size_t ---
 	// Gets the [class@ViewStackPage] for the visible child of a view stack
 	//
@@ -12242,70 +12242,70 @@ foreign lib {
 	//
 	// Returns `NULL` if there's no selected page.
 	// return transfer: none, nullable: true
-	@(link_name="adw_view_stack_pages_get_selected_page")
+	@(link_name = "adw_view_stack_pages_get_selected_page")
 	view_stack_pages_get_selected_page :: proc(self: ^ViewStackPages) -> ^ViewStackPage ---
 	// Sets the visible child in the associated [class@ViewStack].
 	//
 	// See [property@ViewStack:visible-child].
-	@(link_name="adw_view_stack_pages_set_selected_page")
+	@(link_name = "adw_view_stack_pages_set_selected_page")
 	view_stack_pages_set_selected_page :: proc(self: ^ViewStackPages, page: ^ViewStackPage) ---
-	@(link_name="adw_view_switcher_get_type")
+	@(link_name = "adw_view_switcher_get_type")
 	view_switcher_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwViewSwitcher`.
-	@(link_name="adw_view_switcher_new")
+	@(link_name = "adw_view_switcher_new")
 	view_switcher_new :: proc() -> ^gtk.Widget ---
 	// Gets the policy of @self.
-	@(link_name="adw_view_switcher_get_policy")
+	@(link_name = "adw_view_switcher_get_policy")
 	view_switcher_get_policy :: proc(self: ^ViewSwitcher) -> ViewSwitcherPolicy ---
 	// Gets the stack controlled by @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_view_switcher_get_stack")
+	@(link_name = "adw_view_switcher_get_stack")
 	view_switcher_get_stack :: proc(self: ^ViewSwitcher) -> ^ViewStack ---
 	// Sets the policy of @self.
-	@(link_name="adw_view_switcher_set_policy")
+	@(link_name = "adw_view_switcher_set_policy")
 	view_switcher_set_policy :: proc(self: ^ViewSwitcher, policy: ViewSwitcherPolicy) ---
 	// Sets the stack controlled by @self.
-	@(link_name="adw_view_switcher_set_stack")
+	@(link_name = "adw_view_switcher_set_stack")
 	view_switcher_set_stack :: proc(self: ^ViewSwitcher, stack: ^ViewStack) ---
-	@(link_name="adw_view_switcher_bar_get_type")
+	@(link_name = "adw_view_switcher_bar_get_type")
 	view_switcher_bar_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwViewSwitcherBar`.
-	@(link_name="adw_view_switcher_bar_new")
+	@(link_name = "adw_view_switcher_bar_new")
 	view_switcher_bar_new :: proc() -> ^gtk.Widget ---
 	// Gets whether @self should be revealed or hidden.
-	@(link_name="adw_view_switcher_bar_get_reveal")
+	@(link_name = "adw_view_switcher_bar_get_reveal")
 	view_switcher_bar_get_reveal :: proc(self: ^ViewSwitcherBar) -> b32 ---
 	// Gets the stack controlled by @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_view_switcher_bar_get_stack")
+	@(link_name = "adw_view_switcher_bar_get_stack")
 	view_switcher_bar_get_stack :: proc(self: ^ViewSwitcherBar) -> ^ViewStack ---
 	// Sets whether @self should be revealed or hidden.
-	@(link_name="adw_view_switcher_bar_set_reveal")
+	@(link_name = "adw_view_switcher_bar_set_reveal")
 	view_switcher_bar_set_reveal :: proc(self: ^ViewSwitcherBar, reveal: b32) ---
 	// Sets the stack controlled by @self.
-	@(link_name="adw_view_switcher_bar_set_stack")
+	@(link_name = "adw_view_switcher_bar_set_stack")
 	view_switcher_bar_set_stack :: proc(self: ^ViewSwitcherBar, stack: ^ViewStack) ---
-	@(link_name="adw_view_switcher_sidebar_get_type")
+	@(link_name = "adw_view_switcher_sidebar_get_type")
 	view_switcher_sidebar_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwViewSwitcherSidebar`.
-	@(link_name="adw_view_switcher_sidebar_new")
+	@(link_name = "adw_view_switcher_sidebar_new")
 	view_switcher_sidebar_new :: proc() -> ^gtk.Widget ---
 	// Gets the item filter for @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_view_switcher_sidebar_get_filter")
+	@(link_name = "adw_view_switcher_sidebar_get_filter")
 	view_switcher_sidebar_get_filter :: proc(self: ^ViewSwitcherSidebar) -> ^gtk.Filter ---
 	// Gets @self's look and behavior.
 	//
 	// See [method@Sidebar.get_mode].
-	@(link_name="adw_view_switcher_sidebar_get_mode")
+	@(link_name = "adw_view_switcher_sidebar_get_mode")
 	view_switcher_sidebar_get_mode :: proc(self: ^ViewSwitcherSidebar) -> SidebarMode ---
 	// Gets the placeholder widget for @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_view_switcher_sidebar_get_placeholder")
+	@(link_name = "adw_view_switcher_sidebar_get_placeholder")
 	view_switcher_sidebar_get_placeholder :: proc(self: ^ViewSwitcherSidebar) -> ^gtk.Widget ---
 	// Gets the stack @self controls.
 	// return transfer: none, nullable: true
-	@(link_name="adw_view_switcher_sidebar_get_stack")
+	@(link_name = "adw_view_switcher_sidebar_get_stack")
 	view_switcher_sidebar_get_stack :: proc(self: ^ViewSwitcherSidebar) -> ^ViewStack ---
 	// Sets the item filter for @self.
 	//
@@ -12314,7 +12314,7 @@ foreign lib {
 	// Use [property@ViewSwitcherSidebar:placeholder] to provide an empty state.
 	//
 	// See [method@Sidebar.set_filter].
-	@(link_name="adw_view_switcher_sidebar_set_filter")
+	@(link_name = "adw_view_switcher_sidebar_set_filter")
 	view_switcher_sidebar_set_filter :: proc(self: ^ViewSwitcherSidebar, filter: ^gtk.Filter) ---
 	// Sets @self's look and behavior.
 	//
@@ -12337,7 +12337,7 @@ foreign lib {
 	// mode, as the sidebar pane is still a sidebar when collapsed.
 	//
 	// See [method@Sidebar.set_mode].
-	@(link_name="adw_view_switcher_sidebar_set_mode")
+	@(link_name = "adw_view_switcher_sidebar_set_mode")
 	view_switcher_sidebar_set_mode :: proc(self: ^ViewSwitcherSidebar, mode: SidebarMode) ---
 	// Sets the placeholder widget for @self.
 	//
@@ -12345,48 +12345,48 @@ foreign lib {
 	// been filtered out by [property@ViewSwitcherSidebar:filter].
 	//
 	// See [method@Sidebar.set_placeholder].
-	@(link_name="adw_view_switcher_sidebar_set_placeholder")
+	@(link_name = "adw_view_switcher_sidebar_set_placeholder")
 	view_switcher_sidebar_set_placeholder :: proc(self: ^ViewSwitcherSidebar, placeholder: ^gtk.Widget) ---
 	// Sets the stack to control.
-	@(link_name="adw_view_switcher_sidebar_set_stack")
+	@(link_name = "adw_view_switcher_sidebar_set_stack")
 	view_switcher_sidebar_set_stack :: proc(self: ^ViewSwitcherSidebar, stack: ^ViewStack) ---
-	@(link_name="adw_view_switcher_title_get_type")
+	@(link_name = "adw_view_switcher_title_get_type")
 	view_switcher_title_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwViewSwitcherTitle`.
-	@(link_name="adw_view_switcher_title_new")
+	@(link_name = "adw_view_switcher_title_new")
 	view_switcher_title_new :: proc() -> ^gtk.Widget ---
 	// Gets the stack controlled by @self.
 	// return transfer: none, nullable: true
-	@(link_name="adw_view_switcher_title_get_stack")
+	@(link_name = "adw_view_switcher_title_get_stack")
 	view_switcher_title_get_stack :: proc(self: ^ViewSwitcherTitle) -> ^ViewStack ---
 	// Gets the subtitle of @self.
-	@(link_name="adw_view_switcher_title_get_subtitle")
+	@(link_name = "adw_view_switcher_title_get_subtitle")
 	view_switcher_title_get_subtitle :: proc(self: ^ViewSwitcherTitle) -> cstring ---
 	// Gets the title of @self.
-	@(link_name="adw_view_switcher_title_get_title")
+	@(link_name = "adw_view_switcher_title_get_title")
 	view_switcher_title_get_title :: proc(self: ^ViewSwitcherTitle) -> cstring ---
 	// Gets whether the title of @self is currently visible.
 	//
 	// If the title is visible, it means the view switcher is hidden an it may be
 	// wanted to show an alternative switcher, e.g. a [class@ViewSwitcherBar].
-	@(link_name="adw_view_switcher_title_get_title_visible")
+	@(link_name = "adw_view_switcher_title_get_title_visible")
 	view_switcher_title_get_title_visible :: proc(self: ^ViewSwitcherTitle) -> b32 ---
 	// Gets whether @self's view switcher is enabled.
-	@(link_name="adw_view_switcher_title_get_view_switcher_enabled")
+	@(link_name = "adw_view_switcher_title_get_view_switcher_enabled")
 	view_switcher_title_get_view_switcher_enabled :: proc(self: ^ViewSwitcherTitle) -> b32 ---
 	// Sets the stack controlled by @self.
-	@(link_name="adw_view_switcher_title_set_stack")
+	@(link_name = "adw_view_switcher_title_set_stack")
 	view_switcher_title_set_stack :: proc(self: ^ViewSwitcherTitle, stack: ^ViewStack) ---
 	// Sets the subtitle of @self.
 	//
 	// The subtitle should give the user additional details.
-	@(link_name="adw_view_switcher_title_set_subtitle")
+	@(link_name = "adw_view_switcher_title_set_subtitle")
 	view_switcher_title_set_subtitle :: proc(self: ^ViewSwitcherTitle, subtitle: cstring) ---
 	// Sets the title of @self.
 	//
 	// The title typically identifies the current view or content item, and
 	// generally does not use the application name.
-	@(link_name="adw_view_switcher_title_set_title")
+	@(link_name = "adw_view_switcher_title_set_title")
 	view_switcher_title_set_title :: proc(self: ^ViewSwitcherTitle, title: cstring) ---
 	// Sets whether @self's view switcher is enabled.
 	//
@@ -12396,38 +12396,38 @@ foreign lib {
 	//
 	// This can be used e.g. to ensure the view switcher is hidden below a certain
 	// window width, or any other constraint you find suitable.
-	@(link_name="adw_view_switcher_title_set_view_switcher_enabled")
+	@(link_name = "adw_view_switcher_title_set_view_switcher_enabled")
 	view_switcher_title_set_view_switcher_enabled :: proc(self: ^ViewSwitcherTitle, enabled: b32) ---
-	@(link_name="adw_window_get_type")
+	@(link_name = "adw_window_get_type")
 	window_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwWindow`.
-	@(link_name="adw_window_new")
+	@(link_name = "adw_window_new")
 	window_new :: proc() -> ^gtk.Widget ---
 	// Adds @breakpoint to @self.
-	@(link_name="adw_window_add_breakpoint")
+	@(link_name = "adw_window_add_breakpoint")
 	window_add_breakpoint :: proc(self: ^Window, breakpoint: ^Breakpoint) ---
 	// Gets whether adaptive preview for @self is currently open.
-	@(link_name="adw_window_get_adaptive_preview")
+	@(link_name = "adw_window_get_adaptive_preview")
 	window_get_adaptive_preview :: proc(self: ^Window) -> b32 ---
 	// Gets the content widget of @self.
 	//
 	// This method should always be used instead of [method@Gtk.Window.get_child].
 	// return transfer: none, nullable: true
-	@(link_name="adw_window_get_content")
+	@(link_name = "adw_window_get_content")
 	window_get_content :: proc(self: ^Window) -> ^gtk.Widget ---
 	// Gets the current breakpoint.
 	// return transfer: none, nullable: true
-	@(link_name="adw_window_get_current_breakpoint")
+	@(link_name = "adw_window_get_current_breakpoint")
 	window_get_current_breakpoint :: proc(self: ^Window) -> ^Breakpoint ---
 	// Returns a [iface@Gio.ListModel] that contains the open dialogs of @self.
 	//
 	// This can be used to keep an up-to-date view.
 	// return transfer: full, nullable: false
-	@(link_name="adw_window_get_dialogs")
+	@(link_name = "adw_window_get_dialogs")
 	window_get_dialogs :: proc(self: ^Window) -> ^gio.ListModel ---
 	// Returns the currently visible dialog in @self, if there's one.
 	// return transfer: none, nullable: true
-	@(link_name="adw_window_get_visible_dialog")
+	@(link_name = "adw_window_get_visible_dialog")
 	window_get_visible_dialog :: proc(self: ^Window) -> ^Dialog ---
 	// Sets whether adaptive preview for @self is currently open.
 	//
@@ -12438,105 +12438,105 @@ foreign lib {
 	// allows applications to open it manually.
 	//
 	// Most applications should not use this function.
-	@(link_name="adw_window_set_adaptive_preview")
+	@(link_name = "adw_window_set_adaptive_preview")
 	window_set_adaptive_preview :: proc(self: ^Window, adaptive_preview: b32) ---
 	// Sets the content widget of @self.
 	//
 	// This method should always be used instead of [method@Gtk.Window.set_child].
-	@(link_name="adw_window_set_content")
+	@(link_name = "adw_window_set_content")
 	window_set_content :: proc(self: ^Window, content: ^gtk.Widget) ---
-	@(link_name="adw_window_title_get_type")
+	@(link_name = "adw_window_title_get_type")
 	window_title_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwWindowTitle`.
-	@(link_name="adw_window_title_new")
+	@(link_name = "adw_window_title_new")
 	window_title_new :: proc(title: cstring, subtitle: cstring) -> ^gtk.Widget ---
 	// Gets the subtitle of @self.
-	@(link_name="adw_window_title_get_subtitle")
+	@(link_name = "adw_window_title_get_subtitle")
 	window_title_get_subtitle :: proc(self: ^WindowTitle) -> cstring ---
 	// Gets the title of @self.
-	@(link_name="adw_window_title_get_title")
+	@(link_name = "adw_window_title_get_title")
 	window_title_get_title :: proc(self: ^WindowTitle) -> cstring ---
 	// Sets the subtitle of @self.
 	//
 	// The subtitle should give the user additional details.
-	@(link_name="adw_window_title_set_subtitle")
+	@(link_name = "adw_window_title_set_subtitle")
 	window_title_set_subtitle :: proc(self: ^WindowTitle, subtitle: cstring) ---
 	// Sets the title of @self.
 	//
 	// The title typically identifies the current view or content item, and
 	// generally does not use the application name.
-	@(link_name="adw_window_title_set_title")
+	@(link_name = "adw_window_title_set_title")
 	window_title_set_title :: proc(self: ^WindowTitle, title: cstring) ---
-	@(link_name="adw_wrap_box_get_type")
+	@(link_name = "adw_wrap_box_get_type")
 	wrap_box_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwWrapBox`.
-	@(link_name="adw_wrap_box_new")
+	@(link_name = "adw_wrap_box_new")
 	wrap_box_new :: proc() -> ^gtk.Widget ---
 	// Adds @child as the last child to @self.
-	@(link_name="adw_wrap_box_append")
+	@(link_name = "adw_wrap_box_append")
 	wrap_box_append :: proc(self: ^WrapBox, child: ^gtk.Widget) ---
 	// Gets the alignment of the children within each line.
-	@(link_name="adw_wrap_box_get_align")
+	@(link_name = "adw_wrap_box_get_align")
 	wrap_box_get_align :: proc(self: ^WrapBox) -> c.float ---
 	// Gets spacing between widgets on the same line.
-	@(link_name="adw_wrap_box_get_child_spacing")
+	@(link_name = "adw_wrap_box_get_child_spacing")
 	wrap_box_get_child_spacing :: proc(self: ^WrapBox) -> c.int ---
 	// Gets the length unit for child spacing.
-	@(link_name="adw_wrap_box_get_child_spacing_unit")
+	@(link_name = "adw_wrap_box_get_child_spacing_unit")
 	wrap_box_get_child_spacing_unit :: proc(self: ^WrapBox) -> LengthUnit ---
 	// Gets whether and how each complete line is stretched to fill the entire widget.
-	@(link_name="adw_wrap_box_get_justify")
+	@(link_name = "adw_wrap_box_get_justify")
 	wrap_box_get_justify :: proc(self: ^WrapBox) -> JustifyMode ---
 	// Gets whether the last line should be stretched to fill the entire widget.
-	@(link_name="adw_wrap_box_get_justify_last_line")
+	@(link_name = "adw_wrap_box_get_justify_last_line")
 	wrap_box_get_justify_last_line :: proc(self: ^WrapBox) -> b32 ---
 	// Gets whether all lines should take the same amount of space.
-	@(link_name="adw_wrap_box_get_line_homogeneous")
+	@(link_name = "adw_wrap_box_get_line_homogeneous")
 	wrap_box_get_line_homogeneous :: proc(self: ^WrapBox) -> b32 ---
 	// Gets the spacing between lines.
 	//
 	// See [property@WrapBox:line-spacing-unit].
-	@(link_name="adw_wrap_box_get_line_spacing")
+	@(link_name = "adw_wrap_box_get_line_spacing")
 	wrap_box_get_line_spacing :: proc(self: ^WrapBox) -> c.int ---
 	// Gets the length unit for line spacing.
-	@(link_name="adw_wrap_box_get_line_spacing_unit")
+	@(link_name = "adw_wrap_box_get_line_spacing_unit")
 	wrap_box_get_line_spacing_unit :: proc(self: ^WrapBox) -> LengthUnit ---
 	// Gets the natural size for each line.
-	@(link_name="adw_wrap_box_get_natural_line_length")
+	@(link_name = "adw_wrap_box_get_natural_line_length")
 	wrap_box_get_natural_line_length :: proc(self: ^WrapBox) -> c.int ---
 	// Gets the length unit for line spacing.
-	@(link_name="adw_wrap_box_get_natural_line_length_unit")
+	@(link_name = "adw_wrap_box_get_natural_line_length_unit")
 	wrap_box_get_natural_line_length_unit :: proc(self: ^WrapBox) -> LengthUnit ---
 	// Gets the direction children are packed in each line.
-	@(link_name="adw_wrap_box_get_pack_direction")
+	@(link_name = "adw_wrap_box_get_pack_direction")
 	wrap_box_get_pack_direction :: proc(self: ^WrapBox) -> PackDirection ---
 	// Gets the policy for line wrapping.
-	@(link_name="adw_wrap_box_get_wrap_policy")
+	@(link_name = "adw_wrap_box_get_wrap_policy")
 	wrap_box_get_wrap_policy :: proc(self: ^WrapBox) -> WrapPolicy ---
 	// Gets whether wrap direction is reversed.
-	@(link_name="adw_wrap_box_get_wrap_reverse")
+	@(link_name = "adw_wrap_box_get_wrap_reverse")
 	wrap_box_get_wrap_reverse :: proc(self: ^WrapBox) -> b32 ---
 	// Inserts @child in the position after @sibling in the list of @self children.
 	//
 	// If @sibling is `NULL`, inserts @child at the first position.
-	@(link_name="adw_wrap_box_insert_child_after")
+	@(link_name = "adw_wrap_box_insert_child_after")
 	wrap_box_insert_child_after :: proc(self: ^WrapBox, child: ^gtk.Widget, sibling: ^gtk.Widget) ---
 	// Adds @child as the first child to @self.
-	@(link_name="adw_wrap_box_prepend")
+	@(link_name = "adw_wrap_box_prepend")
 	wrap_box_prepend :: proc(self: ^WrapBox, child: ^gtk.Widget) ---
 	// Removes a child widget from @self.
 	//
 	// The child must have been added before with [method@Adw.WrapBox.append],
 	// [method@Adw.WrapBox.prepend], or [method@Adw.WrapBox.insert_child_after].
-	@(link_name="adw_wrap_box_remove")
+	@(link_name = "adw_wrap_box_remove")
 	wrap_box_remove :: proc(self: ^WrapBox, child: ^gtk.Widget) ---
 	// Removes all children from @self.
-	@(link_name="adw_wrap_box_remove_all")
+	@(link_name = "adw_wrap_box_remove_all")
 	wrap_box_remove_all :: proc(self: ^WrapBox) ---
 	// Moves @child to the position after @sibling in the list of @self children.
 	//
 	// If @sibling is `NULL`, moves @child to the first position.
-	@(link_name="adw_wrap_box_reorder_child_after")
+	@(link_name = "adw_wrap_box_reorder_child_after")
 	wrap_box_reorder_child_after :: proc(self: ^WrapBox, child: ^gtk.Widget, sibling: ^gtk.Widget) ---
 	// Sets the alignment of the children within each line.
 	//
@@ -12547,19 +12547,19 @@ foreign lib {
 	// Alignment is only used when [property@WrapBox:justify] is set to
 	// [enum@Adw.JustifyMode.none], or on the last line when the
 	// [property@WrapBox:justify-last-line] is `FALSE`.
-	@(link_name="adw_wrap_box_set_align")
+	@(link_name = "adw_wrap_box_set_align")
 	wrap_box_set_align :: proc(self: ^WrapBox, align: c.float) ---
 	// Sets the spacing between widgets on the same line.
 	//
 	// See [property@WrapBox:child-spacing-unit].
-	@(link_name="adw_wrap_box_set_child_spacing")
+	@(link_name = "adw_wrap_box_set_child_spacing")
 	wrap_box_set_child_spacing :: proc(self: ^WrapBox, child_spacing: c.int) ---
 	// Sets the length unit for child spacing.
 	//
 	// Allows the spacing to vary depending on the text scale factor.
 	//
 	// See [property@WrapBox:child-spacing].
-	@(link_name="adw_wrap_box_set_child_spacing_unit")
+	@(link_name = "adw_wrap_box_set_child_spacing_unit")
 	wrap_box_set_child_spacing_unit :: proc(self: ^WrapBox, unit: LengthUnit) ---
 	// Determines whether and how each complete line should be stretched to fill
 	// the entire widget.
@@ -12579,25 +12579,25 @@ foreign lib {
 	//
 	// By default this doesn't affect the last line, as it will be incomplete. Use
 	// [property@WrapBox:justify-last-line] to justify it as well.
-	@(link_name="adw_wrap_box_set_justify")
+	@(link_name = "adw_wrap_box_set_justify")
 	wrap_box_set_justify :: proc(self: ^WrapBox, justify: JustifyMode) ---
 	// Sets whether the last line should be stretched to fill the entire widget.
 	//
 	// See [property@WrapBox:justify].
-	@(link_name="adw_wrap_box_set_justify_last_line")
+	@(link_name = "adw_wrap_box_set_justify_last_line")
 	wrap_box_set_justify_last_line :: proc(self: ^WrapBox, justify_last_line: b32) ---
 	// Sets whether all lines should take the same amount of space.
-	@(link_name="adw_wrap_box_set_line_homogeneous")
+	@(link_name = "adw_wrap_box_set_line_homogeneous")
 	wrap_box_set_line_homogeneous :: proc(self: ^WrapBox, homogeneous: b32) ---
 	// Sets the spacing between lines.
-	@(link_name="adw_wrap_box_set_line_spacing")
+	@(link_name = "adw_wrap_box_set_line_spacing")
 	wrap_box_set_line_spacing :: proc(self: ^WrapBox, line_spacing: c.int) ---
 	// Sets the length unit for line spacing.
 	//
 	// Allows the spacing to vary depending on the text scale factor.
 	//
 	// See [property@WrapBox:line-spacing].
-	@(link_name="adw_wrap_box_set_line_spacing_unit")
+	@(link_name = "adw_wrap_box_set_line_spacing_unit")
 	wrap_box_set_line_spacing_unit :: proc(self: ^WrapBox, unit: LengthUnit) ---
 	// Sets the natural size for each line.
 	//
@@ -12605,17 +12605,17 @@ foreign lib {
 	// popovers.
 	//
 	// See [property@WrapBox:natural-line-length-unit].
-	@(link_name="adw_wrap_box_set_natural_line_length")
+	@(link_name = "adw_wrap_box_set_natural_line_length")
 	wrap_box_set_natural_line_length :: proc(self: ^WrapBox, natural_line_length: c.int) ---
 	// Sets the length unit for natural line length.
 	//
 	// Allows the length to vary depending on the text scale factor.
 	//
 	// See [property@WrapBox:natural-line-length].
-	@(link_name="adw_wrap_box_set_natural_line_length_unit")
+	@(link_name = "adw_wrap_box_set_natural_line_length_unit")
 	wrap_box_set_natural_line_length_unit :: proc(self: ^WrapBox, unit: LengthUnit) ---
 	// Sets the direction children are packed in each line.
-	@(link_name="adw_wrap_box_set_pack_direction")
+	@(link_name = "adw_wrap_box_set_pack_direction")
 	wrap_box_set_pack_direction :: proc(self: ^WrapBox, pack_direction: PackDirection) ---
 	// Sets the policy for line wrapping.
 	//
@@ -12626,59 +12626,59 @@ foreign lib {
 	// If set to [enum@Adw.WrapPolicy.minimum], the box will try to fit as many
 	// children into each line as possible, shrinking them down to their minimum\
 	// size before wrapping to the next line.
-	@(link_name="adw_wrap_box_set_wrap_policy")
+	@(link_name = "adw_wrap_box_set_wrap_policy")
 	wrap_box_set_wrap_policy :: proc(self: ^WrapBox, wrap_policy: WrapPolicy) ---
 	// Sets whether wrap direction should be reversed.
 	//
 	// By default, lines wrap downwards in a horizontal box, and towards the end
 	// in a vertical box. If set to `TRUE`, they wrap upwards or towards the start
 	// respectively.
-	@(link_name="adw_wrap_box_set_wrap_reverse")
+	@(link_name = "adw_wrap_box_set_wrap_reverse")
 	wrap_box_set_wrap_reverse :: proc(self: ^WrapBox, wrap_reverse: b32) ---
-	@(link_name="adw_wrap_layout_get_type")
+	@(link_name = "adw_wrap_layout_get_type")
 	wrap_layout_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwWrapLayout`.
 	// return transfer: full, nullable: false
-	@(link_name="adw_wrap_layout_new")
+	@(link_name = "adw_wrap_layout_new")
 	wrap_layout_new :: proc() -> ^gtk.LayoutManager ---
 	// Gets the alignment of the children within each line.
-	@(link_name="adw_wrap_layout_get_align")
+	@(link_name = "adw_wrap_layout_get_align")
 	wrap_layout_get_align :: proc(self: ^WrapLayout) -> c.float ---
 	// Gets spacing between widgets on the same line.
-	@(link_name="adw_wrap_layout_get_child_spacing")
+	@(link_name = "adw_wrap_layout_get_child_spacing")
 	wrap_layout_get_child_spacing :: proc(self: ^WrapLayout) -> c.int ---
 	// Gets the length unit for child spacing.
-	@(link_name="adw_wrap_layout_get_child_spacing_unit")
+	@(link_name = "adw_wrap_layout_get_child_spacing_unit")
 	wrap_layout_get_child_spacing_unit :: proc(self: ^WrapLayout) -> LengthUnit ---
 	// Gets whether and how each complete line is stretched to fill the entire widget.
-	@(link_name="adw_wrap_layout_get_justify")
+	@(link_name = "adw_wrap_layout_get_justify")
 	wrap_layout_get_justify :: proc(self: ^WrapLayout) -> JustifyMode ---
 	// Gets whether the last line should be stretched to fill the entire widget.
-	@(link_name="adw_wrap_layout_get_justify_last_line")
+	@(link_name = "adw_wrap_layout_get_justify_last_line")
 	wrap_layout_get_justify_last_line :: proc(self: ^WrapLayout) -> b32 ---
 	// Gets whether all lines should take the same amount of space.
-	@(link_name="adw_wrap_layout_get_line_homogeneous")
+	@(link_name = "adw_wrap_layout_get_line_homogeneous")
 	wrap_layout_get_line_homogeneous :: proc(self: ^WrapLayout) -> b32 ---
 	// Gets the spacing between lines.
-	@(link_name="adw_wrap_layout_get_line_spacing")
+	@(link_name = "adw_wrap_layout_get_line_spacing")
 	wrap_layout_get_line_spacing :: proc(self: ^WrapLayout) -> c.int ---
 	// Gets the length unit for line spacing.
-	@(link_name="adw_wrap_layout_get_line_spacing_unit")
+	@(link_name = "adw_wrap_layout_get_line_spacing_unit")
 	wrap_layout_get_line_spacing_unit :: proc(self: ^WrapLayout) -> LengthUnit ---
 	// Gets the natural size for each line.
-	@(link_name="adw_wrap_layout_get_natural_line_length")
+	@(link_name = "adw_wrap_layout_get_natural_line_length")
 	wrap_layout_get_natural_line_length :: proc(self: ^WrapLayout) -> c.int ---
 	// Gets the length unit for line spacing.
-	@(link_name="adw_wrap_layout_get_natural_line_length_unit")
+	@(link_name = "adw_wrap_layout_get_natural_line_length_unit")
 	wrap_layout_get_natural_line_length_unit :: proc(self: ^WrapLayout) -> LengthUnit ---
 	// Gets the direction children are packed in each line.
-	@(link_name="adw_wrap_layout_get_pack_direction")
+	@(link_name = "adw_wrap_layout_get_pack_direction")
 	wrap_layout_get_pack_direction :: proc(self: ^WrapLayout) -> PackDirection ---
 	// Gets the policy for line wrapping.
-	@(link_name="adw_wrap_layout_get_wrap_policy")
+	@(link_name = "adw_wrap_layout_get_wrap_policy")
 	wrap_layout_get_wrap_policy :: proc(self: ^WrapLayout) -> WrapPolicy ---
 	// Gets whether wrap direction is reversed.
-	@(link_name="adw_wrap_layout_get_wrap_reverse")
+	@(link_name = "adw_wrap_layout_get_wrap_reverse")
 	wrap_layout_get_wrap_reverse :: proc(self: ^WrapLayout) -> b32 ---
 	// Sets the alignment of the children within each line.
 	//
@@ -12689,19 +12689,19 @@ foreign lib {
 	// Alignment is only used when [property@WrapLayout:justify] is set to
 	// [enum@Adw.JustifyMode.none], or on the last line when the
 	// [property@WrapLayout:justify-last-line] is `FALSE`.
-	@(link_name="adw_wrap_layout_set_align")
+	@(link_name = "adw_wrap_layout_set_align")
 	wrap_layout_set_align :: proc(self: ^WrapLayout, align: c.float) ---
 	// Sets the spacing between widgets on the same line.
 	//
 	// See [property@WrapLayout:child-spacing-unit].
-	@(link_name="adw_wrap_layout_set_child_spacing")
+	@(link_name = "adw_wrap_layout_set_child_spacing")
 	wrap_layout_set_child_spacing :: proc(self: ^WrapLayout, child_spacing: c.int) ---
 	// Sets the length unit for child spacing.
 	//
 	// Allows the spacing to vary depending on the text scale factor.
 	//
 	// See [property@WrapLayout:child-spacing].
-	@(link_name="adw_wrap_layout_set_child_spacing_unit")
+	@(link_name = "adw_wrap_layout_set_child_spacing_unit")
 	wrap_layout_set_child_spacing_unit :: proc(self: ^WrapLayout, unit: LengthUnit) ---
 	// Sets whether and how each complete line should be stretched to fill the
 	// entire widget.
@@ -12721,27 +12721,27 @@ foreign lib {
 	//
 	// By default this doesn't affect the last line, as it will be incomplete. Use
 	// [property@WrapLayout:justify-last-line] to justify it as well.
-	@(link_name="adw_wrap_layout_set_justify")
+	@(link_name = "adw_wrap_layout_set_justify")
 	wrap_layout_set_justify :: proc(self: ^WrapLayout, justify: JustifyMode) ---
 	// Sets whether the last line should be stretched to fill the entire widget.
 	//
 	// See [property@WrapLayout:justify].
-	@(link_name="adw_wrap_layout_set_justify_last_line")
+	@(link_name = "adw_wrap_layout_set_justify_last_line")
 	wrap_layout_set_justify_last_line :: proc(self: ^WrapLayout, justify_last_line: b32) ---
 	// Sets whether all lines should take the same amount of space.
-	@(link_name="adw_wrap_layout_set_line_homogeneous")
+	@(link_name = "adw_wrap_layout_set_line_homogeneous")
 	wrap_layout_set_line_homogeneous :: proc(self: ^WrapLayout, homogeneous: b32) ---
 	// Sets the spacing between lines.
 	//
 	// See [property@WrapLayout:line-spacing-unit].
-	@(link_name="adw_wrap_layout_set_line_spacing")
+	@(link_name = "adw_wrap_layout_set_line_spacing")
 	wrap_layout_set_line_spacing :: proc(self: ^WrapLayout, line_spacing: c.int) ---
 	// Sets the length unit for line spacing.
 	//
 	// Allows the spacing to vary depending on the text scale factor.
 	//
 	// See [property@WrapLayout:line-spacing].
-	@(link_name="adw_wrap_layout_set_line_spacing_unit")
+	@(link_name = "adw_wrap_layout_set_line_spacing_unit")
 	wrap_layout_set_line_spacing_unit :: proc(self: ^WrapLayout, unit: LengthUnit) ---
 	// Sets the natural size for each line.
 	//
@@ -12749,17 +12749,17 @@ foreign lib {
 	// popovers.
 	//
 	// See [property@WrapLayout:natural-line-length-unit].
-	@(link_name="adw_wrap_layout_set_natural_line_length")
+	@(link_name = "adw_wrap_layout_set_natural_line_length")
 	wrap_layout_set_natural_line_length :: proc(self: ^WrapLayout, natural_line_length: c.int) ---
 	// Sets the length unit for natural line length.
 	//
 	// Allows the length to vary depending on the text scale factor.
 	//
 	// See [property@WrapLayout:natural-line-length].
-	@(link_name="adw_wrap_layout_set_natural_line_length_unit")
+	@(link_name = "adw_wrap_layout_set_natural_line_length_unit")
 	wrap_layout_set_natural_line_length_unit :: proc(self: ^WrapLayout, unit: LengthUnit) ---
 	// Sets the direction children are packed in each line.
-	@(link_name="adw_wrap_layout_set_pack_direction")
+	@(link_name = "adw_wrap_layout_set_pack_direction")
 	wrap_layout_set_pack_direction :: proc(self: ^WrapLayout, pack_direction: PackDirection) ---
 	// Sets the policy for line wrapping.
 	//
@@ -12770,34 +12770,34 @@ foreign lib {
 	// If set to [enum@Adw.WrapPolicy.minimum], the box will try to fit as many
 	// children into each line as possible, shrinking them down to their minimum
 	// size before wrapping to the next line.
-	@(link_name="adw_wrap_layout_set_wrap_policy")
+	@(link_name = "adw_wrap_layout_set_wrap_policy")
 	wrap_layout_set_wrap_policy :: proc(self: ^WrapLayout, wrap_policy: WrapPolicy) ---
 	// Sets whether wrap direction should be reversed.
 	//
 	// By default, lines wrap downwards in a horizontal box, and towards the end
 	// in a vertical box. If set to `TRUE`, they wrap upwards or towards the start
 	// respectively.
-	@(link_name="adw_wrap_layout_set_wrap_reverse")
+	@(link_name = "adw_wrap_layout_set_wrap_reverse")
 	wrap_layout_set_wrap_reverse :: proc(self: ^WrapLayout, wrap_reverse: b32) ---
-	@(link_name="adw_swipeable_get_type")
+	@(link_name = "adw_swipeable_get_type")
 	swipeable_get_type :: proc() -> c.size_t ---
 	// Gets the progress @self will snap back to after the gesture is canceled.
-	@(link_name="adw_swipeable_get_cancel_progress")
+	@(link_name = "adw_swipeable_get_cancel_progress")
 	swipeable_get_cancel_progress :: proc(self: ^Swipeable) -> c.double ---
 	// Gets the swipe distance of @self.
 	//
 	// This corresponds to how many pixels 1 unit represents.
-	@(link_name="adw_swipeable_get_distance")
+	@(link_name = "adw_swipeable_get_distance")
 	swipeable_get_distance :: proc(self: ^Swipeable) -> c.double ---
 	// Gets the current progress of @self.
-	@(link_name="adw_swipeable_get_progress")
+	@(link_name = "adw_swipeable_get_progress")
 	swipeable_get_progress :: proc(self: ^Swipeable) -> c.double ---
 	// Gets the snap points of @self.
 	//
 	// Each snap point represents a progress value that is considered acceptable to
 	// end the swipe on.
 	// return transfer: full, nullable: false
-	@(link_name="adw_swipeable_get_snap_points")
+	@(link_name = "adw_swipeable_get_snap_points")
 	swipeable_get_snap_points :: proc(self: ^Swipeable, n_snap_points: ^c.int) -> [^]c.double ---
 	// Gets the area @self can start a swipe from for the given direction and
 	// gesture type.
@@ -12808,7 +12808,7 @@ foreign lib {
 	//
 	// If not implemented, the default implementation returns the allocation of
 	// @self, allowing swipes from anywhere.
-	@(link_name="adw_swipeable_get_swipe_area")
+	@(link_name = "adw_swipeable_get_swipe_area")
 	swipeable_get_swipe_area :: proc(self: ^Swipeable, navigation_direction: NavigationDirection, is_drag: b32, rect: ^gdk.Rectangle) ---
 }
 

@@ -1,14 +1,14 @@
 package helper
 
+import glib "../bindings/glib"
 import "core:c"
 import "core:fmt"
 import "core:log"
 import "core:strings"
-import glib "../bindings/glib"
 
 Glib_Log_Backend :: enum {
 	Default_Handler, // glib.log_default_handler (simple, respects G_MESSAGES_DEBUG)
-	Structured,      // glib.log_structured_array (forwards CODE_FILE/CODE_LINE/CODE_FUNC to journald)
+	Structured, // glib.log_structured_array (forwards CODE_FILE/CODE_LINE/CODE_FUNC to journald)
 }
 
 Glib_Logger_Config :: struct {
@@ -26,9 +26,9 @@ Glib_Logger_Config :: struct {
 DEFAULT_GLIB_LOGGER_OPTS :: log.Options{.Short_File_Path, .Line, .Procedure}
 
 default_glib_logger_config :: proc() -> Glib_Logger_Config {
-	return Glib_Logger_Config{
-		lowest  = .Debug,
-		opts    = DEFAULT_GLIB_LOGGER_OPTS,
+	return Glib_Logger_Config {
+		lowest = .Debug,
+		opts = DEFAULT_GLIB_LOGGER_OPTS,
 		backend = .Default_Handler,
 	}
 }
@@ -63,11 +63,11 @@ create_glib_logger :: proc(
 	data.error_is_fatal = cfg.error_is_fatal
 	data.level_map = cfg.level_map
 
-	return log.Logger{
-		procedure    = glib_logger_proc,
-		data         = data,
+	return log.Logger {
+		procedure = glib_logger_proc,
+		data = data,
 		lowest_level = cfg.lowest,
-		options      = cfg.opts,
+		options = cfg.opts,
 	}
 }
 
@@ -121,7 +121,7 @@ glib_logger_proc :: proc(
 		line_str := fmt.tprintf("%d", location.line)
 		c_line := strings.clone_to_cstring(line_str, context.temp_allocator)
 
-		fields := [5]glib.LogField{
+		fields := [5]glib.LogField {
 			{key = "GLIB_DOMAIN", value = rawptr(data.domain), length = -1},
 			{key = "MESSAGE", value = rawptr(c_msg), length = -1},
 			{key = "CODE_FILE", value = rawptr(c_file), length = -1},

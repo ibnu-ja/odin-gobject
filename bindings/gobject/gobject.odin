@@ -29,11 +29,11 @@ BindingFlags_Flag :: enum c.int {
 	// Bidirectional binding; if either the
 	//   property of the source or the property of the target changes,
 	//   the other is updated.
-	BIDIRECTIONAL = 0,
+	BIDIRECTIONAL  = 0,
 	// Synchronize the values of the source and
 	//   target properties when creating the binding; the direction of
 	//   the synchronization is always from the source to the target.
-	SYNC_CREATE = 1,
+	SYNC_CREATE    = 1,
 	// If the two properties being bound are
 	//   booleans, setting one to %TRUE will result in the other being
 	//   set to %FALSE and vice versa. This flag will only work for
@@ -41,7 +41,7 @@ BindingFlags_Flag :: enum c.int {
 	//   transformation functions to g_object_bind_property_full().
 	INVERT_BOOLEAN = 2,
 }
-BindingFlags :: bit_set[BindingFlags_Flag; c.uint]
+BindingFlags :: bit_set[BindingFlags_Flag;c.uint]
 BindingFlags_DEFAULT :: BindingFlags{}
 
 // The connection flags are used to specify the behaviour of a signal's
@@ -50,23 +50,23 @@ ConnectFlags_Flag :: enum c.int {
 	// If set, the handler should be called after the
 	//  default handler of the signal. Normally, the handler is called before
 	//  the default handler.
-	AFTER = 0,
+	AFTER   = 0,
 	// If set, the instance and data should be swapped when
 	//  calling the handler; see g_signal_connect_swapped() for an example.
 	SWAPPED = 1,
 }
-ConnectFlags :: bit_set[ConnectFlags_Flag; c.uint]
+ConnectFlags :: bit_set[ConnectFlags_Flag;c.uint]
 ConnectFlags_DEFAULT :: ConnectFlags{}
 
 IOCondition_Flag :: enum c.int {
-	IN = 0,
-	OUT = 2,
-	PRI = 1,
-	ERR = 3,
-	HUP = 4,
+	IN   = 0,
+	OUT  = 2,
+	PRI  = 1,
+	ERR  = 3,
+	HUP  = 4,
 	NVAL = 5,
 }
-IOCondition :: bit_set[IOCondition_Flag; c.uint]
+IOCondition :: bit_set[IOCondition_Flag;c.uint]
 
 // Through the #GParamFlags flag values, certain aspects of parameters
 // can be configured.
@@ -74,33 +74,33 @@ IOCondition :: bit_set[IOCondition_Flag; c.uint]
 // See also: %G_PARAM_STATIC_STRINGS
 ParamFlags_Flag :: enum c.int {
 	// the parameter is readable
-	READABLE = 0,
+	READABLE        = 0,
 	// the parameter is writable
-	WRITABLE = 1,
+	WRITABLE        = 1,
 	// the parameter will be set upon object construction.
 	//   See [vfunc@Object.constructed] for more details
-	CONSTRUCT = 2,
+	CONSTRUCT       = 2,
 	// the parameter can only be set upon object construction.
 	//   See [vfunc@Object.constructed] for more details
-	CONSTRUCT_ONLY = 3,
+	CONSTRUCT_ONLY  = 3,
 	// upon parameter conversion (see g_param_value_convert())
 	//  strict validation is not required
-	LAX_VALIDATION = 4,
+	LAX_VALIDATION  = 4,
 	// the string used as name when constructing the
 	//  parameter is guaranteed to remain valid and
 	//  unmodified for the lifetime of the parameter.
 	//  Since 2.8
-	STATIC_NAME = 5,
+	STATIC_NAME     = 5,
 	// the string used as nick when constructing the
 	//  parameter is guaranteed to remain valid and
 	//  unmmodified for the lifetime of the parameter.
 	//  Since 2.8
-	STATIC_NICK = 6,
+	STATIC_NICK     = 6,
 	// the string used as blurb when constructing the
 	//  parameter is guaranteed to remain valid and
 	//  unmodified for the lifetime of the parameter.
 	//  Since 2.8
-	STATIC_BLURB = 7,
+	STATIC_BLURB    = 7,
 	// calls to g_object_set_property() for this
 	//   property will not automatically result in a "notify" signal being
 	//   emitted: the implementation must call g_object_notify() themselves
@@ -110,43 +110,43 @@ ParamFlags_Flag :: enum c.int {
 	//  in a future version. A warning will be generated if it is used
 	//  while running with G_ENABLE_DIAGNOSTIC=1.
 	//  Since 2.26
-	DEPRECATED = 31,
+	DEPRECATED      = 31,
 }
-ParamFlags :: bit_set[ParamFlags_Flag; c.uint]
+ParamFlags :: bit_set[ParamFlags_Flag;c.uint]
 ParamFlags_READWRITE :: ParamFlags{.READABLE, .WRITABLE}
 
 // The signal flags are used to specify a signal's behaviour.
 SignalFlags_Flag :: enum c.int {
 	// Invoke the object method handler in the first emission stage.
-	RUN_FIRST = 0,
+	RUN_FIRST             = 0,
 	// Invoke the object method handler in the third emission stage.
-	RUN_LAST = 1,
+	RUN_LAST              = 1,
 	// Invoke the object method handler in the last emission stage.
-	RUN_CLEANUP = 2,
+	RUN_CLEANUP           = 2,
 	// Signals being emitted for an object while currently being in
 	//  emission for this very object will not be emitted recursively,
 	//  but instead cause the first emission to be restarted.
-	NO_RECURSE = 3,
+	NO_RECURSE            = 3,
 	// This signal supports "::detail" appendices to the signal name
 	//  upon handler connections and emissions.
-	DETAILED = 4,
+	DETAILED              = 4,
 	// Action signals are signals that may freely be emitted on alive
 	//  objects from user code via g_signal_emit() and friends, without
 	//  the need of being embedded into extra code that performs pre or
 	//  post emission adjustments on the object. They can also be thought
 	//  of as object methods which can be called generically by
 	//  third-party code.
-	ACTION = 5,
+	ACTION                = 5,
 	// No emissions hooks are supported for this signal.
-	NO_HOOKS = 6,
+	NO_HOOKS              = 6,
 	// Varargs signal emission will always collect the arguments, even if there
 	// are no signal handlers connected.
-	MUST_COLLECT = 7,
+	MUST_COLLECT          = 7,
 	// The signal is deprecated and will be removed in a future version.
 	//
 	// A warning will be generated if it is connected while running with
 	// `G_ENABLE_DIAGNOSTIC=1`.
-	DEPRECATED = 8,
+	DEPRECATED            = 8,
 	// The signal accumulator was invoked for the first time.
 	//
 	// This flag is only used in [callback@GObject.SignalAccumulator][accumulator functions]
@@ -154,26 +154,26 @@ SignalFlags_Flag :: enum c.int {
 	// mark the first call to the accumulator function for a signal emission.
 	ACCUMULATOR_FIRST_RUN = 17,
 }
-SignalFlags :: bit_set[SignalFlags_Flag; c.uint]
+SignalFlags :: bit_set[SignalFlags_Flag;c.uint]
 
 // The match types specify what g_signal_handlers_block_matched(),
 // g_signal_handlers_unblock_matched() and g_signal_handlers_disconnect_matched()
 // match signals by.
 SignalMatchType_Flag :: enum c.int {
 	// The signal id must be equal.
-	ID = 0,
+	ID        = 0,
 	// The signal detail must be equal.
-	DETAIL = 1,
+	DETAIL    = 1,
 	// The closure must be the same.
-	CLOSURE = 2,
+	CLOSURE   = 2,
 	// The C closure callback must be the same.
-	FUNC = 3,
+	FUNC      = 3,
 	// The closure data must be the same.
-	DATA = 4,
+	DATA      = 4,
 	// Only unblocked signals may be matched.
 	UNBLOCKED = 5,
 }
-SignalMatchType :: bit_set[SignalMatchType_Flag; c.uint]
+SignalMatchType :: bit_set[SignalMatchType_Flag;c.uint]
 
 // These flags used to be passed to g_type_init_with_debug_flags() which
 // is now deprecated.
@@ -182,13 +182,13 @@ SignalMatchType :: bit_set[SignalMatchType_Flag; c.uint]
 // environment variable.
 TypeDebugFlags_Flag :: enum c.int {
 	// Print messages about object bookkeeping
-	OBJECTS = 0,
+	OBJECTS        = 0,
 	// Print messages about signal emissions
-	SIGNALS = 1,
+	SIGNALS        = 1,
 	// Keep a count of instances of each type
 	INSTANCE_COUNT = 2,
 }
-TypeDebugFlags :: bit_set[TypeDebugFlags_Flag; c.uint]
+TypeDebugFlags :: bit_set[TypeDebugFlags_Flag;c.uint]
 TypeDebugFlags_NONE :: TypeDebugFlags{}
 TypeDebugFlags_MASK :: TypeDebugFlags{.OBJECTS, .SIGNALS, .INSTANCE_COUNT}
 
@@ -196,35 +196,35 @@ TypeDebugFlags_MASK :: TypeDebugFlags{.OBJECTS, .SIGNALS, .INSTANCE_COUNT}
 TypeFlags_Flag :: enum c.int {
 	// Indicates an abstract type. No instances can be
 	//  created for an abstract type
-	ABSTRACT = 4,
+	ABSTRACT       = 4,
 	// Indicates an abstract value type, i.e. a type
 	//  that introduces a value table, but can't be used for
 	//  g_value_init()
 	VALUE_ABSTRACT = 5,
 	// Indicates a final type. A final type is a non-derivable
 	//  leaf node in a deep derivable type hierarchy tree. Since: 2.70
-	FINAL = 6,
+	FINAL          = 6,
 	// The type is deprecated and may be removed in a
 	//  future version. A warning will be emitted if it is instantiated while
 	//  running with `G_ENABLE_DIAGNOSTIC=1`. Since 2.76
-	DEPRECATED = 7,
+	DEPRECATED     = 7,
 }
-TypeFlags :: bit_set[TypeFlags_Flag; c.uint]
+TypeFlags :: bit_set[TypeFlags_Flag;c.uint]
 TypeFlags_NONE :: TypeFlags{}
 
 // Bit masks used to check or determine specific characteristics of a
 // fundamental type.
 TypeFundamentalFlags_Flag :: enum c.int {
 	// Indicates a classed type
-	CLASSED = 0,
+	CLASSED        = 0,
 	// Indicates an instantiatable type (implies classed)
 	INSTANTIATABLE = 1,
 	// Indicates a flat derivable type
-	DERIVABLE = 2,
+	DERIVABLE      = 2,
 	// Indicates a deep derivable type (implies derivable)
 	DEEP_DERIVABLE = 3,
 }
-TypeFundamentalFlags :: bit_set[TypeFundamentalFlags_Flag; c.uint]
+TypeFundamentalFlags :: bit_set[TypeFundamentalFlags_Flag;c.uint]
 
 // A callback function used by the type system to finalize those portions
 // of a derived types class structure that were setup from the corresponding
@@ -1953,10 +1953,10 @@ foreign import lib "system:gobject-2.0"
 foreign lib {
 	// Provide a copy of a boxed structure @src_boxed which is of type @boxed_type.
 	// return transfer: full, nullable: false
-	@(link_name="g_boxed_copy")
+	@(link_name = "g_boxed_copy")
 	boxed_copy :: proc(boxed_type: c.size_t, src_boxed: rawptr) -> rawptr ---
 	// Free the boxed structure @boxed which is of type @boxed_type.
-	@(link_name="g_boxed_free")
+	@(link_name = "g_boxed_free")
 	boxed_free :: proc(boxed_type: c.size_t, boxed: rawptr) ---
 	// This function creates a new %G_TYPE_BOXED derived type id for a new
 	// boxed type with name @name.
@@ -1967,68 +1967,68 @@ foreign lib {
 	// For the general case, it is recommended to use G_DEFINE_BOXED_TYPE()
 	// instead of calling g_boxed_type_register_static() directly. The macro
 	// will create the appropriate `*_get_type()` function for the boxed type.
-	@(link_name="g_boxed_type_register_static")
+	@(link_name = "g_boxed_type_register_static")
 	boxed_type_register_static :: proc(name: cstring, boxed_copy: BoxedCopyFunc, boxed_free: BoxedFreeFunc) -> c.size_t ---
 	// A #GClosureMarshal function for use with signals with handlers that
 	// take two boxed pointers as arguments and return a boolean.  If you
 	// have such a signal, you will probably also need to use an
 	// accumulator, such as g_signal_accumulator_true_handled().
-	@(link_name="g_cclosure_marshal_BOOLEAN__BOXED_BOXED")
+	@(link_name = "g_cclosure_marshal_BOOLEAN__BOXED_BOXED")
 	cclosure_marshal_BOOLEAN__BOXED_BOXED :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
 	// A #GClosureMarshal function for use with signals with handlers that
 	// take a flags type as an argument and return a boolean.  If you have
 	// such a signal, you will probably also need to use an accumulator,
 	// such as g_signal_accumulator_true_handled().
-	@(link_name="g_cclosure_marshal_BOOLEAN__FLAGS")
+	@(link_name = "g_cclosure_marshal_BOOLEAN__FLAGS")
 	cclosure_marshal_BOOLEAN__FLAGS :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
 	// A #GClosureMarshal function for use with signals with handlers that
 	// take a #GObject and a pointer and produce a string.  It is highly
 	// unlikely that your signal handler fits this description.
-	@(link_name="g_cclosure_marshal_STRING__OBJECT_POINTER")
+	@(link_name = "g_cclosure_marshal_STRING__OBJECT_POINTER")
 	cclosure_marshal_STRING__OBJECT_POINTER :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
 	// A #GClosureMarshal function for use with signals with a single
 	// boolean argument.
-	@(link_name="g_cclosure_marshal_VOID__BOOLEAN")
+	@(link_name = "g_cclosure_marshal_VOID__BOOLEAN")
 	cclosure_marshal_VOID__BOOLEAN :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
 	// A #GClosureMarshal function for use with signals with a single
 	// argument which is any boxed pointer type.
-	@(link_name="g_cclosure_marshal_VOID__BOXED")
+	@(link_name = "g_cclosure_marshal_VOID__BOXED")
 	cclosure_marshal_VOID__BOXED :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
 	// A #GClosureMarshal function for use with signals with a single
 	// character argument.
-	@(link_name="g_cclosure_marshal_VOID__CHAR")
+	@(link_name = "g_cclosure_marshal_VOID__CHAR")
 	cclosure_marshal_VOID__CHAR :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
 	// A #GClosureMarshal function for use with signals with one
 	// double-precision floating point argument.
-	@(link_name="g_cclosure_marshal_VOID__DOUBLE")
+	@(link_name = "g_cclosure_marshal_VOID__DOUBLE")
 	cclosure_marshal_VOID__DOUBLE :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
 	// A #GClosureMarshal function for use with signals with a single
 	// argument with an enumerated type.
-	@(link_name="g_cclosure_marshal_VOID__ENUM")
+	@(link_name = "g_cclosure_marshal_VOID__ENUM")
 	cclosure_marshal_VOID__ENUM :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
 	// A #GClosureMarshal function for use with signals with a single
 	// argument with a flags types.
-	@(link_name="g_cclosure_marshal_VOID__FLAGS")
+	@(link_name = "g_cclosure_marshal_VOID__FLAGS")
 	cclosure_marshal_VOID__FLAGS :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
 	// A #GClosureMarshal function for use with signals with one
 	// single-precision floating point argument.
-	@(link_name="g_cclosure_marshal_VOID__FLOAT")
+	@(link_name = "g_cclosure_marshal_VOID__FLOAT")
 	cclosure_marshal_VOID__FLOAT :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
 	// A #GClosureMarshal function for use with signals with a single
 	// integer argument.
-	@(link_name="g_cclosure_marshal_VOID__INT")
+	@(link_name = "g_cclosure_marshal_VOID__INT")
 	cclosure_marshal_VOID__INT :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
 	// A #GClosureMarshal function for use with signals with with a single
 	// long integer argument.
-	@(link_name="g_cclosure_marshal_VOID__LONG")
+	@(link_name = "g_cclosure_marshal_VOID__LONG")
 	cclosure_marshal_VOID__LONG :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
 	// A #GClosureMarshal function for use with signals with a single
 	// #GObject argument.
-	@(link_name="g_cclosure_marshal_VOID__OBJECT")
+	@(link_name = "g_cclosure_marshal_VOID__OBJECT")
 	cclosure_marshal_VOID__OBJECT :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
 	// A #GClosureMarshal function for use with signals with a single
 	// argument of type #GParamSpec.
-	@(link_name="g_cclosure_marshal_VOID__PARAM")
+	@(link_name = "g_cclosure_marshal_VOID__PARAM")
 	cclosure_marshal_VOID__PARAM :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
 	// A #GClosureMarshal function for use with signals with a single raw
 	// pointer argument type.
@@ -2036,41 +2036,41 @@ foreign lib {
 	// If it is possible, it is better to use one of the more specific
 	// functions such as g_cclosure_marshal_VOID__OBJECT() or
 	// g_cclosure_marshal_VOID__OBJECT().
-	@(link_name="g_cclosure_marshal_VOID__POINTER")
+	@(link_name = "g_cclosure_marshal_VOID__POINTER")
 	cclosure_marshal_VOID__POINTER :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
 	// A #GClosureMarshal function for use with signals with a single string
 	// argument.
-	@(link_name="g_cclosure_marshal_VOID__STRING")
+	@(link_name = "g_cclosure_marshal_VOID__STRING")
 	cclosure_marshal_VOID__STRING :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
 	// A #GClosureMarshal function for use with signals with a single
 	// unsigned character argument.
-	@(link_name="g_cclosure_marshal_VOID__UCHAR")
+	@(link_name = "g_cclosure_marshal_VOID__UCHAR")
 	cclosure_marshal_VOID__UCHAR :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
 	// A #GClosureMarshal function for use with signals with with a single
 	// unsigned integer argument.
-	@(link_name="g_cclosure_marshal_VOID__UINT")
+	@(link_name = "g_cclosure_marshal_VOID__UINT")
 	cclosure_marshal_VOID__UINT :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
 	// A #GClosureMarshal function for use with signals with an unsigned int
 	// and a pointer as arguments.
-	@(link_name="g_cclosure_marshal_VOID__UINT_POINTER")
+	@(link_name = "g_cclosure_marshal_VOID__UINT_POINTER")
 	cclosure_marshal_VOID__UINT_POINTER :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
 	// A #GClosureMarshal function for use with signals with a single
 	// unsigned long integer argument.
-	@(link_name="g_cclosure_marshal_VOID__ULONG")
+	@(link_name = "g_cclosure_marshal_VOID__ULONG")
 	cclosure_marshal_VOID__ULONG :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
 	// A #GClosureMarshal function for use with signals with a single
 	// #GVariant argument.
-	@(link_name="g_cclosure_marshal_VOID__VARIANT")
+	@(link_name = "g_cclosure_marshal_VOID__VARIANT")
 	cclosure_marshal_VOID__VARIANT :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
 	// A #GClosureMarshal function for use with signals with no arguments.
-	@(link_name="g_cclosure_marshal_VOID__VOID")
+	@(link_name = "g_cclosure_marshal_VOID__VOID")
 	cclosure_marshal_VOID__VOID :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
 	// A generic marshaller function implemented via
 	// [libffi](http://sourceware.org/libffi/).
 	//
 	// Normally this function is not passed explicitly to g_signal_new(),
 	// but used automatically by GLib when specifying a %NULL marshaller.
-	@(link_name="g_cclosure_marshal_generic")
+	@(link_name = "g_cclosure_marshal_generic")
 	cclosure_marshal_generic :: proc(closure: ^Closure, return_gvalue: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
 	// Disconnects a handler from @instance so it will not be called during
 	// any future or currently ongoing emissions of the signal it has been
@@ -2080,7 +2080,7 @@ foreign lib {
 	//
 	// There is also a macro version of this function so that the code
 	// will be inlined.
-	@(link_name="g_clear_signal_handler")
+	@(link_name = "g_clear_signal_handler")
 	clear_signal_handler :: proc(handler_id_ptr: ^c.ulong, instance: ^Object) ---
 	// This function is meant to be called from the `complete_type_info`
 	// function of a #GTypePlugin implementation, as in the following
@@ -2102,57 +2102,57 @@ foreign lib {
 	//   g_enum_complete_type_info (type, info, values);
 	// }
 	// ]|
-	@(link_name="g_enum_complete_type_info")
+	@(link_name = "g_enum_complete_type_info")
 	enum_complete_type_info :: proc(g_enum_type: c.size_t, info: ^TypeInfo, const_values: [^]EnumValue) ---
 	// Returns the #GEnumValue for a value.
 	// return transfer: none, nullable: true
-	@(link_name="g_enum_get_value")
+	@(link_name = "g_enum_get_value")
 	enum_get_value :: proc(enum_class: ^EnumClass, value: c.int) -> ^EnumValue ---
 	// Looks up a #GEnumValue by name.
 	// return transfer: none, nullable: true
-	@(link_name="g_enum_get_value_by_name")
+	@(link_name = "g_enum_get_value_by_name")
 	enum_get_value_by_name :: proc(enum_class: ^EnumClass, name: cstring) -> ^EnumValue ---
 	// Looks up a #GEnumValue by nickname.
 	// return transfer: none, nullable: true
-	@(link_name="g_enum_get_value_by_nick")
+	@(link_name = "g_enum_get_value_by_nick")
 	enum_get_value_by_nick :: proc(enum_class: ^EnumClass, nick: cstring) -> ^EnumValue ---
 	// Registers a new static enumeration type with the name @name.
 	//
 	// It is normally more convenient to let [glib-mkenums][glib-mkenums],
 	// generate a my_enum_get_type() function from a usual C enumeration
 	// definition  than to write one yourself using g_enum_register_static().
-	@(link_name="g_enum_register_static")
+	@(link_name = "g_enum_register_static")
 	enum_register_static :: proc(name: cstring, const_static_values: [^]EnumValue) -> c.size_t ---
 	// Pretty-prints @value in the form of the enum’s name.
 	//
 	// This is intended to be used for debugging purposes. The format of the output
 	// may change in the future.
 	// return transfer: full, nullable: false
-	@(link_name="g_enum_to_string")
+	@(link_name = "g_enum_to_string")
 	enum_to_string :: proc(g_enum_type: c.size_t, value: c.int) -> cstring ---
 	// This function is meant to be called from the complete_type_info()
 	// function of a #GTypePlugin implementation, see the example for
 	// g_enum_complete_type_info() above.
-	@(link_name="g_flags_complete_type_info")
+	@(link_name = "g_flags_complete_type_info")
 	flags_complete_type_info :: proc(g_flags_type: c.size_t, info: ^TypeInfo, const_values: [^]FlagsValue) ---
 	// Returns the first #GFlagsValue which is set in @value.
 	// return transfer: none, nullable: true
-	@(link_name="g_flags_get_first_value")
+	@(link_name = "g_flags_get_first_value")
 	flags_get_first_value :: proc(flags_class: ^FlagsClass, value: c.uint) -> ^FlagsValue ---
 	// Looks up a #GFlagsValue by name.
 	// return transfer: none, nullable: true
-	@(link_name="g_flags_get_value_by_name")
+	@(link_name = "g_flags_get_value_by_name")
 	flags_get_value_by_name :: proc(flags_class: ^FlagsClass, name: cstring) -> ^FlagsValue ---
 	// Looks up a #GFlagsValue by nickname.
 	// return transfer: none, nullable: true
-	@(link_name="g_flags_get_value_by_nick")
+	@(link_name = "g_flags_get_value_by_nick")
 	flags_get_value_by_nick :: proc(flags_class: ^FlagsClass, nick: cstring) -> ^FlagsValue ---
 	// Registers a new static flags type with the name @name.
 	//
 	// It is normally more convenient to let [glib-mkenums][glib-mkenums]
 	// generate a my_flags_get_type() function from a usual C enumeration
 	// definition than to write one yourself using g_flags_register_static().
-	@(link_name="g_flags_register_static")
+	@(link_name = "g_flags_register_static")
 	flags_register_static :: proc(name: cstring, const_static_values: [^]FlagsValue) -> c.size_t ---
 	// Pretty-prints @value in the form of the flag names separated by ` | ` and
 	// sorted. Any extra bits will be shown at the end as a hexadecimal number.
@@ -2160,9 +2160,9 @@ foreign lib {
 	// This is intended to be used for debugging purposes. The format of the output
 	// may change in the future.
 	// return transfer: full, nullable: false
-	@(link_name="g_flags_to_string")
+	@(link_name = "g_flags_to_string")
 	flags_to_string :: proc(flags_type: c.size_t, value: c.uint) -> cstring ---
-	@(link_name="g_gtype_get_type")
+	@(link_name = "g_gtype_get_type")
 	gtype_get_type :: proc() -> c.size_t ---
 	// Creates a new #GParamSpecBoolean instance specifying a %G_TYPE_BOOLEAN
 	// property. In many cases, it may be more appropriate to use an enum with
@@ -2172,84 +2172,84 @@ foreign lib {
 	//
 	// See g_param_spec_internal() for details on property names.
 	// return transfer: full, nullable: false
-	@(link_name="g_param_spec_boolean")
+	@(link_name = "g_param_spec_boolean")
 	param_spec_boolean :: proc(name: cstring, nick: cstring, blurb: cstring, default_value: b32, flags: ParamFlags) -> ^ParamSpec ---
 	// Creates a new #GParamSpecBoxed instance specifying a %G_TYPE_BOXED
 	// derived property.
 	//
 	// See g_param_spec_internal() for details on property names.
 	// return transfer: full, nullable: false
-	@(link_name="g_param_spec_boxed")
+	@(link_name = "g_param_spec_boxed")
 	param_spec_boxed :: proc(name: cstring, nick: cstring, blurb: cstring, boxed_type: c.size_t, flags: ParamFlags) -> ^ParamSpec ---
 	// Creates a new #GParamSpecChar instance specifying a %G_TYPE_CHAR property.
 	// return transfer: full, nullable: false
-	@(link_name="g_param_spec_char")
+	@(link_name = "g_param_spec_char")
 	param_spec_char :: proc(name: cstring, nick: cstring, blurb: cstring, minimum: i8, maximum: i8, default_value: i8, flags: ParamFlags) -> ^ParamSpec ---
 	// Creates a new #GParamSpecDouble instance specifying a %G_TYPE_DOUBLE
 	// property.
 	//
 	// See g_param_spec_internal() for details on property names.
 	// return transfer: full, nullable: false
-	@(link_name="g_param_spec_double")
+	@(link_name = "g_param_spec_double")
 	param_spec_double :: proc(name: cstring, nick: cstring, blurb: cstring, minimum: c.double, maximum: c.double, default_value: c.double, flags: ParamFlags) -> ^ParamSpec ---
 	// Creates a new #GParamSpecEnum instance specifying a %G_TYPE_ENUM
 	// property.
 	//
 	// See g_param_spec_internal() for details on property names.
 	// return transfer: full, nullable: false
-	@(link_name="g_param_spec_enum")
+	@(link_name = "g_param_spec_enum")
 	param_spec_enum :: proc(name: cstring, nick: cstring, blurb: cstring, enum_type: c.size_t, default_value: c.int, flags: ParamFlags) -> ^ParamSpec ---
 	// Creates a new #GParamSpecFlags instance specifying a %G_TYPE_FLAGS
 	// property.
 	//
 	// See g_param_spec_internal() for details on property names.
 	// return transfer: full, nullable: false
-	@(link_name="g_param_spec_flags")
+	@(link_name = "g_param_spec_flags")
 	param_spec_flags :: proc(name: cstring, nick: cstring, blurb: cstring, flags_type: c.size_t, default_value: c.uint, flags: ParamFlags) -> ^ParamSpec ---
 	// Creates a new #GParamSpecFloat instance specifying a %G_TYPE_FLOAT property.
 	//
 	// See g_param_spec_internal() for details on property names.
 	// return transfer: full, nullable: false
-	@(link_name="g_param_spec_float")
+	@(link_name = "g_param_spec_float")
 	param_spec_float :: proc(name: cstring, nick: cstring, blurb: cstring, minimum: c.float, maximum: c.float, default_value: c.float, flags: ParamFlags) -> ^ParamSpec ---
 	// Creates a new #GParamSpecGType instance specifying a
 	// %G_TYPE_GTYPE property.
 	//
 	// See g_param_spec_internal() for details on property names.
 	// return transfer: full, nullable: false
-	@(link_name="g_param_spec_gtype")
+	@(link_name = "g_param_spec_gtype")
 	param_spec_gtype :: proc(name: cstring, nick: cstring, blurb: cstring, is_a_type: c.size_t, flags: ParamFlags) -> ^ParamSpec ---
 	// Creates a new #GParamSpecInt instance specifying a %G_TYPE_INT property.
 	//
 	// See g_param_spec_internal() for details on property names.
 	// return transfer: full, nullable: false
-	@(link_name="g_param_spec_int")
+	@(link_name = "g_param_spec_int")
 	param_spec_int :: proc(name: cstring, nick: cstring, blurb: cstring, minimum: c.int, maximum: c.int, default_value: c.int, flags: ParamFlags) -> ^ParamSpec ---
 	// Creates a new #GParamSpecInt64 instance specifying a %G_TYPE_INT64 property.
 	//
 	// See g_param_spec_internal() for details on property names.
 	// return transfer: full, nullable: false
-	@(link_name="g_param_spec_int64")
+	@(link_name = "g_param_spec_int64")
 	param_spec_int64 :: proc(name: cstring, nick: cstring, blurb: cstring, minimum: i64, maximum: i64, default_value: i64, flags: ParamFlags) -> ^ParamSpec ---
 	// Creates a new #GParamSpecLong instance specifying a %G_TYPE_LONG property.
 	//
 	// See g_param_spec_internal() for details on property names.
 	// return transfer: full, nullable: false
-	@(link_name="g_param_spec_long")
+	@(link_name = "g_param_spec_long")
 	param_spec_long :: proc(name: cstring, nick: cstring, blurb: cstring, minimum: c.long, maximum: c.long, default_value: c.long, flags: ParamFlags) -> ^ParamSpec ---
 	// Creates a new #GParamSpecBoxed instance specifying a %G_TYPE_OBJECT
 	// derived property.
 	//
 	// See g_param_spec_internal() for details on property names.
 	// return transfer: full, nullable: false
-	@(link_name="g_param_spec_object")
+	@(link_name = "g_param_spec_object")
 	param_spec_object :: proc(name: cstring, nick: cstring, blurb: cstring, object_type: c.size_t, flags: ParamFlags) -> ^ParamSpec ---
 	// Creates a new #GParamSpecParam instance specifying a %G_TYPE_PARAM
 	// property.
 	//
 	// See g_param_spec_internal() for details on property names.
 	// return transfer: full, nullable: false
-	@(link_name="g_param_spec_param")
+	@(link_name = "g_param_spec_param")
 	param_spec_param :: proc(name: cstring, nick: cstring, blurb: cstring, param_type: c.size_t, flags: ParamFlags) -> ^ParamSpec ---
 	// Creates a new #GParamSpecPointer instance specifying a pointer property.
 	// Where possible, it is better to use g_param_spec_object() or
@@ -2257,37 +2257,37 @@ foreign lib {
 	//
 	// See g_param_spec_internal() for details on property names.
 	// return transfer: full, nullable: false
-	@(link_name="g_param_spec_pointer")
+	@(link_name = "g_param_spec_pointer")
 	param_spec_pointer :: proc(name: cstring, nick: cstring, blurb: cstring, flags: ParamFlags) -> ^ParamSpec ---
 	// Creates a new #GParamSpecString instance.
 	//
 	// See g_param_spec_internal() for details on property names.
 	// return transfer: full, nullable: false
-	@(link_name="g_param_spec_string")
+	@(link_name = "g_param_spec_string")
 	param_spec_string :: proc(name: cstring, nick: cstring, blurb: cstring, default_value: cstring, flags: ParamFlags) -> ^ParamSpec ---
 	// Creates a new #GParamSpecUChar instance specifying a %G_TYPE_UCHAR property.
 	// return transfer: full, nullable: false
-	@(link_name="g_param_spec_uchar")
+	@(link_name = "g_param_spec_uchar")
 	param_spec_uchar :: proc(name: cstring, nick: cstring, blurb: cstring, minimum: u8, maximum: u8, default_value: u8, flags: ParamFlags) -> ^ParamSpec ---
 	// Creates a new #GParamSpecUInt instance specifying a %G_TYPE_UINT property.
 	//
 	// See g_param_spec_internal() for details on property names.
 	// return transfer: full, nullable: false
-	@(link_name="g_param_spec_uint")
+	@(link_name = "g_param_spec_uint")
 	param_spec_uint :: proc(name: cstring, nick: cstring, blurb: cstring, minimum: c.uint, maximum: c.uint, default_value: c.uint, flags: ParamFlags) -> ^ParamSpec ---
 	// Creates a new #GParamSpecUInt64 instance specifying a %G_TYPE_UINT64
 	// property.
 	//
 	// See g_param_spec_internal() for details on property names.
 	// return transfer: full, nullable: false
-	@(link_name="g_param_spec_uint64")
+	@(link_name = "g_param_spec_uint64")
 	param_spec_uint64 :: proc(name: cstring, nick: cstring, blurb: cstring, minimum: u64, maximum: u64, default_value: u64, flags: ParamFlags) -> ^ParamSpec ---
 	// Creates a new #GParamSpecULong instance specifying a %G_TYPE_ULONG
 	// property.
 	//
 	// See g_param_spec_internal() for details on property names.
 	// return transfer: full, nullable: false
-	@(link_name="g_param_spec_ulong")
+	@(link_name = "g_param_spec_ulong")
 	param_spec_ulong :: proc(name: cstring, nick: cstring, blurb: cstring, minimum: c.ulong, maximum: c.ulong, default_value: c.ulong, flags: ParamFlags) -> ^ParamSpec ---
 	// Creates a new #GParamSpecUnichar instance specifying a %G_TYPE_UINT
 	// property. #GValue structures for this property can be accessed with
@@ -2295,7 +2295,7 @@ foreign lib {
 	//
 	// See g_param_spec_internal() for details on property names.
 	// return transfer: full, nullable: false
-	@(link_name="g_param_spec_unichar")
+	@(link_name = "g_param_spec_unichar")
 	param_spec_unichar :: proc(name: cstring, nick: cstring, blurb: cstring, default_value: rune, flags: ParamFlags) -> ^ParamSpec ---
 	// Creates a new #GParamSpecVariant instance specifying a #GVariant
 	// property.
@@ -2304,7 +2304,7 @@ foreign lib {
 	//
 	// See g_param_spec_internal() for details on property names.
 	// return transfer: full, nullable: false
-	@(link_name="g_param_spec_variant")
+	@(link_name = "g_param_spec_variant")
 	param_spec_variant :: proc(name: cstring, nick: cstring, blurb: cstring, type_: ^glib.VariantType, default_value: ^glib.Variant, flags: ParamFlags) -> ^ParamSpec ---
 	// Registers @name as the name of a new static type derived
 	// from %G_TYPE_PARAM.
@@ -2312,7 +2312,7 @@ foreign lib {
 	// The type system uses the information contained in the #GParamSpecTypeInfo
 	// structure pointed to by @info to manage the #GParamSpec type and its
 	// instances.
-	@(link_name="g_param_type_register_static")
+	@(link_name = "g_param_type_register_static")
 	param_type_register_static :: proc(name: cstring, pspec_info: ^ParamSpecTypeInfo) -> c.size_t ---
 	// Transforms @src_value into @dest_value if possible, and then
 	// validates @dest_value, in order for it to conform to @pspec.  If
@@ -2321,17 +2321,17 @@ foreign lib {
 	//
 	// See also g_value_type_transformable(), g_value_transform() and
 	// g_param_value_validate().
-	@(link_name="g_param_value_convert")
+	@(link_name = "g_param_value_convert")
 	param_value_convert :: proc(pspec: ^ParamSpec, src_value: ^Value, dest_value: ^Value, strict_validation: b32) -> b32 ---
 	// Checks whether @value contains the default value as specified in @pspec.
-	@(link_name="g_param_value_defaults")
+	@(link_name = "g_param_value_defaults")
 	param_value_defaults :: proc(pspec: ^ParamSpec, value: ^Value) -> b32 ---
 	// Return whether the contents of @value comply with the specifications
 	// set out by @pspec.
-	@(link_name="g_param_value_is_valid")
+	@(link_name = "g_param_value_is_valid")
 	param_value_is_valid :: proc(pspec: ^ParamSpec, value: ^Value) -> b32 ---
 	// Sets @value to its default value as specified in @pspec.
-	@(link_name="g_param_value_set_default")
+	@(link_name = "g_param_value_set_default")
 	param_value_set_default :: proc(pspec: ^ParamSpec, value: ^Value) ---
 	// Ensures that the contents of @value comply with the specifications
 	// set out by @pspec. For example, a #GParamSpecInt might require
@@ -2339,16 +2339,16 @@ foreign lib {
 	// greater than +42. If @value contains an integer outside of this range,
 	// it is modified accordingly, so the resulting value will fit into the
 	// range -42 .. +42.
-	@(link_name="g_param_value_validate")
+	@(link_name = "g_param_value_validate")
 	param_value_validate :: proc(pspec: ^ParamSpec, value: ^Value) -> b32 ---
 	// Compares @value1 with @value2 according to @pspec, and return -1, 0 or +1,
 	// if @value1 is found to be less than, equal to or greater than @value2,
 	// respectively.
-	@(link_name="g_param_values_cmp")
+	@(link_name = "g_param_values_cmp")
 	param_values_cmp :: proc(pspec: ^ParamSpec, value1: ^Value, value2: ^Value) -> c.int ---
 	// Creates a new %G_TYPE_POINTER derived type id for a new
 	// pointer type with name @name.
-	@(link_name="g_pointer_type_register_static")
+	@(link_name = "g_pointer_type_register_static")
 	pointer_type_register_static :: proc(name: cstring) -> c.size_t ---
 	// A predefined #GSignalAccumulator for signals intended to be used as a
 	// hook for application code to provide a particular value.  Usually
@@ -2360,7 +2360,7 @@ foreign lib {
 	// This accumulator will use the return value from the first signal
 	// handler that is run as the return value for the signal and not run
 	// any further handlers (ie: the first handler "wins").
-	@(link_name="g_signal_accumulator_first_wins")
+	@(link_name = "g_signal_accumulator_first_wins")
 	signal_accumulator_first_wins :: proc(ihint: ^SignalInvocationHint, return_accu: ^Value, handler_return: ^Value, dummy: rawptr) -> b32 ---
 	// A predefined #GSignalAccumulator for signals that return a
 	// boolean values. The behavior that this accumulator gives is
@@ -2369,18 +2369,18 @@ foreign lib {
 	// the emission to continue. The idea here is that a %TRUE return
 	// indicates that the callback handled the signal, and no further
 	// handling is needed.
-	@(link_name="g_signal_accumulator_true_handled")
+	@(link_name = "g_signal_accumulator_true_handled")
 	signal_accumulator_true_handled :: proc(ihint: ^SignalInvocationHint, return_accu: ^Value, handler_return: ^Value, dummy: rawptr) -> b32 ---
 	// Adds an emission hook for a signal, which will get called for any emission
 	// of that signal, independent of the instance. This is possible only
 	// for signals which don't have %G_SIGNAL_NO_HOOKS flag set.
-	@(link_name="g_signal_add_emission_hook")
+	@(link_name = "g_signal_add_emission_hook")
 	signal_add_emission_hook :: proc(signal_id: c.uint, detail: glib.Quark, hook_func: SignalEmissionHook, hook_data: rawptr, data_destroy: glib.DestroyNotify) -> c.ulong ---
 	// Calls the original class closure of a signal. This function should only
 	// be called from an overridden class closure; see
 	// g_signal_override_class_closure() and
 	// g_signal_override_class_handler().
-	@(link_name="g_signal_chain_from_overridden")
+	@(link_name = "g_signal_chain_from_overridden")
 	signal_chain_from_overridden :: proc(instance_and_params: [^]Value, return_value: ^Value) ---
 	// Connects a closure to a signal for a particular object.
 	//
@@ -2394,7 +2394,7 @@ foreign lib {
 	//
 	// Refer to the [signals documentation](signals.html) for more
 	// details.
-	@(link_name="g_signal_connect_closure")
+	@(link_name = "g_signal_connect_closure")
 	signal_connect_closure :: proc(instance: ^Object, detailed_signal: cstring, closure: ^Closure, after: b32) -> c.ulong ---
 	// Connects a closure to a signal for a particular object.
 	//
@@ -2408,18 +2408,18 @@ foreign lib {
 	//
 	// Refer to the [signals documentation](signals.html) for more
 	// details.
-	@(link_name="g_signal_connect_closure_by_id")
+	@(link_name = "g_signal_connect_closure_by_id")
 	signal_connect_closure_by_id :: proc(instance: ^Object, signal_id: c.uint, detail: glib.Quark, closure: ^Closure, after: b32) -> c.ulong ---
 	// Emits a signal. Signal emission is done synchronously.
 	// The method will only return control after all handlers are called or signal emission was stopped.
 	//
 	// Note that g_signal_emitv() doesn't change @return_value if no handlers are
 	// connected, in contrast to g_signal_emit() and g_signal_emit_valist().
-	@(link_name="g_signal_emitv")
+	@(link_name = "g_signal_emitv")
 	signal_emitv :: proc(instance_and_params: [^]Value, signal_id: c.uint, detail: glib.Quark, return_value: ^Value) ---
 	// Returns the invocation hint of the innermost signal emission of instance.
 	// return transfer: none, nullable: true
-	@(link_name="g_signal_get_invocation_hint")
+	@(link_name = "g_signal_get_invocation_hint")
 	signal_get_invocation_hint :: proc(instance: ^Object) -> ^SignalInvocationHint ---
 	// Blocks a handler of an instance so it will not be called during any
 	// signal emissions unless it is unblocked again. Thus "blocking" a
@@ -2429,7 +2429,7 @@ foreign lib {
 	//
 	// The @handler_id has to be a valid signal handler id, connected to a
 	// signal of @instance.
-	@(link_name="g_signal_handler_block")
+	@(link_name = "g_signal_handler_block")
 	signal_handler_block :: proc(instance: ^Object, handler_id: c.ulong) ---
 	// Disconnects a handler from an instance so it will not be called during
 	// any future or currently ongoing emissions of the signal it has been
@@ -2437,17 +2437,17 @@ foreign lib {
 	//
 	// The @handler_id has to be a valid signal handler id, connected to a
 	// signal of @instance.
-	@(link_name="g_signal_handler_disconnect")
+	@(link_name = "g_signal_handler_disconnect")
 	signal_handler_disconnect :: proc(instance: ^Object, handler_id: c.ulong) ---
 	// Finds the first signal handler that matches certain selection criteria.
 	// The criteria mask is passed as an OR-ed combination of #GSignalMatchType
 	// flags, and the criteria values are passed as arguments.
 	// The match @mask has to be non-0 for successful matches.
 	// If no handler was found, 0 is returned.
-	@(link_name="g_signal_handler_find")
+	@(link_name = "g_signal_handler_find")
 	signal_handler_find :: proc(instance: ^Object, mask: SignalMatchType, signal_id: c.uint, detail: glib.Quark, closure: ^Closure, func: rawptr, data: rawptr) -> c.ulong ---
 	// Returns whether @handler_id is the ID of a handler connected to @instance.
-	@(link_name="g_signal_handler_is_connected")
+	@(link_name = "g_signal_handler_is_connected")
 	signal_handler_is_connected :: proc(instance: ^Object, handler_id: c.ulong) -> b32 ---
 	// Undoes the effect of a previous g_signal_handler_block() call.  A
 	// blocked handler is skipped during signal emissions and will not be
@@ -2462,7 +2462,7 @@ foreign lib {
 	//
 	// The @handler_id has to be a valid id of a signal handler that is
 	// connected to a signal of @instance and is currently blocked.
-	@(link_name="g_signal_handler_unblock")
+	@(link_name = "g_signal_handler_unblock")
 	signal_handler_unblock :: proc(instance: ^Object, handler_id: c.ulong) ---
 	// Blocks all handlers on an instance that match a certain selection criteria.
 	//
@@ -2477,12 +2477,12 @@ foreign lib {
 	// otherwise.
 	//
 	// Support for %G_SIGNAL_MATCH_ID was added in GLib 2.78.
-	@(link_name="g_signal_handlers_block_matched")
+	@(link_name = "g_signal_handlers_block_matched")
 	signal_handlers_block_matched :: proc(instance: ^Object, mask: SignalMatchType, signal_id: c.uint, detail: glib.Quark, closure: ^Closure, func: rawptr, data: rawptr) -> c.uint ---
 	// Destroy all signal handlers of a type instance. This function is
 	// an implementation detail of the #GObject dispose implementation,
 	// and should not be used outside of the type system.
-	@(link_name="g_signal_handlers_destroy")
+	@(link_name = "g_signal_handlers_destroy")
 	signal_handlers_destroy :: proc(instance: ^Object) ---
 	// Disconnects all handlers on an instance that match a certain
 	// selection criteria.
@@ -2498,7 +2498,7 @@ foreign lib {
 	// disconnected handlers otherwise.
 	//
 	// Support for %G_SIGNAL_MATCH_ID was added in GLib 2.78.
-	@(link_name="g_signal_handlers_disconnect_matched")
+	@(link_name = "g_signal_handlers_disconnect_matched")
 	signal_handlers_disconnect_matched :: proc(instance: ^Object, mask: SignalMatchType, signal_id: c.uint, detail: glib.Quark, closure: ^Closure, func: rawptr, data: rawptr) -> c.uint ---
 	// Unblocks all handlers on an instance that match a certain selection
 	// criteria.
@@ -2515,7 +2515,7 @@ foreign lib {
 	// not currently blocked.
 	//
 	// Support for %G_SIGNAL_MATCH_ID was added in GLib 2.78.
-	@(link_name="g_signal_handlers_unblock_matched")
+	@(link_name = "g_signal_handlers_unblock_matched")
 	signal_handlers_unblock_matched :: proc(instance: ^Object, mask: SignalMatchType, signal_id: c.uint, detail: glib.Quark, closure: ^Closure, func: rawptr, data: rawptr) -> c.uint ---
 	// Returns whether there are any handlers connected to @instance for the
 	// given signal id and detail.
@@ -2533,20 +2533,20 @@ foreign lib {
 	// signal are difficult to compute. A class implementor may opt to not
 	// emit the signal if no one is attached anyway, thus saving the cost
 	// of building the arguments.
-	@(link_name="g_signal_has_handler_pending")
+	@(link_name = "g_signal_has_handler_pending")
 	signal_has_handler_pending :: proc(instance: ^Object, signal_id: c.uint, detail: glib.Quark, may_be_blocked: b32) -> b32 ---
 	// Validate a signal name. This can be useful for dynamically-generated signals
 	// which need to be validated at run-time before actually trying to create them.
 	//
 	// See [func@GObject.signal_new] for details of the rules for valid names.
 	// The rules for signal names are the same as those for property names.
-	@(link_name="g_signal_is_valid_name")
+	@(link_name = "g_signal_is_valid_name")
 	signal_is_valid_name :: proc(name: cstring) -> b32 ---
 	// Lists the signals by id that a certain instance or interface type
 	// created. Further information about the signals can be acquired through
 	// g_signal_query().
 	// return transfer: full, nullable: false
-	@(link_name="g_signal_list_ids")
+	@(link_name = "g_signal_list_ids")
 	signal_list_ids :: proc(itype: c.size_t, n_ids: ^c.uint) -> [^]c.uint ---
 	// Given the name of the signal and the type of object it connects to, gets
 	// the signal's identifying integer. Emitting the signal by number is
@@ -2559,13 +2559,13 @@ foreign lib {
 	// always installed during class initialization.
 	//
 	// See g_signal_new() for details on allowed signal names.
-	@(link_name="g_signal_lookup")
+	@(link_name = "g_signal_lookup")
 	signal_lookup :: proc(name: cstring, itype: c.size_t) -> c.uint ---
 	// Given the signal's identifier, finds its name.
 	//
 	// Two different signals may have the same name, if they have differing types.
 	// return transfer: none, nullable: true
-	@(link_name="g_signal_name")
+	@(link_name = "g_signal_name")
 	signal_name :: proc(signal_id: c.uint) -> cstring ---
 	// Overrides the class closure (i.e. the default handler) for the given signal
 	// for emissions on instances of @instance_type. @instance_type must be derived
@@ -2574,7 +2574,7 @@ foreign lib {
 	// See g_signal_chain_from_overridden() and
 	// g_signal_chain_from_overridden_handler() for how to chain up to the
 	// parent class closure from inside the overridden one.
-	@(link_name="g_signal_override_class_closure")
+	@(link_name = "g_signal_override_class_closure")
 	signal_override_class_closure :: proc(signal_id: c.uint, instance_type: c.size_t, class_closure: ^Closure) ---
 	// Overrides the class closure (i.e. the default handler) for the
 	// given signal for emissions on instances of @instance_type with
@@ -2584,11 +2584,11 @@ foreign lib {
 	// See g_signal_chain_from_overridden() and
 	// g_signal_chain_from_overridden_handler() for how to chain up to the
 	// parent class closure from inside the overridden one.
-	@(link_name="g_signal_override_class_handler")
+	@(link_name = "g_signal_override_class_handler")
 	signal_override_class_handler :: proc(signal_name: cstring, instance_type: c.size_t, class_handler: Callback) ---
 	// Internal function to parse a signal name into its @signal_id
 	// and @detail quark.
-	@(link_name="g_signal_parse_name")
+	@(link_name = "g_signal_parse_name")
 	signal_parse_name :: proc(detailed_signal: cstring, itype: c.size_t, signal_id_p: ^c.uint, detail_p: ^glib.Quark, force_detail_quark: b32) -> b32 ---
 	// Queries the signal system for in-depth information about a
 	// specific signal. This function will fill in a user-provided
@@ -2596,10 +2596,10 @@ foreign lib {
 	// signal id is passed in, the @signal_id member of the #GSignalQuery
 	// is 0. All members filled into the #GSignalQuery structure should
 	// be considered constant and have to be left untouched.
-	@(link_name="g_signal_query")
+	@(link_name = "g_signal_query")
 	signal_query :: proc(signal_id: c.uint, query: ^SignalQuery) ---
 	// Deletes an emission hook.
-	@(link_name="g_signal_remove_emission_hook")
+	@(link_name = "g_signal_remove_emission_hook")
 	signal_remove_emission_hook :: proc(signal_id: c.uint, hook_id: c.ulong) ---
 	// Stops a signal's current emission.
 	//
@@ -2608,25 +2608,25 @@ foreign lib {
 	// flag).
 	//
 	// Prints a warning if used on a signal which isn't being emitted.
-	@(link_name="g_signal_stop_emission")
+	@(link_name = "g_signal_stop_emission")
 	signal_stop_emission :: proc(instance: ^Object, signal_id: c.uint, detail: glib.Quark) ---
 	// Stops a signal's current emission.
 	//
 	// This is just like g_signal_stop_emission() except it will look up the
 	// signal id for you.
-	@(link_name="g_signal_stop_emission_by_name")
+	@(link_name = "g_signal_stop_emission_by_name")
 	signal_stop_emission_by_name :: proc(instance: ^Object, detailed_signal: cstring) ---
 	// Creates a new closure which invokes the function found at the offset
 	// @struct_offset in the class structure of the interface or classed type
 	// identified by @itype.
-	@(link_name="g_signal_type_cclosure_new")
+	@(link_name = "g_signal_type_cclosure_new")
 	signal_type_cclosure_new :: proc(itype: c.size_t, struct_offset: c.uint) -> ^Closure ---
 	// Set the callback for a source as a #GClosure.
 	//
 	// If the source is not one of the standard GLib types, the @closure_callback
 	// and @closure_marshal fields of the #GSourceFuncs structure must have been
 	// filled in with pointers to appropriate functions.
-	@(link_name="g_source_set_closure")
+	@(link_name = "g_source_set_closure")
 	source_set_closure :: proc(source: ^glib.Source, closure: ^Closure) ---
 	// Sets a dummy callback for @source. The callback will do nothing, and
 	// if the source expects a #gboolean return value, it will return %TRUE.
@@ -2638,14 +2638,14 @@ foreign lib {
 	// @closure_callback and @closure_marshal fields of the #GSourceFuncs
 	// structure must have been filled in with pointers to appropriate
 	// functions.
-	@(link_name="g_source_set_dummy_callback")
+	@(link_name = "g_source_set_dummy_callback")
 	source_set_dummy_callback :: proc(source: ^glib.Source) ---
 	// Return a newly allocated string, which describes the contents of a
 	// #GValue.  The main purpose of this function is to describe #GValue
 	// contents for debugging output, the way in which the contents are
 	// described may change between different GLib versions.
 	// return transfer: full, nullable: false
-	@(link_name="g_strdup_value_contents")
+	@(link_name = "g_strdup_value_contents")
 	strdup_value_contents :: proc(value: ^Value) -> cstring ---
 	// Registers a private class structure for a classed type;
 	// when the class is allocated, the private structures for
@@ -2657,42 +2657,42 @@ foreign lib {
 	// type's get_type() function after the type is registered.
 	// The private structure can be retrieved using the
 	// G_TYPE_CLASS_GET_PRIVATE() macro.
-	@(link_name="g_type_add_class_private")
+	@(link_name = "g_type_add_class_private")
 	type_add_class_private :: proc(class_type: c.size_t, private_size: c.size_t) ---
-	@(link_name="g_type_add_instance_private")
+	@(link_name = "g_type_add_instance_private")
 	type_add_instance_private :: proc(class_type: c.size_t, private_size: c.size_t) -> c.int ---
 	// Adds @interface_type to the dynamic @instance_type. The information
 	// contained in the #GTypePlugin structure pointed to by @plugin
 	// is used to manage the relationship.
-	@(link_name="g_type_add_interface_dynamic")
+	@(link_name = "g_type_add_interface_dynamic")
 	type_add_interface_dynamic :: proc(instance_type: c.size_t, interface_type: c.size_t, plugin: ^TypePlugin) ---
 	// Adds @interface_type to the static @instance_type.
 	// The information contained in the #GInterfaceInfo structure
 	// pointed to by @info is used to manage the relationship.
-	@(link_name="g_type_add_interface_static")
+	@(link_name = "g_type_add_interface_static")
 	type_add_interface_static :: proc(instance_type: c.size_t, interface_type: c.size_t, info: ^InterfaceInfo) ---
-	@(link_name="g_type_check_class_is_a")
+	@(link_name = "g_type_check_class_is_a")
 	type_check_class_is_a :: proc(g_class: ^TypeClass, is_a_type: c.size_t) -> b32 ---
 	// Private helper function to aid implementation of the
 	// G_TYPE_CHECK_INSTANCE() macro.
-	@(link_name="g_type_check_instance")
+	@(link_name = "g_type_check_instance")
 	type_check_instance :: proc(instance: ^TypeInstance) -> b32 ---
-	@(link_name="g_type_check_instance_is_a")
+	@(link_name = "g_type_check_instance_is_a")
 	type_check_instance_is_a :: proc(instance: ^TypeInstance, iface_type: c.size_t) -> b32 ---
-	@(link_name="g_type_check_instance_is_fundamentally_a")
+	@(link_name = "g_type_check_instance_is_fundamentally_a")
 	type_check_instance_is_fundamentally_a :: proc(instance: ^TypeInstance, fundamental_type: c.size_t) -> b32 ---
-	@(link_name="g_type_check_is_value_type")
+	@(link_name = "g_type_check_is_value_type")
 	type_check_is_value_type :: proc(type_: c.size_t) -> b32 ---
-	@(link_name="g_type_check_value")
+	@(link_name = "g_type_check_value")
 	type_check_value :: proc(value: ^Value) -> b32 ---
-	@(link_name="g_type_check_value_holds")
+	@(link_name = "g_type_check_value_holds")
 	type_check_value_holds :: proc(value: ^Value, type_: c.size_t) -> b32 ---
 	// Return a newly allocated and 0-terminated array of type IDs, listing
 	// the child types of @type.
 	// return transfer: full, nullable: false
-	@(link_name="g_type_children")
+	@(link_name = "g_type_children")
 	type_children :: proc(type_: c.size_t, n_children: ^c.uint) -> [^]c.size_t ---
-	@(link_name="g_type_class_adjust_private_offset")
+	@(link_name = "g_type_class_adjust_private_offset")
 	type_class_adjust_private_offset :: proc(g_class: rawptr, private_size_or_offset: ^c.int) ---
 	// Retrieves the type class of the given @type.
 	//
@@ -2700,7 +2700,7 @@ foreign lib {
 	// already.
 	//
 	// If you don't want to create the class, use g_type_class_peek() instead.
-	@(link_name="g_type_class_get")
+	@(link_name = "g_type_class_get")
 	type_class_get :: proc(type_: c.size_t) -> ^TypeClass ---
 	// Retrieves the class for a give type.
 	//
@@ -2711,18 +2711,18 @@ foreign lib {
 	// of the type passed in does not currently exist (hasn't been
 	// referenced before).
 	// return transfer: none, nullable: true
-	@(link_name="g_type_class_peek")
+	@(link_name = "g_type_class_peek")
 	type_class_peek :: proc(type_: c.size_t) -> ^TypeClass ---
 	// A more efficient version of g_type_class_peek() which works only for
 	// static types.
 	// return transfer: none, nullable: true
-	@(link_name="g_type_class_peek_static")
+	@(link_name = "g_type_class_peek_static")
 	type_class_peek_static :: proc(type_: c.size_t) -> ^TypeClass ---
 	// Increments the reference count of the class structure belonging to
 	// @type.
 	//
 	// This function will demand-create the class if it doesn't exist already.
-	@(link_name="g_type_class_ref")
+	@(link_name = "g_type_class_ref")
 	type_class_ref :: proc(type_: c.size_t) -> ^TypeClass ---
 	// Returns the default interface vtable for the given @g_type.
 	//
@@ -2737,11 +2737,11 @@ foreign lib {
 	// Calling g_type_default_interface_get() is useful when you
 	// want to make sure that signals and properties for an interface
 	// have been installed.
-	@(link_name="g_type_default_interface_get")
+	@(link_name = "g_type_default_interface_get")
 	type_default_interface_get :: proc(g_type: c.size_t) -> ^TypeInterface ---
 	// If the interface type @g_type is currently in use, returns its
 	// default interface vtable.
-	@(link_name="g_type_default_interface_peek")
+	@(link_name = "g_type_default_interface_peek")
 	type_default_interface_peek :: proc(g_type: c.size_t) -> ^TypeInterface ---
 	// Increments the reference count for the interface type @g_type,
 	// and returns the default interface vtable for the type.
@@ -2753,7 +2753,7 @@ foreign lib {
 	// Calling g_type_default_interface_ref() is useful when you
 	// want to make sure that signals and properties for an interface
 	// have been installed.
-	@(link_name="g_type_default_interface_ref")
+	@(link_name = "g_type_default_interface_ref")
 	type_default_interface_ref :: proc(g_type: c.size_t) -> ^TypeInterface ---
 	// Decrements the reference count for the type corresponding to the
 	// interface default vtable @g_iface.
@@ -2761,11 +2761,11 @@ foreign lib {
 	// If the type is dynamic, then when no one is using the interface and all
 	// references have been released, the finalize function for the interface's
 	// default vtable (the @class_finalize member of #GTypeInfo) will be called.
-	@(link_name="g_type_default_interface_unref")
+	@(link_name = "g_type_default_interface_unref")
 	type_default_interface_unref :: proc(g_iface: ^TypeInterface) ---
 	// Returns the length of the ancestry of the passed in type. This
 	// includes the type itself, so that e.g. a fundamental type has depth 1.
-	@(link_name="g_type_depth")
+	@(link_name = "g_type_depth")
 	type_depth :: proc(type_: c.size_t) -> c.uint ---
 	// Ensures that the indicated @type has been registered with the
 	// type system, and its _class_init() method has been run.
@@ -2779,39 +2779,39 @@ foreign lib {
 	// you write a bare call to a _get_type() macro, it may get optimized
 	// out by the compiler. Using g_type_ensure() guarantees that the
 	// type's _get_type() method is called.
-	@(link_name="g_type_ensure")
+	@(link_name = "g_type_ensure")
 	type_ensure :: proc(type_: c.size_t) ---
 	// Frees an instance of a type, returning it to the instance pool for
 	// the type, if there is one.
 	//
 	// Like g_type_create_instance(), this function is reserved for
 	// implementors of fundamental types.
-	@(link_name="g_type_free_instance")
+	@(link_name = "g_type_free_instance")
 	type_free_instance :: proc(instance: ^TypeInstance) ---
 	// Look up the type ID from a given type name, returning 0 if no type
 	// has been registered under this name (this is the preferred method
 	// to find out by name whether a specific type has been registered
 	// yet).
-	@(link_name="g_type_from_name")
+	@(link_name = "g_type_from_name")
 	type_from_name :: proc(name: cstring) -> c.size_t ---
 	// Internal function, used to extract the fundamental type ID portion.
 	// Use G_TYPE_FUNDAMENTAL() instead.
-	@(link_name="g_type_fundamental")
+	@(link_name = "g_type_fundamental")
 	type_fundamental :: proc(type_id: c.size_t) -> c.size_t ---
 	// Returns the next free fundamental type id which can be used to
 	// register a new fundamental type with g_type_register_fundamental().
 	// The returned type ID represents the highest currently registered
 	// fundamental type identifier.
-	@(link_name="g_type_fundamental_next")
+	@(link_name = "g_type_fundamental_next")
 	type_fundamental_next :: proc() -> c.size_t ---
 	// Returns the number of instances allocated of the particular type;
 	// this is only available if GLib is built with debugging support and
 	// the `instance-count` debug flag is set (by setting the `GOBJECT_DEBUG`
 	// variable to include `instance-count`).
-	@(link_name="g_type_get_instance_count")
+	@(link_name = "g_type_get_instance_count")
 	type_get_instance_count :: proc(type_: c.size_t) -> c.int ---
 	// Returns the #GTypePlugin structure for @type.
-	@(link_name="g_type_get_plugin")
+	@(link_name = "g_type_get_plugin")
 	type_get_plugin :: proc(type_: c.size_t) -> ^TypePlugin ---
 	// Obtains data which has previously been attached to @type
 	// with g_type_set_qdata().
@@ -2820,19 +2820,19 @@ foreign lib {
 	// attached to one type with g_type_set_qdata() cannot
 	// be retrieved from a subtype using g_type_get_qdata().
 	// return transfer: none, nullable: true
-	@(link_name="g_type_get_qdata")
+	@(link_name = "g_type_get_qdata")
 	type_get_qdata :: proc(type_: c.size_t, quark: glib.Quark) -> rawptr ---
 	// Returns an opaque serial number that represents the state of the set
 	// of registered types. Any time a type is registered this serial changes,
 	// which means you can cache information based on type lookups (such as
 	// g_type_from_name()) and know if the cache is still valid at a later
 	// time by comparing the current serial with the one at the type lookup.
-	@(link_name="g_type_get_type_registration_serial")
+	@(link_name = "g_type_get_type_registration_serial")
 	type_get_type_registration_serial :: proc() -> c.uint ---
 	// This function used to initialise the type system.  Since GLib 2.36,
 	// the type system is initialised automatically and this function does
 	// nothing.
-	@(link_name="g_type_init")
+	@(link_name = "g_type_init")
 	type_init :: proc() ---
 	// This function used to initialise the type system with debugging
 	// flags.  Since GLib 2.36, the type system is initialised automatically
@@ -2840,20 +2840,20 @@ foreign lib {
 	//
 	// If you need to enable debugging features, use the `GOBJECT_DEBUG`
 	// environment variable.
-	@(link_name="g_type_init_with_debug_flags")
+	@(link_name = "g_type_init_with_debug_flags")
 	type_init_with_debug_flags :: proc(debug_flags: TypeDebugFlags) ---
 	// Adds @prerequisite_type to the list of prerequisites of @interface_type.
 	// This means that any type implementing @interface_type must also implement
 	// @prerequisite_type. Prerequisites can be thought of as an alternative to
 	// interface derivation (which GType doesn't support). An interface can have
 	// at most one instantiatable prerequisite type.
-	@(link_name="g_type_interface_add_prerequisite")
+	@(link_name = "g_type_interface_add_prerequisite")
 	type_interface_add_prerequisite :: proc(interface_type: c.size_t, prerequisite_type: c.size_t) ---
 	// Returns the #GTypePlugin structure for the dynamic interface
 	// @interface_type which has been added to @instance_type, or %NULL
 	// if @interface_type has not been added to @instance_type or does
 	// not have a #GTypePlugin structure. See g_type_add_interface_dynamic().
-	@(link_name="g_type_interface_get_plugin")
+	@(link_name = "g_type_interface_get_plugin")
 	type_interface_get_plugin :: proc(instance_type: c.size_t, interface_type: c.size_t) -> ^TypePlugin ---
 	// Returns the most specific instantiatable prerequisite of an
 	// interface type. If the interface type has no instantiatable
@@ -2861,26 +2861,26 @@ foreign lib {
 	//
 	// See g_type_interface_add_prerequisite() for more information
 	// about prerequisites.
-	@(link_name="g_type_interface_instantiatable_prerequisite")
+	@(link_name = "g_type_interface_instantiatable_prerequisite")
 	type_interface_instantiatable_prerequisite :: proc(interface_type: c.size_t) -> c.size_t ---
 	// Returns the #GTypeInterface structure of an interface to which the
 	// passed in class conforms.
 	// return transfer: none, nullable: true
-	@(link_name="g_type_interface_peek")
+	@(link_name = "g_type_interface_peek")
 	type_interface_peek :: proc(instance_class: ^TypeClass, iface_type: c.size_t) -> ^TypeInterface ---
 	// Returns the prerequisites of an interfaces type.
 	// return transfer: full, nullable: false
-	@(link_name="g_type_interface_prerequisites")
+	@(link_name = "g_type_interface_prerequisites")
 	type_interface_prerequisites :: proc(interface_type: c.size_t, n_prerequisites: ^c.uint) -> [^]c.size_t ---
 	// Return a newly allocated and 0-terminated array of type IDs, listing
 	// the interface types that @type conforms to.
 	// return transfer: full, nullable: false
-	@(link_name="g_type_interfaces")
+	@(link_name = "g_type_interfaces")
 	type_interfaces :: proc(type_: c.size_t, n_interfaces: ^c.uint) -> [^]c.size_t ---
 	// If @is_a_type is a derivable type, check whether @type is a
 	// descendant of @is_a_type. If @is_a_type is an interface, check
 	// whether @type conforms to it.
-	@(link_name="g_type_is_a")
+	@(link_name = "g_type_is_a")
 	type_is_a :: proc(type_: c.size_t, is_a_type: c.size_t) -> b32 ---
 	// Get the unique name that is assigned to a type ID.
 	//
@@ -2889,11 +2889,11 @@ foreign lib {
 	// may be any other validly registered type ID, but randomized type IDs
 	// should not be passed in and will most likely lead to a crash.
 	// return transfer: none, nullable: true
-	@(link_name="g_type_name")
+	@(link_name = "g_type_name")
 	type_name :: proc(type_: c.size_t) -> cstring ---
-	@(link_name="g_type_name_from_class")
+	@(link_name = "g_type_name_from_class")
 	type_name_from_class :: proc(g_class: ^TypeClass) -> cstring ---
-	@(link_name="g_type_name_from_instance")
+	@(link_name = "g_type_name_from_instance")
 	type_name_from_instance :: proc(instance: ^TypeInstance) -> cstring ---
 	// Given a @leaf_type and a @root_type which is contained in its
 	// ancestry, return the type that @root_type is the immediate parent
@@ -2902,14 +2902,14 @@ foreign lib {
 	// @leaf_type.  Given a root type and a leaf type, this function can
 	// be used to determine the types and order in which the leaf type is
 	// descended from the root type.
-	@(link_name="g_type_next_base")
+	@(link_name = "g_type_next_base")
 	type_next_base :: proc(leaf_type: c.size_t, root_type: c.size_t) -> c.size_t ---
 	// Return the direct parent type of the passed in type. If the passed
 	// in type has no parent, i.e. is a fundamental type, 0 is returned.
-	@(link_name="g_type_parent")
+	@(link_name = "g_type_parent")
 	type_parent :: proc(type_: c.size_t) -> c.size_t ---
 	// Get the corresponding quark of the type IDs name.
-	@(link_name="g_type_qname")
+	@(link_name = "g_type_qname")
 	type_qname :: proc(type_: c.size_t) -> glib.Quark ---
 	// Queries the type system for information about a specific type.
 	//
@@ -2921,14 +2921,14 @@ foreign lib {
 	//
 	// Since GLib 2.78, this function allows queries on dynamic types. Previously
 	// it only supported static types.
-	@(link_name="g_type_query")
+	@(link_name = "g_type_query")
 	type_query :: proc(type_: c.size_t, query: ^TypeQuery) ---
 	// Registers @type_name as the name of a new dynamic type derived from
 	// @parent_type.  The type system uses the information contained in the
 	// #GTypePlugin structure pointed to by @plugin to manage the type and its
 	// instances (if not abstract).  The value of @flags determines the nature
 	// (e.g. abstract or not) of the type.
-	@(link_name="g_type_register_dynamic")
+	@(link_name = "g_type_register_dynamic")
 	type_register_dynamic :: proc(parent_type: c.size_t, type_name: cstring, plugin: ^TypePlugin, flags: TypeFlags) -> c.size_t ---
 	// Registers @type_id as the predefined identifier and @type_name as the
 	// name of a fundamental type. If @type_id is already registered, or a
@@ -2937,23 +2937,23 @@ foreign lib {
 	// pointed to by @info and the #GTypeFundamentalInfo structure pointed to by
 	// @finfo to manage the type and its instances. The value of @flags determines
 	// additional characteristics of the fundamental type.
-	@(link_name="g_type_register_fundamental")
+	@(link_name = "g_type_register_fundamental")
 	type_register_fundamental :: proc(type_id: c.size_t, type_name: cstring, info: ^TypeInfo, finfo: ^TypeFundamentalInfo, flags: TypeFlags) -> c.size_t ---
 	// Registers @type_name as the name of a new static type derived from
 	// @parent_type. The type system uses the information contained in the
 	// #GTypeInfo structure pointed to by @info to manage the type and its
 	// instances (if not abstract). The value of @flags determines the nature
 	// (e.g. abstract or not) of the type.
-	@(link_name="g_type_register_static")
+	@(link_name = "g_type_register_static")
 	type_register_static :: proc(parent_type: c.size_t, type_name: cstring, info: ^TypeInfo, flags: TypeFlags) -> c.size_t ---
 	// Attaches arbitrary data to a type.
-	@(link_name="g_type_set_qdata")
+	@(link_name = "g_type_set_qdata")
 	type_set_qdata :: proc(type_: c.size_t, quark: glib.Quark, data: rawptr) ---
-	@(link_name="g_type_test_flags")
+	@(link_name = "g_type_test_flags")
 	type_test_flags :: proc(type_: c.size_t, flags: c.uint) -> b32 ---
 	// Checks whether a [method@GObject.Value.copy] is able to copy values of type
 	// @src_type into values of type @dest_type.
-	@(link_name="g_value_type_compatible")
+	@(link_name = "g_value_type_compatible")
 	value_type_compatible :: proc(src_type: c.size_t, dest_type: c.size_t) -> b32 ---
 	// Checks whether [method@GObject.Value.transform] is able to transform values
 	// of type @src_type into values of type @dest_type.
@@ -2961,74 +2961,74 @@ foreign lib {
 	// Note that for the types to be transformable, they must be compatible or a
 	// transformation function must be registered using
 	// [func@GObject.Value.register_transform_func].
-	@(link_name="g_value_type_transformable")
+	@(link_name = "g_value_type_transformable")
 	value_type_transformable :: proc(src_type: c.size_t, dest_type: c.size_t) -> b32 ---
-	@(link_name="g_variant_get_gtype")
+	@(link_name = "g_variant_get_gtype")
 	variant_get_gtype :: proc() -> c.size_t ---
-	@(link_name="g_binding_flags_get_type")
+	@(link_name = "g_binding_flags_get_type")
 	binding_flags_get_type :: proc() -> c.size_t ---
-	@(link_name="g_io_condition_get_type")
+	@(link_name = "g_io_condition_get_type")
 	io_condition_get_type :: proc() -> c.size_t ---
 	// A #GClosureMarshal function for use with signals with handlers that
 	// take two boxed pointers as arguments and return a boolean.  If you
 	// have such a signal, you will probably also need to use an
 	// accumulator, such as g_signal_accumulator_true_handled().
-	@(link_name="g_cclosure_marshal_BOOLEAN__BOXED_BOXED")
+	@(link_name = "g_cclosure_marshal_BOOLEAN__BOXED_BOXED")
 	g_cclosure_marshal_BOOLEAN__BOXED_BOXED :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
 	// A #GClosureMarshal function for use with signals with handlers that
 	// take a flags type as an argument and return a boolean.  If you have
 	// such a signal, you will probably also need to use an accumulator,
 	// such as g_signal_accumulator_true_handled().
-	@(link_name="g_cclosure_marshal_BOOLEAN__FLAGS")
+	@(link_name = "g_cclosure_marshal_BOOLEAN__FLAGS")
 	g_cclosure_marshal_BOOLEAN__FLAGS :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
 	// A #GClosureMarshal function for use with signals with handlers that
 	// take a #GObject and a pointer and produce a string.  It is highly
 	// unlikely that your signal handler fits this description.
-	@(link_name="g_cclosure_marshal_STRING__OBJECT_POINTER")
+	@(link_name = "g_cclosure_marshal_STRING__OBJECT_POINTER")
 	g_cclosure_marshal_STRING__OBJECT_POINTER :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
 	// A #GClosureMarshal function for use with signals with a single
 	// boolean argument.
-	@(link_name="g_cclosure_marshal_VOID__BOOLEAN")
+	@(link_name = "g_cclosure_marshal_VOID__BOOLEAN")
 	g_cclosure_marshal_VOID__BOOLEAN :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
 	// A #GClosureMarshal function for use with signals with a single
 	// argument which is any boxed pointer type.
-	@(link_name="g_cclosure_marshal_VOID__BOXED")
+	@(link_name = "g_cclosure_marshal_VOID__BOXED")
 	g_cclosure_marshal_VOID__BOXED :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
 	// A #GClosureMarshal function for use with signals with a single
 	// character argument.
-	@(link_name="g_cclosure_marshal_VOID__CHAR")
+	@(link_name = "g_cclosure_marshal_VOID__CHAR")
 	g_cclosure_marshal_VOID__CHAR :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
 	// A #GClosureMarshal function for use with signals with one
 	// double-precision floating point argument.
-	@(link_name="g_cclosure_marshal_VOID__DOUBLE")
+	@(link_name = "g_cclosure_marshal_VOID__DOUBLE")
 	g_cclosure_marshal_VOID__DOUBLE :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
 	// A #GClosureMarshal function for use with signals with a single
 	// argument with an enumerated type.
-	@(link_name="g_cclosure_marshal_VOID__ENUM")
+	@(link_name = "g_cclosure_marshal_VOID__ENUM")
 	g_cclosure_marshal_VOID__ENUM :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
 	// A #GClosureMarshal function for use with signals with a single
 	// argument with a flags types.
-	@(link_name="g_cclosure_marshal_VOID__FLAGS")
+	@(link_name = "g_cclosure_marshal_VOID__FLAGS")
 	g_cclosure_marshal_VOID__FLAGS :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
 	// A #GClosureMarshal function for use with signals with one
 	// single-precision floating point argument.
-	@(link_name="g_cclosure_marshal_VOID__FLOAT")
+	@(link_name = "g_cclosure_marshal_VOID__FLOAT")
 	g_cclosure_marshal_VOID__FLOAT :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
 	// A #GClosureMarshal function for use with signals with a single
 	// integer argument.
-	@(link_name="g_cclosure_marshal_VOID__INT")
+	@(link_name = "g_cclosure_marshal_VOID__INT")
 	g_cclosure_marshal_VOID__INT :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
 	// A #GClosureMarshal function for use with signals with with a single
 	// long integer argument.
-	@(link_name="g_cclosure_marshal_VOID__LONG")
+	@(link_name = "g_cclosure_marshal_VOID__LONG")
 	g_cclosure_marshal_VOID__LONG :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
 	// A #GClosureMarshal function for use with signals with a single
 	// #GObject argument.
-	@(link_name="g_cclosure_marshal_VOID__OBJECT")
+	@(link_name = "g_cclosure_marshal_VOID__OBJECT")
 	g_cclosure_marshal_VOID__OBJECT :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
 	// A #GClosureMarshal function for use with signals with a single
 	// argument of type #GParamSpec.
-	@(link_name="g_cclosure_marshal_VOID__PARAM")
+	@(link_name = "g_cclosure_marshal_VOID__PARAM")
 	g_cclosure_marshal_VOID__PARAM :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
 	// A #GClosureMarshal function for use with signals with a single raw
 	// pointer argument type.
@@ -3036,49 +3036,49 @@ foreign lib {
 	// If it is possible, it is better to use one of the more specific
 	// functions such as g_cclosure_marshal_VOID__OBJECT() or
 	// g_cclosure_marshal_VOID__OBJECT().
-	@(link_name="g_cclosure_marshal_VOID__POINTER")
+	@(link_name = "g_cclosure_marshal_VOID__POINTER")
 	g_cclosure_marshal_VOID__POINTER :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
 	// A #GClosureMarshal function for use with signals with a single string
 	// argument.
-	@(link_name="g_cclosure_marshal_VOID__STRING")
+	@(link_name = "g_cclosure_marshal_VOID__STRING")
 	g_cclosure_marshal_VOID__STRING :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
 	// A #GClosureMarshal function for use with signals with a single
 	// unsigned character argument.
-	@(link_name="g_cclosure_marshal_VOID__UCHAR")
+	@(link_name = "g_cclosure_marshal_VOID__UCHAR")
 	g_cclosure_marshal_VOID__UCHAR :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
 	// A #GClosureMarshal function for use with signals with with a single
 	// unsigned integer argument.
-	@(link_name="g_cclosure_marshal_VOID__UINT")
+	@(link_name = "g_cclosure_marshal_VOID__UINT")
 	g_cclosure_marshal_VOID__UINT :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
 	// A #GClosureMarshal function for use with signals with an unsigned int
 	// and a pointer as arguments.
-	@(link_name="g_cclosure_marshal_VOID__UINT_POINTER")
+	@(link_name = "g_cclosure_marshal_VOID__UINT_POINTER")
 	g_cclosure_marshal_VOID__UINT_POINTER :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
 	// A #GClosureMarshal function for use with signals with a single
 	// unsigned long integer argument.
-	@(link_name="g_cclosure_marshal_VOID__ULONG")
+	@(link_name = "g_cclosure_marshal_VOID__ULONG")
 	g_cclosure_marshal_VOID__ULONG :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
 	// A #GClosureMarshal function for use with signals with a single
 	// #GVariant argument.
-	@(link_name="g_cclosure_marshal_VOID__VARIANT")
+	@(link_name = "g_cclosure_marshal_VOID__VARIANT")
 	g_cclosure_marshal_VOID__VARIANT :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
 	// A #GClosureMarshal function for use with signals with no arguments.
-	@(link_name="g_cclosure_marshal_VOID__VOID")
+	@(link_name = "g_cclosure_marshal_VOID__VOID")
 	g_cclosure_marshal_VOID__VOID :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
 	// A generic marshaller function implemented via
 	// [libffi](http://sourceware.org/libffi/).
 	//
 	// Normally this function is not passed explicitly to g_signal_new(),
 	// but used automatically by GLib when specifying a %NULL marshaller.
-	@(link_name="g_cclosure_marshal_generic")
+	@(link_name = "g_cclosure_marshal_generic")
 	g_cclosure_marshal_generic :: proc(closure: ^Closure, return_gvalue: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
-	@(link_name="g_closure_get_type")
+	@(link_name = "g_closure_get_type")
 	closure_get_type :: proc() -> c.size_t ---
 	// A variant of g_closure_new_simple() which stores @object in the
 	// @data field of the closure and calls g_object_watch_closure() on
 	// @object and the created closure. This function is mainly useful
 	// when implementing new types of closures.
-	@(link_name="g_closure_new_object")
+	@(link_name = "g_closure_new_object")
 	closure_new_object :: proc(sizeof_closure: c.uint, object: ^Object) -> ^Closure ---
 	// Allocates a struct of the given size and initializes the initial
 	// part as a #GClosure.
@@ -3117,7 +3117,7 @@ foreign lib {
 	//   return my_closure;
 	// }
 	// ]|
-	@(link_name="g_closure_new_simple")
+	@(link_name = "g_closure_new_simple")
 	closure_new_simple :: proc(sizeof_closure: c.uint, data: rawptr) -> ^Closure ---
 	// Sets a flag on the closure to indicate that its calling
 	// environment has become invalid, and thus causes any future
@@ -3134,15 +3134,15 @@ foreign lib {
 	// Note that g_closure_invalidate() will also be called when the
 	// reference count of a closure drops to zero (unless it has already
 	// been invalidated before).
-	@(link_name="g_closure_invalidate")
+	@(link_name = "g_closure_invalidate")
 	closure_invalidate :: proc(closure: ^Closure) ---
 	// Invokes the closure, i.e. executes the callback represented by the @closure.
-	@(link_name="g_closure_invoke")
+	@(link_name = "g_closure_invoke")
 	closure_invoke :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: [^]Value, invocation_hint: rawptr) ---
 	// Increments the reference count on a closure to force it staying
 	// alive while the caller holds a pointer to it.
 	// return transfer: full, nullable: false
-	@(link_name="g_closure_ref")
+	@(link_name = "g_closure_ref")
 	closure_ref :: proc(closure: ^Closure) -> ^Closure ---
 	// Takes over the initial ownership of a closure.
 	//
@@ -3191,17 +3191,17 @@ foreign lib {
 	// Because g_closure_sink() may decrement the reference count of a closure
 	// (if it hasn't been called on @closure yet) just like g_closure_unref(),
 	// g_closure_ref() should be called prior to this function.
-	@(link_name="g_closure_sink")
+	@(link_name = "g_closure_sink")
 	closure_sink :: proc(closure: ^Closure) ---
 	// Decrements the reference count of a closure after it was previously
 	// incremented by the same caller.
 	//
 	// If no other callers are using the closure, then the closure will be
 	// destroyed and freed.
-	@(link_name="g_closure_unref")
+	@(link_name = "g_closure_unref")
 	closure_unref :: proc(closure: ^Closure) ---
 	// Looks up the #GParamSpec for a property of a class.
-	@(link_name="g_object_class_find_property")
+	@(link_name = "g_object_class_find_property")
 	object_class_find_property :: proc(oclass: ^ObjectClass, property_name: cstring) -> ^ParamSpec ---
 	// Installs new properties from an array of #GParamSpecs.
 	//
@@ -3266,7 +3266,7 @@ foreign lib {
 	//     }
 	//  }
 	// ]|
-	@(link_name="g_object_class_install_properties")
+	@(link_name = "g_object_class_install_properties")
 	object_class_install_properties :: proc(oclass: ^ObjectClass, n_pspecs: c.uint, pspecs: [^]^ParamSpec) ---
 	// Installs a new property.
 	//
@@ -3278,11 +3278,11 @@ foreign lib {
 	// Note that it is possible to redefine a property in a derived class,
 	// by installing a property with the same name. This can be useful at times,
 	// e.g. to change the range of allowed values or the default value.
-	@(link_name="g_object_class_install_property")
+	@(link_name = "g_object_class_install_property")
 	object_class_install_property :: proc(oclass: ^ObjectClass, property_id: c.uint, pspec: ^ParamSpec) ---
 	// Get an array of #GParamSpec* for all properties of a class.
 	// return transfer: container, nullable: false
-	@(link_name="g_object_class_list_properties")
+	@(link_name = "g_object_class_list_properties")
 	object_class_list_properties :: proc(oclass: ^ObjectClass, n_properties: ^c.uint) -> [^]^ParamSpec ---
 	// Registers @property_id as referring to a property with the name
 	// @name in a parent class or in an interface implemented by @oclass.
@@ -3300,30 +3300,30 @@ foreign lib {
 	// correct.  For virtually all uses, this makes no difference. If you
 	// need to get the overridden property, you can call
 	// g_param_spec_get_redirect_target().
-	@(link_name="g_object_class_override_property")
+	@(link_name = "g_object_class_override_property")
 	object_class_override_property :: proc(oclass: ^ObjectClass, property_id: c.uint, name: cstring) ---
 	// Frees the resources allocated by a #GParamSpecPool.
-	@(link_name="g_param_spec_pool_free")
+	@(link_name = "g_param_spec_pool_free")
 	param_spec_pool_free :: proc(pool: ^ParamSpecPool) ---
 	// Inserts a #GParamSpec in the pool.
-	@(link_name="g_param_spec_pool_insert")
+	@(link_name = "g_param_spec_pool_insert")
 	param_spec_pool_insert :: proc(pool: ^ParamSpecPool, pspec: ^ParamSpec, owner_type: c.size_t) ---
 	// Gets an array of all #GParamSpecs owned by @owner_type in
 	// the pool.
 	// return transfer: container, nullable: false
-	@(link_name="g_param_spec_pool_list")
+	@(link_name = "g_param_spec_pool_list")
 	param_spec_pool_list :: proc(pool: ^ParamSpecPool, owner_type: c.size_t, n_pspecs_p: ^c.uint) -> [^]^ParamSpec ---
 	// Gets an #GList of all #GParamSpecs owned by @owner_type in
 	// the pool.
 	// return transfer: container, nullable: false
-	@(link_name="g_param_spec_pool_list_owned")
+	@(link_name = "g_param_spec_pool_list_owned")
 	param_spec_pool_list_owned :: proc(pool: ^ParamSpecPool, owner_type: c.size_t) -> ^glib.List ---
 	// Looks up a #GParamSpec in the pool.
 	// return transfer: none, nullable: true
-	@(link_name="g_param_spec_pool_lookup")
+	@(link_name = "g_param_spec_pool_lookup")
 	param_spec_pool_lookup :: proc(pool: ^ParamSpecPool, param_name: cstring, owner_type: c.size_t, walk_ancestors: b32) -> ^ParamSpec ---
 	// Removes a #GParamSpec from the pool.
-	@(link_name="g_param_spec_pool_remove")
+	@(link_name = "g_param_spec_pool_remove")
 	param_spec_pool_remove :: proc(pool: ^ParamSpecPool, pspec: ^ParamSpec) ---
 	// Registers a private structure for an instantiatable type.
 	//
@@ -3387,10 +3387,10 @@ foreign lib {
 	//   return priv->some_field;
 	// }
 	// ]|
-	@(link_name="g_type_class_add_private")
+	@(link_name = "g_type_class_add_private")
 	type_class_add_private :: proc(g_class: ^TypeClass, private_size: c.size_t) ---
 	// return transfer: none, nullable: true
-	@(link_name="g_type_class_get_private")
+	@(link_name = "g_type_class_get_private")
 	type_class_get_private :: proc(klass: ^TypeClass, private_type: c.size_t) -> rawptr ---
 	// Retrieves the class structure of the immediate parent type of the
 	// class passed in.
@@ -3402,16 +3402,16 @@ foreign lib {
 	//
 	// This function is essentially equivalent to:
 	// g_type_class_peek (g_type_parent (G_TYPE_FROM_CLASS (g_class)))
-	@(link_name="g_type_class_peek_parent")
+	@(link_name = "g_type_class_peek_parent")
 	type_class_peek_parent :: proc(g_class: ^TypeClass) -> ^TypeClass ---
 	// Decrements the reference count of the class structure being passed in.
 	//
 	// Once the last reference count of a class has been released, classes
 	// may be finalized by the type system, so further dereferencing of a
 	// class pointer after g_type_class_unref() are invalid.
-	@(link_name="g_type_class_unref")
+	@(link_name = "g_type_class_unref")
 	type_class_unref :: proc(g_class: ^TypeClass) ---
-	@(link_name="g_type_class_adjust_private_offset")
+	@(link_name = "g_type_class_adjust_private_offset")
 	g_type_class_adjust_private_offset :: proc(g_class: rawptr, private_size_or_offset: ^c.int) ---
 	// Retrieves the type class of the given @type.
 	//
@@ -3419,7 +3419,7 @@ foreign lib {
 	// already.
 	//
 	// If you don't want to create the class, use g_type_class_peek() instead.
-	@(link_name="g_type_class_get")
+	@(link_name = "g_type_class_get")
 	g_type_class_get :: proc(type_: c.size_t) -> ^TypeClass ---
 	// Retrieves the class for a give type.
 	//
@@ -3430,21 +3430,21 @@ foreign lib {
 	// of the type passed in does not currently exist (hasn't been
 	// referenced before).
 	// return transfer: none, nullable: true
-	@(link_name="g_type_class_peek")
+	@(link_name = "g_type_class_peek")
 	g_type_class_peek :: proc(type_: c.size_t) -> ^TypeClass ---
 	// A more efficient version of g_type_class_peek() which works only for
 	// static types.
 	// return transfer: none, nullable: true
-	@(link_name="g_type_class_peek_static")
+	@(link_name = "g_type_class_peek_static")
 	g_type_class_peek_static :: proc(type_: c.size_t) -> ^TypeClass ---
 	// Increments the reference count of the class structure belonging to
 	// @type.
 	//
 	// This function will demand-create the class if it doesn't exist already.
-	@(link_name="g_type_class_ref")
+	@(link_name = "g_type_class_ref")
 	g_type_class_ref :: proc(type_: c.size_t) -> ^TypeClass ---
 	// return transfer: none, nullable: true
-	@(link_name="g_type_instance_get_private")
+	@(link_name = "g_type_instance_get_private")
 	type_instance_get_private :: proc(instance: ^TypeInstance, private_type: c.size_t) -> rawptr ---
 	// Returns the corresponding #GTypeInterface structure of the parent type
 	// of the instance type to which @g_iface belongs.
@@ -3452,20 +3452,20 @@ foreign lib {
 	// This is useful when deriving the implementation of an interface from the
 	// parent type and then possibly overriding some methods.
 	// return transfer: none, nullable: true
-	@(link_name="g_type_interface_peek_parent")
+	@(link_name = "g_type_interface_peek_parent")
 	type_interface_peek_parent :: proc(g_iface: ^TypeInterface) -> ^TypeInterface ---
 	// Adds @prerequisite_type to the list of prerequisites of @interface_type.
 	// This means that any type implementing @interface_type must also implement
 	// @prerequisite_type. Prerequisites can be thought of as an alternative to
 	// interface derivation (which GType doesn't support). An interface can have
 	// at most one instantiatable prerequisite type.
-	@(link_name="g_type_interface_add_prerequisite")
+	@(link_name = "g_type_interface_add_prerequisite")
 	g_type_interface_add_prerequisite :: proc(interface_type: c.size_t, prerequisite_type: c.size_t) ---
 	// Returns the #GTypePlugin structure for the dynamic interface
 	// @interface_type which has been added to @instance_type, or %NULL
 	// if @interface_type has not been added to @instance_type or does
 	// not have a #GTypePlugin structure. See g_type_add_interface_dynamic().
-	@(link_name="g_type_interface_get_plugin")
+	@(link_name = "g_type_interface_get_plugin")
 	g_type_interface_get_plugin :: proc(instance_type: c.size_t, interface_type: c.size_t) -> ^TypePlugin ---
 	// Returns the most specific instantiatable prerequisite of an
 	// interface type. If the interface type has no instantiatable
@@ -3473,112 +3473,112 @@ foreign lib {
 	//
 	// See g_type_interface_add_prerequisite() for more information
 	// about prerequisites.
-	@(link_name="g_type_interface_instantiatable_prerequisite")
+	@(link_name = "g_type_interface_instantiatable_prerequisite")
 	g_type_interface_instantiatable_prerequisite :: proc(interface_type: c.size_t) -> c.size_t ---
 	// Returns the #GTypeInterface structure of an interface to which the
 	// passed in class conforms.
 	// return transfer: none, nullable: true
-	@(link_name="g_type_interface_peek")
+	@(link_name = "g_type_interface_peek")
 	g_type_interface_peek :: proc(instance_class: ^TypeClass, iface_type: c.size_t) -> ^TypeInterface ---
 	// Returns the prerequisites of an interfaces type.
 	// return transfer: full, nullable: false
-	@(link_name="g_type_interface_prerequisites")
+	@(link_name = "g_type_interface_prerequisites")
 	g_type_interface_prerequisites :: proc(interface_type: c.size_t, n_prerequisites: ^c.uint) -> [^]c.size_t ---
-	@(link_name="g_value_get_type")
+	@(link_name = "g_value_get_type")
 	value_get_type :: proc() -> c.size_t ---
 	// Copies the value of @src_value into @dest_value.
-	@(link_name="g_value_copy")
+	@(link_name = "g_value_copy")
 	value_copy :: proc(src_value: ^Value, dest_value: ^Value) ---
 	// Get the contents of a %G_TYPE_OBJECT derived #GValue, increasing
 	// its reference count. If the contents of the #GValue are %NULL, then
 	// %NULL will be returned.
 	// return transfer: full, nullable: true
-	@(link_name="g_value_dup_object")
+	@(link_name = "g_value_dup_object")
 	value_dup_object :: proc(value: ^Value) -> ^Object ---
 	// Get a copy the contents of a %G_TYPE_STRING #GValue.
 	// return transfer: full, nullable: true
-	@(link_name="g_value_dup_string")
+	@(link_name = "g_value_dup_string")
 	value_dup_string :: proc(value: ^Value) -> cstring ---
 	// Get the contents of a variant #GValue, increasing its refcount. The returned
 	// #GVariant is never floating.
 	// return transfer: full, nullable: true
-	@(link_name="g_value_dup_variant")
+	@(link_name = "g_value_dup_variant")
 	value_dup_variant :: proc(value: ^Value) -> ^glib.Variant ---
 	// Determines if @value will fit inside the size of a pointer value.
 	//
 	// This is an internal function introduced mainly for C marshallers.
-	@(link_name="g_value_fits_pointer")
+	@(link_name = "g_value_fits_pointer")
 	value_fits_pointer :: proc(value: ^Value) -> b32 ---
 	// Get the contents of a %G_TYPE_BOOLEAN #GValue.
-	@(link_name="g_value_get_boolean")
+	@(link_name = "g_value_get_boolean")
 	value_get_boolean :: proc(value: ^Value) -> b32 ---
 	// Get the contents of a %G_TYPE_BOXED derived #GValue.
 	// return transfer: none, nullable: true
-	@(link_name="g_value_get_boxed")
+	@(link_name = "g_value_get_boxed")
 	value_get_boxed :: proc(value: ^Value) -> rawptr ---
 	// Do not use this function; it is broken on platforms where the %char
 	// type is unsigned, such as ARM and PowerPC.  See g_value_get_schar().
 	//
 	// Get the contents of a %G_TYPE_CHAR #GValue.
-	@(link_name="g_value_get_char")
+	@(link_name = "g_value_get_char")
 	value_get_char :: proc(value: ^Value) -> c.char ---
 	// Get the contents of a %G_TYPE_DOUBLE #GValue.
-	@(link_name="g_value_get_double")
+	@(link_name = "g_value_get_double")
 	value_get_double :: proc(value: ^Value) -> c.double ---
 	// Get the contents of a %G_TYPE_ENUM #GValue.
-	@(link_name="g_value_get_enum")
+	@(link_name = "g_value_get_enum")
 	value_get_enum :: proc(value: ^Value) -> c.int ---
 	// Get the contents of a %G_TYPE_FLAGS #GValue.
-	@(link_name="g_value_get_flags")
+	@(link_name = "g_value_get_flags")
 	value_get_flags :: proc(value: ^Value) -> c.uint ---
 	// Get the contents of a %G_TYPE_FLOAT #GValue.
-	@(link_name="g_value_get_float")
+	@(link_name = "g_value_get_float")
 	value_get_float :: proc(value: ^Value) -> c.float ---
 	// Get the contents of a %G_TYPE_GTYPE #GValue.
-	@(link_name="g_value_get_gtype")
+	@(link_name = "g_value_get_gtype")
 	value_get_gtype :: proc(value: ^Value) -> c.size_t ---
 	// Get the contents of a %G_TYPE_INT #GValue.
-	@(link_name="g_value_get_int")
+	@(link_name = "g_value_get_int")
 	value_get_int :: proc(value: ^Value) -> c.int ---
 	// Get the contents of a %G_TYPE_INT64 #GValue.
-	@(link_name="g_value_get_int64")
+	@(link_name = "g_value_get_int64")
 	value_get_int64 :: proc(value: ^Value) -> i64 ---
 	// Get the contents of a %G_TYPE_LONG #GValue.
-	@(link_name="g_value_get_long")
+	@(link_name = "g_value_get_long")
 	value_get_long :: proc(value: ^Value) -> c.long ---
 	// Get the contents of a %G_TYPE_OBJECT derived #GValue.
 	// return transfer: none, nullable: true
-	@(link_name="g_value_get_object")
+	@(link_name = "g_value_get_object")
 	value_get_object :: proc(value: ^Value) -> ^Object ---
 	// Get the contents of a %G_TYPE_PARAM #GValue.
-	@(link_name="g_value_get_param")
+	@(link_name = "g_value_get_param")
 	value_get_param :: proc(value: ^Value) -> ^ParamSpec ---
 	// Get the contents of a pointer #GValue.
 	// return transfer: none, nullable: true
-	@(link_name="g_value_get_pointer")
+	@(link_name = "g_value_get_pointer")
 	value_get_pointer :: proc(value: ^Value) -> rawptr ---
 	// Get the contents of a %G_TYPE_CHAR #GValue.
-	@(link_name="g_value_get_schar")
+	@(link_name = "g_value_get_schar")
 	value_get_schar :: proc(value: ^Value) -> i8 ---
 	// Get the contents of a %G_TYPE_STRING #GValue.
 	// return transfer: none, nullable: true
-	@(link_name="g_value_get_string")
+	@(link_name = "g_value_get_string")
 	value_get_string :: proc(value: ^Value) -> cstring ---
 	// Get the contents of a %G_TYPE_UCHAR #GValue.
-	@(link_name="g_value_get_uchar")
+	@(link_name = "g_value_get_uchar")
 	value_get_uchar :: proc(value: ^Value) -> u8 ---
 	// Get the contents of a %G_TYPE_UINT #GValue.
-	@(link_name="g_value_get_uint")
+	@(link_name = "g_value_get_uint")
 	value_get_uint :: proc(value: ^Value) -> c.uint ---
 	// Get the contents of a %G_TYPE_UINT64 #GValue.
-	@(link_name="g_value_get_uint64")
+	@(link_name = "g_value_get_uint64")
 	value_get_uint64 :: proc(value: ^Value) -> u64 ---
 	// Get the contents of a %G_TYPE_ULONG #GValue.
-	@(link_name="g_value_get_ulong")
+	@(link_name = "g_value_get_ulong")
 	value_get_ulong :: proc(value: ^Value) -> c.ulong ---
 	// Get the contents of a variant #GValue.
 	// return transfer: none, nullable: true
-	@(link_name="g_value_get_variant")
+	@(link_name = "g_value_get_variant")
 	value_get_variant :: proc(value: ^Value) -> ^glib.Variant ---
 	// Initializes @value to store values of the given @type, and sets its value
 	// to the initial value for @type.
@@ -3593,7 +3593,7 @@ foreign lib {
 	//   …
 	//   g_value_unset (&value);
 	// ```
-	@(link_name="g_value_init")
+	@(link_name = "g_value_init")
 	value_init :: proc(value: ^Value, g_type: c.size_t) -> ^Value ---
 	// Initializes and sets @value from an instantiatable type.
 	//
@@ -3604,7 +3604,7 @@ foreign lib {
 	// @instance.  If you wish to set the @value’s type to a different
 	// [type@GObject.Type] (such as a parent class type), you need to manually call
 	// [method@GObject.Value.init] and [method@GObject.Value.set_instance].
-	@(link_name="g_value_init_from_instance")
+	@(link_name = "g_value_init_from_instance")
 	value_init_from_instance :: proc(value: ^Value, instance: ^TypeInstance) ---
 	// Returns the value contents as a pointer.
 	//
@@ -3613,60 +3613,60 @@ foreign lib {
 	//
 	// This is an internal function introduced mainly for C marshallers.
 	// return transfer: none, nullable: true
-	@(link_name="g_value_peek_pointer")
+	@(link_name = "g_value_peek_pointer")
 	value_peek_pointer :: proc(value: ^Value) -> rawptr ---
 	// Clears the current value in @value and resets it to the initial value
 	// (as if the value had just been initialized using
 	// [method@GObject.Value.init]).
 	// return transfer: full, nullable: false
-	@(link_name="g_value_reset")
+	@(link_name = "g_value_reset")
 	value_reset :: proc(value: ^Value) -> ^Value ---
 	// Set the contents of a %G_TYPE_BOOLEAN #GValue to @v_boolean.
-	@(link_name="g_value_set_boolean")
+	@(link_name = "g_value_set_boolean")
 	value_set_boolean :: proc(value: ^Value, v_boolean: b32) ---
 	// Set the contents of a %G_TYPE_BOXED derived #GValue to @v_boxed.
-	@(link_name="g_value_set_boxed")
+	@(link_name = "g_value_set_boxed")
 	value_set_boxed :: proc(value: ^Value, v_boxed: rawptr) ---
 	// This is an internal function introduced mainly for C marshallers.
-	@(link_name="g_value_set_boxed_take_ownership")
+	@(link_name = "g_value_set_boxed_take_ownership")
 	value_set_boxed_take_ownership :: proc(value: ^Value, v_boxed: rawptr) ---
 	// Set the contents of a %G_TYPE_CHAR #GValue to @v_char.
-	@(link_name="g_value_set_char")
+	@(link_name = "g_value_set_char")
 	value_set_char :: proc(value: ^Value, v_char: c.char) ---
 	// Set the contents of a %G_TYPE_DOUBLE #GValue to @v_double.
-	@(link_name="g_value_set_double")
+	@(link_name = "g_value_set_double")
 	value_set_double :: proc(value: ^Value, v_double: c.double) ---
 	// Set the contents of a %G_TYPE_ENUM #GValue to @v_enum.
-	@(link_name="g_value_set_enum")
+	@(link_name = "g_value_set_enum")
 	value_set_enum :: proc(value: ^Value, v_enum: c.int) ---
 	// Set the contents of a %G_TYPE_FLAGS #GValue to @v_flags.
-	@(link_name="g_value_set_flags")
+	@(link_name = "g_value_set_flags")
 	value_set_flags :: proc(value: ^Value, v_flags: c.uint) ---
 	// Set the contents of a %G_TYPE_FLOAT #GValue to @v_float.
-	@(link_name="g_value_set_float")
+	@(link_name = "g_value_set_float")
 	value_set_float :: proc(value: ^Value, v_float: c.float) ---
 	// Set the contents of a %G_TYPE_GTYPE #GValue to @v_gtype.
-	@(link_name="g_value_set_gtype")
+	@(link_name = "g_value_set_gtype")
 	value_set_gtype :: proc(value: ^Value, v_gtype: c.size_t) ---
 	// Sets @value from an instantiatable type.
 	//
 	// This calls the [callback@GObject.TypeValueCollectFunc] function for the type
 	// the [struct@GObject.Value] contains.
-	@(link_name="g_value_set_instance")
+	@(link_name = "g_value_set_instance")
 	value_set_instance :: proc(value: ^Value, instance: rawptr) ---
 	// Set the contents of a %G_TYPE_INT #GValue to @v_int.
-	@(link_name="g_value_set_int")
+	@(link_name = "g_value_set_int")
 	value_set_int :: proc(value: ^Value, v_int: c.int) ---
 	// Set the contents of a %G_TYPE_INT64 #GValue to @v_int64.
-	@(link_name="g_value_set_int64")
+	@(link_name = "g_value_set_int64")
 	value_set_int64 :: proc(value: ^Value, v_int64: i64) ---
 	// Set the contents of a %G_TYPE_STRING #GValue to @v_string.  The string is
 	// assumed to be static and interned (canonical, for example from
 	// g_intern_string()), and is thus not duplicated when setting the #GValue.
-	@(link_name="g_value_set_interned_string")
+	@(link_name = "g_value_set_interned_string")
 	value_set_interned_string :: proc(value: ^Value, v_string: cstring) ---
 	// Set the contents of a %G_TYPE_LONG #GValue to @v_long.
-	@(link_name="g_value_set_long")
+	@(link_name = "g_value_set_long")
 	value_set_long :: proc(value: ^Value, v_long: c.long) ---
 	// Set the contents of a %G_TYPE_OBJECT derived #GValue to @v_object.
 	//
@@ -3679,22 +3679,22 @@ foreign lib {
 	// It is important that your #GValue holds a reference to @v_object (either its
 	// own, or one it has taken) to ensure that the object won't be destroyed while
 	// the #GValue still exists).
-	@(link_name="g_value_set_object")
+	@(link_name = "g_value_set_object")
 	value_set_object :: proc(value: ^Value, v_object: ^Object) ---
 	// Set the contents of a %G_TYPE_PARAM #GValue to @param.
-	@(link_name="g_value_set_param")
+	@(link_name = "g_value_set_param")
 	value_set_param :: proc(value: ^Value, param: ^ParamSpec) ---
 	// Set the contents of a pointer #GValue to @v_pointer.
-	@(link_name="g_value_set_pointer")
+	@(link_name = "g_value_set_pointer")
 	value_set_pointer :: proc(value: ^Value, v_pointer: rawptr) ---
 	// Set the contents of a %G_TYPE_CHAR #GValue to @v_char.
-	@(link_name="g_value_set_schar")
+	@(link_name = "g_value_set_schar")
 	value_set_schar :: proc(value: ^Value, v_char: i8) ---
 	// Set the contents of a %G_TYPE_BOXED derived #GValue to @v_boxed.
 	//
 	// The boxed value is assumed to be static, and is thus not duplicated
 	// when setting the #GValue.
-	@(link_name="g_value_set_static_boxed")
+	@(link_name = "g_value_set_static_boxed")
 	value_set_static_boxed :: proc(value: ^Value, v_boxed: rawptr) ---
 	// Set the contents of a %G_TYPE_STRING #GValue to @v_string.
 	// The string is assumed to be static, and is thus not duplicated
@@ -3702,29 +3702,29 @@ foreign lib {
 	//
 	// If the the string is a canonical string, using g_value_set_interned_string()
 	// is more appropriate.
-	@(link_name="g_value_set_static_string")
+	@(link_name = "g_value_set_static_string")
 	value_set_static_string :: proc(value: ^Value, v_string: cstring) ---
 	// Set the contents of a %G_TYPE_STRING #GValue to a copy of @v_string.
-	@(link_name="g_value_set_string")
+	@(link_name = "g_value_set_string")
 	value_set_string :: proc(value: ^Value, v_string: cstring) ---
 	// This is an internal function introduced mainly for C marshallers.
-	@(link_name="g_value_set_string_take_ownership")
+	@(link_name = "g_value_set_string_take_ownership")
 	value_set_string_take_ownership :: proc(value: ^Value, v_string: cstring) ---
 	// Set the contents of a %G_TYPE_UCHAR #GValue to @v_uchar.
-	@(link_name="g_value_set_uchar")
+	@(link_name = "g_value_set_uchar")
 	value_set_uchar :: proc(value: ^Value, v_uchar: u8) ---
 	// Set the contents of a %G_TYPE_UINT #GValue to @v_uint.
-	@(link_name="g_value_set_uint")
+	@(link_name = "g_value_set_uint")
 	value_set_uint :: proc(value: ^Value, v_uint: c.uint) ---
 	// Set the contents of a %G_TYPE_UINT64 #GValue to @v_uint64.
-	@(link_name="g_value_set_uint64")
+	@(link_name = "g_value_set_uint64")
 	value_set_uint64 :: proc(value: ^Value, v_uint64: u64) ---
 	// Set the contents of a %G_TYPE_ULONG #GValue to @v_ulong.
-	@(link_name="g_value_set_ulong")
+	@(link_name = "g_value_set_ulong")
 	value_set_ulong :: proc(value: ^Value, v_ulong: c.ulong) ---
 	// Set the contents of a variant #GValue to @variant.
 	// If the variant is floating, it is consumed.
-	@(link_name="g_value_set_variant")
+	@(link_name = "g_value_set_variant")
 	value_set_variant :: proc(value: ^Value, variant: ^glib.Variant) ---
 	// Steal ownership on contents of a %G_TYPE_STRING #GValue.
 	// As a result of this operation the value's contents will be reset to %NULL.
@@ -3736,15 +3736,15 @@ foreign lib {
 	// static string, or an interned one, this function will return a copy
 	// of the string. Otherwise the transfer notation would be ambiguous.
 	// return transfer: full, nullable: true
-	@(link_name="g_value_steal_string")
+	@(link_name = "g_value_steal_string")
 	value_steal_string :: proc(value: ^Value) -> cstring ---
 	// Sets the contents of a %G_TYPE_BOXED derived #GValue to @v_boxed
 	// and takes over the ownership of the caller’s reference to @v_boxed;
 	// the caller doesn’t have to unref it any more.
-	@(link_name="g_value_take_boxed")
+	@(link_name = "g_value_take_boxed")
 	value_take_boxed :: proc(value: ^Value, v_boxed: rawptr) ---
 	// Sets the contents of a %G_TYPE_STRING #GValue to @v_string.
-	@(link_name="g_value_take_string")
+	@(link_name = "g_value_take_string")
 	value_take_string :: proc(value: ^Value, v_string: cstring) ---
 	// Set the contents of a variant #GValue to @variant, and takes over
 	// the ownership of the caller's reference to @variant;
@@ -3758,7 +3758,7 @@ foreign lib {
 	// g_value_set_variant() instead.
 	//
 	// This is an internal function introduced mainly for C marshallers.
-	@(link_name="g_value_take_variant")
+	@(link_name = "g_value_take_variant")
 	value_take_variant :: proc(value: ^Value, variant: ^glib.Variant) ---
 	// Tries to cast the contents of @src_value into a type appropriate
 	// to store in @dest_value.
@@ -3772,18 +3772,18 @@ foreign lib {
 	// Especially transformations into strings might reveal seemingly arbitrary
 	// results and the format of particular transformations to strings is not
 	// guaranteed over time.
-	@(link_name="g_value_transform")
+	@(link_name = "g_value_transform")
 	value_transform :: proc(src_value: ^Value, dest_value: ^Value) -> b32 ---
 	// Clears the current value in @value (if any) and ‘unsets’ the type.
 	//
 	// This releases all resources associated with this [struct@GObject.Value]. An
 	// unset value is the same as a cleared (zero-filled)
 	// [struct@GObject.Value] structure set to `G_VALUE_INIT`.
-	@(link_name="g_value_unset")
+	@(link_name = "g_value_unset")
 	value_unset :: proc(value: ^Value) ---
 	// Checks whether a [method@GObject.Value.copy] is able to copy values of type
 	// @src_type into values of type @dest_type.
-	@(link_name="g_value_type_compatible")
+	@(link_name = "g_value_type_compatible")
 	g_value_type_compatible :: proc(src_type: c.size_t, dest_type: c.size_t) -> b32 ---
 	// Checks whether [method@GObject.Value.transform] is able to transform values
 	// of type @src_type into values of type @dest_type.
@@ -3791,54 +3791,54 @@ foreign lib {
 	// Note that for the types to be transformable, they must be compatible or a
 	// transformation function must be registered using
 	// [func@GObject.Value.register_transform_func].
-	@(link_name="g_value_type_transformable")
+	@(link_name = "g_value_type_transformable")
 	g_value_type_transformable :: proc(src_type: c.size_t, dest_type: c.size_t) -> b32 ---
-	@(link_name="g_value_array_get_type")
+	@(link_name = "g_value_array_get_type")
 	value_array_get_type :: proc() -> c.size_t ---
 	// Allocate and initialize a new #GValueArray, optionally preserve space
 	// for @n_prealloced elements. New arrays always contain 0 elements,
 	// regardless of the value of @n_prealloced.
 	// return transfer: full, nullable: false
-	@(link_name="g_value_array_new")
+	@(link_name = "g_value_array_new")
 	value_array_new :: proc(n_prealloced: c.uint) -> ^ValueArray ---
 	// Insert a copy of @value as last element of @value_array. If @value is
 	// %NULL, an uninitialized value is appended.
-	@(link_name="g_value_array_append")
+	@(link_name = "g_value_array_append")
 	value_array_append :: proc(value_array: ^ValueArray, value: ^Value) -> ^ValueArray ---
 	// Construct an exact copy of a #GValueArray by duplicating all its
 	// contents.
 	// return transfer: full, nullable: false
-	@(link_name="g_value_array_copy")
+	@(link_name = "g_value_array_copy")
 	value_array_copy :: proc(value_array: ^ValueArray) -> ^ValueArray ---
 	// Return a pointer to the value at @index_ contained in @value_array.
-	@(link_name="g_value_array_get_nth")
+	@(link_name = "g_value_array_get_nth")
 	value_array_get_nth :: proc(value_array: ^ValueArray, index_: c.uint) -> ^Value ---
 	// Insert a copy of @value at specified position into @value_array. If @value
 	// is %NULL, an uninitialized value is inserted.
-	@(link_name="g_value_array_insert")
+	@(link_name = "g_value_array_insert")
 	value_array_insert :: proc(value_array: ^ValueArray, index_: c.uint, value: ^Value) -> ^ValueArray ---
 	// Insert a copy of @value as first element of @value_array. If @value is
 	// %NULL, an uninitialized value is prepended.
-	@(link_name="g_value_array_prepend")
+	@(link_name = "g_value_array_prepend")
 	value_array_prepend :: proc(value_array: ^ValueArray, value: ^Value) -> ^ValueArray ---
 	// Remove the value at position @index_ from @value_array.
-	@(link_name="g_value_array_remove")
+	@(link_name = "g_value_array_remove")
 	value_array_remove :: proc(value_array: ^ValueArray, index_: c.uint) -> ^ValueArray ---
 	// Sort @value_array using @compare_func to compare the elements according to
 	// the semantics of #GCompareFunc.
 	//
 	// The current implementation uses the same sorting algorithm as standard
 	// C qsort() function.
-	@(link_name="g_value_array_sort")
+	@(link_name = "g_value_array_sort")
 	value_array_sort :: proc(value_array: ^ValueArray, compare_func: glib.CompareFunc) -> ^ValueArray ---
 	// Sort @value_array using @compare_func to compare the elements according
 	// to the semantics of #GCompareDataFunc.
 	//
 	// The current implementation uses the same sorting algorithm as standard
 	// C qsort() function.
-	@(link_name="g_value_array_sort_with_data")
+	@(link_name = "g_value_array_sort_with_data")
 	value_array_sort_with_data :: proc(value_array: ^ValueArray, compare_func: glib.CompareDataFunc, user_data: rawptr) -> ^ValueArray ---
-	@(link_name="g_binding_get_type")
+	@(link_name = "g_binding_get_type")
 	binding_get_type :: proc() -> c.size_t ---
 	// Retrieves the #GObject instance used as the source of the binding.
 	//
@@ -3846,7 +3846,7 @@ foreign lib {
 	// strong reference to the source. If the source is destroyed before the
 	// binding then this function will return %NULL.
 	// return transfer: full, nullable: true
-	@(link_name="g_binding_dup_source")
+	@(link_name = "g_binding_dup_source")
 	binding_dup_source :: proc(binding: ^Binding) -> ^Object ---
 	// Retrieves the #GObject instance used as the target of the binding.
 	//
@@ -3854,10 +3854,10 @@ foreign lib {
 	// strong reference to the target. If the target is destroyed before the
 	// binding then this function will return %NULL.
 	// return transfer: full, nullable: true
-	@(link_name="g_binding_dup_target")
+	@(link_name = "g_binding_dup_target")
 	binding_dup_target :: proc(binding: ^Binding) -> ^Object ---
 	// Retrieves the flags passed when constructing the #GBinding.
-	@(link_name="g_binding_get_flags")
+	@(link_name = "g_binding_get_flags")
 	binding_get_flags :: proc(binding: ^Binding) -> BindingFlags ---
 	// Retrieves the #GObject instance used as the source of the binding.
 	//
@@ -3869,11 +3869,11 @@ foreign lib {
 	// threads as otherwise the pointer returned from this function might become
 	// invalid if the source is finalized from another thread in the meantime.
 	// return transfer: none, nullable: true
-	@(link_name="g_binding_get_source")
+	@(link_name = "g_binding_get_source")
 	binding_get_source :: proc(binding: ^Binding) -> ^Object ---
 	// Retrieves the name of the property of #GBinding:source used as the source
 	// of the binding.
-	@(link_name="g_binding_get_source_property")
+	@(link_name = "g_binding_get_source_property")
 	binding_get_source_property :: proc(binding: ^Binding) -> cstring ---
 	// Retrieves the #GObject instance used as the target of the binding.
 	//
@@ -3885,11 +3885,11 @@ foreign lib {
 	// threads as otherwise the pointer returned from this function might become
 	// invalid if the target is finalized from another thread in the meantime.
 	// return transfer: none, nullable: true
-	@(link_name="g_binding_get_target")
+	@(link_name = "g_binding_get_target")
 	binding_get_target :: proc(binding: ^Binding) -> ^Object ---
 	// Retrieves the name of the property of #GBinding:target used as the target
 	// of the binding.
-	@(link_name="g_binding_get_target_property")
+	@(link_name = "g_binding_get_target_property")
 	binding_get_target_property :: proc(binding: ^Binding) -> cstring ---
 	// Explicitly releases the binding between the source and the target
 	// property expressed by @binding.
@@ -3902,13 +3902,13 @@ foreign lib {
 	// Note however that this function does not take ownership of @binding, it
 	// only unrefs the reference that was initially created by
 	// g_object_bind_property() and is owned by the binding.
-	@(link_name="g_binding_unbind")
+	@(link_name = "g_binding_unbind")
 	binding_unbind :: proc(binding: ^Binding) ---
-	@(link_name="g_binding_group_get_type")
+	@(link_name = "g_binding_group_get_type")
 	binding_group_get_type :: proc() -> c.size_t ---
 	// Creates a new #GBindingGroup.
 	// return transfer: full, nullable: false
-	@(link_name="g_binding_group_new")
+	@(link_name = "g_binding_group_new")
 	binding_group_new :: proc() -> ^BindingGroup ---
 	// Creates a binding between @source_property on the source object
 	// and @target_property on @target. Whenever the @source_property
@@ -3916,7 +3916,7 @@ foreign lib {
 	// The binding flag %G_BINDING_SYNC_CREATE is automatically specified.
 	//
 	// See g_object_bind_property() for more information.
-	@(link_name="g_binding_group_bind")
+	@(link_name = "g_binding_group_bind")
 	binding_group_bind :: proc(self: ^BindingGroup, source_property: cstring, target: ^Object, target_property: cstring, flags: BindingFlags) ---
 	// Creates a binding between @source_property on the source object and
 	// @target_property on @target, allowing you to set the transformation
@@ -3924,7 +3924,7 @@ foreign lib {
 	// %G_BINDING_SYNC_CREATE is automatically specified.
 	//
 	// See g_object_bind_property_full() for more information.
-	@(link_name="g_binding_group_bind_full")
+	@(link_name = "g_binding_group_bind_full")
 	binding_group_bind_full :: proc(self: ^BindingGroup, source_property: cstring, target: ^Object, target_property: cstring, flags: BindingFlags, transform_to: BindingTransformFunc, transform_from: BindingTransformFunc, user_data: rawptr, user_data_destroy: glib.DestroyNotify) ---
 	// Creates a binding between @source_property on the source object and
 	// @target_property on @target, allowing you to set the transformation
@@ -3936,29 +3936,29 @@ foreign lib {
 	// instead of function pointers.
 	//
 	// See g_object_bind_property_with_closures() for more information.
-	@(link_name="g_binding_group_bind_with_closures")
+	@(link_name = "g_binding_group_bind_with_closures")
 	binding_group_bind_with_closures :: proc(self: ^BindingGroup, source_property: cstring, target: ^Object, target_property: cstring, flags: BindingFlags, transform_to: ^Closure, transform_from: ^Closure) ---
 	// Gets the source object used for binding properties.
 	// return transfer: none, nullable: true
-	@(link_name="g_binding_group_dup_source")
+	@(link_name = "g_binding_group_dup_source")
 	binding_group_dup_source :: proc(self: ^BindingGroup) -> ^Object ---
 	// Sets @source as the source object used for creating property
 	// bindings. If there is already a source object all bindings from it
 	// will be removed.
 	//
 	// Note that all properties that have been bound must exist on @source.
-	@(link_name="g_binding_group_set_source")
+	@(link_name = "g_binding_group_set_source")
 	binding_group_set_source :: proc(self: ^BindingGroup, source: ^Object) ---
-	@(link_name="g_initially_unowned_get_type")
+	@(link_name = "g_initially_unowned_get_type")
 	initially_unowned_get_type :: proc() -> c.size_t ---
-	@(link_name="g_object_get_type")
+	@(link_name = "g_object_get_type")
 	object_get_type :: proc() -> c.size_t ---
 	// Creates a new instance of a #GObject subtype and sets its properties.
 	//
 	// Construction parameters (see %G_PARAM_CONSTRUCT, %G_PARAM_CONSTRUCT_ONLY)
 	// which are not explicitly specified are set to their default values.
 	// return transfer: full, nullable: false
-	@(link_name="g_object_newv")
+	@(link_name = "g_object_newv")
 	object_newv :: proc(object_type: c.size_t, n_parameters: c.uint, parameters: [^]Parameter) -> ^Object ---
 	// Creates a binding between @source_property on @source and @target_property
 	// on @target.
@@ -3991,7 +3991,7 @@ foreign lib {
 	// use g_binding_unbind() instead to be on the safe side.
 	//
 	// A #GObject can have multiple bindings.
-	@(link_name="g_object_bind_property")
+	@(link_name = "g_object_bind_property")
 	object_bind_property :: proc(source: ^Object, source_property: cstring, target: ^Object, target_property: cstring, flags: BindingFlags) -> ^Binding ---
 	// Complete version of g_object_bind_property().
 	//
@@ -4018,7 +4018,7 @@ foreign lib {
 	// be called once, when the binding is removed. If you need different data
 	// for each transformation function, please use
 	// g_object_bind_property_with_closures() instead.
-	@(link_name="g_object_bind_property_full")
+	@(link_name = "g_object_bind_property_full")
 	object_bind_property_full :: proc(source: ^Object, source_property: cstring, target: ^Object, target_property: cstring, flags: BindingFlags, transform_to: BindingTransformFunc, transform_from: BindingTransformFunc, user_data: rawptr, notify: glib.DestroyNotify) -> ^Binding ---
 	// Creates a binding between @source_property on @source and @target_property
 	// on @target, allowing you to set the transformation functions to be used by
@@ -4027,13 +4027,13 @@ foreign lib {
 	// This function is the language bindings friendly version of
 	// g_object_bind_property_full(), using #GClosures instead of
 	// function pointers.
-	@(link_name="g_object_bind_property_with_closures")
+	@(link_name = "g_object_bind_property_with_closures")
 	object_bind_property_with_closures :: proc(source: ^Object, source_property: cstring, target: ^Object, target_property: cstring, flags: BindingFlags, transform_to: ^Closure, transform_from: ^Closure) -> ^Binding ---
 	// This function is intended for #GObject implementations to re-enforce
 	// a [floating](floating-refs.html) object reference. Doing this is seldom
 	// required: all #GInitiallyUnowneds are created with a floating reference
 	// which usually just needs to be sunken by calling g_object_ref_sink().
-	@(link_name="g_object_force_floating")
+	@(link_name = "g_object_force_floating")
 	object_force_floating :: proc(object: ^Object) ---
 	// Increases the freeze count on @object. If the freeze count is
 	// non-zero, the emission of "notify" signals on @object is
@@ -4044,11 +4044,11 @@ foreign lib {
 	//
 	// This is necessary for accessors that modify multiple properties to prevent
 	// premature notification while the object is still being modified.
-	@(link_name="g_object_freeze_notify")
+	@(link_name = "g_object_freeze_notify")
 	object_freeze_notify :: proc(object: ^Object) ---
 	// Gets a named field from the objects table of associations (see g_object_set_data()).
 	// return transfer: none, nullable: true
-	@(link_name="g_object_get_data")
+	@(link_name = "g_object_get_data")
 	object_get_data :: proc(object: ^Object, key: cstring) -> rawptr ---
 	// Gets a property of an object.
 	//
@@ -4066,21 +4066,21 @@ foreign lib {
 	//
 	// Note that g_object_get_property() is really intended for language
 	// bindings, g_object_get() is much more convenient for C programming.
-	@(link_name="g_object_get_property")
+	@(link_name = "g_object_get_property")
 	object_get_property :: proc(object: ^Object, property_name: cstring, value: ^Value) ---
 	// This function gets back user data pointers stored via
 	// g_object_set_qdata().
 	// return transfer: none, nullable: true
-	@(link_name="g_object_get_qdata")
+	@(link_name = "g_object_get_qdata")
 	object_get_qdata :: proc(object: ^Object, quark: glib.Quark) -> rawptr ---
 	// Gets @n_properties properties for an @object.
 	// Obtained properties will be set to @values. All properties must be valid.
 	// Warnings will be emitted and undefined behaviour may result if invalid
 	// properties are passed in.
-	@(link_name="g_object_getv")
+	@(link_name = "g_object_getv")
 	object_getv :: proc(object: ^Object, n_properties: c.uint, names: [^]cstring, values: [^]Value) ---
 	// Checks whether @object has a [floating](floating-refs.html) reference.
-	@(link_name="g_object_is_floating")
+	@(link_name = "g_object_is_floating")
 	object_is_floating :: proc(object: ^Object) -> b32 ---
 	// Emits a "notify" signal for the property @property_name on @object.
 	//
@@ -4092,7 +4092,7 @@ foreign lib {
 	// g_object_freeze_notify(). In this case, the signal emissions are queued
 	// and will be emitted (in reverse order) when g_object_thaw_notify() is
 	// called.
-	@(link_name="g_object_notify")
+	@(link_name = "g_object_notify")
 	object_notify :: proc(object: ^Object, property_name: cstring) ---
 	// Emits a "notify" signal for the property specified by @pspec on @object.
 	//
@@ -4131,7 +4131,7 @@ foreign lib {
 	// |[<!-- language="C" -->
 	//   g_object_notify_by_pspec (self, properties[PROP_FOO]);
 	// ]|
-	@(link_name="g_object_notify_by_pspec")
+	@(link_name = "g_object_notify_by_pspec")
 	object_notify_by_pspec :: proc(object: ^Object, pspec: ^ParamSpec) ---
 	// Increases the reference count of @object.
 	//
@@ -4140,7 +4140,7 @@ foreign lib {
 	// extension), so any casting the caller needs to do on the return type must be
 	// explicit.
 	// return transfer: full, nullable: false
-	@(link_name="g_object_ref")
+	@(link_name = "g_object_ref")
 	object_ref :: proc(object: ^Object) -> ^Object ---
 	// Increase the reference count of @object, and possibly remove the
 	// [floating](floating-refs.html) reference, if @object has a floating reference.
@@ -4153,13 +4153,13 @@ foreign lib {
 	//
 	// Since GLib 2.56, the type of @object will be propagated to the return type
 	// under the same conditions as for g_object_ref().
-	@(link_name="g_object_ref_sink")
+	@(link_name = "g_object_ref_sink")
 	object_ref_sink :: proc(object: ^Object) -> ^Object ---
 	// Releases all references to other objects. This can be used to break
 	// reference cycles.
 	//
 	// This function should only be called from object system implementations.
-	@(link_name="g_object_run_dispose")
+	@(link_name = "g_object_run_dispose")
 	object_run_dispose :: proc(object: ^Object) ---
 	// Each object carries around a table of associations from
 	// strings to pointers.  This function lets you set an association.
@@ -4171,15 +4171,15 @@ foreign lib {
 	// This means a copy of @key is kept permanently (even after @object has been
 	// finalized) — so it is recommended to only use a small, bounded set of values
 	// for @key in your program, to avoid the #GQuark storage growing unbounded.
-	@(link_name="g_object_set_data")
+	@(link_name = "g_object_set_data")
 	object_set_data :: proc(object: ^Object, key: cstring, data: rawptr) ---
 	// Sets a property on an object.
-	@(link_name="g_object_set_property")
+	@(link_name = "g_object_set_property")
 	object_set_property :: proc(object: ^Object, property_name: cstring, value: ^Value) ---
 	// Remove a specified datum from the object's data associations,
 	// without invoking the association's destroy handler.
 	// return transfer: full, nullable: true
-	@(link_name="g_object_steal_data")
+	@(link_name = "g_object_steal_data")
 	object_steal_data :: proc(object: ^Object, key: cstring) -> rawptr ---
 	// This function gets back user data pointers stored via
 	// g_object_set_qdata() and removes the @data from object
@@ -4217,7 +4217,7 @@ foreign lib {
 	// and thus the partial string list would have been freed upon
 	// g_object_set_qdata_full().
 	// return transfer: full, nullable: true
-	@(link_name="g_object_steal_qdata")
+	@(link_name = "g_object_steal_qdata")
 	object_steal_qdata :: proc(object: ^Object, quark: glib.Quark) -> rawptr ---
 	// Reverts the effect of a previous call to
 	// g_object_freeze_notify(). The freeze count is decreased on @object
@@ -4228,7 +4228,7 @@ foreign lib {
 	// in which they have been queued.
 	//
 	// It is an error to call this function when the freeze count is zero.
-	@(link_name="g_object_thaw_notify")
+	@(link_name = "g_object_thaw_notify")
 	object_thaw_notify :: proc(object: ^Object) ---
 	// Decreases the reference count of @object. When its reference count
 	// drops to 0, the object is finalized (i.e. its memory is freed).
@@ -4237,7 +4237,7 @@ foreign lib {
 	// an instance variable of another object), it is recommended to clear the
 	// pointer to %NULL rather than retain a dangling pointer to a potentially
 	// invalid #GObject instance. Use g_clear_object() for this.
-	@(link_name="g_object_unref")
+	@(link_name = "g_object_unref")
 	object_unref :: proc(object: ^Object) ---
 	// This function essentially limits the life time of the @closure to
 	// the life time of the object. That is, when the object is finalized,
@@ -4248,16 +4248,16 @@ foreign lib {
 	// reference count is held on @object during invocation of the
 	// @closure.  Usually, this function will be called on closures that
 	// use this @object as closure data.
-	@(link_name="g_object_watch_closure")
+	@(link_name = "g_object_watch_closure")
 	object_watch_closure :: proc(object: ^Object, closure: ^Closure) ---
-	@(link_name="g_object_compat_control")
+	@(link_name = "g_object_compat_control")
 	object_compat_control :: proc(what: c.size_t, data: rawptr) -> c.size_t ---
 	// Find the #GParamSpec with the given name for an
 	// interface. Generally, the interface vtable passed in as @g_iface
 	// will be the default vtable from g_type_default_interface_ref(), or,
 	// if you know the interface has already been loaded,
 	// g_type_default_interface_peek().
-	@(link_name="g_object_interface_find_property")
+	@(link_name = "g_object_interface_find_property")
 	object_interface_find_property :: proc(g_iface: ^TypeInterface, property_name: cstring) -> ^ParamSpec ---
 	// Add a property to an interface; this is only useful for interfaces
 	// that are added to GObject-derived types. Adding a property to an
@@ -4275,39 +4275,39 @@ foreign lib {
 	// been called for any object types implementing this interface.
 	//
 	// If @pspec is a floating reference, it will be consumed.
-	@(link_name="g_object_interface_install_property")
+	@(link_name = "g_object_interface_install_property")
 	object_interface_install_property :: proc(g_iface: ^TypeInterface, pspec: ^ParamSpec) ---
 	// Lists the properties of an interface.Generally, the interface
 	// vtable passed in as @g_iface will be the default vtable from
 	// g_type_default_interface_ref(), or, if you know the interface has
 	// already been loaded, g_type_default_interface_peek().
 	// return transfer: container, nullable: false
-	@(link_name="g_object_interface_list_properties")
+	@(link_name = "g_object_interface_list_properties")
 	object_interface_list_properties :: proc(g_iface: ^TypeInterface, n_properties_p: ^c.uint) -> [^]^ParamSpec ---
 	// Get the short description of a #GParamSpec.
 	// return transfer: none, nullable: true
-	@(link_name="g_param_spec_get_blurb")
+	@(link_name = "g_param_spec_get_blurb")
 	param_spec_get_blurb :: proc(pspec: ^ParamSpec) -> cstring ---
 	// Gets the default value of @pspec as a pointer to a #GValue.
 	//
 	// The #GValue will remain valid for the life of @pspec.
-	@(link_name="g_param_spec_get_default_value")
+	@(link_name = "g_param_spec_get_default_value")
 	param_spec_get_default_value :: proc(pspec: ^ParamSpec) -> ^Value ---
 	// Get the name of a #GParamSpec.
 	//
 	// The name is always an "interned" string (as per g_intern_string()).
 	// This allows for pointer-value comparisons.
-	@(link_name="g_param_spec_get_name")
+	@(link_name = "g_param_spec_get_name")
 	param_spec_get_name :: proc(pspec: ^ParamSpec) -> cstring ---
 	// Gets the GQuark for the name.
-	@(link_name="g_param_spec_get_name_quark")
+	@(link_name = "g_param_spec_get_name_quark")
 	param_spec_get_name_quark :: proc(pspec: ^ParamSpec) -> glib.Quark ---
 	// Get the nickname of a #GParamSpec.
-	@(link_name="g_param_spec_get_nick")
+	@(link_name = "g_param_spec_get_nick")
 	param_spec_get_nick :: proc(pspec: ^ParamSpec) -> cstring ---
 	// Gets back user data pointers stored via g_param_spec_set_qdata().
 	// return transfer: none, nullable: true
-	@(link_name="g_param_spec_get_qdata")
+	@(link_name = "g_param_spec_get_qdata")
 	param_spec_get_qdata :: proc(pspec: ^ParamSpec, quark: glib.Quark) -> rawptr ---
 	// If the paramspec redirects operations to another paramspec,
 	// returns that paramspec. Redirect is used typically for
@@ -4317,7 +4317,7 @@ foreign lib {
 	// of type #GParamSpecOverride. See g_object_class_override_property()
 	// for an example of the use of this capability.
 	// return transfer: none, nullable: true
-	@(link_name="g_param_spec_get_redirect_target")
+	@(link_name = "g_param_spec_get_redirect_target")
 	param_spec_get_redirect_target :: proc(pspec: ^ParamSpec) -> ^ParamSpec ---
 	// Sets an opaque, named pointer on a #GParamSpec. The name is
 	// specified through a #GQuark (retrieved e.g. via
@@ -4325,7 +4325,7 @@ foreign lib {
 	// from the @pspec with g_param_spec_get_qdata().  Setting a
 	// previously set user data pointer, overrides (frees) the old pointer
 	// set, using %NULL as pointer essentially removes the data stored.
-	@(link_name="g_param_spec_set_qdata")
+	@(link_name = "g_param_spec_set_qdata")
 	param_spec_set_qdata :: proc(pspec: ^ParamSpec, quark: glib.Quark, data: rawptr) ---
 	// The initial reference count of a newly created #GParamSpec is 1,
 	// even though no one has explicitly called g_param_spec_ref() on it
@@ -4334,14 +4334,14 @@ foreign lib {
 	// (pspec);` in sequence on it, taking over the initial
 	// reference count (thus ending up with a @pspec that has a reference
 	// count of 1 still, but is not flagged "floating" anymore).
-	@(link_name="g_param_spec_sink")
+	@(link_name = "g_param_spec_sink")
 	param_spec_sink :: proc(pspec: ^ParamSpec) ---
 	// Gets back user data pointers stored via g_param_spec_set_qdata()
 	// and removes the @data from @pspec without invoking its destroy()
 	// function (if any was set).  Usually, calling this function is only
 	// required to update user data pointers with a destroy notifier.
 	// return transfer: none, nullable: true
-	@(link_name="g_param_spec_steal_qdata")
+	@(link_name = "g_param_spec_steal_qdata")
 	param_spec_steal_qdata :: proc(pspec: ^ParamSpec, quark: glib.Quark) -> rawptr ---
 	// Validate a property name for a #GParamSpec. This can be useful for
 	// dynamically-generated properties which need to be validated at run-time
@@ -4349,31 +4349,31 @@ foreign lib {
 	//
 	// See [canonical parameter names][class@GObject.ParamSpec#parameter-names]
 	// for details of the rules for valid names.
-	@(link_name="g_param_spec_is_valid_name")
+	@(link_name = "g_param_spec_is_valid_name")
 	param_spec_is_valid_name :: proc(name: cstring) -> b32 ---
-	@(link_name="g_signal_group_get_type")
+	@(link_name = "g_signal_group_get_type")
 	signal_group_get_type :: proc() -> c.size_t ---
 	// Creates a new #GSignalGroup for target instances of @target_type.
 	// return transfer: full, nullable: false
-	@(link_name="g_signal_group_new")
+	@(link_name = "g_signal_group_new")
 	signal_group_new :: proc(target_type: c.size_t) -> ^SignalGroup ---
 	// Blocks all signal handlers managed by @self so they will not
 	// be called during any signal emissions. Must be unblocked exactly
 	// the same number of times it has been blocked to become active again.
 	//
 	// This blocked state will be kept across changes of the target instance.
-	@(link_name="g_signal_group_block")
+	@(link_name = "g_signal_group_block")
 	signal_group_block :: proc(self: ^SignalGroup) ---
 	// Connects @closure to the signal @detailed_signal on #GSignalGroup:target.
 	//
 	// You cannot connect a signal handler after #GSignalGroup:target has been set.
-	@(link_name="g_signal_group_connect_closure")
+	@(link_name = "g_signal_group_connect_closure")
 	signal_group_connect_closure :: proc(self: ^SignalGroup, detailed_signal: cstring, closure: ^Closure, after: b32) ---
 	// Connects @c_handler to the signal @detailed_signal
 	// on the target instance of @self.
 	//
 	// You cannot connect a signal handler after #GSignalGroup:target has been set.
-	@(link_name="g_signal_group_connect_data")
+	@(link_name = "g_signal_group_connect_data")
 	signal_group_connect_data :: proc(self: ^SignalGroup, detailed_signal: cstring, c_handler: Callback, data: rawptr, notify: ClosureNotify, flags: ConnectFlags) ---
 	// Connects @c_handler to the signal @detailed_signal
 	// on the target instance of @self.
@@ -4382,11 +4382,11 @@ foreign lib {
 	// will be swapped when calling @c_handler.
 	//
 	// You cannot connect a signal handler after #GSignalGroup:target has been set.
-	@(link_name="g_signal_group_connect_swapped")
+	@(link_name = "g_signal_group_connect_swapped")
 	signal_group_connect_swapped :: proc(self: ^SignalGroup, detailed_signal: cstring, c_handler: Callback, data: rawptr) ---
 	// Gets the target instance used when connecting signals.
 	// return transfer: full, nullable: true
-	@(link_name="g_signal_group_dup_target")
+	@(link_name = "g_signal_group_dup_target")
 	signal_group_dup_target :: proc(self: ^SignalGroup) -> ^Object ---
 	// Sets the target instance used when connecting signals. Any signal
 	// that has been registered with g_signal_group_connect_object() or
@@ -4394,15 +4394,15 @@ foreign lib {
 	//
 	// If the target instance was previously set, signals will be
 	// disconnected from that object prior to connecting to @target.
-	@(link_name="g_signal_group_set_target")
+	@(link_name = "g_signal_group_set_target")
 	signal_group_set_target :: proc(self: ^SignalGroup, target: ^Object) ---
 	// Unblocks all signal handlers managed by @self so they will be
 	// called again during any signal emissions unless it is blocked
 	// again. Must be unblocked exactly the same number of times it
 	// has been blocked to become active again.
-	@(link_name="g_signal_group_unblock")
+	@(link_name = "g_signal_group_unblock")
 	signal_group_unblock :: proc(self: ^SignalGroup) ---
-	@(link_name="g_type_module_get_type")
+	@(link_name = "g_type_module_get_type")
 	type_module_get_type :: proc() -> c.size_t ---
 	// Registers an additional interface for a type, whose interface lives
 	// in the given type plugin. If the interface was already registered
@@ -4413,7 +4413,7 @@ foreign lib {
 	//
 	// Since 2.56 if @module is %NULL this will call g_type_add_interface_static()
 	// instead. This can be used when making a static build of the module.
-	@(link_name="g_type_module_add_interface")
+	@(link_name = "g_type_module_add_interface")
 	type_module_add_interface :: proc(module: ^TypeModule, instance_type: c.size_t, interface_type: c.size_t, interface_info: ^InterfaceInfo) ---
 	// Looks up or registers an enumeration that is implemented with a particular
 	// type plugin. If a type with name @type_name was previously registered,
@@ -4425,7 +4425,7 @@ foreign lib {
 	//
 	// Since 2.56 if @module is %NULL this will call g_type_register_static()
 	// instead. This can be used when making a static build of the module.
-	@(link_name="g_type_module_register_enum")
+	@(link_name = "g_type_module_register_enum")
 	type_module_register_enum :: proc(module: ^TypeModule, name: cstring, const_static_values: [^]EnumValue) -> c.size_t ---
 	// Looks up or registers a flags type that is implemented with a particular
 	// type plugin. If a type with name @type_name was previously registered,
@@ -4437,7 +4437,7 @@ foreign lib {
 	//
 	// Since 2.56 if @module is %NULL this will call g_type_register_static()
 	// instead. This can be used when making a static build of the module.
-	@(link_name="g_type_module_register_flags")
+	@(link_name = "g_type_module_register_flags")
 	type_module_register_flags :: proc(module: ^TypeModule, name: cstring, const_static_values: [^]FlagsValue) -> c.size_t ---
 	// Looks up or registers a type that is implemented with a particular
 	// type plugin. If a type with name @type_name was previously registered,
@@ -4453,45 +4453,45 @@ foreign lib {
 	//
 	// Since 2.56 if @module is %NULL this will call g_type_register_static()
 	// instead. This can be used when making a static build of the module.
-	@(link_name="g_type_module_register_type")
+	@(link_name = "g_type_module_register_type")
 	type_module_register_type :: proc(module: ^TypeModule, parent_type: c.size_t, type_name: cstring, type_info: ^TypeInfo, flags: TypeFlags) -> c.size_t ---
 	// Sets the name for a #GTypeModule
-	@(link_name="g_type_module_set_name")
+	@(link_name = "g_type_module_set_name")
 	type_module_set_name :: proc(module: ^TypeModule, name: cstring) ---
 	// Decreases the use count of a #GTypeModule by one. If the
 	// result is zero, the module will be unloaded. (However, the
 	// #GTypeModule will not be freed, and types associated with the
 	// #GTypeModule are not unregistered. Once a #GTypeModule is
 	// initialized, it must exist forever.)
-	@(link_name="g_type_module_unuse")
+	@(link_name = "g_type_module_unuse")
 	type_module_unuse :: proc(module: ^TypeModule) ---
 	// Increases the use count of a #GTypeModule by one. If the
 	// use count was zero before, the plugin will be loaded.
 	// If loading the plugin fails, the use count is reset to
 	// its prior value.
-	@(link_name="g_type_module_use")
+	@(link_name = "g_type_module_use")
 	type_module_use :: proc(module: ^TypeModule) -> b32 ---
-	@(link_name="g_type_plugin_get_type")
+	@(link_name = "g_type_plugin_get_type")
 	type_plugin_get_type :: proc() -> c.size_t ---
 	// Calls the @complete_interface_info function from the
 	// #GTypePluginClass of @plugin. There should be no need to use this
 	// function outside of the GObject type system itself.
-	@(link_name="g_type_plugin_complete_interface_info")
+	@(link_name = "g_type_plugin_complete_interface_info")
 	type_plugin_complete_interface_info :: proc(plugin: ^TypePlugin, instance_type: c.size_t, interface_type: c.size_t, info: ^InterfaceInfo) ---
 	// Calls the @complete_type_info function from the #GTypePluginClass of @plugin.
 	// There should be no need to use this function outside of the GObject
 	// type system itself.
-	@(link_name="g_type_plugin_complete_type_info")
+	@(link_name = "g_type_plugin_complete_type_info")
 	type_plugin_complete_type_info :: proc(plugin: ^TypePlugin, g_type: c.size_t, info: ^TypeInfo, value_table: ^TypeValueTable) ---
 	// Calls the @unuse_plugin function from the #GTypePluginClass of
 	// @plugin.  There should be no need to use this function outside of
 	// the GObject type system itself.
-	@(link_name="g_type_plugin_unuse")
+	@(link_name = "g_type_plugin_unuse")
 	type_plugin_unuse :: proc(plugin: ^TypePlugin) ---
 	// Calls the @use_plugin function from the #GTypePluginClass of
 	// @plugin.  There should be no need to use this function outside of
 	// the GObject type system itself.
-	@(link_name="g_type_plugin_use")
+	@(link_name = "g_type_plugin_use")
 	type_plugin_use :: proc(plugin: ^TypePlugin) ---
 }
 

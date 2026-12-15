@@ -33,7 +33,7 @@ test_resolve_full_linux_graph :: proc(t: ^testing.T) {
 	paths := []string{"ext/gir-files/linux"}
 	r := resolver_init(paths, alloc)
 
-	targets := []Gir_Include{
+	targets := []Gir_Include {
 		{name = "GLib", version = "2.0"},
 		{name = "GObject", version = "2.0"},
 		{name = "Gio", version = "2.0"},
@@ -74,22 +74,41 @@ test_resolve_full_linux_graph :: proc(t: ^testing.T) {
 	testing.expect(t, p_gobj < p_gst, "GObject before Gst")
 
 	// Verify cross-namespace type resolution from Gtk
-	tr_obj := Gir_Type_Ref{name = "GObject.Object", c_type = "GObject*"}
+	tr_obj := Gir_Type_Ref {
+		name   = "GObject.Object",
+		c_type = "GObject*",
+	}
 	testing.expect_value(t, resolve_type_expr(&r, "Gtk", &tr_obj), "^gobject.Object")
 
-	tr_list := Gir_Type_Ref{name = "GLib.List", c_type = "GList*"}
+	tr_list := Gir_Type_Ref {
+		name   = "GLib.List",
+		c_type = "GList*",
+	}
 	testing.expect_value(t, resolve_type_expr(&r, "Gtk", &tr_list), "^glib.List")
 
-	tr_self := Gir_Type_Ref{name = "Widget", c_type = "GtkWidget*"}
+	tr_self := Gir_Type_Ref {
+		name   = "Widget",
+		c_type = "GtkWidget*",
+	}
 	testing.expect_value(t, resolve_type_expr(&r, "Gtk", &tr_self), "^Widget")
 
-	tr_err := Gir_Type_Ref{name = "GLib.Error", c_type = "GError**"}
+	tr_err := Gir_Type_Ref {
+		name   = "GLib.Error",
+		c_type = "GError**",
+	}
 	testing.expect_value(t, resolve_type_expr(&r, "Gtk", &tr_err), "^^glib.Error")
 
 	// Regression: g_object_unref / gst_object_unref use c:type="gpointer" for an object pointer.
-	tr_gptr_obj := Gir_Type_Ref{name = "Object", c_type = "gpointer"}
+	tr_gptr_obj := Gir_Type_Ref {
+		name   = "Object",
+		c_type = "gpointer",
+	}
 	testing.expect_value(t, resolve_type_expr(&r, "GObject", &tr_gptr_obj), "^Object")
 
-	tr_arr := Gir_Type_Ref{is_array = true, fixed_size = 4, elem_type = &Gir_Type_Ref{name = "gfloat"}}
+	tr_arr := Gir_Type_Ref {
+		is_array   = true,
+		fixed_size = 4,
+		elem_type  = &Gir_Type_Ref{name = "gfloat"},
+	}
 	testing.expect_value(t, resolve_type_expr(&r, "Gtk", &tr_arr), "[4]c.float")
 }

@@ -32,31 +32,31 @@ foreign lib {
 	// This function does not report options that are derived from
 	// the target surface by [func@update_context].
 	// return transfer: none, nullable: true
-	@(link_name="pango_cairo_context_get_font_options")
+	@(link_name = "pango_cairo_context_get_font_options")
 	context_get_font_options :: proc(context_: ^pango.Context) -> ^cairo.FontOptions ---
 	// Gets the resolution for the context.
 	//
 	// See [func@PangoCairo.context_set_resolution]
-	@(link_name="pango_cairo_context_get_resolution")
+	@(link_name = "pango_cairo_context_get_resolution")
 	context_get_resolution :: proc(context_: ^pango.Context) -> c.double ---
 	// Sets the font options used when rendering text with this context.
 	//
 	// These options override any options that [func@update_context]
 	// derives from the target surface.
-	@(link_name="pango_cairo_context_set_font_options")
+	@(link_name = "pango_cairo_context_set_font_options")
 	context_set_font_options :: proc(context_: ^pango.Context, options: ^cairo.FontOptions) ---
 	// Sets the resolution for the context.
 	//
 	// This is a scale factor between points specified in a `PangoFontDescription`
 	// and Cairo units. The default value is 96, meaning that a 10 point font will
 	// be 13 units high. (10 * 96. / 72. = 13.3).
-	@(link_name="pango_cairo_context_set_resolution")
+	@(link_name = "pango_cairo_context_set_resolution")
 	context_set_resolution :: proc(context_: ^pango.Context, dpi: c.double) ---
 	// Sets callback function for context to use for rendering attributes
 	// of type %PANGO_ATTR_SHAPE.
 	//
 	// See `PangoCairoShapeRendererFunc` for details.
-	@(link_name="pango_cairo_context_set_shape_renderer")
+	@(link_name = "pango_cairo_context_set_shape_renderer")
 	context_set_shape_renderer :: proc(context_: ^pango.Context, func: ShapeRendererFunc, data: rawptr, dnotify: glib.DestroyNotify) ---
 	// Creates a context object set up to match the current transformation
 	// and target surface of the Cairo context.
@@ -69,7 +69,7 @@ foreign lib {
 	// create a layout for use with @cr and do not need to access `PangoContext`
 	// directly, you can use [func@create_layout] instead.
 	// return transfer: full, nullable: false
-	@(link_name="pango_cairo_create_context")
+	@(link_name = "pango_cairo_create_context")
 	create_context :: proc(cr: ^cairo.Context) -> ^pango.Context ---
 	// Creates a layout object set up to match the current transformation
 	// and target surface of the Cairo context.
@@ -84,7 +84,7 @@ foreign lib {
 	// `PangoContext` object for each layout. This might matter in an
 	// application that was laying out large amounts of text.
 	// return transfer: full, nullable: false
-	@(link_name="pango_cairo_create_layout")
+	@(link_name = "pango_cairo_create_layout")
 	create_layout :: proc(cr: ^cairo.Context) -> ^pango.Layout ---
 	// Add a squiggly line to the current path in the specified cairo context that
 	// approximately covers the given rectangle in the style of an underline used
@@ -92,7 +92,7 @@ foreign lib {
 	//
 	// The width of the underline is rounded to an integer number of up/down
 	// segments and the resulting rectangle is centered in the original rectangle.
-	@(link_name="pango_cairo_error_underline_path")
+	@(link_name = "pango_cairo_error_underline_path")
 	error_underline_path :: proc(cr: ^cairo.Context, x: c.double, y: c.double, width: c.double, height: c.double) ---
 	// Gets a default `PangoCairoFontMap` to use with Cairo.
 	//
@@ -109,7 +109,7 @@ foreign lib {
 	// Note that since Pango 1.32.6, the default fontmap is per-thread.
 	// Each thread gets its own default fontmap. In this way, PangoCairo
 	// can be used safely from multiple threads.
-	@(link_name="pango_cairo_font_map_get_default")
+	@(link_name = "pango_cairo_font_map_get_default")
 	font_map_get_default :: proc() -> ^pango.FontMap ---
 	// Creates a new `PangoCairoFontMap` object.
 	//
@@ -130,7 +130,7 @@ foreign lib {
 	// this is only useful for testing, when at least two backends
 	// are compiled in.
 	// return transfer: full, nullable: false
-	@(link_name="pango_cairo_font_map_new")
+	@(link_name = "pango_cairo_font_map_new")
 	font_map_new :: proc() -> ^pango.FontMap ---
 	// Creates a new `PangoCairoFontMap` object of the type suitable
 	// to be used with cairo font backend of type @fonttype.
@@ -138,28 +138,28 @@ foreign lib {
 	// In most cases one should simply use [func@PangoCairo.FontMap.new], or
 	// in fact in most of those cases, just use [func@PangoCairo.FontMap.get_default].
 	// return transfer: full, nullable: true
-	@(link_name="pango_cairo_font_map_new_for_font_type")
+	@(link_name = "pango_cairo_font_map_new_for_font_type")
 	font_map_new_for_font_type :: proc(fonttype: cairo.FontType) -> ^pango.FontMap ---
 	// Adds the glyphs in @glyphs to the current path in the specified
 	// cairo context.
 	//
 	// The origin of the glyphs (the left edge of the baseline)
 	// will be at the current point of the cairo context.
-	@(link_name="pango_cairo_glyph_string_path")
+	@(link_name = "pango_cairo_glyph_string_path")
 	glyph_string_path :: proc(cr: ^cairo.Context, font: ^pango.Font, glyphs: ^pango.GlyphString) ---
 	// Adds the text in `PangoLayoutLine` to the current path in the
 	// specified cairo context.
 	//
 	// The origin of the glyphs (the left edge of the line) will be
 	// at the current point of the cairo context.
-	@(link_name="pango_cairo_layout_line_path")
+	@(link_name = "pango_cairo_layout_line_path")
 	layout_line_path :: proc(cr: ^cairo.Context, line: ^pango.LayoutLine) ---
 	// Adds the text in a `PangoLayout` to the current path in the
 	// specified cairo context.
 	//
 	// The top-left corner of the `PangoLayout` will be at the
 	// current point of the cairo context.
-	@(link_name="pango_cairo_layout_path")
+	@(link_name = "pango_cairo_layout_path")
 	layout_path :: proc(cr: ^cairo.Context, layout: ^pango.Layout) ---
 	// Draw a squiggly line in the specified cairo context that approximately
 	// covers the given rectangle in the style of an underline used to indicate a
@@ -168,7 +168,7 @@ foreign lib {
 	// The width of the underline is rounded to an integer
 	// number of up/down segments and the resulting rectangle is centered in the
 	// original rectangle.
-	@(link_name="pango_cairo_show_error_underline")
+	@(link_name = "pango_cairo_show_error_underline")
 	show_error_underline :: proc(cr: ^cairo.Context, x: c.double, y: c.double, width: c.double, height: c.double) ---
 	// Draws the glyphs in @glyph_item in the specified cairo context,
 	//
@@ -181,25 +181,25 @@ foreign lib {
 	//
 	// Note that @text is the start of the text for layout, which is then
 	// indexed by `glyph_item->item->offset`.
-	@(link_name="pango_cairo_show_glyph_item")
+	@(link_name = "pango_cairo_show_glyph_item")
 	show_glyph_item :: proc(cr: ^cairo.Context, text: cstring, glyph_item: ^pango.GlyphItem) ---
 	// Draws the glyphs in @glyphs in the specified cairo context.
 	//
 	// The origin of the glyphs (the left edge of the baseline) will
 	// be drawn at the current point of the cairo context.
-	@(link_name="pango_cairo_show_glyph_string")
+	@(link_name = "pango_cairo_show_glyph_string")
 	show_glyph_string :: proc(cr: ^cairo.Context, font: ^pango.Font, glyphs: ^pango.GlyphString) ---
 	// Draws a `PangoLayout` in the specified cairo context.
 	//
 	// The top-left corner of the `PangoLayout` will be drawn
 	// at the current point of the cairo context.
-	@(link_name="pango_cairo_show_layout")
+	@(link_name = "pango_cairo_show_layout")
 	show_layout :: proc(cr: ^cairo.Context, layout: ^pango.Layout) ---
 	// Draws a `PangoLayoutLine` in the specified cairo context.
 	//
 	// The origin of the glyphs (the left edge of the line) will
 	// be drawn at the current point of the cairo context.
-	@(link_name="pango_cairo_show_layout_line")
+	@(link_name = "pango_cairo_show_layout_line")
 	show_layout_line :: proc(cr: ^cairo.Context, line: ^pango.LayoutLine) ---
 	// Updates a `PangoContext` previously created for use with Cairo to
 	// match the current transformation and target surface of a Cairo
@@ -207,30 +207,30 @@ foreign lib {
 	//
 	// If any layouts have been created for the context, it's necessary
 	// to call [method@Pango.Layout.context_changed] on those layouts.
-	@(link_name="pango_cairo_update_context")
+	@(link_name = "pango_cairo_update_context")
 	update_context :: proc(cr: ^cairo.Context, context_: ^pango.Context) ---
 	// Updates the private `PangoContext` of a `PangoLayout` created with
 	// [func@create_layout] to match the current transformation and target
 	// surface of a Cairo context.
-	@(link_name="pango_cairo_update_layout")
+	@(link_name = "pango_cairo_update_layout")
 	update_layout :: proc(cr: ^cairo.Context, layout: ^pango.Layout) ---
-	@(link_name="pango_cairo_font_get_type")
+	@(link_name = "pango_cairo_font_get_type")
 	font_get_type :: proc() -> c.size_t ---
 	// Gets the `cairo_scaled_font_t` used by @font.
 	// The scaled font can be referenced and kept using
 	// cairo_scaled_font_reference().
 	// return transfer: none, nullable: true
-	@(link_name="pango_cairo_font_get_scaled_font")
+	@(link_name = "pango_cairo_font_get_scaled_font")
 	font_get_scaled_font :: proc(font: ^Font) -> ^cairo.ScaledFont ---
-	@(link_name="pango_cairo_font_map_get_type")
+	@(link_name = "pango_cairo_font_map_get_type")
 	font_map_get_type :: proc() -> c.size_t ---
 	// Gets the type of Cairo font backend that @fontmap uses.
-	@(link_name="pango_cairo_font_map_get_font_type")
+	@(link_name = "pango_cairo_font_map_get_font_type")
 	font_map_get_font_type :: proc(fontmap: ^FontMap) -> cairo.FontType ---
 	// Gets the resolution for the fontmap.
 	//
 	// See [method@PangoCairo.FontMap.set_resolution].
-	@(link_name="pango_cairo_font_map_get_resolution")
+	@(link_name = "pango_cairo_font_map_get_resolution")
 	font_map_get_resolution :: proc(fontmap: ^FontMap) -> c.double ---
 	// Sets a default `PangoCairoFontMap` to use with Cairo.
 	//
@@ -247,7 +247,7 @@ foreign lib {
 	// A value of %NULL for @fontmap will cause the current default
 	// font map to be released and a new default font map to be created
 	// on demand, using [func@PangoCairo.FontMap.new].
-	@(link_name="pango_cairo_font_map_set_default")
+	@(link_name = "pango_cairo_font_map_set_default")
 	font_map_set_default :: proc(fontmap: ^FontMap) ---
 	// Sets the resolution for the fontmap.
 	//
@@ -255,7 +255,7 @@ foreign lib {
 	// points specified in a `PangoFontDescription` and Cairo units. The
 	// default value is 96, meaning that a 10 point font will be 13
 	// units high. (10 * 96. / 72. = 13.3).
-	@(link_name="pango_cairo_font_map_set_resolution")
+	@(link_name = "pango_cairo_font_map_set_resolution")
 	font_map_set_resolution :: proc(fontmap: ^FontMap, dpi: c.double) ---
 	// Gets a default `PangoCairoFontMap` to use with Cairo.
 	//
@@ -272,7 +272,7 @@ foreign lib {
 	// Note that since Pango 1.32.6, the default fontmap is per-thread.
 	// Each thread gets its own default fontmap. In this way, PangoCairo
 	// can be used safely from multiple threads.
-	@(link_name="pango_cairo_font_map_get_default")
+	@(link_name = "pango_cairo_font_map_get_default")
 	pango_cairo_font_map_get_default :: proc() -> ^pango.FontMap ---
 	// Creates a new `PangoCairoFontMap` object.
 	//
@@ -293,7 +293,7 @@ foreign lib {
 	// this is only useful for testing, when at least two backends
 	// are compiled in.
 	// return transfer: full, nullable: false
-	@(link_name="pango_cairo_font_map_new")
+	@(link_name = "pango_cairo_font_map_new")
 	pango_cairo_font_map_new :: proc() -> ^pango.FontMap ---
 	// Creates a new `PangoCairoFontMap` object of the type suitable
 	// to be used with cairo font backend of type @fonttype.
@@ -301,7 +301,7 @@ foreign lib {
 	// In most cases one should simply use [func@PangoCairo.FontMap.new], or
 	// in fact in most of those cases, just use [func@PangoCairo.FontMap.get_default].
 	// return transfer: full, nullable: true
-	@(link_name="pango_cairo_font_map_new_for_font_type")
+	@(link_name = "pango_cairo_font_map_new_for_font_type")
 	pango_cairo_font_map_new_for_font_type :: proc(fonttype: cairo.FontType) -> ^pango.FontMap ---
 }
 

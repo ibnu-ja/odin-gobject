@@ -19,7 +19,13 @@ emit_package_header :: proc(w: ^Writer, r: ^Resolver, ns: Gir_Namespace) {
 	writer_blank(w)
 }
 
-emit_alias :: proc(w: ^Writer, r: ^Resolver, ns_name: string, a: Gir_Alias, used: ^map[string]bool) {
+emit_alias :: proc(
+	w: ^Writer,
+	r: ^Resolver,
+	ns_name: string,
+	a: Gir_Alias,
+	used: ^map[string]bool,
+) {
 	name := escape_ident(a.name, r.allocator)
 	if used[name] {
 		return
@@ -34,7 +40,13 @@ emit_alias :: proc(w: ^Writer, r: ^Resolver, ns_name: string, a: Gir_Alias, used
 	writer_blank(w)
 }
 
-emit_constant :: proc(w: ^Writer, r: ^Resolver, ns_name: string, k: Gir_Constant, used: ^map[string]bool) {
+emit_constant :: proc(
+	w: ^Writer,
+	r: ^Resolver,
+	ns_name: string,
+	k: Gir_Constant,
+	used: ^map[string]bool,
+) {
 	name := escape_ident(k.name, r.allocator)
 	if used[name] {
 		return
@@ -114,6 +126,18 @@ emit_enum :: proc(w: ^Writer, r: ^Resolver, e: Gir_Enum, used: ^map[string]bool)
 	writer_indent(w)
 
 	seen_members := make(map[string]bool, len(e.members), r.allocator)
+	max_len := 0
+	for m in e.members {
+		mn := member_ident(m.name, r.allocator)
+		if seen_members[mn] {
+			continue
+		}
+		seen_members[mn] = true
+		if len(m.value) > 0 && is_numeric_literal(m.value) && len(mn) > max_len {
+			max_len = len(mn)
+		}
+	}
+	clear(&seen_members)
 	for m in e.members {
 		mn := member_ident(m.name, r.allocator)
 		if seen_members[mn] {
@@ -122,7 +146,8 @@ emit_enum :: proc(w: ^Writer, r: ^Resolver, e: Gir_Enum, used: ^map[string]bool)
 		seen_members[mn] = true
 		writer_doc(w, m.doc)
 		if len(m.value) > 0 && is_numeric_literal(m.value) {
-			writer_linef(w, "%s = %s,", mn, m.value)
+			pad := strings.repeat(" ", max_len - len(mn), r.allocator)
+			writer_linef(w, "%s%s = %s,", mn, pad, m.value)
 		} else {
 			writer_linef(w, "%s,", mn)
 		}
@@ -181,6 +206,28 @@ emit_bitfield :: proc(w: ^Writer, r: ^Resolver, e: Gir_Enum, used: ^map[string]b
 	seen_flags := make(map[string]bool, len(e.members), r.allocator)
 	seen_bits := make(map[int]bool, len(e.members), r.allocator)
 	bit_names: [32]string
+	max_flag_len := 0
+	for m in e.members {
+		v, ok := strconv.parse_u64(m.value)
+		if !ok {
+			continue
+		}
+		pos, is_pow2 := bit_position(v)
+		if !is_pow2 || seen_bits[pos] {
+			continue
+		}
+		mn := member_ident(m.name, r.allocator)
+		if seen_flags[mn] {
+			continue
+		}
+		seen_flags[mn] = true
+		seen_bits[pos] = true
+		if len(mn) > max_flag_len {
+			max_flag_len = len(mn)
+		}
+	}
+	clear(&seen_flags)
+	clear(&seen_bits)
 	for m in e.members {
 		v, ok := strconv.parse_u64(m.value)
 		if !ok {
@@ -198,11 +245,12 @@ emit_bitfield :: proc(w: ^Writer, r: ^Resolver, e: Gir_Enum, used: ^map[string]b
 		seen_bits[pos] = true
 		bit_names[pos] = mn
 		writer_doc(w, m.doc)
-		writer_linef(w, "%s = %d,", mn, pos)
+		pad := strings.repeat(" ", max_flag_len - len(mn), r.allocator)
+		writer_linef(w, "%s%s = %d,", mn, pad, pos)
 	}
 	writer_dedent(w)
 	writer_line(w, "}")
-	writer_linef(w, "%s :: bit_set[%s; c.uint]", name, flag_name)
+	writer_linef(w, "%s :: bit_set[%s;c.uint]", name, flag_name)
 	// Emit zero and composite/multi-bit mask constants as compile-time bit_set literals.
 	for m in e.members {
 		uval: u64
@@ -239,7 +287,13 @@ emit_bitfield :: proc(w: ^Writer, r: ^Resolver, e: Gir_Enum, used: ^map[string]b
 			}
 		}
 		if all_named && len(parts) > 0 {
-			writer_linef(w, "%s :: %s{{%s}}", cname, name, strings.join(parts[:], ", ", r.allocator))
+			writer_linef(
+				w,
+				"%s :: %s{{%s}}",
+				cname,
+				name,
+				strings.join(parts[:], ", ", r.allocator),
+			)
 		} else {
 			writer_linef(w, "%s :: c.uint(0x%x)", cname, mask)
 		}
@@ -356,7 +410,13 @@ emit_struct_fields :: proc(w: ^Writer, r: ^Resolver, ns_name: string, fields: []
 	}
 }
 
-emit_record :: proc(w: ^Writer, r: ^Resolver, ns_name: string, rec: Gir_Record, used: ^map[string]bool) {
+emit_record :: proc(
+	w: ^Writer,
+	r: ^Resolver,
+	ns_name: string,
+	rec: Gir_Record,
+	used: ^map[string]bool,
+) {
 	name := escape_ident(rec.name, r.allocator)
 	if used[name] {
 		return
@@ -378,7 +438,13 @@ emit_record :: proc(w: ^Writer, r: ^Resolver, ns_name: string, rec: Gir_Record, 
 	writer_blank(w)
 }
 
-emit_union :: proc(w: ^Writer, r: ^Resolver, ns_name: string, u: Gir_Union, used: ^map[string]bool) {
+emit_union :: proc(
+	w: ^Writer,
+	r: ^Resolver,
+	ns_name: string,
+	u: Gir_Union,
+	used: ^map[string]bool,
+) {
 	name := escape_ident(u.name, r.allocator)
 	if used[name] {
 		return
@@ -400,7 +466,13 @@ emit_union :: proc(w: ^Writer, r: ^Resolver, ns_name: string, u: Gir_Union, used
 	writer_blank(w)
 }
 
-emit_class :: proc(w: ^Writer, r: ^Resolver, ns_name: string, cl: Gir_Class, used: ^map[string]bool) {
+emit_class :: proc(
+	w: ^Writer,
+	r: ^Resolver,
+	ns_name: string,
+	cl: Gir_Class,
+	used: ^map[string]bool,
+) {
 	name := escape_ident(cl.name, r.allocator)
 	if used[name] {
 		return
@@ -435,7 +507,13 @@ emit_interface :: proc(w: ^Writer, r: ^Resolver, iface: Gir_Interface, used: ^ma
 	writer_blank(w)
 }
 
-emit_callback :: proc(w: ^Writer, r: ^Resolver, ns_name: string, cb: Gir_Callable, used: ^map[string]bool) {
+emit_callback :: proc(
+	w: ^Writer,
+	r: ^Resolver,
+	ns_name: string,
+	cb: Gir_Callable,
+	used: ^map[string]bool,
+) {
 	name := escape_ident(cb.name, r.allocator)
 	if used[name] {
 		return

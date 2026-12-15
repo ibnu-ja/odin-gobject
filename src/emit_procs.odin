@@ -123,7 +123,12 @@ format_callback_type :: proc(r: ^Resolver, ns_name: string, cb: Gir_Callable) ->
 }
 
 @(private)
-callable_odin_name :: proc(r: ^Resolver, ns: Gir_Namespace, c_id: string, fallback: string) -> string {
+callable_odin_name :: proc(
+	r: ^Resolver,
+	ns: Gir_Namespace,
+	c_id: string,
+	fallback: string,
+) -> string {
 	name := c_id
 	if len(name) == 0 {
 		name = fallback
@@ -146,7 +151,13 @@ callable_odin_name :: proc(r: ^Resolver, ns: Gir_Namespace, c_id: string, fallba
 	return escape_ident(name, r.allocator)
 }
 
-emit_callable_decl :: proc(w: ^Writer, r: ^Resolver, ns: Gir_Namespace, cb: Gir_Callable, used: ^map[string]bool) {
+emit_callable_decl :: proc(
+	w: ^Writer,
+	r: ^Resolver,
+	ns: Gir_Namespace,
+	cb: Gir_Callable,
+	used: ^map[string]bool,
+) {
 	if len(cb.c_identifier) == 0 || !cb.introspectable {
 		return
 	}
@@ -162,12 +173,17 @@ emit_callable_decl :: proc(w: ^Writer, r: ^Resolver, ns: Gir_Namespace, cb: Gir_
 	writer_doc(w, cb.doc)
 	if cb.return_value != nil {
 		if cb.return_value.transfer != .None || cb.return_value.nullable {
-			writer_linef(w, "// return transfer: %s, nullable: %v", format_transfer(cb.return_value.transfer), cb.return_value.nullable)
+			writer_linef(
+				w,
+				"// return transfer: %s, nullable: %v",
+				format_transfer(cb.return_value.transfer),
+				cb.return_value.nullable,
+			)
 		}
 	}
 	params := format_param_list(r, ns.name, cb)
 	ret := format_return_type(r, ns.name, cb.return_value)
-	writer_linef(w, `@(link_name="%s")`, cb.c_identifier)
+	writer_linef(w, `@(link_name = "%s")`, cb.c_identifier)
 	if len(ret) > 0 {
 		writer_linef(w, `%s :: proc(%s) -> %s ---`, odin_name, params, ret)
 	} else {
@@ -175,7 +191,13 @@ emit_callable_decl :: proc(w: ^Writer, r: ^Resolver, ns: Gir_Namespace, cb: Gir_
 	}
 }
 
-emit_get_type_decl :: proc(w: ^Writer, r: ^Resolver, ns: Gir_Namespace, c_id: string, used: ^map[string]bool) {
+emit_get_type_decl :: proc(
+	w: ^Writer,
+	r: ^Resolver,
+	ns: Gir_Namespace,
+	c_id: string,
+	used: ^map[string]bool,
+) {
 	if len(c_id) == 0 || c_id == "intern" {
 		return
 	}
@@ -187,7 +209,7 @@ emit_get_type_decl :: proc(w: ^Writer, r: ^Resolver, ns: Gir_Namespace, c_id: st
 		return
 	}
 	used[odin_name] = true
-	writer_linef(w, `@(link_name="%s")`, c_id)
+	writer_linef(w, `@(link_name = "%s")`, c_id)
 	writer_linef(w, `%s :: proc() -> c.size_t ---`, odin_name)
 }
 

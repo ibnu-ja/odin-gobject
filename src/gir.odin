@@ -56,11 +56,11 @@ Gir_Enum :: struct {
 }
 
 Gir_Constant :: struct {
-	name:      string,
-	value:     string,
-	c_type:    string,
-	type_ref:  ^Gir_Type_Ref,
-	doc:       string,
+	name:     string,
+	value:    string,
+	c_type:   string,
+	type_ref: ^Gir_Type_Ref,
+	doc:      string,
 }
 
 Gir_Alias :: struct {
@@ -156,20 +156,20 @@ Gir_Property :: struct {
 }
 
 Gir_Record :: struct {
-	name:                    string,
-	c_type:                  string,
-	glib_type_name:          string,
-	glib_get_type:           string,
+	name:                     string,
+	c_type:                   string,
+	glib_type_name:           string,
+	glib_get_type:            string,
 	glib_is_gtype_struct_for: string,
-	disguised:               bool,
-	opaque:                  bool,
-	foreign_:                bool,
-	deprecated:              bool,
-	fields:                  []Gir_Field,
-	methods:                 []Gir_Callable,
-	constructors:            []Gir_Callable,
-	functions:               []Gir_Callable,
-	doc:                     string,
+	disguised:                bool,
+	opaque:                   bool,
+	foreign_:                 bool,
+	deprecated:               bool,
+	fields:                   []Gir_Field,
+	methods:                  []Gir_Callable,
+	constructors:             []Gir_Callable,
+	functions:                []Gir_Callable,
+	doc:                      string,
 }
 
 Gir_Union :: struct {
@@ -247,7 +247,13 @@ Gir_Repository :: struct {
 }
 
 // Parse a .gir XML file from disk using the supplied allocator (expected: vmem.Arena).
-gir_parse_file :: proc(path: string, allocator: mem.Allocator) -> (repo: Gir_Repository, err: Gir_Error) {
+gir_parse_file :: proc(
+	path: string,
+	allocator: mem.Allocator,
+) -> (
+	repo: Gir_Repository,
+	err: Gir_Error,
+) {
 	data, ok := os.read_entire_file(path, allocator)
 	if ok != nil {
 		return {}, .File_Read_Failed
@@ -256,8 +262,15 @@ gir_parse_file :: proc(path: string, allocator: mem.Allocator) -> (repo: Gir_Rep
 }
 
 // Parse raw .gir XML bytes using the supplied allocator (expected: vmem.Arena).
-gir_parse_bytes :: proc(data: []u8, path: string, allocator: mem.Allocator) -> (repo: Gir_Repository, err: Gir_Error) {
-	opts := xml.Options{
+gir_parse_bytes :: proc(
+	data: []u8,
+	path: string,
+	allocator: mem.Allocator,
+) -> (
+	repo: Gir_Repository,
+	err: Gir_Error,
+) {
+	opts := xml.Options {
 		flags = {.Ignore_Unsupported, .Decode_SGML_Entities, .Unbox_CDATA, .Input_May_Be_Modified},
 	}
 	doc, xerr := xml.parse_bytes(data, opts, path, xml.default_error_handler, allocator)
@@ -285,10 +298,10 @@ gir_parse_bytes :: proc(data: []u8, path: string, allocator: mem.Allocator) -> (
 		child := &doc.elements[cid]
 		switch child.ident {
 		case "include":
-			append(&includes, Gir_Include{
-				name    = xml_attr(child, "name"),
-				version = xml_attr(child, "version"),
-			})
+			append(
+				&includes,
+				Gir_Include{name = xml_attr(child, "name"), version = xml_attr(child, "version")},
+			)
 		case "c:include":
 			if n := xml_attr(child, "name"); len(n) > 0 {
 				append(&c_includes, n)
@@ -387,7 +400,11 @@ parse_direction :: proc(s: string) -> Gir_Param_Direction {
 }
 
 @(private)
-parse_namespace :: proc(doc: ^xml.Document, el: ^xml.Element, allocator: mem.Allocator) -> Gir_Namespace {
+parse_namespace :: proc(
+	doc: ^xml.Document,
+	el: ^xml.Element,
+	allocator: mem.Allocator,
+) -> Gir_Namespace {
 	ns: Gir_Namespace
 	ns.name = xml_attr(el, "name")
 	ns.version = xml_attr(el, "version")
@@ -450,7 +467,11 @@ parse_namespace :: proc(doc: ^xml.Document, el: ^xml.Element, allocator: mem.All
 }
 
 @(private)
-parse_type_ref :: proc(doc: ^xml.Document, el: ^xml.Element, allocator: mem.Allocator) -> ^Gir_Type_Ref {
+parse_type_ref :: proc(
+	doc: ^xml.Document,
+	el: ^xml.Element,
+	allocator: mem.Allocator,
+) -> ^Gir_Type_Ref {
 	tr := new(Gir_Type_Ref, allocator)
 	tr.fixed_size = -1
 	tr.length_index = -1
@@ -500,7 +521,12 @@ parse_type_ref :: proc(doc: ^xml.Document, el: ^xml.Element, allocator: mem.Allo
 }
 
 @(private)
-parse_enum :: proc(doc: ^xml.Document, el: ^xml.Element, is_bitfield: bool, allocator: mem.Allocator) -> Gir_Enum {
+parse_enum :: proc(
+	doc: ^xml.Document,
+	el: ^xml.Element,
+	is_bitfield: bool,
+	allocator: mem.Allocator,
+) -> Gir_Enum {
 	e: Gir_Enum
 	e.name = xml_attr(el, "name")
 	e.c_type = xml_attr(el, "c:type")
@@ -521,7 +547,7 @@ parse_enum :: proc(doc: ^xml.Document, el: ^xml.Element, is_bitfield: bool, allo
 		case "doc":
 			e.doc = xml_text(child, allocator)
 		case "member":
-			m := Gir_Member{
+			m := Gir_Member {
 				name         = xml_attr(child, "name"),
 				value        = xml_attr(child, "value"),
 				c_identifier = xml_attr(child, "c:identifier"),
@@ -543,8 +569,12 @@ parse_enum :: proc(doc: ^xml.Document, el: ^xml.Element, is_bitfield: bool, allo
 }
 
 @(private)
-parse_constant :: proc(doc: ^xml.Document, el: ^xml.Element, allocator: mem.Allocator) -> Gir_Constant {
-	c := Gir_Constant{
+parse_constant :: proc(
+	doc: ^xml.Document,
+	el: ^xml.Element,
+	allocator: mem.Allocator,
+) -> Gir_Constant {
+	c := Gir_Constant {
 		name   = xml_attr(el, "name"),
 		value  = xml_attr(el, "value"),
 		c_type = xml_attr(el, "c:type"),
@@ -567,7 +597,7 @@ parse_constant :: proc(doc: ^xml.Document, el: ^xml.Element, allocator: mem.Allo
 
 @(private)
 parse_alias :: proc(doc: ^xml.Document, el: ^xml.Element, allocator: mem.Allocator) -> Gir_Alias {
-	a := Gir_Alias{
+	a := Gir_Alias {
 		name   = xml_attr(el, "name"),
 		c_type = xml_attr(el, "c:type"),
 	}
@@ -589,7 +619,7 @@ parse_alias :: proc(doc: ^xml.Document, el: ^xml.Element, allocator: mem.Allocat
 
 @(private)
 parse_param :: proc(doc: ^xml.Document, el: ^xml.Element, allocator: mem.Allocator) -> Gir_Param {
-	p := Gir_Param{
+	p := Gir_Param {
 		name             = xml_attr(el, "name"),
 		direction        = parse_direction(xml_attr(el, "direction")),
 		nullable         = xml_attr_bool(el, "nullable"),
@@ -620,7 +650,11 @@ parse_param :: proc(doc: ^xml.Document, el: ^xml.Element, allocator: mem.Allocat
 }
 
 @(private)
-parse_return :: proc(doc: ^xml.Document, el: ^xml.Element, allocator: mem.Allocator) -> ^Gir_Return {
+parse_return :: proc(
+	doc: ^xml.Document,
+	el: ^xml.Element,
+	allocator: mem.Allocator,
+) -> ^Gir_Return {
 	r := new(Gir_Return, allocator)
 	r.transfer = parse_transfer(xml_attr(el, "transfer-ownership"))
 	r.nullable = xml_attr_bool(el, "nullable")
@@ -642,8 +676,13 @@ parse_return :: proc(doc: ^xml.Document, el: ^xml.Element, allocator: mem.Alloca
 }
 
 @(private)
-parse_callable :: proc(doc: ^xml.Document, el: ^xml.Element, kind: Gir_Callable_Kind, allocator: mem.Allocator) -> Gir_Callable {
-	cb := Gir_Callable{
+parse_callable :: proc(
+	doc: ^xml.Document,
+	el: ^xml.Element,
+	kind: Gir_Callable_Kind,
+	allocator: mem.Allocator,
+) -> Gir_Callable {
+	cb := Gir_Callable {
 		kind           = kind,
 		name           = xml_attr(el, "name"),
 		c_identifier   = xml_attr(el, "c:identifier"),
@@ -690,7 +729,7 @@ parse_callable :: proc(doc: ^xml.Document, el: ^xml.Element, kind: Gir_Callable_
 
 @(private)
 parse_field :: proc(doc: ^xml.Document, el: ^xml.Element, allocator: mem.Allocator) -> Gir_Field {
-	f := Gir_Field{
+	f := Gir_Field {
 		name     = xml_attr(el, "name"),
 		readable = xml_attr_bool(el, "readable", true),
 		writable = xml_attr_bool(el, "writable"),
@@ -718,8 +757,12 @@ parse_field :: proc(doc: ^xml.Document, el: ^xml.Element, allocator: mem.Allocat
 }
 
 @(private)
-parse_property :: proc(doc: ^xml.Document, el: ^xml.Element, allocator: mem.Allocator) -> Gir_Property {
-	p := Gir_Property{
+parse_property :: proc(
+	doc: ^xml.Document,
+	el: ^xml.Element,
+	allocator: mem.Allocator,
+) -> Gir_Property {
+	p := Gir_Property {
 		name           = xml_attr(el, "name"),
 		readable       = xml_attr_bool(el, "readable", true),
 		writable       = xml_attr_bool(el, "writable"),
@@ -744,17 +787,21 @@ parse_property :: proc(doc: ^xml.Document, el: ^xml.Element, allocator: mem.Allo
 }
 
 @(private)
-parse_record :: proc(doc: ^xml.Document, el: ^xml.Element, allocator: mem.Allocator) -> Gir_Record {
-	r := Gir_Record{
-		name                    = xml_attr(el, "name"),
-		c_type                  = xml_attr(el, "c:type"),
-		glib_type_name          = xml_attr(el, "glib:type-name"),
-		glib_get_type           = xml_attr(el, "glib:get-type"),
+parse_record :: proc(
+	doc: ^xml.Document,
+	el: ^xml.Element,
+	allocator: mem.Allocator,
+) -> Gir_Record {
+	r := Gir_Record {
+		name                     = xml_attr(el, "name"),
+		c_type                   = xml_attr(el, "c:type"),
+		glib_type_name           = xml_attr(el, "glib:type-name"),
+		glib_get_type            = xml_attr(el, "glib:get-type"),
 		glib_is_gtype_struct_for = xml_attr(el, "glib:is-gtype-struct-for"),
-		disguised               = xml_attr_bool(el, "disguised"),
-		opaque                  = xml_attr_bool(el, "opaque"),
-		foreign_                = xml_attr_bool(el, "foreign"),
-		deprecated              = xml_attr_bool(el, "deprecated"),
+		disguised                = xml_attr_bool(el, "disguised"),
+		opaque                   = xml_attr_bool(el, "opaque"),
+		foreign_                 = xml_attr_bool(el, "foreign"),
+		deprecated               = xml_attr_bool(el, "deprecated"),
 	}
 	fields := make([dynamic]Gir_Field, 0, 8, allocator)
 	methods := make([dynamic]Gir_Callable, 0, 8, allocator)
@@ -796,7 +843,7 @@ parse_record :: proc(doc: ^xml.Document, el: ^xml.Element, allocator: mem.Alloca
 
 @(private)
 parse_union :: proc(doc: ^xml.Document, el: ^xml.Element, allocator: mem.Allocator) -> Gir_Union {
-	u := Gir_Union{
+	u := Gir_Union {
 		name           = xml_attr(el, "name"),
 		c_type         = xml_attr(el, "c:type"),
 		glib_type_name = xml_attr(el, "glib:type-name"),
@@ -843,7 +890,7 @@ parse_union :: proc(doc: ^xml.Document, el: ^xml.Element, allocator: mem.Allocat
 
 @(private)
 parse_class :: proc(doc: ^xml.Document, el: ^xml.Element, allocator: mem.Allocator) -> Gir_Class {
-	cl := Gir_Class{
+	cl := Gir_Class {
 		name             = xml_attr(el, "name"),
 		c_type           = xml_attr(el, "c:type"),
 		parent           = xml_attr(el, "parent"),
@@ -905,8 +952,12 @@ parse_class :: proc(doc: ^xml.Document, el: ^xml.Element, allocator: mem.Allocat
 }
 
 @(private)
-parse_interface :: proc(doc: ^xml.Document, el: ^xml.Element, allocator: mem.Allocator) -> Gir_Interface {
-	iface := Gir_Interface{
+parse_interface :: proc(
+	doc: ^xml.Document,
+	el: ^xml.Element,
+	allocator: mem.Allocator,
+) -> Gir_Interface {
+	iface := Gir_Interface {
 		name             = xml_attr(el, "name"),
 		c_type           = xml_attr(el, "c:type"),
 		deprecated       = xml_attr_bool(el, "deprecated"),

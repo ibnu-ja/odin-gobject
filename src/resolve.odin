@@ -1,10 +1,10 @@
 package main
 
+import "core:fmt"
 import "core:mem"
 import "core:os"
 import "core:slice"
 import "core:strings"
-import "core:fmt"
 
 Type_Kind :: enum {
 	Unknown,
@@ -35,11 +35,11 @@ Resolver :: struct {
 }
 
 resolver_init :: proc(search_paths: []string, allocator: mem.Allocator) -> Resolver {
-	return Resolver{
-		allocator    = allocator,
+	return Resolver {
+		allocator = allocator,
 		search_paths = search_paths,
-		repos        = make(map[string]Gir_Repository, 32, allocator),
-		type_table   = make(map[string]Resolved_Type, 2048, allocator),
+		repos = make(map[string]Gir_Repository, 32, allocator),
+		type_table = make(map[string]Resolved_Type, 2048, allocator),
 		c_type_table = make(map[string]Resolved_Type, 2048, allocator),
 	}
 }
@@ -90,7 +90,11 @@ resolver_add_repo :: proc(r: ^Resolver, repo: Gir_Repository) -> string {
 
 @(private)
 register_type :: proc(r: ^Resolver, ns_name, type_name, c_type: string, kind: Type_Kind) {
-	rt := Resolved_Type{ns = ns_name, name = type_name, kind = kind}
+	rt := Resolved_Type {
+		ns   = ns_name,
+		name = type_name,
+		kind = kind,
+	}
 	key := fmt.aprintf("%s.%s", ns_name, type_name, allocator = r.allocator)
 	r.type_table[key] = rt
 	if len(c_type) > 0 {
@@ -322,7 +326,12 @@ count_c_ptr_depth :: proc(c_type: string) -> int {
 
 // Resolve a Gir_Type_Ref inside `current_ns` into an Odin type string.
 // Returns "" for void/none return values.
-resolve_type_expr :: proc(r: ^Resolver, current_ns: string, tr: ^Gir_Type_Ref, is_out_param := false) -> string {
+resolve_type_expr :: proc(
+	r: ^Resolver,
+	current_ns: string,
+	tr: ^Gir_Type_Ref,
+	is_out_param := false,
+) -> string {
 	if tr == nil {
 		return "rawptr"
 	}
@@ -345,7 +354,10 @@ resolve_type_expr :: proc(r: ^Resolver, current_ns: string, tr: ^Gir_Type_Ref, i
 			arr_str := fmt.aprintf("[%d]%s", tr.fixed_size, elem_str, allocator = r.allocator)
 			total_stars := count_c_ptr_depth(tr.c_type)
 			if total_stars > elem_stars {
-				return strings.concatenate({strings.repeat("^", total_stars - elem_stars, r.allocator), arr_str}, r.allocator)
+				return strings.concatenate(
+					{strings.repeat("^", total_stars - elem_stars, r.allocator), arr_str},
+					r.allocator,
+				)
 			}
 			if is_out_param {
 				return strings.concatenate({"^", arr_str}, r.allocator)
@@ -362,7 +374,10 @@ resolve_type_expr :: proc(r: ^Resolver, current_ns: string, tr: ^Gir_Type_Ref, i
 		}
 		base := fmt.aprintf("[^]%s", elem_str, allocator = r.allocator)
 		if extra_stars > 0 {
-			return strings.concatenate({strings.repeat("^", extra_stars, r.allocator), base}, r.allocator)
+			return strings.concatenate(
+				{strings.repeat("^", extra_stars, r.allocator), base},
+				r.allocator,
+			)
 		}
 		return base
 	}
@@ -376,7 +391,10 @@ resolve_type_expr :: proc(r: ^Resolver, current_ns: string, tr: ^Gir_Type_Ref, i
 			if ptr_depth == 1 {
 				return "rawptr"
 			}
-			return strings.concatenate({strings.repeat("^", ptr_depth - 1, r.allocator), "rawptr"}, r.allocator)
+			return strings.concatenate(
+				{strings.repeat("^", ptr_depth - 1, r.allocator), "rawptr"},
+				r.allocator,
+			)
 		}
 		return ""
 	}
@@ -384,7 +402,10 @@ resolve_type_expr :: proc(r: ^Resolver, current_ns: string, tr: ^Gir_Type_Ref, i
 	// Special-case utf8 / filename (C type is gchar*/char*)
 	if name == "utf8" || name == "filename" {
 		if ptr_depth >= 2 {
-			return strings.concatenate({strings.repeat("^", ptr_depth - 1, r.allocator), "cstring"}, r.allocator)
+			return strings.concatenate(
+				{strings.repeat("^", ptr_depth - 1, r.allocator), "cstring"},
+				r.allocator,
+			)
 		}
 		if is_out_param && ptr_depth == 0 {
 			return "^cstring"
@@ -395,7 +416,10 @@ resolve_type_expr :: proc(r: ^Resolver, current_ns: string, tr: ^Gir_Type_Ref, i
 	// Special-case gpointer / gconstpointer
 	if name == "gpointer" || name == "gconstpointer" {
 		if ptr_depth >= 1 {
-			return strings.concatenate({strings.repeat("^", ptr_depth, r.allocator), "rawptr"}, r.allocator)
+			return strings.concatenate(
+				{strings.repeat("^", ptr_depth, r.allocator), "rawptr"},
+				r.allocator,
+			)
 		}
 		if is_out_param {
 			return "^rawptr"
@@ -406,7 +430,10 @@ resolve_type_expr :: proc(r: ^Resolver, current_ns: string, tr: ^Gir_Type_Ref, i
 	// Primitives
 	if prim, is_prim := map_primitive_type(name); is_prim {
 		if ptr_depth > 0 {
-			return strings.concatenate({strings.repeat("^", ptr_depth, r.allocator), prim}, r.allocator)
+			return strings.concatenate(
+				{strings.repeat("^", ptr_depth, r.allocator), prim},
+				r.allocator,
+			)
 		}
 		if is_out_param {
 			return strings.concatenate({"^", prim}, r.allocator)
@@ -459,7 +486,10 @@ resolve_type_expr :: proc(r: ^Resolver, current_ns: string, tr: ^Gir_Type_Ref, i
 
 	// Ensure pointer depth for out params and C pointer types
 	if ptr_depth > 0 {
-		return strings.concatenate({strings.repeat("^", ptr_depth, r.allocator), base}, r.allocator)
+		return strings.concatenate(
+			{strings.repeat("^", ptr_depth, r.allocator), base},
+			r.allocator,
+		)
 	}
 	if is_out_param {
 		return strings.concatenate({"^", base}, r.allocator)
@@ -488,18 +518,87 @@ escape_ident :: proc(name: string, allocator: mem.Allocator) -> string {
 
 is_odin_keyword_or_builtin :: proc(s: string) -> bool {
 	switch s {
-	case "asm", "auto_cast", "bit_field", "bit_set", "break", "case", "cast",
-	     "context", "continue", "defer", "distinct", "do", "dynamic", "else",
-	     "enum", "fallthrough", "for", "foreign", "if", "import", "in", "map",
-	     "matrix", "not_in", "or_break", "or_continue", "or_else", "or_return",
-	     "package", "proc", "return", "struct", "switch", "transmute", "typeid",
-	     "union", "using", "when", "where",
+	case "asm",
+	     "auto_cast",
+	     "bit_field",
+	     "bit_set",
+	     "break",
+	     "case",
+	     "cast",
+	     "context",
+	     "continue",
+	     "defer",
+	     "distinct",
+	     "do",
+	     "dynamic",
+	     "else",
+	     "enum",
+	     "fallthrough",
+	     "for",
+	     "foreign",
+	     "if",
+	     "import",
+	     "in",
+	     "map",
+	     "matrix",
+	     "not_in",
+	     "or_break",
+	     "or_continue",
+	     "or_else",
+	     "or_return",
+	     "package",
+	     "proc",
+	     "return",
+	     "struct",
+	     "switch",
+	     "transmute",
+	     "typeid",
+	     "union",
+	     "using",
+	     "when",
+	     "where",
 	     // Colliding builtins/packages
-	     "type", "string", "int", "uint", "len", "cap", "min", "max", "abs",
-	     "copy", "rawptr", "cstring", "rune", "byte", "bool", "b8", "b16", "b32",
-	     "b64", "i8", "i16", "i32", "i64", "u8", "u16", "u32", "u64", "f16",
-	     "f32", "f64", "any", "nil", "true", "false", "size_of", "align_of",
-	     "offset_of", "type_of", "error", "c", "lib":
+	     "type",
+	     "string",
+	     "int",
+	     "uint",
+	     "len",
+	     "cap",
+	     "min",
+	     "max",
+	     "abs",
+	     "copy",
+	     "rawptr",
+	     "cstring",
+	     "rune",
+	     "byte",
+	     "bool",
+	     "b8",
+	     "b16",
+	     "b32",
+	     "b64",
+	     "i8",
+	     "i16",
+	     "i32",
+	     "i64",
+	     "u8",
+	     "u16",
+	     "u32",
+	     "u64",
+	     "f16",
+	     "f32",
+	     "f64",
+	     "any",
+	     "nil",
+	     "true",
+	     "false",
+	     "size_of",
+	     "align_of",
+	     "offset_of",
+	     "type_of",
+	     "error",
+	     "c",
+	     "lib":
 		return true
 	}
 	return false

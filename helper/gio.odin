@@ -1,9 +1,9 @@
 package helper
 
+import gio "../bindings/gio"
 import "core:c"
 import "core:os"
 import "core:strings"
-import gio "../bindings/gio"
 
 application_run :: proc(app: ^gio.Application, args := os.args) -> c.int {
 	if len(args) == 0 {

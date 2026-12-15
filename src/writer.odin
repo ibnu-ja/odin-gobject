@@ -11,11 +11,7 @@ Writer :: struct {
 }
 
 writer_init :: proc(allocator: mem.Allocator) -> Writer {
-	return Writer{
-		b         = strings.builder_make(allocator),
-		indent    = 0,
-		allocator = allocator,
-	}
+	return Writer{b = strings.builder_make(allocator), indent = 0, allocator = allocator}
 }
 
 writer_indent :: proc(w: ^Writer) {

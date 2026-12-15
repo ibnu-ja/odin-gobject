@@ -1,12 +1,12 @@
 package runtime_tests
 
+import glib "../../bindings/glib"
+import gobject "../../bindings/gobject"
+import gst "../../bindings/gst"
+import gtk "../../bindings/gtk"
 import "base:runtime"
 import "core:c"
 import "core:testing"
-import glib "../../bindings/glib"
-import gobject "../../bindings/gobject"
-import gtk "../../bindings/gtk"
-import gst "../../bindings/gst"
 
 @(test)
 test_glib_string_bytes_error :: proc(t: ^testing.T) {
@@ -35,9 +35,9 @@ test_glib_string_bytes_error :: proc(t: ^testing.T) {
 }
 
 Callback_State :: struct {
-	ctx:      runtime.Context,
-	loop:     ^glib.MainLoop,
-	ran:      bool,
+	ctx:       runtime.Context,
+	loop:      ^glib.MainLoop,
+	ran:       bool,
 	destroyed: bool,
 }
 
@@ -60,7 +60,7 @@ test_glib_idle_callback_and_destroy_notify :: proc(t: ^testing.T) {
 	loop := glib.main_loop_new(nil, false)
 	defer glib.main_loop_unref(loop)
 
-	state := Callback_State{
+	state := Callback_State {
 		ctx  = context,
 		loop = loop,
 	}

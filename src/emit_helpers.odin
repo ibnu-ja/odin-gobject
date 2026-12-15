@@ -5,14 +5,24 @@ import "core:slice"
 import "core:strings"
 
 // Emit minimal opt-in signal name constants for classes and interfaces.
-emit_signal_constants :: proc(w: ^Writer, r: ^Resolver, ns: Gir_Namespace, used: ^map[string]bool) {
+emit_signal_constants :: proc(
+	w: ^Writer,
+	r: ^Resolver,
+	ns: Gir_Namespace,
+	used: ^map[string]bool,
+) {
 	for cl in ns.classes {
 		if len(cl.signals) == 0 {
 			continue
 		}
 		cl_upper := strings.to_upper(escape_ident(cl.name, r.allocator), r.allocator)
 		for sig in cl.signals {
-			sig_upper, _ := strings.replace_all(strings.to_upper(sig.name, r.allocator), "-", "_", r.allocator)
+			sig_upper, _ := strings.replace_all(
+				strings.to_upper(sig.name, r.allocator),
+				"-",
+				"_",
+				r.allocator,
+			)
 			cname := fmt.aprintf("SIGNAL_%s_%s", cl_upper, sig_upper, allocator = r.allocator)
 			if used[cname] {
 				continue
@@ -27,7 +37,12 @@ emit_signal_constants :: proc(w: ^Writer, r: ^Resolver, ns: Gir_Namespace, used:
 		}
 		if_upper := strings.to_upper(escape_ident(iface.name, r.allocator), r.allocator)
 		for sig in iface.signals {
-			sig_upper, _ := strings.replace_all(strings.to_upper(sig.name, r.allocator), "-", "_", r.allocator)
+			sig_upper, _ := strings.replace_all(
+				strings.to_upper(sig.name, r.allocator),
+				"-",
+				"_",
+				r.allocator,
+			)
 			cname := fmt.aprintf("SIGNAL_%s_%s", if_upper, sig_upper, allocator = r.allocator)
 			if used[cname] {
 				continue
@@ -49,7 +64,7 @@ emit_namespace :: proc(r: ^Resolver, ns_name: string) -> (output: string, ok: bo
 	used := make(map[string]bool, 1024, r.allocator)
 	body := writer_init(r.allocator)
 	r.active_deps = make(map[string]bool, 16, r.allocator)
-	defer { r.active_deps = nil }
+	defer {r.active_deps = nil}
 
 	// Types first
 	for a in ns.aliases {

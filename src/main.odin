@@ -1,11 +1,11 @@
 package main
 
 import "core:fmt"
+import vmem "core:mem/virtual"
 import "core:os"
 import "core:strings"
-import vmem "core:mem/virtual"
 
-DEFAULT_TARGETS :: []Gir_Include{
+DEFAULT_TARGETS :: []Gir_Include {
 	{name = "GLib", version = "2.0"},
 	{name = "GObject", version = "2.0"},
 	{name = "Gio", version = "2.0"},

@@ -12,10 +12,10 @@ Mode :: enum c.int {
 }
 
 Flags_Flag :: enum c.int {
-	READ = 0,
+	READ  = 0,
 	WRITE = 1,
 }
-Flags :: bit_set[Flags_Flag; c.uint]
+Flags :: bit_set[Flags_Flag;c.uint]
 Flags_NONE :: Flags{}
 
 Notify :: #type proc "c" (data: rawptr)
@@ -43,14 +43,14 @@ VERSION :: 42
 foreign import lib "system:demo-1"
 
 foreign lib {
-	@(link_name="demo_log")
+	@(link_name = "demo_log")
 	log :: proc(fmt: cstring, #c_vararg args: ..any) ---
 	// return transfer: full, nullable: false
-	@(link_name="demo_widget_new")
+	@(link_name = "demo_widget_new")
 	widget_new :: proc(title: cstring) -> ^Widget ---
-	@(link_name="demo_widget_measure")
+	@(link_name = "demo_widget_measure")
 	widget_measure :: proc(self: ^Widget, out_w: ^c.int, items: [^]cstring, n_items: c.size_t, error_: ^rawptr) -> b32 ---
-	@(link_name="demo_runnable_run")
+	@(link_name = "demo_runnable_run")
 	runnable_run :: proc(self: ^Runnable) ---
 }
 

@@ -9,9 +9,9 @@ BusType :: enum c.int {
 	// An alias for the message bus that activated the process, if any.
 	STARTER = -1,
 	// Not a message bus.
-	NONE = 0,
+	NONE    = 0,
 	// The system-wide message bus.
-	SYSTEM = 1,
+	SYSTEM  = 1,
 	// The login session message bus.
 	SESSION = 2,
 }
@@ -19,143 +19,143 @@ BusType :: enum c.int {
 // Results returned from g_converter_convert().
 ConverterResult :: enum c.int {
 	// There was an error during conversion.
-	ERROR = 0,
+	ERROR     = 0,
 	// Some data was consumed or produced
 	CONVERTED = 1,
 	// The conversion is finished
-	FINISHED = 2,
+	FINISHED  = 2,
 	// Flushing is finished
-	FLUSHED = 3,
+	FLUSHED   = 3,
 }
 
 // Enumeration describing different kinds of native credential types.
 CredentialsType :: enum c.int {
 	// Indicates an invalid native credential type.
-	INVALID = 0,
+	INVALID              = 0,
 	// The native credentials type is a `struct ucred`.
-	LINUX_UCRED = 1,
+	LINUX_UCRED          = 1,
 	// The native credentials type is a `struct cmsgcred`.
-	FREEBSD_CMSGCRED = 2,
+	FREEBSD_CMSGCRED     = 2,
 	// The native credentials type is a `struct sockpeercred`. Added in 2.30.
 	OPENBSD_SOCKPEERCRED = 3,
 	// The native credentials type is a `ucred_t`. Added in 2.40.
-	SOLARIS_UCRED = 4,
+	SOLARIS_UCRED        = 4,
 	// The native credentials type is a `struct unpcbid`. Added in 2.42.
-	NETBSD_UNPCBID = 5,
+	NETBSD_UNPCBID       = 5,
 	// The native credentials type is a `struct xucred`. Added in 2.66.
-	APPLE_XUCRED = 6,
+	APPLE_XUCRED         = 6,
 	// The native credentials type is a PID `DWORD`. Added in 2.72.
-	WIN32_PID = 7,
+	WIN32_PID            = 7,
 }
 
 // Error codes for the %G_DBUS_ERROR error domain.
 DBusError :: enum c.int {
 	// A generic error; "something went wrong" - see the error message for
 	// more.
-	FAILED = 0,
+	FAILED                           = 0,
 	// There was not enough memory to complete an operation.
-	NO_MEMORY = 1,
+	NO_MEMORY                        = 1,
 	// The bus doesn't know how to launch a service to supply the bus name
 	// you wanted.
-	SERVICE_UNKNOWN = 2,
+	SERVICE_UNKNOWN                  = 2,
 	// The bus name you referenced doesn't exist (i.e. no application owns
 	// it).
-	NAME_HAS_NO_OWNER = 3,
+	NAME_HAS_NO_OWNER                = 3,
 	// No reply to a message expecting one, usually means a timeout occurred.
-	NO_REPLY = 4,
+	NO_REPLY                         = 4,
 	// Something went wrong reading or writing to a socket, for example.
-	IO_ERROR = 5,
+	IO_ERROR                         = 5,
 	// A D-Bus bus address was malformed.
-	BAD_ADDRESS = 6,
+	BAD_ADDRESS                      = 6,
 	// Requested operation isn't supported (like ENOSYS on UNIX).
-	NOT_SUPPORTED = 7,
+	NOT_SUPPORTED                    = 7,
 	// Some limited resource is exhausted.
-	LIMITS_EXCEEDED = 8,
+	LIMITS_EXCEEDED                  = 8,
 	// Security restrictions don't allow doing what you're trying to do.
-	ACCESS_DENIED = 9,
+	ACCESS_DENIED                    = 9,
 	// Authentication didn't work.
-	AUTH_FAILED = 10,
+	AUTH_FAILED                      = 10,
 	// Unable to connect to server (probably caused by ECONNREFUSED on a
 	// socket).
-	NO_SERVER = 11,
+	NO_SERVER                        = 11,
 	// Certain timeout errors, possibly ETIMEDOUT on a socket.  Note that
 	// %G_DBUS_ERROR_NO_REPLY is used for message reply timeouts. Warning:
 	// this is confusingly-named given that %G_DBUS_ERROR_TIMED_OUT also
 	// exists. We can't fix it for compatibility reasons so just be
 	// careful.
-	TIMEOUT = 12,
+	TIMEOUT                          = 12,
 	// No network access (probably ENETUNREACH on a socket).
-	NO_NETWORK = 13,
+	NO_NETWORK                       = 13,
 	// Can't bind a socket since its address is in use (i.e. EADDRINUSE).
-	ADDRESS_IN_USE = 14,
+	ADDRESS_IN_USE                   = 14,
 	// The connection is disconnected and you're trying to use it.
-	DISCONNECTED = 15,
+	DISCONNECTED                     = 15,
 	// Invalid arguments passed to a method call.
-	INVALID_ARGS = 16,
+	INVALID_ARGS                     = 16,
 	// Missing file.
-	FILE_NOT_FOUND = 17,
+	FILE_NOT_FOUND                   = 17,
 	// Existing file and the operation you're using does not silently overwrite.
-	FILE_EXISTS = 18,
+	FILE_EXISTS                      = 18,
 	// Method name you invoked isn't known by the object you invoked it on.
-	UNKNOWN_METHOD = 19,
+	UNKNOWN_METHOD                   = 19,
 	// Certain timeout errors, e.g. while starting a service. Warning: this is
 	// confusingly-named given that %G_DBUS_ERROR_TIMEOUT also exists. We
 	// can't fix it for compatibility reasons so just be careful.
-	TIMED_OUT = 20,
+	TIMED_OUT                        = 20,
 	// Tried to remove or modify a match rule that didn't exist.
-	MATCH_RULE_NOT_FOUND = 21,
+	MATCH_RULE_NOT_FOUND             = 21,
 	// The match rule isn't syntactically valid.
-	MATCH_RULE_INVALID = 22,
+	MATCH_RULE_INVALID               = 22,
 	// While starting a new process, the exec() call failed.
-	SPAWN_EXEC_FAILED = 23,
+	SPAWN_EXEC_FAILED                = 23,
 	// While starting a new process, the fork() call failed.
-	SPAWN_FORK_FAILED = 24,
+	SPAWN_FORK_FAILED                = 24,
 	// While starting a new process, the child exited with a status code.
-	SPAWN_CHILD_EXITED = 25,
+	SPAWN_CHILD_EXITED               = 25,
 	// While starting a new process, the child exited on a signal.
-	SPAWN_CHILD_SIGNALED = 26,
+	SPAWN_CHILD_SIGNALED             = 26,
 	// While starting a new process, something went wrong.
-	SPAWN_FAILED = 27,
+	SPAWN_FAILED                     = 27,
 	// We failed to setup the environment correctly.
-	SPAWN_SETUP_FAILED = 28,
+	SPAWN_SETUP_FAILED               = 28,
 	// We failed to setup the config parser correctly.
-	SPAWN_CONFIG_INVALID = 29,
+	SPAWN_CONFIG_INVALID             = 29,
 	// Bus name was not valid.
-	SPAWN_SERVICE_INVALID = 30,
+	SPAWN_SERVICE_INVALID            = 30,
 	// Service file not found in system-services directory.
-	SPAWN_SERVICE_NOT_FOUND = 31,
+	SPAWN_SERVICE_NOT_FOUND          = 31,
 	// Permissions are incorrect on the setuid helper.
-	SPAWN_PERMISSIONS_INVALID = 32,
+	SPAWN_PERMISSIONS_INVALID        = 32,
 	// Service file invalid (Name, User or Exec missing).
-	SPAWN_FILE_INVALID = 33,
+	SPAWN_FILE_INVALID               = 33,
 	// Tried to get a UNIX process ID and it wasn't available.
-	SPAWN_NO_MEMORY = 34,
+	SPAWN_NO_MEMORY                  = 34,
 	// Tried to get a UNIX process ID and it wasn't available.
-	UNIX_PROCESS_ID_UNKNOWN = 35,
+	UNIX_PROCESS_ID_UNKNOWN          = 35,
 	// A type signature is not valid.
-	INVALID_SIGNATURE = 36,
+	INVALID_SIGNATURE                = 36,
 	// A file contains invalid syntax or is otherwise broken.
-	INVALID_FILE_CONTENT = 37,
+	INVALID_FILE_CONTENT             = 37,
 	// Asked for SELinux security context and it wasn't available.
 	SELINUX_SECURITY_CONTEXT_UNKNOWN = 38,
 	// Asked for ADT audit data and it wasn't available.
-	ADT_AUDIT_DATA_UNKNOWN = 39,
+	ADT_AUDIT_DATA_UNKNOWN           = 39,
 	// There's already an object with the requested object path.
-	OBJECT_PATH_IN_USE = 40,
+	OBJECT_PATH_IN_USE               = 40,
 	// Object you invoked a method on isn't known. Since 2.42
-	UNKNOWN_OBJECT = 41,
+	UNKNOWN_OBJECT                   = 41,
 	// Interface you invoked a method on isn't known by the object. Since 2.42
-	UNKNOWN_INTERFACE = 42,
+	UNKNOWN_INTERFACE                = 42,
 	// Property you tried to access isn't known by the object. Since 2.42
-	UNKNOWN_PROPERTY = 43,
+	UNKNOWN_PROPERTY                 = 43,
 	// Property you tried to set is read-only. Since 2.42
-	PROPERTY_READ_ONLY = 44,
+	PROPERTY_READ_ONLY               = 44,
 }
 
 // Enumeration used to describe the byte order of a D-Bus message.
 DBusMessageByteOrder :: enum c.int {
 	// The byte order is big endian.
-	BIG_ENDIAN = 66,
+	BIG_ENDIAN    = 66,
 	// The byte order is little endian.
 	LITTLE_ENDIAN = 108,
 }
@@ -163,23 +163,23 @@ DBusMessageByteOrder :: enum c.int {
 // Header fields used in #GDBusMessage.
 DBusMessageHeaderField :: enum c.int {
 	// Not a valid header field.
-	INVALID = 0,
+	INVALID      = 0,
 	// The object path.
-	PATH = 1,
+	PATH         = 1,
 	// The interface name.
-	INTERFACE = 2,
+	INTERFACE    = 2,
 	// The method or signal name.
-	MEMBER = 3,
+	MEMBER       = 3,
 	// The name of the error that occurred.
-	ERROR_NAME = 4,
+	ERROR_NAME   = 4,
 	// The serial number the message is a reply to.
 	REPLY_SERIAL = 5,
 	// The name the message is intended for.
-	DESTINATION = 6,
+	DESTINATION  = 6,
 	// Unique name of the sender of the message (filled in by the bus).
-	SENDER = 7,
+	SENDER       = 7,
 	// The signature of the message body.
-	SIGNATURE = 8,
+	SIGNATURE    = 8,
 	// The number of UNIX file descriptors that accompany the message.
 	NUM_UNIX_FDS = 9,
 }
@@ -187,52 +187,52 @@ DBusMessageHeaderField :: enum c.int {
 // Message types used in #GDBusMessage.
 DBusMessageType :: enum c.int {
 	// Message is of invalid type.
-	INVALID = 0,
+	INVALID       = 0,
 	// Method call.
-	METHOD_CALL = 1,
+	METHOD_CALL   = 1,
 	// Method reply.
 	METHOD_RETURN = 2,
 	// Error reply.
-	ERROR = 3,
+	ERROR         = 3,
 	// Signal emission.
-	SIGNAL = 4,
+	SIGNAL        = 4,
 }
 
 // #GDataStreamByteOrder is used to ensure proper endianness of streaming data sources
 // across various machine architectures.
 DataStreamByteOrder :: enum c.int {
 	// Selects Big Endian byte order.
-	BIG_ENDIAN = 0,
+	BIG_ENDIAN    = 0,
 	// Selects Little Endian byte order.
 	LITTLE_ENDIAN = 1,
 	// Selects endianness based on host machine's architecture.
-	HOST_ENDIAN = 2,
+	HOST_ENDIAN   = 2,
 }
 
 // #GDataStreamNewlineType is used when checking for or setting the line endings for a given file.
 DataStreamNewlineType :: enum c.int {
 	// Selects "LF" line endings, common on most modern UNIX platforms.
-	LF = 0,
+	LF    = 0,
 	// Selects "CR" line endings.
-	CR = 1,
+	CR    = 1,
 	// Selects "CR, LF" line ending, common on Microsoft Windows.
 	CR_LF = 2,
 	// Automatically try to handle any line ending type.
-	ANY = 3,
+	ANY   = 3,
 }
 
 // Enumeration describing how a drive can be started/stopped.
 DriveStartStopType :: enum c.int {
 	// Unknown or drive doesn't support
 	//    start/stop.
-	UNKNOWN = 0,
+	UNKNOWN   = 0,
 	// The stop method will physically
 	//    shut down the drive and e.g. power down the port the drive is
 	//    attached to.
-	SHUTDOWN = 1,
+	SHUTDOWN  = 1,
 	// The start/stop methods are used
 	//    for connecting/disconnect to the drive over the network.
-	NETWORK = 2,
+	NETWORK   = 2,
 	// The start/stop methods will
 	//    assemble/disassemble a virtual drive from several physical
 	//    drives.
@@ -240,7 +240,7 @@ DriveStartStopType :: enum c.int {
 	// The start/stop methods will
 	//    unlock/lock the disk (for example using the ATA `SECURITY UNLOCK
 	//    DEVICE` command)
-	PASSWORD = 4,
+	PASSWORD  = 4,
 }
 
 // Possible values of Explicit Congestion Notification code points.
@@ -251,9 +251,9 @@ EcnCodePoint :: enum c.int {
 	// Not ECN-capable transport
 	NO_ECN = 0,
 	// ECN Capable Transport(1)
-	ECT_1 = 1,
+	ECT_1  = 1,
 	// ECN Capable Transport(0)
-	ECT_0 = 2,
+	ECT_0  = 2,
 	// Congestion Experienced
 	ECT_CE = 3,
 }
@@ -262,21 +262,21 @@ EcnCodePoint :: enum c.int {
 // to #GEmblem.
 EmblemOrigin :: enum c.int {
 	// Emblem of unknown origin
-	UNKNOWN = 0,
+	UNKNOWN      = 0,
 	// Emblem adds device-specific information
-	DEVICE = 1,
+	DEVICE       = 1,
 	// Emblem depicts live metadata, such as "readonly"
 	LIVEMETADATA = 2,
 	// Emblem comes from a user-defined tag, e.g. set by nautilus (in the future)
-	TAG = 3,
+	TAG          = 3,
 }
 
 // Used by g_file_set_attributes_from_info() when setting file attributes.
 FileAttributeStatus :: enum c.int {
 	// Attribute value is unset (empty).
-	UNSET = 0,
+	UNSET         = 0,
 	// Attribute value is set.
-	SET = 1,
+	SET           = 1,
 	// Indicates an error in setting the value.
 	ERROR_SETTING = 2,
 }
@@ -284,58 +284,58 @@ FileAttributeStatus :: enum c.int {
 // The data types for file attributes.
 FileAttributeType :: enum c.int {
 	// indicates an invalid or uninitialized type.
-	INVALID = 0,
+	INVALID     = 0,
 	// a null terminated UTF8 string.
-	STRING = 1,
+	STRING      = 1,
 	// a zero terminated string of non-zero bytes.
 	BYTE_STRING = 2,
 	// a boolean value.
-	BOOLEAN = 3,
+	BOOLEAN     = 3,
 	// an unsigned 4-byte/32-bit integer.
-	UINT32 = 4,
+	UINT32      = 4,
 	// a signed 4-byte/32-bit integer.
-	INT32 = 5,
+	INT32       = 5,
 	// an unsigned 8-byte/64-bit integer.
-	UINT64 = 6,
+	UINT64      = 6,
 	// a signed 8-byte/64-bit integer.
-	INT64 = 7,
+	INT64       = 7,
 	// a #GObject.
-	OBJECT = 8,
+	OBJECT      = 8,
 	// a %NULL terminated char **. Since 2.22
-	STRINGV = 9,
+	STRINGV     = 9,
 }
 
 // Specifies what type of event a monitor event is.
 FileMonitorEvent :: enum c.int {
 	// a file changed.
-	CHANGED = 0,
+	CHANGED           = 0,
 	// a hint that this was probably the last change in a set of changes.
 	CHANGES_DONE_HINT = 1,
 	// a file was deleted.
-	DELETED = 2,
+	DELETED           = 2,
 	// a file was created.
-	CREATED = 3,
+	CREATED           = 3,
 	// a file attribute was changed.
 	ATTRIBUTE_CHANGED = 4,
 	// the file location will soon be unmounted.
-	PRE_UNMOUNT = 5,
+	PRE_UNMOUNT       = 5,
 	// the file location was unmounted.
-	UNMOUNTED = 6,
+	UNMOUNTED         = 6,
 	// the file was moved -- only sent if the
 	//   (deprecated) %G_FILE_MONITOR_SEND_MOVED flag is set
-	MOVED = 7,
+	MOVED             = 7,
 	// the file was renamed within the
 	//   current directory -- only sent if the %G_FILE_MONITOR_WATCH_MOVES
 	//   flag is set.  Since: 2.46.
-	RENAMED = 8,
+	RENAMED           = 8,
 	// the file was moved into the
 	//   monitored directory from another location -- only sent if the
 	//   %G_FILE_MONITOR_WATCH_MOVES flag is set.  Since: 2.46.
-	MOVED_IN = 9,
+	MOVED_IN          = 9,
 	// the file was moved out of the
 	//   monitored directory to another location -- only sent if the
 	//   %G_FILE_MONITOR_WATCH_MOVES flag is set.  Since: 2.46
-	MOVED_OUT = 10,
+	MOVED_OUT         = 10,
 }
 
 // Indicates the file's on-disk type.
@@ -350,21 +350,21 @@ FileMonitorEvent :: enum c.int {
 // %G_FILE_TYPE_REGULAR or %G_FILE_TYPE_DIRECTORY.
 FileType :: enum c.int {
 	// File's type is unknown.
-	UNKNOWN = 0,
+	UNKNOWN       = 0,
 	// File handle represents a regular file.
-	REGULAR = 1,
+	REGULAR       = 1,
 	// File handle represents a directory.
-	DIRECTORY = 2,
+	DIRECTORY     = 2,
 	// File handle represents a symbolic link
 	//    (Unix systems).
 	SYMBOLIC_LINK = 3,
 	// File is a "special" file, such as a socket, fifo,
 	//    block device, or character device.
-	SPECIAL = 4,
+	SPECIAL       = 4,
 	// File is a shortcut (Windows systems).
-	SHORTCUT = 5,
+	SHORTCUT      = 5,
 	// File is a mountable location.
-	MOUNTABLE = 6,
+	MOUNTABLE     = 6,
 }
 
 // Indicates a hint from the file system whether files should be
@@ -374,9 +374,9 @@ FilesystemPreviewType :: enum c.int {
 	// Only preview files if user has explicitly requested it.
 	IF_ALWAYS = 0,
 	// Preview files if user has requested preview of "local" files.
-	IF_LOCAL = 1,
+	IF_LOCAL  = 1,
 	// Never preview files.
-	NEVER = 2,
+	NEVER     = 2,
 }
 
 // Error codes returned by GIO functions.
@@ -400,117 +400,117 @@ FilesystemPreviewType :: enum c.int {
 IOErrorEnum :: enum c.int {
 	// Generic error condition for when an operation fails
 	//     and no more specific #GIOErrorEnum value is defined.
-	FAILED = 0,
+	FAILED              = 0,
 	// File not found.
-	NOT_FOUND = 1,
+	NOT_FOUND           = 1,
 	// File already exists.
-	EXISTS = 2,
+	EXISTS              = 2,
 	// File is a directory.
-	IS_DIRECTORY = 3,
+	IS_DIRECTORY        = 3,
 	// File is not a directory.
-	NOT_DIRECTORY = 4,
+	NOT_DIRECTORY       = 4,
 	// File is a directory that isn't empty.
-	NOT_EMPTY = 5,
+	NOT_EMPTY           = 5,
 	// File is not a regular file.
-	NOT_REGULAR_FILE = 6,
+	NOT_REGULAR_FILE    = 6,
 	// File is not a symbolic link.
-	NOT_SYMBOLIC_LINK = 7,
+	NOT_SYMBOLIC_LINK   = 7,
 	// File cannot be mounted.
-	NOT_MOUNTABLE_FILE = 8,
+	NOT_MOUNTABLE_FILE  = 8,
 	// Filename is too many characters.
-	FILENAME_TOO_LONG = 9,
+	FILENAME_TOO_LONG   = 9,
 	// Filename is invalid or contains invalid characters.
-	INVALID_FILENAME = 10,
+	INVALID_FILENAME    = 10,
 	// File contains too many symbolic links.
-	TOO_MANY_LINKS = 11,
+	TOO_MANY_LINKS      = 11,
 	// No space left on drive.
-	NO_SPACE = 12,
+	NO_SPACE            = 12,
 	// Invalid argument.
-	INVALID_ARGUMENT = 13,
+	INVALID_ARGUMENT    = 13,
 	// Permission denied.
-	PERMISSION_DENIED = 14,
+	PERMISSION_DENIED   = 14,
 	// Operation (or one of its parameters) not supported
-	NOT_SUPPORTED = 15,
+	NOT_SUPPORTED       = 15,
 	// File isn't mounted.
-	NOT_MOUNTED = 16,
+	NOT_MOUNTED         = 16,
 	// File is already mounted.
-	ALREADY_MOUNTED = 17,
+	ALREADY_MOUNTED     = 17,
 	// File was closed.
-	CLOSED = 18,
+	CLOSED              = 18,
 	// Operation was cancelled. See #GCancellable.
-	CANCELLED = 19,
+	CANCELLED           = 19,
 	// Operations are still pending.
-	PENDING = 20,
+	PENDING             = 20,
 	// File is read only.
-	READ_ONLY = 21,
+	READ_ONLY           = 21,
 	// Backup couldn't be created.
-	CANT_CREATE_BACKUP = 22,
+	CANT_CREATE_BACKUP  = 22,
 	// File's Entity Tag was incorrect.
-	WRONG_ETAG = 23,
+	WRONG_ETAG          = 23,
 	// Operation timed out.
-	TIMED_OUT = 24,
+	TIMED_OUT           = 24,
 	// Operation would be recursive.
-	WOULD_RECURSE = 25,
+	WOULD_RECURSE       = 25,
 	// File is busy.
-	BUSY = 26,
+	BUSY                = 26,
 	// Operation would block.
-	WOULD_BLOCK = 27,
+	WOULD_BLOCK         = 27,
 	// Host couldn't be found (remote operations).
-	HOST_NOT_FOUND = 28,
+	HOST_NOT_FOUND      = 28,
 	// Operation would merge files.
-	WOULD_MERGE = 29,
+	WOULD_MERGE         = 29,
 	// Operation failed and a helper program has
 	//     already interacted with the user. Do not display any error dialog.
-	FAILED_HANDLED = 30,
+	FAILED_HANDLED      = 30,
 	// The current process has too many files
 	//     open and can't open any more. Duplicate descriptors do count toward
 	//     this limit. Since 2.20
 	TOO_MANY_OPEN_FILES = 31,
 	// The object has not been initialized. Since 2.22
-	NOT_INITIALIZED = 32,
+	NOT_INITIALIZED     = 32,
 	// The requested address is already in use. Since 2.22
-	ADDRESS_IN_USE = 33,
+	ADDRESS_IN_USE      = 33,
 	// Need more input to finish operation. Since 2.24
-	PARTIAL_INPUT = 34,
+	PARTIAL_INPUT       = 34,
 	// The input data was invalid. Since 2.24
-	INVALID_DATA = 35,
+	INVALID_DATA        = 35,
 	// A remote object generated an error that
 	//     doesn't correspond to a locally registered #GError error
 	//     domain. Use g_dbus_error_get_remote_error() to extract the D-Bus
 	//     error name and g_dbus_error_strip_remote_error() to fix up the
 	//     message so it matches what was received on the wire. Since 2.26.
-	DBUS_ERROR = 36,
+	DBUS_ERROR          = 36,
 	// Host unreachable. Since 2.26
-	HOST_UNREACHABLE = 37,
+	HOST_UNREACHABLE    = 37,
 	// Network unreachable. Since 2.26
 	NETWORK_UNREACHABLE = 38,
 	// Connection refused. Since 2.26
-	CONNECTION_REFUSED = 39,
+	CONNECTION_REFUSED  = 39,
 	// Connection to proxy server failed. Since 2.26
-	PROXY_FAILED = 40,
+	PROXY_FAILED        = 40,
 	// Proxy authentication failed. Since 2.26
-	PROXY_AUTH_FAILED = 41,
+	PROXY_AUTH_FAILED   = 41,
 	// Proxy server needs authentication. Since 2.26
-	PROXY_NEED_AUTH = 42,
+	PROXY_NEED_AUTH     = 42,
 	// Proxy connection is not allowed by ruleset.
 	//     Since 2.26
-	PROXY_NOT_ALLOWED = 43,
+	PROXY_NOT_ALLOWED   = 43,
 	// Broken pipe. Since 2.36
-	BROKEN_PIPE = 44,
+	BROKEN_PIPE         = 44,
 	// Connection closed by peer. Note that this
 	//     is the same code as %G_IO_ERROR_BROKEN_PIPE; before 2.44 some
 	//     "connection closed" errors returned %G_IO_ERROR_BROKEN_PIPE, but others
 	//     returned %G_IO_ERROR_FAILED. Now they should all return the same
 	//     value, which has this more logical name. Since 2.44.
-	CONNECTION_CLOSED = 44,
+	CONNECTION_CLOSED   = 44,
 	// Transport endpoint is not connected. Since 2.44
-	NOT_CONNECTED = 45,
+	NOT_CONNECTED       = 45,
 	// Message too large. Since 2.48.
-	MESSAGE_TOO_LARGE = 46,
+	MESSAGE_TOO_LARGE   = 46,
 	// No such device found. Since 2.74
-	NO_SUCH_DEVICE = 47,
+	NO_SUCH_DEVICE      = 47,
 	// Destination address unset. Since 2.80
-	DESTINATION_UNSET = 48,
+	DESTINATION_UNSET   = 48,
 }
 
 // Memory availability warning levels.
@@ -525,12 +525,12 @@ MemoryMonitorWarningLevel :: enum c.int {
 	// Memory on the device is low, processes
 	//   should free up unneeded resources (for example, in-memory caches) so they can
 	//   be used elsewhere.
-	LOW = 50,
+	LOW      = 50,
 	// Same as @G_MEMORY_MONITOR_WARNING_LEVEL_LOW
 	//   but the device has even less free memory, so processes should try harder to free
 	//   up unneeded resources. If your process does not need to stay running, it is a
 	//   good time for it to quit.
-	MEDIUM = 100,
+	MEDIUM   = 100,
 	// The system will soon start terminating
 	//   processes to reclaim memory, including background processes.
 	CRITICAL = 255,
@@ -541,10 +541,10 @@ MemoryMonitorWarningLevel :: enum c.int {
 MountOperationResult :: enum c.int {
 	// The request was fulfilled and the
 	//     user specified data is now available
-	HANDLED = 0,
+	HANDLED   = 0,
 	// The user requested the mount operation
 	//     to be aborted
-	ABORTED = 1,
+	ABORTED   = 1,
 	// The request was unhandled (i.e. not
 	//     implemented)
 	UNHANDLED = 2,
@@ -555,17 +555,17 @@ NetworkConnectivity :: enum c.int {
 	// The host is not configured with a
 	//   route to the Internet; it may or may not be connected to a local
 	//   network.
-	LOCAL = 1,
+	LOCAL   = 1,
 	// The host is connected to a network, but
 	//   does not appear to be able to reach the full Internet, perhaps
 	//   due to upstream network problems.
 	LIMITED = 2,
 	// The host is behind a captive portal and
 	//   cannot reach the full Internet.
-	PORTAL = 3,
+	PORTAL  = 3,
 	// The host is connected to a network, and
 	//   appears to be able to reach the full Internet.
-	FULL = 4,
+	FULL    = 4,
 }
 
 // Priority levels for #GNotifications.
@@ -577,11 +577,11 @@ NotificationPriority :: enum c.int {
 	// for notifications that do not require
 	//   immediate attention - typically used for contextual background
 	//   information, such as contact birthdays or local weather
-	LOW = 1,
+	LOW    = 1,
 	// for events that require more attention,
 	//   usually because responses are time-sensitive (for example chat and SMS
 	//   messages or alarms)
-	HIGH = 2,
+	HIGH   = 2,
 	// for urgent notifications, or notifications
 	//   that require a response in a short space of time (for example phone calls
 	//   or emergency warnings)
@@ -594,7 +594,7 @@ NotificationPriority :: enum c.int {
 // to, and later retrieves it again from there.
 PasswordSave :: enum c.int {
 	// never save a password.
-	NEVER = 0,
+	NEVER       = 0,
 	// save a password for the session.
 	FOR_SESSION = 1,
 	// save a password permanently.
@@ -612,9 +612,9 @@ PasswordSave :: enum c.int {
 // operation to give details about the error that happened.
 PollableReturn :: enum c.int {
 	// Generic error condition for when an operation fails.
-	FAILED = 0,
+	FAILED      = 0,
 	// The operation was successfully finished.
-	OK = 1,
+	OK          = 1,
 	// The operation would block.
 	WOULD_BLOCK = -27,
 }
@@ -624,12 +624,12 @@ PollableReturn :: enum c.int {
 ResolverError :: enum c.int {
 	// the requested name/address/service was not
 	//     found
-	NOT_FOUND = 0,
+	NOT_FOUND         = 0,
 	// the requested information could not
 	//     be looked up due to a network error or similar problem
 	TEMPORARY_FAILURE = 1,
 	// unknown error
-	INTERNAL = 2,
+	INTERNAL          = 2,
 }
 
 // The type of record that g_resolver_lookup_records() or
@@ -666,13 +666,13 @@ ResolverRecordType :: enum c.int {
 	// look up DNS SRV records for a domain
 	SRV = 1,
 	// look up DNS MX records for a domain
-	MX = 2,
+	MX  = 2,
 	// look up DNS TXT records for a name
 	TXT = 3,
 	// look up DNS SOA records for a zone
 	SOA = 4,
 	// look up DNS NS records for a domain
-	NS = 5,
+	NS  = 5,
 }
 
 // An error code used with %G_RESOURCE_ERROR in a #GError returned
@@ -681,7 +681,7 @@ ResourceError :: enum c.int {
 	// no file was found at the requested path
 	NOT_FOUND = 0,
 	// unknown error
-	INTERNAL = 1,
+	INTERNAL  = 1,
 }
 
 // Describes an event occurring on a #GSocketClient. See the
@@ -690,30 +690,30 @@ ResourceError :: enum c.int {
 // Additional values may be added to this type in the future.
 SocketClientEvent :: enum c.int {
 	// The client is doing a DNS lookup.
-	RESOLVING = 0,
+	RESOLVING         = 0,
 	// The client has completed a DNS lookup.
-	RESOLVED = 1,
+	RESOLVED          = 1,
 	// The client is connecting to a remote
 	//   host (either a proxy or the destination server).
-	CONNECTING = 2,
+	CONNECTING        = 2,
 	// The client has connected to a remote
 	//   host.
-	CONNECTED = 3,
+	CONNECTED         = 3,
 	// The client is negotiating
 	//   with a proxy to connect to the destination server.
 	PROXY_NEGOTIATING = 4,
 	// The client has negotiated
 	//   with the proxy server.
-	PROXY_NEGOTIATED = 5,
+	PROXY_NEGOTIATED  = 5,
 	// The client is performing a
 	//   TLS handshake.
-	TLS_HANDSHAKING = 6,
+	TLS_HANDSHAKING   = 6,
 	// The client has performed a
 	//   TLS handshake.
-	TLS_HANDSHAKED = 7,
+	TLS_HANDSHAKED    = 7,
 	// The client is done with a particular
 	//   #GSocketConnectable.
-	COMPLETE = 8,
+	COMPLETE          = 8,
 }
 
 // The protocol family of a #GSocketAddress. (These values are
@@ -723,11 +723,11 @@ SocketFamily :: enum c.int {
 	// no address family
 	INVALID = 0,
 	// the UNIX domain family
-	UNIX = 1,
+	UNIX    = 1,
 	// the IPv4 family
-	IPV4 = 2,
+	IPV4    = 2,
 	// the IPv6 family
-	IPV6 = 10,
+	IPV6    = 10,
 }
 
 // Describes an event occurring on a #GSocketListener. See the
@@ -736,15 +736,15 @@ SocketFamily :: enum c.int {
 // Additional values may be added to this type in the future.
 SocketListenerEvent :: enum c.int {
 	// The listener is about to bind a socket.
-	BINDING = 0,
+	BINDING   = 0,
 	// The listener has bound a socket.
-	BOUND = 1,
+	BOUND     = 1,
 	// The listener is about to start
 	//    listening on this socket.
 	LISTENING = 2,
 	// The listener is now listening on
 	//   this socket.
-	LISTENED = 3,
+	LISTENED  = 3,
 }
 
 // A protocol identifier is specified when creating a #GSocket, which is a
@@ -760,23 +760,23 @@ SocketProtocol :: enum c.int {
 	// The default protocol for the family/type
 	DEFAULT = 0,
 	// TCP over IP
-	TCP = 6,
+	TCP     = 6,
 	// UDP over IP
-	UDP = 17,
+	UDP     = 17,
 	// SCTP over IP
-	SCTP = 132,
+	SCTP    = 132,
 }
 
 // Flags used when creating a #GSocket. Some protocols may not implement
 // all the socket types.
 SocketType :: enum c.int {
 	// Type unknown or wrong
-	INVALID = 0,
+	INVALID   = 0,
 	// Reliable connection-based byte streams (e.g. TCP).
-	STREAM = 1,
+	STREAM    = 1,
 	// Connectionless, unreliable datagram passing.
 	//     (e.g. UDP)
-	DATAGRAM = 2,
+	DATAGRAM  = 2,
 	// Reliable connection-based passing of datagrams
 	//     of fixed maximum length (e.g. SCTP).
 	SEQPACKET = 3,
@@ -785,11 +785,11 @@ SocketType :: enum c.int {
 // The client authentication mode for a #GTlsServerConnection.
 TlsAuthenticationMode :: enum c.int {
 	// client authentication not required
-	NONE = 0,
+	NONE      = 0,
 	// client authentication is requested
 	REQUESTED = 1,
 	// client authentication is required
-	REQUIRED = 2,
+	REQUIRED  = 2,
 }
 
 // An error code used with %G_TLS_CHANNEL_BINDING_ERROR in a #GError to
@@ -802,20 +802,20 @@ TlsChannelBindingError :: enum c.int {
 	// The handshake is not yet
 	//    complete on the connection which is a strong requirement for any existing
 	//    binding type.
-	INVALID_STATE = 1,
+	INVALID_STATE   = 1,
 	// Handshake is complete but
 	//    binding data is not available. That normally indicates the TLS
 	//    implementation failed to provide the binding data. For example, some
 	//    implementations do not provide a peer certificate for resumed connections.
-	NOT_AVAILABLE = 2,
+	NOT_AVAILABLE   = 2,
 	// Binding type is not supported
 	//    on the current connection. This error could be triggered when requesting
 	//    `tls-server-end-point` binding data for a certificate which has no hash
 	//    function or uses multiple hash functions.
-	NOT_SUPPORTED = 3,
+	NOT_SUPPORTED   = 3,
 	// Any other backend error
 	//    preventing binding data retrieval.
-	GENERAL_ERROR = 4,
+	GENERAL_ERROR   = 4,
 }
 
 // The type of TLS channel binding data to retrieve from #GTlsConnection
@@ -825,43 +825,43 @@ TlsChannelBindingError :: enum c.int {
 TlsChannelBindingType :: enum c.int {
 	// [`tls-unique`](https://tools.ietf.org/html/rfc5929#section-3) binding
 	//    type
-	UNIQUE = 0,
+	UNIQUE           = 0,
 	// [`tls-server-end-point`](https://tools.ietf.org/html/rfc5929#section-4)
 	//    binding type
 	SERVER_END_POINT = 1,
 	// [`tls-exporter`](https://www.rfc-editor.org/rfc/rfc9266.html) binding
 	//    type. Since: 2.74
-	EXPORTER = 2,
+	EXPORTER         = 2,
 }
 
 // An error code used with %G_TLS_ERROR in a #GError returned from a
 // TLS-related routine.
 TlsError :: enum c.int {
 	// No TLS provider is available
-	UNAVAILABLE = 0,
+	UNAVAILABLE              = 0,
 	// Miscellaneous TLS error
-	MISC = 1,
+	MISC                     = 1,
 	// The certificate presented could not
 	//   be parsed or failed validation.
-	BAD_CERTIFICATE = 2,
+	BAD_CERTIFICATE          = 2,
 	// The TLS handshake failed because the
 	//   peer does not seem to be a TLS server.
-	NOT_TLS = 3,
+	NOT_TLS                  = 3,
 	// The TLS handshake failed because the
 	//   peer's certificate was not acceptable.
-	HANDSHAKE = 4,
+	HANDSHAKE                = 4,
 	// The TLS handshake failed because
 	//   the server requested a client-side certificate, but none was
 	//   provided. See g_tls_connection_set_certificate().
-	CERTIFICATE_REQUIRED = 5,
+	CERTIFICATE_REQUIRED     = 5,
 	// The TLS connection was closed without proper
 	//   notice, which may indicate an attack. See
 	//   g_tls_connection_set_require_close_notify().
-	EOF = 6,
+	EOF                      = 6,
 	// The TLS handshake failed
 	//   because the client sent the fallback SCSV, indicating a protocol
 	//   downgrade attack. Since: 2.60
-	INAPPROPRIATE_FALLBACK = 7,
+	INAPPROPRIATE_FALLBACK   = 7,
 	// The certificate failed
 	//   to load because a password was incorrect. Since: 2.72
 	BAD_CERTIFICATE_PASSWORD = 8,
@@ -875,10 +875,10 @@ TlsInteractionResult :: enum c.int {
 	UNHANDLED = 0,
 	// The interaction completed, and resulting data
 	//     is available.
-	HANDLED = 1,
+	HANDLED   = 1,
 	// The interaction has failed, or was cancelled.
 	//     and the operation should be aborted.
-	FAILED = 2,
+	FAILED    = 2,
 }
 
 // The TLS or DTLS protocol version used by a #GTlsConnection or
@@ -892,17 +892,17 @@ TlsInteractionResult :: enum c.int {
 // than the TLS protocol versions.
 TlsProtocolVersion :: enum c.int {
 	// No protocol version or unknown protocol version
-	UNKNOWN = 0,
+	UNKNOWN  = 0,
 	// SSL 3.0, which is insecure and should not be used
-	SSL_3_0 = 1,
+	SSL_3_0  = 1,
 	// TLS 1.0, which is insecure and should not be used
-	TLS_1_0 = 2,
+	TLS_1_0  = 2,
 	// TLS 1.1, which is insecure and should not be used
-	TLS_1_1 = 3,
+	TLS_1_1  = 3,
 	// TLS 1.2, defined by [RFC 5246](https://datatracker.ietf.org/doc/html/rfc5246)
-	TLS_1_2 = 4,
+	TLS_1_2  = 4,
 	// TLS 1.3, defined by [RFC 8446](https://datatracker.ietf.org/doc/html/rfc8446)
-	TLS_1_3 = 5,
+	TLS_1_3  = 5,
 	// DTLS 1.0, which is insecure and should not be used
 	DTLS_1_0 = 201,
 	// DTLS 1.2, defined by [RFC 6347](https://datatracker.ietf.org/doc/html/rfc6347)
@@ -913,9 +913,9 @@ TlsProtocolVersion :: enum c.int {
 // g_tls_connection_set_rehandshake_mode().
 TlsRehandshakeMode :: enum c.int {
 	// Never allow rehandshaking
-	NEVER = 0,
+	NEVER    = 0,
 	// Allow safe rehandshaking only
-	SAFELY = 1,
+	SAFELY   = 1,
 	// Allow unsafe rehandshaking
 	UNSAFELY = 2,
 }
@@ -935,13 +935,13 @@ TlsRehandshakeMode :: enum c.int {
 // %G_UNIX_SOCKET_ADDRESS_ABSTRACT.
 UnixSocketAddressType :: enum c.int {
 	// invalid
-	INVALID = 0,
+	INVALID         = 0,
 	// anonymous
-	ANONYMOUS = 1,
+	ANONYMOUS       = 1,
 	// a filesystem path
-	PATH = 2,
+	PATH            = 2,
 	// an abstract name
-	ABSTRACT = 3,
+	ABSTRACT        = 3,
 	// an abstract name, 0-padded
 	//   to the full length of a unix socket name
 	ABSTRACT_PADDED = 4,
@@ -955,19 +955,19 @@ ZlibCompressorFormat :: enum c.int {
 	// gzip file format
 	GZIP = 1,
 	// deflate compression with no header
-	RAW = 2,
+	RAW  = 2,
 }
 
 // Flags used when creating a #GAppInfo.
 AppInfoCreateFlags_Flag :: enum c.int {
 	// Application opens in a terminal window.
-	NEEDS_TERMINAL = 0,
+	NEEDS_TERMINAL                = 0,
 	// Application supports URI arguments.
-	SUPPORTS_URIS = 1,
+	SUPPORTS_URIS                 = 1,
 	// Application supports startup notification. Since 2.26
 	SUPPORTS_STARTUP_NOTIFICATION = 2,
 }
-AppInfoCreateFlags :: bit_set[AppInfoCreateFlags_Flag; c.uint]
+AppInfoCreateFlags :: bit_set[AppInfoCreateFlags_Flag;c.uint]
 AppInfoCreateFlags_NONE :: AppInfoCreateFlags{}
 
 // Flags used to define the behaviour of a #GApplication.
@@ -976,15 +976,15 @@ ApplicationFlags_Flag :: enum c.int {
 	//      fails if the service is already running, and the application
 	//      will initially wait up to 10 seconds for an initial activation
 	//      message to arrive.
-	IS_SERVICE = 0,
+	IS_SERVICE           = 0,
 	// Don't try to become the primary instance.
-	IS_LAUNCHER = 1,
+	IS_LAUNCHER          = 1,
 	// This application handles opening files (in
 	//     the primary instance). Note that this flag only affects the default
 	//     implementation of local_command_line(), and has no effect if
 	//     %G_APPLICATION_HANDLES_COMMAND_LINE is given.
 	//     See g_application_run() for details.
-	HANDLES_OPEN = 2,
+	HANDLES_OPEN         = 2,
 	// This application handles command line
 	//     arguments (in the primary instance). Note that this flag only affect
 	//     the default implementation of local_command_line().
@@ -998,27 +998,27 @@ ApplicationFlags_Flag :: enum c.int {
 	//     when editing a git commit message. The environment is available
 	//     to the #GApplication::command-line signal handler, via
 	//     g_application_command_line_getenv().
-	SEND_ENVIRONMENT = 4,
+	SEND_ENVIRONMENT     = 4,
 	// Make no attempts to do any of the typical
 	//     single-instance application negotiation, even if the application
 	//     ID is given.  The application neither attempts to become the
 	//     owner of the application ID nor does it check if an existing
 	//     owner already exists.  Everything occurs in the local process.
 	//     Since: 2.30.
-	NON_UNIQUE = 5,
+	NON_UNIQUE           = 5,
 	// Allow users to override the
 	//     application ID from the command line with `--gapplication-app-id`.
 	//     Since: 2.48
-	CAN_OVERRIDE_APP_ID = 6,
+	CAN_OVERRIDE_APP_ID  = 6,
 	// Allow another instance to take over
 	//     the bus name. Since: 2.60
-	ALLOW_REPLACEMENT = 7,
+	ALLOW_REPLACEMENT    = 7,
 	// Take over from another instance. This flag is
 	//     usually set by passing `--gapplication-replace` on the commandline.
 	//     Since: 2.60
-	REPLACE = 8,
+	REPLACE              = 8,
 }
-ApplicationFlags :: bit_set[ApplicationFlags_Flag; c.uint]
+ApplicationFlags :: bit_set[ApplicationFlags_Flag;c.uint]
 ApplicationFlags_FLAGS_NONE :: ApplicationFlags{}
 ApplicationFlags_DEFAULT_FLAGS :: ApplicationFlags{}
 
@@ -1027,19 +1027,19 @@ ApplicationFlags_DEFAULT_FLAGS :: ApplicationFlags{}
 // situation.
 AskPasswordFlags_Flag :: enum c.int {
 	// operation requires a password.
-	NEED_PASSWORD = 0,
+	NEED_PASSWORD       = 0,
 	// operation requires a username.
-	NEED_USERNAME = 1,
+	NEED_USERNAME       = 1,
 	// operation requires a domain.
-	NEED_DOMAIN = 2,
+	NEED_DOMAIN         = 2,
 	// operation supports saving settings.
-	SAVING_SUPPORTED = 3,
+	SAVING_SUPPORTED    = 3,
 	// operation supports anonymous users.
 	ANONYMOUS_SUPPORTED = 4,
 	// operation takes TCRYPT parameters (Since: 2.58)
-	TCRYPT = 5,
+	TCRYPT              = 5,
 }
-AskPasswordFlags :: bit_set[AskPasswordFlags_Flag; c.uint]
+AskPasswordFlags :: bit_set[AskPasswordFlags_Flag;c.uint]
 
 // Flags used in g_bus_own_name().
 BusNameOwnerFlags_Flag :: enum c.int {
@@ -1047,13 +1047,13 @@ BusNameOwnerFlags_Flag :: enum c.int {
 	ALLOW_REPLACEMENT = 0,
 	// If another message bus connection owns the name and have
 	// specified %G_BUS_NAME_OWNER_FLAGS_ALLOW_REPLACEMENT, then take the name from the other connection.
-	REPLACE = 1,
+	REPLACE           = 1,
 	// If another message bus connection owns the name, immediately return an error
 	// from [func@Gio.bus_own_name] rather than entering the waiting queue for that
 	// name.
-	DO_NOT_QUEUE = 2,
+	DO_NOT_QUEUE      = 2,
 }
-BusNameOwnerFlags :: bit_set[BusNameOwnerFlags_Flag; c.uint]
+BusNameOwnerFlags :: bit_set[BusNameOwnerFlags_Flag;c.uint]
 BusNameOwnerFlags_NONE :: BusNameOwnerFlags{}
 
 // Flags used in g_bus_watch_name().
@@ -1063,7 +1063,7 @@ BusNameWatcherFlags_Flag :: enum c.int {
 	// name.
 	AUTO_START = 0,
 }
-BusNameWatcherFlags :: bit_set[BusNameWatcherFlags_Flag; c.uint]
+BusNameWatcherFlags :: bit_set[BusNameWatcherFlags_Flag;c.uint]
 BusNameWatcherFlags_NONE :: BusNameWatcherFlags{}
 
 // Flags used when calling a g_converter_convert().
@@ -1071,9 +1071,9 @@ ConverterFlags_Flag :: enum c.int {
 	// At end of input data
 	INPUT_AT_END = 0,
 	// Flush data
-	FLUSH = 1,
+	FLUSH        = 1,
 }
-ConverterFlags :: bit_set[ConverterFlags_Flag; c.uint]
+ConverterFlags :: bit_set[ConverterFlags_Flag;c.uint]
 ConverterFlags_NONE :: ConverterFlags{}
 
 // Flags used in g_dbus_connection_call() and similar APIs.
@@ -1081,12 +1081,12 @@ DBusCallFlags_Flag :: enum c.int {
 	// The bus must not launch
 	// an owner for the destination name in response to this method
 	// invocation.
-	NO_AUTO_START = 0,
+	NO_AUTO_START                   = 0,
 	// the caller is prepared to
 	// wait for interactive authorization. Since 2.46.
 	ALLOW_INTERACTIVE_AUTHORIZATION = 1,
 }
-DBusCallFlags :: bit_set[DBusCallFlags_Flag; c.uint]
+DBusCallFlags :: bit_set[DBusCallFlags_Flag;c.uint]
 DBusCallFlags_NONE :: DBusCallFlags{}
 
 // Capabilities negotiated with the remote peer.
@@ -1095,25 +1095,25 @@ DBusCapabilityFlags_Flag :: enum c.int {
 	// supports exchanging UNIX file descriptors with the remote peer.
 	UNIX_FD_PASSING = 0,
 }
-DBusCapabilityFlags :: bit_set[DBusCapabilityFlags_Flag; c.uint]
+DBusCapabilityFlags :: bit_set[DBusCapabilityFlags_Flag;c.uint]
 DBusCapabilityFlags_NONE :: DBusCapabilityFlags{}
 
 // Flags used when creating a new #GDBusConnection.
 DBusConnectionFlags_Flag :: enum c.int {
 	// Perform authentication against server.
-	AUTHENTICATION_CLIENT = 0,
+	AUTHENTICATION_CLIENT            = 0,
 	// Perform authentication against client.
-	AUTHENTICATION_SERVER = 1,
+	AUTHENTICATION_SERVER            = 1,
 	// When
 	// authenticating as a server, allow the anonymous authentication
 	// method.
-	AUTHENTICATION_ALLOW_ANONYMOUS = 2,
+	AUTHENTICATION_ALLOW_ANONYMOUS   = 2,
 	// Pass this flag if connecting to a peer that is a
 	// message bus. This means that the Hello() method will be invoked as part of the connection setup.
-	MESSAGE_BUS_CONNECTION = 3,
+	MESSAGE_BUS_CONNECTION           = 3,
 	// If set, processing of D-Bus messages is
 	// delayed until g_dbus_connection_start_message_processing() is called.
-	DELAY_MESSAGE_PROCESSING = 4,
+	DELAY_MESSAGE_PROCESSING         = 4,
 	// When authenticating
 	// as a server, require the UID of the peer to be the same as the UID of the server. (Since: 2.68)
 	AUTHENTICATION_REQUIRE_SAME_USER = 5,
@@ -1123,9 +1123,9 @@ DBusConnectionFlags_Flag :: enum c.int {
 	//  affects client-side `EXTERNAL` authentication, for which this flag makes
 	//  connections to a server in another user namespace succeed, but causes
 	//  a deadlock when connecting to a GDBus server older than 2.73.3. Since: 2.74
-	CROSS_NAMESPACE = 6,
+	CROSS_NAMESPACE                  = 6,
 }
-DBusConnectionFlags :: bit_set[DBusConnectionFlags_Flag; c.uint]
+DBusConnectionFlags :: bit_set[DBusConnectionFlags_Flag;c.uint]
 DBusConnectionFlags_NONE :: DBusConnectionFlags{}
 
 // Flags describing the behavior of a #GDBusInterfaceSkeleton instance.
@@ -1136,22 +1136,22 @@ DBusInterfaceSkeletonFlags_Flag :: enum c.int {
 	//   use locking to access data structures used by other threads.
 	HANDLE_METHOD_INVOCATIONS_IN_THREAD = 0,
 }
-DBusInterfaceSkeletonFlags :: bit_set[DBusInterfaceSkeletonFlags_Flag; c.uint]
+DBusInterfaceSkeletonFlags :: bit_set[DBusInterfaceSkeletonFlags_Flag;c.uint]
 DBusInterfaceSkeletonFlags_NONE :: DBusInterfaceSkeletonFlags{}
 
 // Message flags used in #GDBusMessage.
 DBusMessageFlags_Flag :: enum c.int {
 	// A reply is not expected.
-	NO_REPLY_EXPECTED = 0,
+	NO_REPLY_EXPECTED               = 0,
 	// The bus must not launch an
 	// owner for the destination name in response to this message.
-	NO_AUTO_START = 1,
+	NO_AUTO_START                   = 1,
 	// If set on a method
 	// call, this flag means that the caller is prepared to wait for interactive
 	// authorization. Since 2.46.
 	ALLOW_INTERACTIVE_AUTHORIZATION = 2,
 }
-DBusMessageFlags :: bit_set[DBusMessageFlags_Flag; c.uint]
+DBusMessageFlags :: bit_set[DBusMessageFlags_Flag;c.uint]
 DBusMessageFlags_NONE :: DBusMessageFlags{}
 
 // Flags used when constructing a #GDBusObjectManagerClient.
@@ -1162,7 +1162,7 @@ DBusObjectManagerClientFlags_Flag :: enum c.int {
 	//   be used in managers for well-known names.
 	DO_NOT_AUTO_START = 0,
 }
-DBusObjectManagerClientFlags :: bit_set[DBusObjectManagerClientFlags_Flag; c.uint]
+DBusObjectManagerClientFlags :: bit_set[DBusObjectManagerClientFlags_Flag;c.uint]
 DBusObjectManagerClientFlags_NONE :: DBusObjectManagerClientFlags{}
 
 // Flags describing the access control of a D-Bus property.
@@ -1172,21 +1172,21 @@ DBusPropertyInfoFlags_Flag :: enum c.int {
 	// Property is writable.
 	WRITABLE = 1,
 }
-DBusPropertyInfoFlags :: bit_set[DBusPropertyInfoFlags_Flag; c.uint]
+DBusPropertyInfoFlags :: bit_set[DBusPropertyInfoFlags_Flag;c.uint]
 DBusPropertyInfoFlags_NONE :: DBusPropertyInfoFlags{}
 
 // Flags used when constructing an instance of a #GDBusProxy derived class.
 DBusProxyFlags_Flag :: enum c.int {
 	// Don't load properties.
-	DO_NOT_LOAD_PROPERTIES = 0,
+	DO_NOT_LOAD_PROPERTIES            = 0,
 	// Don't connect to signals on the remote object.
-	DO_NOT_CONNECT_SIGNALS = 1,
+	DO_NOT_CONNECT_SIGNALS            = 1,
 	// If the proxy is for a well-known name,
 	// do not ask the bus to launch an owner during proxy initialization or a method call.
 	// This flag is only meaningful in proxies for well-known names.
-	DO_NOT_AUTO_START = 2,
+	DO_NOT_AUTO_START                 = 2,
 	// If set, the property value for any __invalidated property__ will be (asynchronously) retrieved upon receiving the [`PropertiesChanged`](http://dbus.freedesktop.org/doc/dbus-specification.html#standard-interfaces-properties) D-Bus signal and the property will not cause emission of the #GDBusProxy::g-properties-changed signal. When the value is received the #GDBusProxy::g-properties-changed signal is emitted for the property along with the retrieved value. Since 2.32.
-	GET_INVALIDATED_PROPERTIES = 3,
+	GET_INVALIDATED_PROPERTIES        = 3,
 	// If the proxy is for a well-known name,
 	// do not ask the bus to launch an owner during proxy initialization, but allow it to be
 	// autostarted by a method call. This flag is only meaningful in proxies for well-known names,
@@ -1195,9 +1195,9 @@ DBusProxyFlags_Flag :: enum c.int {
 	// Don't actually send the AddMatch D-Bus
 	//    call for this signal subscription. This gives you more control
 	//    over which match rules you add (but you must add them manually). (Since: 2.72)
-	NO_MATCH_RULE = 5,
+	NO_MATCH_RULE                     = 5,
 }
-DBusProxyFlags :: bit_set[DBusProxyFlags_Flag; c.uint]
+DBusProxyFlags :: bit_set[DBusProxyFlags_Flag;c.uint]
 DBusProxyFlags_NONE :: DBusProxyFlags{}
 
 // Flags used when sending #GDBusMessages on a #GDBusConnection.
@@ -1207,7 +1207,7 @@ DBusSendMessageFlags_Flag :: enum c.int {
 	// sending a message.
 	PRESERVE_SERIAL = 0,
 }
-DBusSendMessageFlags :: bit_set[DBusSendMessageFlags_Flag; c.uint]
+DBusSendMessageFlags :: bit_set[DBusSendMessageFlags_Flag;c.uint]
 DBusSendMessageFlags_NONE :: DBusSendMessageFlags{}
 
 // Flags used when creating a #GDBusServer.
@@ -1215,15 +1215,15 @@ DBusServerFlags_Flag :: enum c.int {
 	// All #GDBusServer::new-connection
 	// signals will run in separated dedicated threads (see signal for
 	// details).
-	RUN_IN_THREAD = 0,
+	RUN_IN_THREAD                    = 0,
 	// Allow the anonymous
 	// authentication method.
-	AUTHENTICATION_ALLOW_ANONYMOUS = 1,
+	AUTHENTICATION_ALLOW_ANONYMOUS   = 1,
 	// Require the UID of the
 	// peer to be the same as the UID of the server when authenticating. (Since: 2.68)
 	AUTHENTICATION_REQUIRE_SAME_USER = 2,
 }
-DBusServerFlags :: bit_set[DBusServerFlags_Flag; c.uint]
+DBusServerFlags :: bit_set[DBusServerFlags_Flag;c.uint]
 DBusServerFlags_NONE :: DBusServerFlags{}
 
 // Flags used when subscribing to signals via g_dbus_connection_signal_subscribe().
@@ -1231,16 +1231,16 @@ DBusSignalFlags_Flag :: enum c.int {
 	// Don't actually send the AddMatch
 	// D-Bus call for this signal subscription.  This gives you more control
 	// over which match rules you add (but you must add them manually).
-	NO_MATCH_RULE = 0,
+	NO_MATCH_RULE        = 0,
 	// Match first arguments that
 	// contain a bus or interface name with the given namespace.
 	MATCH_ARG0_NAMESPACE = 1,
 	// Match first arguments that
 	// contain an object path that is either equivalent to the given path,
 	// or one of the paths is a subpath of the other.
-	MATCH_ARG0_PATH = 2,
+	MATCH_ARG0_PATH      = 2,
 }
-DBusSignalFlags :: bit_set[DBusSignalFlags_Flag; c.uint]
+DBusSignalFlags :: bit_set[DBusSignalFlags_Flag;c.uint]
 DBusSignalFlags_NONE :: DBusSignalFlags{}
 
 // Flags passed to g_dbus_connection_register_subtree().
@@ -1250,7 +1250,7 @@ DBusSubtreeFlags_Flag :: enum c.int {
 	//                                                       to dynamically spawn objects in the subtree.
 	DISPATCH_TO_UNENUMERATED_NODES = 0,
 }
-DBusSubtreeFlags :: bit_set[DBusSubtreeFlags_Flag; c.uint]
+DBusSubtreeFlags :: bit_set[DBusSubtreeFlags_Flag;c.uint]
 DBusSubtreeFlags_NONE :: DBusSubtreeFlags{}
 
 // Flags used when starting a drive.
@@ -1259,39 +1259,39 @@ DriveStartFlags :: distinct c.uint
 // Flags specifying the behaviour of an attribute.
 FileAttributeInfoFlags_Flag :: enum c.int {
 	// copy the attribute values when the file is copied.
-	COPY_WITH_FILE = 0,
+	COPY_WITH_FILE  = 0,
 	// copy the attribute values when the file is moved.
 	COPY_WHEN_MOVED = 1,
 }
-FileAttributeInfoFlags :: bit_set[FileAttributeInfoFlags_Flag; c.uint]
+FileAttributeInfoFlags :: bit_set[FileAttributeInfoFlags_Flag;c.uint]
 FileAttributeInfoFlags_NONE :: FileAttributeInfoFlags{}
 
 // Flags used when copying or moving files.
 FileCopyFlags_Flag :: enum c.int {
 	// Overwrite any existing files
-	OVERWRITE = 0,
+	OVERWRITE                    = 0,
 	// Make a backup of any existing files.
-	BACKUP = 1,
+	BACKUP                       = 1,
 	// Don't follow symlinks.
-	NOFOLLOW_SYMLINKS = 2,
+	NOFOLLOW_SYMLINKS            = 2,
 	// Copy all file metadata instead of just default set used for copy (see #GFileInfo).
-	ALL_METADATA = 3,
+	ALL_METADATA                 = 3,
 	// Don't use copy and delete fallback if native move not supported.
-	NO_FALLBACK_FOR_MOVE = 4,
+	NO_FALLBACK_FOR_MOVE         = 4,
 	// Leaves target file with default perms, instead of setting the source file perms.
-	TARGET_DEFAULT_PERMS = 5,
+	TARGET_DEFAULT_PERMS         = 5,
 	// Use default modification
 	//     timestamps instead of copying them from the source file. Since 2.80
 	TARGET_DEFAULT_MODIFIED_TIME = 6,
 }
-FileCopyFlags :: bit_set[FileCopyFlags_Flag; c.uint]
+FileCopyFlags :: bit_set[FileCopyFlags_Flag;c.uint]
 FileCopyFlags_NONE :: FileCopyFlags{}
 
 // Flags used when an operation may create a file.
 FileCreateFlags_Flag :: enum c.int {
 	// Create a file that can only be
 	//    accessed by the current user.
-	PRIVATE = 0,
+	PRIVATE             = 0,
 	// Replace the destination
 	//    as if it didn't exist before. Don't try to keep any old
 	//    permissions, replace instead of following links. This
@@ -1304,7 +1304,7 @@ FileCreateFlags_Flag :: enum c.int {
 	//    Since 2.20
 	REPLACE_DESTINATION = 1,
 }
-FileCreateFlags :: bit_set[FileCreateFlags_Flag; c.uint]
+FileCreateFlags :: bit_set[FileCreateFlags_Flag;c.uint]
 FileCreateFlags_NONE :: FileCreateFlags{}
 
 // Flags that can be used with g_file_measure_disk_usage().
@@ -1320,25 +1320,25 @@ FileMeasureFlags_Flag :: enum c.int {
 	//   Since GLib 2.78. and similarly to `du` since GNU Coreutils 9.2, this will
 	//   ignore the sizes of file types other than regular files and links, as the
 	//   sizes of other file types are not specified in a standard way.
-	APPARENT_SIZE = 2,
+	APPARENT_SIZE    = 2,
 	// Do not cross mount point boundaries.
 	//   Compare with `du -x`.
-	NO_XDEV = 3,
+	NO_XDEV          = 3,
 }
-FileMeasureFlags :: bit_set[FileMeasureFlags_Flag; c.uint]
+FileMeasureFlags :: bit_set[FileMeasureFlags_Flag;c.uint]
 FileMeasureFlags_NONE :: FileMeasureFlags{}
 
 // Flags used to set what a #GFileMonitor will watch for.
 FileMonitorFlags_Flag :: enum c.int {
 	// Watch for mount events.
-	WATCH_MOUNTS = 0,
+	WATCH_MOUNTS     = 0,
 	// Pair DELETED and CREATED events caused
 	//   by file renames (moves) and send a single G_FILE_MONITOR_EVENT_MOVED
 	//   event instead (NB: not supported on all backends; the default
 	//   behaviour -without specifying this flag- is to send single DELETED
 	//   and CREATED events).  Deprecated since 2.46: use
 	//   %G_FILE_MONITOR_WATCH_MOVES instead.
-	SEND_MOVED = 1,
+	SEND_MOVED       = 1,
 	// Watch for changes to the file made
 	//   via another hard link. Since 2.36.
 	WATCH_HARD_LINKS = 2,
@@ -1346,9 +1346,9 @@ FileMonitorFlags_Flag :: enum c.int {
 	//   monitored directory.  This causes %G_FILE_MONITOR_EVENT_RENAMED,
 	//   %G_FILE_MONITOR_EVENT_MOVED_IN and %G_FILE_MONITOR_EVENT_MOVED_OUT
 	//   events to be emitted when possible.  Since: 2.46.
-	WATCH_MOVES = 3,
+	WATCH_MOVES      = 3,
 }
-FileMonitorFlags :: bit_set[FileMonitorFlags_Flag; c.uint]
+FileMonitorFlags :: bit_set[FileMonitorFlags_Flag;c.uint]
 FileMonitorFlags_NONE :: FileMonitorFlags{}
 
 // Flags used when querying a #GFileInfo.
@@ -1356,7 +1356,7 @@ FileQueryInfoFlags_Flag :: enum c.int {
 	// Don't follow symlinks.
 	NOFOLLOW_SYMLINKS = 0,
 }
-FileQueryInfoFlags :: bit_set[FileQueryInfoFlags_Flag; c.uint]
+FileQueryInfoFlags :: bit_set[FileQueryInfoFlags_Flag;c.uint]
 FileQueryInfoFlags_NONE :: FileQueryInfoFlags{}
 
 // Flags for use with g_io_module_scope_new().
@@ -1366,7 +1366,7 @@ IOModuleScopeFlags_Flag :: enum c.int {
 	//     basename as previously loaded module.
 	BLOCK_DUPLICATES = 0,
 }
-IOModuleScopeFlags :: bit_set[IOModuleScopeFlags_Flag; c.uint]
+IOModuleScopeFlags :: bit_set[IOModuleScopeFlags_Flag;c.uint]
 IOModuleScopeFlags_NONE :: IOModuleScopeFlags{}
 
 // GIOStreamSpliceFlags determine how streams should be spliced.
@@ -1381,7 +1381,7 @@ IOStreamSpliceFlags_Flag :: enum c.int {
 	//     before calling the callback.
 	WAIT_FOR_BOTH = 2,
 }
-IOStreamSpliceFlags :: bit_set[IOStreamSpliceFlags_Flag; c.uint]
+IOStreamSpliceFlags :: bit_set[IOStreamSpliceFlags_Flag;c.uint]
 IOStreamSpliceFlags_NONE :: IOStreamSpliceFlags{}
 
 // Flags used when mounting a mount.
@@ -1393,7 +1393,7 @@ MountUnmountFlags_Flag :: enum c.int {
 	//  file operations on the mount.
 	FORCE = 0,
 }
-MountUnmountFlags :: bit_set[MountUnmountFlags_Flag; c.uint]
+MountUnmountFlags :: bit_set[MountUnmountFlags_Flag;c.uint]
 MountUnmountFlags_NONE :: MountUnmountFlags{}
 
 // GOutputStreamSpliceFlags determine how streams should be spliced.
@@ -1405,7 +1405,7 @@ OutputStreamSpliceFlags_Flag :: enum c.int {
 	//     the splice.
 	CLOSE_TARGET = 1,
 }
-OutputStreamSpliceFlags :: bit_set[OutputStreamSpliceFlags_Flag; c.uint]
+OutputStreamSpliceFlags :: bit_set[OutputStreamSpliceFlags_Flag;c.uint]
 OutputStreamSpliceFlags_NONE :: OutputStreamSpliceFlags{}
 
 // Flags to modify lookup behavior.
@@ -1415,7 +1415,7 @@ ResolverNameLookupFlags_Flag :: enum c.int {
 	// only resolve ipv6 addresses
 	IPV6_ONLY = 1,
 }
-ResolverNameLookupFlags :: bit_set[ResolverNameLookupFlags_Flag; c.uint]
+ResolverNameLookupFlags :: bit_set[ResolverNameLookupFlags_Flag;c.uint]
 ResolverNameLookupFlags_DEFAULT :: ResolverNameLookupFlags{}
 
 // GResourceFlags give information about a particular file inside a resource
@@ -1424,7 +1424,7 @@ ResourceFlags_Flag :: enum c.int {
 	// The file is compressed.
 	COMPRESSED = 0,
 }
-ResourceFlags :: bit_set[ResourceFlags_Flag; c.uint]
+ResourceFlags :: bit_set[ResourceFlags_Flag;c.uint]
 ResourceFlags_NONE :: ResourceFlags{}
 
 // GResourceLookupFlags determine how resource path lookups are handled.
@@ -1437,10 +1437,10 @@ ResourceLookupFlags :: distinct c.uint
 SettingsBindFlags_Flag :: enum c.int {
 	// Update the [class@GObject.Object] property when the setting changes.
 	//   It is an error to use this flag if the property is not writable.
-	GET = 0,
+	GET            = 0,
 	// Update the setting when the [class@GObject.Object] property changes.
 	//   It is an error to use this flag if the property is not readable.
-	SET = 1,
+	SET            = 1,
 	// Do not try to bind a ‘sensitivity’ property to the writability of the setting
 	NO_SENSITIVITY = 2,
 	// When set in addition to [flags@Gio.SettingsBindFlags.GET],
@@ -1453,7 +1453,7 @@ SettingsBindFlags_Flag :: enum c.int {
 	//   be booleans.  You cannot pass this flag to [method@Gio.Settings.bind_with_mapping].
 	INVERT_BOOLEAN = 4,
 }
-SettingsBindFlags :: bit_set[SettingsBindFlags_Flag; c.uint]
+SettingsBindFlags :: bit_set[SettingsBindFlags_Flag;c.uint]
 SettingsBindFlags_DEFAULT :: SettingsBindFlags{}
 
 // Flags used in g_socket_receive_message() and g_socket_send_message().
@@ -1463,15 +1463,15 @@ SettingsBindFlags_DEFAULT :: SettingsBindFlags{}
 // the right system header and pass in the flag.
 SocketMsgFlags_Flag :: enum c.int {
 	// Request to send/receive out of band data.
-	OOB = 0,
+	OOB       = 0,
 	// Read data from the socket without removing it from
 	//     the queue.
-	PEEK = 1,
+	PEEK      = 1,
 	// Don't use a gateway to send out the packet,
 	//     only send to hosts on directly connected networks.
 	DONTROUTE = 2,
 }
-SocketMsgFlags :: bit_set[SocketMsgFlags_Flag; c.uint]
+SocketMsgFlags :: bit_set[SocketMsgFlags_Flag;c.uint]
 SocketMsgFlags_NONE :: SocketMsgFlags{}
 
 // Flags to define the behaviour of a #GSubprocess.
@@ -1487,39 +1487,39 @@ SubprocessFlags_Flag :: enum c.int {
 	// create a pipe for the stdin of the
 	//   spawned process that can be accessed with
 	//   g_subprocess_get_stdin_pipe().
-	STDIN_PIPE = 0,
+	STDIN_PIPE            = 0,
 	// stdin is inherited from the
 	//   calling process.
-	STDIN_INHERIT = 1,
+	STDIN_INHERIT         = 1,
 	// create a pipe for the stdout of the
 	//   spawned process that can be accessed with
 	//   g_subprocess_get_stdout_pipe().
-	STDOUT_PIPE = 2,
+	STDOUT_PIPE           = 2,
 	// silence the stdout of the spawned
 	//   process (ie: redirect to `/dev/null`).
-	STDOUT_SILENCE = 3,
+	STDOUT_SILENCE        = 3,
 	// create a pipe for the stderr of the
 	//   spawned process that can be accessed with
 	//   g_subprocess_get_stderr_pipe().
-	STDERR_PIPE = 4,
+	STDERR_PIPE           = 4,
 	// silence the stderr of the spawned
 	//   process (ie: redirect to `/dev/null`).
-	STDERR_SILENCE = 5,
+	STDERR_SILENCE        = 5,
 	// merge the stderr of the spawned
 	//   process with whatever the stdout happens to be.  This is a good way
 	//   of directing both streams to a common log file, for example.
-	STDERR_MERGE = 6,
+	STDERR_MERGE          = 6,
 	// spawned processes will inherit the
 	//   file descriptors of their parent, unless those descriptors have
 	//   been explicitly marked as close-on-exec.  This flag has no effect
 	//   over the "standard" file descriptors (stdin, stdout, stderr).
-	INHERIT_FDS = 7,
+	INHERIT_FDS           = 7,
 	// if path searching is
 	//   needed when spawning the subprocess, use the `PATH` in the launcher
 	//   environment. (Since: 2.72)
 	SEARCH_PATH_FROM_ENVP = 8,
 }
-SubprocessFlags :: bit_set[SubprocessFlags_Flag; c.uint]
+SubprocessFlags :: bit_set[SubprocessFlags_Flag;c.uint]
 SubprocessFlags_NONE :: SubprocessFlags{}
 
 // Flags to define future #GTestDBus behaviour.
@@ -1539,26 +1539,26 @@ TestDBusFlags :: distinct c.uint
 TlsCertificateFlags_Flag :: enum c.int {
 	// The signing certificate authority is
 	//   not known.
-	UNKNOWN_CA = 0,
+	UNKNOWN_CA    = 0,
 	// The certificate does not match the
 	//   expected identity of the site that it was retrieved from.
-	BAD_IDENTITY = 1,
+	BAD_IDENTITY  = 1,
 	// The certificate's activation time
 	//   is still in the future
 	NOT_ACTIVATED = 2,
 	// The certificate has expired
-	EXPIRED = 3,
+	EXPIRED       = 3,
 	// The certificate has been revoked
 	//   according to the #GTlsConnection's certificate revocation list.
-	REVOKED = 4,
+	REVOKED       = 4,
 	// The certificate's algorithm is
 	//   considered insecure.
-	INSECURE = 5,
+	INSECURE      = 5,
 	// Some other error occurred validating
 	//   the certificate
 	GENERIC_ERROR = 6,
 }
-TlsCertificateFlags :: bit_set[TlsCertificateFlags_Flag; c.uint]
+TlsCertificateFlags :: bit_set[TlsCertificateFlags_Flag;c.uint]
 TlsCertificateFlags_NO_FLAGS :: TlsCertificateFlags{}
 TlsCertificateFlags_VALIDATE_ALL :: TlsCertificateFlags{.UNKNOWN_CA, .BAD_IDENTITY, .NOT_ACTIVATED, .EXPIRED, .REVOKED, .INSECURE, .GENERIC_ERROR}
 
@@ -1575,7 +1575,7 @@ TlsDatabaseLookupFlags_Flag :: enum c.int {
 	//     a private key.
 	KEYPAIR = 0,
 }
-TlsDatabaseLookupFlags :: bit_set[TlsDatabaseLookupFlags_Flag; c.uint]
+TlsDatabaseLookupFlags :: bit_set[TlsDatabaseLookupFlags_Flag;c.uint]
 TlsDatabaseLookupFlags_NONE :: TlsDatabaseLookupFlags{}
 
 // Flags for g_tls_database_verify_chain().
@@ -1584,16 +1584,16 @@ TlsDatabaseVerifyFlags :: distinct c.uint
 // Various flags for the password.
 TlsPasswordFlags_Flag :: enum c.int {
 	// The password was wrong, and the user should retry.
-	RETRY = 1,
+	RETRY                   = 1,
 	// Hint to the user that the password has been
 	//    wrong many times, and the user may not have many chances left.
-	MANY_TRIES = 2,
+	MANY_TRIES              = 2,
 	// Hint to the user that this is the last try to get
 	//    this password right.
-	FINAL_TRY = 3,
+	FINAL_TRY               = 3,
 	// For PKCS #11, the user PIN is required.
 	//    Since: 2.70.
-	PKCS11_USER = 4,
+	PKCS11_USER             = 4,
 	// For PKCS #11, the security officer
 	//    PIN is required. Since: 2.70.
 	PKCS11_SECURITY_OFFICER = 5,
@@ -1601,7 +1601,7 @@ TlsPasswordFlags_Flag :: enum c.int {
 	//    PIN is required. Since: 2.70.
 	PKCS11_CONTEXT_SPECIFIC = 6,
 }
-TlsPasswordFlags :: bit_set[TlsPasswordFlags_Flag; c.uint]
+TlsPasswordFlags :: bit_set[TlsPasswordFlags_Flag;c.uint]
 TlsPasswordFlags_NONE :: TlsPasswordFlags{}
 
 // Type definition for a function that will be called back when an asynchronous
@@ -9997,7 +9997,7 @@ foreign lib {
 	//
 	// It is an error to call this function with a non-UTF-8 @action_name.
 	// @action_name must not be `NULL`.
-	@(link_name="g_action_name_is_valid")
+	@(link_name = "g_action_name_is_valid")
 	action_name_is_valid :: proc(action_name: cstring) -> b32 ---
 	// Parses a detailed action name into its separate name and target
 	// components.
@@ -10029,7 +10029,7 @@ foreign lib {
 	// returned in @target_value, as the @detailed_name may not contain a target.
 	//
 	// If returned, the [type@GLib.Variant] in @target_value is guaranteed to not be floating.
-	@(link_name="g_action_parse_detailed_name")
+	@(link_name = "g_action_parse_detailed_name")
 	action_parse_detailed_name :: proc(detailed_name: cstring, action_name: ^cstring, target_value: ^^glib.Variant, error_: ^^glib.Error) -> b32 ---
 	// Formats a detailed action name from @action_name and @target_value.
 	//
@@ -10042,7 +10042,7 @@ foreign lib {
 	// See that function for the types of strings that will be printed by
 	// this function.
 	// return transfer: full, nullable: false
-	@(link_name="g_action_print_detailed_name")
+	@(link_name = "g_action_print_detailed_name")
 	action_print_detailed_name :: proc(action_name: cstring, target_value: ^glib.Variant) -> cstring ---
 	// Creates a new [iface@Gio.AppInfo] from the given information.
 	//
@@ -10054,7 +10054,7 @@ foreign lib {
 	// [the specification](https://specifications.freedesktop.org/desktop-entry-spec/latest/ar01s07.html)
 	// for exact quoting rules.
 	// return transfer: full, nullable: false
-	@(link_name="g_app_info_create_from_commandline")
+	@(link_name = "g_app_info_create_from_commandline")
 	app_info_create_from_commandline :: proc(commandline: cstring, application_name: cstring, flags: AppInfoCreateFlags, error_: ^^glib.Error) -> ^AppInfo ---
 	// Gets a list of all of the applications currently registered
 	// on this system.
@@ -10070,22 +10070,22 @@ foreign lib {
 	// [`Hidden` key](https://specifications.freedesktop.org/desktop-entry-spec/latest/ar01s06.html#key-hidden)
 	// set.
 	// return transfer: full, nullable: false
-	@(link_name="g_app_info_get_all")
+	@(link_name = "g_app_info_get_all")
 	app_info_get_all :: proc() -> ^glib.List ---
 	// Gets a list of all [iface@Gio.AppInfo]s for a given content type,
 	// including the recommended and fallback [iface@Gio.AppInfo]s. See
 	// [func@Gio.AppInfo.get_recommended_for_type] and
 	// [func@Gio.AppInfo.get_fallback_for_type].
 	// return transfer: full, nullable: false
-	@(link_name="g_app_info_get_all_for_type")
+	@(link_name = "g_app_info_get_all_for_type")
 	app_info_get_all_for_type :: proc(content_type: cstring) -> ^glib.List ---
 	// Gets the default [iface@Gio.AppInfo] for a given content type.
 	// return transfer: full, nullable: true
-	@(link_name="g_app_info_get_default_for_type")
+	@(link_name = "g_app_info_get_default_for_type")
 	app_info_get_default_for_type :: proc(content_type: cstring, must_support_uris: b32) -> ^AppInfo ---
 	// Asynchronously gets the default [iface@Gio.AppInfo] for a given content
 	// type.
-	@(link_name="g_app_info_get_default_for_type_async")
+	@(link_name = "g_app_info_get_default_for_type_async")
 	app_info_get_default_for_type_async :: proc(content_type: cstring, must_support_uris: b32, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes a default [iface@Gio.AppInfo] lookup started by
 	// [func@Gio.AppInfo.get_default_for_type_async].
@@ -10093,20 +10093,20 @@ foreign lib {
 	// If no #[iface@Gio.AppInfo] is found, then @error will be set to
 	// [error@Gio.IOErrorEnum.NOT_FOUND].
 	// return transfer: full, nullable: false
-	@(link_name="g_app_info_get_default_for_type_finish")
+	@(link_name = "g_app_info_get_default_for_type_finish")
 	app_info_get_default_for_type_finish :: proc(result: ^AsyncResult, error_: ^^glib.Error) -> ^AppInfo ---
 	// Gets the default application for handling URIs with the given URI scheme.
 	//
 	// A URI scheme is the initial part of the URI, up to but not including the `:`.
 	// For example, `http`, `ftp` or `sip`.
 	// return transfer: full, nullable: true
-	@(link_name="g_app_info_get_default_for_uri_scheme")
+	@(link_name = "g_app_info_get_default_for_uri_scheme")
 	app_info_get_default_for_uri_scheme :: proc(uri_scheme: cstring) -> ^AppInfo ---
 	// Asynchronously gets the default application for handling URIs with
 	// the given URI scheme. A URI scheme is the initial part
 	// of the URI, up to but not including the `:`, e.g. `http`,
 	// `ftp` or `sip`.
-	@(link_name="g_app_info_get_default_for_uri_scheme_async")
+	@(link_name = "g_app_info_get_default_for_uri_scheme_async")
 	app_info_get_default_for_uri_scheme_async :: proc(uri_scheme: cstring, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes a default [iface@Gio.AppInfo] lookup started by
 	// [func@Gio.AppInfo.get_default_for_uri_scheme_async].
@@ -10114,13 +10114,13 @@ foreign lib {
 	// If no [iface@Gio.AppInfo] is found, then @error will be set to
 	// [error@Gio.IOErrorEnum.NOT_FOUND].
 	// return transfer: full, nullable: false
-	@(link_name="g_app_info_get_default_for_uri_scheme_finish")
+	@(link_name = "g_app_info_get_default_for_uri_scheme_finish")
 	app_info_get_default_for_uri_scheme_finish :: proc(result: ^AsyncResult, error_: ^^glib.Error) -> ^AppInfo ---
 	// Gets a list of fallback [iface@Gio.AppInfo]s for a given content type, i.e.
 	// those applications which claim to support the given content type by MIME
 	// type subclassing and not directly.
 	// return transfer: full, nullable: false
-	@(link_name="g_app_info_get_fallback_for_type")
+	@(link_name = "g_app_info_get_fallback_for_type")
 	app_info_get_fallback_for_type :: proc(content_type: cstring) -> ^glib.List ---
 	// Gets a list of recommended [iface@Gio.AppInfo]s for a given content type,
 	// i.e. those applications which claim to support the given content type
@@ -10130,7 +10130,7 @@ foreign lib {
 	// the last one for which [method@Gio.AppInfo.set_as_last_used_for_type] has
 	// been called.
 	// return transfer: full, nullable: false
-	@(link_name="g_app_info_get_recommended_for_type")
+	@(link_name = "g_app_info_get_recommended_for_type")
 	app_info_get_recommended_for_type :: proc(content_type: cstring) -> ^glib.List ---
 	// Utility function that launches the default application registered to handle
 	// the specified uri. Synchronous I/O is done on the uri to detect the type of
@@ -10139,7 +10139,7 @@ foreign lib {
 	// The D-Bus–activated applications don’t have to be started if your application
 	// terminates too soon after this function. To prevent this, use
 	// [func@Gio.AppInfo.launch_default_for_uri_async] instead.
-	@(link_name="g_app_info_launch_default_for_uri")
+	@(link_name = "g_app_info_launch_default_for_uri")
 	app_info_launch_default_for_uri :: proc(uri: cstring, context_: ^AppLaunchContext, error_: ^^glib.Error) -> b32 ---
 	// Async version of [func@Gio.AppInfo.launch_default_for_uri].
 	//
@@ -10150,17 +10150,17 @@ foreign lib {
 	// This is also useful if you want to be sure that the D-Bus–activated
 	// applications are really started before termination and if you are interested
 	// in receiving error information from their activation.
-	@(link_name="g_app_info_launch_default_for_uri_async")
+	@(link_name = "g_app_info_launch_default_for_uri_async")
 	app_info_launch_default_for_uri_async :: proc(uri: cstring, context_: ^AppLaunchContext, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes an asynchronous launch-default-for-uri operation.
-	@(link_name="g_app_info_launch_default_for_uri_finish")
+	@(link_name = "g_app_info_launch_default_for_uri_finish")
 	app_info_launch_default_for_uri_finish :: proc(result: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
 	// Removes all changes to the type associations done by
 	// [method@Gio.AppInfo.set_as_default_for_type],
 	// [method@Gio.AppInfo.set_as_default_for_extension],
 	// [method@Gio.AppInfo.add_supports_type] or
 	// [method@Gio.AppInfo.remove_supports_type].
-	@(link_name="g_app_info_reset_type_associations")
+	@(link_name = "g_app_info_reset_type_associations")
 	app_info_reset_type_associations :: proc(content_type: cstring) ---
 	// Helper function for constructing #GAsyncInitable object. This is
 	// similar to g_object_newv() but also initializes the object asynchronously.
@@ -10168,7 +10168,7 @@ foreign lib {
 	// When the initialization is finished, @callback will be called. You can
 	// then call g_async_initable_new_finish() to get the new object and check
 	// for any errors.
-	@(link_name="g_async_initable_newv_async")
+	@(link_name = "g_async_initable_newv_async")
 	async_initable_newv_async :: proc(object_type: c.size_t, n_parameters: c.uint, parameters: ^gobject.Parameter, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Asynchronously connects to the message bus specified by @bus_type.
 	//
@@ -10177,7 +10177,7 @@ foreign lib {
 	//
 	// This is an asynchronous failable function. See g_bus_get_sync() for
 	// the synchronous version.
-	@(link_name="g_bus_get")
+	@(link_name = "g_bus_get")
 	bus_get :: proc(bus_type: BusType, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes an operation started with g_bus_get().
 	//
@@ -10192,7 +10192,7 @@ foreign lib {
 	// Note that the returned #GDBusConnection object will (usually) have
 	// the #GDBusConnection:exit-on-close property set to %TRUE.
 	// return transfer: full, nullable: false
-	@(link_name="g_bus_get_finish")
+	@(link_name = "g_bus_get_finish")
 	bus_get_finish :: proc(res: ^AsyncResult, error_: ^^glib.Error) -> ^DBusConnection ---
 	// Synchronously connects to the message bus specified by @bus_type.
 	// Note that the returned object may shared with other callers,
@@ -10213,7 +10213,7 @@ foreign lib {
 	// Note that the returned #GDBusConnection object will (usually) have
 	// the #GDBusConnection:exit-on-close property set to %TRUE.
 	// return transfer: full, nullable: false
-	@(link_name="g_bus_get_sync")
+	@(link_name = "g_bus_get_sync")
 	bus_get_sync :: proc(bus_type: BusType, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^DBusConnection ---
 	// Requests ownership of @name on the bus specified by @bus_type.
 	//
@@ -10265,19 +10265,19 @@ foreign lib {
 	// to [own names](dbus-name-owning.html#d-bus-name-owning) and export objects.
 	// Simply register objects to be exported in @bus_acquired_handler and
 	// unregister the objects (if any) in @name_lost_handler.
-	@(link_name="g_bus_own_name")
+	@(link_name = "g_bus_own_name")
 	bus_own_name :: proc(bus_type: BusType, name: cstring, flags: BusNameOwnerFlags, bus_acquired_handler: BusAcquiredCallback, name_acquired_handler: BusNameAcquiredCallback, name_lost_handler: BusNameLostCallback, user_data: rawptr, user_data_free_func: glib.DestroyNotify) -> c.uint ---
 	// Like [func@Gio.bus_own_name] but takes a [class@Gio.DBusConnection] instead
 	// of a [enum@Gio.BusType].
-	@(link_name="g_bus_own_name_on_connection")
+	@(link_name = "g_bus_own_name_on_connection")
 	bus_own_name_on_connection :: proc(connection: ^DBusConnection, name: cstring, flags: BusNameOwnerFlags, name_acquired_handler: BusNameAcquiredCallback, name_lost_handler: BusNameLostCallback, user_data: rawptr, user_data_free_func: glib.DestroyNotify) -> c.uint ---
 	// Version of [func@Gio.bus_own_name_on_connection] using closures instead of
 	// callbacks for easier binding in other languages.
-	@(link_name="g_bus_own_name_on_connection_with_closures")
+	@(link_name = "g_bus_own_name_on_connection_with_closures")
 	bus_own_name_on_connection_with_closures :: proc(connection: ^DBusConnection, name: cstring, flags: BusNameOwnerFlags, name_acquired_closure: ^gobject.Closure, name_lost_closure: ^gobject.Closure) -> c.uint ---
 	// Version of [func@Gio.bus_own_name using closures instead of callbacks for
 	// easier binding in other languages.
-	@(link_name="g_bus_own_name_with_closures")
+	@(link_name = "g_bus_own_name_with_closures")
 	bus_own_name_with_closures :: proc(bus_type: BusType, name: cstring, flags: BusNameOwnerFlags, bus_acquired_closure: ^gobject.Closure, name_acquired_closure: ^gobject.Closure, name_lost_closure: ^gobject.Closure) -> c.uint ---
 	// Stops owning a name.
 	//
@@ -10288,7 +10288,7 @@ foreign lib {
 	// [callback@GLib.DestroyNotify] function passed to [func@Gio.bus_own_name] is
 	// called, in order to avoid memory leaks through callbacks queued on the
 	// [struct@GLib.MainContext] after it’s stopped being iterated.
-	@(link_name="g_bus_unown_name")
+	@(link_name = "g_bus_unown_name")
 	bus_unown_name :: proc(owner_id: c.uint) ---
 	// Stops watching a name.
 	//
@@ -10298,7 +10298,7 @@ foreign lib {
 	// until the #GDestroyNotify function passed to g_bus_watch_name() is called, in
 	// order to avoid memory leaks through callbacks queued on the #GMainContext
 	// after it’s stopped being iterated.
-	@(link_name="g_bus_unwatch_name")
+	@(link_name = "g_bus_unwatch_name")
 	bus_unwatch_name :: proc(watcher_id: c.uint) ---
 	// Starts watching @name on the bus specified by @bus_type and calls
 	// @name_appeared_handler and @name_vanished_handler when the name is
@@ -10329,34 +10329,34 @@ foreign lib {
 	// Basically, the application should create object proxies in
 	// @name_appeared_handler and destroy them again (if any) in
 	// @name_vanished_handler.
-	@(link_name="g_bus_watch_name")
+	@(link_name = "g_bus_watch_name")
 	bus_watch_name :: proc(bus_type: BusType, name: cstring, flags: BusNameWatcherFlags, name_appeared_handler: BusNameAppearedCallback, name_vanished_handler: BusNameVanishedCallback, user_data: rawptr, user_data_free_func: glib.DestroyNotify) -> c.uint ---
 	// Like g_bus_watch_name() but takes a #GDBusConnection instead of a
 	// #GBusType.
-	@(link_name="g_bus_watch_name_on_connection")
+	@(link_name = "g_bus_watch_name_on_connection")
 	bus_watch_name_on_connection :: proc(connection: ^DBusConnection, name: cstring, flags: BusNameWatcherFlags, name_appeared_handler: BusNameAppearedCallback, name_vanished_handler: BusNameVanishedCallback, user_data: rawptr, user_data_free_func: glib.DestroyNotify) -> c.uint ---
 	// Version of g_bus_watch_name_on_connection() using closures instead of callbacks for
 	// easier binding in other languages.
-	@(link_name="g_bus_watch_name_on_connection_with_closures")
+	@(link_name = "g_bus_watch_name_on_connection_with_closures")
 	bus_watch_name_on_connection_with_closures :: proc(connection: ^DBusConnection, name: cstring, flags: BusNameWatcherFlags, name_appeared_closure: ^gobject.Closure, name_vanished_closure: ^gobject.Closure) -> c.uint ---
 	// Version of g_bus_watch_name() using closures instead of callbacks for
 	// easier binding in other languages.
-	@(link_name="g_bus_watch_name_with_closures")
+	@(link_name = "g_bus_watch_name_with_closures")
 	bus_watch_name_with_closures :: proc(bus_type: BusType, name: cstring, flags: BusNameWatcherFlags, name_appeared_closure: ^gobject.Closure, name_vanished_closure: ^gobject.Closure) -> c.uint ---
 	// Checks if a content type can be executable. Note that for instance
 	// things like text files can be executables (i.e. scripts and batch files).
-	@(link_name="g_content_type_can_be_executable")
+	@(link_name = "g_content_type_can_be_executable")
 	content_type_can_be_executable :: proc(type_: cstring) -> b32 ---
 	// Compares two content types for equality.
-	@(link_name="g_content_type_equals")
+	@(link_name = "g_content_type_equals")
 	content_type_equals :: proc(type1: cstring, type2: cstring) -> b32 ---
 	// Tries to find a content type based on the mime type name.
 	// return transfer: full, nullable: true
-	@(link_name="g_content_type_from_mime_type")
+	@(link_name = "g_content_type_from_mime_type")
 	content_type_from_mime_type :: proc(mime_type: cstring) -> cstring ---
 	// Gets the human readable description of the content type.
 	// return transfer: full, nullable: false
-	@(link_name="g_content_type_get_description")
+	@(link_name = "g_content_type_get_description")
 	content_type_get_description :: proc(type_: cstring) -> cstring ---
 	// Gets the generic icon name for a content type.
 	//
@@ -10364,30 +10364,30 @@ foreign lib {
 	// [shared-mime-info](http://www.freedesktop.org/wiki/Specifications/shared-mime-info-spec)
 	// specification for more on the generic icon name.
 	// return transfer: full, nullable: true
-	@(link_name="g_content_type_get_generic_icon_name")
+	@(link_name = "g_content_type_get_generic_icon_name")
 	content_type_get_generic_icon_name :: proc(type_: cstring) -> cstring ---
 	// Gets the icon for a content type.
 	// return transfer: full, nullable: false
-	@(link_name="g_content_type_get_icon")
+	@(link_name = "g_content_type_get_icon")
 	content_type_get_icon :: proc(type_: cstring) -> ^Icon ---
 	// Get the list of directories which MIME data is loaded from. See
 	// g_content_type_set_mime_dirs() for details.
-	@(link_name="g_content_type_get_mime_dirs")
+	@(link_name = "g_content_type_get_mime_dirs")
 	content_type_get_mime_dirs :: proc() -> [^]cstring ---
 	// Gets the mime type for the content type, if one is registered.
 	// return transfer: full, nullable: true
-	@(link_name="g_content_type_get_mime_type")
+	@(link_name = "g_content_type_get_mime_type")
 	content_type_get_mime_type :: proc(type_: cstring) -> cstring ---
 	// Gets the symbolic icon for a content type.
 	// return transfer: full, nullable: false
-	@(link_name="g_content_type_get_symbolic_icon")
+	@(link_name = "g_content_type_get_symbolic_icon")
 	content_type_get_symbolic_icon :: proc(type_: cstring) -> ^Icon ---
 	// Guesses the content type based on example data. If the function is
 	// uncertain, @result_uncertain will be set to %TRUE. Either @filename
 	// or @data may be %NULL, in which case the guess will be based solely
 	// on the other argument.
 	// return transfer: full, nullable: false
-	@(link_name="g_content_type_guess")
+	@(link_name = "g_content_type_guess")
 	content_type_guess :: proc(filename: cstring, data: [^]u8, data_size: c.size_t, result_uncertain: ^b32) -> cstring ---
 	// Tries to guess the type of the tree with root @root, by
 	// looking at the files it contains. The result is an array
@@ -10402,20 +10402,20 @@ foreign lib {
 	// This function is useful in the implementation of
 	// g_mount_guess_content_type().
 	// return transfer: full, nullable: false
-	@(link_name="g_content_type_guess_for_tree")
+	@(link_name = "g_content_type_guess_for_tree")
 	content_type_guess_for_tree :: proc(root: ^File) -> [^]cstring ---
 	// Determines if @type is a subset of @supertype.
-	@(link_name="g_content_type_is_a")
+	@(link_name = "g_content_type_is_a")
 	content_type_is_a :: proc(type_: cstring, supertype: cstring) -> b32 ---
 	// Determines if @type is a subset of @mime_type.
 	// Convenience wrapper around g_content_type_is_a().
-	@(link_name="g_content_type_is_mime_type")
+	@(link_name = "g_content_type_is_mime_type")
 	content_type_is_mime_type :: proc(type_: cstring, mime_type: cstring) -> b32 ---
 	// Checks if the content type is the generic "unknown" type.
 	// On UNIX this is the "application/octet-stream" mimetype,
 	// while on win32 it is "*" and on OSX it is a dynamic type
 	// or octet-stream.
-	@(link_name="g_content_type_is_unknown")
+	@(link_name = "g_content_type_is_unknown")
 	content_type_is_unknown :: proc(type_: cstring) -> b32 ---
 	// Set the list of directories used by GIO to load the MIME database.
 	// If @dirs is %NULL, the directories used are the default:
@@ -10440,13 +10440,13 @@ foreign lib {
 	//
 	//   return g_test_run ();
 	// ]|
-	@(link_name="g_content_type_set_mime_dirs")
+	@(link_name = "g_content_type_set_mime_dirs")
 	content_type_set_mime_dirs :: proc(dirs: [^]cstring) ---
 	// Gets a list of strings containing all the registered content types
 	// known to the system. The list and its data should be freed using
 	// `g_list_free_full (list, g_free)`.
 	// return transfer: full, nullable: false
-	@(link_name="g_content_types_get_registered")
+	@(link_name = "g_content_types_get_registered")
 	content_types_get_registered :: proc() -> ^glib.List ---
 	// Escape @string so it can appear in a D-Bus address as the value
 	// part of a key-value pair.
@@ -10456,7 +10456,7 @@ foreign lib {
 	// which could be used in a D-Bus address like
 	// `unix:nonce-tcp:host=127.0.0.1,port=42,noncefile=/run/bus-for-%3A0`.
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_address_escape_value")
+	@(link_name = "g_dbus_address_escape_value")
 	dbus_address_escape_value :: proc(string_: cstring) -> cstring ---
 	// Synchronously looks up the D-Bus address for the well-known message
 	// bus instance specified by @bus_type. This may involve using various
@@ -10465,7 +10465,7 @@ foreign lib {
 	// The returned address will be in the
 	// [D-Bus address format](https://dbus.freedesktop.org/doc/dbus-specification.html#addresses).
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_address_get_for_bus_sync")
+	@(link_name = "g_dbus_address_get_for_bus_sync")
 	dbus_address_get_for_bus_sync :: proc(bus_type: BusType, cancellable: ^Cancellable, error_: ^^glib.Error) -> cstring ---
 	// Asynchronously connects to an endpoint specified by @address and
 	// sets up the connection so it is in a state to run the client-side
@@ -10478,14 +10478,14 @@ foreign lib {
 	//
 	// This is an asynchronous failable function. See
 	// g_dbus_address_get_stream_sync() for the synchronous version.
-	@(link_name="g_dbus_address_get_stream")
+	@(link_name = "g_dbus_address_get_stream")
 	dbus_address_get_stream :: proc(address: cstring, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes an operation started with g_dbus_address_get_stream().
 	//
 	// A server is not required to set a GUID, so @out_guid may be set to %NULL
 	// even on success.
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_address_get_stream_finish")
+	@(link_name = "g_dbus_address_get_stream_finish")
 	dbus_address_get_stream_finish :: proc(res: ^AsyncResult, out_guid: ^cstring, error_: ^^glib.Error) -> ^IOStream ---
 	// Synchronously connects to an endpoint specified by @address and
 	// sets up the connection so it is in a state to run the client-side
@@ -10498,13 +10498,13 @@ foreign lib {
 	// This is a synchronous failable function. See
 	// g_dbus_address_get_stream() for the asynchronous version.
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_address_get_stream_sync")
+	@(link_name = "g_dbus_address_get_stream_sync")
 	dbus_address_get_stream_sync :: proc(address: cstring, out_guid: ^cstring, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^IOStream ---
 	// Looks up the value of an annotation.
 	//
 	// The cost of this function is O(n) in number of annotations.
 	// return transfer: none, nullable: true
-	@(link_name="g_dbus_annotation_info_lookup")
+	@(link_name = "g_dbus_annotation_info_lookup")
 	dbus_annotation_info_lookup :: proc(annotations: [^]^DBusAnnotationInfo, name: cstring) -> cstring ---
 	// Creates a D-Bus error name to use for @error.
 	//
@@ -10521,7 +10521,7 @@ foreign lib {
 	// This function is typically only used in object mappings to put a
 	// [type@GLib.Error] on the wire. Regular applications should not use it.
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_error_encode_gerror")
+	@(link_name = "g_dbus_error_encode_gerror")
 	dbus_error_encode_gerror :: proc(error_: ^glib.Error) -> cstring ---
 	// Gets the D-Bus error name used for @error, if any.
 	//
@@ -10530,12 +10530,12 @@ foreign lib {
 	// (for example, [method@Gio.DBusConnection.call_finish]) unless
 	// [func@Gio.DBusError.strip_remote_error] has already been used on @error.
 	// return transfer: full, nullable: true
-	@(link_name="g_dbus_error_get_remote_error")
+	@(link_name = "g_dbus_error_get_remote_error")
 	dbus_error_get_remote_error :: proc(error_: ^glib.Error) -> cstring ---
 	// Checks if @error represents an error received via D-Bus from a remote peer.
 	//
 	// If so, use [func@Gio.DBusError.get_remote_error] to get the name of the error.
-	@(link_name="g_dbus_error_is_remote_error")
+	@(link_name = "g_dbus_error_is_remote_error")
 	dbus_error_is_remote_error :: proc(error_: ^glib.Error) -> b32 ---
 	// Creates a [type@GLib.Error] based on the contents of @dbus_error_name and
 	// @dbus_error_message.
@@ -10567,23 +10567,23 @@ foreign lib {
 	// [type@GLib.Error] instances for applications. Regular applications should not
 	// use it.
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_error_new_for_dbus_error")
+	@(link_name = "g_dbus_error_new_for_dbus_error")
 	dbus_error_new_for_dbus_error :: proc(dbus_error_name: cstring, dbus_error_message: cstring) -> ^glib.Error ---
-	@(link_name="g_dbus_error_quark")
+	@(link_name = "g_dbus_error_quark")
 	dbus_error_quark :: proc() -> glib.Quark ---
 	// Creates an association mapping between @dbus_error_name and
 	// [type@GLib.Error]s specified by @error_domain and @error_code.
 	//
 	// This is typically done in the function that returns the [type@GLib.Quark] for
 	// an error domain.
-	@(link_name="g_dbus_error_register_error")
+	@(link_name = "g_dbus_error_register_error")
 	dbus_error_register_error :: proc(error_domain: glib.Quark, error_code: c.int, dbus_error_name: cstring) -> b32 ---
 	// Helper function for associating a [type@GLib.Error] error domain with D-Bus
 	// error names.
 	//
 	// While @quark_volatile has a `volatile` qualifier, this is a historical
 	// artifact and the argument passed to it should not be `volatile`.
-	@(link_name="g_dbus_error_register_error_domain")
+	@(link_name = "g_dbus_error_register_error_domain")
 	dbus_error_register_error_domain :: proc(error_domain_quark_name: cstring, quark_volatile: ^c.size_t, entries: [^]DBusErrorEntry, num_entries: c.uint) ---
 	// Looks for extra information in the error message used to recover
 	// the D-Bus error name and strips it if found.
@@ -10593,15 +10593,15 @@ foreign lib {
 	// received on the wire.
 	//
 	// This is typically used when presenting errors to the end user.
-	@(link_name="g_dbus_error_strip_remote_error")
+	@(link_name = "g_dbus_error_strip_remote_error")
 	dbus_error_strip_remote_error :: proc(error_: ^glib.Error) -> b32 ---
 	// Destroys an association previously set up with
 	// [func@Gio.DBusError.register_error].
-	@(link_name="g_dbus_error_unregister_error")
+	@(link_name = "g_dbus_error_unregister_error")
 	dbus_error_unregister_error :: proc(error_domain: glib.Quark, error_code: c.int, dbus_error_name: cstring) -> b32 ---
 	// This is a language binding friendly version of g_dbus_escape_object_path_bytestring().
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_escape_object_path")
+	@(link_name = "g_dbus_escape_object_path")
 	dbus_escape_object_path :: proc(s: cstring) -> cstring ---
 	// Escapes @bytes for use in a D-Bus object path component.
 	// @bytes is an array of zero or more nonzero bytes in an
@@ -10620,7 +10620,7 @@ foreign lib {
 	//
 	// This can be reversed with g_dbus_unescape_object_path().
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_escape_object_path_bytestring")
+	@(link_name = "g_dbus_escape_object_path_bytestring")
 	dbus_escape_object_path_bytestring :: proc(bytes: [^]u8) -> cstring ---
 	// Generate a D-Bus GUID that can be used with
 	// e.g. g_dbus_connection_new().
@@ -10634,7 +10634,7 @@ foreign lib {
 	// Note that D-Bus GUIDs do not follow
 	// [RFC 4122](https://datatracker.ietf.org/doc/html/rfc4122).
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_generate_guid")
+	@(link_name = "g_dbus_generate_guid")
 	dbus_generate_guid :: proc() -> cstring ---
 	// Converts a #GValue to a #GVariant of the type indicated by the @type
 	// parameter.
@@ -10665,7 +10665,7 @@ foreign lib {
 	// See the g_dbus_gvariant_to_gvalue() function for how to convert a
 	// #GVariant to a #GValue.
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_gvalue_to_gvariant")
+	@(link_name = "g_dbus_gvalue_to_gvariant")
 	dbus_gvalue_to_gvariant :: proc(gvalue: ^gobject.Value, type_: ^glib.VariantType) -> ^glib.Variant ---
 	// Converts a #GVariant to a #GValue. If @value is floating, it is consumed.
 	//
@@ -10678,7 +10678,7 @@ foreign lib {
 	//
 	// The conversion never fails - a valid #GValue is always returned in
 	// @out_gvalue.
-	@(link_name="g_dbus_gvariant_to_gvalue")
+	@(link_name = "g_dbus_gvariant_to_gvalue")
 	dbus_gvariant_to_gvalue :: proc(value: ^glib.Variant, out_gvalue: ^gobject.Value) ---
 	// Checks if @string is a
 	// [D-Bus address](https://dbus.freedesktop.org/doc/dbus-specification.html#addresses).
@@ -10686,38 +10686,38 @@ foreign lib {
 	// This doesn't check if @string is actually supported by #GDBusServer
 	// or #GDBusConnection - use g_dbus_is_supported_address() to do more
 	// checks.
-	@(link_name="g_dbus_is_address")
+	@(link_name = "g_dbus_is_address")
 	dbus_is_address :: proc(string_: cstring) -> b32 ---
 	// Check whether @string is a valid D-Bus error name.
 	//
 	// This function returns the same result as g_dbus_is_interface_name(),
 	// because D-Bus error names are defined to have exactly the
 	// same syntax as interface names.
-	@(link_name="g_dbus_is_error_name")
+	@(link_name = "g_dbus_is_error_name")
 	dbus_is_error_name :: proc(string_: cstring) -> b32 ---
 	// Checks if @string is a D-Bus GUID.
 	//
 	// See the documentation for g_dbus_generate_guid() for more information about
 	// the format of a GUID.
-	@(link_name="g_dbus_is_guid")
+	@(link_name = "g_dbus_is_guid")
 	dbus_is_guid :: proc(string_: cstring) -> b32 ---
 	// Checks if @string is a valid D-Bus interface name.
-	@(link_name="g_dbus_is_interface_name")
+	@(link_name = "g_dbus_is_interface_name")
 	dbus_is_interface_name :: proc(string_: cstring) -> b32 ---
 	// Checks if @string is a valid D-Bus member (e.g. signal or method) name.
-	@(link_name="g_dbus_is_member_name")
+	@(link_name = "g_dbus_is_member_name")
 	dbus_is_member_name :: proc(string_: cstring) -> b32 ---
 	// Checks if @string is a valid D-Bus bus name (either unique or well-known).
-	@(link_name="g_dbus_is_name")
+	@(link_name = "g_dbus_is_name")
 	dbus_is_name :: proc(string_: cstring) -> b32 ---
 	// Like g_dbus_is_address() but also checks if the library supports the
 	// transports in @string and that key/value pairs for each transport
 	// are valid. See the specification of the
 	// [D-Bus address format](https://dbus.freedesktop.org/doc/dbus-specification.html#addresses).
-	@(link_name="g_dbus_is_supported_address")
+	@(link_name = "g_dbus_is_supported_address")
 	dbus_is_supported_address :: proc(string_: cstring, error_: ^^glib.Error) -> b32 ---
 	// Checks if @string is a valid D-Bus unique bus name.
-	@(link_name="g_dbus_is_unique_name")
+	@(link_name = "g_dbus_is_unique_name")
 	dbus_is_unique_name :: proc(string_: cstring) -> b32 ---
 	// Unescapes an string that was previously escaped with
 	// g_dbus_escape_object_path(). If the string is in a format that could
@@ -10728,16 +10728,16 @@ foreign lib {
 	// encoded is not allowed (e.g `_63` is not valid, the string
 	// should contain `c` instead).
 	// return transfer: none, nullable: true
-	@(link_name="g_dbus_unescape_object_path")
+	@(link_name = "g_dbus_unescape_object_path")
 	dbus_unescape_object_path :: proc(s: cstring) -> [^]u8 ---
 	// Creates a new #GDtlsClientConnection wrapping @base_socket which is
 	// assumed to communicate with the server identified by @server_identity.
 	// return transfer: full, nullable: false
-	@(link_name="g_dtls_client_connection_new")
+	@(link_name = "g_dtls_client_connection_new")
 	dtls_client_connection_new :: proc(base_socket: ^DatagramBased, server_identity: ^SocketConnectable, error_: ^^glib.Error) -> ^DtlsClientConnection ---
 	// Creates a new #GDtlsServerConnection wrapping @base_socket.
 	// return transfer: full, nullable: false
-	@(link_name="g_dtls_server_connection_new")
+	@(link_name = "g_dtls_server_connection_new")
 	dtls_server_connection_new :: proc(base_socket: ^DatagramBased, certificate: ^TlsCertificate, error_: ^^glib.Error) -> ^DtlsServerConnection ---
 	// Constructs a #GFile from a vector of elements using the correct
 	// separator for filenames.
@@ -10745,7 +10745,7 @@ foreign lib {
 	// Using this function is equivalent to calling g_build_filenamev(),
 	// followed by g_file_new_for_path() on the result.
 	// return transfer: full, nullable: false
-	@(link_name="g_file_new_build_filenamev")
+	@(link_name = "g_file_new_build_filenamev")
 	file_new_build_filenamev :: proc(args: [^]cstring) -> ^File ---
 	// Creates a #GFile with the given argument from the command line.
 	// The value of @arg can be either a URI, an absolute path or a
@@ -10762,7 +10762,7 @@ foreign lib {
 	// for you there.  It is also always possible to use this function with
 	// #GOptionContext arguments of type %G_OPTION_ARG_FILENAME.
 	// return transfer: full, nullable: false
-	@(link_name="g_file_new_for_commandline_arg")
+	@(link_name = "g_file_new_for_commandline_arg")
 	file_new_for_commandline_arg :: proc(arg: cstring) -> ^File ---
 	// Creates a #GFile with the given argument from the command line.
 	//
@@ -10776,20 +10776,20 @@ foreign lib {
 	//
 	// See also g_application_command_line_create_file_for_arg().
 	// return transfer: full, nullable: false
-	@(link_name="g_file_new_for_commandline_arg_and_cwd")
+	@(link_name = "g_file_new_for_commandline_arg_and_cwd")
 	file_new_for_commandline_arg_and_cwd :: proc(arg: cstring, cwd: cstring) -> ^File ---
 	// Constructs a #GFile for a given path. This operation never
 	// fails, but the returned object might not support any I/O
 	// operation if @path is malformed.
 	// return transfer: full, nullable: false
-	@(link_name="g_file_new_for_path")
+	@(link_name = "g_file_new_for_path")
 	file_new_for_path :: proc(path: cstring) -> ^File ---
 	// Constructs a #GFile for a given URI. This operation never
 	// fails, but the returned object might not support any I/O
 	// operation if @uri is malformed or if the uri type is
 	// not supported.
 	// return transfer: full, nullable: false
-	@(link_name="g_file_new_for_uri")
+	@(link_name = "g_file_new_for_uri")
 	file_new_for_uri :: proc(uri: cstring) -> ^File ---
 	// Opens a file in the preferred directory for temporary files (as
 	// returned by g_get_tmp_dir()) and returns a #GFile and
@@ -10802,7 +10802,7 @@ foreign lib {
 	// Unlike the other #GFile constructors, this will return %NULL if
 	// a temporary file could not be created.
 	// return transfer: full, nullable: false
-	@(link_name="g_file_new_tmp")
+	@(link_name = "g_file_new_tmp")
 	file_new_tmp :: proc(tmpl: cstring, iostream: ^^FileIOStream, error_: ^^glib.Error) -> ^File ---
 	// Asynchronously opens a file in the preferred directory for temporary files
 	//  (as returned by g_get_tmp_dir()) as g_file_new_tmp().
@@ -10810,7 +10810,7 @@ foreign lib {
 	// @tmpl should be a string in the GLib file name encoding
 	// containing a sequence of six 'X' characters, and containing no
 	// directory components. If it is %NULL, a default template is used.
-	@(link_name="g_file_new_tmp_async")
+	@(link_name = "g_file_new_tmp_async")
 	file_new_tmp_async :: proc(tmpl: cstring, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Asynchronously creates a directory in the preferred directory for
 	// temporary files (as returned by g_get_tmp_dir()) as g_dir_make_tmp().
@@ -10818,27 +10818,27 @@ foreign lib {
 	// @tmpl should be a string in the GLib file name encoding
 	// containing a sequence of six 'X' characters, and containing no
 	// directory components. If it is %NULL, a default template is used.
-	@(link_name="g_file_new_tmp_dir_async")
+	@(link_name = "g_file_new_tmp_dir_async")
 	file_new_tmp_dir_async :: proc(tmpl: cstring, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes a temporary directory creation started by
 	// g_file_new_tmp_dir_async().
 	// return transfer: full, nullable: false
-	@(link_name="g_file_new_tmp_dir_finish")
+	@(link_name = "g_file_new_tmp_dir_finish")
 	file_new_tmp_dir_finish :: proc(result: ^AsyncResult, error_: ^^glib.Error) -> ^File ---
 	// Finishes a temporary file creation started by g_file_new_tmp_async().
 	// return transfer: full, nullable: false
-	@(link_name="g_file_new_tmp_finish")
+	@(link_name = "g_file_new_tmp_finish")
 	file_new_tmp_finish :: proc(result: ^AsyncResult, iostream: ^^FileIOStream, error_: ^^glib.Error) -> ^File ---
 	// Constructs a #GFile with the given @parse_name (i.e. something
 	// given by g_file_get_parse_name()). This operation never fails,
 	// but the returned object might not support any I/O operation if
 	// the @parse_name cannot be parsed.
 	// return transfer: full, nullable: false
-	@(link_name="g_file_parse_name")
+	@(link_name = "g_file_parse_name")
 	file_parse_name :: proc(parse_name: cstring) -> ^File ---
 	// Deserializes a #GIcon previously serialized using g_icon_serialize().
 	// return transfer: full, nullable: true
-	@(link_name="g_icon_deserialize")
+	@(link_name = "g_icon_deserialize")
 	icon_deserialize :: proc(value: ^glib.Variant) -> ^Icon ---
 	// Generate a #GIcon instance from @str. This function can fail if
 	// @str is not valid - see g_icon_to_string() for discussion.
@@ -10847,13 +10847,13 @@ foreign lib {
 	// implementations you need to ensure that each #GType is registered
 	// with the type system prior to calling g_icon_new_for_string().
 	// return transfer: full, nullable: false
-	@(link_name="g_icon_new_for_string")
+	@(link_name = "g_icon_new_for_string")
 	icon_new_for_string :: proc(str: cstring, error_: ^^glib.Error) -> ^Icon ---
 	// Helper function for constructing #GInitable object. This is
 	// similar to g_object_newv() but also initializes the object
 	// and returns %NULL, setting an error on failure.
 	// return transfer: full, nullable: false
-	@(link_name="g_initable_newv")
+	@(link_name = "g_initable_newv")
 	initable_newv :: proc(object_type: c.size_t, n_parameters: c.uint, parameters: [^]gobject.Parameter, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^gobject.Object ---
 	// Converts `errno.h` error codes into GIO error codes.
 	//
@@ -10874,26 +10874,26 @@ foreign lib {
 	//
 	//   g_io_error_from_errno (saved_errno);
 	// ]|
-	@(link_name="g_io_error_from_errno")
+	@(link_name = "g_io_error_from_errno")
 	io_error_from_errno :: proc(err_no: c.int) -> IOErrorEnum ---
 	// Converts #GFileError error codes into GIO error codes.
-	@(link_name="g_io_error_from_file_error")
+	@(link_name = "g_io_error_from_file_error")
 	io_error_from_file_error :: proc(file_error: glib.FileError) -> IOErrorEnum ---
 	// Gets the GIO Error Quark.
-	@(link_name="g_io_error_quark")
+	@(link_name = "g_io_error_quark")
 	io_error_quark :: proc() -> glib.Quark ---
 	// Registers @type as extension for the extension point with name
 	// @extension_point_name.
 	//
 	// If @type has already been registered as an extension for this
 	// extension point, the existing #GIOExtension object is returned.
-	@(link_name="g_io_extension_point_implement")
+	@(link_name = "g_io_extension_point_implement")
 	io_extension_point_implement :: proc(extension_point_name: cstring, type_: c.size_t, extension_name: cstring, priority: c.int) -> ^IOExtension ---
 	// Looks up an existing extension point.
-	@(link_name="g_io_extension_point_lookup")
+	@(link_name = "g_io_extension_point_lookup")
 	io_extension_point_lookup :: proc(name: cstring) -> ^IOExtensionPoint ---
 	// Registers an extension point.
-	@(link_name="g_io_extension_point_register")
+	@(link_name = "g_io_extension_point_register")
 	io_extension_point_register :: proc(name: cstring) -> ^IOExtensionPoint ---
 	// Loads all the modules in the specified directory.
 	//
@@ -10901,7 +10901,7 @@ foreign lib {
 	// all gtypes) then you can use g_io_modules_scan_all_in_directory()
 	// which allows delayed/lazy loading of modules.
 	// return transfer: full, nullable: false
-	@(link_name="g_io_modules_load_all_in_directory")
+	@(link_name = "g_io_modules_load_all_in_directory")
 	io_modules_load_all_in_directory :: proc(dirname: cstring) -> ^glib.List ---
 	// Loads all the modules in the specified directory.
 	//
@@ -10909,7 +10909,7 @@ foreign lib {
 	// all gtypes) then you can use g_io_modules_scan_all_in_directory()
 	// which allows delayed/lazy loading of modules.
 	// return transfer: full, nullable: false
-	@(link_name="g_io_modules_load_all_in_directory_with_scope")
+	@(link_name = "g_io_modules_load_all_in_directory_with_scope")
 	io_modules_load_all_in_directory_with_scope :: proc(dirname: cstring, scope: ^IOModuleScope) -> ^glib.List ---
 	// Scans all the modules in the specified directory, ensuring that
 	// any extension point implemented by a module is registered.
@@ -10922,7 +10922,7 @@ foreign lib {
 	//
 	// If you need to guarantee that all types are loaded in all the modules,
 	// use g_io_modules_load_all_in_directory().
-	@(link_name="g_io_modules_scan_all_in_directory")
+	@(link_name = "g_io_modules_scan_all_in_directory")
 	io_modules_scan_all_in_directory :: proc(dirname: cstring) ---
 	// Scans all the modules in the specified directory, ensuring that
 	// any extension point implemented by a module is registered.
@@ -10935,13 +10935,13 @@ foreign lib {
 	//
 	// If you need to guarantee that all types are loaded in all the modules,
 	// use g_io_modules_load_all_in_directory().
-	@(link_name="g_io_modules_scan_all_in_directory_with_scope")
+	@(link_name = "g_io_modules_scan_all_in_directory_with_scope")
 	io_modules_scan_all_in_directory_with_scope :: proc(dirname: cstring, scope: ^IOModuleScope) ---
 	// Cancels all cancellable I/O jobs.
 	//
 	// A job is cancellable if a #GCancellable was passed into
 	// g_io_scheduler_push_job().
-	@(link_name="g_io_scheduler_cancel_all_jobs")
+	@(link_name = "g_io_scheduler_cancel_all_jobs")
 	io_scheduler_cancel_all_jobs :: proc() ---
 	// Schedules the I/O job to run in another thread.
 	//
@@ -10951,7 +10951,7 @@ foreign lib {
 	// If @cancellable is not %NULL, it can be used to cancel the I/O job
 	// by calling g_cancellable_cancel() or by calling
 	// g_io_scheduler_cancel_all_jobs().
-	@(link_name="g_io_scheduler_push_job")
+	@(link_name = "g_io_scheduler_push_job")
 	io_scheduler_push_job :: proc(job_func: IOSchedulerJobFunc, user_data: rawptr, notify: glib.DestroyNotify, io_priority: c.int, cancellable: ^Cancellable) ---
 	// Creates a keyfile-backed [class@Gio.SettingsBackend].
 	//
@@ -11003,11 +11003,11 @@ foreign lib {
 	// property, and a list of locked keys from a text file with the name `locks` in
 	// the same location.
 	// return transfer: full, nullable: false
-	@(link_name="g_keyfile_settings_backend_new")
+	@(link_name = "g_keyfile_settings_backend_new")
 	keyfile_settings_backend_new :: proc(filename: cstring, root_path: cstring, root_group: cstring) -> ^SettingsBackend ---
 	// Gets a reference to the default #GMemoryMonitor for the system.
 	// return transfer: full, nullable: false
-	@(link_name="g_memory_monitor_dup_default")
+	@(link_name = "g_memory_monitor_dup_default")
 	memory_monitor_dup_default :: proc() -> ^MemoryMonitor ---
 	// Creates a memory-backed #GSettingsBackend.
 	//
@@ -11015,23 +11015,23 @@ foreign lib {
 	// to any backing storage, so the next time you run your application,
 	// the memory backend will start out with the default values again.
 	// return transfer: full, nullable: false
-	@(link_name="g_memory_settings_backend_new")
+	@(link_name = "g_memory_settings_backend_new")
 	memory_settings_backend_new :: proc() -> ^SettingsBackend ---
 	// Gets the default #GNetworkMonitor for the system.
-	@(link_name="g_network_monitor_get_default")
+	@(link_name = "g_network_monitor_get_default")
 	network_monitor_get_default :: proc() -> ^NetworkMonitor ---
 	// Initializes the platform networking libraries (eg, on Windows, this
 	// calls WSAStartup()). GLib will call this itself if it is needed, so
 	// you only need to call it if you directly call system networking
 	// functions (without calling any GLib networking functions first).
-	@(link_name="g_networking_init")
+	@(link_name = "g_networking_init")
 	networking_init :: proc() ---
 	// Creates a readonly #GSettingsBackend.
 	//
 	// This backend does not allow changes to settings, so all settings
 	// will always have their default values.
 	// return transfer: full, nullable: false
-	@(link_name="g_null_settings_backend_new")
+	@(link_name = "g_null_settings_backend_new")
 	null_settings_backend_new :: proc() -> ^SettingsBackend ---
 	// Utility method for #GPollableInputStream and #GPollableOutputStream
 	// implementations. Creates a new #GSource that expects a callback of
@@ -11039,14 +11039,14 @@ foreign lib {
 	// anything on its own; use g_source_add_child_source() to add other
 	// sources to it to cause it to trigger.
 	// return transfer: full, nullable: false
-	@(link_name="g_pollable_source_new")
+	@(link_name = "g_pollable_source_new")
 	pollable_source_new :: proc(pollable_stream: ^gobject.Object) -> ^glib.Source ---
 	// Utility method for #GPollableInputStream and #GPollableOutputStream
 	// implementations. Creates a new #GSource, as with
 	// g_pollable_source_new(), but also attaching @child_source (with a
 	// dummy callback), and @cancellable, if they are non-%NULL.
 	// return transfer: full, nullable: false
-	@(link_name="g_pollable_source_new_full")
+	@(link_name = "g_pollable_source_new_full")
 	pollable_source_new_full :: proc(pollable_stream: ^gobject.Object, child_source: ^glib.Source, cancellable: ^Cancellable) -> ^glib.Source ---
 	// Tries to read from @stream, as with g_input_stream_read() (if
 	// @blocking is %TRUE) or g_pollable_input_stream_read_nonblocking()
@@ -11057,7 +11057,7 @@ foreign lib {
 	// #GPollableInputStream for which g_pollable_input_stream_can_poll()
 	// returns %TRUE, or else the behavior is undefined. If @blocking is
 	// %TRUE, then @stream does not need to be a #GPollableInputStream.
-	@(link_name="g_pollable_stream_read")
+	@(link_name = "g_pollable_stream_read")
 	pollable_stream_read :: proc(stream: ^InputStream, buffer: [^]u8, count: c.size_t, blocking: b32, cancellable: ^Cancellable, error_: ^^glib.Error) -> c.ssize_t ---
 	// Tries to write to @stream, as with g_output_stream_write() (if
 	// @blocking is %TRUE) or g_pollable_output_stream_write_nonblocking()
@@ -11069,7 +11069,7 @@ foreign lib {
 	// g_pollable_output_stream_can_poll() returns %TRUE or else the
 	// behavior is undefined. If @blocking is %TRUE, then @stream does not
 	// need to be a #GPollableOutputStream.
-	@(link_name="g_pollable_stream_write")
+	@(link_name = "g_pollable_stream_write")
 	pollable_stream_write :: proc(stream: ^OutputStream, buffer: [^]u8, count: c.size_t, blocking: b32, cancellable: ^Cancellable, error_: ^^glib.Error) -> c.ssize_t ---
 	// Tries to write @count bytes to @stream, as with
 	// g_output_stream_write_all(), but using g_pollable_stream_write()
@@ -11089,25 +11089,25 @@ foreign lib {
 	// g_pollable_output_stream_can_poll() returns %TRUE or else the
 	// behavior is undefined. If @blocking is %TRUE, then @stream does not
 	// need to be a #GPollableOutputStream.
-	@(link_name="g_pollable_stream_write_all")
+	@(link_name = "g_pollable_stream_write_all")
 	pollable_stream_write_all :: proc(stream: ^OutputStream, buffer: [^]u8, count: c.size_t, blocking: b32, bytes_written: ^c.size_t, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Gets a reference to the default #GPowerProfileMonitor for the system.
 	// return transfer: full, nullable: false
-	@(link_name="g_power_profile_monitor_dup_default")
+	@(link_name = "g_power_profile_monitor_dup_default")
 	power_profile_monitor_dup_default :: proc() -> ^PowerProfileMonitor ---
 	// Find the `gio-proxy` extension point for a proxy implementation that supports
 	// the specified protocol.
 	// return transfer: full, nullable: true
-	@(link_name="g_proxy_get_default_for_protocol")
+	@(link_name = "g_proxy_get_default_for_protocol")
 	proxy_get_default_for_protocol :: proc(protocol: cstring) -> ^Proxy ---
 	// Gets the default #GProxyResolver for the system.
-	@(link_name="g_proxy_resolver_get_default")
+	@(link_name = "g_proxy_resolver_get_default")
 	proxy_resolver_get_default :: proc() -> ^ProxyResolver ---
 	// Gets the #GResolver Error Quark.
-	@(link_name="g_resolver_error_quark")
+	@(link_name = "g_resolver_error_quark")
 	resolver_error_quark :: proc() -> glib.Quark ---
 	// Gets the [struct@Gio.Resource] Error Quark.
-	@(link_name="g_resource_error_quark")
+	@(link_name = "g_resource_error_quark")
 	resource_error_quark :: proc() -> glib.Quark ---
 	// Loads a binary resource bundle and creates a [struct@Gio.Resource]
 	// representation of it, allowing you to query it for data.
@@ -11120,7 +11120,7 @@ foreign lib {
 	// there is an error in reading it, an error from [ctor@GLib.MappedFile.new]
 	// will be returned.
 	// return transfer: full, nullable: false
-	@(link_name="g_resource_load")
+	@(link_name = "g_resource_load")
 	resource_load :: proc(filename: cstring, error_: ^^glib.Error) -> ^Resource ---
 	// Returns all the names of children at the specified @path in the set of
 	// globally registered resources.
@@ -11130,17 +11130,17 @@ foreign lib {
 	//
 	// @lookup_flags controls the behaviour of the lookup.
 	// return transfer: full, nullable: false
-	@(link_name="g_resources_enumerate_children")
+	@(link_name = "g_resources_enumerate_children")
 	resources_enumerate_children :: proc(path: cstring, lookup_flags: ResourceLookupFlags, error_: ^^glib.Error) -> [^]cstring ---
 	// Looks for a file at the specified @path in the set of
 	// globally registered resources and if found returns information about it.
 	//
 	// @lookup_flags controls the behaviour of the lookup.
-	@(link_name="g_resources_get_info")
+	@(link_name = "g_resources_get_info")
 	resources_get_info :: proc(path: cstring, lookup_flags: ResourceLookupFlags, size: ^c.size_t, flags: ^u32, error_: ^^glib.Error) -> b32 ---
 	// Returns whether the specified @path in the set of
 	// globally registered resources has children.
-	@(link_name="g_resources_has_children")
+	@(link_name = "g_resources_has_children")
 	resources_has_children :: proc(path: cstring) -> b32 ---
 	// Looks for a file at the specified @path in the set of
 	// globally registered resources and returns a [struct@GLib.Bytes] that
@@ -11157,7 +11157,7 @@ foreign lib {
 	//
 	// @lookup_flags controls the behaviour of the lookup.
 	// return transfer: full, nullable: false
-	@(link_name="g_resources_lookup_data")
+	@(link_name = "g_resources_lookup_data")
 	resources_lookup_data :: proc(path: cstring, lookup_flags: ResourceLookupFlags, error_: ^^glib.Error) -> ^glib.Bytes ---
 	// Looks for a file at the specified @path in the set of
 	// globally registered resources and returns a [class@Gio.InputStream]
@@ -11165,17 +11165,17 @@ foreign lib {
 	//
 	// @lookup_flags controls the behaviour of the lookup.
 	// return transfer: full, nullable: false
-	@(link_name="g_resources_open_stream")
+	@(link_name = "g_resources_open_stream")
 	resources_open_stream :: proc(path: cstring, lookup_flags: ResourceLookupFlags, error_: ^^glib.Error) -> ^InputStream ---
 	// Registers the resource with the process-global set of resources.
 	//
 	// Once a resource is registered the files in it can be accessed
 	// with the global resource lookup functions like
 	// [func@Gio.resources_lookup_data].
-	@(link_name="g_resources_register")
+	@(link_name = "g_resources_register")
 	resources_register :: proc(resource: ^Resource) ---
 	// Unregisters the resource from the process-global set of resources.
-	@(link_name="g_resources_unregister")
+	@(link_name = "g_resources_unregister")
 	resources_unregister :: proc(resource: ^Resource) ---
 	// Gets the default system schema source.
 	//
@@ -11191,18 +11191,18 @@ foreign lib {
 	// lookups performed against the default source should probably be done
 	// recursively.
 	// return transfer: none, nullable: true
-	@(link_name="g_settings_schema_source_get_default")
+	@(link_name = "g_settings_schema_source_get_default")
 	settings_schema_source_get_default :: proc() -> ^SettingsSchemaSource ---
 	// Reports an error in an idle function. Similar to
 	// g_simple_async_report_error_in_idle(), but takes a #GError rather
 	// than building a new one.
-	@(link_name="g_simple_async_report_gerror_in_idle")
+	@(link_name = "g_simple_async_report_gerror_in_idle")
 	simple_async_report_gerror_in_idle :: proc(object: ^gobject.Object, callback: AsyncReadyCallback, user_data: rawptr, error_: ^glib.Error) ---
 	// Gets the default #GTlsBackend for the system.
-	@(link_name="g_tls_backend_get_default")
+	@(link_name = "g_tls_backend_get_default")
 	tls_backend_get_default :: proc() -> ^TlsBackend ---
 	// Gets the TLS channel binding error quark.
-	@(link_name="g_tls_channel_binding_error_quark")
+	@(link_name = "g_tls_channel_binding_error_quark")
 	tls_channel_binding_error_quark :: proc() -> glib.Quark ---
 	// Creates a new #GTlsClientConnection wrapping @base_io_stream (which
 	// must have pollable input and output streams) which is assumed to
@@ -11212,17 +11212,17 @@ foreign lib {
 	// on when application code can run operations on the @base_io_stream after
 	// this function has returned.
 	// return transfer: full, nullable: false
-	@(link_name="g_tls_client_connection_new")
+	@(link_name = "g_tls_client_connection_new")
 	tls_client_connection_new :: proc(base_io_stream: ^IOStream, server_identity: ^SocketConnectable, error_: ^^glib.Error) -> ^TlsClientConnection ---
 	// Gets the TLS error quark.
-	@(link_name="g_tls_error_quark")
+	@(link_name = "g_tls_error_quark")
 	tls_error_quark :: proc() -> glib.Quark ---
 	// Creates a new #GTlsFileDatabase which uses anchor certificate authorities
 	// in @anchors to verify certificate chains.
 	//
 	// The certificates in @anchors must be PEM encoded.
 	// return transfer: full, nullable: false
-	@(link_name="g_tls_file_database_new")
+	@(link_name = "g_tls_file_database_new")
 	tls_file_database_new :: proc(anchors: cstring, error_: ^^glib.Error) -> ^TlsFileDatabase ---
 	// Creates a new #GTlsServerConnection wrapping @base_io_stream (which
 	// must have pollable input and output streams).
@@ -11231,15 +11231,15 @@ foreign lib {
 	// on when application code can run operations on the @base_io_stream after
 	// this function has returned.
 	// return transfer: full, nullable: false
-	@(link_name="g_tls_server_connection_new")
+	@(link_name = "g_tls_server_connection_new")
 	tls_server_connection_new :: proc(base_io_stream: ^IOStream, certificate: ^TlsCertificate, error_: ^^glib.Error) -> ^TlsServerConnection ---
-	@(link_name="g_bus_type_get_type")
+	@(link_name = "g_bus_type_get_type")
 	bus_type_get_type :: proc() -> c.size_t ---
-	@(link_name="g_converter_result_get_type")
+	@(link_name = "g_converter_result_get_type")
 	converter_result_get_type :: proc() -> c.size_t ---
-	@(link_name="g_credentials_type_get_type")
+	@(link_name = "g_credentials_type_get_type")
 	credentials_type_get_type :: proc() -> c.size_t ---
-	@(link_name="g_dbus_error_get_type")
+	@(link_name = "g_dbus_error_get_type")
 	dbus_error_get_type :: proc() -> c.size_t ---
 	// Creates a D-Bus error name to use for @error.
 	//
@@ -11256,7 +11256,7 @@ foreign lib {
 	// This function is typically only used in object mappings to put a
 	// [type@GLib.Error] on the wire. Regular applications should not use it.
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_error_encode_gerror")
+	@(link_name = "g_dbus_error_encode_gerror")
 	g_dbus_error_encode_gerror :: proc(error_: ^glib.Error) -> cstring ---
 	// Gets the D-Bus error name used for @error, if any.
 	//
@@ -11265,12 +11265,12 @@ foreign lib {
 	// (for example, [method@Gio.DBusConnection.call_finish]) unless
 	// [func@Gio.DBusError.strip_remote_error] has already been used on @error.
 	// return transfer: full, nullable: true
-	@(link_name="g_dbus_error_get_remote_error")
+	@(link_name = "g_dbus_error_get_remote_error")
 	g_dbus_error_get_remote_error :: proc(error_: ^glib.Error) -> cstring ---
 	// Checks if @error represents an error received via D-Bus from a remote peer.
 	//
 	// If so, use [func@Gio.DBusError.get_remote_error] to get the name of the error.
-	@(link_name="g_dbus_error_is_remote_error")
+	@(link_name = "g_dbus_error_is_remote_error")
 	g_dbus_error_is_remote_error :: proc(error_: ^glib.Error) -> b32 ---
 	// Creates a [type@GLib.Error] based on the contents of @dbus_error_name and
 	// @dbus_error_message.
@@ -11302,23 +11302,23 @@ foreign lib {
 	// [type@GLib.Error] instances for applications. Regular applications should not
 	// use it.
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_error_new_for_dbus_error")
+	@(link_name = "g_dbus_error_new_for_dbus_error")
 	g_dbus_error_new_for_dbus_error :: proc(dbus_error_name: cstring, dbus_error_message: cstring) -> ^glib.Error ---
-	@(link_name="g_dbus_error_quark")
+	@(link_name = "g_dbus_error_quark")
 	g_dbus_error_quark :: proc() -> glib.Quark ---
 	// Creates an association mapping between @dbus_error_name and
 	// [type@GLib.Error]s specified by @error_domain and @error_code.
 	//
 	// This is typically done in the function that returns the [type@GLib.Quark] for
 	// an error domain.
-	@(link_name="g_dbus_error_register_error")
+	@(link_name = "g_dbus_error_register_error")
 	g_dbus_error_register_error :: proc(error_domain: glib.Quark, error_code: c.int, dbus_error_name: cstring) -> b32 ---
 	// Helper function for associating a [type@GLib.Error] error domain with D-Bus
 	// error names.
 	//
 	// While @quark_volatile has a `volatile` qualifier, this is a historical
 	// artifact and the argument passed to it should not be `volatile`.
-	@(link_name="g_dbus_error_register_error_domain")
+	@(link_name = "g_dbus_error_register_error_domain")
 	g_dbus_error_register_error_domain :: proc(error_domain_quark_name: cstring, quark_volatile: ^c.size_t, entries: [^]DBusErrorEntry, num_entries: c.uint) ---
 	// Looks for extra information in the error message used to recover
 	// the D-Bus error name and strips it if found.
@@ -11328,213 +11328,213 @@ foreign lib {
 	// received on the wire.
 	//
 	// This is typically used when presenting errors to the end user.
-	@(link_name="g_dbus_error_strip_remote_error")
+	@(link_name = "g_dbus_error_strip_remote_error")
 	g_dbus_error_strip_remote_error :: proc(error_: ^glib.Error) -> b32 ---
 	// Destroys an association previously set up with
 	// [func@Gio.DBusError.register_error].
-	@(link_name="g_dbus_error_unregister_error")
+	@(link_name = "g_dbus_error_unregister_error")
 	g_dbus_error_unregister_error :: proc(error_domain: glib.Quark, error_code: c.int, dbus_error_name: cstring) -> b32 ---
-	@(link_name="g_dbus_message_byte_order_get_type")
+	@(link_name = "g_dbus_message_byte_order_get_type")
 	dbus_message_byte_order_get_type :: proc() -> c.size_t ---
-	@(link_name="g_dbus_message_header_field_get_type")
+	@(link_name = "g_dbus_message_header_field_get_type")
 	dbus_message_header_field_get_type :: proc() -> c.size_t ---
-	@(link_name="g_dbus_message_type_get_type")
+	@(link_name = "g_dbus_message_type_get_type")
 	dbus_message_type_get_type :: proc() -> c.size_t ---
-	@(link_name="g_data_stream_byte_order_get_type")
+	@(link_name = "g_data_stream_byte_order_get_type")
 	data_stream_byte_order_get_type :: proc() -> c.size_t ---
-	@(link_name="g_data_stream_newline_type_get_type")
+	@(link_name = "g_data_stream_newline_type_get_type")
 	data_stream_newline_type_get_type :: proc() -> c.size_t ---
-	@(link_name="g_drive_start_stop_type_get_type")
+	@(link_name = "g_drive_start_stop_type_get_type")
 	drive_start_stop_type_get_type :: proc() -> c.size_t ---
-	@(link_name="g_ecn_code_point_get_type")
+	@(link_name = "g_ecn_code_point_get_type")
 	ecn_code_point_get_type :: proc() -> c.size_t ---
-	@(link_name="g_emblem_origin_get_type")
+	@(link_name = "g_emblem_origin_get_type")
 	emblem_origin_get_type :: proc() -> c.size_t ---
-	@(link_name="g_file_attribute_status_get_type")
+	@(link_name = "g_file_attribute_status_get_type")
 	file_attribute_status_get_type :: proc() -> c.size_t ---
-	@(link_name="g_file_attribute_type_get_type")
+	@(link_name = "g_file_attribute_type_get_type")
 	file_attribute_type_get_type :: proc() -> c.size_t ---
-	@(link_name="g_file_monitor_event_get_type")
+	@(link_name = "g_file_monitor_event_get_type")
 	file_monitor_event_get_type :: proc() -> c.size_t ---
-	@(link_name="g_file_type_get_type")
+	@(link_name = "g_file_type_get_type")
 	file_type_get_type :: proc() -> c.size_t ---
-	@(link_name="g_filesystem_preview_type_get_type")
+	@(link_name = "g_filesystem_preview_type_get_type")
 	filesystem_preview_type_get_type :: proc() -> c.size_t ---
-	@(link_name="g_io_error_enum_get_type")
+	@(link_name = "g_io_error_enum_get_type")
 	io_error_enum_get_type :: proc() -> c.size_t ---
-	@(link_name="g_memory_monitor_warning_level_get_type")
+	@(link_name = "g_memory_monitor_warning_level_get_type")
 	memory_monitor_warning_level_get_type :: proc() -> c.size_t ---
-	@(link_name="g_mount_operation_result_get_type")
+	@(link_name = "g_mount_operation_result_get_type")
 	mount_operation_result_get_type :: proc() -> c.size_t ---
-	@(link_name="g_network_connectivity_get_type")
+	@(link_name = "g_network_connectivity_get_type")
 	network_connectivity_get_type :: proc() -> c.size_t ---
-	@(link_name="g_notification_priority_get_type")
+	@(link_name = "g_notification_priority_get_type")
 	notification_priority_get_type :: proc() -> c.size_t ---
-	@(link_name="g_password_save_get_type")
+	@(link_name = "g_password_save_get_type")
 	password_save_get_type :: proc() -> c.size_t ---
-	@(link_name="g_pollable_return_get_type")
+	@(link_name = "g_pollable_return_get_type")
 	pollable_return_get_type :: proc() -> c.size_t ---
-	@(link_name="g_resolver_error_get_type")
+	@(link_name = "g_resolver_error_get_type")
 	resolver_error_get_type :: proc() -> c.size_t ---
 	// Gets the #GResolver Error Quark.
-	@(link_name="g_resolver_error_quark")
+	@(link_name = "g_resolver_error_quark")
 	g_resolver_error_quark :: proc() -> glib.Quark ---
-	@(link_name="g_resolver_record_type_get_type")
+	@(link_name = "g_resolver_record_type_get_type")
 	resolver_record_type_get_type :: proc() -> c.size_t ---
-	@(link_name="g_resource_error_get_type")
+	@(link_name = "g_resource_error_get_type")
 	resource_error_get_type :: proc() -> c.size_t ---
 	// Gets the [struct@Gio.Resource] Error Quark.
-	@(link_name="g_resource_error_quark")
+	@(link_name = "g_resource_error_quark")
 	g_resource_error_quark :: proc() -> glib.Quark ---
-	@(link_name="g_socket_client_event_get_type")
+	@(link_name = "g_socket_client_event_get_type")
 	socket_client_event_get_type :: proc() -> c.size_t ---
-	@(link_name="g_socket_family_get_type")
+	@(link_name = "g_socket_family_get_type")
 	socket_family_get_type :: proc() -> c.size_t ---
-	@(link_name="g_socket_listener_event_get_type")
+	@(link_name = "g_socket_listener_event_get_type")
 	socket_listener_event_get_type :: proc() -> c.size_t ---
-	@(link_name="g_socket_protocol_get_type")
+	@(link_name = "g_socket_protocol_get_type")
 	socket_protocol_get_type :: proc() -> c.size_t ---
-	@(link_name="g_socket_type_get_type")
+	@(link_name = "g_socket_type_get_type")
 	socket_type_get_type :: proc() -> c.size_t ---
-	@(link_name="g_tls_authentication_mode_get_type")
+	@(link_name = "g_tls_authentication_mode_get_type")
 	tls_authentication_mode_get_type :: proc() -> c.size_t ---
-	@(link_name="g_tls_channel_binding_error_get_type")
+	@(link_name = "g_tls_channel_binding_error_get_type")
 	tls_channel_binding_error_get_type :: proc() -> c.size_t ---
 	// Gets the TLS channel binding error quark.
-	@(link_name="g_tls_channel_binding_error_quark")
+	@(link_name = "g_tls_channel_binding_error_quark")
 	g_tls_channel_binding_error_quark :: proc() -> glib.Quark ---
-	@(link_name="g_tls_channel_binding_type_get_type")
+	@(link_name = "g_tls_channel_binding_type_get_type")
 	tls_channel_binding_type_get_type :: proc() -> c.size_t ---
-	@(link_name="g_tls_error_get_type")
+	@(link_name = "g_tls_error_get_type")
 	tls_error_get_type :: proc() -> c.size_t ---
 	// Gets the TLS error quark.
-	@(link_name="g_tls_error_quark")
+	@(link_name = "g_tls_error_quark")
 	g_tls_error_quark :: proc() -> glib.Quark ---
-	@(link_name="g_tls_interaction_result_get_type")
+	@(link_name = "g_tls_interaction_result_get_type")
 	tls_interaction_result_get_type :: proc() -> c.size_t ---
-	@(link_name="g_tls_protocol_version_get_type")
+	@(link_name = "g_tls_protocol_version_get_type")
 	tls_protocol_version_get_type :: proc() -> c.size_t ---
-	@(link_name="g_tls_rehandshake_mode_get_type")
+	@(link_name = "g_tls_rehandshake_mode_get_type")
 	tls_rehandshake_mode_get_type :: proc() -> c.size_t ---
-	@(link_name="g_unix_socket_address_type_get_type")
+	@(link_name = "g_unix_socket_address_type_get_type")
 	unix_socket_address_type_get_type :: proc() -> c.size_t ---
-	@(link_name="g_zlib_compressor_format_get_type")
+	@(link_name = "g_zlib_compressor_format_get_type")
 	zlib_compressor_format_get_type :: proc() -> c.size_t ---
-	@(link_name="g_app_info_create_flags_get_type")
+	@(link_name = "g_app_info_create_flags_get_type")
 	app_info_create_flags_get_type :: proc() -> c.size_t ---
-	@(link_name="g_application_flags_get_type")
+	@(link_name = "g_application_flags_get_type")
 	application_flags_get_type :: proc() -> c.size_t ---
-	@(link_name="g_ask_password_flags_get_type")
+	@(link_name = "g_ask_password_flags_get_type")
 	ask_password_flags_get_type :: proc() -> c.size_t ---
-	@(link_name="g_bus_name_owner_flags_get_type")
+	@(link_name = "g_bus_name_owner_flags_get_type")
 	bus_name_owner_flags_get_type :: proc() -> c.size_t ---
-	@(link_name="g_bus_name_watcher_flags_get_type")
+	@(link_name = "g_bus_name_watcher_flags_get_type")
 	bus_name_watcher_flags_get_type :: proc() -> c.size_t ---
-	@(link_name="g_converter_flags_get_type")
+	@(link_name = "g_converter_flags_get_type")
 	converter_flags_get_type :: proc() -> c.size_t ---
-	@(link_name="g_dbus_call_flags_get_type")
+	@(link_name = "g_dbus_call_flags_get_type")
 	dbus_call_flags_get_type :: proc() -> c.size_t ---
-	@(link_name="g_dbus_capability_flags_get_type")
+	@(link_name = "g_dbus_capability_flags_get_type")
 	dbus_capability_flags_get_type :: proc() -> c.size_t ---
-	@(link_name="g_dbus_connection_flags_get_type")
+	@(link_name = "g_dbus_connection_flags_get_type")
 	dbus_connection_flags_get_type :: proc() -> c.size_t ---
-	@(link_name="g_dbus_interface_skeleton_flags_get_type")
+	@(link_name = "g_dbus_interface_skeleton_flags_get_type")
 	dbus_interface_skeleton_flags_get_type :: proc() -> c.size_t ---
-	@(link_name="g_dbus_message_flags_get_type")
+	@(link_name = "g_dbus_message_flags_get_type")
 	dbus_message_flags_get_type :: proc() -> c.size_t ---
-	@(link_name="g_dbus_object_manager_client_flags_get_type")
+	@(link_name = "g_dbus_object_manager_client_flags_get_type")
 	dbus_object_manager_client_flags_get_type :: proc() -> c.size_t ---
-	@(link_name="g_dbus_property_info_flags_get_type")
+	@(link_name = "g_dbus_property_info_flags_get_type")
 	dbus_property_info_flags_get_type :: proc() -> c.size_t ---
-	@(link_name="g_dbus_proxy_flags_get_type")
+	@(link_name = "g_dbus_proxy_flags_get_type")
 	dbus_proxy_flags_get_type :: proc() -> c.size_t ---
-	@(link_name="g_dbus_send_message_flags_get_type")
+	@(link_name = "g_dbus_send_message_flags_get_type")
 	dbus_send_message_flags_get_type :: proc() -> c.size_t ---
-	@(link_name="g_dbus_server_flags_get_type")
+	@(link_name = "g_dbus_server_flags_get_type")
 	dbus_server_flags_get_type :: proc() -> c.size_t ---
-	@(link_name="g_dbus_signal_flags_get_type")
+	@(link_name = "g_dbus_signal_flags_get_type")
 	dbus_signal_flags_get_type :: proc() -> c.size_t ---
-	@(link_name="g_dbus_subtree_flags_get_type")
+	@(link_name = "g_dbus_subtree_flags_get_type")
 	dbus_subtree_flags_get_type :: proc() -> c.size_t ---
-	@(link_name="g_drive_start_flags_get_type")
+	@(link_name = "g_drive_start_flags_get_type")
 	drive_start_flags_get_type :: proc() -> c.size_t ---
-	@(link_name="g_file_attribute_info_flags_get_type")
+	@(link_name = "g_file_attribute_info_flags_get_type")
 	file_attribute_info_flags_get_type :: proc() -> c.size_t ---
-	@(link_name="g_file_copy_flags_get_type")
+	@(link_name = "g_file_copy_flags_get_type")
 	file_copy_flags_get_type :: proc() -> c.size_t ---
-	@(link_name="g_file_create_flags_get_type")
+	@(link_name = "g_file_create_flags_get_type")
 	file_create_flags_get_type :: proc() -> c.size_t ---
-	@(link_name="g_file_measure_flags_get_type")
+	@(link_name = "g_file_measure_flags_get_type")
 	file_measure_flags_get_type :: proc() -> c.size_t ---
-	@(link_name="g_file_monitor_flags_get_type")
+	@(link_name = "g_file_monitor_flags_get_type")
 	file_monitor_flags_get_type :: proc() -> c.size_t ---
-	@(link_name="g_file_query_info_flags_get_type")
+	@(link_name = "g_file_query_info_flags_get_type")
 	file_query_info_flags_get_type :: proc() -> c.size_t ---
-	@(link_name="g_io_module_scope_flags_get_type")
+	@(link_name = "g_io_module_scope_flags_get_type")
 	io_module_scope_flags_get_type :: proc() -> c.size_t ---
-	@(link_name="g_io_stream_splice_flags_get_type")
+	@(link_name = "g_io_stream_splice_flags_get_type")
 	io_stream_splice_flags_get_type :: proc() -> c.size_t ---
-	@(link_name="g_mount_mount_flags_get_type")
+	@(link_name = "g_mount_mount_flags_get_type")
 	mount_mount_flags_get_type :: proc() -> c.size_t ---
-	@(link_name="g_mount_unmount_flags_get_type")
+	@(link_name = "g_mount_unmount_flags_get_type")
 	mount_unmount_flags_get_type :: proc() -> c.size_t ---
-	@(link_name="g_output_stream_splice_flags_get_type")
+	@(link_name = "g_output_stream_splice_flags_get_type")
 	output_stream_splice_flags_get_type :: proc() -> c.size_t ---
-	@(link_name="g_resolver_name_lookup_flags_get_type")
+	@(link_name = "g_resolver_name_lookup_flags_get_type")
 	resolver_name_lookup_flags_get_type :: proc() -> c.size_t ---
-	@(link_name="g_resource_flags_get_type")
+	@(link_name = "g_resource_flags_get_type")
 	resource_flags_get_type :: proc() -> c.size_t ---
-	@(link_name="g_resource_lookup_flags_get_type")
+	@(link_name = "g_resource_lookup_flags_get_type")
 	resource_lookup_flags_get_type :: proc() -> c.size_t ---
-	@(link_name="g_settings_bind_flags_get_type")
+	@(link_name = "g_settings_bind_flags_get_type")
 	settings_bind_flags_get_type :: proc() -> c.size_t ---
-	@(link_name="g_socket_msg_flags_get_type")
+	@(link_name = "g_socket_msg_flags_get_type")
 	socket_msg_flags_get_type :: proc() -> c.size_t ---
-	@(link_name="g_subprocess_flags_get_type")
+	@(link_name = "g_subprocess_flags_get_type")
 	subprocess_flags_get_type :: proc() -> c.size_t ---
-	@(link_name="g_test_dbus_flags_get_type")
+	@(link_name = "g_test_dbus_flags_get_type")
 	test_dbus_flags_get_type :: proc() -> c.size_t ---
-	@(link_name="g_tls_certificate_flags_get_type")
+	@(link_name = "g_tls_certificate_flags_get_type")
 	tls_certificate_flags_get_type :: proc() -> c.size_t ---
-	@(link_name="g_tls_certificate_request_flags_get_type")
+	@(link_name = "g_tls_certificate_request_flags_get_type")
 	tls_certificate_request_flags_get_type :: proc() -> c.size_t ---
-	@(link_name="g_tls_database_lookup_flags_get_type")
+	@(link_name = "g_tls_database_lookup_flags_get_type")
 	tls_database_lookup_flags_get_type :: proc() -> c.size_t ---
-	@(link_name="g_tls_database_verify_flags_get_type")
+	@(link_name = "g_tls_database_verify_flags_get_type")
 	tls_database_verify_flags_get_type :: proc() -> c.size_t ---
-	@(link_name="g_tls_password_flags_get_type")
+	@(link_name = "g_tls_password_flags_get_type")
 	tls_password_flags_get_type :: proc() -> c.size_t ---
-	@(link_name="g_dbus_annotation_info_get_type")
+	@(link_name = "g_dbus_annotation_info_get_type")
 	dbus_annotation_info_get_type :: proc() -> c.size_t ---
 	// If @info is statically allocated does nothing. Otherwise increases
 	// the reference count.
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_annotation_info_ref")
+	@(link_name = "g_dbus_annotation_info_ref")
 	dbus_annotation_info_ref :: proc(info: ^DBusAnnotationInfo) -> ^DBusAnnotationInfo ---
 	// If @info is statically allocated, does nothing. Otherwise decreases
 	// the reference count of @info. When its reference count drops to 0,
 	// the memory used is freed.
-	@(link_name="g_dbus_annotation_info_unref")
+	@(link_name = "g_dbus_annotation_info_unref")
 	dbus_annotation_info_unref :: proc(info: ^DBusAnnotationInfo) ---
 	// Looks up the value of an annotation.
 	//
 	// The cost of this function is O(n) in number of annotations.
 	// return transfer: none, nullable: true
-	@(link_name="g_dbus_annotation_info_lookup")
+	@(link_name = "g_dbus_annotation_info_lookup")
 	g_dbus_annotation_info_lookup :: proc(annotations: [^]^DBusAnnotationInfo, name: cstring) -> cstring ---
-	@(link_name="g_dbus_arg_info_get_type")
+	@(link_name = "g_dbus_arg_info_get_type")
 	dbus_arg_info_get_type :: proc() -> c.size_t ---
 	// If @info is statically allocated does nothing. Otherwise increases
 	// the reference count.
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_arg_info_ref")
+	@(link_name = "g_dbus_arg_info_ref")
 	dbus_arg_info_ref :: proc(info: ^DBusArgInfo) -> ^DBusArgInfo ---
 	// If @info is statically allocated, does nothing. Otherwise decreases
 	// the reference count of @info. When its reference count drops to 0,
 	// the memory used is freed.
-	@(link_name="g_dbus_arg_info_unref")
+	@(link_name = "g_dbus_arg_info_unref")
 	dbus_arg_info_unref :: proc(info: ^DBusArgInfo) ---
-	@(link_name="g_dbus_interface_info_get_type")
+	@(link_name = "g_dbus_interface_info_get_type")
 	dbus_interface_info_get_type :: proc() -> c.size_t ---
 	// Builds a lookup-cache to speed up
 	// g_dbus_interface_info_lookup_method(),
@@ -11546,12 +11546,12 @@ foreign lib {
 	//
 	// Note that @info cannot be modified until
 	// g_dbus_interface_info_cache_release() is called.
-	@(link_name="g_dbus_interface_info_cache_build")
+	@(link_name = "g_dbus_interface_info_cache_build")
 	dbus_interface_info_cache_build :: proc(info: ^DBusInterfaceInfo) ---
 	// Decrements the usage count for the cache for @info built by
 	// g_dbus_interface_info_cache_build() (if any) and frees the
 	// resources used by the cache if the usage count drops to zero.
-	@(link_name="g_dbus_interface_info_cache_release")
+	@(link_name = "g_dbus_interface_info_cache_release")
 	dbus_interface_info_cache_release :: proc(info: ^DBusInterfaceInfo) ---
 	// Appends an XML representation of @info (and its children) to @string_builder.
 	//
@@ -11559,52 +11559,52 @@ foreign lib {
 	// documents at run-time for handling the
 	// `org.freedesktop.DBus.Introspectable.Introspect`
 	// method.
-	@(link_name="g_dbus_interface_info_generate_xml")
+	@(link_name = "g_dbus_interface_info_generate_xml")
 	dbus_interface_info_generate_xml :: proc(info: ^DBusInterfaceInfo, indent: c.uint, string_builder: ^glib.String) ---
 	// Looks up information about a method.
 	//
 	// The cost of this function is O(n) in number of methods unless
 	// g_dbus_interface_info_cache_build() has been used on @info.
 	// return transfer: none, nullable: true
-	@(link_name="g_dbus_interface_info_lookup_method")
+	@(link_name = "g_dbus_interface_info_lookup_method")
 	dbus_interface_info_lookup_method :: proc(info: ^DBusInterfaceInfo, name: cstring) -> ^DBusMethodInfo ---
 	// Looks up information about a property.
 	//
 	// The cost of this function is O(n) in number of properties unless
 	// g_dbus_interface_info_cache_build() has been used on @info.
 	// return transfer: none, nullable: true
-	@(link_name="g_dbus_interface_info_lookup_property")
+	@(link_name = "g_dbus_interface_info_lookup_property")
 	dbus_interface_info_lookup_property :: proc(info: ^DBusInterfaceInfo, name: cstring) -> ^DBusPropertyInfo ---
 	// Looks up information about a signal.
 	//
 	// The cost of this function is O(n) in number of signals unless
 	// g_dbus_interface_info_cache_build() has been used on @info.
 	// return transfer: none, nullable: true
-	@(link_name="g_dbus_interface_info_lookup_signal")
+	@(link_name = "g_dbus_interface_info_lookup_signal")
 	dbus_interface_info_lookup_signal :: proc(info: ^DBusInterfaceInfo, name: cstring) -> ^DBusSignalInfo ---
 	// If @info is statically allocated does nothing. Otherwise increases
 	// the reference count.
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_interface_info_ref")
+	@(link_name = "g_dbus_interface_info_ref")
 	dbus_interface_info_ref :: proc(info: ^DBusInterfaceInfo) -> ^DBusInterfaceInfo ---
 	// If @info is statically allocated, does nothing. Otherwise decreases
 	// the reference count of @info. When its reference count drops to 0,
 	// the memory used is freed.
-	@(link_name="g_dbus_interface_info_unref")
+	@(link_name = "g_dbus_interface_info_unref")
 	dbus_interface_info_unref :: proc(info: ^DBusInterfaceInfo) ---
-	@(link_name="g_dbus_method_info_get_type")
+	@(link_name = "g_dbus_method_info_get_type")
 	dbus_method_info_get_type :: proc() -> c.size_t ---
 	// If @info is statically allocated does nothing. Otherwise increases
 	// the reference count.
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_method_info_ref")
+	@(link_name = "g_dbus_method_info_ref")
 	dbus_method_info_ref :: proc(info: ^DBusMethodInfo) -> ^DBusMethodInfo ---
 	// If @info is statically allocated, does nothing. Otherwise decreases
 	// the reference count of @info. When its reference count drops to 0,
 	// the memory used is freed.
-	@(link_name="g_dbus_method_info_unref")
+	@(link_name = "g_dbus_method_info_unref")
 	dbus_method_info_unref :: proc(info: ^DBusMethodInfo) ---
-	@(link_name="g_dbus_node_info_get_type")
+	@(link_name = "g_dbus_node_info_get_type")
 	dbus_node_info_get_type :: proc() -> c.size_t ---
 	// Parses @xml_data and returns a #GDBusNodeInfo representing the data.
 	//
@@ -11615,80 +11615,80 @@ foreign lib {
 	// [GMarkup](../glib/markup.html)-based
 	// parser that only accepts a subset of valid XML documents.
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_node_info_new_for_xml")
+	@(link_name = "g_dbus_node_info_new_for_xml")
 	dbus_node_info_new_for_xml :: proc(xml_data: cstring, error_: ^^glib.Error) -> ^DBusNodeInfo ---
 	// Appends an XML representation of @info (and its children) to @string_builder.
 	//
 	// This function is typically used for generating introspection XML documents at run-time for
 	// handling the `org.freedesktop.DBus.Introspectable.Introspect`  method.
-	@(link_name="g_dbus_node_info_generate_xml")
+	@(link_name = "g_dbus_node_info_generate_xml")
 	dbus_node_info_generate_xml :: proc(info: ^DBusNodeInfo, indent: c.uint, string_builder: ^glib.String) ---
 	// Looks up information about an interface.
 	//
 	// The cost of this function is O(n) in number of interfaces.
 	// return transfer: none, nullable: true
-	@(link_name="g_dbus_node_info_lookup_interface")
+	@(link_name = "g_dbus_node_info_lookup_interface")
 	dbus_node_info_lookup_interface :: proc(info: ^DBusNodeInfo, name: cstring) -> ^DBusInterfaceInfo ---
 	// If @info is statically allocated does nothing. Otherwise increases
 	// the reference count.
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_node_info_ref")
+	@(link_name = "g_dbus_node_info_ref")
 	dbus_node_info_ref :: proc(info: ^DBusNodeInfo) -> ^DBusNodeInfo ---
 	// If @info is statically allocated, does nothing. Otherwise decreases
 	// the reference count of @info. When its reference count drops to 0,
 	// the memory used is freed.
-	@(link_name="g_dbus_node_info_unref")
+	@(link_name = "g_dbus_node_info_unref")
 	dbus_node_info_unref :: proc(info: ^DBusNodeInfo) ---
-	@(link_name="g_dbus_property_info_get_type")
+	@(link_name = "g_dbus_property_info_get_type")
 	dbus_property_info_get_type :: proc() -> c.size_t ---
 	// If @info is statically allocated does nothing. Otherwise increases
 	// the reference count.
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_property_info_ref")
+	@(link_name = "g_dbus_property_info_ref")
 	dbus_property_info_ref :: proc(info: ^DBusPropertyInfo) -> ^DBusPropertyInfo ---
 	// If @info is statically allocated, does nothing. Otherwise decreases
 	// the reference count of @info. When its reference count drops to 0,
 	// the memory used is freed.
-	@(link_name="g_dbus_property_info_unref")
+	@(link_name = "g_dbus_property_info_unref")
 	dbus_property_info_unref :: proc(info: ^DBusPropertyInfo) ---
-	@(link_name="g_dbus_signal_info_get_type")
+	@(link_name = "g_dbus_signal_info_get_type")
 	dbus_signal_info_get_type :: proc() -> c.size_t ---
 	// If @info is statically allocated does nothing. Otherwise increases
 	// the reference count.
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_signal_info_ref")
+	@(link_name = "g_dbus_signal_info_ref")
 	dbus_signal_info_ref :: proc(info: ^DBusSignalInfo) -> ^DBusSignalInfo ---
 	// If @info is statically allocated, does nothing. Otherwise decreases
 	// the reference count of @info. When its reference count drops to 0,
 	// the memory used is freed.
-	@(link_name="g_dbus_signal_info_unref")
+	@(link_name = "g_dbus_signal_info_unref")
 	dbus_signal_info_unref :: proc(info: ^DBusSignalInfo) ---
-	@(link_name="g_file_attribute_info_list_get_type")
+	@(link_name = "g_file_attribute_info_list_get_type")
 	file_attribute_info_list_get_type :: proc() -> c.size_t ---
 	// Creates a new file attribute info list.
 	// return transfer: full, nullable: false
-	@(link_name="g_file_attribute_info_list_new")
+	@(link_name = "g_file_attribute_info_list_new")
 	file_attribute_info_list_new :: proc() -> ^FileAttributeInfoList ---
 	// Adds a new attribute with @name to the @list, setting
 	// its @type and @flags.
-	@(link_name="g_file_attribute_info_list_add")
+	@(link_name = "g_file_attribute_info_list_add")
 	file_attribute_info_list_add :: proc(list: ^FileAttributeInfoList, name: cstring, type_: FileAttributeType, flags: FileAttributeInfoFlags) ---
 	// Makes a duplicate of a file attribute info list.
 	// return transfer: full, nullable: false
-	@(link_name="g_file_attribute_info_list_dup")
+	@(link_name = "g_file_attribute_info_list_dup")
 	file_attribute_info_list_dup :: proc(list: ^FileAttributeInfoList) -> ^FileAttributeInfoList ---
 	// Gets the file attribute with the name @name from @list.
-	@(link_name="g_file_attribute_info_list_lookup")
+	@(link_name = "g_file_attribute_info_list_lookup")
 	file_attribute_info_list_lookup :: proc(list: ^FileAttributeInfoList, name: cstring) -> ^FileAttributeInfo ---
 	// References a file attribute info list.
 	// return transfer: full, nullable: false
-	@(link_name="g_file_attribute_info_list_ref")
+	@(link_name = "g_file_attribute_info_list_ref")
 	file_attribute_info_list_ref :: proc(list: ^FileAttributeInfoList) -> ^FileAttributeInfoList ---
 	// Removes a reference from the given @list. If the reference count
 	// falls to zero, the @list is deleted.
-	@(link_name="g_file_attribute_info_list_unref")
+	@(link_name = "g_file_attribute_info_list_unref")
 	file_attribute_info_list_unref :: proc(list: ^FileAttributeInfoList) ---
-	@(link_name="g_file_attribute_matcher_get_type")
+	@(link_name = "g_file_attribute_matcher_get_type")
 	file_attribute_matcher_get_type :: proc() -> c.size_t ---
 	// Creates a new file attribute matcher, which matches attributes
 	// against a given string. [GFileAttributeMatchers][struct@FileAttributeMatcher] are reference
@@ -11710,7 +11710,7 @@ foreign lib {
 	// - `"standard::type,unix::*"`: matches the type key in the standard
 	//   namespace and all keys in the unix namespace.
 	// return transfer: full, nullable: false
-	@(link_name="g_file_attribute_matcher_new")
+	@(link_name = "g_file_attribute_matcher_new")
 	file_attribute_matcher_new :: proc(attributes: cstring) -> ^FileAttributeMatcher ---
 	// Checks if the matcher will match all of the keys in a given namespace.
 	// This will always return %TRUE if a wildcard character is in use (e.g. if
@@ -11718,24 +11718,24 @@ foreign lib {
 	// using "*" and namespace is anything.)
 	//
 	// TODO: this is awkwardly worded.
-	@(link_name="g_file_attribute_matcher_enumerate_namespace")
+	@(link_name = "g_file_attribute_matcher_enumerate_namespace")
 	file_attribute_matcher_enumerate_namespace :: proc(matcher: ^FileAttributeMatcher, ns: cstring) -> b32 ---
 	// Gets the next matched attribute from a #GFileAttributeMatcher.
 	// return transfer: none, nullable: true
-	@(link_name="g_file_attribute_matcher_enumerate_next")
+	@(link_name = "g_file_attribute_matcher_enumerate_next")
 	file_attribute_matcher_enumerate_next :: proc(matcher: ^FileAttributeMatcher) -> cstring ---
 	// Checks if an attribute will be matched by an attribute matcher. If
 	// the matcher was created with the "*" matching string, this function
 	// will always return %TRUE.
-	@(link_name="g_file_attribute_matcher_matches")
+	@(link_name = "g_file_attribute_matcher_matches")
 	file_attribute_matcher_matches :: proc(matcher: ^FileAttributeMatcher, attribute: cstring) -> b32 ---
 	// Checks if an attribute matcher only matches a given attribute. Always
 	// returns %FALSE if "*" was used when creating the matcher.
-	@(link_name="g_file_attribute_matcher_matches_only")
+	@(link_name = "g_file_attribute_matcher_matches_only")
 	file_attribute_matcher_matches_only :: proc(matcher: ^FileAttributeMatcher, attribute: cstring) -> b32 ---
 	// References a file attribute matcher.
 	// return transfer: full, nullable: false
-	@(link_name="g_file_attribute_matcher_ref")
+	@(link_name = "g_file_attribute_matcher_ref")
 	file_attribute_matcher_ref :: proc(matcher: ^FileAttributeMatcher) -> ^FileAttributeMatcher ---
 	// Subtracts all attributes of @subtract from @matcher and returns
 	// a matcher that supports those attributes.
@@ -11746,70 +11746,70 @@ foreign lib {
 	// is a limitation of the current implementation, but may be fixed
 	// in the future.
 	// return transfer: full, nullable: true
-	@(link_name="g_file_attribute_matcher_subtract")
+	@(link_name = "g_file_attribute_matcher_subtract")
 	file_attribute_matcher_subtract :: proc(matcher: ^FileAttributeMatcher, subtract: ^FileAttributeMatcher) -> ^FileAttributeMatcher ---
 	// Prints what the matcher is matching against. The format will be
 	// equal to the format passed to g_file_attribute_matcher_new().
 	// The output however, might not be identical, as the matcher may
 	// decide to use a different order or omit needless parts.
 	// return transfer: full, nullable: false
-	@(link_name="g_file_attribute_matcher_to_string")
+	@(link_name = "g_file_attribute_matcher_to_string")
 	file_attribute_matcher_to_string :: proc(matcher: ^FileAttributeMatcher) -> cstring ---
 	// Unreferences @matcher. If the reference count falls below 1,
 	// the @matcher is automatically freed.
-	@(link_name="g_file_attribute_matcher_unref")
+	@(link_name = "g_file_attribute_matcher_unref")
 	file_attribute_matcher_unref :: proc(matcher: ^FileAttributeMatcher) ---
 	// Gets the name under which @extension was registered.
 	//
 	// Note that the same type may be registered as extension
 	// for multiple extension points, under different names.
-	@(link_name="g_io_extension_get_name")
+	@(link_name = "g_io_extension_get_name")
 	io_extension_get_name :: proc(extension: ^IOExtension) -> cstring ---
 	// Gets the priority with which @extension was registered.
-	@(link_name="g_io_extension_get_priority")
+	@(link_name = "g_io_extension_get_priority")
 	io_extension_get_priority :: proc(extension: ^IOExtension) -> c.int ---
 	// Gets the type associated with @extension.
-	@(link_name="g_io_extension_get_type")
+	@(link_name = "g_io_extension_get_type")
 	io_extension_get_type :: proc(extension: ^IOExtension) -> c.size_t ---
 	// Finds a #GIOExtension for an extension point by name.
-	@(link_name="g_io_extension_point_get_extension_by_name")
+	@(link_name = "g_io_extension_point_get_extension_by_name")
 	io_extension_point_get_extension_by_name :: proc(extension_point: ^IOExtensionPoint, name: cstring) -> ^IOExtension ---
 	// Gets a list of all extensions that implement this extension point.
 	// The list is sorted by priority, beginning with the highest priority.
-	@(link_name="g_io_extension_point_get_extensions")
+	@(link_name = "g_io_extension_point_get_extensions")
 	io_extension_point_get_extensions :: proc(extension_point: ^IOExtensionPoint) -> ^glib.List ---
 	// Gets the required type for @extension_point.
-	@(link_name="g_io_extension_point_get_required_type")
+	@(link_name = "g_io_extension_point_get_required_type")
 	io_extension_point_get_required_type :: proc(extension_point: ^IOExtensionPoint) -> c.size_t ---
 	// Sets the required type for @extension_point to @type.
 	// All implementations must henceforth have this type.
-	@(link_name="g_io_extension_point_set_required_type")
+	@(link_name = "g_io_extension_point_set_required_type")
 	io_extension_point_set_required_type :: proc(extension_point: ^IOExtensionPoint, type_: c.size_t) ---
 	// Registers @type as extension for the extension point with name
 	// @extension_point_name.
 	//
 	// If @type has already been registered as an extension for this
 	// extension point, the existing #GIOExtension object is returned.
-	@(link_name="g_io_extension_point_implement")
+	@(link_name = "g_io_extension_point_implement")
 	g_io_extension_point_implement :: proc(extension_point_name: cstring, type_: c.size_t, extension_name: cstring, priority: c.int) -> ^IOExtension ---
 	// Looks up an existing extension point.
-	@(link_name="g_io_extension_point_lookup")
+	@(link_name = "g_io_extension_point_lookup")
 	g_io_extension_point_lookup :: proc(name: cstring) -> ^IOExtensionPoint ---
 	// Registers an extension point.
-	@(link_name="g_io_extension_point_register")
+	@(link_name = "g_io_extension_point_register")
 	g_io_extension_point_register :: proc(name: cstring) -> ^IOExtensionPoint ---
 	// Block modules with the given @basename from being loaded when
 	// this scope is used with g_io_modules_scan_all_in_directory_with_scope()
 	// or g_io_modules_load_all_in_directory_with_scope().
-	@(link_name="g_io_module_scope_block")
+	@(link_name = "g_io_module_scope_block")
 	io_module_scope_block :: proc(scope: ^IOModuleScope, basename: cstring) ---
 	// Free a module scope.
-	@(link_name="g_io_module_scope_free")
+	@(link_name = "g_io_module_scope_free")
 	io_module_scope_free :: proc(scope: ^IOModuleScope) ---
 	// Used from an I/O job to send a callback to be run in the thread
 	// that the job was started from, waiting for the result (and thus
 	// blocking the I/O job).
-	@(link_name="g_io_scheduler_job_send_to_mainloop")
+	@(link_name = "g_io_scheduler_job_send_to_mainloop")
 	io_scheduler_job_send_to_mainloop :: proc(job: ^IOSchedulerJob, func: glib.SourceFunc, user_data: rawptr, notify: glib.DestroyNotify) -> b32 ---
 	// Used from an I/O job to send a callback to be run asynchronously in
 	// the thread that the job was started from. The callback will be run
@@ -11820,9 +11820,9 @@ foreign lib {
 	// on to this function you have to ensure that it is not freed before
 	// @func is called, either by passing %NULL as @notify to
 	// g_io_scheduler_push_job() or by using refcounting for @user_data.
-	@(link_name="g_io_scheduler_job_send_to_mainloop_async")
+	@(link_name = "g_io_scheduler_job_send_to_mainloop_async")
 	io_scheduler_job_send_to_mainloop_async :: proc(job: ^IOSchedulerJob, func: glib.SourceFunc, user_data: rawptr, notify: glib.DestroyNotify) ---
-	@(link_name="g_resource_get_type")
+	@(link_name = "g_resource_get_type")
 	resource_get_type :: proc() -> c.size_t ---
 	// Creates a [struct@Gio.Resource] from a reference to the binary resource bundle.
 	//
@@ -11838,17 +11838,17 @@ foreign lib {
 	//
 	// If @data is empty or corrupt, %G_RESOURCE_ERROR_INTERNAL will be returned.
 	// return transfer: full, nullable: false
-	@(link_name="g_resource_new_from_data")
+	@(link_name = "g_resource_new_from_data")
 	resource_new_from_data :: proc(data: ^glib.Bytes, error_: ^^glib.Error) -> ^Resource ---
 	// Registers the resource with the process-global set of resources.
 	//
 	// Once a resource is registered the files in it can be accessed
 	// with the global resource lookup functions like
 	// [func@Gio.resources_lookup_data].
-	@(link_name="g_resources_register")
+	@(link_name = "g_resources_register")
 	g_resources_register :: proc(resource: ^Resource) ---
 	// Unregisters the resource from the process-global set of resources.
-	@(link_name="g_resources_unregister")
+	@(link_name = "g_resources_unregister")
 	g_resources_unregister :: proc(resource: ^Resource) ---
 	// Returns all the names of children at the specified @path in the resource.
 	//
@@ -11860,7 +11860,7 @@ foreign lib {
 	//
 	// @lookup_flags controls the behaviour of the lookup.
 	// return transfer: full, nullable: false
-	@(link_name="g_resource_enumerate_children")
+	@(link_name = "g_resource_enumerate_children")
 	resource_enumerate_children :: proc(resource: ^Resource, path: cstring, lookup_flags: ResourceLookupFlags, error_: ^^glib.Error) -> [^]cstring ---
 	// Looks for a file at the specified @path in the resource and
 	// if found returns information about it.
@@ -11869,11 +11869,11 @@ foreign lib {
 	//
 	// The only error this can return is %G_RESOURCE_ERROR_NOT_FOUND, if @path was
 	// not found in @resource.
-	@(link_name="g_resource_get_info")
+	@(link_name = "g_resource_get_info")
 	resource_get_info :: proc(resource: ^Resource, path: cstring, lookup_flags: ResourceLookupFlags, size: ^c.size_t, flags: ^u32, error_: ^^glib.Error) -> b32 ---
 	// Returns whether the specified @path in the resource
 	// has children.
-	@(link_name="g_resource_has_children")
+	@(link_name = "g_resource_has_children")
 	resource_has_children :: proc(resource: ^Resource, path: cstring) -> b32 ---
 	// Looks for a file at the specified @path in the resource and
 	// returns a [struct@GLib.Bytes] that lets you directly access the data in
@@ -11894,7 +11894,7 @@ foreign lib {
 	// @resource, or %G_RESOURCE_ERROR_INTERNAL if decompression of a compressed
 	// resource failed.
 	// return transfer: full, nullable: false
-	@(link_name="g_resource_lookup_data")
+	@(link_name = "g_resource_lookup_data")
 	resource_lookup_data :: proc(resource: ^Resource, path: cstring, lookup_flags: ResourceLookupFlags, error_: ^^glib.Error) -> ^glib.Bytes ---
 	// Looks for a file at the specified @path in the resource and
 	// returns a [class@Gio.InputStream] that lets you read the data.
@@ -11904,20 +11904,20 @@ foreign lib {
 	// The only error this can return is %G_RESOURCE_ERROR_NOT_FOUND, if @path was
 	// not found in @resource.
 	// return transfer: full, nullable: false
-	@(link_name="g_resource_open_stream")
+	@(link_name = "g_resource_open_stream")
 	resource_open_stream :: proc(resource: ^Resource, path: cstring, lookup_flags: ResourceLookupFlags, error_: ^^glib.Error) -> ^InputStream ---
 	// Atomically increments the reference count of @resource by one.
 	//
 	// This function is threadsafe and may be called from any thread.
 	// return transfer: full, nullable: false
-	@(link_name="g_resource_ref")
+	@(link_name = "g_resource_ref")
 	resource_ref :: proc(resource: ^Resource) -> ^Resource ---
 	// Atomically decrements the reference count of @resource by one.
 	//
 	// If the reference count drops to 0, all memory allocated by the resource is
 	// released. This function is threadsafe and may be called from any
 	// thread.
-	@(link_name="g_resource_unref")
+	@(link_name = "g_resource_unref")
 	resource_unref :: proc(resource: ^Resource) ---
 	// Loads a binary resource bundle and creates a [struct@Gio.Resource]
 	// representation of it, allowing you to query it for data.
@@ -11930,19 +11930,19 @@ foreign lib {
 	// there is an error in reading it, an error from [ctor@GLib.MappedFile.new]
 	// will be returned.
 	// return transfer: full, nullable: false
-	@(link_name="g_resource_load")
+	@(link_name = "g_resource_load")
 	g_resource_load :: proc(filename: cstring, error_: ^^glib.Error) -> ^Resource ---
-	@(link_name="g_settings_schema_get_type")
+	@(link_name = "g_settings_schema_get_type")
 	settings_schema_get_type :: proc() -> c.size_t ---
 	// Get the ID of @schema.
-	@(link_name="g_settings_schema_get_id")
+	@(link_name = "g_settings_schema_get_id")
 	settings_schema_get_id :: proc(schema: ^SettingsSchema) -> cstring ---
 	// Gets the key named @name from @schema.
 	//
 	// It is a programmer error to request a key that does not exist.  See
 	// g_settings_schema_list_keys().
 	// return transfer: full, nullable: false
-	@(link_name="g_settings_schema_get_key")
+	@(link_name = "g_settings_schema_get_key")
 	settings_schema_get_key :: proc(schema: ^SettingsSchema, name: cstring) -> ^SettingsSchemaKey ---
 	// Gets the path associated with @schema, or %NULL.
 	//
@@ -11954,17 +11954,17 @@ foreign lib {
 	// therefore describe multiple sets of keys at different locations.  For
 	// relocatable schemas, this function will return %NULL.
 	// return transfer: none, nullable: true
-	@(link_name="g_settings_schema_get_path")
+	@(link_name = "g_settings_schema_get_path")
 	settings_schema_get_path :: proc(schema: ^SettingsSchema) -> cstring ---
 	// Checks if @schema has a key named @name.
-	@(link_name="g_settings_schema_has_key")
+	@(link_name = "g_settings_schema_has_key")
 	settings_schema_has_key :: proc(schema: ^SettingsSchema, name: cstring) -> b32 ---
 	// Gets the list of children in @schema.
 	//
 	// You should free the return value with g_strfreev() when you are done
 	// with it.
 	// return transfer: full, nullable: false
-	@(link_name="g_settings_schema_list_children")
+	@(link_name = "g_settings_schema_list_children")
 	settings_schema_list_children :: proc(schema: ^SettingsSchema) -> [^]cstring ---
 	// Introspects the list of keys on @schema.
 	//
@@ -11972,23 +11972,23 @@ foreign lib {
 	// (since you should already know what keys are in your schema).  This
 	// function is intended for introspection reasons.
 	// return transfer: full, nullable: false
-	@(link_name="g_settings_schema_list_keys")
+	@(link_name = "g_settings_schema_list_keys")
 	settings_schema_list_keys :: proc(schema: ^SettingsSchema) -> [^]cstring ---
 	// Increase the reference count of @schema, returning a new reference.
 	// return transfer: full, nullable: false
-	@(link_name="g_settings_schema_ref")
+	@(link_name = "g_settings_schema_ref")
 	settings_schema_ref :: proc(schema: ^SettingsSchema) -> ^SettingsSchema ---
 	// Decrease the reference count of @schema, possibly freeing it.
-	@(link_name="g_settings_schema_unref")
+	@(link_name = "g_settings_schema_unref")
 	settings_schema_unref :: proc(schema: ^SettingsSchema) ---
-	@(link_name="g_settings_schema_key_get_type")
+	@(link_name = "g_settings_schema_key_get_type")
 	settings_schema_key_get_type :: proc() -> c.size_t ---
 	// Gets the default value for @key.
 	//
 	// Note that this is the default value according to the schema.  System
 	// administrator defaults and lockdown are not visible via this API.
 	// return transfer: full, nullable: false
-	@(link_name="g_settings_schema_key_get_default_value")
+	@(link_name = "g_settings_schema_key_get_default_value")
 	settings_schema_key_get_default_value :: proc(key: ^SettingsSchemaKey) -> ^glib.Variant ---
 	// Gets the description for @key.
 	//
@@ -12005,10 +12005,10 @@ foreign lib {
 	// function has to parse all of the source XML files in the schema
 	// directory.
 	// return transfer: none, nullable: true
-	@(link_name="g_settings_schema_key_get_description")
+	@(link_name = "g_settings_schema_key_get_description")
 	settings_schema_key_get_description :: proc(key: ^SettingsSchemaKey) -> cstring ---
 	// Gets the name of @key.
-	@(link_name="g_settings_schema_key_get_name")
+	@(link_name = "g_settings_schema_key_get_name")
 	settings_schema_key_get_name :: proc(key: ^SettingsSchemaKey) -> cstring ---
 	// Queries the range of a key.
 	//
@@ -12047,7 +12047,7 @@ foreign lib {
 	// You should free the returned value with g_variant_unref() when it is
 	// no longer needed.
 	// return transfer: full, nullable: false
-	@(link_name="g_settings_schema_key_get_range")
+	@(link_name = "g_settings_schema_key_get_range")
 	settings_schema_key_get_range :: proc(key: ^SettingsSchemaKey) -> ^glib.Variant ---
 	// Gets the summary for @key.
 	//
@@ -12063,26 +12063,26 @@ foreign lib {
 	// function has to parse all of the source XML files in the schema
 	// directory.
 	// return transfer: none, nullable: true
-	@(link_name="g_settings_schema_key_get_summary")
+	@(link_name = "g_settings_schema_key_get_summary")
 	settings_schema_key_get_summary :: proc(key: ^SettingsSchemaKey) -> cstring ---
 	// Gets the #GVariantType of @key.
-	@(link_name="g_settings_schema_key_get_value_type")
+	@(link_name = "g_settings_schema_key_get_value_type")
 	settings_schema_key_get_value_type :: proc(key: ^SettingsSchemaKey) -> ^glib.VariantType ---
 	// Checks if the given @value is within the
 	// permitted range for @key.
 	//
 	// It is a programmer error if @value is not of the correct type — you
 	// must check for this first.
-	@(link_name="g_settings_schema_key_range_check")
+	@(link_name = "g_settings_schema_key_range_check")
 	settings_schema_key_range_check :: proc(key: ^SettingsSchemaKey, value: ^glib.Variant) -> b32 ---
 	// Increase the reference count of @key, returning a new reference.
 	// return transfer: full, nullable: false
-	@(link_name="g_settings_schema_key_ref")
+	@(link_name = "g_settings_schema_key_ref")
 	settings_schema_key_ref :: proc(key: ^SettingsSchemaKey) -> ^SettingsSchemaKey ---
 	// Decrease the reference count of @key, possibly freeing it.
-	@(link_name="g_settings_schema_key_unref")
+	@(link_name = "g_settings_schema_key_unref")
 	settings_schema_key_unref :: proc(key: ^SettingsSchemaKey) ---
-	@(link_name="g_settings_schema_source_get_type")
+	@(link_name = "g_settings_schema_source_get_type")
 	settings_schema_source_get_type :: proc() -> c.size_t ---
 	// Attempts to create a new schema source corresponding to the contents
 	// of the given directory.
@@ -12116,7 +12116,7 @@ foreign lib {
 	// @parent should probably be given as the default schema source, as
 	// returned by g_settings_schema_source_get_default().
 	// return transfer: full, nullable: false
-	@(link_name="g_settings_schema_source_new_from_directory")
+	@(link_name = "g_settings_schema_source_new_from_directory")
 	settings_schema_source_new_from_directory :: proc(directory: cstring, parent: ^SettingsSchemaSource, trusted: b32, error_: ^^glib.Error) -> ^SettingsSchemaSource ---
 	// Lists the schemas in a given source.
 	//
@@ -12130,7 +12130,7 @@ foreign lib {
 	//
 	// Do not call this function from normal programs.  This is designed for
 	// use by database editors, commandline tools, etc.
-	@(link_name="g_settings_schema_source_list_schemas")
+	@(link_name = "g_settings_schema_source_list_schemas")
 	settings_schema_source_list_schemas :: proc(source: ^SettingsSchemaSource, recursive: b32, non_relocatable: ^[^]^cstring, relocatable: ^[^]^cstring) ---
 	// Looks up a schema with the identifier @schema_id in @source.
 	//
@@ -12143,14 +12143,14 @@ foreign lib {
 	//
 	// If the schema isn't found, %NULL is returned.
 	// return transfer: full, nullable: true
-	@(link_name="g_settings_schema_source_lookup")
+	@(link_name = "g_settings_schema_source_lookup")
 	settings_schema_source_lookup :: proc(source: ^SettingsSchemaSource, schema_id: cstring, recursive: b32) -> ^SettingsSchema ---
 	// Increase the reference count of @source, returning a new reference.
 	// return transfer: full, nullable: false
-	@(link_name="g_settings_schema_source_ref")
+	@(link_name = "g_settings_schema_source_ref")
 	settings_schema_source_ref :: proc(source: ^SettingsSchemaSource) -> ^SettingsSchemaSource ---
 	// Decrease the reference count of @source, possibly freeing it.
-	@(link_name="g_settings_schema_source_unref")
+	@(link_name = "g_settings_schema_source_unref")
 	settings_schema_source_unref :: proc(source: ^SettingsSchemaSource) ---
 	// Gets the default system schema source.
 	//
@@ -12166,42 +12166,42 @@ foreign lib {
 	// lookups performed against the default source should probably be done
 	// recursively.
 	// return transfer: none, nullable: true
-	@(link_name="g_settings_schema_source_get_default")
+	@(link_name = "g_settings_schema_source_get_default")
 	g_settings_schema_source_get_default :: proc() -> ^SettingsSchemaSource ---
-	@(link_name="g_srv_target_get_type")
+	@(link_name = "g_srv_target_get_type")
 	srv_target_get_type :: proc() -> c.size_t ---
 	// Creates a new #GSrvTarget with the given parameters.
 	//
 	// You should not need to use this; normally #GSrvTargets are
 	// created by #GResolver.
 	// return transfer: full, nullable: false
-	@(link_name="g_srv_target_new")
+	@(link_name = "g_srv_target_new")
 	srv_target_new :: proc(hostname: cstring, port: u16, priority: u16, weight: u16) -> ^SrvTarget ---
 	// Copies @target
 	// return transfer: full, nullable: false
-	@(link_name="g_srv_target_copy")
+	@(link_name = "g_srv_target_copy")
 	srv_target_copy :: proc(target: ^SrvTarget) -> ^SrvTarget ---
 	// Frees @target
-	@(link_name="g_srv_target_free")
+	@(link_name = "g_srv_target_free")
 	srv_target_free :: proc(target: ^SrvTarget) ---
 	// Gets @target's hostname (in ASCII form; if you are going to present
 	// this to the user, you should use g_hostname_is_ascii_encoded() to
 	// check if it contains encoded Unicode segments, and use
 	// g_hostname_to_unicode() to convert it if it does.)
-	@(link_name="g_srv_target_get_hostname")
+	@(link_name = "g_srv_target_get_hostname")
 	srv_target_get_hostname :: proc(target: ^SrvTarget) -> cstring ---
 	// Gets @target's port
-	@(link_name="g_srv_target_get_port")
+	@(link_name = "g_srv_target_get_port")
 	srv_target_get_port :: proc(target: ^SrvTarget) -> u16 ---
 	// Gets @target's priority. You should not need to look at this;
 	// #GResolver already sorts the targets according to the algorithm in
 	// RFC 2782.
-	@(link_name="g_srv_target_get_priority")
+	@(link_name = "g_srv_target_get_priority")
 	srv_target_get_priority :: proc(target: ^SrvTarget) -> u16 ---
 	// Gets @target's weight. You should not need to look at this;
 	// #GResolver already sorts the targets according to the algorithm in
 	// RFC 2782.
-	@(link_name="g_srv_target_get_weight")
+	@(link_name = "g_srv_target_get_weight")
 	srv_target_get_weight :: proc(target: ^SrvTarget) -> u16 ---
 	// Finalizes a [struct@Gio.Resource] initialized by
 	// [method@Gio.StaticResource.init].
@@ -12209,7 +12209,7 @@ foreign lib {
 	// This is normally used by code generated by
 	// [`glib-compile-resources`](glib-compile-resources.html)
 	// and is not typically used by other code.
-	@(link_name="g_static_resource_fini")
+	@(link_name = "g_static_resource_fini")
 	static_resource_fini :: proc(static_resource: ^StaticResource) ---
 	// Gets the [struct@Gio.Resource] that was registered by a call to
 	// [method@Gio.StaticResource.init].
@@ -12217,7 +12217,7 @@ foreign lib {
 	// This is normally used by code generated by
 	// [`glib-compile-resources`](glib-compile-resources.html)
 	// and is not typically used by other code.
-	@(link_name="g_static_resource_get_resource")
+	@(link_name = "g_static_resource_get_resource")
 	static_resource_get_resource :: proc(static_resource: ^StaticResource) -> ^Resource ---
 	// Initializes a [struct@Gio.Resource] from static data using a
 	// [struct@Gio.StaticResource].
@@ -12225,9 +12225,9 @@ foreign lib {
 	// This is normally used by code generated by
 	// [`glib-compile-resources`](glib-compile-resources.html)
 	// and is not typically used by other code.
-	@(link_name="g_static_resource_init")
+	@(link_name = "g_static_resource_init")
 	static_resource_init :: proc(static_resource: ^StaticResource) ---
-	@(link_name="g_app_info_monitor_get_type")
+	@(link_name = "g_app_info_monitor_get_type")
 	app_info_monitor_get_type :: proc() -> c.size_t ---
 	// Gets the #GAppInfoMonitor for the current thread-default main
 	// context.
@@ -12243,28 +12243,28 @@ foreign lib {
 	// You must only call g_object_unref() on the return value from under
 	// the same main context as you created it.
 	// return transfer: full, nullable: false
-	@(link_name="g_app_info_monitor_get")
+	@(link_name = "g_app_info_monitor_get")
 	app_info_monitor_get :: proc() -> ^AppInfoMonitor ---
-	@(link_name="g_app_launch_context_get_type")
+	@(link_name = "g_app_launch_context_get_type")
 	app_launch_context_get_type :: proc() -> c.size_t ---
 	// Creates a new application launch context. This is not normally used,
 	// instead you instantiate a subclass of this, such as
 	// [`GdkAppLaunchContext`](https://docs.gtk.org/gdk4/class.AppLaunchContext.html).
 	// return transfer: full, nullable: false
-	@(link_name="g_app_launch_context_new")
+	@(link_name = "g_app_launch_context_new")
 	app_launch_context_new :: proc() -> ^AppLaunchContext ---
 	// Gets the display string for the @context. This is used to ensure new
 	// applications are started on the same display as the launching
 	// application, by setting the `DISPLAY` environment variable.
 	// return transfer: full, nullable: true
-	@(link_name="g_app_launch_context_get_display")
+	@(link_name = "g_app_launch_context_get_display")
 	app_launch_context_get_display :: proc(context_: ^AppLaunchContext, info: ^AppInfo, files: ^glib.List) -> cstring ---
 	// Gets the complete environment variable list to be passed to
 	// the child process when @context is used to launch an application.
 	// This is a `NULL`-terminated array of strings, where each string has
 	// the form `KEY=VALUE`.
 	// return transfer: full, nullable: false
-	@(link_name="g_app_launch_context_get_environment")
+	@(link_name = "g_app_launch_context_get_environment")
 	app_launch_context_get_environment :: proc(context_: ^AppLaunchContext) -> [^]cstring ---
 	// Initiates startup notification for the application and returns the
 	// `XDG_ACTIVATION_TOKEN` or `DESKTOP_STARTUP_ID` for the launched operation,
@@ -12282,22 +12282,22 @@ foreign lib {
 	// Since GLib 2.82 @info and @files can be `NULL`. If that’s not supported by the backend,
 	// the returned token will be `NULL`.
 	// return transfer: full, nullable: true
-	@(link_name="g_app_launch_context_get_startup_notify_id")
+	@(link_name = "g_app_launch_context_get_startup_notify_id")
 	app_launch_context_get_startup_notify_id :: proc(context_: ^AppLaunchContext, info: ^AppInfo, files: ^glib.List) -> cstring ---
 	// Called when an application has failed to launch, so that it can cancel
 	// the application startup notification started in
 	// [method@Gio.AppLaunchContext.get_startup_notify_id].
-	@(link_name="g_app_launch_context_launch_failed")
+	@(link_name = "g_app_launch_context_launch_failed")
 	app_launch_context_launch_failed :: proc(context_: ^AppLaunchContext, startup_notify_id: cstring) ---
 	// Arranges for @variable to be set to @value in the child’s environment when
 	// @context is used to launch an application.
-	@(link_name="g_app_launch_context_setenv")
+	@(link_name = "g_app_launch_context_setenv")
 	app_launch_context_setenv :: proc(context_: ^AppLaunchContext, variable: cstring, value: cstring) ---
 	// Arranges for @variable to be unset in the child’s environment when @context
 	// is used to launch an application.
-	@(link_name="g_app_launch_context_unsetenv")
+	@(link_name = "g_app_launch_context_unsetenv")
 	app_launch_context_unsetenv :: proc(context_: ^AppLaunchContext, variable: cstring) ---
-	@(link_name="g_application_get_type")
+	@(link_name = "g_application_get_type")
 	application_get_type :: proc() -> c.size_t ---
 	// Creates a new #GApplication instance.
 	//
@@ -12307,7 +12307,7 @@ foreign lib {
 	// If no application ID is given then some features of #GApplication
 	// (most notably application uniqueness) will be disabled.
 	// return transfer: full, nullable: false
-	@(link_name="g_application_new")
+	@(link_name = "g_application_new")
 	application_new :: proc(application_id: cstring, flags: ApplicationFlags) -> ^Application ---
 	// Activates the application.
 	//
@@ -12315,7 +12315,7 @@ foreign lib {
 	// emitted in the primary instance.
 	//
 	// The application must be registered before calling this function.
-	@(link_name="g_application_activate")
+	@(link_name = "g_application_activate")
 	application_activate :: proc(application: ^Application) ---
 	// Add an option to be handled by @application.
 	//
@@ -12330,7 +12330,7 @@ foreign lib {
 	// g_application_add_main_option_entries() for more details.
 	//
 	// See #GOptionEntry for more documentation of the arguments.
-	@(link_name="g_application_add_main_option")
+	@(link_name = "g_application_add_main_option")
 	application_add_main_option :: proc(application: ^Application, long_name: cstring, short_name: c.char, flags: glib.OptionFlags, arg: glib.OptionArg, description: cstring, arg_description: cstring) ---
 	// Adds main option entries to be handled by @application.
 	//
@@ -12388,7 +12388,7 @@ foreign lib {
 	// - for %G_OPTION_ARG_FILENAME, use `^&ay`
 	// - for %G_OPTION_ARG_STRING_ARRAY, use `^a&s`
 	// - for %G_OPTION_ARG_FILENAME_ARRAY, use `^a&ay`
-	@(link_name="g_application_add_main_option_entries")
+	@(link_name = "g_application_add_main_option_entries")
 	application_add_main_option_entries :: proc(application: ^Application, entries: [^]glib.OptionEntry) ---
 	// Adds a #GOptionGroup to the commandline handling of @application.
 	//
@@ -12415,7 +12415,7 @@ foreign lib {
 	// group to be parsed, but it does not cause you to be "opted in" to the
 	// new functionality whereby unrecognized options are rejected even if
 	// %G_APPLICATION_HANDLES_COMMAND_LINE was given.
-	@(link_name="g_application_add_option_group")
+	@(link_name = "g_application_add_option_group")
 	application_add_option_group :: proc(application: ^Application, group: ^glib.OptionGroup) ---
 	// Marks @application as busy (see g_application_mark_busy()) while
 	// @property on @object is %TRUE.
@@ -12423,11 +12423,11 @@ foreign lib {
 	// The binding holds a reference to @application while it is active, but
 	// not to @object. Instead, the binding is destroyed when @object is
 	// finalized.
-	@(link_name="g_application_bind_busy_property")
+	@(link_name = "g_application_bind_busy_property")
 	application_bind_busy_property :: proc(application: ^Application, object: ^gobject.Object, property: cstring) ---
 	// Gets the unique identifier for @application.
 	// return transfer: none, nullable: true
-	@(link_name="g_application_get_application_id")
+	@(link_name = "g_application_get_application_id")
 	application_get_application_id :: proc(application: ^Application) -> cstring ---
 	// Gets the #GDBusConnection being used by the application, or %NULL.
 	//
@@ -12443,7 +12443,7 @@ foreign lib {
 	// This function must not be called before the application has been
 	// registered.  See g_application_get_is_registered().
 	// return transfer: none, nullable: true
-	@(link_name="g_application_get_dbus_connection")
+	@(link_name = "g_application_get_dbus_connection")
 	application_get_dbus_connection :: proc(application: ^Application) -> ^DBusConnection ---
 	// Gets the D-Bus object path being used by the application, or %NULL.
 	//
@@ -12460,28 +12460,28 @@ foreign lib {
 	// This function must not be called before the application has been
 	// registered.  See g_application_get_is_registered().
 	// return transfer: none, nullable: true
-	@(link_name="g_application_get_dbus_object_path")
+	@(link_name = "g_application_get_dbus_object_path")
 	application_get_dbus_object_path :: proc(application: ^Application) -> cstring ---
 	// Gets the flags for @application.
 	//
 	// See #GApplicationFlags.
-	@(link_name="g_application_get_flags")
+	@(link_name = "g_application_get_flags")
 	application_get_flags :: proc(application: ^Application) -> ApplicationFlags ---
 	// Gets the current inactivity timeout for the application.
 	//
 	// This is the amount of time (in milliseconds) after the last call to
 	// g_application_release() before the application stops running.
-	@(link_name="g_application_get_inactivity_timeout")
+	@(link_name = "g_application_get_inactivity_timeout")
 	application_get_inactivity_timeout :: proc(application: ^Application) -> c.uint ---
 	// Gets the application's current busy state, as set through
 	// g_application_mark_busy() or g_application_bind_busy_property().
-	@(link_name="g_application_get_is_busy")
+	@(link_name = "g_application_get_is_busy")
 	application_get_is_busy :: proc(application: ^Application) -> b32 ---
 	// Checks if @application is registered.
 	//
 	// An application is registered if g_application_register() has been
 	// successfully called.
-	@(link_name="g_application_get_is_registered")
+	@(link_name = "g_application_get_is_registered")
 	application_get_is_registered :: proc(application: ^Application) -> b32 ---
 	// Checks if @application is remote.
 	//
@@ -12493,17 +12493,17 @@ foreign lib {
 	// The value of this property cannot be accessed before
 	// g_application_register() has been called.  See
 	// g_application_get_is_registered().
-	@(link_name="g_application_get_is_remote")
+	@(link_name = "g_application_get_is_remote")
 	application_get_is_remote :: proc(application: ^Application) -> b32 ---
 	// Gets the resource base path of @application.
 	//
 	// See g_application_set_resource_base_path() for more information.
 	// return transfer: none, nullable: true
-	@(link_name="g_application_get_resource_base_path")
+	@(link_name = "g_application_get_resource_base_path")
 	application_get_resource_base_path :: proc(application: ^Application) -> cstring ---
 	// Gets the version of @application.
 	// return transfer: none, nullable: true
-	@(link_name="g_application_get_version")
+	@(link_name = "g_application_get_version")
 	application_get_version :: proc(application: ^Application) -> cstring ---
 	// Increases the use count of @application.
 	//
@@ -12512,7 +12512,7 @@ foreign lib {
 	// when a toplevel window is on the screen.
 	//
 	// To cancel the hold, call g_application_release().
-	@(link_name="g_application_hold")
+	@(link_name = "g_application_hold")
 	application_hold :: proc(application: ^Application) ---
 	// Increases the busy count of @application.
 	//
@@ -12526,7 +12526,7 @@ foreign lib {
 	// To cancel the busy indication, use g_application_unmark_busy().
 	//
 	// The application must be registered before calling this function.
-	@(link_name="g_application_mark_busy")
+	@(link_name = "g_application_mark_busy")
 	application_mark_busy :: proc(application: ^Application) ---
 	// Opens the given files.
 	//
@@ -12542,7 +12542,7 @@ foreign lib {
 	//
 	// The application must be registered before calling this function
 	// and it must have the %G_APPLICATION_HANDLES_OPEN flag set.
-	@(link_name="g_application_open")
+	@(link_name = "g_application_open")
 	application_open :: proc(application: ^Application, files: [^]^File, n_files: c.int, hint: cstring) ---
 	// Immediately quits the application.
 	//
@@ -12557,7 +12557,7 @@ foreign lib {
 	//
 	// The result of calling g_application_run() again after it returns is
 	// unspecified.
-	@(link_name="g_application_quit")
+	@(link_name = "g_application_quit")
 	application_quit :: proc(application: ^Application) ---
 	// Attempts registration of the application.
 	//
@@ -12589,7 +12589,7 @@ foreign lib {
 	// Note: the return value of this function is not an indicator that this
 	// instance is or is not the primary instance of the application.  See
 	// g_application_get_is_remote() for that.
-	@(link_name="g_application_register")
+	@(link_name = "g_application_register")
 	application_register :: proc(application: ^Application, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Decrease the use count of @application.
 	//
@@ -12597,7 +12597,7 @@ foreign lib {
 	//
 	// Never call this function except to cancel the effect of a previous
 	// call to g_application_hold().
-	@(link_name="g_application_release")
+	@(link_name = "g_application_release")
 	application_release :: proc(application: ^Application) ---
 	// Runs the application.
 	//
@@ -12674,7 +12674,7 @@ foreign lib {
 	// should not be used from applications like editors that need precise
 	// control over when processes invoked via the commandline will exit and
 	// what their exit status will be.
-	@(link_name="g_application_run")
+	@(link_name = "g_application_run")
 	application_run :: proc(application: ^Application, argc: c.int, argv: [^]cstring) -> c.int ---
 	// Sends a notification on behalf of @application to the desktop shell.
 	// There is no guarantee that the notification is displayed immediately,
@@ -12705,11 +12705,11 @@ foreign lib {
 	//
 	// It is an error to call this function if @application has no
 	// application ID.
-	@(link_name="g_application_send_notification")
+	@(link_name = "g_application_send_notification")
 	application_send_notification :: proc(application: ^Application, id: cstring, notification: ^Notification) ---
 	// This used to be how actions were associated with a #GApplication.
 	// Now there is #GActionMap for that.
-	@(link_name="g_application_set_action_group")
+	@(link_name = "g_application_set_action_group")
 	application_set_action_group :: proc(application: ^Application, action_group: ^ActionGroup) ---
 	// Sets the unique identifier for @application.
 	//
@@ -12718,7 +12718,7 @@ foreign lib {
 	//
 	// If non-%NULL, the application id must be valid.  See
 	// g_application_id_is_valid().
-	@(link_name="g_application_set_application_id")
+	@(link_name = "g_application_set_application_id")
 	application_set_application_id :: proc(application: ^Application, application_id: cstring) ---
 	// Sets or unsets the default application for the process, as returned
 	// by g_application_get_default().
@@ -12726,7 +12726,7 @@ foreign lib {
 	// This function does not take its own reference on @application.  If
 	// @application is destroyed then the default application will revert
 	// back to %NULL.
-	@(link_name="g_application_set_default")
+	@(link_name = "g_application_set_default")
 	application_set_default :: proc(application: ^Application) ---
 	// Sets the flags for @application.
 	//
@@ -12734,7 +12734,7 @@ foreign lib {
 	// registered.
 	//
 	// See #GApplicationFlags.
-	@(link_name="g_application_set_flags")
+	@(link_name = "g_application_set_flags")
 	application_set_flags :: proc(application: ^Application, flags: ApplicationFlags) ---
 	// Sets the current inactivity timeout for the application.
 	//
@@ -12744,12 +12744,12 @@ foreign lib {
 	// This call has no side effects of its own.  The value set here is only
 	// used for next time g_application_release() drops the use count to
 	// zero.  Any timeouts currently in progress are not impacted.
-	@(link_name="g_application_set_inactivity_timeout")
+	@(link_name = "g_application_set_inactivity_timeout")
 	application_set_inactivity_timeout :: proc(application: ^Application, inactivity_timeout: c.uint) ---
 	// Adds a description to the @application option context.
 	//
 	// See g_option_context_set_description() for more information.
-	@(link_name="g_application_set_option_context_description")
+	@(link_name = "g_application_set_option_context_description")
 	application_set_option_context_description :: proc(application: ^Application, description: cstring) ---
 	// Sets the parameter string to be used by the commandline handling of @application.
 	//
@@ -12757,12 +12757,12 @@ foreign lib {
 	// when the internal #GOptionContext of @application is created.
 	//
 	// See g_option_context_new() for more information about @parameter_string.
-	@(link_name="g_application_set_option_context_parameter_string")
+	@(link_name = "g_application_set_option_context_parameter_string")
 	application_set_option_context_parameter_string :: proc(application: ^Application, parameter_string: cstring) ---
 	// Adds a summary to the @application option context.
 	//
 	// See g_option_context_set_summary() for more information.
-	@(link_name="g_application_set_option_context_summary")
+	@(link_name = "g_application_set_option_context_summary")
 	application_set_option_context_summary :: proc(application: ^Application, summary: cstring) ---
 	// Sets (or unsets) the base resource path of @application.
 	//
@@ -12797,19 +12797,19 @@ foreign lib {
 	// this function during the instance initialization. Alternatively, you
 	// can call this function in the #GApplicationClass.startup virtual function,
 	// before chaining up to the parent implementation.
-	@(link_name="g_application_set_resource_base_path")
+	@(link_name = "g_application_set_resource_base_path")
 	application_set_resource_base_path :: proc(application: ^Application, resource_path: cstring) ---
 	// Sets the version number of @application. This will be used to implement
 	// a `--version` command line argument
 	//
 	// The application version can only be modified if @application has not yet
 	// been registered.
-	@(link_name="g_application_set_version")
+	@(link_name = "g_application_set_version")
 	application_set_version :: proc(application: ^Application, version: cstring) ---
 	// Destroys a binding between @property and the busy state of
 	// @application that was previously created with
 	// g_application_bind_busy_property().
-	@(link_name="g_application_unbind_busy_property")
+	@(link_name = "g_application_unbind_busy_property")
 	application_unbind_busy_property :: proc(application: ^Application, object: ^gobject.Object, property: cstring) ---
 	// Decreases the busy count of @application.
 	//
@@ -12818,7 +12818,7 @@ foreign lib {
 	//
 	// This function must only be called to cancel the effect of a previous
 	// call to g_application_mark_busy().
-	@(link_name="g_application_unmark_busy")
+	@(link_name = "g_application_unmark_busy")
 	application_unmark_busy :: proc(application: ^Application) ---
 	// Withdraws a notification that was sent with
 	// g_application_send_notification().
@@ -12833,7 +12833,7 @@ foreign lib {
 	// Note that notifications are dismissed when the user clicks on one
 	// of the buttons in a notification or triggers its default action, so
 	// there is no need to explicitly withdraw the notification in that case.
-	@(link_name="g_application_withdraw_notification")
+	@(link_name = "g_application_withdraw_notification")
 	application_withdraw_notification :: proc(application: ^Application, id: cstring) ---
 	// Returns the default #GApplication instance for this process.
 	//
@@ -12843,7 +12843,7 @@ foreign lib {
 	//
 	// If there is no default application then %NULL is returned.
 	// return transfer: none, nullable: true
-	@(link_name="g_application_get_default")
+	@(link_name = "g_application_get_default")
 	application_get_default :: proc() -> ^Application ---
 	// Checks if @application_id is a valid application identifier.
 	//
@@ -12890,9 +12890,9 @@ foreign lib {
 	// contains leading digits they should be escaped by prepending an underscore.
 	// For example, if the owner of 7-zip.org used an application identifier for an
 	// archiving application, it might be named `org._7_zip.Archiver`.
-	@(link_name="g_application_id_is_valid")
+	@(link_name = "g_application_id_is_valid")
 	application_id_is_valid :: proc(application_id: cstring) -> b32 ---
-	@(link_name="g_application_command_line_get_type")
+	@(link_name = "g_application_command_line_get_type")
 	application_command_line_get_type :: proc() -> c.size_t ---
 	// Creates a #GFile corresponding to a filename that was given as part
 	// of the invocation of @cmdline.
@@ -12901,7 +12901,7 @@ foreign lib {
 	// resolves relative pathnames using the current working directory of
 	// the invoking process rather than the local process.
 	// return transfer: full, nullable: false
-	@(link_name="g_application_command_line_create_file_for_arg")
+	@(link_name = "g_application_command_line_create_file_for_arg")
 	application_command_line_create_file_for_arg :: proc(cmdline: ^ApplicationCommandLine, arg: cstring) -> ^File ---
 	// Signals that command line processing is completed.
 	//
@@ -12918,7 +12918,7 @@ foreign lib {
 	// This method is automatically called when the #GApplicationCommandLine
 	// object is disposed — so you can omit the call in non-garbage collected
 	// languages.
-	@(link_name="g_application_command_line_done")
+	@(link_name = "g_application_command_line_done")
 	application_command_line_done :: proc(cmdline: ^ApplicationCommandLine) ---
 	// Gets the list of arguments that was passed on the command line.
 	//
@@ -12932,7 +12932,7 @@ foreign lib {
 	// The return value is %NULL-terminated and should be freed using
 	// g_strfreev().
 	// return transfer: full, nullable: false
-	@(link_name="g_application_command_line_get_arguments")
+	@(link_name = "g_application_command_line_get_arguments")
 	application_command_line_get_arguments :: proc(cmdline: ^ApplicationCommandLine, argc: ^c.int) -> [^]cstring ---
 	// Gets the working directory of the command line invocation.
 	// The string may contain non-utf8 data.
@@ -12943,7 +12943,7 @@ foreign lib {
 	// The return value should not be modified or freed and is valid for as
 	// long as @cmdline exists.
 	// return transfer: none, nullable: true
-	@(link_name="g_application_command_line_get_cwd")
+	@(link_name = "g_application_command_line_get_cwd")
 	application_command_line_get_cwd :: proc(cmdline: ^ApplicationCommandLine) -> cstring ---
 	// Gets the contents of the 'environ' variable of the command line
 	// invocation, as would be returned by g_get_environ(), ie as a
@@ -12961,14 +12961,14 @@ foreign lib {
 	// See g_application_command_line_getenv() if you are only interested
 	// in the value of a single environment variable.
 	// return transfer: none, nullable: true
-	@(link_name="g_application_command_line_get_environ")
+	@(link_name = "g_application_command_line_get_environ")
 	application_command_line_get_environ :: proc(cmdline: ^ApplicationCommandLine) -> [^]cstring ---
 	// Gets the exit status of @cmdline.  See
 	// g_application_command_line_set_exit_status() for more information.
-	@(link_name="g_application_command_line_get_exit_status")
+	@(link_name = "g_application_command_line_get_exit_status")
 	application_command_line_get_exit_status :: proc(cmdline: ^ApplicationCommandLine) -> c.int ---
 	// Determines if @cmdline represents a remote invocation.
-	@(link_name="g_application_command_line_get_is_remote")
+	@(link_name = "g_application_command_line_get_is_remote")
 	application_command_line_get_is_remote :: proc(cmdline: ^ApplicationCommandLine) -> b32 ---
 	// Gets the options that were passed to g_application_command_line().
 	//
@@ -12982,7 +12982,7 @@ foreign lib {
 	//
 	// The data has been passed via an untrusted external process, so the types of
 	// all values must be checked before being used.
-	@(link_name="g_application_command_line_get_options_dict")
+	@(link_name = "g_application_command_line_get_options_dict")
 	application_command_line_get_options_dict :: proc(cmdline: ^ApplicationCommandLine) -> ^glib.VariantDict ---
 	// Gets the platform data associated with the invocation of @cmdline.
 	//
@@ -12996,7 +12996,7 @@ foreign lib {
 	//
 	// For local invocation, it will be %NULL.
 	// return transfer: full, nullable: true
-	@(link_name="g_application_command_line_get_platform_data")
+	@(link_name = "g_application_command_line_get_platform_data")
 	application_command_line_get_platform_data :: proc(cmdline: ^ApplicationCommandLine) -> ^glib.Variant ---
 	// Gets the stdin of the invoking process.
 	//
@@ -13009,7 +13009,7 @@ foreign lib {
 	//
 	// You must only call this function once per commandline invocation.
 	// return transfer: full, nullable: true
-	@(link_name="g_application_command_line_get_stdin")
+	@(link_name = "g_application_command_line_get_stdin")
 	application_command_line_get_stdin :: proc(cmdline: ^ApplicationCommandLine) -> ^InputStream ---
 	// Gets the value of a particular environment variable of the command
 	// line invocation, as would be returned by g_getenv().  The strings may
@@ -13023,21 +13023,21 @@ foreign lib {
 	// The return value should not be modified or freed and is valid for as
 	// long as @cmdline exists.
 	// return transfer: none, nullable: true
-	@(link_name="g_application_command_line_getenv")
+	@(link_name = "g_application_command_line_getenv")
 	application_command_line_getenv :: proc(cmdline: ^ApplicationCommandLine, name: cstring) -> cstring ---
 	// Prints a message using the stdout print handler in the invoking process.
 	//
 	// Unlike g_application_command_line_print(), @message is not a `printf()`-style
 	// format string. Use this function if @message contains text you don't have
 	// control over, that could include `printf()` escape sequences.
-	@(link_name="g_application_command_line_print_literal")
+	@(link_name = "g_application_command_line_print_literal")
 	application_command_line_print_literal :: proc(cmdline: ^ApplicationCommandLine, message: cstring) ---
 	// Prints a message using the stderr print handler in the invoking process.
 	//
 	// Unlike g_application_command_line_printerr(), @message is not
 	// a `printf()`-style format string. Use this function if @message contains text
 	// you don't have control over, that could include `printf()` escape sequences.
-	@(link_name="g_application_command_line_printerr_literal")
+	@(link_name = "g_application_command_line_printerr_literal")
 	application_command_line_printerr_literal :: proc(cmdline: ^ApplicationCommandLine, message: cstring) ---
 	// Sets the exit status that will be used when the invoking process
 	// exits.
@@ -13063,19 +13063,19 @@ foreign lib {
 	//
 	// This method is a no-op if g_application_command_line_done() has
 	// been called.
-	@(link_name="g_application_command_line_set_exit_status")
+	@(link_name = "g_application_command_line_set_exit_status")
 	application_command_line_set_exit_status :: proc(cmdline: ^ApplicationCommandLine, exit_status: c.int) ---
-	@(link_name="g_buffered_input_stream_get_type")
+	@(link_name = "g_buffered_input_stream_get_type")
 	buffered_input_stream_get_type :: proc() -> c.size_t ---
 	// Creates a new [class@Gio.InputStream] from the given @base_stream, with
 	// a buffer set to the default size (4 kilobytes).
 	// return transfer: full, nullable: false
-	@(link_name="g_buffered_input_stream_new")
+	@(link_name = "g_buffered_input_stream_new")
 	buffered_input_stream_new :: proc(base_stream: ^InputStream) -> ^InputStream ---
 	// Creates a new [class@Gio.BufferedInputStream] from the given @base_stream,
 	// with a buffer set to @size.
 	// return transfer: full, nullable: false
-	@(link_name="g_buffered_input_stream_new_sized")
+	@(link_name = "g_buffered_input_stream_new_sized")
 	buffered_input_stream_new_sized :: proc(base_stream: ^InputStream, size: c.size_t) -> ^InputStream ---
 	// Tries to read @count bytes from the stream into the buffer.
 	// Will block during this read.
@@ -13102,7 +13102,7 @@ foreign lib {
 	//
 	// For the asynchronous, non-blocking, version of this function, see
 	// [method@Gio.BufferedInputStream.fill_async].
-	@(link_name="g_buffered_input_stream_fill")
+	@(link_name = "g_buffered_input_stream_fill")
 	buffered_input_stream_fill :: proc(stream: ^BufferedInputStream, count: c.ssize_t, cancellable: ^Cancellable, error_: ^^glib.Error) -> c.ssize_t ---
 	// Reads data into @stream's buffer asynchronously, up to @count size.
 	// @io_priority can be used to prioritize reads. For the synchronous
@@ -13110,25 +13110,25 @@ foreign lib {
 	//
 	// If @count is `-1` then the attempted read size is equal to the number
 	// of bytes that are required to fill the buffer.
-	@(link_name="g_buffered_input_stream_fill_async")
+	@(link_name = "g_buffered_input_stream_fill_async")
 	buffered_input_stream_fill_async :: proc(stream: ^BufferedInputStream, count: c.ssize_t, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes an asynchronous read.
-	@(link_name="g_buffered_input_stream_fill_finish")
+	@(link_name = "g_buffered_input_stream_fill_finish")
 	buffered_input_stream_fill_finish :: proc(stream: ^BufferedInputStream, result: ^AsyncResult, error_: ^^glib.Error) -> c.ssize_t ---
 	// Gets the size of the available data within the stream.
-	@(link_name="g_buffered_input_stream_get_available")
+	@(link_name = "g_buffered_input_stream_get_available")
 	buffered_input_stream_get_available :: proc(stream: ^BufferedInputStream) -> c.size_t ---
 	// Gets the size of the input buffer.
-	@(link_name="g_buffered_input_stream_get_buffer_size")
+	@(link_name = "g_buffered_input_stream_get_buffer_size")
 	buffered_input_stream_get_buffer_size :: proc(stream: ^BufferedInputStream) -> c.size_t ---
 	// Peeks in the buffered input, copying @count bytes of data from @offset bytes
 	// in the buffered input into @buffer.
-	@(link_name="g_buffered_input_stream_peek")
+	@(link_name = "g_buffered_input_stream_peek")
 	buffered_input_stream_peek :: proc(stream: ^BufferedInputStream, buffer: [^]u8, offset: c.size_t, count: c.size_t) -> c.size_t ---
 	// Returns the buffer with the currently available bytes. The returned
 	// buffer must not be modified and will become invalid when reading from
 	// the stream or filling the buffer.
-	@(link_name="g_buffered_input_stream_peek_buffer")
+	@(link_name = "g_buffered_input_stream_peek_buffer")
 	buffered_input_stream_peek_buffer :: proc(stream: ^BufferedInputStream, count: ^c.size_t) -> [^]u8 ---
 	// Tries to read a single byte from the stream or the buffer. Will block
 	// during this read.
@@ -13143,51 +13143,51 @@ foreign lib {
 	// partial result will be returned, without an error.
 	//
 	// On error `-1` is returned and @error is set accordingly.
-	@(link_name="g_buffered_input_stream_read_byte")
+	@(link_name = "g_buffered_input_stream_read_byte")
 	buffered_input_stream_read_byte :: proc(stream: ^BufferedInputStream, cancellable: ^Cancellable, error_: ^^glib.Error) -> c.int ---
 	// Sets the size of the internal buffer of @stream to @size, or to the
 	// size of the contents of the buffer. The buffer can never be resized
 	// smaller than its current contents.
-	@(link_name="g_buffered_input_stream_set_buffer_size")
+	@(link_name = "g_buffered_input_stream_set_buffer_size")
 	buffered_input_stream_set_buffer_size :: proc(stream: ^BufferedInputStream, size: c.size_t) ---
-	@(link_name="g_buffered_output_stream_get_type")
+	@(link_name = "g_buffered_output_stream_get_type")
 	buffered_output_stream_get_type :: proc() -> c.size_t ---
 	// Creates a new buffered output stream for a base stream.
 	// return transfer: full, nullable: false
-	@(link_name="g_buffered_output_stream_new")
+	@(link_name = "g_buffered_output_stream_new")
 	buffered_output_stream_new :: proc(base_stream: ^OutputStream) -> ^OutputStream ---
 	// Creates a new buffered output stream with a given buffer size.
 	// return transfer: full, nullable: false
-	@(link_name="g_buffered_output_stream_new_sized")
+	@(link_name = "g_buffered_output_stream_new_sized")
 	buffered_output_stream_new_sized :: proc(base_stream: ^OutputStream, size: c.size_t) -> ^OutputStream ---
 	// Checks if the buffer automatically grows as data is added.
-	@(link_name="g_buffered_output_stream_get_auto_grow")
+	@(link_name = "g_buffered_output_stream_get_auto_grow")
 	buffered_output_stream_get_auto_grow :: proc(stream: ^BufferedOutputStream) -> b32 ---
 	// Gets the size of the buffer in the @stream.
-	@(link_name="g_buffered_output_stream_get_buffer_size")
+	@(link_name = "g_buffered_output_stream_get_buffer_size")
 	buffered_output_stream_get_buffer_size :: proc(stream: ^BufferedOutputStream) -> c.size_t ---
 	// Sets whether or not the @stream's buffer should automatically grow.
 	// If @auto_grow is true, then each write will just make the buffer
 	// larger, and you must manually flush the buffer to actually write out
 	// the data to the underlying stream.
-	@(link_name="g_buffered_output_stream_set_auto_grow")
+	@(link_name = "g_buffered_output_stream_set_auto_grow")
 	buffered_output_stream_set_auto_grow :: proc(stream: ^BufferedOutputStream, auto_grow: b32) ---
 	// Sets the size of the internal buffer to @size.
-	@(link_name="g_buffered_output_stream_set_buffer_size")
+	@(link_name = "g_buffered_output_stream_set_buffer_size")
 	buffered_output_stream_set_buffer_size :: proc(stream: ^BufferedOutputStream, size: c.size_t) ---
-	@(link_name="g_bytes_icon_get_type")
+	@(link_name = "g_bytes_icon_get_type")
 	bytes_icon_get_type :: proc() -> c.size_t ---
 	// Creates a new icon for a bytes.
 	//
 	// This cannot fail, but loading and interpreting the bytes may fail later on
 	// (for example, if g_loadable_icon_load() is called) if the image is invalid.
 	// return transfer: full, nullable: false
-	@(link_name="g_bytes_icon_new")
+	@(link_name = "g_bytes_icon_new")
 	bytes_icon_new :: proc(bytes: ^glib.Bytes) -> ^BytesIcon ---
 	// Gets the #GBytes associated with the given @icon.
-	@(link_name="g_bytes_icon_get_bytes")
+	@(link_name = "g_bytes_icon_get_bytes")
 	bytes_icon_get_bytes :: proc(icon: ^BytesIcon) -> ^glib.Bytes ---
-	@(link_name="g_cancellable_get_type")
+	@(link_name = "g_cancellable_get_type")
 	cancellable_get_type :: proc() -> c.size_t ---
 	// Creates a new #GCancellable object.
 	//
@@ -13198,7 +13198,7 @@ foreign lib {
 	// One #GCancellable can be used in multiple consecutive
 	// operations or in multiple concurrent operations.
 	// return transfer: full, nullable: false
-	@(link_name="g_cancellable_new")
+	@(link_name = "g_cancellable_new")
 	cancellable_new :: proc() -> ^Cancellable ---
 	// Will set @cancellable to cancelled, and will emit the
 	// #GCancellable::cancelled signal. (However, see the warning about
@@ -13219,7 +13219,7 @@ foreign lib {
 	//
 	// It is safe (although useless, since it will be a no-op) to call
 	// this function from a [signal@Gio.Cancellable::cancelled] signal handler.
-	@(link_name="g_cancellable_cancel")
+	@(link_name = "g_cancellable_cancel")
 	cancellable_cancel :: proc(cancellable: ^Cancellable) ---
 	// Convenience function to connect to the #GCancellable::cancelled
 	// signal. Also handles the race condition that may happen
@@ -13256,7 +13256,7 @@ foreign lib {
 	//  - [method@Gio.Cancellable.reset]
 	//  - [method@Gio.Cancellable.make_pollfd]
 	//  - [method@Gio.Cancellable.release_fd]
-	@(link_name="g_cancellable_connect")
+	@(link_name = "g_cancellable_connect")
 	cancellable_connect :: proc(cancellable: ^Cancellable, callback: gobject.Callback, data: rawptr, data_destroy_func: glib.DestroyNotify) -> c.ulong ---
 	// Disconnects a handler from a cancellable instance similar to
 	// g_signal_handler_disconnect().  Additionally, in the event that a
@@ -13272,7 +13272,7 @@ foreign lib {
 	//
 	// If @cancellable is %NULL or @handler_id is `0` this function does
 	// nothing.
-	@(link_name="g_cancellable_disconnect")
+	@(link_name = "g_cancellable_disconnect")
 	cancellable_disconnect :: proc(cancellable: ^Cancellable, handler_id: c.ulong) ---
 	// Gets the file descriptor for a cancellable job. This can be used to
 	// implement cancellable operations on Unix systems. The returned fd will
@@ -13287,10 +13287,10 @@ foreign lib {
 	// the returned file descriptor.
 	//
 	// See also g_cancellable_make_pollfd().
-	@(link_name="g_cancellable_get_fd")
+	@(link_name = "g_cancellable_get_fd")
 	cancellable_get_fd :: proc(cancellable: ^Cancellable) -> c.int ---
 	// Checks if a cancellable job has been cancelled.
-	@(link_name="g_cancellable_is_cancelled")
+	@(link_name = "g_cancellable_is_cancelled")
 	cancellable_is_cancelled :: proc(cancellable: ^Cancellable) -> b32 ---
 	// Creates a #GPollFD corresponding to @cancellable; this can be passed
 	// to g_poll() and used to poll for cancellation. This is useful both
@@ -13315,11 +13315,11 @@ foreign lib {
 	// currently running, this call will block until the handler has finished.
 	// Calling this function from a signal handler will therefore result in a
 	// deadlock.
-	@(link_name="g_cancellable_make_pollfd")
+	@(link_name = "g_cancellable_make_pollfd")
 	cancellable_make_pollfd :: proc(cancellable: ^Cancellable, pollfd: ^glib.PollFD) -> b32 ---
 	// Pops @cancellable off the cancellable stack (verifying that @cancellable
 	// is on the top of the stack).
-	@(link_name="g_cancellable_pop_current")
+	@(link_name = "g_cancellable_pop_current")
 	cancellable_pop_current :: proc(cancellable: ^Cancellable) ---
 	// Pushes @cancellable onto the cancellable stack. The current
 	// cancellable can then be received using g_cancellable_get_current().
@@ -13329,7 +13329,7 @@ foreign lib {
 	//
 	// This is typically called automatically by e.g. #GFile operations,
 	// so you rarely have to call this yourself.
-	@(link_name="g_cancellable_push_current")
+	@(link_name = "g_cancellable_push_current")
 	cancellable_push_current :: proc(cancellable: ^Cancellable) ---
 	// Releases a resources previously allocated by g_cancellable_get_fd()
 	// or g_cancellable_make_pollfd().
@@ -13345,7 +13345,7 @@ foreign lib {
 	// currently running, this call will block until the handler has finished.
 	// Calling this function from a signal handler will therefore result in a
 	// deadlock.
-	@(link_name="g_cancellable_release_fd")
+	@(link_name = "g_cancellable_release_fd")
 	cancellable_release_fd :: proc(cancellable: ^Cancellable) ---
 	// Resets @cancellable to its uncancelled state.
 	//
@@ -13363,11 +13363,11 @@ foreign lib {
 	// running, this call will block until the handler has finished.
 	// Calling this function from a signal handler will therefore result in a
 	// deadlock.
-	@(link_name="g_cancellable_reset")
+	@(link_name = "g_cancellable_reset")
 	cancellable_reset :: proc(cancellable: ^Cancellable) ---
 	// If the @cancellable is cancelled, sets the error to notify
 	// that the operation was cancelled.
-	@(link_name="g_cancellable_set_error_if_cancelled")
+	@(link_name = "g_cancellable_set_error_if_cancelled")
 	cancellable_set_error_if_cancelled :: proc(cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Creates a source that triggers if @cancellable is cancelled and
 	// calls its callback of type #GCancellableSourceFunc. This is
@@ -13379,51 +13379,51 @@ foreign lib {
 	//
 	// The new #GSource will hold a reference to the #GCancellable.
 	// return transfer: full, nullable: false
-	@(link_name="g_cancellable_source_new")
+	@(link_name = "g_cancellable_source_new")
 	cancellable_source_new :: proc(cancellable: ^Cancellable) -> ^glib.Source ---
 	// Gets the top cancellable from the stack.
 	// return transfer: none, nullable: true
-	@(link_name="g_cancellable_get_current")
+	@(link_name = "g_cancellable_get_current")
 	cancellable_get_current :: proc() -> ^Cancellable ---
-	@(link_name="g_charset_converter_get_type")
+	@(link_name = "g_charset_converter_get_type")
 	charset_converter_get_type :: proc() -> c.size_t ---
 	// Creates a new #GCharsetConverter.
 	// return transfer: full, nullable: false
-	@(link_name="g_charset_converter_new")
+	@(link_name = "g_charset_converter_new")
 	charset_converter_new :: proc(to_charset: cstring, from_charset: cstring, error_: ^^glib.Error) -> ^CharsetConverter ---
 	// Gets the number of fallbacks that @converter has applied so far.
-	@(link_name="g_charset_converter_get_num_fallbacks")
+	@(link_name = "g_charset_converter_get_num_fallbacks")
 	charset_converter_get_num_fallbacks :: proc(converter: ^CharsetConverter) -> c.uint ---
 	// Gets the #GCharsetConverter:use-fallback property.
-	@(link_name="g_charset_converter_get_use_fallback")
+	@(link_name = "g_charset_converter_get_use_fallback")
 	charset_converter_get_use_fallback :: proc(converter: ^CharsetConverter) -> b32 ---
 	// Sets the #GCharsetConverter:use-fallback property.
-	@(link_name="g_charset_converter_set_use_fallback")
+	@(link_name = "g_charset_converter_set_use_fallback")
 	charset_converter_set_use_fallback :: proc(converter: ^CharsetConverter, use_fallback: b32) ---
-	@(link_name="g_converter_input_stream_get_type")
+	@(link_name = "g_converter_input_stream_get_type")
 	converter_input_stream_get_type :: proc() -> c.size_t ---
 	// Creates a new converter input stream for the @base_stream.
 	// return transfer: full, nullable: false
-	@(link_name="g_converter_input_stream_new")
+	@(link_name = "g_converter_input_stream_new")
 	converter_input_stream_new :: proc(base_stream: ^InputStream, converter: ^Converter) -> ^InputStream ---
 	// Gets the #GConverter that is used by @converter_stream.
-	@(link_name="g_converter_input_stream_get_converter")
+	@(link_name = "g_converter_input_stream_get_converter")
 	converter_input_stream_get_converter :: proc(converter_stream: ^ConverterInputStream) -> ^Converter ---
-	@(link_name="g_converter_output_stream_get_type")
+	@(link_name = "g_converter_output_stream_get_type")
 	converter_output_stream_get_type :: proc() -> c.size_t ---
 	// Creates a new converter output stream for the @base_stream.
 	// return transfer: full, nullable: false
-	@(link_name="g_converter_output_stream_new")
+	@(link_name = "g_converter_output_stream_new")
 	converter_output_stream_new :: proc(base_stream: ^OutputStream, converter: ^Converter) -> ^OutputStream ---
 	// Gets the #GConverter that is used by @converter_stream.
-	@(link_name="g_converter_output_stream_get_converter")
+	@(link_name = "g_converter_output_stream_get_converter")
 	converter_output_stream_get_converter :: proc(converter_stream: ^ConverterOutputStream) -> ^Converter ---
-	@(link_name="g_credentials_get_type")
+	@(link_name = "g_credentials_get_type")
 	credentials_get_type :: proc() -> c.size_t ---
 	// Creates a new #GCredentials object with credentials matching the
 	// the current process.
 	// return transfer: full, nullable: false
-	@(link_name="g_credentials_new")
+	@(link_name = "g_credentials_new")
 	credentials_new :: proc() -> ^Credentials ---
 	// Tries to get the UNIX process identifier from @credentials. This
 	// method is only available on UNIX platforms.
@@ -13431,7 +13431,7 @@ foreign lib {
 	// This operation can fail if #GCredentials is not supported on the
 	// OS or if the native credentials type does not contain information
 	// about the UNIX process ID.
-	@(link_name="g_credentials_get_unix_pid")
+	@(link_name = "g_credentials_get_unix_pid")
 	credentials_get_unix_pid :: proc(credentials: ^Credentials, error_: ^^glib.Error) -> c.int ---
 	// Tries to get the UNIX user identifier from @credentials. This
 	// method is only available on UNIX platforms.
@@ -13443,13 +13443,13 @@ foreign lib {
 	// As the signedness of `uid_t` is not specified by POSIX, it is recommended to
 	// check @error for failure rather than trying to check the return value,
 	// particularly in language bindings.
-	@(link_name="g_credentials_get_unix_user")
+	@(link_name = "g_credentials_get_unix_user")
 	credentials_get_unix_user :: proc(credentials: ^Credentials, error_: ^^glib.Error) -> c.int ---
 	// Checks if @credentials and @other_credentials is the same user.
 	//
 	// This operation can fail if #GCredentials is not supported on the
 	// the OS.
-	@(link_name="g_credentials_is_same_user")
+	@(link_name = "g_credentials_is_same_user")
 	credentials_is_same_user :: proc(credentials: ^Credentials, other_credentials: ^Credentials, error_: ^^glib.Error) -> b32 ---
 	// Copies the native credentials of type @native_type from @native
 	// into @credentials.
@@ -13457,7 +13457,7 @@ foreign lib {
 	// It is a programming error (which will cause a warning to be
 	// logged) to use this method if there is no #GCredentials support for
 	// the OS or if @native_type isn't supported by the OS.
-	@(link_name="g_credentials_set_native")
+	@(link_name = "g_credentials_set_native")
 	credentials_set_native :: proc(credentials: ^Credentials, native_type: CredentialsType, native: rawptr) ---
 	// Tries to set the UNIX user identifier on @credentials. This method
 	// is only available on UNIX platforms.
@@ -13466,15 +13466,15 @@ foreign lib {
 	// OS or if the native credentials type does not contain information
 	// about the UNIX user. It can also fail if the OS does not allow the
 	// use of "spoofed" credentials.
-	@(link_name="g_credentials_set_unix_user")
+	@(link_name = "g_credentials_set_unix_user")
 	credentials_set_unix_user :: proc(credentials: ^Credentials, uid: c.int, error_: ^^glib.Error) -> b32 ---
 	// Creates a human-readable textual representation of @credentials
 	// that can be used in logging and debug messages. The format of the
 	// returned string may change in future GLib release.
 	// return transfer: full, nullable: false
-	@(link_name="g_credentials_to_string")
+	@(link_name = "g_credentials_to_string")
 	credentials_to_string :: proc(credentials: ^Credentials) -> cstring ---
-	@(link_name="g_dbus_action_group_get_type")
+	@(link_name = "g_dbus_action_group_get_type")
 	dbus_action_group_get_type :: proc() -> c.size_t ---
 	// Obtains a #GDBusActionGroup for the action group which is exported at
 	// the given @bus_name and @object_path.
@@ -13490,29 +13490,29 @@ foreign lib {
 	// for the action group to monitor for changes and then to call
 	// g_action_group_list_actions() to get the initial list.
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_action_group_get")
+	@(link_name = "g_dbus_action_group_get")
 	dbus_action_group_get :: proc(connection: ^DBusConnection, bus_name: cstring, object_path: cstring) -> ^DBusActionGroup ---
-	@(link_name="g_dbus_auth_observer_get_type")
+	@(link_name = "g_dbus_auth_observer_get_type")
 	dbus_auth_observer_get_type :: proc() -> c.size_t ---
 	// Creates a new #GDBusAuthObserver object.
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_auth_observer_new")
+	@(link_name = "g_dbus_auth_observer_new")
 	dbus_auth_observer_new :: proc() -> ^DBusAuthObserver ---
 	// Emits the #GDBusAuthObserver::allow-mechanism signal on @observer.
-	@(link_name="g_dbus_auth_observer_allow_mechanism")
+	@(link_name = "g_dbus_auth_observer_allow_mechanism")
 	dbus_auth_observer_allow_mechanism :: proc(observer: ^DBusAuthObserver, mechanism: cstring) -> b32 ---
 	// Emits the #GDBusAuthObserver::authorize-authenticated-peer signal on @observer.
-	@(link_name="g_dbus_auth_observer_authorize_authenticated_peer")
+	@(link_name = "g_dbus_auth_observer_authorize_authenticated_peer")
 	dbus_auth_observer_authorize_authenticated_peer :: proc(observer: ^DBusAuthObserver, stream: ^IOStream, credentials: ^Credentials) -> b32 ---
-	@(link_name="g_dbus_connection_get_type")
+	@(link_name = "g_dbus_connection_get_type")
 	dbus_connection_get_type :: proc() -> c.size_t ---
 	// Finishes an operation started with g_dbus_connection_new().
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_connection_new_finish")
+	@(link_name = "g_dbus_connection_new_finish")
 	dbus_connection_new_finish :: proc(res: ^AsyncResult, error_: ^^glib.Error) -> ^DBusConnection ---
 	// Finishes an operation started with g_dbus_connection_new_for_address().
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_connection_new_for_address_finish")
+	@(link_name = "g_dbus_connection_new_for_address_finish")
 	dbus_connection_new_for_address_finish :: proc(res: ^AsyncResult, error_: ^^glib.Error) -> ^DBusConnection ---
 	// Synchronously connects and sets up a D-Bus client connection for
 	// exchanging D-Bus messages with an endpoint specified by @address
@@ -13532,7 +13532,7 @@ foreign lib {
 	// If @observer is not %NULL it may be used to control the
 	// authentication process.
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_connection_new_for_address_sync")
+	@(link_name = "g_dbus_connection_new_for_address_sync")
 	dbus_connection_new_for_address_sync :: proc(address: cstring, flags: DBusConnectionFlags, observer: ^DBusAuthObserver, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^DBusConnection ---
 	// Synchronously sets up a D-Bus connection for exchanging D-Bus messages
 	// with the end represented by @stream.
@@ -13550,7 +13550,7 @@ foreign lib {
 	// This is a synchronous failable constructor. See
 	// g_dbus_connection_new() for the asynchronous version.
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_connection_new_sync")
+	@(link_name = "g_dbus_connection_new_sync")
 	dbus_connection_new_sync :: proc(stream: ^IOStream, guid: cstring, flags: DBusConnectionFlags, observer: ^DBusAuthObserver, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^DBusConnection ---
 	// Adds a message filter. Filters are handlers that are run on all
 	// incoming and outgoing messages, prior to standard dispatch. Filters
@@ -13579,7 +13579,7 @@ foreign lib {
 	// needed. (It is not guaranteed to be called synchronously when the
 	// filter is removed, and may be called after @connection has been
 	// destroyed.)
-	@(link_name="g_dbus_connection_add_filter")
+	@(link_name = "g_dbus_connection_add_filter")
 	dbus_connection_add_filter :: proc(connection: ^DBusConnection, filter_function: DBusMessageFilterFunction, user_data: rawptr, user_data_free_func: glib.DestroyNotify) -> c.uint ---
 	// Asynchronously invokes the @method_name method on the
 	// @interface_name D-Bus interface on the remote object at
@@ -13626,11 +13626,11 @@ foreign lib {
 	//
 	// If @callback is %NULL then the D-Bus method call message will be sent with
 	// the %G_DBUS_MESSAGE_FLAGS_NO_REPLY_EXPECTED flag set.
-	@(link_name="g_dbus_connection_call")
+	@(link_name = "g_dbus_connection_call")
 	dbus_connection_call :: proc(connection: ^DBusConnection, bus_name: cstring, object_path: cstring, interface_name: cstring, method_name: cstring, parameters: ^glib.Variant, reply_type: ^glib.VariantType, flags: DBusCallFlags, timeout_msec: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes an operation started with g_dbus_connection_call().
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_connection_call_finish")
+	@(link_name = "g_dbus_connection_call_finish")
 	dbus_connection_call_finish :: proc(connection: ^DBusConnection, res: ^AsyncResult, error_: ^^glib.Error) -> ^glib.Variant ---
 	// Synchronously invokes the @method_name method on the
 	// @interface_name D-Bus interface on the remote object at
@@ -13669,7 +13669,7 @@ foreign lib {
 	// g_dbus_connection_call() for the asynchronous version of
 	// this method.
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_connection_call_sync")
+	@(link_name = "g_dbus_connection_call_sync")
 	dbus_connection_call_sync :: proc(connection: ^DBusConnection, bus_name: cstring, object_path: cstring, interface_name: cstring, method_name: cstring, parameters: ^glib.Variant, reply_type: ^glib.VariantType, flags: DBusCallFlags, timeout_msec: c.int, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^glib.Variant ---
 	// Like g_dbus_connection_call() but also takes a #GUnixFDList object.
 	//
@@ -13686,7 +13686,7 @@ foreign lib {
 	// value of type %G_VARIANT_TYPE_HANDLE in the body of the message.
 	//
 	// This method is only available on UNIX.
-	@(link_name="g_dbus_connection_call_with_unix_fd_list")
+	@(link_name = "g_dbus_connection_call_with_unix_fd_list")
 	dbus_connection_call_with_unix_fd_list :: proc(connection: ^DBusConnection, bus_name: cstring, object_path: cstring, interface_name: cstring, method_name: cstring, parameters: ^glib.Variant, reply_type: ^glib.VariantType, flags: DBusCallFlags, timeout_msec: c.int, fd_list: ^UnixFDList, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes an operation started with g_dbus_connection_call_with_unix_fd_list().
 	//
@@ -13701,7 +13701,7 @@ foreign lib {
 	// access file descriptors if they are referenced in this way by a
 	// value of type %G_VARIANT_TYPE_HANDLE in the body of the message.
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_connection_call_with_unix_fd_list_finish")
+	@(link_name = "g_dbus_connection_call_with_unix_fd_list_finish")
 	dbus_connection_call_with_unix_fd_list_finish :: proc(connection: ^DBusConnection, out_fd_list: ^^UnixFDList, res: ^AsyncResult, error_: ^^glib.Error) -> ^glib.Variant ---
 	// Like g_dbus_connection_call_sync() but also takes and returns #GUnixFDList objects.
 	// See g_dbus_connection_call_with_unix_fd_list() and
@@ -13709,7 +13709,7 @@ foreign lib {
 	//
 	// This method is only available on UNIX.
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_connection_call_with_unix_fd_list_sync")
+	@(link_name = "g_dbus_connection_call_with_unix_fd_list_sync")
 	dbus_connection_call_with_unix_fd_list_sync :: proc(connection: ^DBusConnection, bus_name: cstring, object_path: cstring, interface_name: cstring, method_name: cstring, parameters: ^glib.Variant, reply_type: ^glib.VariantType, flags: DBusCallFlags, timeout_msec: c.int, fd_list: ^UnixFDList, out_fd_list: ^^UnixFDList, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^glib.Variant ---
 	// Closes @connection. Note that this never causes the process to
 	// exit (this might only happen if the other end of a shared message
@@ -13735,16 +13735,16 @@ foreign lib {
 	// then call g_dbus_connection_close_finish() to get the result of the
 	// operation. See g_dbus_connection_close_sync() for the synchronous
 	// version.
-	@(link_name="g_dbus_connection_close")
+	@(link_name = "g_dbus_connection_close")
 	dbus_connection_close :: proc(connection: ^DBusConnection, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes an operation started with g_dbus_connection_close().
-	@(link_name="g_dbus_connection_close_finish")
+	@(link_name = "g_dbus_connection_close_finish")
 	dbus_connection_close_finish :: proc(connection: ^DBusConnection, res: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
 	// Synchronously closes @connection. The calling thread is blocked
 	// until this is done. See g_dbus_connection_close() for the
 	// asynchronous version of this method and more details about what it
 	// does.
-	@(link_name="g_dbus_connection_close_sync")
+	@(link_name = "g_dbus_connection_close_sync")
 	dbus_connection_close_sync :: proc(connection: ^DBusConnection, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Emits a signal.
 	//
@@ -13753,7 +13753,7 @@ foreign lib {
 	// This can only fail if @parameters is not compatible with the D-Bus protocol
 	// (%G_IO_ERROR_INVALID_ARGUMENT), or if @connection has been closed
 	// (%G_IO_ERROR_CLOSED).
-	@(link_name="g_dbus_connection_emit_signal")
+	@(link_name = "g_dbus_connection_emit_signal")
 	dbus_connection_emit_signal :: proc(connection: ^DBusConnection, destination_bus_name: cstring, object_path: cstring, interface_name: cstring, signal_name: cstring, parameters: ^glib.Variant, error_: ^^glib.Error) -> b32 ---
 	// Exports @action_group on @connection at @object_path.
 	//
@@ -13776,7 +13776,7 @@ foreign lib {
 	// rather likely to cause changes on the action group, this effectively
 	// limits a given action group to being exported from only one main
 	// context.
-	@(link_name="g_dbus_connection_export_action_group")
+	@(link_name = "g_dbus_connection_export_action_group")
 	dbus_connection_export_action_group :: proc(connection: ^DBusConnection, object_path: cstring, action_group: ^ActionGroup, error_: ^^glib.Error) -> c.uint ---
 	// Exports @menu on @connection at @object_path.
 	//
@@ -13794,7 +13794,7 @@ foreign lib {
 	// You can unexport the menu model using
 	// g_dbus_connection_unexport_menu_model() with the return value of
 	// this function.
-	@(link_name="g_dbus_connection_export_menu_model")
+	@(link_name = "g_dbus_connection_export_menu_model")
 	dbus_connection_export_menu_model :: proc(connection: ^DBusConnection, object_path: cstring, menu: ^MenuModel, error_: ^^glib.Error) -> c.uint ---
 	// Asynchronously flushes @connection, that is, writes all queued
 	// outgoing messages to the transport and then flushes the transport
@@ -13810,38 +13810,38 @@ foreign lib {
 	// then call g_dbus_connection_flush_finish() to get the result of the
 	// operation. See g_dbus_connection_flush_sync() for the synchronous
 	// version.
-	@(link_name="g_dbus_connection_flush")
+	@(link_name = "g_dbus_connection_flush")
 	dbus_connection_flush :: proc(connection: ^DBusConnection, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes an operation started with g_dbus_connection_flush().
-	@(link_name="g_dbus_connection_flush_finish")
+	@(link_name = "g_dbus_connection_flush_finish")
 	dbus_connection_flush_finish :: proc(connection: ^DBusConnection, res: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
 	// Synchronously flushes @connection. The calling thread is blocked
 	// until this is done. See g_dbus_connection_flush() for the
 	// asynchronous version of this method and more details about what it
 	// does.
-	@(link_name="g_dbus_connection_flush_sync")
+	@(link_name = "g_dbus_connection_flush_sync")
 	dbus_connection_flush_sync :: proc(connection: ^DBusConnection, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Gets the capabilities negotiated with the remote peer
-	@(link_name="g_dbus_connection_get_capabilities")
+	@(link_name = "g_dbus_connection_get_capabilities")
 	dbus_connection_get_capabilities :: proc(connection: ^DBusConnection) -> DBusCapabilityFlags ---
 	// Gets whether the process is terminated when @connection is
 	// closed by the remote peer. See
 	// #GDBusConnection:exit-on-close for more details.
-	@(link_name="g_dbus_connection_get_exit_on_close")
+	@(link_name = "g_dbus_connection_get_exit_on_close")
 	dbus_connection_get_exit_on_close :: proc(connection: ^DBusConnection) -> b32 ---
 	// Gets the flags used to construct this connection
-	@(link_name="g_dbus_connection_get_flags")
+	@(link_name = "g_dbus_connection_get_flags")
 	dbus_connection_get_flags :: proc(connection: ^DBusConnection) -> DBusConnectionFlags ---
 	// The GUID of the peer performing the role of server when
 	// authenticating. See #GDBusConnection:guid for more details.
-	@(link_name="g_dbus_connection_get_guid")
+	@(link_name = "g_dbus_connection_get_guid")
 	dbus_connection_get_guid :: proc(connection: ^DBusConnection) -> cstring ---
 	// Retrieves the last serial number assigned to a #GDBusMessage on
 	// the current thread. This includes messages sent via both low-level
 	// API such as g_dbus_connection_send_message() as well as
 	// high-level API such as g_dbus_connection_emit_signal(),
 	// g_dbus_connection_call() or g_dbus_proxy_call().
-	@(link_name="g_dbus_connection_get_last_serial")
+	@(link_name = "g_dbus_connection_get_last_serial")
 	dbus_connection_get_last_serial :: proc(connection: ^DBusConnection) -> u32 ---
 	// Gets the credentials of the authenticated peer. This will always
 	// return %NULL unless @connection acted as a server
@@ -13853,23 +13853,23 @@ foreign lib {
 	// each application is a client. So this method will always return
 	// %NULL for message bus clients.
 	// return transfer: none, nullable: true
-	@(link_name="g_dbus_connection_get_peer_credentials")
+	@(link_name = "g_dbus_connection_get_peer_credentials")
 	dbus_connection_get_peer_credentials :: proc(connection: ^DBusConnection) -> ^Credentials ---
 	// Gets the underlying stream used for IO.
 	//
 	// While the #GDBusConnection is active, it will interact with this
 	// stream from a worker thread, so it is not safe to interact with
 	// the stream directly.
-	@(link_name="g_dbus_connection_get_stream")
+	@(link_name = "g_dbus_connection_get_stream")
 	dbus_connection_get_stream :: proc(connection: ^DBusConnection) -> ^IOStream ---
 	// Gets the unique name of @connection as assigned by the message
 	// bus. This can also be used to figure out if @connection is a
 	// message bus connection.
 	// return transfer: none, nullable: true
-	@(link_name="g_dbus_connection_get_unique_name")
+	@(link_name = "g_dbus_connection_get_unique_name")
 	dbus_connection_get_unique_name :: proc(connection: ^DBusConnection) -> cstring ---
 	// Gets whether @connection is closed.
-	@(link_name="g_dbus_connection_is_closed")
+	@(link_name = "g_dbus_connection_is_closed")
 	dbus_connection_is_closed :: proc(connection: ^DBusConnection) -> b32 ---
 	// Registers callbacks for exported objects at @object_path with the
 	// D-Bus interface that is described in @interface_info.
@@ -13910,7 +13910,7 @@ foreign lib {
 	//
 	// See this [server][class@Gio.DBusConnection#an-example-d-bus-server]
 	// for an example of how to use this method.
-	@(link_name="g_dbus_connection_register_object")
+	@(link_name = "g_dbus_connection_register_object")
 	dbus_connection_register_object :: proc(connection: ^DBusConnection, object_path: cstring, interface_info: ^DBusInterfaceInfo, vtable: ^DBusInterfaceVTable, user_data: rawptr, user_data_free_func: glib.DestroyNotify, error_: ^^glib.Error) -> c.uint ---
 	// Version of g_dbus_connection_register_object() using closures instead of a
 	// #GDBusInterfaceVTable for easier binding in other languages.
@@ -13919,7 +13919,7 @@ foreign lib {
 	// @method_call_closure are the same as those of
 	// [callback@Gio.DBusInterfaceMethodCallFunc]: ownership of a reference to the
 	// [class@Gio.DBusMethodInvocation] is transferred to the function.
-	@(link_name="g_dbus_connection_register_object_with_closures")
+	@(link_name = "g_dbus_connection_register_object_with_closures")
 	dbus_connection_register_object_with_closures :: proc(connection: ^DBusConnection, object_path: cstring, interface_info: ^DBusInterfaceInfo, method_call_closure: ^gobject.Closure, get_property_closure: ^gobject.Closure, set_property_closure: ^gobject.Closure, error_: ^^glib.Error) -> c.uint ---
 	// Version of [method@Gio.DBusConnection.register_object] using closures instead
 	// of a [type@Gio.DBusInterfaceVTable] for easier binding in other languages.
@@ -13933,7 +13933,7 @@ foreign lib {
 	// [class@Gio.DBusMethodInvocation] before calling any
 	// `g_dbus_method_invocation_return_*()` methods on it. This should be automatic
 	// as a result of the introspection annotations on those methods.
-	@(link_name="g_dbus_connection_register_object_with_closures2")
+	@(link_name = "g_dbus_connection_register_object_with_closures2")
 	dbus_connection_register_object_with_closures2 :: proc(connection: ^DBusConnection, object_path: cstring, interface_info: ^DBusInterfaceInfo, method_call_closure: ^gobject.Closure, get_property_closure: ^gobject.Closure, set_property_closure: ^gobject.Closure, error_: ^^glib.Error) -> c.uint ---
 	// Registers a whole subtree of dynamic objects.
 	//
@@ -13969,7 +13969,7 @@ foreign lib {
 	//
 	// See this [server][class@Gio.DBusConnection#an-example-for-exporting-a-subtree]
 	// for an example of how to use this method.
-	@(link_name="g_dbus_connection_register_subtree")
+	@(link_name = "g_dbus_connection_register_subtree")
 	dbus_connection_register_subtree :: proc(connection: ^DBusConnection, object_path: cstring, vtable: ^DBusSubtreeVTable, flags: DBusSubtreeFlags, user_data: rawptr, user_data_free_func: glib.DestroyNotify, error_: ^^glib.Error) -> c.uint ---
 	// Removes a filter.
 	//
@@ -13979,7 +13979,7 @@ foreign lib {
 	// free data that the filter might be using. Instead, you should pass
 	// a #GDestroyNotify to g_dbus_connection_add_filter(), which will be
 	// called when it is guaranteed that the data is no longer needed.
-	@(link_name="g_dbus_connection_remove_filter")
+	@(link_name = "g_dbus_connection_remove_filter")
 	dbus_connection_remove_filter :: proc(connection: ^DBusConnection, filter_id: c.uint) ---
 	// Asynchronously sends @message to the peer represented by @connection.
 	//
@@ -14003,7 +14003,7 @@ foreign lib {
 	//
 	// Note that @message must be unlocked, unless @flags contain the
 	// %G_DBUS_SEND_MESSAGE_FLAGS_PRESERVE_SERIAL flag.
-	@(link_name="g_dbus_connection_send_message")
+	@(link_name = "g_dbus_connection_send_message")
 	dbus_connection_send_message :: proc(connection: ^DBusConnection, message: ^DBusMessage, flags: DBusSendMessageFlags, out_serial: ^u32, error_: ^^glib.Error) -> b32 ---
 	// Asynchronously sends @message to the peer represented by @connection.
 	//
@@ -14035,7 +14035,7 @@ foreign lib {
 	// and [client][class@Gio.DBusConnection#an-example-for-file-descriptor-passing]
 	// for an example of how to use this low-level API to send and receive
 	// UNIX file descriptors.
-	@(link_name="g_dbus_connection_send_message_with_reply")
+	@(link_name = "g_dbus_connection_send_message_with_reply")
 	dbus_connection_send_message_with_reply :: proc(connection: ^DBusConnection, message: ^DBusMessage, flags: DBusSendMessageFlags, timeout_msec: c.int, out_serial: ^u32, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes an operation started with g_dbus_connection_send_message_with_reply().
 	//
@@ -14049,7 +14049,7 @@ foreign lib {
 	// for an example of how to use this low-level API to send and receive
 	// UNIX file descriptors.
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_connection_send_message_with_reply_finish")
+	@(link_name = "g_dbus_connection_send_message_with_reply_finish")
 	dbus_connection_send_message_with_reply_finish :: proc(connection: ^DBusConnection, res: ^AsyncResult, error_: ^^glib.Error) -> ^DBusMessage ---
 	// Synchronously sends @message to the peer represented by @connection
 	// and blocks the calling thread until a reply is received or the
@@ -14083,7 +14083,7 @@ foreign lib {
 	// Note that @message must be unlocked, unless @flags contain the
 	// %G_DBUS_SEND_MESSAGE_FLAGS_PRESERVE_SERIAL flag.
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_connection_send_message_with_reply_sync")
+	@(link_name = "g_dbus_connection_send_message_with_reply_sync")
 	dbus_connection_send_message_with_reply_sync :: proc(connection: ^DBusConnection, message: ^DBusMessage, flags: DBusSendMessageFlags, timeout_msec: c.int, out_serial: ^u32, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^DBusMessage ---
 	// Sets whether the process should be terminated when @connection is
 	// closed by the remote peer. See #GDBusConnection:exit-on-close for
@@ -14095,7 +14095,7 @@ foreign lib {
 	// If you are setting @exit_on_close to %FALSE for the shared session
 	// bus connection, you should make sure that your application exits
 	// when the user session ends.
-	@(link_name="g_dbus_connection_set_exit_on_close")
+	@(link_name = "g_dbus_connection_set_exit_on_close")
 	dbus_connection_set_exit_on_close :: proc(connection: ^DBusConnection, exit_on_close: b32) ---
 	// Subscribes to signals on @connection and invokes @callback whenever
 	// the signal is received. Note that @callback will be invoked in the
@@ -14146,7 +14146,7 @@ foreign lib {
 	// to never be zero.
 	//
 	// This function can never fail.
-	@(link_name="g_dbus_connection_signal_subscribe")
+	@(link_name = "g_dbus_connection_signal_subscribe")
 	dbus_connection_signal_subscribe :: proc(connection: ^DBusConnection, sender: cstring, interface_name: cstring, member: cstring, object_path: cstring, arg0: cstring, flags: DBusSignalFlags, callback: DBusSignalCallback, user_data: rawptr, user_data_free_func: glib.DestroyNotify) -> c.uint ---
 	// Unsubscribes from signals.
 	//
@@ -14160,13 +14160,13 @@ foreign lib {
 	// Alternatively, any idle source with a priority lower than %G_PRIORITY_DEFAULT
 	// that was scheduled after unsubscription, also indicates that all resources
 	// of this subscription are released.
-	@(link_name="g_dbus_connection_signal_unsubscribe")
+	@(link_name = "g_dbus_connection_signal_unsubscribe")
 	dbus_connection_signal_unsubscribe :: proc(connection: ^DBusConnection, subscription_id: c.uint) ---
 	// If @connection was created with
 	// %G_DBUS_CONNECTION_FLAGS_DELAY_MESSAGE_PROCESSING, this method
 	// starts processing messages. Does nothing on if @connection wasn't
 	// created with this flag or if the method has already been called.
-	@(link_name="g_dbus_connection_start_message_processing")
+	@(link_name = "g_dbus_connection_start_message_processing")
 	dbus_connection_start_message_processing :: proc(connection: ^DBusConnection) ---
 	// Reverses the effect of a previous call to
 	// [method@Gio.DBusConnection.export_action_group].
@@ -14174,7 +14174,7 @@ foreign lib {
 	// It is an error to call this function with an ID that wasn’t returned from
 	// [method@Gio.DBusConnection.export_action_group] or to call it with the same
 	// ID more than once.
-	@(link_name="g_dbus_connection_unexport_action_group")
+	@(link_name = "g_dbus_connection_unexport_action_group")
 	dbus_connection_unexport_action_group :: proc(connection: ^DBusConnection, export_id: c.uint) ---
 	// Reverses the effect of a previous call to
 	// g_dbus_connection_export_menu_model().
@@ -14182,13 +14182,13 @@ foreign lib {
 	// It is an error to call this function with an ID that wasn't returned
 	// from g_dbus_connection_export_menu_model() or to call it with the
 	// same ID more than once.
-	@(link_name="g_dbus_connection_unexport_menu_model")
+	@(link_name = "g_dbus_connection_unexport_menu_model")
 	dbus_connection_unexport_menu_model :: proc(connection: ^DBusConnection, export_id: c.uint) ---
 	// Unregisters an object.
-	@(link_name="g_dbus_connection_unregister_object")
+	@(link_name = "g_dbus_connection_unregister_object")
 	dbus_connection_unregister_object :: proc(connection: ^DBusConnection, registration_id: c.uint) -> b32 ---
 	// Unregisters a subtree.
-	@(link_name="g_dbus_connection_unregister_subtree")
+	@(link_name = "g_dbus_connection_unregister_subtree")
 	dbus_connection_unregister_subtree :: proc(connection: ^DBusConnection, registration_id: c.uint) -> b32 ---
 	// Asynchronously sets up a D-Bus connection for exchanging D-Bus messages
 	// with the end represented by @stream.
@@ -14210,7 +14210,7 @@ foreign lib {
 	// This is an asynchronous failable constructor. See
 	// g_dbus_connection_new_sync() for the synchronous
 	// version.
-	@(link_name="g_dbus_connection_new")
+	@(link_name = "g_dbus_connection_new")
 	dbus_connection_new :: proc(stream: ^IOStream, guid: cstring, flags: DBusConnectionFlags, observer: ^DBusAuthObserver, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Asynchronously connects and sets up a D-Bus client connection for
 	// exchanging D-Bus messages with an endpoint specified by @address
@@ -14234,9 +14234,9 @@ foreign lib {
 	// This is an asynchronous failable constructor. See
 	// g_dbus_connection_new_for_address_sync() for the synchronous
 	// version.
-	@(link_name="g_dbus_connection_new_for_address")
+	@(link_name = "g_dbus_connection_new_for_address")
 	dbus_connection_new_for_address :: proc(address: cstring, flags: DBusConnectionFlags, observer: ^DBusAuthObserver, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
-	@(link_name="g_dbus_interface_skeleton_get_type")
+	@(link_name = "g_dbus_interface_skeleton_get_type")
 	dbus_interface_skeleton_get_type :: proc() -> c.size_t ---
 	// Exports @interface_ at @object_path on @connection.
 	//
@@ -14245,7 +14245,7 @@ foreign lib {
 	// the same for all connections.
 	//
 	// Use g_dbus_interface_skeleton_unexport() to unexport the object.
-	@(link_name="g_dbus_interface_skeleton_export")
+	@(link_name = "g_dbus_interface_skeleton_export")
 	dbus_interface_skeleton_export :: proc(interface_: ^DBusInterfaceSkeleton, connection: ^DBusConnection, object_path: cstring, error_: ^^glib.Error) -> b32 ---
 	// If @interface_ has outstanding changes, request for these changes to be
 	// emitted immediately.
@@ -14255,56 +14255,56 @@ foreign lib {
 	// `org.freedesktop.DBus.Properties.PropertiesChanged`
 	// signal later (e.g. in an idle handler). This technique is useful
 	// for collapsing multiple property changes into one.
-	@(link_name="g_dbus_interface_skeleton_flush")
+	@(link_name = "g_dbus_interface_skeleton_flush")
 	dbus_interface_skeleton_flush :: proc(interface_: ^DBusInterfaceSkeleton) ---
 	// Gets the first connection that @interface_ is exported on, if any.
 	// return transfer: none, nullable: true
-	@(link_name="g_dbus_interface_skeleton_get_connection")
+	@(link_name = "g_dbus_interface_skeleton_get_connection")
 	dbus_interface_skeleton_get_connection :: proc(interface_: ^DBusInterfaceSkeleton) -> ^DBusConnection ---
 	// Gets a list of the connections that @interface_ is exported on.
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_interface_skeleton_get_connections")
+	@(link_name = "g_dbus_interface_skeleton_get_connections")
 	dbus_interface_skeleton_get_connections :: proc(interface_: ^DBusInterfaceSkeleton) -> ^glib.List ---
 	// Gets the #GDBusInterfaceSkeletonFlags that describes what the behavior
 	// of @interface_
-	@(link_name="g_dbus_interface_skeleton_get_flags")
+	@(link_name = "g_dbus_interface_skeleton_get_flags")
 	dbus_interface_skeleton_get_flags :: proc(interface_: ^DBusInterfaceSkeleton) -> DBusInterfaceSkeletonFlags ---
 	// Gets D-Bus introspection information for the D-Bus interface
 	// implemented by @interface_.
-	@(link_name="g_dbus_interface_skeleton_get_info")
+	@(link_name = "g_dbus_interface_skeleton_get_info")
 	dbus_interface_skeleton_get_info :: proc(interface_: ^DBusInterfaceSkeleton) -> ^DBusInterfaceInfo ---
 	// Gets the object path that @interface_ is exported on, if any.
 	// return transfer: none, nullable: true
-	@(link_name="g_dbus_interface_skeleton_get_object_path")
+	@(link_name = "g_dbus_interface_skeleton_get_object_path")
 	dbus_interface_skeleton_get_object_path :: proc(interface_: ^DBusInterfaceSkeleton) -> cstring ---
 	// Gets all D-Bus properties for @interface_.
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_interface_skeleton_get_properties")
+	@(link_name = "g_dbus_interface_skeleton_get_properties")
 	dbus_interface_skeleton_get_properties :: proc(interface_: ^DBusInterfaceSkeleton) -> ^glib.Variant ---
 	// Gets the interface vtable for the D-Bus interface implemented by
 	// @interface_. The returned function pointers should expect @interface_
 	// itself to be passed as @user_data.
-	@(link_name="g_dbus_interface_skeleton_get_vtable")
+	@(link_name = "g_dbus_interface_skeleton_get_vtable")
 	dbus_interface_skeleton_get_vtable :: proc(interface_: ^DBusInterfaceSkeleton) -> ^DBusInterfaceVTable ---
 	// Checks if @interface_ is exported on @connection.
-	@(link_name="g_dbus_interface_skeleton_has_connection")
+	@(link_name = "g_dbus_interface_skeleton_has_connection")
 	dbus_interface_skeleton_has_connection :: proc(interface_: ^DBusInterfaceSkeleton, connection: ^DBusConnection) -> b32 ---
 	// Sets flags describing what the behavior of @skeleton should be.
-	@(link_name="g_dbus_interface_skeleton_set_flags")
+	@(link_name = "g_dbus_interface_skeleton_set_flags")
 	dbus_interface_skeleton_set_flags :: proc(interface_: ^DBusInterfaceSkeleton, flags: DBusInterfaceSkeletonFlags) ---
 	// Stops exporting @interface_ on all connections it is exported on.
 	//
 	// To unexport @interface_ from only a single connection, use
 	// g_dbus_interface_skeleton_unexport_from_connection()
-	@(link_name="g_dbus_interface_skeleton_unexport")
+	@(link_name = "g_dbus_interface_skeleton_unexport")
 	dbus_interface_skeleton_unexport :: proc(interface_: ^DBusInterfaceSkeleton) ---
 	// Stops exporting @interface_ on @connection.
 	//
 	// To stop exporting on all connections the interface is exported on,
 	// use g_dbus_interface_skeleton_unexport().
-	@(link_name="g_dbus_interface_skeleton_unexport_from_connection")
+	@(link_name = "g_dbus_interface_skeleton_unexport_from_connection")
 	dbus_interface_skeleton_unexport_from_connection :: proc(interface_: ^DBusInterfaceSkeleton, connection: ^DBusConnection) ---
-	@(link_name="g_dbus_menu_model_get_type")
+	@(link_name = "g_dbus_menu_model_get_type")
 	dbus_menu_model_get_type :: proc() -> c.size_t ---
 	// Obtains a #GDBusMenuModel for the menu model which is exported
 	// at the given @bus_name and @object_path.
@@ -14315,13 +14315,13 @@ foreign lib {
 	// (and linked models) must also originate from this same context, with
 	// the thread default main context unchanged.
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_menu_model_get")
+	@(link_name = "g_dbus_menu_model_get")
 	dbus_menu_model_get :: proc(connection: ^DBusConnection, bus_name: cstring, object_path: cstring) -> ^DBusMenuModel ---
-	@(link_name="g_dbus_message_get_type")
+	@(link_name = "g_dbus_message_get_type")
 	dbus_message_get_type :: proc() -> c.size_t ---
 	// Creates a new empty #GDBusMessage.
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_message_new")
+	@(link_name = "g_dbus_message_new")
 	dbus_message_new :: proc() -> ^DBusMessage ---
 	// Creates a new #GDBusMessage from the data stored at @blob. The byte
 	// order that the message was in can be retrieved using
@@ -14330,15 +14330,15 @@ foreign lib {
 	// If the @blob cannot be parsed, contains invalid fields, or contains invalid
 	// headers, %G_IO_ERROR_INVALID_ARGUMENT will be returned.
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_message_new_from_blob")
+	@(link_name = "g_dbus_message_new_from_blob")
 	dbus_message_new_from_blob :: proc(blob: [^]u8, blob_len: c.size_t, capabilities: DBusCapabilityFlags, error_: ^^glib.Error) -> ^DBusMessage ---
 	// Creates a new #GDBusMessage for a method call.
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_message_new_method_call")
+	@(link_name = "g_dbus_message_new_method_call")
 	dbus_message_new_method_call :: proc(name: cstring, path: cstring, interface_: cstring, method: cstring) -> ^DBusMessage ---
 	// Creates a new #GDBusMessage for a signal emission.
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_message_new_signal")
+	@(link_name = "g_dbus_message_new_signal")
 	dbus_message_new_signal :: proc(path: cstring, interface_: cstring, signal: cstring) -> ^DBusMessage ---
 	// Copies @message. The copy is a deep copy and the returned
 	// #GDBusMessage is completely identical except that it is guaranteed
@@ -14347,86 +14347,86 @@ foreign lib {
 	// This operation can fail if e.g. @message contains file descriptors
 	// and the per-process or system-wide open files limit is reached.
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_message_copy")
+	@(link_name = "g_dbus_message_copy")
 	dbus_message_copy :: proc(message: ^DBusMessage, error_: ^^glib.Error) -> ^DBusMessage ---
 	// Convenience to get the first item in the body of @message.
 	//
 	// See [method@Gio.DBusMessage.get_arg0_path] for returning object-path-typed
 	// arg0 values.
 	// return transfer: none, nullable: true
-	@(link_name="g_dbus_message_get_arg0")
+	@(link_name = "g_dbus_message_get_arg0")
 	dbus_message_get_arg0 :: proc(message: ^DBusMessage) -> cstring ---
 	// Convenience to get the first item in the body of @message.
 	//
 	// See [method@Gio.DBusMessage.get_arg0] for returning string-typed arg0 values.
 	// return transfer: none, nullable: true
-	@(link_name="g_dbus_message_get_arg0_path")
+	@(link_name = "g_dbus_message_get_arg0_path")
 	dbus_message_get_arg0_path :: proc(message: ^DBusMessage) -> cstring ---
 	// Gets the body of a message.
 	// return transfer: none, nullable: true
-	@(link_name="g_dbus_message_get_body")
+	@(link_name = "g_dbus_message_get_body")
 	dbus_message_get_body :: proc(message: ^DBusMessage) -> ^glib.Variant ---
 	// Gets the byte order of @message.
-	@(link_name="g_dbus_message_get_byte_order")
+	@(link_name = "g_dbus_message_get_byte_order")
 	dbus_message_get_byte_order :: proc(message: ^DBusMessage) -> DBusMessageByteOrder ---
 	// Convenience getter for the %G_DBUS_MESSAGE_HEADER_FIELD_DESTINATION header field.
 	// return transfer: none, nullable: true
-	@(link_name="g_dbus_message_get_destination")
+	@(link_name = "g_dbus_message_get_destination")
 	dbus_message_get_destination :: proc(message: ^DBusMessage) -> cstring ---
 	// Convenience getter for the %G_DBUS_MESSAGE_HEADER_FIELD_ERROR_NAME header field.
 	// return transfer: none, nullable: true
-	@(link_name="g_dbus_message_get_error_name")
+	@(link_name = "g_dbus_message_get_error_name")
 	dbus_message_get_error_name :: proc(message: ^DBusMessage) -> cstring ---
 	// Gets the flags for @message.
-	@(link_name="g_dbus_message_get_flags")
+	@(link_name = "g_dbus_message_get_flags")
 	dbus_message_get_flags :: proc(message: ^DBusMessage) -> DBusMessageFlags ---
 	// Gets a header field on @message.
 	//
 	// The caller is responsible for checking the type of the returned #GVariant
 	// matches what is expected.
 	// return transfer: none, nullable: true
-	@(link_name="g_dbus_message_get_header")
+	@(link_name = "g_dbus_message_get_header")
 	dbus_message_get_header :: proc(message: ^DBusMessage, header_field: DBusMessageHeaderField) -> ^glib.Variant ---
 	// Gets an array of all header fields on @message that are set.
-	@(link_name="g_dbus_message_get_header_fields")
+	@(link_name = "g_dbus_message_get_header_fields")
 	dbus_message_get_header_fields :: proc(message: ^DBusMessage) -> [^]u8 ---
 	// Convenience getter for the %G_DBUS_MESSAGE_HEADER_FIELD_INTERFACE header field.
 	// return transfer: none, nullable: true
-	@(link_name="g_dbus_message_get_interface")
+	@(link_name = "g_dbus_message_get_interface")
 	dbus_message_get_interface :: proc(message: ^DBusMessage) -> cstring ---
 	// Checks whether @message is locked. To monitor changes to this
 	// value, connect to the #GObject::notify signal to listen for changes
 	// on the #GDBusMessage:locked property.
-	@(link_name="g_dbus_message_get_locked")
+	@(link_name = "g_dbus_message_get_locked")
 	dbus_message_get_locked :: proc(message: ^DBusMessage) -> b32 ---
 	// Convenience getter for the %G_DBUS_MESSAGE_HEADER_FIELD_MEMBER header field.
 	// return transfer: none, nullable: true
-	@(link_name="g_dbus_message_get_member")
+	@(link_name = "g_dbus_message_get_member")
 	dbus_message_get_member :: proc(message: ^DBusMessage) -> cstring ---
 	// Gets the type of @message.
-	@(link_name="g_dbus_message_get_message_type")
+	@(link_name = "g_dbus_message_get_message_type")
 	dbus_message_get_message_type :: proc(message: ^DBusMessage) -> DBusMessageType ---
 	// Convenience getter for the %G_DBUS_MESSAGE_HEADER_FIELD_NUM_UNIX_FDS header field.
-	@(link_name="g_dbus_message_get_num_unix_fds")
+	@(link_name = "g_dbus_message_get_num_unix_fds")
 	dbus_message_get_num_unix_fds :: proc(message: ^DBusMessage) -> u32 ---
 	// Convenience getter for the %G_DBUS_MESSAGE_HEADER_FIELD_PATH header field.
 	// return transfer: none, nullable: true
-	@(link_name="g_dbus_message_get_path")
+	@(link_name = "g_dbus_message_get_path")
 	dbus_message_get_path :: proc(message: ^DBusMessage) -> cstring ---
 	// Convenience getter for the %G_DBUS_MESSAGE_HEADER_FIELD_REPLY_SERIAL header field.
-	@(link_name="g_dbus_message_get_reply_serial")
+	@(link_name = "g_dbus_message_get_reply_serial")
 	dbus_message_get_reply_serial :: proc(message: ^DBusMessage) -> u32 ---
 	// Convenience getter for the %G_DBUS_MESSAGE_HEADER_FIELD_SENDER header field.
 	// return transfer: none, nullable: true
-	@(link_name="g_dbus_message_get_sender")
+	@(link_name = "g_dbus_message_get_sender")
 	dbus_message_get_sender :: proc(message: ^DBusMessage) -> cstring ---
 	// Gets the serial for @message.
-	@(link_name="g_dbus_message_get_serial")
+	@(link_name = "g_dbus_message_get_serial")
 	dbus_message_get_serial :: proc(message: ^DBusMessage) -> u32 ---
 	// Convenience getter for the %G_DBUS_MESSAGE_HEADER_FIELD_SIGNATURE header field.
 	//
 	// This will always be non-%NULL, but may be an empty string.
-	@(link_name="g_dbus_message_get_signature")
+	@(link_name = "g_dbus_message_get_signature")
 	dbus_message_get_signature :: proc(message: ^DBusMessage) -> cstring ---
 	// Gets the UNIX file descriptors associated with @message, if any.
 	//
@@ -14438,18 +14438,18 @@ foreign lib {
 	// to the file descriptor that can be accessed by
 	// `g_unix_fd_list_get (list, 5, ...)`.
 	// return transfer: none, nullable: true
-	@(link_name="g_dbus_message_get_unix_fd_list")
+	@(link_name = "g_dbus_message_get_unix_fd_list")
 	dbus_message_get_unix_fd_list :: proc(message: ^DBusMessage) -> ^UnixFDList ---
 	// If @message is locked, does nothing. Otherwise locks the message.
-	@(link_name="g_dbus_message_lock")
+	@(link_name = "g_dbus_message_lock")
 	dbus_message_lock :: proc(message: ^DBusMessage) ---
 	// Creates a new #GDBusMessage that is an error reply to @method_call_message.
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_message_new_method_error_literal")
+	@(link_name = "g_dbus_message_new_method_error_literal")
 	dbus_message_new_method_error_literal :: proc(method_call_message: ^DBusMessage, error_name: cstring, error_message: cstring) -> ^DBusMessage ---
 	// Creates a new #GDBusMessage that is a reply to @method_call_message.
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_message_new_method_reply")
+	@(link_name = "g_dbus_message_new_method_reply")
 	dbus_message_new_method_reply :: proc(method_call_message: ^DBusMessage) -> ^DBusMessage ---
 	// Produces a human-readable multi-line description of @message.
 	//
@@ -14484,61 +14484,61 @@ foreign lib {
 	//   fd 12: dev=0:10,mode=020620,ino=5,uid=500,gid=5,rdev=136:2,size=0,atime=1273085037,mtime=1273085851,ctime=1272982635
 	// ```
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_message_print")
+	@(link_name = "g_dbus_message_print")
 	dbus_message_print :: proc(message: ^DBusMessage, indent: c.uint) -> cstring ---
 	// Sets the body @message. As a side-effect the
 	// %G_DBUS_MESSAGE_HEADER_FIELD_SIGNATURE header field is set to the
 	// type string of @body (or cleared if @body is %NULL).
 	//
 	// If @body is floating, @message assumes ownership of @body.
-	@(link_name="g_dbus_message_set_body")
+	@(link_name = "g_dbus_message_set_body")
 	dbus_message_set_body :: proc(message: ^DBusMessage, body: ^glib.Variant) ---
 	// Sets the byte order of @message.
-	@(link_name="g_dbus_message_set_byte_order")
+	@(link_name = "g_dbus_message_set_byte_order")
 	dbus_message_set_byte_order :: proc(message: ^DBusMessage, byte_order: DBusMessageByteOrder) ---
 	// Convenience setter for the %G_DBUS_MESSAGE_HEADER_FIELD_DESTINATION header field.
-	@(link_name="g_dbus_message_set_destination")
+	@(link_name = "g_dbus_message_set_destination")
 	dbus_message_set_destination :: proc(message: ^DBusMessage, value: cstring) ---
 	// Convenience setter for the %G_DBUS_MESSAGE_HEADER_FIELD_ERROR_NAME header field.
-	@(link_name="g_dbus_message_set_error_name")
+	@(link_name = "g_dbus_message_set_error_name")
 	dbus_message_set_error_name :: proc(message: ^DBusMessage, value: cstring) ---
 	// Sets the flags to set on @message.
-	@(link_name="g_dbus_message_set_flags")
+	@(link_name = "g_dbus_message_set_flags")
 	dbus_message_set_flags :: proc(message: ^DBusMessage, flags: DBusMessageFlags) ---
 	// Sets a header field on @message.
 	//
 	// If @value is floating, @message assumes ownership of @value.
-	@(link_name="g_dbus_message_set_header")
+	@(link_name = "g_dbus_message_set_header")
 	dbus_message_set_header :: proc(message: ^DBusMessage, header_field: DBusMessageHeaderField, value: ^glib.Variant) ---
 	// Convenience setter for the %G_DBUS_MESSAGE_HEADER_FIELD_INTERFACE header field.
-	@(link_name="g_dbus_message_set_interface")
+	@(link_name = "g_dbus_message_set_interface")
 	dbus_message_set_interface :: proc(message: ^DBusMessage, value: cstring) ---
 	// Convenience setter for the %G_DBUS_MESSAGE_HEADER_FIELD_MEMBER header field.
-	@(link_name="g_dbus_message_set_member")
+	@(link_name = "g_dbus_message_set_member")
 	dbus_message_set_member :: proc(message: ^DBusMessage, value: cstring) ---
 	// Sets @message to be of @type.
-	@(link_name="g_dbus_message_set_message_type")
+	@(link_name = "g_dbus_message_set_message_type")
 	dbus_message_set_message_type :: proc(message: ^DBusMessage, type_: DBusMessageType) ---
 	// Convenience setter for the %G_DBUS_MESSAGE_HEADER_FIELD_NUM_UNIX_FDS header field.
-	@(link_name="g_dbus_message_set_num_unix_fds")
+	@(link_name = "g_dbus_message_set_num_unix_fds")
 	dbus_message_set_num_unix_fds :: proc(message: ^DBusMessage, value: u32) ---
 	// Convenience setter for the %G_DBUS_MESSAGE_HEADER_FIELD_PATH header field.
-	@(link_name="g_dbus_message_set_path")
+	@(link_name = "g_dbus_message_set_path")
 	dbus_message_set_path :: proc(message: ^DBusMessage, value: cstring) ---
 	// Convenience setter for the %G_DBUS_MESSAGE_HEADER_FIELD_REPLY_SERIAL header field.
-	@(link_name="g_dbus_message_set_reply_serial")
+	@(link_name = "g_dbus_message_set_reply_serial")
 	dbus_message_set_reply_serial :: proc(message: ^DBusMessage, value: u32) ---
 	// Convenience setter for the %G_DBUS_MESSAGE_HEADER_FIELD_SENDER header field.
-	@(link_name="g_dbus_message_set_sender")
+	@(link_name = "g_dbus_message_set_sender")
 	dbus_message_set_sender :: proc(message: ^DBusMessage, value: cstring) ---
 	// Sets the serial for @message.
 	//
 	// The [D-Bus specification](https://dbus.freedesktop.org/doc/dbus-specification.html#message-protocol-messages)
 	// does not allow the @serial to be zero.
-	@(link_name="g_dbus_message_set_serial")
+	@(link_name = "g_dbus_message_set_serial")
 	dbus_message_set_serial :: proc(message: ^DBusMessage, serial: u32) ---
 	// Convenience setter for the %G_DBUS_MESSAGE_HEADER_FIELD_SIGNATURE header field.
-	@(link_name="g_dbus_message_set_signature")
+	@(link_name = "g_dbus_message_set_signature")
 	dbus_message_set_signature :: proc(message: ^DBusMessage, value: cstring) ---
 	// Sets the UNIX file descriptors associated with @message. As a
 	// side-effect the %G_DBUS_MESSAGE_HEADER_FIELD_NUM_UNIX_FDS header
@@ -14551,12 +14551,12 @@ foreign lib {
 	// please note that non-GDBus implementations of D-Bus can usually only
 	// access file descriptors if they are referenced by a value of type
 	// %G_VARIANT_TYPE_HANDLE in the body of the message.
-	@(link_name="g_dbus_message_set_unix_fd_list")
+	@(link_name = "g_dbus_message_set_unix_fd_list")
 	dbus_message_set_unix_fd_list :: proc(message: ^DBusMessage, fd_list: ^UnixFDList) ---
 	// Serializes @message to a blob. The byte order returned by
 	// g_dbus_message_get_byte_order() will be used.
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_message_to_blob")
+	@(link_name = "g_dbus_message_to_blob")
 	dbus_message_to_blob :: proc(message: ^DBusMessage, out_size: ^c.size_t, capabilities: DBusCapabilityFlags, error_: ^^glib.Error) -> [^]u8 ---
 	// If @message is not of type %G_DBUS_MESSAGE_TYPE_ERROR does
 	// nothing and returns %FALSE.
@@ -14565,16 +14565,16 @@ foreign lib {
 	// using g_dbus_error_set_dbus_error() using the information in the
 	// %G_DBUS_MESSAGE_HEADER_FIELD_ERROR_NAME header field of @message as
 	// well as the first string item in @message's body.
-	@(link_name="g_dbus_message_to_gerror")
+	@(link_name = "g_dbus_message_to_gerror")
 	dbus_message_to_gerror :: proc(message: ^DBusMessage, error_: ^^glib.Error) -> b32 ---
 	// Utility function to calculate how many bytes are needed to
 	// completely deserialize the D-Bus message stored at @blob.
-	@(link_name="g_dbus_message_bytes_needed")
+	@(link_name = "g_dbus_message_bytes_needed")
 	dbus_message_bytes_needed :: proc(blob: [^]u8, blob_len: c.size_t, error_: ^^glib.Error) -> c.ssize_t ---
-	@(link_name="g_dbus_method_invocation_get_type")
+	@(link_name = "g_dbus_method_invocation_get_type")
 	dbus_method_invocation_get_type :: proc() -> c.size_t ---
 	// Gets the #GDBusConnection the method was invoked on.
-	@(link_name="g_dbus_method_invocation_get_connection")
+	@(link_name = "g_dbus_method_invocation_get_connection")
 	dbus_method_invocation_get_connection :: proc(invocation: ^DBusMethodInvocation) -> ^DBusConnection ---
 	// Gets the name of the D-Bus interface the method was invoked on.
 	//
@@ -14588,7 +14588,7 @@ foreign lib {
 	// "org.freedesktop.DBus.Properties" will be returned.  See
 	// #GDBusInterfaceVTable for more information.
 	// return transfer: none, nullable: true
-	@(link_name="g_dbus_method_invocation_get_interface_name")
+	@(link_name = "g_dbus_method_invocation_get_interface_name")
 	dbus_method_invocation_get_interface_name :: proc(invocation: ^DBusMethodInvocation) -> cstring ---
 	// Gets the #GDBusMessage for the method invocation. This is useful if
 	// you need to use low-level protocol features, such as UNIX file
@@ -14599,7 +14599,7 @@ foreign lib {
 	// and [client][class@Gio.DBusConnection#an-example-for-file-descriptor-passing]
 	// for an example of how to use this low-level API to send and receive
 	// UNIX file descriptors.
-	@(link_name="g_dbus_method_invocation_get_message")
+	@(link_name = "g_dbus_method_invocation_get_message")
 	dbus_method_invocation_get_message :: proc(invocation: ^DBusMethodInvocation) -> ^DBusMessage ---
 	// Gets information about the method call, if any.
 	//
@@ -14608,17 +14608,17 @@ foreign lib {
 	// returned.  See g_dbus_method_invocation_get_property_info() and
 	// #GDBusInterfaceVTable for more information.
 	// return transfer: none, nullable: true
-	@(link_name="g_dbus_method_invocation_get_method_info")
+	@(link_name = "g_dbus_method_invocation_get_method_info")
 	dbus_method_invocation_get_method_info :: proc(invocation: ^DBusMethodInvocation) -> ^DBusMethodInfo ---
 	// Gets the name of the method that was invoked.
-	@(link_name="g_dbus_method_invocation_get_method_name")
+	@(link_name = "g_dbus_method_invocation_get_method_name")
 	dbus_method_invocation_get_method_name :: proc(invocation: ^DBusMethodInvocation) -> cstring ---
 	// Gets the object path the method was invoked on.
-	@(link_name="g_dbus_method_invocation_get_object_path")
+	@(link_name = "g_dbus_method_invocation_get_object_path")
 	dbus_method_invocation_get_object_path :: proc(invocation: ^DBusMethodInvocation) -> cstring ---
 	// Gets the parameters of the method invocation. If there are no input
 	// parameters then this will return a GVariant with 0 children rather than NULL.
-	@(link_name="g_dbus_method_invocation_get_parameters")
+	@(link_name = "g_dbus_method_invocation_get_parameters")
 	dbus_method_invocation_get_parameters :: proc(invocation: ^DBusMethodInvocation) -> ^glib.Variant ---
 	// Gets information about the property that this method call is for, if
 	// any.
@@ -14632,28 +14632,28 @@ foreign lib {
 	//
 	// If the call was GetAll, %NULL will be returned.
 	// return transfer: none, nullable: true
-	@(link_name="g_dbus_method_invocation_get_property_info")
+	@(link_name = "g_dbus_method_invocation_get_property_info")
 	dbus_method_invocation_get_property_info :: proc(invocation: ^DBusMethodInvocation) -> ^DBusPropertyInfo ---
 	// Gets the bus name that invoked the method.
 	//
 	// This can return %NULL if not specified by the caller, e.g. on peer-to-peer
 	// connections.
 	// return transfer: none, nullable: true
-	@(link_name="g_dbus_method_invocation_get_sender")
+	@(link_name = "g_dbus_method_invocation_get_sender")
 	dbus_method_invocation_get_sender :: proc(invocation: ^DBusMethodInvocation) -> cstring ---
 	// Finishes handling a D-Bus method call by returning an error.
 	//
 	// This method will take ownership of @invocation. See
 	// #GDBusInterfaceVTable for more information about the ownership of
 	// @invocation.
-	@(link_name="g_dbus_method_invocation_return_dbus_error")
+	@(link_name = "g_dbus_method_invocation_return_dbus_error")
 	dbus_method_invocation_return_dbus_error :: proc(invocation: ^DBusMethodInvocation, error_name: cstring, error_message: cstring) ---
 	// Like g_dbus_method_invocation_return_error() but without printf()-style formatting.
 	//
 	// This method will take ownership of @invocation. See
 	// #GDBusInterfaceVTable for more information about the ownership of
 	// @invocation.
-	@(link_name="g_dbus_method_invocation_return_error_literal")
+	@(link_name = "g_dbus_method_invocation_return_error_literal")
 	dbus_method_invocation_return_error_literal :: proc(invocation: ^DBusMethodInvocation, domain: glib.Quark, code: c.int, message: cstring) ---
 	// Like g_dbus_method_invocation_return_error() but takes a #GError
 	// instead of the error domain, error code and message.
@@ -14661,7 +14661,7 @@ foreign lib {
 	// This method will take ownership of @invocation. See
 	// #GDBusInterfaceVTable for more information about the ownership of
 	// @invocation.
-	@(link_name="g_dbus_method_invocation_return_gerror")
+	@(link_name = "g_dbus_method_invocation_return_gerror")
 	dbus_method_invocation_return_gerror :: proc(invocation: ^DBusMethodInvocation, error_: ^glib.Error) ---
 	// Finishes handling a D-Bus method call by returning @parameters.
 	// If the @parameters GVariant is floating, it is consumed.
@@ -14695,7 +14695,7 @@ foreign lib {
 	// then this call will sink @parameters and free @invocation, but
 	// otherwise do nothing (as per the recommendations of the D-Bus
 	// specification).
-	@(link_name="g_dbus_method_invocation_return_value")
+	@(link_name = "g_dbus_method_invocation_return_value")
 	dbus_method_invocation_return_value :: proc(invocation: ^DBusMethodInvocation, parameters: ^glib.Variant) ---
 	// Like g_dbus_method_invocation_return_value() but also takes a #GUnixFDList.
 	//
@@ -14704,17 +14704,17 @@ foreign lib {
 	// This method will take ownership of @invocation. See
 	// #GDBusInterfaceVTable for more information about the ownership of
 	// @invocation.
-	@(link_name="g_dbus_method_invocation_return_value_with_unix_fd_list")
+	@(link_name = "g_dbus_method_invocation_return_value_with_unix_fd_list")
 	dbus_method_invocation_return_value_with_unix_fd_list :: proc(invocation: ^DBusMethodInvocation, parameters: ^glib.Variant, fd_list: ^UnixFDList) ---
-	@(link_name="g_dbus_object_manager_client_get_type")
+	@(link_name = "g_dbus_object_manager_client_get_type")
 	dbus_object_manager_client_get_type :: proc() -> c.size_t ---
 	// Finishes an operation started with g_dbus_object_manager_client_new().
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_object_manager_client_new_finish")
+	@(link_name = "g_dbus_object_manager_client_new_finish")
 	dbus_object_manager_client_new_finish :: proc(res: ^AsyncResult, error_: ^^glib.Error) -> ^DBusObjectManagerClient ---
 	// Finishes an operation started with g_dbus_object_manager_client_new_for_bus().
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_object_manager_client_new_for_bus_finish")
+	@(link_name = "g_dbus_object_manager_client_new_for_bus_finish")
 	dbus_object_manager_client_new_for_bus_finish :: proc(res: ^AsyncResult, error_: ^^glib.Error) -> ^DBusObjectManagerClient ---
 	// Like g_dbus_object_manager_client_new_sync() but takes a #GBusType instead
 	// of a #GDBusConnection.
@@ -14723,7 +14723,7 @@ foreign lib {
 	// blocked until a reply is received. See g_dbus_object_manager_client_new_for_bus()
 	// for the asynchronous version.
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_object_manager_client_new_for_bus_sync")
+	@(link_name = "g_dbus_object_manager_client_new_for_bus_sync")
 	dbus_object_manager_client_new_for_bus_sync :: proc(bus_type: BusType, flags: DBusObjectManagerClientFlags, name: cstring, object_path: cstring, get_proxy_type_func: DBusProxyTypeFunc, get_proxy_type_user_data: rawptr, get_proxy_type_destroy_notify: glib.DestroyNotify, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^DBusObjectManagerClient ---
 	// Creates a new #GDBusObjectManagerClient object.
 	//
@@ -14731,24 +14731,24 @@ foreign lib {
 	// blocked until a reply is received. See g_dbus_object_manager_client_new()
 	// for the asynchronous version.
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_object_manager_client_new_sync")
+	@(link_name = "g_dbus_object_manager_client_new_sync")
 	dbus_object_manager_client_new_sync :: proc(connection: ^DBusConnection, flags: DBusObjectManagerClientFlags, name: cstring, object_path: cstring, get_proxy_type_func: DBusProxyTypeFunc, get_proxy_type_user_data: rawptr, get_proxy_type_destroy_notify: glib.DestroyNotify, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^DBusObjectManagerClient ---
 	// Gets the #GDBusConnection used by @manager.
-	@(link_name="g_dbus_object_manager_client_get_connection")
+	@(link_name = "g_dbus_object_manager_client_get_connection")
 	dbus_object_manager_client_get_connection :: proc(manager: ^DBusObjectManagerClient) -> ^DBusConnection ---
 	// Gets the flags that @manager was constructed with.
-	@(link_name="g_dbus_object_manager_client_get_flags")
+	@(link_name = "g_dbus_object_manager_client_get_flags")
 	dbus_object_manager_client_get_flags :: proc(manager: ^DBusObjectManagerClient) -> DBusObjectManagerClientFlags ---
 	// Gets the name that @manager is for, or %NULL if not a message bus
 	// connection.
-	@(link_name="g_dbus_object_manager_client_get_name")
+	@(link_name = "g_dbus_object_manager_client_get_name")
 	dbus_object_manager_client_get_name :: proc(manager: ^DBusObjectManagerClient) -> cstring ---
 	// The unique name that owns the name that @manager is for or %NULL if
 	// no-one currently owns that name. You can connect to the
 	// #GObject::notify signal to track changes to the
 	// #GDBusObjectManagerClient:name-owner property.
 	// return transfer: full, nullable: true
-	@(link_name="g_dbus_object_manager_client_get_name_owner")
+	@(link_name = "g_dbus_object_manager_client_get_name_owner")
 	dbus_object_manager_client_get_name_owner :: proc(manager: ^DBusObjectManagerClient) -> cstring ---
 	// Asynchronously creates a new #GDBusObjectManagerClient object.
 	//
@@ -14758,7 +14758,7 @@ foreign lib {
 	// of the thread you are calling this method from. You can then call
 	// g_dbus_object_manager_client_new_finish() to get the result. See
 	// g_dbus_object_manager_client_new_sync() for the synchronous version.
-	@(link_name="g_dbus_object_manager_client_new")
+	@(link_name = "g_dbus_object_manager_client_new")
 	dbus_object_manager_client_new :: proc(connection: ^DBusConnection, flags: DBusObjectManagerClientFlags, name: cstring, object_path: cstring, get_proxy_type_func: DBusProxyTypeFunc, get_proxy_type_user_data: rawptr, get_proxy_type_destroy_notify: glib.DestroyNotify, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Like g_dbus_object_manager_client_new() but takes a #GBusType instead of a
 	// #GDBusConnection.
@@ -14769,9 +14769,9 @@ foreign lib {
 	// of the thread you are calling this method from. You can
 	// then call g_dbus_object_manager_client_new_for_bus_finish() to get the result. See
 	// g_dbus_object_manager_client_new_for_bus_sync() for the synchronous version.
-	@(link_name="g_dbus_object_manager_client_new_for_bus")
+	@(link_name = "g_dbus_object_manager_client_new_for_bus")
 	dbus_object_manager_client_new_for_bus :: proc(bus_type: BusType, flags: DBusObjectManagerClientFlags, name: cstring, object_path: cstring, get_proxy_type_func: DBusProxyTypeFunc, get_proxy_type_user_data: rawptr, get_proxy_type_destroy_notify: glib.DestroyNotify, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
-	@(link_name="g_dbus_object_manager_server_get_type")
+	@(link_name = "g_dbus_object_manager_server_get_type")
 	dbus_object_manager_server_get_type :: proc() -> c.size_t ---
 	// Creates a new #GDBusObjectManagerServer object.
 	//
@@ -14781,7 +14781,7 @@ foreign lib {
 	// [InterfacesAdded](http://dbus.freedesktop.org/doc/dbus-specification.html#standard-interfaces-objectmanager)
 	// signals being emitted.
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_object_manager_server_new")
+	@(link_name = "g_dbus_object_manager_server_new")
 	dbus_object_manager_server_new :: proc(object_path: cstring) -> ^DBusObjectManagerServer ---
 	// Exports @object on @manager.
 	//
@@ -14793,47 +14793,47 @@ foreign lib {
 	//
 	// Note that @manager will take a reference on @object for as long as
 	// it is exported.
-	@(link_name="g_dbus_object_manager_server_export")
+	@(link_name = "g_dbus_object_manager_server_export")
 	dbus_object_manager_server_export :: proc(manager: ^DBusObjectManagerServer, object: ^DBusObjectSkeleton) ---
 	// Like g_dbus_object_manager_server_export() but appends a string of
 	// the form _N (with N being a natural number) to @object's object path
 	// if an object with the given path already exists. As such, the
 	// #GDBusObjectProxy:g-object-path property of @object may be modified.
-	@(link_name="g_dbus_object_manager_server_export_uniquely")
+	@(link_name = "g_dbus_object_manager_server_export_uniquely")
 	dbus_object_manager_server_export_uniquely :: proc(manager: ^DBusObjectManagerServer, object: ^DBusObjectSkeleton) ---
 	// Gets the #GDBusConnection used by @manager.
 	// return transfer: full, nullable: true
-	@(link_name="g_dbus_object_manager_server_get_connection")
+	@(link_name = "g_dbus_object_manager_server_get_connection")
 	dbus_object_manager_server_get_connection :: proc(manager: ^DBusObjectManagerServer) -> ^DBusConnection ---
 	// Returns whether @object is currently exported on @manager.
-	@(link_name="g_dbus_object_manager_server_is_exported")
+	@(link_name = "g_dbus_object_manager_server_is_exported")
 	dbus_object_manager_server_is_exported :: proc(manager: ^DBusObjectManagerServer, object: ^DBusObjectSkeleton) -> b32 ---
 	// Exports all objects managed by @manager on @connection. If
 	// @connection is %NULL, stops exporting objects.
-	@(link_name="g_dbus_object_manager_server_set_connection")
+	@(link_name = "g_dbus_object_manager_server_set_connection")
 	dbus_object_manager_server_set_connection :: proc(manager: ^DBusObjectManagerServer, connection: ^DBusConnection) ---
 	// If @manager has an object at @path, removes the object. Otherwise
 	// does nothing.
 	//
 	// Note that @object_path must be in the hierarchy rooted by the
 	// object path for @manager.
-	@(link_name="g_dbus_object_manager_server_unexport")
+	@(link_name = "g_dbus_object_manager_server_unexport")
 	dbus_object_manager_server_unexport :: proc(manager: ^DBusObjectManagerServer, object_path: cstring) -> b32 ---
-	@(link_name="g_dbus_object_proxy_get_type")
+	@(link_name = "g_dbus_object_proxy_get_type")
 	dbus_object_proxy_get_type :: proc() -> c.size_t ---
 	// Creates a new #GDBusObjectProxy for the given connection and
 	// object path.
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_object_proxy_new")
+	@(link_name = "g_dbus_object_proxy_new")
 	dbus_object_proxy_new :: proc(connection: ^DBusConnection, object_path: cstring) -> ^DBusObjectProxy ---
 	// Gets the connection that @proxy is for.
-	@(link_name="g_dbus_object_proxy_get_connection")
+	@(link_name = "g_dbus_object_proxy_get_connection")
 	dbus_object_proxy_get_connection :: proc(proxy: ^DBusObjectProxy) -> ^DBusConnection ---
-	@(link_name="g_dbus_object_skeleton_get_type")
+	@(link_name = "g_dbus_object_skeleton_get_type")
 	dbus_object_skeleton_get_type :: proc() -> c.size_t ---
 	// Creates a new #GDBusObjectSkeleton.
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_object_skeleton_new")
+	@(link_name = "g_dbus_object_skeleton_new")
 	dbus_object_skeleton_new :: proc(object_path: cstring) -> ^DBusObjectSkeleton ---
 	// Adds @interface_ to @object.
 	//
@@ -14842,40 +14842,40 @@ foreign lib {
 	//
 	// Note that @object takes its own reference on @interface_ and holds
 	// it until removed.
-	@(link_name="g_dbus_object_skeleton_add_interface")
+	@(link_name = "g_dbus_object_skeleton_add_interface")
 	dbus_object_skeleton_add_interface :: proc(object: ^DBusObjectSkeleton, interface_: ^DBusInterfaceSkeleton) ---
 	// This method simply calls g_dbus_interface_skeleton_flush() on all
 	// interfaces belonging to @object. See that method for when flushing
 	// is useful.
-	@(link_name="g_dbus_object_skeleton_flush")
+	@(link_name = "g_dbus_object_skeleton_flush")
 	dbus_object_skeleton_flush :: proc(object: ^DBusObjectSkeleton) ---
 	// Removes @interface_ from @object.
-	@(link_name="g_dbus_object_skeleton_remove_interface")
+	@(link_name = "g_dbus_object_skeleton_remove_interface")
 	dbus_object_skeleton_remove_interface :: proc(object: ^DBusObjectSkeleton, interface_: ^DBusInterfaceSkeleton) ---
 	// Removes the #GDBusInterface with @interface_name from @object.
 	//
 	// If no D-Bus interface of the given interface exists, this function
 	// does nothing.
-	@(link_name="g_dbus_object_skeleton_remove_interface_by_name")
+	@(link_name = "g_dbus_object_skeleton_remove_interface_by_name")
 	dbus_object_skeleton_remove_interface_by_name :: proc(object: ^DBusObjectSkeleton, interface_name: cstring) ---
 	// Sets the object path for @object.
-	@(link_name="g_dbus_object_skeleton_set_object_path")
+	@(link_name = "g_dbus_object_skeleton_set_object_path")
 	dbus_object_skeleton_set_object_path :: proc(object: ^DBusObjectSkeleton, object_path: cstring) ---
-	@(link_name="g_dbus_proxy_get_type")
+	@(link_name = "g_dbus_proxy_get_type")
 	dbus_proxy_get_type :: proc() -> c.size_t ---
 	// Finishes creating a #GDBusProxy.
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_proxy_new_finish")
+	@(link_name = "g_dbus_proxy_new_finish")
 	dbus_proxy_new_finish :: proc(res: ^AsyncResult, error_: ^^glib.Error) -> ^DBusProxy ---
 	// Finishes creating a #GDBusProxy.
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_proxy_new_for_bus_finish")
+	@(link_name = "g_dbus_proxy_new_for_bus_finish")
 	dbus_proxy_new_for_bus_finish :: proc(res: ^AsyncResult, error_: ^^glib.Error) -> ^DBusProxy ---
 	// Like g_dbus_proxy_new_sync() but takes a #GBusType instead of a #GDBusConnection.
 	//
 	// #GDBusProxy is used in this [example][class@Gio.DBusProxy#a-watch-proxy-example].
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_proxy_new_for_bus_sync")
+	@(link_name = "g_dbus_proxy_new_for_bus_sync")
 	dbus_proxy_new_for_bus_sync :: proc(bus_type: BusType, flags: DBusProxyFlags, info: ^DBusInterfaceInfo, name: cstring, object_path: cstring, interface_name: cstring, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^DBusProxy ---
 	// Creates a proxy for accessing @interface_name on the remote object
 	// at @object_path owned by @name at @connection and synchronously
@@ -14900,7 +14900,7 @@ foreign lib {
 	//
 	// #GDBusProxy is used in this [example][class@Gio.DBusProxy#a-watch-proxy-example].
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_proxy_new_sync")
+	@(link_name = "g_dbus_proxy_new_sync")
 	dbus_proxy_new_sync :: proc(connection: ^DBusConnection, flags: DBusProxyFlags, info: ^DBusInterfaceInfo, name: cstring, object_path: cstring, interface_name: cstring, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^DBusProxy ---
 	// Asynchronously invokes the @method_name method on @proxy.
 	//
@@ -14944,11 +14944,11 @@ foreign lib {
 	//
 	// If @callback is %NULL then the D-Bus method call message will be sent with
 	// the %G_DBUS_MESSAGE_FLAGS_NO_REPLY_EXPECTED flag set.
-	@(link_name="g_dbus_proxy_call")
+	@(link_name = "g_dbus_proxy_call")
 	dbus_proxy_call :: proc(proxy: ^DBusProxy, method_name: cstring, parameters: ^glib.Variant, flags: DBusCallFlags, timeout_msec: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes an operation started with g_dbus_proxy_call().
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_proxy_call_finish")
+	@(link_name = "g_dbus_proxy_call_finish")
 	dbus_proxy_call_finish :: proc(proxy: ^DBusProxy, res: ^AsyncResult, error_: ^^glib.Error) -> ^glib.Variant ---
 	// Synchronously invokes the @method_name method on @proxy.
 	//
@@ -14985,22 +14985,22 @@ foreign lib {
 	// #GDBusProxy:g-interface-info) and @method_name is referenced by it,
 	// then the return value is checked against the return type.
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_proxy_call_sync")
+	@(link_name = "g_dbus_proxy_call_sync")
 	dbus_proxy_call_sync :: proc(proxy: ^DBusProxy, method_name: cstring, parameters: ^glib.Variant, flags: DBusCallFlags, timeout_msec: c.int, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^glib.Variant ---
 	// Like g_dbus_proxy_call() but also takes a #GUnixFDList object.
 	//
 	// This method is only available on UNIX.
-	@(link_name="g_dbus_proxy_call_with_unix_fd_list")
+	@(link_name = "g_dbus_proxy_call_with_unix_fd_list")
 	dbus_proxy_call_with_unix_fd_list :: proc(proxy: ^DBusProxy, method_name: cstring, parameters: ^glib.Variant, flags: DBusCallFlags, timeout_msec: c.int, fd_list: ^UnixFDList, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes an operation started with g_dbus_proxy_call_with_unix_fd_list().
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_proxy_call_with_unix_fd_list_finish")
+	@(link_name = "g_dbus_proxy_call_with_unix_fd_list_finish")
 	dbus_proxy_call_with_unix_fd_list_finish :: proc(proxy: ^DBusProxy, out_fd_list: ^^UnixFDList, res: ^AsyncResult, error_: ^^glib.Error) -> ^glib.Variant ---
 	// Like g_dbus_proxy_call_sync() but also takes and returns #GUnixFDList objects.
 	//
 	// This method is only available on UNIX.
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_proxy_call_with_unix_fd_list_sync")
+	@(link_name = "g_dbus_proxy_call_with_unix_fd_list_sync")
 	dbus_proxy_call_with_unix_fd_list_sync :: proc(proxy: ^DBusProxy, method_name: cstring, parameters: ^glib.Variant, flags: DBusCallFlags, timeout_msec: c.int, fd_list: ^UnixFDList, out_fd_list: ^^UnixFDList, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^glib.Variant ---
 	// Looks up the value for a property from the cache. This call does no
 	// blocking IO.
@@ -15009,33 +15009,33 @@ foreign lib {
 	// #GDBusProxy:g-interface-info) and @property_name is referenced by
 	// it, then @value is checked against the type of the property.
 	// return transfer: full, nullable: true
-	@(link_name="g_dbus_proxy_get_cached_property")
+	@(link_name = "g_dbus_proxy_get_cached_property")
 	dbus_proxy_get_cached_property :: proc(proxy: ^DBusProxy, property_name: cstring) -> ^glib.Variant ---
 	// Gets the names of all cached properties on @proxy.
 	// return transfer: full, nullable: true
-	@(link_name="g_dbus_proxy_get_cached_property_names")
+	@(link_name = "g_dbus_proxy_get_cached_property_names")
 	dbus_proxy_get_cached_property_names :: proc(proxy: ^DBusProxy) -> [^]cstring ---
 	// Gets the connection @proxy is for.
-	@(link_name="g_dbus_proxy_get_connection")
+	@(link_name = "g_dbus_proxy_get_connection")
 	dbus_proxy_get_connection :: proc(proxy: ^DBusProxy) -> ^DBusConnection ---
 	// Gets the timeout to use if -1 (specifying default timeout) is
 	// passed as @timeout_msec in the g_dbus_proxy_call() and
 	// g_dbus_proxy_call_sync() functions.
 	//
 	// See the #GDBusProxy:g-default-timeout property for more details.
-	@(link_name="g_dbus_proxy_get_default_timeout")
+	@(link_name = "g_dbus_proxy_get_default_timeout")
 	dbus_proxy_get_default_timeout :: proc(proxy: ^DBusProxy) -> c.int ---
 	// Gets the flags that @proxy was constructed with.
-	@(link_name="g_dbus_proxy_get_flags")
+	@(link_name = "g_dbus_proxy_get_flags")
 	dbus_proxy_get_flags :: proc(proxy: ^DBusProxy) -> DBusProxyFlags ---
 	// Returns the #GDBusInterfaceInfo, if any, specifying the interface
 	// that @proxy conforms to. See the #GDBusProxy:g-interface-info
 	// property for more details.
 	// return transfer: none, nullable: true
-	@(link_name="g_dbus_proxy_get_interface_info")
+	@(link_name = "g_dbus_proxy_get_interface_info")
 	dbus_proxy_get_interface_info :: proc(proxy: ^DBusProxy) -> ^DBusInterfaceInfo ---
 	// Gets the D-Bus interface name @proxy is for.
-	@(link_name="g_dbus_proxy_get_interface_name")
+	@(link_name = "g_dbus_proxy_get_interface_name")
 	dbus_proxy_get_interface_name :: proc(proxy: ^DBusProxy) -> cstring ---
 	// Gets the name that @proxy was constructed for.
 	//
@@ -15043,17 +15043,17 @@ foreign lib {
 	// However, it may be %NULL for a proxy that communicates using a peer-to-peer
 	// pattern.
 	// return transfer: none, nullable: true
-	@(link_name="g_dbus_proxy_get_name")
+	@(link_name = "g_dbus_proxy_get_name")
 	dbus_proxy_get_name :: proc(proxy: ^DBusProxy) -> cstring ---
 	// The unique name that owns the name that @proxy is for or %NULL if
 	// no-one currently owns that name. You may connect to the
 	// #GObject::notify signal to track changes to the
 	// #GDBusProxy:g-name-owner property.
 	// return transfer: full, nullable: true
-	@(link_name="g_dbus_proxy_get_name_owner")
+	@(link_name = "g_dbus_proxy_get_name_owner")
 	dbus_proxy_get_name_owner :: proc(proxy: ^DBusProxy) -> cstring ---
 	// Gets the object path @proxy is for.
-	@(link_name="g_dbus_proxy_get_object_path")
+	@(link_name = "g_dbus_proxy_get_object_path")
 	dbus_proxy_get_object_path :: proc(proxy: ^DBusProxy) -> cstring ---
 	// If @value is not %NULL, sets the cached value for the property with
 	// name @property_name to the value in @value.
@@ -15088,19 +15088,19 @@ foreign lib {
 	// it is more efficient to only transmit the delta using e.g. signals
 	// `ChatroomParticipantJoined(String name)` and
 	// `ChatroomParticipantParted(String name)`.
-	@(link_name="g_dbus_proxy_set_cached_property")
+	@(link_name = "g_dbus_proxy_set_cached_property")
 	dbus_proxy_set_cached_property :: proc(proxy: ^DBusProxy, property_name: cstring, value: ^glib.Variant) ---
 	// Sets the timeout to use if -1 (specifying default timeout) is
 	// passed as @timeout_msec in the g_dbus_proxy_call() and
 	// g_dbus_proxy_call_sync() functions.
 	//
 	// See the #GDBusProxy:g-default-timeout property for more details.
-	@(link_name="g_dbus_proxy_set_default_timeout")
+	@(link_name = "g_dbus_proxy_set_default_timeout")
 	dbus_proxy_set_default_timeout :: proc(proxy: ^DBusProxy, timeout_msec: c.int) ---
 	// Ensure that interactions with @proxy conform to the given
 	// interface. See the #GDBusProxy:g-interface-info property for more
 	// details.
-	@(link_name="g_dbus_proxy_set_interface_info")
+	@(link_name = "g_dbus_proxy_set_interface_info")
 	dbus_proxy_set_interface_info :: proc(proxy: ^DBusProxy, info: ^DBusInterfaceInfo) ---
 	// Creates a proxy for accessing @interface_name on the remote object
 	// at @object_path owned by @name at @connection and asynchronously
@@ -15129,14 +15129,14 @@ foreign lib {
 	// See g_dbus_proxy_new_sync() and for a synchronous version of this constructor.
 	//
 	// #GDBusProxy is used in this [example][class@Gio.DBusProxy#a-watch-proxy-example].
-	@(link_name="g_dbus_proxy_new")
+	@(link_name = "g_dbus_proxy_new")
 	dbus_proxy_new :: proc(connection: ^DBusConnection, flags: DBusProxyFlags, info: ^DBusInterfaceInfo, name: cstring, object_path: cstring, interface_name: cstring, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Like g_dbus_proxy_new() but takes a #GBusType instead of a #GDBusConnection.
 	//
 	// #GDBusProxy is used in this [example][class@Gio.DBusProxy#a-watch-proxy-example].
-	@(link_name="g_dbus_proxy_new_for_bus")
+	@(link_name = "g_dbus_proxy_new_for_bus")
 	dbus_proxy_new_for_bus :: proc(bus_type: BusType, flags: DBusProxyFlags, info: ^DBusInterfaceInfo, name: cstring, object_path: cstring, interface_name: cstring, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
-	@(link_name="g_dbus_server_get_type")
+	@(link_name = "g_dbus_server_get_type")
 	dbus_server_get_type :: proc() -> c.size_t ---
 	// Creates a new D-Bus server that listens on the first address in
 	// @address that works.
@@ -15159,50 +15159,50 @@ foreign lib {
 	// This is a synchronous failable constructor. There is currently no
 	// asynchronous version.
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_server_new_sync")
+	@(link_name = "g_dbus_server_new_sync")
 	dbus_server_new_sync :: proc(address: cstring, flags: DBusServerFlags, guid: cstring, observer: ^DBusAuthObserver, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^DBusServer ---
 	// Gets a
 	// [D-Bus address](https://dbus.freedesktop.org/doc/dbus-specification.html#addresses)
 	// string that can be used by clients to connect to @server.
 	//
 	// This is valid and non-empty if initializing the #GDBusServer succeeded.
-	@(link_name="g_dbus_server_get_client_address")
+	@(link_name = "g_dbus_server_get_client_address")
 	dbus_server_get_client_address :: proc(server: ^DBusServer) -> cstring ---
 	// Gets the flags for @server.
-	@(link_name="g_dbus_server_get_flags")
+	@(link_name = "g_dbus_server_get_flags")
 	dbus_server_get_flags :: proc(server: ^DBusServer) -> DBusServerFlags ---
 	// Gets the GUID for @server, as provided to g_dbus_server_new_sync().
-	@(link_name="g_dbus_server_get_guid")
+	@(link_name = "g_dbus_server_get_guid")
 	dbus_server_get_guid :: proc(server: ^DBusServer) -> cstring ---
 	// Gets whether @server is active.
-	@(link_name="g_dbus_server_is_active")
+	@(link_name = "g_dbus_server_is_active")
 	dbus_server_is_active :: proc(server: ^DBusServer) -> b32 ---
 	// Starts @server.
-	@(link_name="g_dbus_server_start")
+	@(link_name = "g_dbus_server_start")
 	dbus_server_start :: proc(server: ^DBusServer) ---
 	// Stops @server.
-	@(link_name="g_dbus_server_stop")
+	@(link_name = "g_dbus_server_stop")
 	dbus_server_stop :: proc(server: ^DBusServer) ---
-	@(link_name="g_data_input_stream_get_type")
+	@(link_name = "g_data_input_stream_get_type")
 	data_input_stream_get_type :: proc() -> c.size_t ---
 	// Creates a new data input stream for the @base_stream.
 	// return transfer: full, nullable: false
-	@(link_name="g_data_input_stream_new")
+	@(link_name = "g_data_input_stream_new")
 	data_input_stream_new :: proc(base_stream: ^InputStream) -> ^DataInputStream ---
 	// Gets the byte order for the data input stream.
-	@(link_name="g_data_input_stream_get_byte_order")
+	@(link_name = "g_data_input_stream_get_byte_order")
 	data_input_stream_get_byte_order :: proc(stream: ^DataInputStream) -> DataStreamByteOrder ---
 	// Gets the current newline type for the @stream.
-	@(link_name="g_data_input_stream_get_newline_type")
+	@(link_name = "g_data_input_stream_get_newline_type")
 	data_input_stream_get_newline_type :: proc(stream: ^DataInputStream) -> DataStreamNewlineType ---
 	// Reads an unsigned 8-bit/1-byte value from @stream.
-	@(link_name="g_data_input_stream_read_byte")
+	@(link_name = "g_data_input_stream_read_byte")
 	data_input_stream_read_byte :: proc(stream: ^DataInputStream, cancellable: ^Cancellable, error_: ^^glib.Error) -> u8 ---
 	// Reads a 16-bit/2-byte value from @stream.
 	//
 	// In order to get the correct byte order for this read operation,
 	// see g_data_input_stream_get_byte_order() and g_data_input_stream_set_byte_order().
-	@(link_name="g_data_input_stream_read_int16")
+	@(link_name = "g_data_input_stream_read_int16")
 	data_input_stream_read_int16 :: proc(stream: ^DataInputStream, cancellable: ^Cancellable, error_: ^^glib.Error) -> i16 ---
 	// Reads a signed 32-bit/4-byte value from @stream.
 	//
@@ -15212,7 +15212,7 @@ foreign lib {
 	// If @cancellable is not %NULL, then the operation can be cancelled by
 	// triggering the cancellable object from another thread. If the operation
 	// was cancelled, the error %G_IO_ERROR_CANCELLED will be returned.
-	@(link_name="g_data_input_stream_read_int32")
+	@(link_name = "g_data_input_stream_read_int32")
 	data_input_stream_read_int32 :: proc(stream: ^DataInputStream, cancellable: ^Cancellable, error_: ^^glib.Error) -> i32 ---
 	// Reads a 64-bit/8-byte value from @stream.
 	//
@@ -15222,7 +15222,7 @@ foreign lib {
 	// If @cancellable is not %NULL, then the operation can be cancelled by
 	// triggering the cancellable object from another thread. If the operation
 	// was cancelled, the error %G_IO_ERROR_CANCELLED will be returned.
-	@(link_name="g_data_input_stream_read_int64")
+	@(link_name = "g_data_input_stream_read_int64")
 	data_input_stream_read_int64 :: proc(stream: ^DataInputStream, cancellable: ^Cancellable, error_: ^^glib.Error) -> i64 ---
 	// Reads a line from the data input stream.  Note that no encoding
 	// checks or conversion is performed; the input is not guaranteed to
@@ -15232,7 +15232,7 @@ foreign lib {
 	// triggering the cancellable object from another thread. If the operation
 	// was cancelled, the error %G_IO_ERROR_CANCELLED will be returned.
 	// return transfer: full, nullable: true
-	@(link_name="g_data_input_stream_read_line")
+	@(link_name = "g_data_input_stream_read_line")
 	data_input_stream_read_line :: proc(stream: ^DataInputStream, length: ^c.size_t, cancellable: ^Cancellable, error_: ^^glib.Error) -> [^]u8 ---
 	// The asynchronous version of g_data_input_stream_read_line().  It is
 	// an error to have two outstanding calls to this function.
@@ -15240,19 +15240,19 @@ foreign lib {
 	// When the operation is finished, @callback will be called. You
 	// can then call g_data_input_stream_read_line_finish() to get
 	// the result of the operation.
-	@(link_name="g_data_input_stream_read_line_async")
+	@(link_name = "g_data_input_stream_read_line_async")
 	data_input_stream_read_line_async :: proc(stream: ^DataInputStream, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finish an asynchronous call started by
 	// g_data_input_stream_read_line_async().  Note the warning about
 	// string encoding in g_data_input_stream_read_line() applies here as
 	// well.
 	// return transfer: full, nullable: true
-	@(link_name="g_data_input_stream_read_line_finish")
+	@(link_name = "g_data_input_stream_read_line_finish")
 	data_input_stream_read_line_finish :: proc(stream: ^DataInputStream, result: ^AsyncResult, length: ^c.size_t, error_: ^^glib.Error) -> [^]u8 ---
 	// Finish an asynchronous call started by
 	// g_data_input_stream_read_line_async().
 	// return transfer: full, nullable: true
-	@(link_name="g_data_input_stream_read_line_finish_utf8")
+	@(link_name = "g_data_input_stream_read_line_finish_utf8")
 	data_input_stream_read_line_finish_utf8 :: proc(stream: ^DataInputStream, result: ^AsyncResult, length: ^c.size_t, error_: ^^glib.Error) -> cstring ---
 	// Reads a UTF-8 encoded line from the data input stream.
 	//
@@ -15260,13 +15260,13 @@ foreign lib {
 	// triggering the cancellable object from another thread. If the operation
 	// was cancelled, the error %G_IO_ERROR_CANCELLED will be returned.
 	// return transfer: full, nullable: true
-	@(link_name="g_data_input_stream_read_line_utf8")
+	@(link_name = "g_data_input_stream_read_line_utf8")
 	data_input_stream_read_line_utf8 :: proc(stream: ^DataInputStream, length: ^c.size_t, cancellable: ^Cancellable, error_: ^^glib.Error) -> cstring ---
 	// Reads an unsigned 16-bit/2-byte value from @stream.
 	//
 	// In order to get the correct byte order for this read operation,
 	// see g_data_input_stream_get_byte_order() and g_data_input_stream_set_byte_order().
-	@(link_name="g_data_input_stream_read_uint16")
+	@(link_name = "g_data_input_stream_read_uint16")
 	data_input_stream_read_uint16 :: proc(stream: ^DataInputStream, cancellable: ^Cancellable, error_: ^^glib.Error) -> u16 ---
 	// Reads an unsigned 32-bit/4-byte value from @stream.
 	//
@@ -15276,7 +15276,7 @@ foreign lib {
 	// If @cancellable is not %NULL, then the operation can be cancelled by
 	// triggering the cancellable object from another thread. If the operation
 	// was cancelled, the error %G_IO_ERROR_CANCELLED will be returned.
-	@(link_name="g_data_input_stream_read_uint32")
+	@(link_name = "g_data_input_stream_read_uint32")
 	data_input_stream_read_uint32 :: proc(stream: ^DataInputStream, cancellable: ^Cancellable, error_: ^^glib.Error) -> u32 ---
 	// Reads an unsigned 64-bit/8-byte value from @stream.
 	//
@@ -15286,7 +15286,7 @@ foreign lib {
 	// If @cancellable is not %NULL, then the operation can be cancelled by
 	// triggering the cancellable object from another thread. If the operation
 	// was cancelled, the error %G_IO_ERROR_CANCELLED will be returned.
-	@(link_name="g_data_input_stream_read_uint64")
+	@(link_name = "g_data_input_stream_read_uint64")
 	data_input_stream_read_uint64 :: proc(stream: ^DataInputStream, cancellable: ^Cancellable, error_: ^^glib.Error) -> u64 ---
 	// Reads a string from the data input stream, up to the first
 	// occurrence of any of the stop characters.
@@ -15300,7 +15300,7 @@ foreign lib {
 	// g_data_input_stream_read_upto() instead, but note that that function
 	// does not consume the stop character.
 	// return transfer: full, nullable: false
-	@(link_name="g_data_input_stream_read_until")
+	@(link_name = "g_data_input_stream_read_until")
 	data_input_stream_read_until :: proc(stream: ^DataInputStream, stop_chars: cstring, length: ^c.size_t, cancellable: ^Cancellable, error_: ^^glib.Error) -> cstring ---
 	// The asynchronous version of g_data_input_stream_read_until().
 	// It is an error to have two outstanding calls to this function.
@@ -15317,12 +15317,12 @@ foreign lib {
 	// inconsistent with g_data_input_stream_read_until().  Both functions
 	// will be marked as deprecated in a future release.  Use
 	// g_data_input_stream_read_upto_async() instead.
-	@(link_name="g_data_input_stream_read_until_async")
+	@(link_name = "g_data_input_stream_read_until_async")
 	data_input_stream_read_until_async :: proc(stream: ^DataInputStream, stop_chars: cstring, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finish an asynchronous call started by
 	// g_data_input_stream_read_until_async().
 	// return transfer: full, nullable: false
-	@(link_name="g_data_input_stream_read_until_finish")
+	@(link_name = "g_data_input_stream_read_until_finish")
 	data_input_stream_read_until_finish :: proc(stream: ^DataInputStream, result: ^AsyncResult, length: ^c.size_t, error_: ^^glib.Error) -> cstring ---
 	// Reads a string from the data input stream, up to the first
 	// occurrence of any of the stop characters.
@@ -15337,7 +15337,7 @@ foreign lib {
 	//
 	// The returned string will always be nul-terminated on success.
 	// return transfer: full, nullable: false
-	@(link_name="g_data_input_stream_read_upto")
+	@(link_name = "g_data_input_stream_read_upto")
 	data_input_stream_read_upto :: proc(stream: ^DataInputStream, stop_chars: cstring, stop_chars_len: c.ssize_t, length: ^c.size_t, cancellable: ^Cancellable, error_: ^^glib.Error) -> cstring ---
 	// The asynchronous version of g_data_input_stream_read_upto().
 	// It is an error to have two outstanding calls to this function.
@@ -15353,7 +15353,7 @@ foreign lib {
 	// When the operation is finished, @callback will be called. You
 	// can then call g_data_input_stream_read_upto_finish() to get
 	// the result of the operation.
-	@(link_name="g_data_input_stream_read_upto_async")
+	@(link_name = "g_data_input_stream_read_upto_async")
 	data_input_stream_read_upto_async :: proc(stream: ^DataInputStream, stop_chars: cstring, stop_chars_len: c.ssize_t, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finish an asynchronous call started by
 	// g_data_input_stream_read_upto_async().
@@ -15364,56 +15364,56 @@ foreign lib {
 	//
 	// The returned string will always be nul-terminated on success.
 	// return transfer: full, nullable: false
-	@(link_name="g_data_input_stream_read_upto_finish")
+	@(link_name = "g_data_input_stream_read_upto_finish")
 	data_input_stream_read_upto_finish :: proc(stream: ^DataInputStream, result: ^AsyncResult, length: ^c.size_t, error_: ^^glib.Error) -> cstring ---
 	// This function sets the byte order for the given @stream. All subsequent
 	// reads from the @stream will be read in the given @order.
-	@(link_name="g_data_input_stream_set_byte_order")
+	@(link_name = "g_data_input_stream_set_byte_order")
 	data_input_stream_set_byte_order :: proc(stream: ^DataInputStream, order: DataStreamByteOrder) ---
 	// Sets the newline type for the @stream.
 	//
 	// Note that using G_DATA_STREAM_NEWLINE_TYPE_ANY is slightly unsafe. If a read
 	// chunk ends in "CR" we must read an additional byte to know if this is "CR" or
 	// "CR LF", and this might block if there is no more data available.
-	@(link_name="g_data_input_stream_set_newline_type")
+	@(link_name = "g_data_input_stream_set_newline_type")
 	data_input_stream_set_newline_type :: proc(stream: ^DataInputStream, type_: DataStreamNewlineType) ---
-	@(link_name="g_data_output_stream_get_type")
+	@(link_name = "g_data_output_stream_get_type")
 	data_output_stream_get_type :: proc() -> c.size_t ---
 	// Creates a new data output stream for @base_stream.
 	// return transfer: full, nullable: false
-	@(link_name="g_data_output_stream_new")
+	@(link_name = "g_data_output_stream_new")
 	data_output_stream_new :: proc(base_stream: ^OutputStream) -> ^DataOutputStream ---
 	// Gets the byte order for the stream.
-	@(link_name="g_data_output_stream_get_byte_order")
+	@(link_name = "g_data_output_stream_get_byte_order")
 	data_output_stream_get_byte_order :: proc(stream: ^DataOutputStream) -> DataStreamByteOrder ---
 	// Puts a byte into the output stream.
-	@(link_name="g_data_output_stream_put_byte")
+	@(link_name = "g_data_output_stream_put_byte")
 	data_output_stream_put_byte :: proc(stream: ^DataOutputStream, data: u8, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Puts a signed 16-bit integer into the output stream.
-	@(link_name="g_data_output_stream_put_int16")
+	@(link_name = "g_data_output_stream_put_int16")
 	data_output_stream_put_int16 :: proc(stream: ^DataOutputStream, data: i16, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Puts a signed 32-bit integer into the output stream.
-	@(link_name="g_data_output_stream_put_int32")
+	@(link_name = "g_data_output_stream_put_int32")
 	data_output_stream_put_int32 :: proc(stream: ^DataOutputStream, data: i32, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Puts a signed 64-bit integer into the stream.
-	@(link_name="g_data_output_stream_put_int64")
+	@(link_name = "g_data_output_stream_put_int64")
 	data_output_stream_put_int64 :: proc(stream: ^DataOutputStream, data: i64, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Puts a string into the output stream.
-	@(link_name="g_data_output_stream_put_string")
+	@(link_name = "g_data_output_stream_put_string")
 	data_output_stream_put_string :: proc(stream: ^DataOutputStream, str: cstring, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Puts an unsigned 16-bit integer into the output stream.
-	@(link_name="g_data_output_stream_put_uint16")
+	@(link_name = "g_data_output_stream_put_uint16")
 	data_output_stream_put_uint16 :: proc(stream: ^DataOutputStream, data: u16, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Puts an unsigned 32-bit integer into the stream.
-	@(link_name="g_data_output_stream_put_uint32")
+	@(link_name = "g_data_output_stream_put_uint32")
 	data_output_stream_put_uint32 :: proc(stream: ^DataOutputStream, data: u32, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Puts an unsigned 64-bit integer into the stream.
-	@(link_name="g_data_output_stream_put_uint64")
+	@(link_name = "g_data_output_stream_put_uint64")
 	data_output_stream_put_uint64 :: proc(stream: ^DataOutputStream, data: u64, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Sets the byte order of the data output stream to @order.
-	@(link_name="g_data_output_stream_set_byte_order")
+	@(link_name = "g_data_output_stream_set_byte_order")
 	data_output_stream_set_byte_order :: proc(stream: ^DataOutputStream, order: DataStreamByteOrder) ---
-	@(link_name="g_debug_controller_dbus_get_type")
+	@(link_name = "g_debug_controller_dbus_get_type")
 	debug_controller_dbus_get_type :: proc() -> c.size_t ---
 	// Create a new #GDebugControllerDBus and synchronously initialize it.
 	//
@@ -15423,7 +15423,7 @@ foreign lib {
 	//
 	// Initialization may fail if registering the object on @connection fails.
 	// return transfer: full, nullable: true
-	@(link_name="g_debug_controller_dbus_new")
+	@(link_name = "g_debug_controller_dbus_new")
 	debug_controller_dbus_new :: proc(connection: ^DBusConnection, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^DebugControllerDBus ---
 	// Stop the debug controller, unregistering its object from the bus.
 	//
@@ -15441,43 +15441,43 @@ foreign lib {
 	//
 	// Calling this method from within a #GDebugControllerDBus::authorize signal
 	// handler will cause a deadlock and must not be done.
-	@(link_name="g_debug_controller_dbus_stop")
+	@(link_name = "g_debug_controller_dbus_stop")
 	debug_controller_dbus_stop :: proc(self: ^DebugControllerDBus) ---
-	@(link_name="g_emblem_get_type")
+	@(link_name = "g_emblem_get_type")
 	emblem_get_type :: proc() -> c.size_t ---
 	// Creates a new emblem for @icon.
 	// return transfer: full, nullable: false
-	@(link_name="g_emblem_new")
+	@(link_name = "g_emblem_new")
 	emblem_new :: proc(icon: ^Icon) -> ^Emblem ---
 	// Creates a new emblem for @icon.
 	// return transfer: full, nullable: false
-	@(link_name="g_emblem_new_with_origin")
+	@(link_name = "g_emblem_new_with_origin")
 	emblem_new_with_origin :: proc(icon: ^Icon, origin: EmblemOrigin) -> ^Emblem ---
 	// Gives back the icon from @emblem.
-	@(link_name="g_emblem_get_icon")
+	@(link_name = "g_emblem_get_icon")
 	emblem_get_icon :: proc(emblem: ^Emblem) -> ^Icon ---
 	// Gets the origin of the emblem.
-	@(link_name="g_emblem_get_origin")
+	@(link_name = "g_emblem_get_origin")
 	emblem_get_origin :: proc(emblem: ^Emblem) -> EmblemOrigin ---
-	@(link_name="g_emblemed_icon_get_type")
+	@(link_name = "g_emblemed_icon_get_type")
 	emblemed_icon_get_type :: proc() -> c.size_t ---
 	// Creates a new emblemed icon for @icon with the emblem @emblem.
 	// return transfer: full, nullable: false
-	@(link_name="g_emblemed_icon_new")
+	@(link_name = "g_emblemed_icon_new")
 	emblemed_icon_new :: proc(icon: ^Icon, emblem: ^Emblem) -> ^EmblemedIcon ---
 	// Adds @emblem to the #GList of #GEmblems.
-	@(link_name="g_emblemed_icon_add_emblem")
+	@(link_name = "g_emblemed_icon_add_emblem")
 	emblemed_icon_add_emblem :: proc(emblemed: ^EmblemedIcon, emblem: ^Emblem) ---
 	// Removes all the emblems from @icon.
-	@(link_name="g_emblemed_icon_clear_emblems")
+	@(link_name = "g_emblemed_icon_clear_emblems")
 	emblemed_icon_clear_emblems :: proc(emblemed: ^EmblemedIcon) ---
 	// Gets the list of emblems for the @icon.
-	@(link_name="g_emblemed_icon_get_emblems")
+	@(link_name = "g_emblemed_icon_get_emblems")
 	emblemed_icon_get_emblems :: proc(emblemed: ^EmblemedIcon) -> ^glib.List ---
 	// Gets the main icon for @emblemed.
-	@(link_name="g_emblemed_icon_get_icon")
+	@(link_name = "g_emblemed_icon_get_icon")
 	emblemed_icon_get_icon :: proc(emblemed: ^EmblemedIcon) -> ^Icon ---
-	@(link_name="g_file_enumerator_get_type")
+	@(link_name = "g_file_enumerator_get_type")
 	file_enumerator_get_type :: proc() -> c.size_t ---
 	// Releases all resources used by this enumerator, making the
 	// enumerator return %G_IO_ERROR_CLOSED on all calls.
@@ -15485,7 +15485,7 @@ foreign lib {
 	// This will be automatically called when the last reference
 	// is dropped, but you might want to call this function to make
 	// sure resources are released as early as possible.
-	@(link_name="g_file_enumerator_close")
+	@(link_name = "g_file_enumerator_close")
 	file_enumerator_close :: proc(enumerator: ^FileEnumerator, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Asynchronously closes the file enumerator.
 	//
@@ -15493,7 +15493,7 @@ foreign lib {
 	// triggering the cancellable object from another thread. If the operation
 	// was cancelled, the error %G_IO_ERROR_CANCELLED will be returned in
 	// g_file_enumerator_close_finish().
-	@(link_name="g_file_enumerator_close_async")
+	@(link_name = "g_file_enumerator_close_async")
 	file_enumerator_close_async :: proc(enumerator: ^FileEnumerator, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes closing a file enumerator, started from g_file_enumerator_close_async().
 	//
@@ -15505,7 +15505,7 @@ foreign lib {
 	// cancelled by triggering the cancellable object from another thread. If the operation
 	// was cancelled, the error %G_IO_ERROR_CANCELLED will be set, and %FALSE will be
 	// returned.
-	@(link_name="g_file_enumerator_close_finish")
+	@(link_name = "g_file_enumerator_close_finish")
 	file_enumerator_close_finish :: proc(enumerator: ^FileEnumerator, result: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
 	// Return a new #GFile which refers to the file named by @info in the source
 	// directory of @enumerator.  This function is primarily intended to be used
@@ -15521,16 +15521,16 @@ foreign lib {
 	//                                    name);
 	// ]|
 	// return transfer: full, nullable: false
-	@(link_name="g_file_enumerator_get_child")
+	@(link_name = "g_file_enumerator_get_child")
 	file_enumerator_get_child :: proc(enumerator: ^FileEnumerator, info: ^FileInfo) -> ^File ---
 	// Get the #GFile container which is being enumerated.
-	@(link_name="g_file_enumerator_get_container")
+	@(link_name = "g_file_enumerator_get_container")
 	file_enumerator_get_container :: proc(enumerator: ^FileEnumerator) -> ^File ---
 	// Checks if the file enumerator has pending operations.
-	@(link_name="g_file_enumerator_has_pending")
+	@(link_name = "g_file_enumerator_has_pending")
 	file_enumerator_has_pending :: proc(enumerator: ^FileEnumerator) -> b32 ---
 	// Checks if the file enumerator has been closed.
-	@(link_name="g_file_enumerator_is_closed")
+	@(link_name = "g_file_enumerator_is_closed")
 	file_enumerator_is_closed :: proc(enumerator: ^FileEnumerator) -> b32 ---
 	// This is a version of g_file_enumerator_next_file() that's easier to
 	// use correctly from C programs.  With g_file_enumerator_next_file(),
@@ -15570,7 +15570,7 @@ foreign lib {
 	// out:
 	//   g_object_unref (direnum); // Note: frees the last @info
 	// ]|
-	@(link_name="g_file_enumerator_iterate")
+	@(link_name = "g_file_enumerator_iterate")
 	file_enumerator_iterate :: proc(direnum: ^FileEnumerator, out_info: ^^FileInfo, out_child: ^^File, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Returns information for the next file in the enumerated object.
 	// Will block until the information is available. The #GFileInfo
@@ -15584,7 +15584,7 @@ foreign lib {
 	// enumerator is at the end, %NULL will be returned and @error will
 	// be unset.
 	// return transfer: full, nullable: true
-	@(link_name="g_file_enumerator_next_file")
+	@(link_name = "g_file_enumerator_next_file")
 	file_enumerator_next_file :: proc(enumerator: ^FileEnumerator, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^FileInfo ---
 	// Request information for a number of files from the enumerator asynchronously.
 	// When all I/O for the operation is finished the @callback will be called with
@@ -15650,22 +15650,22 @@ foreign lib {
 	// Any outstanding I/O request with higher priority (lower numerical value) will
 	// be executed before an outstanding request with lower priority. Default
 	// priority is %G_PRIORITY_DEFAULT.
-	@(link_name="g_file_enumerator_next_files_async")
+	@(link_name = "g_file_enumerator_next_files_async")
 	file_enumerator_next_files_async :: proc(enumerator: ^FileEnumerator, num_files: c.int, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes the asynchronous operation started with g_file_enumerator_next_files_async().
 	// return transfer: full, nullable: false
-	@(link_name="g_file_enumerator_next_files_finish")
+	@(link_name = "g_file_enumerator_next_files_finish")
 	file_enumerator_next_files_finish :: proc(enumerator: ^FileEnumerator, result: ^AsyncResult, error_: ^^glib.Error) -> ^glib.List ---
 	// Sets the file enumerator as having pending operations.
-	@(link_name="g_file_enumerator_set_pending")
+	@(link_name = "g_file_enumerator_set_pending")
 	file_enumerator_set_pending :: proc(enumerator: ^FileEnumerator, pending: b32) ---
-	@(link_name="g_file_io_stream_get_type")
+	@(link_name = "g_file_io_stream_get_type")
 	file_io_stream_get_type :: proc() -> c.size_t ---
 	// Gets the entity tag for the file when it has been written.
 	// This must be called after the stream has been written
 	// and closed, as the etag can change while writing.
 	// return transfer: full, nullable: true
-	@(link_name="g_file_io_stream_get_etag")
+	@(link_name = "g_file_io_stream_get_etag")
 	file_io_stream_get_etag :: proc(stream: ^FileIOStream) -> cstring ---
 	// Queries a file io stream for the given @attributes.
 	// This function blocks while querying the stream. For the asynchronous
@@ -15685,7 +15685,7 @@ foreign lib {
 	// was cancelled, the error %G_IO_ERROR_CANCELLED will be set, and %NULL will
 	// be returned.
 	// return transfer: full, nullable: false
-	@(link_name="g_file_io_stream_query_info")
+	@(link_name = "g_file_io_stream_query_info")
 	file_io_stream_query_info :: proc(stream: ^FileIOStream, attributes: cstring, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^FileInfo ---
 	// Asynchronously queries the @stream for a #GFileInfo. When completed,
 	// @callback will be called with a #GAsyncResult which can be used to
@@ -15693,38 +15693,38 @@ foreign lib {
 	//
 	// For the synchronous version of this function, see
 	// g_file_io_stream_query_info().
-	@(link_name="g_file_io_stream_query_info_async")
+	@(link_name = "g_file_io_stream_query_info_async")
 	file_io_stream_query_info_async :: proc(stream: ^FileIOStream, attributes: cstring, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finalizes the asynchronous query started
 	// by g_file_io_stream_query_info_async().
 	// return transfer: full, nullable: false
-	@(link_name="g_file_io_stream_query_info_finish")
+	@(link_name = "g_file_io_stream_query_info_finish")
 	file_io_stream_query_info_finish :: proc(stream: ^FileIOStream, result: ^AsyncResult, error_: ^^glib.Error) -> ^FileInfo ---
-	@(link_name="g_file_icon_get_type")
+	@(link_name = "g_file_icon_get_type")
 	file_icon_get_type :: proc() -> c.size_t ---
 	// Creates a new icon for a file.
 	// return transfer: full, nullable: false
-	@(link_name="g_file_icon_new")
+	@(link_name = "g_file_icon_new")
 	file_icon_new :: proc(file: ^File) -> ^FileIcon ---
 	// Gets the #GFile associated with the given @icon.
-	@(link_name="g_file_icon_get_file")
+	@(link_name = "g_file_icon_get_file")
 	file_icon_get_file :: proc(icon: ^FileIcon) -> ^File ---
-	@(link_name="g_file_info_get_type")
+	@(link_name = "g_file_info_get_type")
 	file_info_get_type :: proc() -> c.size_t ---
 	// Creates a new file info structure.
 	// return transfer: full, nullable: false
-	@(link_name="g_file_info_new")
+	@(link_name = "g_file_info_new")
 	file_info_new :: proc() -> ^FileInfo ---
 	// Clears the status information from @info.
-	@(link_name="g_file_info_clear_status")
+	@(link_name = "g_file_info_clear_status")
 	file_info_clear_status :: proc(info: ^FileInfo) ---
 	// First clears all of the [GFileAttribute](file-attributes.html#file-attributes) of
 	// @dest_info, and then copies all of the file attributes from @src_info to @dest_info.
-	@(link_name="g_file_info_copy_into")
+	@(link_name = "g_file_info_copy_into")
 	file_info_copy_into :: proc(src_info: ^FileInfo, dest_info: ^FileInfo) ---
 	// Duplicates a file info structure.
 	// return transfer: full, nullable: false
-	@(link_name="g_file_info_dup")
+	@(link_name = "g_file_info_dup")
 	file_info_dup :: proc(other: ^FileInfo) -> ^FileInfo ---
 	// Gets the access time of the current @info and returns it as a
 	// #GDateTime.
@@ -15737,7 +15737,7 @@ foreign lib {
 	// If nanosecond precision is needed, %G_FILE_ATTRIBUTE_TIME_ACCESS_NSEC must
 	// be queried separately using g_file_info_get_attribute_uint32().
 	// return transfer: full, nullable: true
-	@(link_name="g_file_info_get_access_date_time")
+	@(link_name = "g_file_info_get_access_date_time")
 	file_info_get_access_date_time :: proc(info: ^FileInfo) -> ^glib.DateTime ---
 	// Gets the value of an attribute, formatted as a human readable string.
 	//
@@ -15758,19 +15758,19 @@ foreign lib {
 	//   g_message ("Some larger UTF-8 string with filename embedded as %s", trash_orig_path_utf8);
 	// ```
 	// return transfer: full, nullable: true
-	@(link_name="g_file_info_get_attribute_as_string")
+	@(link_name = "g_file_info_get_attribute_as_string")
 	file_info_get_attribute_as_string :: proc(info: ^FileInfo, attribute: cstring) -> cstring ---
 	// Gets the value of a boolean attribute. If the attribute does not
 	// contain a boolean value, %FALSE will be returned.
-	@(link_name="g_file_info_get_attribute_boolean")
+	@(link_name = "g_file_info_get_attribute_boolean")
 	file_info_get_attribute_boolean :: proc(info: ^FileInfo, attribute: cstring) -> b32 ---
 	// Gets the value of a byte string attribute. If the attribute does
 	// not contain a byte string, %NULL will be returned.
 	// return transfer: none, nullable: true
-	@(link_name="g_file_info_get_attribute_byte_string")
+	@(link_name = "g_file_info_get_attribute_byte_string")
 	file_info_get_attribute_byte_string :: proc(info: ^FileInfo, attribute: cstring) -> cstring ---
 	// Gets the attribute type, value and status for an attribute key.
-	@(link_name="g_file_info_get_attribute_data")
+	@(link_name = "g_file_info_get_attribute_data")
 	file_info_get_attribute_data :: proc(info: ^FileInfo, attribute: cstring, type_: ^FileAttributeType, value_pp: ^rawptr, status: ^FileAttributeStatus) -> b32 ---
 	// Gets the value of a byte string attribute as a file path.
 	//
@@ -15779,55 +15779,55 @@ foreign lib {
 	// This function is meant to be used by language bindings that have specific
 	// handling for Unix paths.
 	// return transfer: none, nullable: true
-	@(link_name="g_file_info_get_attribute_file_path")
+	@(link_name = "g_file_info_get_attribute_file_path")
 	file_info_get_attribute_file_path :: proc(info: ^FileInfo, attribute: cstring) -> cstring ---
 	// Gets a signed 32-bit integer contained within the attribute. If the
 	// attribute does not contain a signed 32-bit integer, or is invalid,
 	// 0 will be returned.
-	@(link_name="g_file_info_get_attribute_int32")
+	@(link_name = "g_file_info_get_attribute_int32")
 	file_info_get_attribute_int32 :: proc(info: ^FileInfo, attribute: cstring) -> i32 ---
 	// Gets a signed 64-bit integer contained within the attribute. If the
 	// attribute does not contain a signed 64-bit integer, or is invalid,
 	// 0 will be returned.
-	@(link_name="g_file_info_get_attribute_int64")
+	@(link_name = "g_file_info_get_attribute_int64")
 	file_info_get_attribute_int64 :: proc(info: ^FileInfo, attribute: cstring) -> i64 ---
 	// Gets the value of a #GObject attribute. If the attribute does
 	// not contain a #GObject, %NULL will be returned.
 	// return transfer: none, nullable: true
-	@(link_name="g_file_info_get_attribute_object")
+	@(link_name = "g_file_info_get_attribute_object")
 	file_info_get_attribute_object :: proc(info: ^FileInfo, attribute: cstring) -> ^gobject.Object ---
 	// Gets the attribute status for an attribute key.
-	@(link_name="g_file_info_get_attribute_status")
+	@(link_name = "g_file_info_get_attribute_status")
 	file_info_get_attribute_status :: proc(info: ^FileInfo, attribute: cstring) -> FileAttributeStatus ---
 	// Gets the value of a string attribute. If the attribute does
 	// not contain a string, %NULL will be returned.
 	// return transfer: none, nullable: true
-	@(link_name="g_file_info_get_attribute_string")
+	@(link_name = "g_file_info_get_attribute_string")
 	file_info_get_attribute_string :: proc(info: ^FileInfo, attribute: cstring) -> cstring ---
 	// Gets the value of a stringv attribute. If the attribute does
 	// not contain a stringv, %NULL will be returned.
 	// return transfer: none, nullable: true
-	@(link_name="g_file_info_get_attribute_stringv")
+	@(link_name = "g_file_info_get_attribute_stringv")
 	file_info_get_attribute_stringv :: proc(info: ^FileInfo, attribute: cstring) -> [^]cstring ---
 	// Gets the attribute type for an attribute key.
-	@(link_name="g_file_info_get_attribute_type")
+	@(link_name = "g_file_info_get_attribute_type")
 	file_info_get_attribute_type :: proc(info: ^FileInfo, attribute: cstring) -> FileAttributeType ---
 	// Gets an unsigned 32-bit integer contained within the attribute. If the
 	// attribute does not contain an unsigned 32-bit integer, or is invalid,
 	// 0 will be returned.
-	@(link_name="g_file_info_get_attribute_uint32")
+	@(link_name = "g_file_info_get_attribute_uint32")
 	file_info_get_attribute_uint32 :: proc(info: ^FileInfo, attribute: cstring) -> u32 ---
 	// Gets a unsigned 64-bit integer contained within the attribute. If the
 	// attribute does not contain an unsigned 64-bit integer, or is invalid,
 	// 0 will be returned.
-	@(link_name="g_file_info_get_attribute_uint64")
+	@(link_name = "g_file_info_get_attribute_uint64")
 	file_info_get_attribute_uint64 :: proc(info: ^FileInfo, attribute: cstring) -> u64 ---
 	// Gets the file's content type.
 	//
 	// It is an error to call this if the #GFileInfo does not contain
 	// %G_FILE_ATTRIBUTE_STANDARD_CONTENT_TYPE.
 	// return transfer: none, nullable: true
-	@(link_name="g_file_info_get_content_type")
+	@(link_name = "g_file_info_get_content_type")
 	file_info_get_content_type :: proc(info: ^FileInfo) -> cstring ---
 	// Gets the creation time of the current @info and returns it as a
 	// #GDateTime.
@@ -15840,25 +15840,25 @@ foreign lib {
 	// If nanosecond precision is needed, %G_FILE_ATTRIBUTE_TIME_CREATED_NSEC must
 	// be queried separately using g_file_info_get_attribute_uint32().
 	// return transfer: full, nullable: true
-	@(link_name="g_file_info_get_creation_date_time")
+	@(link_name = "g_file_info_get_creation_date_time")
 	file_info_get_creation_date_time :: proc(info: ^FileInfo) -> ^glib.DateTime ---
 	// Returns the #GDateTime representing the deletion date of the file, as
 	// available in %G_FILE_ATTRIBUTE_TRASH_DELETION_DATE. If the
 	// %G_FILE_ATTRIBUTE_TRASH_DELETION_DATE attribute is unset, %NULL is returned.
 	// return transfer: full, nullable: true
-	@(link_name="g_file_info_get_deletion_date")
+	@(link_name = "g_file_info_get_deletion_date")
 	file_info_get_deletion_date :: proc(info: ^FileInfo) -> ^glib.DateTime ---
 	// Gets a display name for a file. This is guaranteed to always be set.
 	//
 	// It is an error to call this if the #GFileInfo does not contain
 	// %G_FILE_ATTRIBUTE_STANDARD_DISPLAY_NAME.
-	@(link_name="g_file_info_get_display_name")
+	@(link_name = "g_file_info_get_display_name")
 	file_info_get_display_name :: proc(info: ^FileInfo) -> cstring ---
 	// Gets the edit name for a file.
 	//
 	// It is an error to call this if the #GFileInfo does not contain
 	// %G_FILE_ATTRIBUTE_STANDARD_EDIT_NAME.
-	@(link_name="g_file_info_get_edit_name")
+	@(link_name = "g_file_info_get_edit_name")
 	file_info_get_edit_name :: proc(info: ^FileInfo) -> cstring ---
 	// Gets the [entity tag][iface@Gio.File#entity-tags] for a given
 	// #GFileInfo. See %G_FILE_ATTRIBUTE_ETAG_VALUE.
@@ -15866,21 +15866,21 @@ foreign lib {
 	// It is an error to call this if the #GFileInfo does not contain
 	// %G_FILE_ATTRIBUTE_ETAG_VALUE.
 	// return transfer: none, nullable: true
-	@(link_name="g_file_info_get_etag")
+	@(link_name = "g_file_info_get_etag")
 	file_info_get_etag :: proc(info: ^FileInfo) -> cstring ---
 	// Gets a file's type (whether it is a regular file, symlink, etc).
 	// This is different from the file's content type, see g_file_info_get_content_type().
 	//
 	// It is an error to call this if the #GFileInfo does not contain
 	// %G_FILE_ATTRIBUTE_STANDARD_TYPE.
-	@(link_name="g_file_info_get_file_type")
+	@(link_name = "g_file_info_get_file_type")
 	file_info_get_file_type :: proc(info: ^FileInfo) -> FileType ---
 	// Gets the icon for a file.
 	//
 	// It is an error to call this if the #GFileInfo does not contain
 	// %G_FILE_ATTRIBUTE_STANDARD_ICON.
 	// return transfer: none, nullable: true
-	@(link_name="g_file_info_get_icon")
+	@(link_name = "g_file_info_get_icon")
 	file_info_get_icon :: proc(info: ^FileInfo) -> ^Icon ---
 	// Checks if a file is a backup file.
 	//
@@ -15891,19 +15891,19 @@ foreign lib {
 	//
 	// It is an error to call this if the #GFileInfo does not contain
 	// %G_FILE_ATTRIBUTE_STANDARD_IS_BACKUP.
-	@(link_name="g_file_info_get_is_backup")
+	@(link_name = "g_file_info_get_is_backup")
 	file_info_get_is_backup :: proc(info: ^FileInfo) -> b32 ---
 	// Checks if a file is hidden.
 	//
 	// It is an error to call this if the #GFileInfo does not contain
 	// %G_FILE_ATTRIBUTE_STANDARD_IS_HIDDEN.
-	@(link_name="g_file_info_get_is_hidden")
+	@(link_name = "g_file_info_get_is_hidden")
 	file_info_get_is_hidden :: proc(info: ^FileInfo) -> b32 ---
 	// Checks if a file is a symlink.
 	//
 	// It is an error to call this if the #GFileInfo does not contain
 	// %G_FILE_ATTRIBUTE_STANDARD_IS_SYMLINK.
-	@(link_name="g_file_info_get_is_symlink")
+	@(link_name = "g_file_info_get_is_symlink")
 	file_info_get_is_symlink :: proc(info: ^FileInfo) -> b32 ---
 	// Gets the modification time of the current @info and returns it as a
 	// #GDateTime.
@@ -15916,7 +15916,7 @@ foreign lib {
 	// If nanosecond precision is needed, %G_FILE_ATTRIBUTE_TIME_MODIFIED_NSEC must
 	// be queried separately using g_file_info_get_attribute_uint32().
 	// return transfer: full, nullable: true
-	@(link_name="g_file_info_get_modification_date_time")
+	@(link_name = "g_file_info_get_modification_date_time")
 	file_info_get_modification_date_time :: proc(info: ^FileInfo) -> ^glib.DateTime ---
 	// Gets the modification time of the current @info and sets it
 	// in @result.
@@ -15924,13 +15924,13 @@ foreign lib {
 	// It is an error to call this if the #GFileInfo does not contain
 	// %G_FILE_ATTRIBUTE_TIME_MODIFIED. If %G_FILE_ATTRIBUTE_TIME_MODIFIED_USEC is
 	// provided it will be used too.
-	@(link_name="g_file_info_get_modification_time")
+	@(link_name = "g_file_info_get_modification_time")
 	file_info_get_modification_time :: proc(info: ^FileInfo, result: ^glib.TimeVal) ---
 	// Gets the name for a file. This is guaranteed to always be set.
 	//
 	// It is an error to call this if the #GFileInfo does not contain
 	// %G_FILE_ATTRIBUTE_STANDARD_NAME.
-	@(link_name="g_file_info_get_name")
+	@(link_name = "g_file_info_get_name")
 	file_info_get_name :: proc(info: ^FileInfo) -> cstring ---
 	// Gets the file's size (in bytes). The size is retrieved through the value of
 	// the %G_FILE_ATTRIBUTE_STANDARD_SIZE attribute and is converted
@@ -15938,83 +15938,83 @@ foreign lib {
 	//
 	// It is an error to call this if the #GFileInfo does not contain
 	// %G_FILE_ATTRIBUTE_STANDARD_SIZE.
-	@(link_name="g_file_info_get_size")
+	@(link_name = "g_file_info_get_size")
 	file_info_get_size :: proc(info: ^FileInfo) -> i64 ---
 	// Gets the value of the sort_order attribute from the #GFileInfo.
 	// See %G_FILE_ATTRIBUTE_STANDARD_SORT_ORDER.
 	//
 	// It is an error to call this if the #GFileInfo does not contain
 	// %G_FILE_ATTRIBUTE_STANDARD_SORT_ORDER.
-	@(link_name="g_file_info_get_sort_order")
+	@(link_name = "g_file_info_get_sort_order")
 	file_info_get_sort_order :: proc(info: ^FileInfo) -> i32 ---
 	// Gets the symbolic icon for a file.
 	//
 	// It is an error to call this if the #GFileInfo does not contain
 	// %G_FILE_ATTRIBUTE_STANDARD_SYMBOLIC_ICON.
 	// return transfer: none, nullable: true
-	@(link_name="g_file_info_get_symbolic_icon")
+	@(link_name = "g_file_info_get_symbolic_icon")
 	file_info_get_symbolic_icon :: proc(info: ^FileInfo) -> ^Icon ---
 	// Gets the symlink target for a given #GFileInfo.
 	//
 	// It is an error to call this if the #GFileInfo does not contain
 	// %G_FILE_ATTRIBUTE_STANDARD_SYMLINK_TARGET.
 	// return transfer: none, nullable: true
-	@(link_name="g_file_info_get_symlink_target")
+	@(link_name = "g_file_info_get_symlink_target")
 	file_info_get_symlink_target :: proc(info: ^FileInfo) -> cstring ---
 	// Checks if a file info structure has an attribute named @attribute.
-	@(link_name="g_file_info_has_attribute")
+	@(link_name = "g_file_info_has_attribute")
 	file_info_has_attribute :: proc(info: ^FileInfo, attribute: cstring) -> b32 ---
 	// Checks if a file info structure has an attribute in the
 	// specified @name_space.
-	@(link_name="g_file_info_has_namespace")
+	@(link_name = "g_file_info_has_namespace")
 	file_info_has_namespace :: proc(info: ^FileInfo, name_space: cstring) -> b32 ---
 	// Lists the file info structure's attributes.
 	// return transfer: full, nullable: true
-	@(link_name="g_file_info_list_attributes")
+	@(link_name = "g_file_info_list_attributes")
 	file_info_list_attributes :: proc(info: ^FileInfo, name_space: cstring) -> [^]cstring ---
 	// Removes all cases of @attribute from @info if it exists.
-	@(link_name="g_file_info_remove_attribute")
+	@(link_name = "g_file_info_remove_attribute")
 	file_info_remove_attribute :: proc(info: ^FileInfo, attribute: cstring) ---
 	// Sets the %G_FILE_ATTRIBUTE_TIME_ACCESS and
 	// %G_FILE_ATTRIBUTE_TIME_ACCESS_USEC attributes in the file info to the
 	// given date/time value.
 	//
 	// %G_FILE_ATTRIBUTE_TIME_ACCESS_NSEC will be cleared.
-	@(link_name="g_file_info_set_access_date_time")
+	@(link_name = "g_file_info_set_access_date_time")
 	file_info_set_access_date_time :: proc(info: ^FileInfo, atime: ^glib.DateTime) ---
 	// Sets the @attribute to contain the given value, if possible. To unset the
 	// attribute, use %G_FILE_ATTRIBUTE_TYPE_INVALID for @type.
-	@(link_name="g_file_info_set_attribute")
+	@(link_name = "g_file_info_set_attribute")
 	file_info_set_attribute :: proc(info: ^FileInfo, attribute: cstring, type_: FileAttributeType, value_p: rawptr) ---
 	// Sets the @attribute to contain the given @attr_value,
 	// if possible.
-	@(link_name="g_file_info_set_attribute_boolean")
+	@(link_name = "g_file_info_set_attribute_boolean")
 	file_info_set_attribute_boolean :: proc(info: ^FileInfo, attribute: cstring, attr_value: b32) ---
 	// Sets the @attribute to contain the given @attr_value,
 	// if possible.
-	@(link_name="g_file_info_set_attribute_byte_string")
+	@(link_name = "g_file_info_set_attribute_byte_string")
 	file_info_set_attribute_byte_string :: proc(info: ^FileInfo, attribute: cstring, attr_value: cstring) ---
 	// Sets the @attribute to contain the given @attr_value,
 	// if possible.
 	//
 	// This function is meant to be used by language bindings that have specific
 	// handling for Unix paths.
-	@(link_name="g_file_info_set_attribute_file_path")
+	@(link_name = "g_file_info_set_attribute_file_path")
 	file_info_set_attribute_file_path :: proc(info: ^FileInfo, attribute: cstring, attr_value: cstring) ---
 	// Sets the @attribute to contain the given @attr_value,
 	// if possible.
-	@(link_name="g_file_info_set_attribute_int32")
+	@(link_name = "g_file_info_set_attribute_int32")
 	file_info_set_attribute_int32 :: proc(info: ^FileInfo, attribute: cstring, attr_value: i32) ---
 	// Sets the @attribute to contain the given @attr_value,
 	// if possible.
-	@(link_name="g_file_info_set_attribute_int64")
+	@(link_name = "g_file_info_set_attribute_int64")
 	file_info_set_attribute_int64 :: proc(info: ^FileInfo, attribute: cstring, attr_value: i64) ---
 	// Sets @mask on @info to match specific attribute types.
-	@(link_name="g_file_info_set_attribute_mask")
+	@(link_name = "g_file_info_set_attribute_mask")
 	file_info_set_attribute_mask :: proc(info: ^FileInfo, mask: ^FileAttributeMatcher) ---
 	// Sets the @attribute to contain the given @attr_value,
 	// if possible.
-	@(link_name="g_file_info_set_attribute_object")
+	@(link_name = "g_file_info_set_attribute_object")
 	file_info_set_attribute_object :: proc(info: ^FileInfo, attribute: cstring, attr_value: ^gobject.Object) ---
 	// Sets the attribute status for an attribute key. This is only
 	// needed by external code that implement g_file_set_attributes_from_info()
@@ -16022,100 +16022,100 @@ foreign lib {
 	//
 	// The attribute must exist in @info for this to work. Otherwise %FALSE
 	// is returned and @info is unchanged.
-	@(link_name="g_file_info_set_attribute_status")
+	@(link_name = "g_file_info_set_attribute_status")
 	file_info_set_attribute_status :: proc(info: ^FileInfo, attribute: cstring, status: FileAttributeStatus) -> b32 ---
 	// Sets the @attribute to contain the given @attr_value,
 	// if possible.
-	@(link_name="g_file_info_set_attribute_string")
+	@(link_name = "g_file_info_set_attribute_string")
 	file_info_set_attribute_string :: proc(info: ^FileInfo, attribute: cstring, attr_value: cstring) ---
 	// Sets the @attribute to contain the given @attr_value,
 	// if possible.
 	//
 	// Sinze: 2.22
-	@(link_name="g_file_info_set_attribute_stringv")
+	@(link_name = "g_file_info_set_attribute_stringv")
 	file_info_set_attribute_stringv :: proc(info: ^FileInfo, attribute: cstring, attr_value: [^]cstring) ---
 	// Sets the @attribute to contain the given @attr_value,
 	// if possible.
-	@(link_name="g_file_info_set_attribute_uint32")
+	@(link_name = "g_file_info_set_attribute_uint32")
 	file_info_set_attribute_uint32 :: proc(info: ^FileInfo, attribute: cstring, attr_value: u32) ---
 	// Sets the @attribute to contain the given @attr_value,
 	// if possible.
-	@(link_name="g_file_info_set_attribute_uint64")
+	@(link_name = "g_file_info_set_attribute_uint64")
 	file_info_set_attribute_uint64 :: proc(info: ^FileInfo, attribute: cstring, attr_value: u64) ---
 	// Sets the content type attribute for a given #GFileInfo.
 	// See %G_FILE_ATTRIBUTE_STANDARD_CONTENT_TYPE.
-	@(link_name="g_file_info_set_content_type")
+	@(link_name = "g_file_info_set_content_type")
 	file_info_set_content_type :: proc(info: ^FileInfo, content_type: cstring) ---
 	// Sets the %G_FILE_ATTRIBUTE_TIME_CREATED and
 	// %G_FILE_ATTRIBUTE_TIME_CREATED_USEC attributes in the file info to the
 	// given date/time value.
 	//
 	// %G_FILE_ATTRIBUTE_TIME_CREATED_NSEC will be cleared.
-	@(link_name="g_file_info_set_creation_date_time")
+	@(link_name = "g_file_info_set_creation_date_time")
 	file_info_set_creation_date_time :: proc(info: ^FileInfo, creation_time: ^glib.DateTime) ---
 	// Sets the display name for the current #GFileInfo.
 	// See %G_FILE_ATTRIBUTE_STANDARD_DISPLAY_NAME.
-	@(link_name="g_file_info_set_display_name")
+	@(link_name = "g_file_info_set_display_name")
 	file_info_set_display_name :: proc(info: ^FileInfo, display_name: cstring) ---
 	// Sets the edit name for the current file.
 	// See %G_FILE_ATTRIBUTE_STANDARD_EDIT_NAME.
-	@(link_name="g_file_info_set_edit_name")
+	@(link_name = "g_file_info_set_edit_name")
 	file_info_set_edit_name :: proc(info: ^FileInfo, edit_name: cstring) ---
 	// Sets the file type in a #GFileInfo to @type.
 	// See %G_FILE_ATTRIBUTE_STANDARD_TYPE.
-	@(link_name="g_file_info_set_file_type")
+	@(link_name = "g_file_info_set_file_type")
 	file_info_set_file_type :: proc(info: ^FileInfo, type_: FileType) ---
 	// Sets the icon for a given #GFileInfo.
 	// See %G_FILE_ATTRIBUTE_STANDARD_ICON.
-	@(link_name="g_file_info_set_icon")
+	@(link_name = "g_file_info_set_icon")
 	file_info_set_icon :: proc(info: ^FileInfo, icon: ^Icon) ---
 	// Sets the "is_hidden" attribute in a #GFileInfo according to @is_hidden.
 	// See %G_FILE_ATTRIBUTE_STANDARD_IS_HIDDEN.
-	@(link_name="g_file_info_set_is_hidden")
+	@(link_name = "g_file_info_set_is_hidden")
 	file_info_set_is_hidden :: proc(info: ^FileInfo, is_hidden: b32) ---
 	// Sets the "is_symlink" attribute in a #GFileInfo according to @is_symlink.
 	// See %G_FILE_ATTRIBUTE_STANDARD_IS_SYMLINK.
-	@(link_name="g_file_info_set_is_symlink")
+	@(link_name = "g_file_info_set_is_symlink")
 	file_info_set_is_symlink :: proc(info: ^FileInfo, is_symlink: b32) ---
 	// Sets the %G_FILE_ATTRIBUTE_TIME_MODIFIED and
 	// %G_FILE_ATTRIBUTE_TIME_MODIFIED_USEC attributes in the file info to the
 	// given date/time value.
 	//
 	// %G_FILE_ATTRIBUTE_TIME_MODIFIED_NSEC will be cleared.
-	@(link_name="g_file_info_set_modification_date_time")
+	@(link_name = "g_file_info_set_modification_date_time")
 	file_info_set_modification_date_time :: proc(info: ^FileInfo, mtime: ^glib.DateTime) ---
 	// Sets the %G_FILE_ATTRIBUTE_TIME_MODIFIED and
 	// %G_FILE_ATTRIBUTE_TIME_MODIFIED_USEC attributes in the file info to the
 	// given time value.
 	//
 	// %G_FILE_ATTRIBUTE_TIME_MODIFIED_NSEC will be cleared.
-	@(link_name="g_file_info_set_modification_time")
+	@(link_name = "g_file_info_set_modification_time")
 	file_info_set_modification_time :: proc(info: ^FileInfo, mtime: ^glib.TimeVal) ---
 	// Sets the name attribute for the current #GFileInfo.
 	// See %G_FILE_ATTRIBUTE_STANDARD_NAME.
-	@(link_name="g_file_info_set_name")
+	@(link_name = "g_file_info_set_name")
 	file_info_set_name :: proc(info: ^FileInfo, name: cstring) ---
 	// Sets the %G_FILE_ATTRIBUTE_STANDARD_SIZE attribute in the file info
 	// to the given size.
-	@(link_name="g_file_info_set_size")
+	@(link_name = "g_file_info_set_size")
 	file_info_set_size :: proc(info: ^FileInfo, size: i64) ---
 	// Sets the sort order attribute in the file info structure. See
 	// %G_FILE_ATTRIBUTE_STANDARD_SORT_ORDER.
-	@(link_name="g_file_info_set_sort_order")
+	@(link_name = "g_file_info_set_sort_order")
 	file_info_set_sort_order :: proc(info: ^FileInfo, sort_order: i32) ---
 	// Sets the symbolic icon for a given #GFileInfo.
 	// See %G_FILE_ATTRIBUTE_STANDARD_SYMBOLIC_ICON.
-	@(link_name="g_file_info_set_symbolic_icon")
+	@(link_name = "g_file_info_set_symbolic_icon")
 	file_info_set_symbolic_icon :: proc(info: ^FileInfo, icon: ^Icon) ---
 	// Sets the %G_FILE_ATTRIBUTE_STANDARD_SYMLINK_TARGET attribute in the file info
 	// to the given symlink target.
-	@(link_name="g_file_info_set_symlink_target")
+	@(link_name = "g_file_info_set_symlink_target")
 	file_info_set_symlink_target :: proc(info: ^FileInfo, symlink_target: cstring) ---
 	// Unsets a mask set by g_file_info_set_attribute_mask(), if one
 	// is set.
-	@(link_name="g_file_info_unset_attribute_mask")
+	@(link_name = "g_file_info_unset_attribute_mask")
 	file_info_unset_attribute_mask :: proc(info: ^FileInfo) ---
-	@(link_name="g_file_input_stream_get_type")
+	@(link_name = "g_file_input_stream_get_type")
 	file_input_stream_get_type :: proc() -> c.size_t ---
 	// Queries a file input stream the given @attributes. This function blocks
 	// while querying the stream. For the asynchronous (non-blocking) version
@@ -16123,7 +16123,7 @@ foreign lib {
 	// stream is blocked, the stream will set the pending flag internally, and
 	// any other operations on the stream will fail with %G_IO_ERROR_PENDING.
 	// return transfer: full, nullable: false
-	@(link_name="g_file_input_stream_query_info")
+	@(link_name = "g_file_input_stream_query_info")
 	file_input_stream_query_info :: proc(stream: ^FileInputStream, attributes: cstring, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^FileInfo ---
 	// Queries the stream information asynchronously.
 	// When the operation is finished @callback will be called.
@@ -16136,16 +16136,16 @@ foreign lib {
 	// If @cancellable is not %NULL, then the operation can be cancelled by
 	// triggering the cancellable object from another thread. If the operation
 	// was cancelled, the error %G_IO_ERROR_CANCELLED will be set
-	@(link_name="g_file_input_stream_query_info_async")
+	@(link_name = "g_file_input_stream_query_info_async")
 	file_input_stream_query_info_async :: proc(stream: ^FileInputStream, attributes: cstring, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes an asynchronous info query operation.
 	// return transfer: full, nullable: false
-	@(link_name="g_file_input_stream_query_info_finish")
+	@(link_name = "g_file_input_stream_query_info_finish")
 	file_input_stream_query_info_finish :: proc(stream: ^FileInputStream, result: ^AsyncResult, error_: ^^glib.Error) -> ^FileInfo ---
-	@(link_name="g_file_monitor_get_type")
+	@(link_name = "g_file_monitor_get_type")
 	file_monitor_get_type :: proc() -> c.size_t ---
 	// Cancels a file monitor.
-	@(link_name="g_file_monitor_cancel")
+	@(link_name = "g_file_monitor_cancel")
 	file_monitor_cancel :: proc(monitor: ^FileMonitor) -> b32 ---
 	// Emits the #GFileMonitor::changed signal if a change
 	// has taken place. Should be called from file monitor
@@ -16154,22 +16154,22 @@ foreign lib {
 	// Implementations are responsible to call this method from the
 	// thread-default main context (see [method@GLib.MainContext.push_thread_default])
 	// of the thread that the monitor was created in.
-	@(link_name="g_file_monitor_emit_event")
+	@(link_name = "g_file_monitor_emit_event")
 	file_monitor_emit_event :: proc(monitor: ^FileMonitor, child: ^File, other_file: ^File, event_type: FileMonitorEvent) ---
 	// Returns whether the monitor is canceled.
-	@(link_name="g_file_monitor_is_cancelled")
+	@(link_name = "g_file_monitor_is_cancelled")
 	file_monitor_is_cancelled :: proc(monitor: ^FileMonitor) -> b32 ---
 	// Sets the rate limit to which the @monitor will report
 	// consecutive change events to the same file.
-	@(link_name="g_file_monitor_set_rate_limit")
+	@(link_name = "g_file_monitor_set_rate_limit")
 	file_monitor_set_rate_limit :: proc(monitor: ^FileMonitor, limit_msecs: c.int) ---
-	@(link_name="g_file_output_stream_get_type")
+	@(link_name = "g_file_output_stream_get_type")
 	file_output_stream_get_type :: proc() -> c.size_t ---
 	// Gets the entity tag for the file when it has been written.
 	// This must be called after the stream has been written
 	// and closed, as the etag can change while writing.
 	// return transfer: full, nullable: true
-	@(link_name="g_file_output_stream_get_etag")
+	@(link_name = "g_file_output_stream_get_etag")
 	file_output_stream_get_etag :: proc(stream: ^FileOutputStream) -> cstring ---
 	// Queries a file output stream for the given @attributes.
 	// This function blocks while querying the stream. For the asynchronous
@@ -16189,7 +16189,7 @@ foreign lib {
 	// was cancelled, the error %G_IO_ERROR_CANCELLED will be set, and %NULL will
 	// be returned.
 	// return transfer: full, nullable: false
-	@(link_name="g_file_output_stream_query_info")
+	@(link_name = "g_file_output_stream_query_info")
 	file_output_stream_query_info :: proc(stream: ^FileOutputStream, attributes: cstring, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^FileInfo ---
 	// Asynchronously queries the @stream for a #GFileInfo. When completed,
 	// @callback will be called with a #GAsyncResult which can be used to
@@ -16197,72 +16197,72 @@ foreign lib {
 	//
 	// For the synchronous version of this function, see
 	// g_file_output_stream_query_info().
-	@(link_name="g_file_output_stream_query_info_async")
+	@(link_name = "g_file_output_stream_query_info_async")
 	file_output_stream_query_info_async :: proc(stream: ^FileOutputStream, attributes: cstring, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finalizes the asynchronous query started
 	// by g_file_output_stream_query_info_async().
 	// return transfer: full, nullable: false
-	@(link_name="g_file_output_stream_query_info_finish")
+	@(link_name = "g_file_output_stream_query_info_finish")
 	file_output_stream_query_info_finish :: proc(stream: ^FileOutputStream, result: ^AsyncResult, error_: ^^glib.Error) -> ^FileInfo ---
-	@(link_name="g_filename_completer_get_type")
+	@(link_name = "g_filename_completer_get_type")
 	filename_completer_get_type :: proc() -> c.size_t ---
 	// Creates a new filename completer.
 	// return transfer: full, nullable: false
-	@(link_name="g_filename_completer_new")
+	@(link_name = "g_filename_completer_new")
 	filename_completer_new :: proc() -> ^FilenameCompleter ---
 	// Obtains a suffix completion for @initial_text from @completer.
 	//
 	// Suffix will be an empty string if there's no shared suffix among matching
 	// completions. If there's no matching completions anyway, `NULL` is returned.
 	// return transfer: full, nullable: true
-	@(link_name="g_filename_completer_get_completion_suffix")
+	@(link_name = "g_filename_completer_get_completion_suffix")
 	filename_completer_get_completion_suffix :: proc(completer: ^FilenameCompleter, initial_text: cstring) -> cstring ---
 	// Gets an array of completion strings for a given initial text.
 	// return transfer: full, nullable: false
-	@(link_name="g_filename_completer_get_completions")
+	@(link_name = "g_filename_completer_get_completions")
 	filename_completer_get_completions :: proc(completer: ^FilenameCompleter, initial_text: cstring) -> [^]cstring ---
 	// If @dirs_only is %TRUE, @completer will only
 	// complete directory names, and not file names.
 	//
 	// This function needs to be called before waiting for results from the
 	// completer to be populated.
-	@(link_name="g_filename_completer_set_dirs_only")
+	@(link_name = "g_filename_completer_set_dirs_only")
 	filename_completer_set_dirs_only :: proc(completer: ^FilenameCompleter, dirs_only: b32) ---
-	@(link_name="g_filter_input_stream_get_type")
+	@(link_name = "g_filter_input_stream_get_type")
 	filter_input_stream_get_type :: proc() -> c.size_t ---
 	// Gets the base stream for the filter stream.
-	@(link_name="g_filter_input_stream_get_base_stream")
+	@(link_name = "g_filter_input_stream_get_base_stream")
 	filter_input_stream_get_base_stream :: proc(stream: ^FilterInputStream) -> ^InputStream ---
 	// Returns whether the base stream will be closed when @stream is
 	// closed.
-	@(link_name="g_filter_input_stream_get_close_base_stream")
+	@(link_name = "g_filter_input_stream_get_close_base_stream")
 	filter_input_stream_get_close_base_stream :: proc(stream: ^FilterInputStream) -> b32 ---
 	// Sets whether the base stream will be closed when @stream is closed.
-	@(link_name="g_filter_input_stream_set_close_base_stream")
+	@(link_name = "g_filter_input_stream_set_close_base_stream")
 	filter_input_stream_set_close_base_stream :: proc(stream: ^FilterInputStream, close_base: b32) ---
-	@(link_name="g_filter_output_stream_get_type")
+	@(link_name = "g_filter_output_stream_get_type")
 	filter_output_stream_get_type :: proc() -> c.size_t ---
 	// Gets the base stream for the filter stream.
-	@(link_name="g_filter_output_stream_get_base_stream")
+	@(link_name = "g_filter_output_stream_get_base_stream")
 	filter_output_stream_get_base_stream :: proc(stream: ^FilterOutputStream) -> ^OutputStream ---
 	// Returns whether the base stream will be closed when @stream is
 	// closed.
-	@(link_name="g_filter_output_stream_get_close_base_stream")
+	@(link_name = "g_filter_output_stream_get_close_base_stream")
 	filter_output_stream_get_close_base_stream :: proc(stream: ^FilterOutputStream) -> b32 ---
 	// Sets whether the base stream will be closed when @stream is closed.
-	@(link_name="g_filter_output_stream_set_close_base_stream")
+	@(link_name = "g_filter_output_stream_set_close_base_stream")
 	filter_output_stream_set_close_base_stream :: proc(stream: ^FilterOutputStream, close_base: b32) ---
-	@(link_name="g_io_module_get_type")
+	@(link_name = "g_io_module_get_type")
 	io_module_get_type :: proc() -> c.size_t ---
 	// Creates a new GIOModule that will load the specific
 	// shared library when in use.
 	// return transfer: full, nullable: false
-	@(link_name="g_io_module_new")
+	@(link_name = "g_io_module_new")
 	io_module_new :: proc(filename: cstring) -> ^IOModule ---
-	@(link_name="g_io_stream_get_type")
+	@(link_name = "g_io_stream_get_type")
 	io_stream_get_type :: proc() -> c.size_t ---
 	// Clears the pending flag on @stream.
-	@(link_name="g_io_stream_clear_pending")
+	@(link_name = "g_io_stream_clear_pending")
 	io_stream_clear_pending :: proc(stream: ^IOStream) ---
 	// Closes the stream, releasing resources related to it. This will also
 	// close the individual input and output streams, if they are not already
@@ -16297,7 +16297,7 @@ foreign lib {
 	//
 	// The default implementation of this method just calls close on the
 	// individual input/output streams.
-	@(link_name="g_io_stream_close")
+	@(link_name = "g_io_stream_close")
 	io_stream_close :: proc(stream: ^IOStream, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Requests an asynchronous close of the stream, releasing resources
 	// related to it. When the operation is finished @callback will be
@@ -16309,29 +16309,29 @@ foreign lib {
 	// The asynchronous methods have a default fallback that uses threads
 	// to implement asynchronicity, so they are optional for inheriting
 	// classes. However, if you override one you must override all.
-	@(link_name="g_io_stream_close_async")
+	@(link_name = "g_io_stream_close_async")
 	io_stream_close_async :: proc(stream: ^IOStream, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Closes a stream.
-	@(link_name="g_io_stream_close_finish")
+	@(link_name = "g_io_stream_close_finish")
 	io_stream_close_finish :: proc(stream: ^IOStream, result: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
 	// Gets the input stream for this object. This is used
 	// for reading.
-	@(link_name="g_io_stream_get_input_stream")
+	@(link_name = "g_io_stream_get_input_stream")
 	io_stream_get_input_stream :: proc(stream: ^IOStream) -> ^InputStream ---
 	// Gets the output stream for this object. This is used for
 	// writing.
-	@(link_name="g_io_stream_get_output_stream")
+	@(link_name = "g_io_stream_get_output_stream")
 	io_stream_get_output_stream :: proc(stream: ^IOStream) -> ^OutputStream ---
 	// Checks if a stream has pending actions.
-	@(link_name="g_io_stream_has_pending")
+	@(link_name = "g_io_stream_has_pending")
 	io_stream_has_pending :: proc(stream: ^IOStream) -> b32 ---
 	// Checks if a stream is closed.
-	@(link_name="g_io_stream_is_closed")
+	@(link_name = "g_io_stream_is_closed")
 	io_stream_is_closed :: proc(stream: ^IOStream) -> b32 ---
 	// Sets @stream to have actions pending. If the pending flag is
 	// already set or @stream is closed, it will return %FALSE and set
 	// @error.
-	@(link_name="g_io_stream_set_pending")
+	@(link_name = "g_io_stream_set_pending")
 	io_stream_set_pending :: proc(stream: ^IOStream, error_: ^^glib.Error) -> b32 ---
 	// Asynchronously splice the output stream of @stream1 to the input stream of
 	// @stream2, and splice the output stream of @stream2 to the input stream of
@@ -16340,47 +16340,47 @@ foreign lib {
 	// When the operation is finished @callback will be called.
 	// You can then call g_io_stream_splice_finish() to get the
 	// result of the operation.
-	@(link_name="g_io_stream_splice_async")
+	@(link_name = "g_io_stream_splice_async")
 	io_stream_splice_async :: proc(stream1: ^IOStream, stream2: ^IOStream, flags: IOStreamSpliceFlags, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes an asynchronous io stream splice operation.
-	@(link_name="g_io_stream_splice_finish")
+	@(link_name = "g_io_stream_splice_finish")
 	io_stream_splice_finish :: proc(result: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
-	@(link_name="g_ip_tos_message_get_type")
+	@(link_name = "g_ip_tos_message_get_type")
 	ip_tos_message_get_type :: proc() -> c.size_t ---
 	// Creates a new type-of-service message with given DSCP and ECN values.
 	// return transfer: full, nullable: false
-	@(link_name="g_ip_tos_message_new")
+	@(link_name = "g_ip_tos_message_new")
 	ip_tos_message_new :: proc(dscp: u8, ecn: EcnCodePoint) -> ^SocketControlMessage ---
 	// Gets the differentiated services code point stored in @message.
-	@(link_name="g_ip_tos_message_get_dscp")
+	@(link_name = "g_ip_tos_message_get_dscp")
 	ip_tos_message_get_dscp :: proc(message: ^IPTosMessage) -> u8 ---
 	// Gets the Explicit Congestion Notification code point stored in @message.
-	@(link_name="g_ip_tos_message_get_ecn")
+	@(link_name = "g_ip_tos_message_get_ecn")
 	ip_tos_message_get_ecn :: proc(message: ^IPTosMessage) -> EcnCodePoint ---
-	@(link_name="g_ipv6_tclass_message_get_type")
+	@(link_name = "g_ipv6_tclass_message_get_type")
 	ipv6_tclass_message_get_type :: proc() -> c.size_t ---
 	// Creates a new traffic class message with given DSCP and ECN values.
 	// return transfer: full, nullable: false
-	@(link_name="g_ipv6_tclass_message_new")
+	@(link_name = "g_ipv6_tclass_message_new")
 	ipv6_tclass_message_new :: proc(dscp: u8, ecn: EcnCodePoint) -> ^SocketControlMessage ---
 	// Gets the differentiated services code point stored in @message.
-	@(link_name="g_ipv6_tclass_message_get_dscp")
+	@(link_name = "g_ipv6_tclass_message_get_dscp")
 	ipv6_tclass_message_get_dscp :: proc(message: ^IPv6TclassMessage) -> u8 ---
 	// Gets the Explicit Congestion Notification code point stored in @message.
-	@(link_name="g_ipv6_tclass_message_get_ecn")
+	@(link_name = "g_ipv6_tclass_message_get_ecn")
 	ipv6_tclass_message_get_ecn :: proc(message: ^IPv6TclassMessage) -> EcnCodePoint ---
-	@(link_name="g_inet_address_get_type")
+	@(link_name = "g_inet_address_get_type")
 	inet_address_get_type :: proc() -> c.size_t ---
 	// Creates a #GInetAddress for the "any" address (unassigned/"don't
 	// care") for @family.
 	// return transfer: full, nullable: false
-	@(link_name="g_inet_address_new_any")
+	@(link_name = "g_inet_address_new_any")
 	inet_address_new_any :: proc(family: SocketFamily) -> ^InetAddress ---
 	// Creates a new #GInetAddress from the given @family and @bytes.
 	// @bytes should be 4 bytes for %G_SOCKET_FAMILY_IPV4 and 16 bytes for
 	// %G_SOCKET_FAMILY_IPV6.
 	// return transfer: full, nullable: false
-	@(link_name="g_inet_address_new_from_bytes")
+	@(link_name = "g_inet_address_new_from_bytes")
 	inet_address_new_from_bytes :: proc(bytes: [^]u8, family: SocketFamily) -> ^InetAddress ---
 	// Creates a new [class@Gio.InetAddress] from the given @family, @bytes
 	// and @scope_id.
@@ -16388,7 +16388,7 @@ foreign lib {
 	// @bytes must be 4 bytes for [enum@Gio.SocketFamily.IPV4] and 16 bytes for
 	// [enum@Gio.SocketFamily.IPV6].
 	// return transfer: full, nullable: false
-	@(link_name="g_inet_address_new_from_bytes_with_ipv6_info")
+	@(link_name = "g_inet_address_new_from_bytes_with_ipv6_info")
 	inet_address_new_from_bytes_with_ipv6_info :: proc(bytes: [^]u8, family: SocketFamily, flowinfo: u32, scope_id: u32) -> ^InetAddress ---
 	// Parses @string as an IP address and creates a new #GInetAddress.
 	//
@@ -16396,105 +16396,105 @@ foreign lib {
 	// (separated from the address by a `%`). Note that currently this
 	// behavior is platform specific. This may change in a future release.
 	// return transfer: full, nullable: true
-	@(link_name="g_inet_address_new_from_string")
+	@(link_name = "g_inet_address_new_from_string")
 	inet_address_new_from_string :: proc(string_: cstring) -> ^InetAddress ---
 	// Creates a #GInetAddress for the loopback address for @family.
 	// return transfer: full, nullable: false
-	@(link_name="g_inet_address_new_loopback")
+	@(link_name = "g_inet_address_new_loopback")
 	inet_address_new_loopback :: proc(family: SocketFamily) -> ^InetAddress ---
 	// Checks if two #GInetAddress instances are equal, e.g. the same address.
-	@(link_name="g_inet_address_equal")
+	@(link_name = "g_inet_address_equal")
 	inet_address_equal :: proc(address: ^InetAddress, other_address: ^InetAddress) -> b32 ---
 	// Gets @address's family
-	@(link_name="g_inet_address_get_family")
+	@(link_name = "g_inet_address_get_family")
 	inet_address_get_family :: proc(address: ^InetAddress) -> SocketFamily ---
 	// Gets the value of [property@Gio.InetAddress:flowinfo].
-	@(link_name="g_inet_address_get_flowinfo")
+	@(link_name = "g_inet_address_get_flowinfo")
 	inet_address_get_flowinfo :: proc(address: ^InetAddress) -> u32 ---
 	// Tests whether @address is the "any" address for its family.
-	@(link_name="g_inet_address_get_is_any")
+	@(link_name = "g_inet_address_get_is_any")
 	inet_address_get_is_any :: proc(address: ^InetAddress) -> b32 ---
 	// Tests whether @address is a link-local address (that is, if it
 	// identifies a host on a local network that is not connected to the
 	// Internet).
-	@(link_name="g_inet_address_get_is_link_local")
+	@(link_name = "g_inet_address_get_is_link_local")
 	inet_address_get_is_link_local :: proc(address: ^InetAddress) -> b32 ---
 	// Tests whether @address is the loopback address for its family.
-	@(link_name="g_inet_address_get_is_loopback")
+	@(link_name = "g_inet_address_get_is_loopback")
 	inet_address_get_is_loopback :: proc(address: ^InetAddress) -> b32 ---
 	// Tests whether @address is a global multicast address.
-	@(link_name="g_inet_address_get_is_mc_global")
+	@(link_name = "g_inet_address_get_is_mc_global")
 	inet_address_get_is_mc_global :: proc(address: ^InetAddress) -> b32 ---
 	// Tests whether @address is a link-local multicast address.
-	@(link_name="g_inet_address_get_is_mc_link_local")
+	@(link_name = "g_inet_address_get_is_mc_link_local")
 	inet_address_get_is_mc_link_local :: proc(address: ^InetAddress) -> b32 ---
 	// Tests whether @address is a node-local multicast address.
-	@(link_name="g_inet_address_get_is_mc_node_local")
+	@(link_name = "g_inet_address_get_is_mc_node_local")
 	inet_address_get_is_mc_node_local :: proc(address: ^InetAddress) -> b32 ---
 	// Tests whether @address is an organization-local multicast address.
-	@(link_name="g_inet_address_get_is_mc_org_local")
+	@(link_name = "g_inet_address_get_is_mc_org_local")
 	inet_address_get_is_mc_org_local :: proc(address: ^InetAddress) -> b32 ---
 	// Tests whether @address is a site-local multicast address.
-	@(link_name="g_inet_address_get_is_mc_site_local")
+	@(link_name = "g_inet_address_get_is_mc_site_local")
 	inet_address_get_is_mc_site_local :: proc(address: ^InetAddress) -> b32 ---
 	// Tests whether @address is a multicast address.
-	@(link_name="g_inet_address_get_is_multicast")
+	@(link_name = "g_inet_address_get_is_multicast")
 	inet_address_get_is_multicast :: proc(address: ^InetAddress) -> b32 ---
 	// Tests whether @address is a site-local address such as 10.0.0.1
 	// (that is, the address identifies a host on a local network that can
 	// not be reached directly from the Internet, but which may have
 	// outgoing Internet connectivity via a NAT or firewall).
-	@(link_name="g_inet_address_get_is_site_local")
+	@(link_name = "g_inet_address_get_is_site_local")
 	inet_address_get_is_site_local :: proc(address: ^InetAddress) -> b32 ---
 	// Gets the size of the native raw binary address for @address. This
 	// is the size of the data that you get from g_inet_address_to_bytes().
-	@(link_name="g_inet_address_get_native_size")
+	@(link_name = "g_inet_address_get_native_size")
 	inet_address_get_native_size :: proc(address: ^InetAddress) -> c.size_t ---
 	// Gets the value of [property@Gio.InetAddress:scope-id].
-	@(link_name="g_inet_address_get_scope_id")
+	@(link_name = "g_inet_address_get_scope_id")
 	inet_address_get_scope_id :: proc(address: ^InetAddress) -> u32 ---
 	// Converts @address to string form.
 	// return transfer: full, nullable: false
-	@(link_name="g_inet_address_to_string")
+	@(link_name = "g_inet_address_to_string")
 	inet_address_to_string :: proc(address: ^InetAddress) -> cstring ---
-	@(link_name="g_inet_address_mask_get_type")
+	@(link_name = "g_inet_address_mask_get_type")
 	inet_address_mask_get_type :: proc() -> c.size_t ---
 	// Creates a new #GInetAddressMask representing all addresses whose
 	// first @length bits match @addr.
 	// return transfer: full, nullable: false
-	@(link_name="g_inet_address_mask_new")
+	@(link_name = "g_inet_address_mask_new")
 	inet_address_mask_new :: proc(addr: ^InetAddress, length: c.uint, error_: ^^glib.Error) -> ^InetAddressMask ---
 	// Parses @mask_string as an IP address and (optional) length, and
 	// creates a new #GInetAddressMask. The length, if present, is
 	// delimited by a "/". If it is not present, then the length is
 	// assumed to be the full length of the address.
 	// return transfer: full, nullable: false
-	@(link_name="g_inet_address_mask_new_from_string")
+	@(link_name = "g_inet_address_mask_new_from_string")
 	inet_address_mask_new_from_string :: proc(mask_string: cstring, error_: ^^glib.Error) -> ^InetAddressMask ---
 	// Tests if @mask and @mask2 are the same mask.
-	@(link_name="g_inet_address_mask_equal")
+	@(link_name = "g_inet_address_mask_equal")
 	inet_address_mask_equal :: proc(mask: ^InetAddressMask, mask2: ^InetAddressMask) -> b32 ---
 	// Gets @mask's base address
-	@(link_name="g_inet_address_mask_get_address")
+	@(link_name = "g_inet_address_mask_get_address")
 	inet_address_mask_get_address :: proc(mask: ^InetAddressMask) -> ^InetAddress ---
 	// Gets the #GSocketFamily of @mask's address
-	@(link_name="g_inet_address_mask_get_family")
+	@(link_name = "g_inet_address_mask_get_family")
 	inet_address_mask_get_family :: proc(mask: ^InetAddressMask) -> SocketFamily ---
 	// Gets @mask's length
-	@(link_name="g_inet_address_mask_get_length")
+	@(link_name = "g_inet_address_mask_get_length")
 	inet_address_mask_get_length :: proc(mask: ^InetAddressMask) -> c.uint ---
 	// Tests if @address falls within the range described by @mask.
-	@(link_name="g_inet_address_mask_matches")
+	@(link_name = "g_inet_address_mask_matches")
 	inet_address_mask_matches :: proc(mask: ^InetAddressMask, address: ^InetAddress) -> b32 ---
 	// Converts @mask back to its corresponding string form.
 	// return transfer: full, nullable: false
-	@(link_name="g_inet_address_mask_to_string")
+	@(link_name = "g_inet_address_mask_to_string")
 	inet_address_mask_to_string :: proc(mask: ^InetAddressMask) -> cstring ---
-	@(link_name="g_inet_socket_address_get_type")
+	@(link_name = "g_inet_socket_address_get_type")
 	inet_socket_address_get_type :: proc() -> c.size_t ---
 	// Creates a new #GInetSocketAddress for @address and @port.
 	// return transfer: full, nullable: false
-	@(link_name="g_inet_socket_address_new")
+	@(link_name = "g_inet_socket_address_new")
 	inet_socket_address_new :: proc(address: ^InetAddress, port: u16) -> ^SocketAddress ---
 	// Creates a new #GInetSocketAddress for @address and @port.
 	//
@@ -16502,30 +16502,30 @@ foreign lib {
 	// (separated from the address by a `%`). Note that currently this
 	// behavior is platform specific. This may change in a future release.
 	// return transfer: full, nullable: true
-	@(link_name="g_inet_socket_address_new_from_string")
+	@(link_name = "g_inet_socket_address_new_from_string")
 	inet_socket_address_new_from_string :: proc(address: cstring, port: c.uint) -> ^SocketAddress ---
 	// Gets @address's #GInetAddress.
-	@(link_name="g_inet_socket_address_get_address")
+	@(link_name = "g_inet_socket_address_get_address")
 	inet_socket_address_get_address :: proc(address: ^InetSocketAddress) -> ^InetAddress ---
 	// Gets the `sin6_flowinfo` field from @address,
 	// which must be an IPv6 address.
 	//
 	// If not overridden this value will be inherited from [property@Gio.InetSocketAddress:address].
-	@(link_name="g_inet_socket_address_get_flowinfo")
+	@(link_name = "g_inet_socket_address_get_flowinfo")
 	inet_socket_address_get_flowinfo :: proc(address: ^InetSocketAddress) -> u32 ---
 	// Gets @address's port.
-	@(link_name="g_inet_socket_address_get_port")
+	@(link_name = "g_inet_socket_address_get_port")
 	inet_socket_address_get_port :: proc(address: ^InetSocketAddress) -> u16 ---
 	// Gets the `sin6_scope_id` field from @address,
 	// which must be an IPv6 address.
 	//
 	// If not overridden this value will be inherited from [property@Gio.InetSocketAddress:address].
-	@(link_name="g_inet_socket_address_get_scope_id")
+	@(link_name = "g_inet_socket_address_get_scope_id")
 	inet_socket_address_get_scope_id :: proc(address: ^InetSocketAddress) -> u32 ---
-	@(link_name="g_input_stream_get_type")
+	@(link_name = "g_input_stream_get_type")
 	input_stream_get_type :: proc() -> c.size_t ---
 	// Clears the pending flag on @stream.
-	@(link_name="g_input_stream_clear_pending")
+	@(link_name = "g_input_stream_clear_pending")
 	input_stream_clear_pending :: proc(stream: ^InputStream) ---
 	// Closes the stream, releasing resources related to it.
 	//
@@ -16550,7 +16550,7 @@ foreign lib {
 	// was cancelled, the error %G_IO_ERROR_CANCELLED will be returned.
 	// Cancelling a close will still leave the stream closed, but some streams
 	// can use a faster close that doesn't block to e.g. check errors.
-	@(link_name="g_input_stream_close")
+	@(link_name = "g_input_stream_close")
 	input_stream_close :: proc(stream: ^InputStream, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Requests an asynchronous closes of the stream, releasing resources related to it.
 	// When the operation is finished @callback will be called.
@@ -16562,16 +16562,16 @@ foreign lib {
 	// The asynchronous methods have a default fallback that uses threads to implement
 	// asynchronicity, so they are optional for inheriting classes. However, if you
 	// override one you must override all.
-	@(link_name="g_input_stream_close_async")
+	@(link_name = "g_input_stream_close_async")
 	input_stream_close_async :: proc(stream: ^InputStream, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes closing a stream asynchronously, started from g_input_stream_close_async().
-	@(link_name="g_input_stream_close_finish")
+	@(link_name = "g_input_stream_close_finish")
 	input_stream_close_finish :: proc(stream: ^InputStream, result: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
 	// Checks if an input stream has pending actions.
-	@(link_name="g_input_stream_has_pending")
+	@(link_name = "g_input_stream_has_pending")
 	input_stream_has_pending :: proc(stream: ^InputStream) -> b32 ---
 	// Checks if an input stream is closed.
-	@(link_name="g_input_stream_is_closed")
+	@(link_name = "g_input_stream_is_closed")
 	input_stream_is_closed :: proc(stream: ^InputStream) -> b32 ---
 	// Tries to read @count bytes from the stream into the buffer starting at
 	// @buffer. Will block during this read.
@@ -16594,7 +16594,7 @@ foreign lib {
 	// partial result will be returned, without an error.
 	//
 	// On error -1 is returned and @error is set accordingly.
-	@(link_name="g_input_stream_read")
+	@(link_name = "g_input_stream_read")
 	input_stream_read :: proc(stream: ^InputStream, buffer: [^]u8, count: c.size_t, cancellable: ^Cancellable, error_: ^^glib.Error) -> c.ssize_t ---
 	// Tries to read @count bytes from the stream into the buffer starting at
 	// @buffer. Will block during this read.
@@ -16615,7 +16615,7 @@ foreign lib {
 	// read before the error was encountered.  This functionality is only
 	// available from C.  If you need it from another language then you must
 	// write your own loop around g_input_stream_read().
-	@(link_name="g_input_stream_read_all")
+	@(link_name = "g_input_stream_read_all")
 	input_stream_read_all :: proc(stream: ^InputStream, buffer: [^]u8, count: c.size_t, bytes_read: ^c.size_t, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Request an asynchronous read of @count bytes from the stream into the
 	// buffer starting at @buffer.
@@ -16627,7 +16627,7 @@ foreign lib {
 	// Any outstanding I/O request with higher priority (lower numerical
 	// value) will be executed before an outstanding request with lower
 	// priority. Default priority is %G_PRIORITY_DEFAULT.
-	@(link_name="g_input_stream_read_all_async")
+	@(link_name = "g_input_stream_read_all_async")
 	input_stream_read_all_async :: proc(stream: ^InputStream, buffer: [^]u8, count: c.size_t, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes an asynchronous stream read operation started with
 	// [method@InputStream.read_all_async].
@@ -16638,7 +16638,7 @@ foreign lib {
 	// read before the error was encountered.  This functionality is only
 	// available from C.  If you need it from another language then you must
 	// write your own loop around g_input_stream_read_async().
-	@(link_name="g_input_stream_read_all_finish")
+	@(link_name = "g_input_stream_read_all_finish")
 	input_stream_read_all_finish :: proc(stream: ^InputStream, result: ^AsyncResult, bytes_read: ^c.size_t, error_: ^^glib.Error) -> b32 ---
 	// Request an asynchronous read of @count bytes from the stream into the buffer
 	// starting at @buffer. When the operation is finished @callback will be called.
@@ -16663,7 +16663,7 @@ foreign lib {
 	// The asynchronous methods have a default fallback that uses threads to implement
 	// asynchronicity, so they are optional for inheriting classes. However, if you
 	// override one you must override all.
-	@(link_name="g_input_stream_read_async")
+	@(link_name = "g_input_stream_read_async")
 	input_stream_read_async :: proc(stream: ^InputStream, buffer: [^]u8, count: c.size_t, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Like g_input_stream_read(), this tries to read @count bytes from
 	// the stream in a blocking fashion. However, rather than reading into
@@ -16689,7 +16689,7 @@ foreign lib {
 	//
 	// On error %NULL is returned and @error is set accordingly.
 	// return transfer: full, nullable: false
-	@(link_name="g_input_stream_read_bytes")
+	@(link_name = "g_input_stream_read_bytes")
 	input_stream_read_bytes :: proc(stream: ^InputStream, count: c.size_t, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^glib.Bytes ---
 	// Request an asynchronous read of @count bytes from the stream into a
 	// new #GBytes. When the operation is finished @callback will be
@@ -16711,19 +16711,19 @@ foreign lib {
 	// Any outstanding I/O request with higher priority (lower numerical
 	// value) will be executed before an outstanding request with lower
 	// priority. Default priority is %G_PRIORITY_DEFAULT.
-	@(link_name="g_input_stream_read_bytes_async")
+	@(link_name = "g_input_stream_read_bytes_async")
 	input_stream_read_bytes_async :: proc(stream: ^InputStream, count: c.size_t, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes an asynchronous stream read-into-#GBytes operation.
 	// return transfer: full, nullable: false
-	@(link_name="g_input_stream_read_bytes_finish")
+	@(link_name = "g_input_stream_read_bytes_finish")
 	input_stream_read_bytes_finish :: proc(stream: ^InputStream, result: ^AsyncResult, error_: ^^glib.Error) -> ^glib.Bytes ---
 	// Finishes an asynchronous stream read operation.
-	@(link_name="g_input_stream_read_finish")
+	@(link_name = "g_input_stream_read_finish")
 	input_stream_read_finish :: proc(stream: ^InputStream, result: ^AsyncResult, error_: ^^glib.Error) -> c.ssize_t ---
 	// Sets @stream to have actions pending. If the pending flag is
 	// already set or @stream is closed, it will return %FALSE and set
 	// @error.
-	@(link_name="g_input_stream_set_pending")
+	@(link_name = "g_input_stream_set_pending")
 	input_stream_set_pending :: proc(stream: ^InputStream, error_: ^^glib.Error) -> b32 ---
 	// Tries to skip @count bytes from the stream. Will block during the operation.
 	//
@@ -16739,7 +16739,7 @@ foreign lib {
 	// was cancelled, the error %G_IO_ERROR_CANCELLED will be returned. If an
 	// operation was partially finished when the operation was cancelled the
 	// partial result will be returned, without an error.
-	@(link_name="g_input_stream_skip")
+	@(link_name = "g_input_stream_skip")
 	input_stream_skip :: proc(stream: ^InputStream, count: c.size_t, cancellable: ^Cancellable, error_: ^^glib.Error) -> c.ssize_t ---
 	// Request an asynchronous skip of @count bytes from the stream.
 	// When the operation is finished @callback will be called.
@@ -16764,17 +16764,17 @@ foreign lib {
 	// The asynchronous methods have a default fallback that uses threads to
 	// implement asynchronicity, so they are optional for inheriting classes.
 	// However, if you override one, you must override all.
-	@(link_name="g_input_stream_skip_async")
+	@(link_name = "g_input_stream_skip_async")
 	input_stream_skip_async :: proc(stream: ^InputStream, count: c.size_t, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes a stream skip operation.
-	@(link_name="g_input_stream_skip_finish")
+	@(link_name = "g_input_stream_skip_finish")
 	input_stream_skip_finish :: proc(stream: ^InputStream, result: ^AsyncResult, error_: ^^glib.Error) -> c.ssize_t ---
-	@(link_name="g_list_store_get_type")
+	@(link_name = "g_list_store_get_type")
 	list_store_get_type :: proc() -> c.size_t ---
 	// Creates a new #GListStore with items of type @item_type. @item_type
 	// must be a subclass of #GObject.
 	// return transfer: full, nullable: false
-	@(link_name="g_list_store_new")
+	@(link_name = "g_list_store_new")
 	list_store_new :: proc(item_type: c.size_t) -> ^ListStore ---
 	// Appends @item to @store. @item must be of type #GListStore:item-type.
 	//
@@ -16782,7 +16782,7 @@ foreign lib {
 	//
 	// Use g_list_store_splice() to append multiple items at the same time
 	// efficiently.
-	@(link_name="g_list_store_append")
+	@(link_name = "g_list_store_append")
 	list_store_append :: proc(store: ^ListStore, item: ^gobject.Object) ---
 	// Looks up the given @item in the list store by looping over the items until
 	// the first occurrence of @item. If @item was not found, then @position will
@@ -16790,7 +16790,7 @@ foreign lib {
 	//
 	// If you need to compare the two items with a custom comparison function, use
 	// g_list_store_find_with_equal_func() with a custom #GEqualFunc instead.
-	@(link_name="g_list_store_find")
+	@(link_name = "g_list_store_find")
 	list_store_find :: proc(store: ^ListStore, item: ^gobject.Object, position: ^c.uint) -> b32 ---
 	// Looks up the given @item in the list store by looping over the items and
 	// comparing them with @equal_func until the first occurrence of @item which
@@ -16800,7 +16800,7 @@ foreign lib {
 	// @item is always passed as second parameter to @equal_func.
 	//
 	// Since GLib 2.76 it is possible to pass `NULL` for @item.
-	@(link_name="g_list_store_find_with_equal_func")
+	@(link_name = "g_list_store_find_with_equal_func")
 	list_store_find_with_equal_func :: proc(store: ^ListStore, item: ^gobject.Object, equal_func: glib.EqualFunc, position: ^c.uint) -> b32 ---
 	// Like g_list_store_find_with_equal_func() but with an additional @user_data
 	// that is passed to @equal_func.
@@ -16808,7 +16808,7 @@ foreign lib {
 	// @item is always passed as second parameter to @equal_func.
 	//
 	// Since GLib 2.76 it is possible to pass `NULL` for @item.
-	@(link_name="g_list_store_find_with_equal_func_full")
+	@(link_name = "g_list_store_find_with_equal_func_full")
 	list_store_find_with_equal_func_full :: proc(store: ^ListStore, item: ^gobject.Object, equal_func: glib.EqualFuncFull, user_data: rawptr, position: ^c.uint) -> b32 ---
 	// Inserts @item into @store at @position. @item must be of type
 	// #GListStore:item-type or derived from it. @position must be smaller
@@ -16818,7 +16818,7 @@ foreign lib {
 	//
 	// Use g_list_store_splice() to insert multiple items at the same time
 	// efficiently.
-	@(link_name="g_list_store_insert")
+	@(link_name = "g_list_store_insert")
 	list_store_insert :: proc(store: ^ListStore, position: c.uint, item: ^gobject.Object) ---
 	// Inserts @item into @store at a position to be determined by the
 	// @compare_func.
@@ -16828,20 +16828,20 @@ foreign lib {
 	// inserting items by way of this function.
 	//
 	// This function takes a ref on @item.
-	@(link_name="g_list_store_insert_sorted")
+	@(link_name = "g_list_store_insert_sorted")
 	list_store_insert_sorted :: proc(store: ^ListStore, item: ^gobject.Object, compare_func: glib.CompareDataFunc, user_data: rawptr) -> c.uint ---
 	// Removes the item from @store that is at @position. @position must be
 	// smaller than the current length of the list.
 	//
 	// Use g_list_store_splice() to remove multiple items at the same time
 	// efficiently.
-	@(link_name="g_list_store_remove")
+	@(link_name = "g_list_store_remove")
 	list_store_remove :: proc(store: ^ListStore, position: c.uint) ---
 	// Removes all items from @store.
-	@(link_name="g_list_store_remove_all")
+	@(link_name = "g_list_store_remove_all")
 	list_store_remove_all :: proc(store: ^ListStore) ---
 	// Sort the items in @store according to @compare_func.
-	@(link_name="g_list_store_sort")
+	@(link_name = "g_list_store_sort")
 	list_store_sort :: proc(store: ^ListStore, compare_func: glib.CompareDataFunc, user_data: rawptr) ---
 	// Changes @store by removing @n_removals items and adding @n_additions
 	// items to it. @additions must contain @n_additions items of type
@@ -16856,45 +16856,45 @@ foreign lib {
 	// The parameters @position and @n_removals must be correct (ie:
 	// @position + @n_removals must be less than or equal to the length of
 	// the list at the time this function is called).
-	@(link_name="g_list_store_splice")
+	@(link_name = "g_list_store_splice")
 	list_store_splice :: proc(store: ^ListStore, position: c.uint, n_removals: c.uint, additions: [^]gobject.Object, n_additions: c.uint) ---
-	@(link_name="g_memory_input_stream_get_type")
+	@(link_name = "g_memory_input_stream_get_type")
 	memory_input_stream_get_type :: proc() -> c.size_t ---
 	// Creates a new empty #GMemoryInputStream.
 	// return transfer: full, nullable: false
-	@(link_name="g_memory_input_stream_new")
+	@(link_name = "g_memory_input_stream_new")
 	memory_input_stream_new :: proc() -> ^InputStream ---
 	// Creates a new #GMemoryInputStream with data from the given @bytes.
 	// return transfer: full, nullable: false
-	@(link_name="g_memory_input_stream_new_from_bytes")
+	@(link_name = "g_memory_input_stream_new_from_bytes")
 	memory_input_stream_new_from_bytes :: proc(bytes: ^glib.Bytes) -> ^InputStream ---
 	// Creates a new #GMemoryInputStream with data in memory of a given size.
 	// return transfer: full, nullable: false
-	@(link_name="g_memory_input_stream_new_from_data")
+	@(link_name = "g_memory_input_stream_new_from_data")
 	memory_input_stream_new_from_data :: proc(data: [^]u8, len_: c.ssize_t, destroy: glib.DestroyNotify) -> ^InputStream ---
 	// Appends @bytes to data that can be read from the input stream.
-	@(link_name="g_memory_input_stream_add_bytes")
+	@(link_name = "g_memory_input_stream_add_bytes")
 	memory_input_stream_add_bytes :: proc(stream: ^MemoryInputStream, bytes: ^glib.Bytes) ---
 	// Appends @data to data that can be read from the input stream
-	@(link_name="g_memory_input_stream_add_data")
+	@(link_name = "g_memory_input_stream_add_data")
 	memory_input_stream_add_data :: proc(stream: ^MemoryInputStream, data: [^]u8, len_: c.ssize_t, destroy: glib.DestroyNotify) ---
-	@(link_name="g_memory_output_stream_get_type")
+	@(link_name = "g_memory_output_stream_get_type")
 	memory_output_stream_get_type :: proc() -> c.size_t ---
 	// Creates a new #GMemoryOutputStream, using g_realloc() and g_free()
 	// for memory allocation.
 	// return transfer: full, nullable: false
-	@(link_name="g_memory_output_stream_new_resizable")
+	@(link_name = "g_memory_output_stream_new_resizable")
 	memory_output_stream_new_resizable :: proc() -> ^OutputStream ---
 	// Gets any loaded data from the @ostream.
 	//
 	// Note that the returned pointer may become invalid on the next
 	// write or truncate operation on the stream.
 	// return transfer: none, nullable: true
-	@(link_name="g_memory_output_stream_get_data")
+	@(link_name = "g_memory_output_stream_get_data")
 	memory_output_stream_get_data :: proc(ostream: ^MemoryOutputStream) -> rawptr ---
 	// Returns the number of bytes from the start up to including the last
 	// byte written in the stream that has not been truncated away.
-	@(link_name="g_memory_output_stream_get_data_size")
+	@(link_name = "g_memory_output_stream_get_data_size")
 	memory_output_stream_get_data_size :: proc(ostream: ^MemoryOutputStream) -> c.size_t ---
 	// Gets the size of the currently allocated data area (available from
 	// g_memory_output_stream_get_data()).
@@ -16911,12 +16911,12 @@ foreign lib {
 	//
 	// In any case, if you want the number of bytes currently written to the
 	// stream, use g_memory_output_stream_get_data_size().
-	@(link_name="g_memory_output_stream_get_size")
+	@(link_name = "g_memory_output_stream_get_size")
 	memory_output_stream_get_size :: proc(ostream: ^MemoryOutputStream) -> c.size_t ---
 	// Returns data from the @ostream as a #GBytes. @ostream must be
 	// closed before calling this function.
 	// return transfer: full, nullable: false
-	@(link_name="g_memory_output_stream_steal_as_bytes")
+	@(link_name = "g_memory_output_stream_steal_as_bytes")
 	memory_output_stream_steal_as_bytes :: proc(ostream: ^MemoryOutputStream) -> ^glib.Bytes ---
 	// Gets any loaded data from the @ostream. Ownership of the data
 	// is transferred to the caller; when no longer needed it must be
@@ -16925,35 +16925,35 @@ foreign lib {
 	//
 	// @ostream must be closed before calling this function.
 	// return transfer: full, nullable: true
-	@(link_name="g_memory_output_stream_steal_data")
+	@(link_name = "g_memory_output_stream_steal_data")
 	memory_output_stream_steal_data :: proc(ostream: ^MemoryOutputStream) -> rawptr ---
-	@(link_name="g_menu_get_type")
+	@(link_name = "g_menu_get_type")
 	menu_get_type :: proc() -> c.size_t ---
 	// Creates a new #GMenu.
 	//
 	// The new menu has no items.
 	// return transfer: full, nullable: false
-	@(link_name="g_menu_new")
+	@(link_name = "g_menu_new")
 	menu_new :: proc() -> ^Menu ---
 	// Convenience function for appending a normal menu item to the end of
 	// @menu.  Combine g_menu_item_new() and g_menu_insert_item() for a more
 	// flexible alternative.
-	@(link_name="g_menu_append")
+	@(link_name = "g_menu_append")
 	menu_append :: proc(menu: ^Menu, label: cstring, detailed_action: cstring) ---
 	// Appends @item to the end of @menu.
 	//
 	// See g_menu_insert_item() for more information.
-	@(link_name="g_menu_append_item")
+	@(link_name = "g_menu_append_item")
 	menu_append_item :: proc(menu: ^Menu, item: ^MenuItem) ---
 	// Convenience function for appending a section menu item to the end of
 	// @menu.  Combine g_menu_item_new_section() and g_menu_insert_item() for a
 	// more flexible alternative.
-	@(link_name="g_menu_append_section")
+	@(link_name = "g_menu_append_section")
 	menu_append_section :: proc(menu: ^Menu, label: cstring, section: ^MenuModel) ---
 	// Convenience function for appending a submenu menu item to the end of
 	// @menu.  Combine g_menu_item_new_submenu() and g_menu_insert_item() for a
 	// more flexible alternative.
-	@(link_name="g_menu_append_submenu")
+	@(link_name = "g_menu_append_submenu")
 	menu_append_submenu :: proc(menu: ^Menu, label: cstring, submenu: ^MenuModel) ---
 	// Marks @menu as frozen.
 	//
@@ -16963,12 +16963,12 @@ foreign lib {
 	//
 	// This function causes g_menu_model_is_mutable() to begin returning
 	// %FALSE, which has some positive performance implications.
-	@(link_name="g_menu_freeze")
+	@(link_name = "g_menu_freeze")
 	menu_freeze :: proc(menu: ^Menu) ---
 	// Convenience function for inserting a normal menu item into @menu.
 	// Combine g_menu_item_new() and g_menu_insert_item() for a more flexible
 	// alternative.
-	@(link_name="g_menu_insert")
+	@(link_name = "g_menu_insert")
 	menu_insert :: proc(menu: ^Menu, position: c.int, label: cstring, detailed_action: cstring) ---
 	// Inserts @item into @menu.
 	//
@@ -16987,37 +16987,37 @@ foreign lib {
 	// See g_menu_insert(), g_menu_insert_section() and
 	// g_menu_insert_submenu() as well as "prepend" and "append" variants of
 	// each of these functions.
-	@(link_name="g_menu_insert_item")
+	@(link_name = "g_menu_insert_item")
 	menu_insert_item :: proc(menu: ^Menu, position: c.int, item: ^MenuItem) ---
 	// Convenience function for inserting a section menu item into @menu.
 	// Combine g_menu_item_new_section() and g_menu_insert_item() for a more
 	// flexible alternative.
-	@(link_name="g_menu_insert_section")
+	@(link_name = "g_menu_insert_section")
 	menu_insert_section :: proc(menu: ^Menu, position: c.int, label: cstring, section: ^MenuModel) ---
 	// Convenience function for inserting a submenu menu item into @menu.
 	// Combine g_menu_item_new_submenu() and g_menu_insert_item() for a more
 	// flexible alternative.
-	@(link_name="g_menu_insert_submenu")
+	@(link_name = "g_menu_insert_submenu")
 	menu_insert_submenu :: proc(menu: ^Menu, position: c.int, label: cstring, submenu: ^MenuModel) ---
 	// Convenience function for prepending a normal menu item to the start
 	// of @menu.  Combine g_menu_item_new() and g_menu_insert_item() for a more
 	// flexible alternative.
-	@(link_name="g_menu_prepend")
+	@(link_name = "g_menu_prepend")
 	menu_prepend :: proc(menu: ^Menu, label: cstring, detailed_action: cstring) ---
 	// Prepends @item to the start of @menu.
 	//
 	// See g_menu_insert_item() for more information.
-	@(link_name="g_menu_prepend_item")
+	@(link_name = "g_menu_prepend_item")
 	menu_prepend_item :: proc(menu: ^Menu, item: ^MenuItem) ---
 	// Convenience function for prepending a section menu item to the start
 	// of @menu.  Combine g_menu_item_new_section() and g_menu_insert_item() for
 	// a more flexible alternative.
-	@(link_name="g_menu_prepend_section")
+	@(link_name = "g_menu_prepend_section")
 	menu_prepend_section :: proc(menu: ^Menu, label: cstring, section: ^MenuModel) ---
 	// Convenience function for prepending a submenu menu item to the start
 	// of @menu.  Combine g_menu_item_new_submenu() and g_menu_insert_item() for
 	// a more flexible alternative.
-	@(link_name="g_menu_prepend_submenu")
+	@(link_name = "g_menu_prepend_submenu")
 	menu_prepend_submenu :: proc(menu: ^Menu, label: cstring, submenu: ^MenuModel) ---
 	// Removes an item from the menu.
 	//
@@ -17029,18 +17029,18 @@ foreign lib {
 	// It is not possible to remove items by identity since items are added
 	// to the menu simply by copying their links and attributes (ie:
 	// identity of the item itself is not preserved).
-	@(link_name="g_menu_remove")
+	@(link_name = "g_menu_remove")
 	menu_remove :: proc(menu: ^Menu, position: c.int) ---
 	// Removes all items in the menu.
-	@(link_name="g_menu_remove_all")
+	@(link_name = "g_menu_remove_all")
 	menu_remove_all :: proc(menu: ^Menu) ---
-	@(link_name="g_menu_attribute_iter_get_type")
+	@(link_name = "g_menu_attribute_iter_get_type")
 	menu_attribute_iter_get_type :: proc() -> c.size_t ---
 	// Gets the name of the attribute at the current iterator position, as
 	// a string.
 	//
 	// The iterator is not advanced.
-	@(link_name="g_menu_attribute_iter_get_name")
+	@(link_name = "g_menu_attribute_iter_get_name")
 	menu_attribute_iter_get_name :: proc(iter: ^MenuAttributeIter) -> cstring ---
 	// This function combines g_menu_attribute_iter_next() with
 	// g_menu_attribute_iter_get_name() and g_menu_attribute_iter_get_value().
@@ -17057,13 +17057,13 @@ foreign lib {
 	// The value returned in @name remains valid for as long as the iterator
 	// remains at the current position.  The value returned in @value must
 	// be unreffed using g_variant_unref() when it is no longer in use.
-	@(link_name="g_menu_attribute_iter_get_next")
+	@(link_name = "g_menu_attribute_iter_get_next")
 	menu_attribute_iter_get_next :: proc(iter: ^MenuAttributeIter, out_name: ^cstring, value: ^^glib.Variant) -> b32 ---
 	// Gets the value of the attribute at the current iterator position.
 	//
 	// The iterator is not advanced.
 	// return transfer: full, nullable: false
-	@(link_name="g_menu_attribute_iter_get_value")
+	@(link_name = "g_menu_attribute_iter_get_value")
 	menu_attribute_iter_get_value :: proc(iter: ^MenuAttributeIter) -> ^glib.Variant ---
 	// Attempts to advance the iterator to the next (possibly first)
 	// attribute.
@@ -17074,9 +17074,9 @@ foreign lib {
 	// You must call this function when you first acquire the iterator
 	// to advance it to the first attribute (and determine if the first
 	// attribute exists at all).
-	@(link_name="g_menu_attribute_iter_next")
+	@(link_name = "g_menu_attribute_iter_next")
 	menu_attribute_iter_next :: proc(iter: ^MenuAttributeIter) -> b32 ---
-	@(link_name="g_menu_item_get_type")
+	@(link_name = "g_menu_item_get_type")
 	menu_item_get_type :: proc() -> c.size_t ---
 	// Creates a new #GMenuItem.
 	//
@@ -17087,7 +17087,7 @@ foreign lib {
 	// possibly the "target" attribute of the new item.  See
 	// g_menu_item_set_detailed_action() for more information.
 	// return transfer: full, nullable: false
-	@(link_name="g_menu_item_new")
+	@(link_name = "g_menu_item_new")
 	menu_item_new :: proc(label: cstring, detailed_action: cstring) -> ^MenuItem ---
 	// Creates a #GMenuItem as an exact copy of an existing menu item in a
 	// #GMenuModel.
@@ -17095,7 +17095,7 @@ foreign lib {
 	// @item_index must be valid (ie: be sure to call
 	// g_menu_model_get_n_items() first).
 	// return transfer: full, nullable: false
-	@(link_name="g_menu_item_new_from_model")
+	@(link_name = "g_menu_item_new_from_model")
 	menu_item_new_from_model :: proc(model: ^MenuModel, item_index: c.int) -> ^MenuItem ---
 	// Creates a new #GMenuItem representing a section.
 	//
@@ -17158,14 +17158,14 @@ foreign lib {
 	// </menu>
 	// ]|
 	// return transfer: full, nullable: false
-	@(link_name="g_menu_item_new_section")
+	@(link_name = "g_menu_item_new_section")
 	menu_item_new_section :: proc(label: cstring, section: ^MenuModel) -> ^MenuItem ---
 	// Creates a new #GMenuItem representing a submenu.
 	//
 	// This is a convenience API around g_menu_item_new() and
 	// g_menu_item_set_submenu().
 	// return transfer: full, nullable: false
-	@(link_name="g_menu_item_new_submenu")
+	@(link_name = "g_menu_item_new_submenu")
 	menu_item_new_submenu :: proc(label: cstring, submenu: ^MenuModel) -> ^MenuItem ---
 	// Queries the named @attribute on @menu_item.
 	//
@@ -17173,11 +17173,11 @@ foreign lib {
 	// type, %NULL is returned.  %NULL is also returned if the attribute
 	// simply does not exist.
 	// return transfer: full, nullable: true
-	@(link_name="g_menu_item_get_attribute_value")
+	@(link_name = "g_menu_item_get_attribute_value")
 	menu_item_get_attribute_value :: proc(menu_item: ^MenuItem, attribute: cstring, expected_type: ^glib.VariantType) -> ^glib.Variant ---
 	// Queries the named @link on @menu_item.
 	// return transfer: full, nullable: true
-	@(link_name="g_menu_item_get_link")
+	@(link_name = "g_menu_item_get_link")
 	menu_item_get_link :: proc(menu_item: ^MenuItem, link: cstring) -> ^MenuModel ---
 	// Sets or unsets the "action" and "target" attributes of @menu_item.
 	//
@@ -17215,7 +17215,7 @@ foreign lib {
 	// See g_menu_item_set_action_and_target() or
 	// g_menu_item_set_detailed_action() for two equivalent calls that are
 	// probably more convenient for most uses.
-	@(link_name="g_menu_item_set_action_and_target_value")
+	@(link_name = "g_menu_item_set_action_and_target_value")
 	menu_item_set_action_and_target_value :: proc(menu_item: ^MenuItem, action: cstring, target_value: ^glib.Variant) ---
 	// Sets or unsets an attribute on @menu_item.
 	//
@@ -17236,7 +17236,7 @@ foreign lib {
 	//
 	// See also g_menu_item_set_attribute() for a more convenient way to do
 	// the same.
-	@(link_name="g_menu_item_set_attribute_value")
+	@(link_name = "g_menu_item_set_attribute_value")
 	menu_item_set_attribute_value :: proc(menu_item: ^MenuItem, attribute: cstring, value: ^glib.Variant) ---
 	// Sets the "action" and possibly the "target" attribute of @menu_item.
 	//
@@ -17249,7 +17249,7 @@ foreign lib {
 	//
 	// See also g_menu_item_set_action_and_target_value() for a description of
 	// the semantics of the action and target attributes.
-	@(link_name="g_menu_item_set_detailed_action")
+	@(link_name = "g_menu_item_set_detailed_action")
 	menu_item_set_detailed_action :: proc(menu_item: ^MenuItem, detailed_action: cstring) ---
 	// Sets (or unsets) the icon on @menu_item.
 	//
@@ -17263,13 +17263,13 @@ foreign lib {
 	// 'Quit').
 	//
 	// If @icon is %NULL then the icon is unset.
-	@(link_name="g_menu_item_set_icon")
+	@(link_name = "g_menu_item_set_icon")
 	menu_item_set_icon :: proc(menu_item: ^MenuItem, icon: ^Icon) ---
 	// Sets or unsets the "label" attribute of @menu_item.
 	//
 	// If @label is non-%NULL it is used as the label for the menu item.  If
 	// it is %NULL then the label attribute is unset.
-	@(link_name="g_menu_item_set_label")
+	@(link_name = "g_menu_item_set_label")
 	menu_item_set_label :: proc(menu_item: ^MenuItem, label: cstring) ---
 	// Creates a link from @menu_item to @model if non-%NULL, or unsets it.
 	//
@@ -17281,7 +17281,7 @@ foreign lib {
 	// Link types are restricted to lowercase characters, numbers
 	// and '-'. Furthermore, the names must begin with a lowercase character,
 	// must not end with a '-', and must not contain consecutive dashes.
-	@(link_name="g_menu_item_set_link")
+	@(link_name = "g_menu_item_set_link")
 	menu_item_set_link :: proc(menu_item: ^MenuItem, link: cstring, model: ^MenuModel) ---
 	// Sets or unsets the "section" link of @menu_item to @section.
 	//
@@ -17290,7 +17290,7 @@ foreign lib {
 	// the menu that @menu_item is added to.  See g_menu_item_new_section()
 	// for more information about what it means for a menu item to be a
 	// section.
-	@(link_name="g_menu_item_set_section")
+	@(link_name = "g_menu_item_set_section")
 	menu_item_set_section :: proc(menu_item: ^MenuItem, section: ^MenuModel) ---
 	// Sets or unsets the "submenu" link of @menu_item to @submenu.
 	//
@@ -17299,14 +17299,14 @@ foreign lib {
 	//
 	// The effect of having one menu appear as a submenu of another is
 	// exactly as it sounds.
-	@(link_name="g_menu_item_set_submenu")
+	@(link_name = "g_menu_item_set_submenu")
 	menu_item_set_submenu :: proc(menu_item: ^MenuItem, submenu: ^MenuModel) ---
-	@(link_name="g_menu_link_iter_get_type")
+	@(link_name = "g_menu_link_iter_get_type")
 	menu_link_iter_get_type :: proc() -> c.size_t ---
 	// Gets the name of the link at the current iterator position.
 	//
 	// The iterator is not advanced.
-	@(link_name="g_menu_link_iter_get_name")
+	@(link_name = "g_menu_link_iter_get_name")
 	menu_link_iter_get_name :: proc(iter: ^MenuLinkIter) -> cstring ---
 	// This function combines g_menu_link_iter_next() with
 	// g_menu_link_iter_get_name() and g_menu_link_iter_get_value().
@@ -17322,13 +17322,13 @@ foreign lib {
 	// The value returned in @out_link remains valid for as long as the iterator
 	// remains at the current position.  The value returned in @value must
 	// be unreffed using g_object_unref() when it is no longer in use.
-	@(link_name="g_menu_link_iter_get_next")
+	@(link_name = "g_menu_link_iter_get_next")
 	menu_link_iter_get_next :: proc(iter: ^MenuLinkIter, out_link: ^cstring, value: ^^MenuModel) -> b32 ---
 	// Gets the linked #GMenuModel at the current iterator position.
 	//
 	// The iterator is not advanced.
 	// return transfer: full, nullable: false
-	@(link_name="g_menu_link_iter_get_value")
+	@(link_name = "g_menu_link_iter_get_value")
 	menu_link_iter_get_value :: proc(iter: ^MenuLinkIter) -> ^MenuModel ---
 	// Attempts to advance the iterator to the next (possibly first)
 	// link.
@@ -17338,9 +17338,9 @@ foreign lib {
 	// You must call this function when you first acquire the iterator to
 	// advance it to the first link (and determine if the first link exists
 	// at all).
-	@(link_name="g_menu_link_iter_next")
+	@(link_name = "g_menu_link_iter_next")
 	menu_link_iter_next :: proc(iter: ^MenuLinkIter) -> b32 ---
-	@(link_name="g_menu_model_get_type")
+	@(link_name = "g_menu_model_get_type")
 	menu_model_get_type :: proc() -> c.size_t ---
 	// Queries the item at position @item_index in @model for the attribute
 	// specified by @attribute.
@@ -17354,7 +17354,7 @@ foreign lib {
 	// If the attribute does not exist, or does not match the expected type
 	// then %NULL is returned.
 	// return transfer: full, nullable: true
-	@(link_name="g_menu_model_get_item_attribute_value")
+	@(link_name = "g_menu_model_get_item_attribute_value")
 	menu_model_get_item_attribute_value :: proc(model: ^MenuModel, item_index: c.int, attribute: cstring, expected_type: ^glib.VariantType) -> ^glib.Variant ---
 	// Queries the item at position @item_index in @model for the link
 	// specified by @link.
@@ -17362,16 +17362,16 @@ foreign lib {
 	// If the link exists, the linked #GMenuModel is returned.  If the link
 	// does not exist, %NULL is returned.
 	// return transfer: full, nullable: true
-	@(link_name="g_menu_model_get_item_link")
+	@(link_name = "g_menu_model_get_item_link")
 	menu_model_get_item_link :: proc(model: ^MenuModel, item_index: c.int, link: cstring) -> ^MenuModel ---
 	// Query the number of items in @model.
-	@(link_name="g_menu_model_get_n_items")
+	@(link_name = "g_menu_model_get_n_items")
 	menu_model_get_n_items :: proc(model: ^MenuModel) -> c.int ---
 	// Queries if @model is mutable.
 	//
 	// An immutable #GMenuModel will never emit the #GMenuModel::items-changed
 	// signal. Consumers of the model may make optimisations accordingly.
-	@(link_name="g_menu_model_is_mutable")
+	@(link_name = "g_menu_model_is_mutable")
 	menu_model_is_mutable :: proc(model: ^MenuModel) -> b32 ---
 	// Requests emission of the #GMenuModel::items-changed signal on @model.
 	//
@@ -17388,100 +17388,100 @@ foreign lib {
 	// entry and not in response to calls -- particularly those from the
 	// #GMenuModel API.  Said another way: the menu must not change while
 	// user code is running without returning to the mainloop.
-	@(link_name="g_menu_model_items_changed")
+	@(link_name = "g_menu_model_items_changed")
 	menu_model_items_changed :: proc(model: ^MenuModel, position: c.int, removed: c.int, added: c.int) ---
 	// Creates a #GMenuAttributeIter to iterate over the attributes of
 	// the item at position @item_index in @model.
 	//
 	// You must free the iterator with g_object_unref() when you are done.
 	// return transfer: full, nullable: false
-	@(link_name="g_menu_model_iterate_item_attributes")
+	@(link_name = "g_menu_model_iterate_item_attributes")
 	menu_model_iterate_item_attributes :: proc(model: ^MenuModel, item_index: c.int) -> ^MenuAttributeIter ---
 	// Creates a #GMenuLinkIter to iterate over the links of the item at
 	// position @item_index in @model.
 	//
 	// You must free the iterator with g_object_unref() when you are done.
 	// return transfer: full, nullable: false
-	@(link_name="g_menu_model_iterate_item_links")
+	@(link_name = "g_menu_model_iterate_item_links")
 	menu_model_iterate_item_links :: proc(model: ^MenuModel, item_index: c.int) -> ^MenuLinkIter ---
-	@(link_name="g_mount_operation_get_type")
+	@(link_name = "g_mount_operation_get_type")
 	mount_operation_get_type :: proc() -> c.size_t ---
 	// Creates a new mount operation.
 	// return transfer: full, nullable: false
-	@(link_name="g_mount_operation_new")
+	@(link_name = "g_mount_operation_new")
 	mount_operation_new :: proc() -> ^MountOperation ---
 	// Check to see whether the mount operation is being used
 	// for an anonymous user.
-	@(link_name="g_mount_operation_get_anonymous")
+	@(link_name = "g_mount_operation_get_anonymous")
 	mount_operation_get_anonymous :: proc(op: ^MountOperation) -> b32 ---
 	// Gets a choice from the mount operation.
-	@(link_name="g_mount_operation_get_choice")
+	@(link_name = "g_mount_operation_get_choice")
 	mount_operation_get_choice :: proc(op: ^MountOperation) -> c.int ---
 	// Gets the domain of the mount operation.
 	// return transfer: none, nullable: true
-	@(link_name="g_mount_operation_get_domain")
+	@(link_name = "g_mount_operation_get_domain")
 	mount_operation_get_domain :: proc(op: ^MountOperation) -> cstring ---
 	// Check to see whether the mount operation is being used
 	// for a TCRYPT hidden volume.
-	@(link_name="g_mount_operation_get_is_tcrypt_hidden_volume")
+	@(link_name = "g_mount_operation_get_is_tcrypt_hidden_volume")
 	mount_operation_get_is_tcrypt_hidden_volume :: proc(op: ^MountOperation) -> b32 ---
 	// Check to see whether the mount operation is being used
 	// for a TCRYPT system volume.
-	@(link_name="g_mount_operation_get_is_tcrypt_system_volume")
+	@(link_name = "g_mount_operation_get_is_tcrypt_system_volume")
 	mount_operation_get_is_tcrypt_system_volume :: proc(op: ^MountOperation) -> b32 ---
 	// Gets a password from the mount operation.
 	// return transfer: none, nullable: true
-	@(link_name="g_mount_operation_get_password")
+	@(link_name = "g_mount_operation_get_password")
 	mount_operation_get_password :: proc(op: ^MountOperation) -> cstring ---
 	// Gets the state of saving passwords for the mount operation.
-	@(link_name="g_mount_operation_get_password_save")
+	@(link_name = "g_mount_operation_get_password_save")
 	mount_operation_get_password_save :: proc(op: ^MountOperation) -> PasswordSave ---
 	// Gets a PIM from the mount operation.
-	@(link_name="g_mount_operation_get_pim")
+	@(link_name = "g_mount_operation_get_pim")
 	mount_operation_get_pim :: proc(op: ^MountOperation) -> c.uint ---
 	// Get the user name from the mount operation.
 	// return transfer: none, nullable: true
-	@(link_name="g_mount_operation_get_username")
+	@(link_name = "g_mount_operation_get_username")
 	mount_operation_get_username :: proc(op: ^MountOperation) -> cstring ---
 	// Emits the #GMountOperation::reply signal.
-	@(link_name="g_mount_operation_reply")
+	@(link_name = "g_mount_operation_reply")
 	mount_operation_reply :: proc(op: ^MountOperation, result: MountOperationResult) ---
 	// Sets the mount operation to use an anonymous user if @anonymous is %TRUE.
-	@(link_name="g_mount_operation_set_anonymous")
+	@(link_name = "g_mount_operation_set_anonymous")
 	mount_operation_set_anonymous :: proc(op: ^MountOperation, anonymous: b32) ---
 	// Sets a default choice for the mount operation.
-	@(link_name="g_mount_operation_set_choice")
+	@(link_name = "g_mount_operation_set_choice")
 	mount_operation_set_choice :: proc(op: ^MountOperation, choice: c.int) ---
 	// Sets the mount operation's domain.
-	@(link_name="g_mount_operation_set_domain")
+	@(link_name = "g_mount_operation_set_domain")
 	mount_operation_set_domain :: proc(op: ^MountOperation, domain: cstring) ---
 	// Sets the mount operation to use a hidden volume if @hidden_volume is %TRUE.
-	@(link_name="g_mount_operation_set_is_tcrypt_hidden_volume")
+	@(link_name = "g_mount_operation_set_is_tcrypt_hidden_volume")
 	mount_operation_set_is_tcrypt_hidden_volume :: proc(op: ^MountOperation, hidden_volume: b32) ---
 	// Sets the mount operation to use a system volume if @system_volume is %TRUE.
-	@(link_name="g_mount_operation_set_is_tcrypt_system_volume")
+	@(link_name = "g_mount_operation_set_is_tcrypt_system_volume")
 	mount_operation_set_is_tcrypt_system_volume :: proc(op: ^MountOperation, system_volume: b32) ---
 	// Sets the mount operation's password to @password.
-	@(link_name="g_mount_operation_set_password")
+	@(link_name = "g_mount_operation_set_password")
 	mount_operation_set_password :: proc(op: ^MountOperation, password: cstring) ---
 	// Sets the state of saving passwords for the mount operation.
-	@(link_name="g_mount_operation_set_password_save")
+	@(link_name = "g_mount_operation_set_password_save")
 	mount_operation_set_password_save :: proc(op: ^MountOperation, save: PasswordSave) ---
 	// Sets the mount operation's PIM to @pim.
-	@(link_name="g_mount_operation_set_pim")
+	@(link_name = "g_mount_operation_set_pim")
 	mount_operation_set_pim :: proc(op: ^MountOperation, pim: c.uint) ---
 	// Sets the user name within @op to @username.
-	@(link_name="g_mount_operation_set_username")
+	@(link_name = "g_mount_operation_set_username")
 	mount_operation_set_username :: proc(op: ^MountOperation, username: cstring) ---
-	@(link_name="g_native_socket_address_get_type")
+	@(link_name = "g_native_socket_address_get_type")
 	native_socket_address_get_type :: proc() -> c.size_t ---
 	// Creates a new #GNativeSocketAddress for @native and @len.
 	// return transfer: full, nullable: false
-	@(link_name="g_native_socket_address_new")
+	@(link_name = "g_native_socket_address_new")
 	native_socket_address_new :: proc(native: rawptr, len_: c.size_t) -> ^SocketAddress ---
-	@(link_name="g_native_volume_monitor_get_type")
+	@(link_name = "g_native_volume_monitor_get_type")
 	native_volume_monitor_get_type :: proc() -> c.size_t ---
-	@(link_name="g_network_address_get_type")
+	@(link_name = "g_network_address_get_type")
 	network_address_get_type :: proc() -> c.size_t ---
 	// Creates a new #GSocketConnectable for connecting to the given
 	// @hostname and @port.
@@ -17492,7 +17492,7 @@ foreign lib {
 	// g_network_address_new_loopback() to create a #GNetworkAddress that
 	// is guaranteed to resolve to both addresses.
 	// return transfer: full, nullable: false
-	@(link_name="g_network_address_new")
+	@(link_name = "g_network_address_new")
 	network_address_new :: proc(hostname: cstring, port: u16) -> ^NetworkAddress ---
 	// Creates a new #GSocketConnectable for connecting to the local host
 	// over a loopback connection to the given @port. This is intended for
@@ -17507,18 +17507,18 @@ foreign lib {
 	// g_network_address_get_hostname() will always return `localhost` for
 	// a #GNetworkAddress created with this constructor.
 	// return transfer: full, nullable: false
-	@(link_name="g_network_address_new_loopback")
+	@(link_name = "g_network_address_new_loopback")
 	network_address_new_loopback :: proc(port: u16) -> ^NetworkAddress ---
 	// Gets @addr's hostname. This might be either UTF-8 or ASCII-encoded,
 	// depending on what @addr was created with.
-	@(link_name="g_network_address_get_hostname")
+	@(link_name = "g_network_address_get_hostname")
 	network_address_get_hostname :: proc(addr: ^NetworkAddress) -> cstring ---
 	// Gets @addr's port number
-	@(link_name="g_network_address_get_port")
+	@(link_name = "g_network_address_get_port")
 	network_address_get_port :: proc(addr: ^NetworkAddress) -> u16 ---
 	// Gets @addr's scheme
 	// return transfer: none, nullable: true
-	@(link_name="g_network_address_get_scheme")
+	@(link_name = "g_network_address_get_scheme")
 	network_address_get_scheme :: proc(addr: ^NetworkAddress) -> cstring ---
 	// Creates a new #GSocketConnectable for connecting to the given
 	// @hostname and @port. May fail and return %NULL in case
@@ -17542,7 +17542,7 @@ foreign lib {
 	// is deprecated, because it depends on the contents of /etc/services,
 	// which is generally quite sparse on platforms other than Linux.)
 	// return transfer: full, nullable: false
-	@(link_name="g_network_address_parse")
+	@(link_name = "g_network_address_parse")
 	network_address_parse :: proc(host_and_port: cstring, default_port: u16, error_: ^^glib.Error) -> ^NetworkAddress ---
 	// Creates a new #GSocketConnectable for connecting to the given
 	// @uri. May fail and return %NULL in case parsing @uri fails.
@@ -17551,35 +17551,35 @@ foreign lib {
 	// g_network_address_parse() allows #GSocketClient to determine
 	// when to use application-specific proxy protocols.
 	// return transfer: full, nullable: false
-	@(link_name="g_network_address_parse_uri")
+	@(link_name = "g_network_address_parse_uri")
 	network_address_parse_uri :: proc(uri: cstring, default_port: u16, error_: ^^glib.Error) -> ^NetworkAddress ---
-	@(link_name="g_network_service_get_type")
+	@(link_name = "g_network_service_get_type")
 	network_service_get_type :: proc() -> c.size_t ---
 	// Creates a new #GNetworkService representing the given @service,
 	// @protocol, and @domain. This will initially be unresolved; use the
 	// #GSocketConnectable interface to resolve it.
 	// return transfer: full, nullable: false
-	@(link_name="g_network_service_new")
+	@(link_name = "g_network_service_new")
 	network_service_new :: proc(service: cstring, protocol: cstring, domain: cstring) -> ^NetworkService ---
 	// Gets the domain that @srv serves. This might be either UTF-8 or
 	// ASCII-encoded, depending on what @srv was created with.
-	@(link_name="g_network_service_get_domain")
+	@(link_name = "g_network_service_get_domain")
 	network_service_get_domain :: proc(srv: ^NetworkService) -> cstring ---
 	// Gets @srv's protocol name (eg, "tcp").
-	@(link_name="g_network_service_get_protocol")
+	@(link_name = "g_network_service_get_protocol")
 	network_service_get_protocol :: proc(srv: ^NetworkService) -> cstring ---
 	// Gets the URI scheme used to resolve proxies. By default, the service name
 	// is used as scheme.
-	@(link_name="g_network_service_get_scheme")
+	@(link_name = "g_network_service_get_scheme")
 	network_service_get_scheme :: proc(srv: ^NetworkService) -> cstring ---
 	// Gets @srv's service name (eg, "ldap").
-	@(link_name="g_network_service_get_service")
+	@(link_name = "g_network_service_get_service")
 	network_service_get_service :: proc(srv: ^NetworkService) -> cstring ---
 	// Set's the URI scheme used to resolve proxies. By default, the service name
 	// is used as scheme.
-	@(link_name="g_network_service_set_scheme")
+	@(link_name = "g_network_service_set_scheme")
 	network_service_set_scheme :: proc(srv: ^NetworkService, scheme: cstring) ---
-	@(link_name="g_notification_get_type")
+	@(link_name = "g_notification_get_type")
 	notification_get_type :: proc() -> c.size_t ---
 	// Creates a new #GNotification with @title as its title.
 	//
@@ -17588,7 +17588,7 @@ foreign lib {
 	// any properties after this call will not have any effect until
 	// resending @notification.
 	// return transfer: full, nullable: false
-	@(link_name="g_notification_new")
+	@(link_name = "g_notification_new")
 	notification_new :: proc(title: cstring) -> ^Notification ---
 	// Adds a button to @notification that activates the action in
 	// @detailed_action when clicked. That action must be an
@@ -17598,17 +17598,17 @@ foreign lib {
 	//
 	// See g_action_parse_detailed_name() for a description of the format
 	// for @detailed_action.
-	@(link_name="g_notification_add_button")
+	@(link_name = "g_notification_add_button")
 	notification_add_button :: proc(notification: ^Notification, label: cstring, detailed_action: cstring) ---
 	// Adds a button to @notification that activates @action when clicked.
 	// @action must be an application-wide action (it must start with "app.").
 	//
 	// If @target is non-%NULL, @action will be activated with @target as
 	// its parameter.
-	@(link_name="g_notification_add_button_with_target_value")
+	@(link_name = "g_notification_add_button_with_target_value")
 	notification_add_button_with_target_value :: proc(notification: ^Notification, label: cstring, action: cstring, target: ^glib.Variant) ---
 	// Sets the body of @notification to @body.
-	@(link_name="g_notification_set_body")
+	@(link_name = "g_notification_set_body")
 	notification_set_body :: proc(notification: ^Notification, body: cstring) ---
 	// Sets the type of @notification to @category. Categories have a main
 	// type like `email`, `im` or `device` and can have a detail separated
@@ -17616,7 +17616,7 @@ foreign lib {
 	// helps the notification server to select proper feedback to the user.
 	//
 	// Standard categories are [listed in the specification](https://specifications.freedesktop.org/notification-spec/latest/ar01s06.html).
-	@(link_name="g_notification_set_category")
+	@(link_name = "g_notification_set_category")
 	notification_set_category :: proc(notification: ^Notification, category: cstring) ---
 	// Sets the default action of @notification to @detailed_action. This
 	// action is activated when the notification is clicked on.
@@ -17629,7 +17629,7 @@ foreign lib {
 	//
 	// When no default action is set, the application that the notification
 	// was sent on is activated.
-	@(link_name="g_notification_set_default_action")
+	@(link_name = "g_notification_set_default_action")
 	notification_set_default_action :: proc(notification: ^Notification, detailed_action: cstring) ---
 	// Sets the default action of @notification to @action. This action is
 	// activated when the notification is clicked on. It must be an
@@ -17640,25 +17640,25 @@ foreign lib {
 	//
 	// When no default action is set, the application that the notification
 	// was sent on is activated.
-	@(link_name="g_notification_set_default_action_and_target_value")
+	@(link_name = "g_notification_set_default_action_and_target_value")
 	notification_set_default_action_and_target_value :: proc(notification: ^Notification, action: cstring, target: ^glib.Variant) ---
 	// Sets the icon of @notification to @icon.
-	@(link_name="g_notification_set_icon")
+	@(link_name = "g_notification_set_icon")
 	notification_set_icon :: proc(notification: ^Notification, icon: ^Icon) ---
 	// Sets the priority of @notification to @priority. See
 	// #GNotificationPriority for possible values.
-	@(link_name="g_notification_set_priority")
+	@(link_name = "g_notification_set_priority")
 	notification_set_priority :: proc(notification: ^Notification, priority: NotificationPriority) ---
 	// Sets the title of @notification to @title.
-	@(link_name="g_notification_set_title")
+	@(link_name = "g_notification_set_title")
 	notification_set_title :: proc(notification: ^Notification, title: cstring) ---
 	// Deprecated in favor of g_notification_set_priority().
-	@(link_name="g_notification_set_urgent")
+	@(link_name = "g_notification_set_urgent")
 	notification_set_urgent :: proc(notification: ^Notification, urgent: b32) ---
-	@(link_name="g_output_stream_get_type")
+	@(link_name = "g_output_stream_get_type")
 	output_stream_get_type :: proc() -> c.size_t ---
 	// Clears the pending flag on @stream.
-	@(link_name="g_output_stream_clear_pending")
+	@(link_name = "g_output_stream_clear_pending")
 	output_stream_clear_pending :: proc(stream: ^OutputStream) ---
 	// Closes the stream, releasing resources related to it.
 	//
@@ -17689,7 +17689,7 @@ foreign lib {
 	// can use a faster close that doesn't block to e.g. check errors. On
 	// cancellation (as with any error) there is no guarantee that all written
 	// data will reach the target.
-	@(link_name="g_output_stream_close")
+	@(link_name = "g_output_stream_close")
 	output_stream_close :: proc(stream: ^OutputStream, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Requests an asynchronous close of the stream, releasing resources
 	// related to it. When the operation is finished @callback will be
@@ -17701,10 +17701,10 @@ foreign lib {
 	// The asynchronous methods have a default fallback that uses threads
 	// to implement asynchronicity, so they are optional for inheriting
 	// classes. However, if you override one you must override all.
-	@(link_name="g_output_stream_close_async")
+	@(link_name = "g_output_stream_close_async")
 	output_stream_close_async :: proc(stream: ^OutputStream, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Closes an output stream.
-	@(link_name="g_output_stream_close_finish")
+	@(link_name = "g_output_stream_close_finish")
 	output_stream_close_finish :: proc(stream: ^OutputStream, result: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
 	// Forces a write of all user-space buffered data for the given
 	// @stream. Will block during the operation. Closing the stream will
@@ -17715,7 +17715,7 @@ foreign lib {
 	// If @cancellable is not %NULL, then the operation can be cancelled by
 	// triggering the cancellable object from another thread. If the operation
 	// was cancelled, the error %G_IO_ERROR_CANCELLED will be returned.
-	@(link_name="g_output_stream_flush")
+	@(link_name = "g_output_stream_flush")
 	output_stream_flush :: proc(stream: ^OutputStream, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Forces an asynchronous write of all user-space buffered data for
 	// the given @stream.
@@ -17724,30 +17724,30 @@ foreign lib {
 	// When the operation is finished @callback will be
 	// called. You can then call g_output_stream_flush_finish() to get the
 	// result of the operation.
-	@(link_name="g_output_stream_flush_async")
+	@(link_name = "g_output_stream_flush_async")
 	output_stream_flush_async :: proc(stream: ^OutputStream, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes flushing an output stream.
-	@(link_name="g_output_stream_flush_finish")
+	@(link_name = "g_output_stream_flush_finish")
 	output_stream_flush_finish :: proc(stream: ^OutputStream, result: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
 	// Checks if an output stream has pending actions.
-	@(link_name="g_output_stream_has_pending")
+	@(link_name = "g_output_stream_has_pending")
 	output_stream_has_pending :: proc(stream: ^OutputStream) -> b32 ---
 	// Checks if an output stream has already been closed.
-	@(link_name="g_output_stream_is_closed")
+	@(link_name = "g_output_stream_is_closed")
 	output_stream_is_closed :: proc(stream: ^OutputStream) -> b32 ---
 	// Checks if an output stream is being closed. This can be
 	// used inside e.g. a flush implementation to see if the
 	// flush (or other i/o operation) is called from within
 	// the closing operation.
-	@(link_name="g_output_stream_is_closing")
+	@(link_name = "g_output_stream_is_closing")
 	output_stream_is_closing :: proc(stream: ^OutputStream) -> b32 ---
 	// Sets @stream to have actions pending. If the pending flag is
 	// already set or @stream is closed, it will return %FALSE and set
 	// @error.
-	@(link_name="g_output_stream_set_pending")
+	@(link_name = "g_output_stream_set_pending")
 	output_stream_set_pending :: proc(stream: ^OutputStream, error_: ^^glib.Error) -> b32 ---
 	// Splices an input stream into an output stream.
-	@(link_name="g_output_stream_splice")
+	@(link_name = "g_output_stream_splice")
 	output_stream_splice :: proc(stream: ^OutputStream, source: ^InputStream, flags: OutputStreamSpliceFlags, cancellable: ^Cancellable, error_: ^^glib.Error) -> c.ssize_t ---
 	// Splices a stream asynchronously.
 	// When the operation is finished @callback will be called.
@@ -17756,10 +17756,10 @@ foreign lib {
 	//
 	// For the synchronous, blocking version of this function, see
 	// g_output_stream_splice().
-	@(link_name="g_output_stream_splice_async")
+	@(link_name = "g_output_stream_splice_async")
 	output_stream_splice_async :: proc(stream: ^OutputStream, source: ^InputStream, flags: OutputStreamSpliceFlags, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes an asynchronous stream splice operation.
-	@(link_name="g_output_stream_splice_finish")
+	@(link_name = "g_output_stream_splice_finish")
 	output_stream_splice_finish :: proc(stream: ^OutputStream, result: ^AsyncResult, error_: ^^glib.Error) -> c.ssize_t ---
 	// Tries to write @count bytes from @buffer into the stream. Will block
 	// during the operation.
@@ -17781,7 +17781,7 @@ foreign lib {
 	// partial result will be returned, without an error.
 	//
 	// On error -1 is returned and @error is set accordingly.
-	@(link_name="g_output_stream_write")
+	@(link_name = "g_output_stream_write")
 	output_stream_write :: proc(stream: ^OutputStream, buffer: [^]u8, count: c.size_t, cancellable: ^Cancellable, error_: ^^glib.Error) -> c.ssize_t ---
 	// Tries to write @count bytes from @buffer into the stream. Will block
 	// during the operation.
@@ -17802,7 +17802,7 @@ foreign lib {
 	// functionality is only available from C.  If you need it from another
 	// language then you must write your own loop around
 	// g_output_stream_write().
-	@(link_name="g_output_stream_write_all")
+	@(link_name = "g_output_stream_write_all")
 	output_stream_write_all :: proc(stream: ^OutputStream, buffer: [^]u8, count: c.size_t, bytes_written: ^c.size_t, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Request an asynchronous write of @count bytes from @buffer into
 	// the stream. When the operation is finished @callback will be called.
@@ -17819,7 +17819,7 @@ foreign lib {
 	//
 	// Note that no copy of @buffer will be made, so it must stay valid
 	// until @callback is called.
-	@(link_name="g_output_stream_write_all_async")
+	@(link_name = "g_output_stream_write_all_async")
 	output_stream_write_all_async :: proc(stream: ^OutputStream, buffer: [^]u8, count: c.size_t, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes an asynchronous stream write operation started with
 	// g_output_stream_write_all_async().
@@ -17831,7 +17831,7 @@ foreign lib {
 	// functionality is only available from C.  If you need it from another
 	// language then you must write your own loop around
 	// g_output_stream_write_async().
-	@(link_name="g_output_stream_write_all_finish")
+	@(link_name = "g_output_stream_write_all_finish")
 	output_stream_write_all_finish :: proc(stream: ^OutputStream, result: ^AsyncResult, bytes_written: ^c.size_t, error_: ^^glib.Error) -> b32 ---
 	// Request an asynchronous write of @count bytes from @buffer into
 	// the stream. When the operation is finished @callback will be called.
@@ -17868,7 +17868,7 @@ foreign lib {
 	// until @callback is called. See g_output_stream_write_bytes_async()
 	// for a #GBytes version that will automatically hold a reference to
 	// the contents (without copying) for the duration of the call.
-	@(link_name="g_output_stream_write_async")
+	@(link_name = "g_output_stream_write_async")
 	output_stream_write_async :: proc(stream: ^OutputStream, buffer: [^]u8, count: c.size_t, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// A wrapper function for g_output_stream_write() which takes a
 	// #GBytes as input.  This can be more convenient for use by language
@@ -17881,7 +17881,7 @@ foreign lib {
 	// remaining bytes, using g_bytes_new_from_bytes(). Passing the same
 	// #GBytes instance multiple times potentially can result in duplicated
 	// data in the output stream.
-	@(link_name="g_output_stream_write_bytes")
+	@(link_name = "g_output_stream_write_bytes")
 	output_stream_write_bytes :: proc(stream: ^OutputStream, bytes: ^glib.Bytes, cancellable: ^Cancellable, error_: ^^glib.Error) -> c.ssize_t ---
 	// This function is similar to g_output_stream_write_async(), but
 	// takes a #GBytes as input.  Due to the refcounted nature of #GBytes,
@@ -17896,13 +17896,13 @@ foreign lib {
 	//
 	// For the synchronous, blocking version of this function, see
 	// g_output_stream_write_bytes().
-	@(link_name="g_output_stream_write_bytes_async")
+	@(link_name = "g_output_stream_write_bytes_async")
 	output_stream_write_bytes_async :: proc(stream: ^OutputStream, bytes: ^glib.Bytes, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes a stream write-from-#GBytes operation.
-	@(link_name="g_output_stream_write_bytes_finish")
+	@(link_name = "g_output_stream_write_bytes_finish")
 	output_stream_write_bytes_finish :: proc(stream: ^OutputStream, result: ^AsyncResult, error_: ^^glib.Error) -> c.ssize_t ---
 	// Finishes a stream write operation.
-	@(link_name="g_output_stream_write_finish")
+	@(link_name = "g_output_stream_write_finish")
 	output_stream_write_finish :: proc(stream: ^OutputStream, result: ^AsyncResult, error_: ^^glib.Error) -> c.ssize_t ---
 	// Tries to write the bytes contained in the @n_vectors @vectors into the
 	// stream. Will block during the operation.
@@ -17927,7 +17927,7 @@ foreign lib {
 	// aggregate buffer size, and will return %G_IO_ERROR_INVALID_ARGUMENT if these
 	// are exceeded. For example, when writing to a local file on UNIX platforms,
 	// the aggregate buffer size must not exceed %G_MAXSSIZE bytes.
-	@(link_name="g_output_stream_writev")
+	@(link_name = "g_output_stream_writev")
 	output_stream_writev :: proc(stream: ^OutputStream, vectors: [^]OutputVector, n_vectors: c.size_t, bytes_written: ^c.size_t, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Tries to write the bytes contained in the @n_vectors @vectors into the
 	// stream. Will block during the operation.
@@ -17951,7 +17951,7 @@ foreign lib {
 	//
 	// The content of the individual elements of @vectors might be changed by this
 	// function.
-	@(link_name="g_output_stream_writev_all")
+	@(link_name = "g_output_stream_writev_all")
 	output_stream_writev_all :: proc(stream: ^OutputStream, vectors: [^]OutputVector, n_vectors: c.size_t, bytes_written: ^c.size_t, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Request an asynchronous write of the bytes contained in the @n_vectors @vectors into
 	// the stream. When the operation is finished @callback will be called.
@@ -17969,7 +17969,7 @@ foreign lib {
 	// Note that no copy of @vectors will be made, so it must stay valid
 	// until @callback is called. The content of the individual elements
 	// of @vectors might be changed by this function.
-	@(link_name="g_output_stream_writev_all_async")
+	@(link_name = "g_output_stream_writev_all_async")
 	output_stream_writev_all_async :: proc(stream: ^OutputStream, vectors: [^]OutputVector, n_vectors: c.size_t, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes an asynchronous stream write operation started with
 	// g_output_stream_writev_all_async().
@@ -17981,7 +17981,7 @@ foreign lib {
 	// functionality is only available from C.  If you need it from another
 	// language then you must write your own loop around
 	// g_output_stream_writev_async().
-	@(link_name="g_output_stream_writev_all_finish")
+	@(link_name = "g_output_stream_writev_all_finish")
 	output_stream_writev_all_finish :: proc(stream: ^OutputStream, result: ^AsyncResult, bytes_written: ^c.size_t, error_: ^^glib.Error) -> b32 ---
 	// Request an asynchronous write of the bytes contained in @n_vectors @vectors into
 	// the stream. When the operation is finished @callback will be called.
@@ -18013,12 +18013,12 @@ foreign lib {
 	//
 	// Note that no copy of @vectors will be made, so it must stay valid
 	// until @callback is called.
-	@(link_name="g_output_stream_writev_async")
+	@(link_name = "g_output_stream_writev_async")
 	output_stream_writev_async :: proc(stream: ^OutputStream, vectors: [^]OutputVector, n_vectors: c.size_t, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes a stream writev operation.
-	@(link_name="g_output_stream_writev_finish")
+	@(link_name = "g_output_stream_writev_finish")
 	output_stream_writev_finish :: proc(stream: ^OutputStream, result: ^AsyncResult, bytes_written: ^c.size_t, error_: ^^glib.Error) -> b32 ---
-	@(link_name="g_permission_get_type")
+	@(link_name = "g_permission_get_type")
 	permission_get_type :: proc() -> c.size_t ---
 	// Attempts to acquire the permission represented by @permission.
 	//
@@ -18035,42 +18035,42 @@ foreign lib {
 	// This call is blocking, likely for a very long time (in the case that
 	// user interaction is required).  See g_permission_acquire_async() for
 	// the non-blocking version.
-	@(link_name="g_permission_acquire")
+	@(link_name = "g_permission_acquire")
 	permission_acquire :: proc(permission: ^Permission, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Attempts to acquire the permission represented by @permission.
 	//
 	// This is the first half of the asynchronous version of
 	// g_permission_acquire().
-	@(link_name="g_permission_acquire_async")
+	@(link_name = "g_permission_acquire_async")
 	permission_acquire_async :: proc(permission: ^Permission, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Collects the result of attempting to acquire the permission
 	// represented by @permission.
 	//
 	// This is the second half of the asynchronous version of
 	// g_permission_acquire().
-	@(link_name="g_permission_acquire_finish")
+	@(link_name = "g_permission_acquire_finish")
 	permission_acquire_finish :: proc(permission: ^Permission, result: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
 	// Gets the value of the 'allowed' property.  This property is %TRUE if
 	// the caller currently has permission to perform the action that
 	// @permission represents the permission to perform.
-	@(link_name="g_permission_get_allowed")
+	@(link_name = "g_permission_get_allowed")
 	permission_get_allowed :: proc(permission: ^Permission) -> b32 ---
 	// Gets the value of the 'can-acquire' property.  This property is %TRUE
 	// if it is generally possible to acquire the permission by calling
 	// g_permission_acquire().
-	@(link_name="g_permission_get_can_acquire")
+	@(link_name = "g_permission_get_can_acquire")
 	permission_get_can_acquire :: proc(permission: ^Permission) -> b32 ---
 	// Gets the value of the 'can-release' property.  This property is %TRUE
 	// if it is generally possible to release the permission by calling
 	// g_permission_release().
-	@(link_name="g_permission_get_can_release")
+	@(link_name = "g_permission_get_can_release")
 	permission_get_can_release :: proc(permission: ^Permission) -> b32 ---
 	// This function is called by the #GPermission implementation to update
 	// the properties of the permission.  You should never call this
 	// function except from a #GPermission implementation.
 	//
 	// GObject notify signals are generated, as appropriate.
-	@(link_name="g_permission_impl_update")
+	@(link_name = "g_permission_impl_update")
 	permission_impl_update :: proc(permission: ^Permission, allowed: b32, can_acquire: b32, can_release: b32) ---
 	// Attempts to release the permission represented by @permission.
 	//
@@ -18087,22 +18087,22 @@ foreign lib {
 	// This call is blocking, likely for a very long time (in the case that
 	// user interaction is required).  See g_permission_release_async() for
 	// the non-blocking version.
-	@(link_name="g_permission_release")
+	@(link_name = "g_permission_release")
 	permission_release :: proc(permission: ^Permission, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Attempts to release the permission represented by @permission.
 	//
 	// This is the first half of the asynchronous version of
 	// g_permission_release().
-	@(link_name="g_permission_release_async")
+	@(link_name = "g_permission_release_async")
 	permission_release_async :: proc(permission: ^Permission, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Collects the result of attempting to release the permission
 	// represented by @permission.
 	//
 	// This is the second half of the asynchronous version of
 	// g_permission_release().
-	@(link_name="g_permission_release_finish")
+	@(link_name = "g_permission_release_finish")
 	permission_release_finish :: proc(permission: ^Permission, result: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
-	@(link_name="g_property_action_get_type")
+	@(link_name = "g_property_action_get_type")
 	property_action_get_type :: proc() -> c.size_t ---
 	// Creates a #GAction corresponding to the value of property
 	// @property_name on @object.
@@ -18113,9 +18113,9 @@ foreign lib {
 	// This function takes a reference on @object and doesn't release it
 	// until the action is destroyed.
 	// return transfer: full, nullable: false
-	@(link_name="g_property_action_new")
+	@(link_name = "g_property_action_new")
 	property_action_new :: proc(name: cstring, object: ^gobject.Object, property_name: cstring) -> ^PropertyAction ---
-	@(link_name="g_proxy_address_get_type")
+	@(link_name = "g_proxy_address_get_type")
 	proxy_address_get_type :: proc() -> c.size_t ---
 	// Creates a new #GProxyAddress for @inetaddr with @protocol that should
 	// tunnel through @dest_hostname and @dest_port.
@@ -18124,43 +18124,43 @@ foreign lib {
 	// #GProxyAddress:destination-protocol fields; use g_object_new()
 	// directly if you want to set those.)
 	// return transfer: full, nullable: false
-	@(link_name="g_proxy_address_new")
+	@(link_name = "g_proxy_address_new")
 	proxy_address_new :: proc(inetaddr: ^InetAddress, port: u16, protocol: cstring, dest_hostname: cstring, dest_port: u16, username: cstring, password: cstring) -> ^SocketAddress ---
 	// Gets @proxy's destination hostname; that is, the name of the host
 	// that will be connected to via the proxy, not the name of the proxy
 	// itself.
-	@(link_name="g_proxy_address_get_destination_hostname")
+	@(link_name = "g_proxy_address_get_destination_hostname")
 	proxy_address_get_destination_hostname :: proc(proxy: ^ProxyAddress) -> cstring ---
 	// Gets @proxy's destination port; that is, the port on the
 	// destination host that will be connected to via the proxy, not the
 	// port number of the proxy itself.
-	@(link_name="g_proxy_address_get_destination_port")
+	@(link_name = "g_proxy_address_get_destination_port")
 	proxy_address_get_destination_port :: proc(proxy: ^ProxyAddress) -> u16 ---
 	// Gets the protocol that is being spoken to the destination
 	// server; eg, "http" or "ftp".
-	@(link_name="g_proxy_address_get_destination_protocol")
+	@(link_name = "g_proxy_address_get_destination_protocol")
 	proxy_address_get_destination_protocol :: proc(proxy: ^ProxyAddress) -> cstring ---
 	// Gets @proxy's password.
 	// return transfer: none, nullable: true
-	@(link_name="g_proxy_address_get_password")
+	@(link_name = "g_proxy_address_get_password")
 	proxy_address_get_password :: proc(proxy: ^ProxyAddress) -> cstring ---
 	// Gets @proxy's protocol. eg, "socks" or "http"
-	@(link_name="g_proxy_address_get_protocol")
+	@(link_name = "g_proxy_address_get_protocol")
 	proxy_address_get_protocol :: proc(proxy: ^ProxyAddress) -> cstring ---
 	// Gets the proxy URI that @proxy was constructed from.
 	// return transfer: none, nullable: true
-	@(link_name="g_proxy_address_get_uri")
+	@(link_name = "g_proxy_address_get_uri")
 	proxy_address_get_uri :: proc(proxy: ^ProxyAddress) -> cstring ---
 	// Gets @proxy's username.
 	// return transfer: none, nullable: true
-	@(link_name="g_proxy_address_get_username")
+	@(link_name = "g_proxy_address_get_username")
 	proxy_address_get_username :: proc(proxy: ^ProxyAddress) -> cstring ---
-	@(link_name="g_proxy_address_enumerator_get_type")
+	@(link_name = "g_proxy_address_enumerator_get_type")
 	proxy_address_enumerator_get_type :: proc() -> c.size_t ---
-	@(link_name="g_resolver_get_type")
+	@(link_name = "g_resolver_get_type")
 	resolver_get_type :: proc() -> c.size_t ---
 	// Get the timeout applied to all resolver lookups. See #GResolver:timeout.
-	@(link_name="g_resolver_get_timeout")
+	@(link_name = "g_resolver_get_timeout")
 	resolver_get_timeout :: proc(resolver: ^Resolver) -> c.uint ---
 	// Synchronously reverse-resolves @address to determine its
 	// associated hostname.
@@ -18172,12 +18172,12 @@ foreign lib {
 	// operation, in which case @error (if non-%NULL) will be set to
 	// %G_IO_ERROR_CANCELLED.
 	// return transfer: full, nullable: false
-	@(link_name="g_resolver_lookup_by_address")
+	@(link_name = "g_resolver_lookup_by_address")
 	resolver_lookup_by_address :: proc(resolver: ^Resolver, address: ^InetAddress, cancellable: ^Cancellable, error_: ^^glib.Error) -> cstring ---
 	// Begins asynchronously reverse-resolving @address to determine its
 	// associated hostname, and eventually calls @callback, which must
 	// call g_resolver_lookup_by_address_finish() to get the final result.
-	@(link_name="g_resolver_lookup_by_address_async")
+	@(link_name = "g_resolver_lookup_by_address_async")
 	resolver_lookup_by_address_async :: proc(resolver: ^Resolver, address: ^InetAddress, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Retrieves the result of a previous call to
 	// g_resolver_lookup_by_address_async().
@@ -18186,7 +18186,7 @@ foreign lib {
 	// a value from #GResolverError. If the operation was cancelled,
 	// @error will be set to %G_IO_ERROR_CANCELLED.
 	// return transfer: full, nullable: false
-	@(link_name="g_resolver_lookup_by_address_finish")
+	@(link_name = "g_resolver_lookup_by_address_finish")
 	resolver_lookup_by_address_finish :: proc(resolver: ^Resolver, result: ^AsyncResult, error_: ^^glib.Error) -> cstring ---
 	// Synchronously resolves @hostname to determine its associated IP
 	// address(es). @hostname may be an ASCII-only or UTF-8 hostname, or
@@ -18212,13 +18212,13 @@ foreign lib {
 	// address, it may be easier to create a #GNetworkAddress and use its
 	// #GSocketConnectable interface.
 	// return transfer: full, nullable: false
-	@(link_name="g_resolver_lookup_by_name")
+	@(link_name = "g_resolver_lookup_by_name")
 	resolver_lookup_by_name :: proc(resolver: ^Resolver, hostname: cstring, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^glib.List ---
 	// Begins asynchronously resolving @hostname to determine its
 	// associated IP address(es), and eventually calls @callback, which
 	// must call g_resolver_lookup_by_name_finish() to get the result.
 	// See g_resolver_lookup_by_name() for more details.
-	@(link_name="g_resolver_lookup_by_name_async")
+	@(link_name = "g_resolver_lookup_by_name_async")
 	resolver_lookup_by_name_async :: proc(resolver: ^Resolver, hostname: cstring, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Retrieves the result of a call to
 	// g_resolver_lookup_by_name_async().
@@ -18227,19 +18227,19 @@ foreign lib {
 	// a value from #GResolverError. If the operation was cancelled,
 	// @error will be set to %G_IO_ERROR_CANCELLED.
 	// return transfer: full, nullable: false
-	@(link_name="g_resolver_lookup_by_name_finish")
+	@(link_name = "g_resolver_lookup_by_name_finish")
 	resolver_lookup_by_name_finish :: proc(resolver: ^Resolver, result: ^AsyncResult, error_: ^^glib.Error) -> ^glib.List ---
 	// This differs from g_resolver_lookup_by_name() in that you can modify
 	// the lookup behavior with @flags. For example this can be used to limit
 	// results with %G_RESOLVER_NAME_LOOKUP_FLAGS_IPV4_ONLY.
 	// return transfer: full, nullable: false
-	@(link_name="g_resolver_lookup_by_name_with_flags")
+	@(link_name = "g_resolver_lookup_by_name_with_flags")
 	resolver_lookup_by_name_with_flags :: proc(resolver: ^Resolver, hostname: cstring, flags: ResolverNameLookupFlags, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^glib.List ---
 	// Begins asynchronously resolving @hostname to determine its
 	// associated IP address(es), and eventually calls @callback, which
 	// must call g_resolver_lookup_by_name_with_flags_finish() to get the result.
 	// See g_resolver_lookup_by_name() for more details.
-	@(link_name="g_resolver_lookup_by_name_with_flags_async")
+	@(link_name = "g_resolver_lookup_by_name_with_flags_async")
 	resolver_lookup_by_name_with_flags_async :: proc(resolver: ^Resolver, hostname: cstring, flags: ResolverNameLookupFlags, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Retrieves the result of a call to
 	// g_resolver_lookup_by_name_with_flags_async().
@@ -18248,7 +18248,7 @@ foreign lib {
 	// a value from #GResolverError. If the operation was cancelled,
 	// @error will be set to %G_IO_ERROR_CANCELLED.
 	// return transfer: full, nullable: false
-	@(link_name="g_resolver_lookup_by_name_with_flags_finish")
+	@(link_name = "g_resolver_lookup_by_name_with_flags_finish")
 	resolver_lookup_by_name_with_flags_finish :: proc(resolver: ^Resolver, result: ^AsyncResult, error_: ^^glib.Error) -> ^glib.List ---
 	// Synchronously performs a DNS record lookup for the given @rrname and returns
 	// a list of records as #GVariant tuples. See #GResolverRecordType for
@@ -18261,13 +18261,13 @@ foreign lib {
 	// operation, in which case @error (if non-%NULL) will be set to
 	// %G_IO_ERROR_CANCELLED.
 	// return transfer: full, nullable: false
-	@(link_name="g_resolver_lookup_records")
+	@(link_name = "g_resolver_lookup_records")
 	resolver_lookup_records :: proc(resolver: ^Resolver, rrname: cstring, record_type: ResolverRecordType, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^glib.List ---
 	// Begins asynchronously performing a DNS lookup for the given
 	// @rrname, and eventually calls @callback, which must call
 	// g_resolver_lookup_records_finish() to get the final result. See
 	// g_resolver_lookup_records() for more details.
-	@(link_name="g_resolver_lookup_records_async")
+	@(link_name = "g_resolver_lookup_records_async")
 	resolver_lookup_records_async :: proc(resolver: ^Resolver, rrname: cstring, record_type: ResolverRecordType, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Retrieves the result of a previous call to
 	// g_resolver_lookup_records_async(). Returns a non-empty list of records as
@@ -18278,7 +18278,7 @@ foreign lib {
 	// a value from #GResolverError. If the operation was cancelled,
 	// @error will be set to %G_IO_ERROR_CANCELLED.
 	// return transfer: full, nullable: false
-	@(link_name="g_resolver_lookup_records_finish")
+	@(link_name = "g_resolver_lookup_records_finish")
 	resolver_lookup_records_finish :: proc(resolver: ^Resolver, result: ^AsyncResult, error_: ^^glib.Error) -> ^glib.List ---
 	// Synchronously performs a DNS SRV lookup for the given @service and
 	// @protocol in the given @domain and returns an array of #GSrvTarget.
@@ -18302,14 +18302,14 @@ foreign lib {
 	// to create a #GNetworkService and use its #GSocketConnectable
 	// interface.
 	// return transfer: full, nullable: false
-	@(link_name="g_resolver_lookup_service")
+	@(link_name = "g_resolver_lookup_service")
 	resolver_lookup_service :: proc(resolver: ^Resolver, service: cstring, protocol: cstring, domain: cstring, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^glib.List ---
 	// Begins asynchronously performing a DNS SRV lookup for the given
 	// @service and @protocol in the given @domain, and eventually calls
 	// @callback, which must call g_resolver_lookup_service_finish() to
 	// get the final result. See g_resolver_lookup_service() for more
 	// details.
-	@(link_name="g_resolver_lookup_service_async")
+	@(link_name = "g_resolver_lookup_service_async")
 	resolver_lookup_service_async :: proc(resolver: ^Resolver, service: cstring, protocol: cstring, domain: cstring, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Retrieves the result of a previous call to
 	// g_resolver_lookup_service_async().
@@ -18318,7 +18318,7 @@ foreign lib {
 	// a value from #GResolverError. If the operation was cancelled,
 	// @error will be set to %G_IO_ERROR_CANCELLED.
 	// return transfer: full, nullable: false
-	@(link_name="g_resolver_lookup_service_finish")
+	@(link_name = "g_resolver_lookup_service_finish")
 	resolver_lookup_service_finish :: proc(resolver: ^Resolver, result: ^AsyncResult, error_: ^^glib.Error) -> ^glib.List ---
 	// Sets @resolver to be the application's default resolver (reffing
 	// @resolver, and unreffing the previous default resolver, if any).
@@ -18329,18 +18329,18 @@ foreign lib {
 	// calls the original default resolver for DNS operations, and
 	// implements its own cache policies on top of that, and then set
 	// itself as the default resolver for all later code to use.
-	@(link_name="g_resolver_set_default")
+	@(link_name = "g_resolver_set_default")
 	resolver_set_default :: proc(resolver: ^Resolver) ---
 	// Set the timeout applied to all resolver lookups. See #GResolver:timeout.
-	@(link_name="g_resolver_set_timeout")
+	@(link_name = "g_resolver_set_timeout")
 	resolver_set_timeout :: proc(resolver: ^Resolver, timeout_ms: c.uint) ---
 	// Gets the default #GResolver. You should unref it when you are done
 	// with it. #GResolver may use its reference count as a hint about how
 	// many threads it should allocate for concurrent DNS resolutions.
 	// return transfer: full, nullable: false
-	@(link_name="g_resolver_get_default")
+	@(link_name = "g_resolver_get_default")
 	resolver_get_default :: proc() -> ^Resolver ---
-	@(link_name="g_settings_get_type")
+	@(link_name = "g_settings_get_type")
 	settings_get_type :: proc() -> c.size_t ---
 	// Creates a new [class@Gio.Settings] object with the schema specified by
 	// @schema_id.
@@ -18356,7 +18356,7 @@ foreign lib {
 	// call to [ctor@Gio.Settings.new].  The new [class@Gio.Settings] will hold a reference
 	// on the context.  See [method@GLib.MainContext.push_thread_default].
 	// return transfer: full, nullable: false
-	@(link_name="g_settings_new")
+	@(link_name = "g_settings_new")
 	settings_new :: proc(schema_id: cstring) -> ^Settings ---
 	// Creates a new [class@Gio.Settings] object with a given schema, backend and
 	// path.
@@ -18382,7 +18382,7 @@ foreign lib {
 	// @path is non-`NULL` and not equal to the path that the schema does
 	// have.
 	// return transfer: full, nullable: false
-	@(link_name="g_settings_new_full")
+	@(link_name = "g_settings_new_full")
 	settings_new_full :: proc(schema: ^SettingsSchema, backend: ^SettingsBackend, path: cstring) -> ^Settings ---
 	// Creates a new [class@Gio.Settings] object with the schema specified by
 	// @schema_id and a given [class@Gio.SettingsBackend].
@@ -18393,7 +18393,7 @@ foreign lib {
 	// the system to get a settings object that modifies the system default
 	// settings instead of the settings for this user.
 	// return transfer: full, nullable: false
-	@(link_name="g_settings_new_with_backend")
+	@(link_name = "g_settings_new_with_backend")
 	settings_new_with_backend :: proc(schema_id: cstring, backend: ^SettingsBackend) -> ^Settings ---
 	// Creates a new [class@Gio.Settings] object with the schema specified by
 	// @schema_id and a given [class@Gio.SettingsBackend] and path.
@@ -18401,7 +18401,7 @@ foreign lib {
 	// This is a mix of [ctor@Gio.Settings.new_with_backend] and
 	// [ctor@Gio.Settings.new_with_path].
 	// return transfer: full, nullable: false
-	@(link_name="g_settings_new_with_backend_and_path")
+	@(link_name = "g_settings_new_with_backend_and_path")
 	settings_new_with_backend_and_path :: proc(schema_id: cstring, backend: ^SettingsBackend, path: cstring) -> ^Settings ---
 	// Creates a new [class@Gio.Settings] object with the relocatable schema specified
 	// by @schema_id and a given path.
@@ -18417,14 +18417,14 @@ foreign lib {
 	// begins and ends with `/` and does not contain two consecutive `/`
 	// characters.
 	// return transfer: full, nullable: false
-	@(link_name="g_settings_new_with_path")
+	@(link_name = "g_settings_new_with_path")
 	settings_new_with_path :: proc(schema_id: cstring, path: cstring) -> ^Settings ---
 	// Applies any changes that have been made to the settings.
 	//
 	// This function does nothing unless @settings is in
 	// [‘delay-apply’ mode](class.Settings.html#delay-apply-mode).  In the normal
 	// case settings are always applied immediately.
-	@(link_name="g_settings_apply")
+	@(link_name = "g_settings_apply")
 	settings_apply :: proc(settings: ^Settings) ---
 	// Create a binding between the @key in the @settings object
 	// and the property @property of @object.
@@ -18446,11 +18446,11 @@ foreign lib {
 	// and that you can have only one binding per object property.
 	// If you bind the same property twice on the same object, the second
 	// binding overrides the first one.
-	@(link_name="g_settings_bind")
+	@(link_name = "g_settings_bind")
 	settings_bind :: proc(settings: ^Settings, key: cstring, object: ^gobject.Object, property: cstring, flags: SettingsBindFlags) ---
 	// Version of [method@Gio.Settings.bind_with_mapping] using closures instead of
 	// callbacks for easier binding in other languages.
-	@(link_name="g_settings_bind_with_mapping_closures")
+	@(link_name = "g_settings_bind_with_mapping_closures")
 	settings_bind_with_mapping_closures :: proc(settings: ^Settings, key: cstring, object: ^gobject.Object, property: cstring, flags: SettingsBindFlags, get_mapping: ^gobject.Closure, set_mapping: ^gobject.Closure) ---
 	// Create a binding between the writability of @key in the
 	// @settings object and the property @property of @object.
@@ -18470,7 +18470,7 @@ foreign lib {
 	// and that you can have only one binding per object property.
 	// If you bind the same property twice on the same object, the second
 	// binding overrides the first one.
-	@(link_name="g_settings_bind_writable")
+	@(link_name = "g_settings_bind_writable")
 	settings_bind_writable :: proc(settings: ^Settings, key: cstring, object: ^gobject.Object, property: cstring, inverted: b32) ---
 	// Creates a [iface@Gio.Action] corresponding to a given [class@Gio.Settings] key.
 	//
@@ -18487,7 +18487,7 @@ foreign lib {
 	// activations take the new value for the key (which must have the
 	// correct type).
 	// return transfer: full, nullable: false
-	@(link_name="g_settings_create_action")
+	@(link_name = "g_settings_create_action")
 	settings_create_action :: proc(settings: ^Settings, key: cstring) -> ^Action ---
 	// Changes the [class@Gio.Settings] object into
 	// [‘delay-apply’ mode](class.Settings.html#delay-apply-mode).
@@ -18495,7 +18495,7 @@ foreign lib {
 	// In this
 	// mode, changes to @settings are not immediately propagated to the
 	// backend, but kept locally until [method@Gio.Settings.apply] is called.
-	@(link_name="g_settings_delay")
+	@(link_name = "g_settings_delay")
 	settings_delay :: proc(settings: ^Settings) ---
 	// Gets the value that is stored at @key in @settings.
 	//
@@ -18503,7 +18503,7 @@ foreign lib {
 	//
 	// It is a programmer error to give a @key that isn’t specified as
 	// having a `b` type in the schema for @settings (see [struct@GLib.VariantType]).
-	@(link_name="g_settings_get_boolean")
+	@(link_name = "g_settings_get_boolean")
 	settings_get_boolean :: proc(settings: ^Settings, key: cstring) -> b32 ---
 	// Creates a child settings object which has a base path of
 	// `base-path/name`, where `base-path` is the base path of
@@ -18515,7 +18515,7 @@ foreign lib {
 	// The created child settings object will inherit the
 	// [property@Gio.Settings:delay-apply] mode from @settings.
 	// return transfer: full, nullable: false
-	@(link_name="g_settings_get_child")
+	@(link_name = "g_settings_get_child")
 	settings_get_child :: proc(settings: ^Settings, name: cstring) -> ^Settings ---
 	// Gets the ‘default value’ of a key.
 	//
@@ -18539,7 +18539,7 @@ foreign lib {
 	// It is a programmer error to give a @key that isn’t contained in the
 	// schema for @settings.
 	// return transfer: full, nullable: true
-	@(link_name="g_settings_get_default_value")
+	@(link_name = "g_settings_get_default_value")
 	settings_get_default_value :: proc(settings: ^Settings, key: cstring) -> ^glib.Variant ---
 	// Gets the value that is stored at @key in @settings.
 	//
@@ -18547,7 +18547,7 @@ foreign lib {
 	//
 	// It is a programmer error to give a @key that isn’t specified as
 	// having a `d` type in the schema for @settings (see [struct@GLib.VariantType]).
-	@(link_name="g_settings_get_double")
+	@(link_name = "g_settings_get_double")
 	settings_get_double :: proc(settings: ^Settings, key: cstring) -> c.double ---
 	// Gets the value that is stored in @settings for @key and converts it
 	// to the enum value that it represents.
@@ -18561,7 +18561,7 @@ foreign lib {
 	// If the value stored in the configuration database is not a valid
 	// value for the enumerated type then this function will return the
 	// default value.
-	@(link_name="g_settings_get_enum")
+	@(link_name = "g_settings_get_enum")
 	settings_get_enum :: proc(settings: ^Settings, key: cstring) -> c.int ---
 	// Gets the value that is stored in @settings for @key and converts it
 	// to the flags value that it represents.
@@ -18575,14 +18575,14 @@ foreign lib {
 	// If the value stored in the configuration database is not a valid
 	// value for the flags type then this function will return the default
 	// value.
-	@(link_name="g_settings_get_flags")
+	@(link_name = "g_settings_get_flags")
 	settings_get_flags :: proc(settings: ^Settings, key: cstring) -> c.uint ---
 	// Returns whether the [class@Gio.Settings] object has any unapplied
 	// changes.
 	//
 	// This can only be the case if it is in
 	// [‘delay-apply’ mode](class.Settings.html#delay-apply-mode).
-	@(link_name="g_settings_get_has_unapplied")
+	@(link_name = "g_settings_get_has_unapplied")
 	settings_get_has_unapplied :: proc(settings: ^Settings) -> b32 ---
 	// Gets the value that is stored at @key in @settings.
 	//
@@ -18590,7 +18590,7 @@ foreign lib {
 	//
 	// It is a programmer error to give a @key that isn’t specified as
 	// having an `i` type in the schema for @settings (see [struct@GLib.VariantType]).
-	@(link_name="g_settings_get_int")
+	@(link_name = "g_settings_get_int")
 	settings_get_int :: proc(settings: ^Settings, key: cstring) -> c.int ---
 	// Gets the value that is stored at @key in @settings.
 	//
@@ -18598,7 +18598,7 @@ foreign lib {
 	//
 	// It is a programmer error to give a @key that isn’t specified as
 	// having an `x` type in the schema for @settings (see [struct@GLib.VariantType]).
-	@(link_name="g_settings_get_int64")
+	@(link_name = "g_settings_get_int64")
 	settings_get_int64 :: proc(settings: ^Settings, key: cstring) -> i64 ---
 	// Gets the value that is stored at @key in @settings, subject to
 	// application-level validation/mapping.
@@ -18628,11 +18628,11 @@ foreign lib {
 	// what is returned by this function.  `NULL` is valid; it is returned
 	// just as any other value would be.
 	// return transfer: full, nullable: true
-	@(link_name="g_settings_get_mapped")
+	@(link_name = "g_settings_get_mapped")
 	settings_get_mapped :: proc(settings: ^Settings, key: cstring, mapping: SettingsGetMapping, user_data: rawptr) -> rawptr ---
 	// Queries the range of a key.
 	// return transfer: full, nullable: false
-	@(link_name="g_settings_get_range")
+	@(link_name = "g_settings_get_range")
 	settings_get_range :: proc(settings: ^Settings, key: cstring) -> ^glib.Variant ---
 	// Gets the value that is stored at @key in @settings.
 	//
@@ -18641,14 +18641,14 @@ foreign lib {
 	// It is a programmer error to give a @key that isn’t specified as
 	// having an `s` type in the schema for @settings (see [struct@GLib.VariantType]).
 	// return transfer: full, nullable: false
-	@(link_name="g_settings_get_string")
+	@(link_name = "g_settings_get_string")
 	settings_get_string :: proc(settings: ^Settings, key: cstring) -> cstring ---
 	// A convenience variant of [method@Gio.Settings.get] for string arrays.
 	//
 	// It is a programmer error to give a @key that isn’t specified as
 	// having an `as` type in the schema for @settings (see [struct@GLib.VariantType]).
 	// return transfer: full, nullable: false
-	@(link_name="g_settings_get_strv")
+	@(link_name = "g_settings_get_strv")
 	settings_get_strv :: proc(settings: ^Settings, key: cstring) -> [^]cstring ---
 	// Gets the value that is stored at @key in @settings.
 	//
@@ -18657,7 +18657,7 @@ foreign lib {
 	//
 	// It is a programmer error to give a @key that isn’t specified as
 	// having a `u` type in the schema for @settings (see [struct@GLib.VariantType]).
-	@(link_name="g_settings_get_uint")
+	@(link_name = "g_settings_get_uint")
 	settings_get_uint :: proc(settings: ^Settings, key: cstring) -> c.uint ---
 	// Gets the value that is stored at @key in @settings.
 	//
@@ -18666,7 +18666,7 @@ foreign lib {
 	//
 	// It is a programmer error to give a @key that isn’t specified as
 	// having a `t` type in the schema for @settings (see [struct@GLib.VariantType]).
-	@(link_name="g_settings_get_uint64")
+	@(link_name = "g_settings_get_uint64")
 	settings_get_uint64 :: proc(settings: ^Settings, key: cstring) -> u64 ---
 	// Checks the ‘user value’ of a key, if there is one.
 	//
@@ -18687,17 +18687,17 @@ foreign lib {
 	// It is a programmer error to give a @key that isn’t contained in the
 	// schema for @settings.
 	// return transfer: full, nullable: true
-	@(link_name="g_settings_get_user_value")
+	@(link_name = "g_settings_get_user_value")
 	settings_get_user_value :: proc(settings: ^Settings, key: cstring) -> ^glib.Variant ---
 	// Gets the value that is stored in @settings for @key.
 	//
 	// It is a programmer error to give a @key that isn’t contained in the
 	// schema for @settings.
 	// return transfer: full, nullable: false
-	@(link_name="g_settings_get_value")
+	@(link_name = "g_settings_get_value")
 	settings_get_value :: proc(settings: ^Settings, key: cstring) -> ^glib.Variant ---
 	// Finds out if a key can be written.
-	@(link_name="g_settings_is_writable")
+	@(link_name = "g_settings_is_writable")
 	settings_is_writable :: proc(settings: ^Settings, name: cstring) -> b32 ---
 	// Gets the list of children on @settings.
 	//
@@ -18711,7 +18711,7 @@ foreign lib {
 	// You should free the return value with [func@GLib.strfreev] when you are done
 	// with it.
 	// return transfer: full, nullable: false
-	@(link_name="g_settings_list_children")
+	@(link_name = "g_settings_list_children")
 	settings_list_children :: proc(settings: ^Settings) -> [^]cstring ---
 	// Introspects the list of keys on @settings.
 	//
@@ -18722,18 +18722,18 @@ foreign lib {
 	// You should free the return value with [func@GLib.strfreev] when you are done
 	// with it.
 	// return transfer: full, nullable: false
-	@(link_name="g_settings_list_keys")
+	@(link_name = "g_settings_list_keys")
 	settings_list_keys :: proc(settings: ^Settings) -> [^]cstring ---
 	// Checks if the given @value is of the correct type and within the
 	// permitted range for @key.
-	@(link_name="g_settings_range_check")
+	@(link_name = "g_settings_range_check")
 	settings_range_check :: proc(settings: ^Settings, key: cstring, value: ^glib.Variant) -> b32 ---
 	// Resets @key to its default value.
 	//
 	// This call resets the key, as much as possible, to its default value.
 	// That might be the value specified in the schema or the one set by the
 	// administrator.
-	@(link_name="g_settings_reset")
+	@(link_name = "g_settings_reset")
 	settings_reset :: proc(settings: ^Settings, key: cstring) ---
 	// Reverts all unapplied changes to the settings.
 	//
@@ -18742,7 +18742,7 @@ foreign lib {
 	// case settings are always applied immediately.
 	//
 	// Change notifications will be emitted for affected keys.
-	@(link_name="g_settings_revert")
+	@(link_name = "g_settings_revert")
 	settings_revert :: proc(settings: ^Settings) ---
 	// Sets @key in @settings to @value.
 	//
@@ -18750,7 +18750,7 @@ foreign lib {
 	//
 	// It is a programmer error to give a @key that isn’t specified as
 	// having a `b` type in the schema for @settings (see [struct@GLib.VariantType]).
-	@(link_name="g_settings_set_boolean")
+	@(link_name = "g_settings_set_boolean")
 	settings_set_boolean :: proc(settings: ^Settings, key: cstring, value: b32) -> b32 ---
 	// Sets @key in @settings to @value.
 	//
@@ -18758,7 +18758,7 @@ foreign lib {
 	//
 	// It is a programmer error to give a @key that isn’t specified as
 	// having a `d` type in the schema for @settings (see [struct@GLib.VariantType]).
-	@(link_name="g_settings_set_double")
+	@(link_name = "g_settings_set_double")
 	settings_set_double :: proc(settings: ^Settings, key: cstring, value: c.double) -> b32 ---
 	// Looks up the enumerated type nick for @value and writes it to @key,
 	// within @settings.
@@ -18770,7 +18770,7 @@ foreign lib {
 	// After performing the write, accessing @key directly with
 	// [method@Gio.Settings.get_string] will return the ‘nick’ associated with
 	// @value.
-	@(link_name="g_settings_set_enum")
+	@(link_name = "g_settings_set_enum")
 	settings_set_enum :: proc(settings: ^Settings, key: cstring, value: c.int) -> b32 ---
 	// Looks up the flags type nicks for the bits specified by @value, puts
 	// them in an array of strings and writes the array to @key, within
@@ -18783,7 +18783,7 @@ foreign lib {
 	// After performing the write, accessing @key directly with
 	// [method@Gio.Settings.get_strv] will return an array of ‘nicks’; one for each
 	// bit in @value.
-	@(link_name="g_settings_set_flags")
+	@(link_name = "g_settings_set_flags")
 	settings_set_flags :: proc(settings: ^Settings, key: cstring, value: c.uint) -> b32 ---
 	// Sets @key in @settings to @value.
 	//
@@ -18791,7 +18791,7 @@ foreign lib {
 	//
 	// It is a programmer error to give a @key that isn’t specified as
 	// having an `i` type in the schema for @settings (see [struct@GLib.VariantType]).
-	@(link_name="g_settings_set_int")
+	@(link_name = "g_settings_set_int")
 	settings_set_int :: proc(settings: ^Settings, key: cstring, value: c.int) -> b32 ---
 	// Sets @key in @settings to @value.
 	//
@@ -18799,7 +18799,7 @@ foreign lib {
 	//
 	// It is a programmer error to give a @key that isn’t specified as
 	// having an `x` type in the schema for @settings (see [struct@GLib.VariantType]).
-	@(link_name="g_settings_set_int64")
+	@(link_name = "g_settings_set_int64")
 	settings_set_int64 :: proc(settings: ^Settings, key: cstring, value: i64) -> b32 ---
 	// Sets @key in @settings to @value.
 	//
@@ -18807,7 +18807,7 @@ foreign lib {
 	//
 	// It is a programmer error to give a @key that isn’t specified as
 	// having an `s` type in the schema for @settings (see [struct@GLib.VariantType]).
-	@(link_name="g_settings_set_string")
+	@(link_name = "g_settings_set_string")
 	settings_set_string :: proc(settings: ^Settings, key: cstring, value: cstring) -> b32 ---
 	// Sets @key in @settings to @value.
 	//
@@ -18816,7 +18816,7 @@ foreign lib {
 	//
 	// It is a programmer error to give a @key that isn’t specified as
 	// having an `as` type in the schema for @settings (see [struct@GLib.VariantType]).
-	@(link_name="g_settings_set_strv")
+	@(link_name = "g_settings_set_strv")
 	settings_set_strv :: proc(settings: ^Settings, key: cstring, value: [^]cstring) -> b32 ---
 	// Sets @key in @settings to @value.
 	//
@@ -18825,7 +18825,7 @@ foreign lib {
 	//
 	// It is a programmer error to give a @key that isn’t specified as
 	// having a `u` type in the schema for @settings (see [struct@GLib.VariantType]).
-	@(link_name="g_settings_set_uint")
+	@(link_name = "g_settings_set_uint")
 	settings_set_uint :: proc(settings: ^Settings, key: cstring, value: c.uint) -> b32 ---
 	// Sets @key in @settings to @value.
 	//
@@ -18834,7 +18834,7 @@ foreign lib {
 	//
 	// It is a programmer error to give a @key that isn’t specified as
 	// having a `t` type in the schema for @settings (see [struct@GLib.VariantType]).
-	@(link_name="g_settings_set_uint64")
+	@(link_name = "g_settings_set_uint64")
 	settings_set_uint64 :: proc(settings: ^Settings, key: cstring, value: u64) -> b32 ---
 	// Sets @key in @settings to @value.
 	//
@@ -18843,13 +18843,13 @@ foreign lib {
 	// the schema.
 	//
 	// If @value is floating then this function consumes the reference.
-	@(link_name="g_settings_set_value")
+	@(link_name = "g_settings_set_value")
 	settings_set_value :: proc(settings: ^Settings, key: cstring, value: ^glib.Variant) -> b32 ---
 	// Deprecated.
-	@(link_name="g_settings_list_relocatable_schemas")
+	@(link_name = "g_settings_list_relocatable_schemas")
 	settings_list_relocatable_schemas :: proc() -> [^]cstring ---
 	// Deprecated.
-	@(link_name="g_settings_list_schemas")
+	@(link_name = "g_settings_list_schemas")
 	settings_list_schemas :: proc() -> [^]cstring ---
 	// Ensures that all pending operations are complete for the default backend.
 	//
@@ -18861,16 +18861,16 @@ foreign lib {
 	// backend.  Since the main loop is not running, no change notifications
 	// will be dispatched during this call (but some may be queued by the
 	// time the call is done).
-	@(link_name="g_settings_sync")
+	@(link_name = "g_settings_sync")
 	settings_sync :: proc() ---
 	// Removes an existing binding for @property on @object.
 	//
 	// Note that bindings are automatically removed when the
 	// object is finalized, so it is rarely necessary to call this
 	// function.
-	@(link_name="g_settings_unbind")
+	@(link_name = "g_settings_unbind")
 	settings_unbind :: proc(object: ^gobject.Object, property: cstring) ---
-	@(link_name="g_settings_backend_get_type")
+	@(link_name = "g_settings_backend_get_type")
 	settings_backend_get_type :: proc() -> c.size_t ---
 	// Signals that a single key has possibly changed.  Backend
 	// implementations should call this if a key has possibly changed its
@@ -18894,12 +18894,12 @@ foreign lib {
 	// In the case that this call is in response to a call to
 	// g_settings_backend_write() then @origin_tag must be set to the same
 	// value that was passed to that call.
-	@(link_name="g_settings_backend_changed")
+	@(link_name = "g_settings_backend_changed")
 	settings_backend_changed :: proc(backend: ^SettingsBackend, key: cstring, origin_tag: rawptr) ---
 	// This call is a convenience wrapper.  It gets the list of changes from
 	// @tree, computes the longest common prefix and calls
 	// g_settings_backend_changed().
-	@(link_name="g_settings_backend_changed_tree")
+	@(link_name = "g_settings_backend_changed_tree")
 	settings_backend_changed_tree :: proc(backend: ^SettingsBackend, tree: ^glib.Tree, origin_tag: rawptr) ---
 	// Signals that a list of keys have possibly changed.  Backend
 	// implementations should call this if keys have possibly changed their
@@ -18922,7 +18922,7 @@ foreign lib {
 	// For efficiency reasons, the implementation should strive for @path to
 	// be as long as possible (ie: the longest common prefix of all of the
 	// keys that were changed) but this is not strictly required.
-	@(link_name="g_settings_backend_keys_changed")
+	@(link_name = "g_settings_backend_keys_changed")
 	settings_backend_keys_changed :: proc(backend: ^SettingsBackend, path: cstring, items: [^]cstring, origin_tag: rawptr) ---
 	// Signals that all keys below a given path may have possibly changed.
 	// Backend implementations should call this if an entire path of keys
@@ -18945,20 +18945,20 @@ foreign lib {
 	// keys that were changed) but this is not strictly required.  As an
 	// example, if this function is called with the path of "/" then every
 	// single key in the application will be notified of a possible change.
-	@(link_name="g_settings_backend_path_changed")
+	@(link_name = "g_settings_backend_path_changed")
 	settings_backend_path_changed :: proc(backend: ^SettingsBackend, path: cstring, origin_tag: rawptr) ---
 	// Signals that the writability of all keys below a given path may have
 	// changed.
 	//
 	// Since GSettings performs no locking operations for itself, this call
 	// will always be made in response to external events.
-	@(link_name="g_settings_backend_path_writable_changed")
+	@(link_name = "g_settings_backend_path_writable_changed")
 	settings_backend_path_writable_changed :: proc(backend: ^SettingsBackend, path: cstring) ---
 	// Signals that the writability of a single key has possibly changed.
 	//
 	// Since GSettings performs no locking operations for itself, this call
 	// will always be made in response to external events.
-	@(link_name="g_settings_backend_writable_changed")
+	@(link_name = "g_settings_backend_writable_changed")
 	settings_backend_writable_changed :: proc(backend: ^SettingsBackend, key: cstring) ---
 	// Calculate the longest common prefix of all keys in a tree and write
 	// out an array of the key names relative to that prefix and,
@@ -18967,7 +18967,7 @@ foreign lib {
 	// You must free the value returned in @path, @keys and @values using
 	// g_free().  You should not attempt to free or unref the contents of
 	// @keys or @values.
-	@(link_name="g_settings_backend_flatten_tree")
+	@(link_name = "g_settings_backend_flatten_tree")
 	settings_backend_flatten_tree :: proc(tree: ^glib.Tree, path: ^cstring, keys: ^[^]^cstring, values: [^]^^glib.Variant) ---
 	// Returns the default #GSettingsBackend. It is possible to override
 	// the default by setting the `GSETTINGS_BACKEND` environment variable
@@ -18975,16 +18975,16 @@ foreign lib {
 	//
 	// The user gets a reference to the backend.
 	// return transfer: full, nullable: false
-	@(link_name="g_settings_backend_get_default")
+	@(link_name = "g_settings_backend_get_default")
 	settings_backend_get_default :: proc() -> ^SettingsBackend ---
-	@(link_name="g_simple_action_get_type")
+	@(link_name = "g_simple_action_get_type")
 	simple_action_get_type :: proc() -> c.size_t ---
 	// Creates a new action.
 	//
 	// The created action is stateless. See g_simple_action_new_stateful() to create
 	// an action that has state.
 	// return transfer: full, nullable: false
-	@(link_name="g_simple_action_new")
+	@(link_name = "g_simple_action_new")
 	simple_action_new :: proc(name: cstring, parameter_type: ^glib.VariantType) -> ^SimpleAction ---
 	// Creates a new stateful action.
 	//
@@ -18993,7 +18993,7 @@ foreign lib {
 	//
 	// If the @state #GVariant is floating, it is consumed.
 	// return transfer: full, nullable: false
-	@(link_name="g_simple_action_new_stateful")
+	@(link_name = "g_simple_action_new_stateful")
 	simple_action_new_stateful :: proc(name: cstring, parameter_type: ^glib.VariantType, state: ^glib.Variant) -> ^SimpleAction ---
 	// Sets the action as enabled or not.
 	//
@@ -19002,7 +19002,7 @@ foreign lib {
 	//
 	// This should only be called by the implementor of the action.  Users
 	// of the action should not attempt to modify its enabled flag.
-	@(link_name="g_simple_action_set_enabled")
+	@(link_name = "g_simple_action_set_enabled")
 	simple_action_set_enabled :: proc(simple: ^SimpleAction, enabled: b32) ---
 	// Sets the state of the action.
 	//
@@ -19014,23 +19014,23 @@ foreign lib {
 	// request the change.
 	//
 	// If the @value GVariant is floating, it is consumed.
-	@(link_name="g_simple_action_set_state")
+	@(link_name = "g_simple_action_set_state")
 	simple_action_set_state :: proc(simple: ^SimpleAction, value: ^glib.Variant) ---
 	// Sets the state hint for the action.
 	//
 	// See g_action_get_state_hint() for more information about
 	// action state hints.
-	@(link_name="g_simple_action_set_state_hint")
+	@(link_name = "g_simple_action_set_state_hint")
 	simple_action_set_state_hint :: proc(simple: ^SimpleAction, state_hint: ^glib.Variant) ---
-	@(link_name="g_simple_action_group_get_type")
+	@(link_name = "g_simple_action_group_get_type")
 	simple_action_group_get_type :: proc() -> c.size_t ---
 	// Creates a new, empty, #GSimpleActionGroup.
 	// return transfer: full, nullable: false
-	@(link_name="g_simple_action_group_new")
+	@(link_name = "g_simple_action_group_new")
 	simple_action_group_new :: proc() -> ^SimpleActionGroup ---
 	// A convenience function for creating multiple #GSimpleAction instances
 	// and adding them to the action group.
-	@(link_name="g_simple_action_group_add_entries")
+	@(link_name = "g_simple_action_group_add_entries")
 	simple_action_group_add_entries :: proc(simple: ^SimpleActionGroup, entries: [^]ActionEntry, n_entries: c.int, user_data: rawptr) ---
 	// Adds an action to the action group.
 	//
@@ -19038,19 +19038,19 @@ foreign lib {
 	// @action then the old action is dropped from the group.
 	//
 	// The action group takes its own reference on @action.
-	@(link_name="g_simple_action_group_insert")
+	@(link_name = "g_simple_action_group_insert")
 	simple_action_group_insert :: proc(simple: ^SimpleActionGroup, action: ^Action) ---
 	// Looks up the action with the name @action_name in the group.
 	//
 	// If no such action exists, returns %NULL.
-	@(link_name="g_simple_action_group_lookup")
+	@(link_name = "g_simple_action_group_lookup")
 	simple_action_group_lookup :: proc(simple: ^SimpleActionGroup, action_name: cstring) -> ^Action ---
 	// Removes the named action from the action group.
 	//
 	// If no action of this name is in the group then nothing happens.
-	@(link_name="g_simple_action_group_remove")
+	@(link_name = "g_simple_action_group_remove")
 	simple_action_group_remove :: proc(simple: ^SimpleActionGroup, action_name: cstring) ---
-	@(link_name="g_simple_async_result_get_type")
+	@(link_name = "g_simple_async_result_get_type")
 	simple_async_result_get_type :: proc() -> c.size_t ---
 	// Creates a #GSimpleAsyncResult.
 	//
@@ -19063,11 +19063,11 @@ foreign lib {
 	// g_simple_async_result_set_check_cancellable() immediately after
 	// this function returns.
 	// return transfer: full, nullable: false
-	@(link_name="g_simple_async_result_new")
+	@(link_name = "g_simple_async_result_new")
 	simple_async_result_new :: proc(source_object: ^gobject.Object, callback: AsyncReadyCallback, user_data: rawptr, source_tag: rawptr) -> ^SimpleAsyncResult ---
 	// Creates a #GSimpleAsyncResult from an error condition.
 	// return transfer: full, nullable: false
-	@(link_name="g_simple_async_result_new_from_error")
+	@(link_name = "g_simple_async_result_new_from_error")
 	simple_async_result_new_from_error :: proc(source_object: ^gobject.Object, callback: AsyncReadyCallback, user_data: rawptr, error_: ^glib.Error) -> ^SimpleAsyncResult ---
 	// Completes an asynchronous I/O job immediately. Must be called in
 	// the thread where the asynchronous result was to be delivered, as it
@@ -19076,7 +19076,7 @@ foreign lib {
 	//
 	// Calling this function takes a reference to @simple for as long as
 	// is needed to complete the call.
-	@(link_name="g_simple_async_result_complete")
+	@(link_name = "g_simple_async_result_complete")
 	simple_async_result_complete :: proc(simple: ^SimpleAsyncResult) ---
 	// Completes an asynchronous function in an idle handler in the
 	// thread-default main context (see [method@GLib.MainContext.push_thread_default])
@@ -19085,13 +19085,13 @@ foreign lib {
 	//
 	// Calling this function takes a reference to @simple for as long as
 	// is needed to complete the call.
-	@(link_name="g_simple_async_result_complete_in_idle")
+	@(link_name = "g_simple_async_result_complete_in_idle")
 	simple_async_result_complete_in_idle :: proc(simple: ^SimpleAsyncResult) ---
 	// Gets the operation result boolean from within the asynchronous result.
-	@(link_name="g_simple_async_result_get_op_res_gboolean")
+	@(link_name = "g_simple_async_result_get_op_res_gboolean")
 	simple_async_result_get_op_res_gboolean :: proc(simple: ^SimpleAsyncResult) -> b32 ---
 	// Gets a gssize from the asynchronous result.
-	@(link_name="g_simple_async_result_get_op_res_gssize")
+	@(link_name = "g_simple_async_result_get_op_res_gssize")
 	simple_async_result_get_op_res_gssize :: proc(simple: ^SimpleAsyncResult) -> c.ssize_t ---
 	// Propagates an error from within the simple asynchronous result to
 	// a given destination.
@@ -19099,7 +19099,7 @@ foreign lib {
 	// If the #GCancellable given to a prior call to
 	// g_simple_async_result_set_check_cancellable() is cancelled then this
 	// function will return %TRUE with @dest set appropriately.
-	@(link_name="g_simple_async_result_propagate_error")
+	@(link_name = "g_simple_async_result_propagate_error")
 	simple_async_result_propagate_error :: proc(simple: ^SimpleAsyncResult, error_: ^^glib.Error) -> b32 ---
 	// Sets a #GCancellable to check before dispatching results.
 	//
@@ -19116,24 +19116,24 @@ foreign lib {
 	//
 	// The checking described above is done regardless of any call to the
 	// unrelated g_simple_async_result_set_handle_cancellation() function.
-	@(link_name="g_simple_async_result_set_check_cancellable")
+	@(link_name = "g_simple_async_result_set_check_cancellable")
 	simple_async_result_set_check_cancellable :: proc(simple: ^SimpleAsyncResult, check_cancellable: ^Cancellable) ---
 	// Sets the result from a #GError.
-	@(link_name="g_simple_async_result_set_from_error")
+	@(link_name = "g_simple_async_result_set_from_error")
 	simple_async_result_set_from_error :: proc(simple: ^SimpleAsyncResult, error_: ^glib.Error) ---
 	// Sets whether to handle cancellation within the asynchronous operation.
 	//
 	// This function has nothing to do with
 	// g_simple_async_result_set_check_cancellable().  It only refers to the
 	// #GCancellable passed to g_simple_async_result_run_in_thread().
-	@(link_name="g_simple_async_result_set_handle_cancellation")
+	@(link_name = "g_simple_async_result_set_handle_cancellation")
 	simple_async_result_set_handle_cancellation :: proc(simple: ^SimpleAsyncResult, handle_cancellation: b32) ---
 	// Sets the operation result to a boolean within the asynchronous result.
-	@(link_name="g_simple_async_result_set_op_res_gboolean")
+	@(link_name = "g_simple_async_result_set_op_res_gboolean")
 	simple_async_result_set_op_res_gboolean :: proc(simple: ^SimpleAsyncResult, op_res: b32) ---
 	// Sets the operation result within the asynchronous result to
 	// the given @op_res.
-	@(link_name="g_simple_async_result_set_op_res_gssize")
+	@(link_name = "g_simple_async_result_set_op_res_gssize")
 	simple_async_result_set_op_res_gssize :: proc(simple: ^SimpleAsyncResult, op_res: c.ssize_t) ---
 	// Ensures that the data passed to the _finish function of an async
 	// operation is consistent.  Three checks are performed.
@@ -19147,23 +19147,23 @@ foreign lib {
 	// which this function is called).  (Alternatively, if either
 	// @source_tag or @result's source tag is %NULL, then the source tag
 	// check is skipped.)
-	@(link_name="g_simple_async_result_is_valid")
+	@(link_name = "g_simple_async_result_is_valid")
 	simple_async_result_is_valid :: proc(result: ^AsyncResult, source: ^gobject.Object, source_tag: rawptr) -> b32 ---
-	@(link_name="g_simple_io_stream_get_type")
+	@(link_name = "g_simple_io_stream_get_type")
 	simple_io_stream_get_type :: proc() -> c.size_t ---
 	// Creates a new #GSimpleIOStream wrapping @input_stream and @output_stream.
 	// See also #GIOStream.
 	// return transfer: full, nullable: false
-	@(link_name="g_simple_io_stream_new")
+	@(link_name = "g_simple_io_stream_new")
 	simple_io_stream_new :: proc(input_stream: ^InputStream, output_stream: ^OutputStream) -> ^IOStream ---
-	@(link_name="g_simple_permission_get_type")
+	@(link_name = "g_simple_permission_get_type")
 	simple_permission_get_type :: proc() -> c.size_t ---
 	// Creates a new #GPermission instance that represents an action that is
 	// either always or never allowed.
 	// return transfer: full, nullable: false
-	@(link_name="g_simple_permission_new")
+	@(link_name = "g_simple_permission_new")
 	simple_permission_new :: proc(allowed: b32) -> ^Permission ---
-	@(link_name="g_simple_proxy_resolver_get_type")
+	@(link_name = "g_simple_proxy_resolver_get_type")
 	simple_proxy_resolver_get_type :: proc() -> c.size_t ---
 	// Sets the default proxy on @resolver, to be used for any URIs that
 	// don't match #GSimpleProxyResolver:ignore-hosts or a proxy set
@@ -19172,13 +19172,13 @@ foreign lib {
 	// If @default_proxy starts with "socks://",
 	// #GSimpleProxyResolver will treat it as referring to all three of
 	// the socks5, socks4a, and socks4 proxy types.
-	@(link_name="g_simple_proxy_resolver_set_default_proxy")
+	@(link_name = "g_simple_proxy_resolver_set_default_proxy")
 	simple_proxy_resolver_set_default_proxy :: proc(resolver: ^SimpleProxyResolver, default_proxy: cstring) ---
 	// Sets the list of ignored hosts.
 	//
 	// See #GSimpleProxyResolver:ignore-hosts for more details on how the
 	// @ignore_hosts argument is interpreted.
-	@(link_name="g_simple_proxy_resolver_set_ignore_hosts")
+	@(link_name = "g_simple_proxy_resolver_set_ignore_hosts")
 	simple_proxy_resolver_set_ignore_hosts :: proc(resolver: ^SimpleProxyResolver, ignore_hosts: [^]cstring) ---
 	// Adds a URI-scheme-specific proxy to @resolver; URIs whose scheme
 	// matches @uri_scheme (and which don't match
@@ -19188,16 +19188,16 @@ foreign lib {
 	// "socks://", #GSimpleProxyResolver will treat it
 	// as referring to all three of the socks5, socks4a, and socks4 proxy
 	// types.
-	@(link_name="g_simple_proxy_resolver_set_uri_proxy")
+	@(link_name = "g_simple_proxy_resolver_set_uri_proxy")
 	simple_proxy_resolver_set_uri_proxy :: proc(resolver: ^SimpleProxyResolver, uri_scheme: cstring, proxy: cstring) ---
 	// Creates a new #GSimpleProxyResolver. See
 	// #GSimpleProxyResolver:default-proxy and
 	// #GSimpleProxyResolver:ignore-hosts for more details on how the
 	// arguments are interpreted.
 	// return transfer: full, nullable: false
-	@(link_name="g_simple_proxy_resolver_new")
+	@(link_name = "g_simple_proxy_resolver_new")
 	simple_proxy_resolver_new :: proc(default_proxy: cstring, ignore_hosts: [^]cstring) -> ^ProxyResolver ---
-	@(link_name="g_socket_get_type")
+	@(link_name = "g_socket_get_type")
 	socket_get_type :: proc() -> c.size_t ---
 	// Creates a new #GSocket with the defined family, type and protocol.
 	// If @protocol is 0 (%G_SOCKET_PROTOCOL_DEFAULT) the default protocol type
@@ -19213,7 +19213,7 @@ foreign lib {
 	// system, so you can use protocols not listed in #GSocketProtocol if you
 	// know the protocol number used for it.
 	// return transfer: full, nullable: false
-	@(link_name="g_socket_new")
+	@(link_name = "g_socket_new")
 	socket_new :: proc(family: SocketFamily, type_: SocketType, protocol: SocketProtocol, error_: ^^glib.Error) -> ^Socket ---
 	// Creates a new #GSocket from a native file descriptor
 	// or winsock SOCKET handle.
@@ -19229,7 +19229,7 @@ foreign lib {
 	// Since GLib 2.46, it is no longer a fatal error to call this on a non-socket
 	// descriptor.  Instead, a GError will be set with code %G_IO_ERROR_FAILED
 	// return transfer: full, nullable: false
-	@(link_name="g_socket_new_from_fd")
+	@(link_name = "g_socket_new_from_fd")
 	socket_new_from_fd :: proc(fd: c.int, error_: ^^glib.Error) -> ^Socket ---
 	// Accept incoming connections on a connection-based socket. This removes
 	// the first outstanding connection request from the listening socket and
@@ -19242,7 +19242,7 @@ foreign lib {
 	// or return %G_IO_ERROR_WOULD_BLOCK if non-blocking I/O is enabled.
 	// To be notified of an incoming connection, wait for the %G_IO_IN condition.
 	// return transfer: full, nullable: false
-	@(link_name="g_socket_accept")
+	@(link_name = "g_socket_accept")
 	socket_accept :: proc(socket: ^Socket, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^Socket ---
 	// When a socket is created it is attached to an address family, but it
 	// doesn't have an address in this family. g_socket_bind() assigns the
@@ -19267,12 +19267,12 @@ foreign lib {
 	// same address, and they will all receive all of the multicast and
 	// broadcast packets sent to that address. (The behavior of unicast
 	// UDP packets to an address with multiple listeners is not defined.)
-	@(link_name="g_socket_bind")
+	@(link_name = "g_socket_bind")
 	socket_bind :: proc(socket: ^Socket, address: ^SocketAddress, allow_reuse: b32, error_: ^^glib.Error) -> b32 ---
 	// Checks and resets the pending connect error for the socket.
 	// This is used to check for errors when g_socket_connect() is
 	// used in non-blocking mode.
-	@(link_name="g_socket_check_connect_result")
+	@(link_name = "g_socket_check_connect_result")
 	socket_check_connect_result :: proc(socket: ^Socket, error_: ^^glib.Error) -> b32 ---
 	// Closes the socket, shutting down any active connection.
 	//
@@ -19303,7 +19303,7 @@ foreign lib {
 	// g_tcp_connection_set_graceful_disconnect(). But of course, this
 	// only works if the client will close its connection after the server
 	// does.)
-	@(link_name="g_socket_close")
+	@(link_name = "g_socket_close")
 	socket_close :: proc(socket: ^Socket, error_: ^^glib.Error) -> b32 ---
 	// Checks on the readiness of @socket to perform operations.
 	// The operations specified in @condition are checked for and masked
@@ -19322,7 +19322,7 @@ foreign lib {
 	// these conditions will always be set in the output if they are true.
 	//
 	// This call never blocks.
-	@(link_name="g_socket_condition_check")
+	@(link_name = "g_socket_condition_check")
 	socket_condition_check :: proc(socket: ^Socket, condition: glib.IOCondition) -> glib.IOCondition ---
 	// Waits for up to @timeout_us microseconds for @condition to become true
 	// on @socket. If the condition is met, %TRUE is returned.
@@ -19340,7 +19340,7 @@ foreign lib {
 	// other GLib APIs, this function actually only has millisecond
 	// resolution, and the behavior is undefined if @timeout_us is not an
 	// exact number of milliseconds.
-	@(link_name="g_socket_condition_timed_wait")
+	@(link_name = "g_socket_condition_timed_wait")
 	socket_condition_timed_wait :: proc(socket: ^Socket, condition: glib.IOCondition, timeout_us: i64, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Waits for @condition to become true on @socket. When the condition
 	// is met, %TRUE is returned.
@@ -19352,7 +19352,7 @@ foreign lib {
 	// %G_IO_ERROR_TIMED_OUT).
 	//
 	// See also g_socket_condition_timed_wait().
-	@(link_name="g_socket_condition_wait")
+	@(link_name = "g_socket_condition_wait")
 	socket_condition_wait :: proc(socket: ^Socket, condition: glib.IOCondition, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Connect the socket to the specified remote address.
 	//
@@ -19370,12 +19370,12 @@ foreign lib {
 	// and the user can be notified of the connection finishing by waiting
 	// for the G_IO_OUT condition. The result of the connection must then be
 	// checked with g_socket_check_connect_result().
-	@(link_name="g_socket_connect")
+	@(link_name = "g_socket_connect")
 	socket_connect :: proc(socket: ^Socket, address: ^SocketAddress, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Creates a #GSocketConnection subclass of the right type for
 	// @socket.
 	// return transfer: full, nullable: false
-	@(link_name="g_socket_connection_factory_create_connection")
+	@(link_name = "g_socket_connection_factory_create_connection")
 	socket_connection_factory_create_connection :: proc(socket: ^Socket) -> ^SocketConnection ---
 	// Get the amount of data pending in the OS input buffer, without blocking.
 	//
@@ -19389,16 +19389,16 @@ foreign lib {
 	// g_socket_receive() with a buffer of that size, rather than calling
 	// g_socket_get_available_bytes() first and then doing a receive of
 	// exactly the right size.
-	@(link_name="g_socket_get_available_bytes")
+	@(link_name = "g_socket_get_available_bytes")
 	socket_get_available_bytes :: proc(socket: ^Socket) -> c.ssize_t ---
 	// Gets the blocking mode of the socket. For details on blocking I/O,
 	// see g_socket_set_blocking().
-	@(link_name="g_socket_get_blocking")
+	@(link_name = "g_socket_get_blocking")
 	socket_get_blocking :: proc(socket: ^Socket) -> b32 ---
 	// Gets the broadcast setting on @socket; if %TRUE,
 	// it is possible to send packets to broadcast
 	// addresses.
-	@(link_name="g_socket_get_broadcast")
+	@(link_name = "g_socket_get_broadcast")
 	socket_get_broadcast :: proc(socket: ^Socket) -> b32 ---
 	// Returns the credentials of the foreign process connected to this
 	// socket, if any (e.g. it is only supported for %G_SOCKET_FAMILY_UNIX
@@ -19421,40 +19421,40 @@ foreign lib {
 	// g_unix_connection_send_credentials() /
 	// g_unix_connection_receive_credentials() functions.
 	// return transfer: full, nullable: false
-	@(link_name="g_socket_get_credentials")
+	@(link_name = "g_socket_get_credentials")
 	socket_get_credentials :: proc(socket: ^Socket, error_: ^^glib.Error) -> ^Credentials ---
 	// Gets the socket family of the socket.
-	@(link_name="g_socket_get_family")
+	@(link_name = "g_socket_get_family")
 	socket_get_family :: proc(socket: ^Socket) -> SocketFamily ---
 	// Returns the underlying OS socket object. On unix this
 	// is a socket file descriptor, and on Windows this is
 	// a Winsock2 SOCKET handle. This may be useful for
 	// doing platform specific or otherwise unusual operations
 	// on the socket.
-	@(link_name="g_socket_get_fd")
+	@(link_name = "g_socket_get_fd")
 	socket_get_fd :: proc(socket: ^Socket) -> c.int ---
 	// Gets the keepalive mode of the socket. For details on this,
 	// see g_socket_set_keepalive().
-	@(link_name="g_socket_get_keepalive")
+	@(link_name = "g_socket_get_keepalive")
 	socket_get_keepalive :: proc(socket: ^Socket) -> b32 ---
 	// Gets the listen backlog setting of the socket. For details on this,
 	// see g_socket_set_listen_backlog().
-	@(link_name="g_socket_get_listen_backlog")
+	@(link_name = "g_socket_get_listen_backlog")
 	socket_get_listen_backlog :: proc(socket: ^Socket) -> c.int ---
 	// Try to get the local address of a bound socket. This is only
 	// useful if the socket has been bound to a local address,
 	// either explicitly or implicitly when connecting.
 	// return transfer: full, nullable: false
-	@(link_name="g_socket_get_local_address")
+	@(link_name = "g_socket_get_local_address")
 	socket_get_local_address :: proc(socket: ^Socket, error_: ^^glib.Error) -> ^SocketAddress ---
 	// Gets the multicast loopback setting on @socket; if %TRUE (the
 	// default), outgoing multicast packets will be looped back to
 	// multicast listeners on the same host.
-	@(link_name="g_socket_get_multicast_loopback")
+	@(link_name = "g_socket_get_multicast_loopback")
 	socket_get_multicast_loopback :: proc(socket: ^Socket) -> b32 ---
 	// Gets the multicast time-to-live setting on @socket; see
 	// g_socket_set_multicast_ttl() for more details.
-	@(link_name="g_socket_get_multicast_ttl")
+	@(link_name = "g_socket_get_multicast_ttl")
 	socket_get_multicast_ttl :: proc(socket: ^Socket) -> c.uint ---
 	// Gets the value of an integer-valued option on @socket, as with
 	// getsockopt(). (If you need to fetch a  non-integer-valued option,
@@ -19469,30 +19469,30 @@ foreign lib {
 	// Note that even for socket options that are a single byte in size,
 	// @value is still a pointer to a #gint variable, not a #guchar;
 	// g_socket_get_option() will handle the conversion internally.
-	@(link_name="g_socket_get_option")
+	@(link_name = "g_socket_get_option")
 	socket_get_option :: proc(socket: ^Socket, level: c.int, optname: c.int, value: ^c.int, error_: ^^glib.Error) -> b32 ---
 	// Gets the socket protocol id the socket was created with.
 	// In case the protocol is unknown, -1 is returned.
-	@(link_name="g_socket_get_protocol")
+	@(link_name = "g_socket_get_protocol")
 	socket_get_protocol :: proc(socket: ^Socket) -> SocketProtocol ---
 	// Try to get the remote address of a connected socket. This is only
 	// useful for connection oriented sockets that have been connected.
 	// return transfer: full, nullable: false
-	@(link_name="g_socket_get_remote_address")
+	@(link_name = "g_socket_get_remote_address")
 	socket_get_remote_address :: proc(socket: ^Socket, error_: ^^glib.Error) -> ^SocketAddress ---
 	// Gets the socket type of the socket.
-	@(link_name="g_socket_get_socket_type")
+	@(link_name = "g_socket_get_socket_type")
 	socket_get_socket_type :: proc(socket: ^Socket) -> SocketType ---
 	// Gets the timeout setting of the socket. For details on this, see
 	// g_socket_set_timeout().
-	@(link_name="g_socket_get_timeout")
+	@(link_name = "g_socket_get_timeout")
 	socket_get_timeout :: proc(socket: ^Socket) -> c.uint ---
 	// Gets the unicast time-to-live setting on @socket; see
 	// g_socket_set_ttl() for more details.
-	@(link_name="g_socket_get_ttl")
+	@(link_name = "g_socket_get_ttl")
 	socket_get_ttl :: proc(socket: ^Socket) -> c.uint ---
 	// Checks whether a socket is closed.
-	@(link_name="g_socket_is_closed")
+	@(link_name = "g_socket_is_closed")
 	socket_is_closed :: proc(socket: ^Socket) -> b32 ---
 	// Check whether the socket is connected. This is only useful for
 	// connection-oriented sockets.
@@ -19501,7 +19501,7 @@ foreign lib {
 	// socket has been shut down for reading and writing. If you do a non-blocking
 	// connect, this function will not return %TRUE until after you call
 	// g_socket_check_connect_result().
-	@(link_name="g_socket_is_connected")
+	@(link_name = "g_socket_is_connected")
 	socket_is_connected :: proc(socket: ^Socket) -> b32 ---
 	// Registers @socket to receive multicast messages sent to @group.
 	// @socket must be a %G_SOCKET_TYPE_DATAGRAM socket, and must have
@@ -19517,7 +19517,7 @@ foreign lib {
 	//
 	// To bind to a given source-specific multicast address, use
 	// g_socket_join_multicast_group_ssm() instead.
-	@(link_name="g_socket_join_multicast_group")
+	@(link_name = "g_socket_join_multicast_group")
 	socket_join_multicast_group :: proc(socket: ^Socket, group: ^InetAddress, source_specific: b32, iface: cstring, error_: ^^glib.Error) -> b32 ---
 	// Registers @socket to receive multicast messages sent to @group.
 	// @socket must be a %G_SOCKET_TYPE_DATAGRAM socket, and must have
@@ -19534,7 +19534,7 @@ foreign lib {
 	// Note that this function can be called multiple times for the same
 	// @group with different @source_specific in order to receive multicast
 	// packets from more than one source.
-	@(link_name="g_socket_join_multicast_group_ssm")
+	@(link_name = "g_socket_join_multicast_group_ssm")
 	socket_join_multicast_group_ssm :: proc(socket: ^Socket, group: ^InetAddress, source_specific: ^InetAddress, iface: cstring, error_: ^^glib.Error) -> b32 ---
 	// Removes @socket from the multicast group defined by @group, @iface,
 	// and @source_specific (which must all have the same values they had
@@ -19545,7 +19545,7 @@ foreign lib {
 	//
 	// To unbind to a given source-specific multicast address, use
 	// g_socket_leave_multicast_group_ssm() instead.
-	@(link_name="g_socket_leave_multicast_group")
+	@(link_name = "g_socket_leave_multicast_group")
 	socket_leave_multicast_group :: proc(socket: ^Socket, group: ^InetAddress, source_specific: b32, iface: cstring, error_: ^^glib.Error) -> b32 ---
 	// Removes @socket from the multicast group defined by @group, @iface,
 	// and @source_specific (which must all have the same values they had
@@ -19553,7 +19553,7 @@ foreign lib {
 	//
 	// @socket remains bound to its address and port, and can still receive
 	// unicast messages after calling this.
-	@(link_name="g_socket_leave_multicast_group_ssm")
+	@(link_name = "g_socket_leave_multicast_group_ssm")
 	socket_leave_multicast_group_ssm :: proc(socket: ^Socket, group: ^InetAddress, source_specific: ^InetAddress, iface: cstring, error_: ^^glib.Error) -> b32 ---
 	// Marks the socket as a server socket, i.e. a socket that is used
 	// to accept incoming requests using g_socket_accept().
@@ -19563,7 +19563,7 @@ foreign lib {
 	//
 	// To set the maximum amount of outstanding clients, use
 	// g_socket_set_listen_backlog().
-	@(link_name="g_socket_listen")
+	@(link_name = "g_socket_listen")
 	socket_listen :: proc(socket: ^Socket, error_: ^^glib.Error) -> b32 ---
 	// Receive data (up to @size bytes) from a socket. This is mainly used by
 	// connection-oriented sockets; it is identical to g_socket_receive_from()
@@ -19588,7 +19588,7 @@ foreign lib {
 	// %G_IO_IN condition.
 	//
 	// On error -1 is returned and @error is set accordingly.
-	@(link_name="g_socket_receive")
+	@(link_name = "g_socket_receive")
 	socket_receive :: proc(socket: ^Socket, buffer: [^]u8, size: c.size_t, cancellable: ^Cancellable, error_: ^^glib.Error) -> c.ssize_t ---
 	// Receives data (up to @size bytes) from a socket.
 	//
@@ -19600,7 +19600,7 @@ foreign lib {
 	// timeout from [property@Gio.Socket:timeout], or pass a positive number to wait
 	// for that many microseconds for data before returning `G_IO_ERROR_TIMED_OUT`.
 	// return transfer: full, nullable: false
-	@(link_name="g_socket_receive_bytes")
+	@(link_name = "g_socket_receive_bytes")
 	socket_receive_bytes :: proc(socket: ^Socket, size: c.size_t, timeout_us: i64, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^glib.Bytes ---
 	// Receive data (up to @size bytes) from a socket.
 	//
@@ -19617,7 +19617,7 @@ foreign lib {
 	// timeout from [property@Gio.Socket:timeout], or pass a positive number to wait
 	// for that many microseconds for data before returning `G_IO_ERROR_TIMED_OUT`.
 	// return transfer: full, nullable: false
-	@(link_name="g_socket_receive_bytes_from")
+	@(link_name = "g_socket_receive_bytes_from")
 	socket_receive_bytes_from :: proc(socket: ^Socket, address: ^^SocketAddress, size: c.size_t, timeout_us: i64, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^glib.Bytes ---
 	// Receive data (up to @size bytes) from a socket.
 	//
@@ -19626,7 +19626,7 @@ foreign lib {
 	// @address is owned by the caller.
 	//
 	// See g_socket_receive() for additional information.
-	@(link_name="g_socket_receive_from")
+	@(link_name = "g_socket_receive_from")
 	socket_receive_from :: proc(socket: ^Socket, address: ^^SocketAddress, buffer: [^]u8, size: c.size_t, cancellable: ^Cancellable, error_: ^^glib.Error) -> c.ssize_t ---
 	// Receive data from a socket.  For receiving multiple messages, see
 	// g_socket_receive_messages(); for easier use, see
@@ -19687,7 +19687,7 @@ foreign lib {
 	// %G_IO_IN condition.
 	//
 	// On error -1 is returned and @error is set accordingly.
-	@(link_name="g_socket_receive_message")
+	@(link_name = "g_socket_receive_message")
 	socket_receive_message :: proc(socket: ^Socket, address: ^^SocketAddress, vectors: [^]InputVector, num_vectors: c.int, messages: [^]^^SocketControlMessage, num_messages: ^c.int, flags: ^c.int, cancellable: ^Cancellable, error_: ^^glib.Error) -> c.ssize_t ---
 	// Receive multiple data messages from @socket in one go.  This is the most
 	// complicated and fully-featured version of this call. For easier use, see
@@ -19737,12 +19737,12 @@ foreign lib {
 	// On error -1 is returned and @error is set accordingly. An error will only
 	// be returned if zero messages could be received; otherwise the number of
 	// messages successfully received before the error will be returned.
-	@(link_name="g_socket_receive_messages")
+	@(link_name = "g_socket_receive_messages")
 	socket_receive_messages :: proc(socket: ^Socket, messages: [^]InputMessage, num_messages: c.uint, flags: c.int, cancellable: ^Cancellable, error_: ^^glib.Error) -> c.int ---
 	// This behaves exactly the same as g_socket_receive(), except that
 	// the choice of blocking or non-blocking behavior is determined by
 	// the @blocking argument rather than by @socket's properties.
-	@(link_name="g_socket_receive_with_blocking")
+	@(link_name = "g_socket_receive_with_blocking")
 	socket_receive_with_blocking :: proc(socket: ^Socket, buffer: [^]u8, size: c.size_t, blocking: b32, cancellable: ^Cancellable, error_: ^^glib.Error) -> c.ssize_t ---
 	// Tries to send @size bytes from @buffer on the socket. This is
 	// mainly used by connection-oriented sockets; it is identical to
@@ -19758,7 +19758,7 @@ foreign lib {
 	// very common due to the way the underlying APIs work.)
 	//
 	// On error -1 is returned and @error is set accordingly.
-	@(link_name="g_socket_send")
+	@(link_name = "g_socket_send")
 	socket_send :: proc(socket: ^Socket, buffer: [^]u8, size: c.size_t, cancellable: ^Cancellable, error_: ^^glib.Error) -> c.ssize_t ---
 	// Send data to @address on @socket.  For sending multiple messages see
 	// g_socket_send_messages(); for easier use, see
@@ -19802,7 +19802,7 @@ foreign lib {
 	// function.
 	//
 	// On error -1 is returned and @error is set accordingly.
-	@(link_name="g_socket_send_message")
+	@(link_name = "g_socket_send_message")
 	socket_send_message :: proc(socket: ^Socket, address: ^SocketAddress, vectors: [^]OutputVector, num_vectors: c.int, messages: [^]^SocketControlMessage, num_messages: c.int, flags: c.int, cancellable: ^Cancellable, error_: ^^glib.Error) -> c.ssize_t ---
 	// This behaves exactly the same as g_socket_send_message(), except that
 	// the choice of timeout behavior is determined by the @timeout_us argument
@@ -19811,7 +19811,7 @@ foreign lib {
 	// On error %G_POLLABLE_RETURN_FAILED is returned and @error is set accordingly, or
 	// if the socket is currently not writable %G_POLLABLE_RETURN_WOULD_BLOCK is
 	// returned. @bytes_written will contain 0 in both cases.
-	@(link_name="g_socket_send_message_with_timeout")
+	@(link_name = "g_socket_send_message_with_timeout")
 	socket_send_message_with_timeout :: proc(socket: ^Socket, address: ^SocketAddress, vectors: [^]OutputVector, num_vectors: c.int, messages: [^]^SocketControlMessage, num_messages: c.int, flags: c.int, timeout_us: i64, bytes_written: ^c.size_t, cancellable: ^Cancellable, error_: ^^glib.Error) -> PollableReturn ---
 	// Send multiple data messages from @socket in one go.  This is the most
 	// complicated and fully-featured version of this call. For easier use, see
@@ -19847,19 +19847,19 @@ foreign lib {
 	// On error -1 is returned and @error is set accordingly. An error will only
 	// be returned if zero messages could be sent; otherwise the number of messages
 	// successfully sent before the error will be returned.
-	@(link_name="g_socket_send_messages")
+	@(link_name = "g_socket_send_messages")
 	socket_send_messages :: proc(socket: ^Socket, messages: [^]OutputMessage, num_messages: c.uint, flags: c.int, cancellable: ^Cancellable, error_: ^^glib.Error) -> c.int ---
 	// Tries to send @size bytes from @buffer to @address. If @address is
 	// %NULL then the message is sent to the default receiver (set by
 	// g_socket_connect()).
 	//
 	// See g_socket_send() for additional information.
-	@(link_name="g_socket_send_to")
+	@(link_name = "g_socket_send_to")
 	socket_send_to :: proc(socket: ^Socket, address: ^SocketAddress, buffer: [^]u8, size: c.size_t, cancellable: ^Cancellable, error_: ^^glib.Error) -> c.ssize_t ---
 	// This behaves exactly the same as g_socket_send(), except that
 	// the choice of blocking or non-blocking behavior is determined by
 	// the @blocking argument rather than by @socket's properties.
-	@(link_name="g_socket_send_with_blocking")
+	@(link_name = "g_socket_send_with_blocking")
 	socket_send_with_blocking :: proc(socket: ^Socket, buffer: [^]u8, size: c.size_t, blocking: b32, cancellable: ^Cancellable, error_: ^^glib.Error) -> c.ssize_t ---
 	// Sets the blocking mode of the socket. In blocking mode
 	// all operations (which don’t take an explicit blocking parameter) block until
@@ -19870,11 +19870,11 @@ foreign lib {
 	// All sockets are created in blocking mode. However, note that the
 	// platform level socket is always non-blocking, and blocking mode
 	// is a GSocket level feature.
-	@(link_name="g_socket_set_blocking")
+	@(link_name = "g_socket_set_blocking")
 	socket_set_blocking :: proc(socket: ^Socket, blocking: b32) ---
 	// Sets whether @socket should allow sending to broadcast addresses.
 	// This is %FALSE by default.
-	@(link_name="g_socket_set_broadcast")
+	@(link_name = "g_socket_set_broadcast")
 	socket_set_broadcast :: proc(socket: ^Socket, broadcast: b32) ---
 	// Sets or unsets the %SO_KEEPALIVE flag on the underlying socket. When
 	// this flag is set on a socket, the system will attempt to verify that the
@@ -19891,7 +19891,7 @@ foreign lib {
 	// on a server socket if you want to allow clients to remain idle for long
 	// periods of time, but also want to ensure that connections are eventually
 	// garbage-collected if clients crash or become unreachable.
-	@(link_name="g_socket_set_keepalive")
+	@(link_name = "g_socket_set_keepalive")
 	socket_set_keepalive :: proc(socket: ^Socket, keepalive: b32) ---
 	// Sets the maximum number of outstanding connections allowed
 	// when listening on this socket. If more clients than this are
@@ -19900,17 +19900,17 @@ foreign lib {
 	//
 	// Note that this must be called before g_socket_listen() and has no
 	// effect if called after that.
-	@(link_name="g_socket_set_listen_backlog")
+	@(link_name = "g_socket_set_listen_backlog")
 	socket_set_listen_backlog :: proc(socket: ^Socket, backlog: c.int) ---
 	// Sets whether outgoing multicast packets will be received by sockets
 	// listening on that multicast address on the same host. This is %TRUE
 	// by default.
-	@(link_name="g_socket_set_multicast_loopback")
+	@(link_name = "g_socket_set_multicast_loopback")
 	socket_set_multicast_loopback :: proc(socket: ^Socket, loopback: b32) ---
 	// Sets the time-to-live for outgoing multicast datagrams on @socket.
 	// By default, this is 1, meaning that multicast packets will not leave
 	// the local network.
-	@(link_name="g_socket_set_multicast_ttl")
+	@(link_name = "g_socket_set_multicast_ttl")
 	socket_set_multicast_ttl :: proc(socket: ^Socket, ttl: c.uint) ---
 	// Sets the value of an integer-valued option on @socket, as with
 	// setsockopt(). (If you need to set a non-integer-valued option,
@@ -19921,7 +19921,7 @@ foreign lib {
 	// standard/portable socket options. For unusual socket protocols or
 	// platform-dependent options, you may need to include additional
 	// headers.
-	@(link_name="g_socket_set_option")
+	@(link_name = "g_socket_set_option")
 	socket_set_option :: proc(socket: ^Socket, level: c.int, optname: c.int, value: c.int, error_: ^^glib.Error) -> b32 ---
 	// Sets the time in seconds after which I/O operations on @socket will
 	// time out if they have not yet completed.
@@ -19943,11 +19943,11 @@ foreign lib {
 	//
 	// Note that if an I/O operation is interrupted by a signal, this may
 	// cause the timeout to be reset.
-	@(link_name="g_socket_set_timeout")
+	@(link_name = "g_socket_set_timeout")
 	socket_set_timeout :: proc(socket: ^Socket, timeout: c.uint) ---
 	// Sets the time-to-live for outgoing unicast packets on @socket.
 	// By default the platform-specific default value is used.
-	@(link_name="g_socket_set_ttl")
+	@(link_name = "g_socket_set_ttl")
 	socket_set_ttl :: proc(socket: ^Socket, ttl: c.uint) ---
 	// Shut down part or all of a full-duplex connection.
 	//
@@ -19963,7 +19963,7 @@ foreign lib {
 	// graceful disconnect for TCP connections where you close the sending side,
 	// then wait for the other side to close the connection, thus ensuring that the
 	// other side saw all sent data.
-	@(link_name="g_socket_shutdown")
+	@(link_name = "g_socket_shutdown")
 	socket_shutdown :: proc(socket: ^Socket, shutdown_read: b32, shutdown_write: b32, error_: ^^glib.Error) -> b32 ---
 	// Checks if a socket is capable of speaking IPv4.
 	//
@@ -19974,22 +19974,22 @@ foreign lib {
 	//
 	// No other types of sockets are currently considered as being capable
 	// of speaking IPv4.
-	@(link_name="g_socket_speaks_ipv4")
+	@(link_name = "g_socket_speaks_ipv4")
 	socket_speaks_ipv4 :: proc(socket: ^Socket) -> b32 ---
-	@(link_name="g_socket_address_get_type")
+	@(link_name = "g_socket_address_get_type")
 	socket_address_get_type :: proc() -> c.size_t ---
 	// Creates a #GSocketAddress subclass corresponding to the native
 	// struct sockaddr @native.
 	// return transfer: full, nullable: false
-	@(link_name="g_socket_address_new_from_native")
+	@(link_name = "g_socket_address_new_from_native")
 	socket_address_new_from_native :: proc(native: rawptr, len_: c.size_t) -> ^SocketAddress ---
 	// Gets the socket family type of @address.
-	@(link_name="g_socket_address_get_family")
+	@(link_name = "g_socket_address_get_family")
 	socket_address_get_family :: proc(address: ^SocketAddress) -> SocketFamily ---
 	// Gets the size of @address's native struct sockaddr.
 	// You can use this to allocate memory to pass to
 	// g_socket_address_to_native().
-	@(link_name="g_socket_address_get_native_size")
+	@(link_name = "g_socket_address_get_native_size")
 	socket_address_get_native_size :: proc(address: ^SocketAddress) -> c.ssize_t ---
 	// Converts a #GSocketAddress to a native struct sockaddr, which can
 	// be passed to low-level functions like connect() or bind().
@@ -19997,9 +19997,9 @@ foreign lib {
 	// If not enough space is available, a %G_IO_ERROR_NO_SPACE error
 	// is returned. If the address type is not known on the system
 	// then a %G_IO_ERROR_NOT_SUPPORTED error is returned.
-	@(link_name="g_socket_address_to_native")
+	@(link_name = "g_socket_address_to_native")
 	socket_address_to_native :: proc(address: ^SocketAddress, dest: rawptr, destlen: c.size_t, error_: ^^glib.Error) -> b32 ---
-	@(link_name="g_socket_address_enumerator_get_type")
+	@(link_name = "g_socket_address_enumerator_get_type")
 	socket_address_enumerator_get_type :: proc() -> c.size_t ---
 	// Retrieves the next #GSocketAddress from @enumerator. Note that this
 	// may block for some amount of time. (Eg, a #GNetworkAddress may need
@@ -20015,27 +20015,27 @@ foreign lib {
 	// internal errors (other than @cancellable being triggered) will be
 	// ignored.
 	// return transfer: full, nullable: true
-	@(link_name="g_socket_address_enumerator_next")
+	@(link_name = "g_socket_address_enumerator_next")
 	socket_address_enumerator_next :: proc(enumerator: ^SocketAddressEnumerator, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^SocketAddress ---
 	// Asynchronously retrieves the next #GSocketAddress from @enumerator
 	// and then calls @callback, which must call
 	// g_socket_address_enumerator_next_finish() to get the result.
 	//
 	// It is an error to call this multiple times before the previous callback has finished.
-	@(link_name="g_socket_address_enumerator_next_async")
+	@(link_name = "g_socket_address_enumerator_next_async")
 	socket_address_enumerator_next_async :: proc(enumerator: ^SocketAddressEnumerator, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Retrieves the result of a completed call to
 	// g_socket_address_enumerator_next_async(). See
 	// g_socket_address_enumerator_next() for more information about
 	// error handling.
 	// return transfer: full, nullable: true
-	@(link_name="g_socket_address_enumerator_next_finish")
+	@(link_name = "g_socket_address_enumerator_next_finish")
 	socket_address_enumerator_next_finish :: proc(enumerator: ^SocketAddressEnumerator, result: ^AsyncResult, error_: ^^glib.Error) -> ^SocketAddress ---
-	@(link_name="g_socket_client_get_type")
+	@(link_name = "g_socket_client_get_type")
 	socket_client_get_type :: proc() -> c.size_t ---
 	// Creates a new #GSocketClient with the default options.
 	// return transfer: full, nullable: false
-	@(link_name="g_socket_client_new")
+	@(link_name = "g_socket_client_new")
 	socket_client_new :: proc() -> ^SocketClient ---
 	// Enable proxy protocols to be handled by the application. When the
 	// indicated proxy protocol is returned by the #GProxyResolver,
@@ -20056,7 +20056,7 @@ foreign lib {
 	// When the proxy is detected as being an application proxy, TLS handshake
 	// will be skipped. This is required to let the application do the proxy
 	// specific handshake.
-	@(link_name="g_socket_client_add_application_proxy")
+	@(link_name = "g_socket_client_add_application_proxy")
 	socket_client_add_application_proxy :: proc(client: ^SocketClient, protocol: cstring) ---
 	// Tries to resolve the @connectable and make a network connection to it.
 	//
@@ -20077,7 +20077,7 @@ foreign lib {
 	// If a local address is specified with g_socket_client_set_local_address() the
 	// socket will be bound to this address before connecting.
 	// return transfer: full, nullable: false
-	@(link_name="g_socket_client_connect")
+	@(link_name = "g_socket_client_connect")
 	socket_client_connect :: proc(client: ^SocketClient, connectable: ^SocketConnectable, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^SocketConnection ---
 	// This is the asynchronous version of g_socket_client_connect().
 	//
@@ -20093,11 +20093,11 @@ foreign lib {
 	// When the operation is finished @callback will be
 	// called. You can then call g_socket_client_connect_finish() to get
 	// the result of the operation.
-	@(link_name="g_socket_client_connect_async")
+	@(link_name = "g_socket_client_connect_async")
 	socket_client_connect_async :: proc(client: ^SocketClient, connectable: ^SocketConnectable, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes an async connect operation. See g_socket_client_connect_async()
 	// return transfer: full, nullable: false
-	@(link_name="g_socket_client_connect_finish")
+	@(link_name = "g_socket_client_connect_finish")
 	socket_client_connect_finish :: proc(client: ^SocketClient, result: ^AsyncResult, error_: ^^glib.Error) -> ^SocketConnection ---
 	// This is a helper function for g_socket_client_connect().
 	//
@@ -20130,18 +20130,18 @@ foreign lib {
 	// connectable) %NULL is returned and @error (if non-%NULL) is set
 	// accordingly.
 	// return transfer: full, nullable: false
-	@(link_name="g_socket_client_connect_to_host")
+	@(link_name = "g_socket_client_connect_to_host")
 	socket_client_connect_to_host :: proc(client: ^SocketClient, host_and_port: cstring, default_port: u16, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^SocketConnection ---
 	// This is the asynchronous version of g_socket_client_connect_to_host().
 	//
 	// When the operation is finished @callback will be
 	// called. You can then call g_socket_client_connect_to_host_finish() to get
 	// the result of the operation.
-	@(link_name="g_socket_client_connect_to_host_async")
+	@(link_name = "g_socket_client_connect_to_host_async")
 	socket_client_connect_to_host_async :: proc(client: ^SocketClient, host_and_port: cstring, default_port: u16, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes an async connect operation. See g_socket_client_connect_to_host_async()
 	// return transfer: full, nullable: false
-	@(link_name="g_socket_client_connect_to_host_finish")
+	@(link_name = "g_socket_client_connect_to_host_finish")
 	socket_client_connect_to_host_finish :: proc(client: ^SocketClient, result: ^AsyncResult, error_: ^^glib.Error) -> ^SocketConnection ---
 	// Attempts to create a TCP connection to a service.
 	//
@@ -20158,15 +20158,15 @@ foreign lib {
 	// connectable) %NULL is returned and @error (if non-%NULL) is set
 	// accordingly.
 	// return transfer: full, nullable: false
-	@(link_name="g_socket_client_connect_to_service")
+	@(link_name = "g_socket_client_connect_to_service")
 	socket_client_connect_to_service :: proc(client: ^SocketClient, domain: cstring, service: cstring, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^SocketConnection ---
 	// This is the asynchronous version of
 	// g_socket_client_connect_to_service().
-	@(link_name="g_socket_client_connect_to_service_async")
+	@(link_name = "g_socket_client_connect_to_service_async")
 	socket_client_connect_to_service_async :: proc(client: ^SocketClient, domain: cstring, service: cstring, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes an async connect operation. See g_socket_client_connect_to_service_async()
 	// return transfer: full, nullable: false
-	@(link_name="g_socket_client_connect_to_service_finish")
+	@(link_name = "g_socket_client_connect_to_service_finish")
 	socket_client_connect_to_service_finish :: proc(client: ^SocketClient, result: ^AsyncResult, error_: ^^glib.Error) -> ^SocketConnection ---
 	// This is a helper function for g_socket_client_connect().
 	//
@@ -20190,56 +20190,56 @@ foreign lib {
 	// connectable) %NULL is returned and @error (if non-%NULL) is set
 	// accordingly.
 	// return transfer: full, nullable: false
-	@(link_name="g_socket_client_connect_to_uri")
+	@(link_name = "g_socket_client_connect_to_uri")
 	socket_client_connect_to_uri :: proc(client: ^SocketClient, uri: cstring, default_port: u16, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^SocketConnection ---
 	// This is the asynchronous version of g_socket_client_connect_to_uri().
 	//
 	// When the operation is finished @callback will be
 	// called. You can then call g_socket_client_connect_to_uri_finish() to get
 	// the result of the operation.
-	@(link_name="g_socket_client_connect_to_uri_async")
+	@(link_name = "g_socket_client_connect_to_uri_async")
 	socket_client_connect_to_uri_async :: proc(client: ^SocketClient, uri: cstring, default_port: u16, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes an async connect operation. See g_socket_client_connect_to_uri_async()
 	// return transfer: full, nullable: false
-	@(link_name="g_socket_client_connect_to_uri_finish")
+	@(link_name = "g_socket_client_connect_to_uri_finish")
 	socket_client_connect_to_uri_finish :: proc(client: ^SocketClient, result: ^AsyncResult, error_: ^^glib.Error) -> ^SocketConnection ---
 	// Gets the proxy enable state; see g_socket_client_set_enable_proxy()
-	@(link_name="g_socket_client_get_enable_proxy")
+	@(link_name = "g_socket_client_get_enable_proxy")
 	socket_client_get_enable_proxy :: proc(client: ^SocketClient) -> b32 ---
 	// Gets the socket family of the socket client.
 	//
 	// See g_socket_client_set_family() for details.
-	@(link_name="g_socket_client_get_family")
+	@(link_name = "g_socket_client_get_family")
 	socket_client_get_family :: proc(client: ^SocketClient) -> SocketFamily ---
 	// Gets the local address of the socket client.
 	//
 	// See g_socket_client_set_local_address() for details.
 	// return transfer: none, nullable: true
-	@(link_name="g_socket_client_get_local_address")
+	@(link_name = "g_socket_client_get_local_address")
 	socket_client_get_local_address :: proc(client: ^SocketClient) -> ^SocketAddress ---
 	// Gets the protocol name type of the socket client.
 	//
 	// See g_socket_client_set_protocol() for details.
-	@(link_name="g_socket_client_get_protocol")
+	@(link_name = "g_socket_client_get_protocol")
 	socket_client_get_protocol :: proc(client: ^SocketClient) -> SocketProtocol ---
 	// Gets the #GProxyResolver being used by @client. Normally, this will
 	// be the resolver returned by g_proxy_resolver_get_default(), but you
 	// can override it with g_socket_client_set_proxy_resolver().
-	@(link_name="g_socket_client_get_proxy_resolver")
+	@(link_name = "g_socket_client_get_proxy_resolver")
 	socket_client_get_proxy_resolver :: proc(client: ^SocketClient) -> ^ProxyResolver ---
 	// Gets the socket type of the socket client.
 	//
 	// See g_socket_client_set_socket_type() for details.
-	@(link_name="g_socket_client_get_socket_type")
+	@(link_name = "g_socket_client_get_socket_type")
 	socket_client_get_socket_type :: proc(client: ^SocketClient) -> SocketType ---
 	// Gets the I/O timeout time for sockets created by @client.
 	//
 	// See g_socket_client_set_timeout() for details.
-	@(link_name="g_socket_client_get_timeout")
+	@(link_name = "g_socket_client_get_timeout")
 	socket_client_get_timeout :: proc(client: ^SocketClient) -> c.uint ---
 	// Gets whether @client creates TLS connections. See
 	// g_socket_client_set_tls() for details.
-	@(link_name="g_socket_client_get_tls")
+	@(link_name = "g_socket_client_get_tls")
 	socket_client_get_tls :: proc(client: ^SocketClient) -> b32 ---
 	// Gets the TLS validation flags used creating TLS connections via
 	// @client.
@@ -20247,7 +20247,7 @@ foreign lib {
 	// This function does not work as originally designed and is impossible
 	// to use correctly. See #GSocketClient:tls-validation-flags for more
 	// information.
-	@(link_name="g_socket_client_get_tls_validation_flags")
+	@(link_name = "g_socket_client_get_tls_validation_flags")
 	socket_client_get_tls_validation_flags :: proc(client: ^SocketClient) -> TlsCertificateFlags ---
 	// Sets whether or not @client attempts to make connections via a
 	// proxy server. When enabled (the default), #GSocketClient will use a
@@ -20255,7 +20255,7 @@ foreign lib {
 	// needed, and automatically do the necessary proxy negotiation.
 	//
 	// See also g_socket_client_set_proxy_resolver().
-	@(link_name="g_socket_client_set_enable_proxy")
+	@(link_name = "g_socket_client_set_enable_proxy")
 	socket_client_set_enable_proxy :: proc(client: ^SocketClient, enable: b32) ---
 	// Sets the socket family of the socket client.
 	// If this is set to something other than %G_SOCKET_FAMILY_INVALID
@@ -20265,7 +20265,7 @@ foreign lib {
 	// This might be useful for instance if you want to force the local
 	// connection to be an ipv4 socket, even though the address might
 	// be an ipv6 mapped to ipv4 address.
-	@(link_name="g_socket_client_set_family")
+	@(link_name = "g_socket_client_set_family")
 	socket_client_set_family :: proc(client: ^SocketClient, family: SocketFamily) ---
 	// Sets the local address of the socket client.
 	// The sockets created by this object will bound to the
@@ -20274,7 +20274,7 @@ foreign lib {
 	// This is useful if you want to ensure that the local
 	// side of the connection is on a specific port, or on
 	// a specific interface.
-	@(link_name="g_socket_client_set_local_address")
+	@(link_name = "g_socket_client_set_local_address")
 	socket_client_set_local_address :: proc(client: ^SocketClient, address: ^SocketAddress) ---
 	// Sets the protocol of the socket client.
 	// The sockets created by this object will use of the specified
@@ -20282,7 +20282,7 @@ foreign lib {
 	//
 	// If @protocol is %G_SOCKET_PROTOCOL_DEFAULT that means to use the default
 	// protocol for the socket family and type.
-	@(link_name="g_socket_client_set_protocol")
+	@(link_name = "g_socket_client_set_protocol")
 	socket_client_set_protocol :: proc(client: ^SocketClient, protocol: SocketProtocol) ---
 	// Overrides the #GProxyResolver used by @client. You can call this if
 	// you want to use specific proxies, rather than using the system
@@ -20291,7 +20291,7 @@ foreign lib {
 	// Note that whether or not the proxy resolver is actually used
 	// depends on the setting of #GSocketClient:enable-proxy, which is not
 	// changed by this function (but which is %TRUE by default)
-	@(link_name="g_socket_client_set_proxy_resolver")
+	@(link_name = "g_socket_client_set_proxy_resolver")
 	socket_client_set_proxy_resolver :: proc(client: ^SocketClient, proxy_resolver: ^ProxyResolver) ---
 	// Sets the socket type of the socket client.
 	// The sockets created by this object will be of the specified
@@ -20299,7 +20299,7 @@ foreign lib {
 	//
 	// It doesn't make sense to specify a type of %G_SOCKET_TYPE_DATAGRAM,
 	// as GSocketClient is used for connection oriented services.
-	@(link_name="g_socket_client_set_socket_type")
+	@(link_name = "g_socket_client_set_socket_type")
 	socket_client_set_socket_type :: proc(client: ^SocketClient, type_: SocketType) ---
 	// Sets the I/O timeout for sockets created by @client. @timeout is a
 	// time in seconds, or 0 for no timeout (the default).
@@ -20307,7 +20307,7 @@ foreign lib {
 	// The timeout value affects the initial connection attempt as well,
 	// so setting this may cause calls to g_socket_client_connect(), etc,
 	// to fail with %G_IO_ERROR_TIMED_OUT.
-	@(link_name="g_socket_client_set_timeout")
+	@(link_name = "g_socket_client_set_timeout")
 	socket_client_set_timeout :: proc(client: ^SocketClient, timeout: c.uint) ---
 	// Sets whether @client creates TLS (aka SSL) connections. If @tls is
 	// %TRUE, @client will wrap its connections in a #GTlsClientConnection
@@ -20327,7 +20327,7 @@ foreign lib {
 	// emitted with %G_SOCKET_CLIENT_TLS_HANDSHAKING, which will give you
 	// a chance to see the #GTlsClientConnection before the handshake
 	// starts.
-	@(link_name="g_socket_client_set_tls")
+	@(link_name = "g_socket_client_set_tls")
 	socket_client_set_tls :: proc(client: ^SocketClient, tls: b32) ---
 	// Sets the TLS validation flags used when creating TLS connections
 	// via @client. The default value is %G_TLS_CERTIFICATE_VALIDATE_ALL.
@@ -20335,12 +20335,12 @@ foreign lib {
 	// This function does not work as originally designed and is impossible
 	// to use correctly. See #GSocketClient:tls-validation-flags for more
 	// information.
-	@(link_name="g_socket_client_set_tls_validation_flags")
+	@(link_name = "g_socket_client_set_tls_validation_flags")
 	socket_client_set_tls_validation_flags :: proc(client: ^SocketClient, flags: TlsCertificateFlags) ---
-	@(link_name="g_socket_connection_get_type")
+	@(link_name = "g_socket_connection_get_type")
 	socket_connection_get_type :: proc() -> c.size_t ---
 	// Connect @connection to the specified remote address.
-	@(link_name="g_socket_connection_connect")
+	@(link_name = "g_socket_connection_connect")
 	socket_connection_connect :: proc(connection: ^SocketConnection, address: ^SocketAddress, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Asynchronously connect @connection to the specified remote address.
 	//
@@ -20352,14 +20352,14 @@ foreign lib {
 	// indefinitely until operating system timeouts (if any) are hit.
 	//
 	// Use g_socket_connection_connect_finish() to retrieve the result.
-	@(link_name="g_socket_connection_connect_async")
+	@(link_name = "g_socket_connection_connect_async")
 	socket_connection_connect_async :: proc(connection: ^SocketConnection, address: ^SocketAddress, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Gets the result of a g_socket_connection_connect_async() call.
-	@(link_name="g_socket_connection_connect_finish")
+	@(link_name = "g_socket_connection_connect_finish")
 	socket_connection_connect_finish :: proc(connection: ^SocketConnection, result: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
 	// Try to get the local address of a socket connection.
 	// return transfer: full, nullable: false
-	@(link_name="g_socket_connection_get_local_address")
+	@(link_name = "g_socket_connection_get_local_address")
 	socket_connection_get_local_address :: proc(connection: ^SocketConnection, error_: ^^glib.Error) -> ^SocketAddress ---
 	// Try to get the remote address of a socket connection.
 	//
@@ -20370,42 +20370,42 @@ foreign lib {
 	// applications to print e.g. "Connecting to example.com
 	// (10.42.77.3)...".
 	// return transfer: full, nullable: false
-	@(link_name="g_socket_connection_get_remote_address")
+	@(link_name = "g_socket_connection_get_remote_address")
 	socket_connection_get_remote_address :: proc(connection: ^SocketConnection, error_: ^^glib.Error) -> ^SocketAddress ---
 	// Gets the underlying #GSocket object of the connection.
 	// This can be useful if you want to do something unusual on it
 	// not supported by the #GSocketConnection APIs.
-	@(link_name="g_socket_connection_get_socket")
+	@(link_name = "g_socket_connection_get_socket")
 	socket_connection_get_socket :: proc(connection: ^SocketConnection) -> ^Socket ---
 	// Checks if @connection is connected. This is equivalent to calling
 	// g_socket_is_connected() on @connection's underlying #GSocket.
-	@(link_name="g_socket_connection_is_connected")
+	@(link_name = "g_socket_connection_is_connected")
 	socket_connection_is_connected :: proc(connection: ^SocketConnection) -> b32 ---
 	// Looks up the #GType to be used when creating socket connections on
 	// sockets with the specified @family, @type and @protocol_id.
 	//
 	// If no type is registered, the #GSocketConnection base type is returned.
-	@(link_name="g_socket_connection_factory_lookup_type")
+	@(link_name = "g_socket_connection_factory_lookup_type")
 	socket_connection_factory_lookup_type :: proc(family: SocketFamily, type_: SocketType, protocol_id: c.int) -> c.size_t ---
 	// Looks up the #GType to be used when creating socket connections on
 	// sockets with the specified @family, @type and @protocol.
 	//
 	// If no type is registered, the #GSocketConnection base type is returned.
-	@(link_name="g_socket_connection_factory_register_type")
+	@(link_name = "g_socket_connection_factory_register_type")
 	socket_connection_factory_register_type :: proc(g_type: c.size_t, family: SocketFamily, type_: SocketType, protocol: c.int) ---
-	@(link_name="g_socket_control_message_get_type")
+	@(link_name = "g_socket_control_message_get_type")
 	socket_control_message_get_type :: proc() -> c.size_t ---
 	// Returns the "level" (i.e. the originating protocol) of the control message.
 	// This is often SOL_SOCKET.
-	@(link_name="g_socket_control_message_get_level")
+	@(link_name = "g_socket_control_message_get_level")
 	socket_control_message_get_level :: proc(message: ^SocketControlMessage) -> c.int ---
 	// Returns the protocol specific type of the control message.
 	// For instance, for UNIX fd passing this would be SCM_RIGHTS.
-	@(link_name="g_socket_control_message_get_msg_type")
+	@(link_name = "g_socket_control_message_get_msg_type")
 	socket_control_message_get_msg_type :: proc(message: ^SocketControlMessage) -> c.int ---
 	// Returns the space required for the control message, not including
 	// headers or alignment.
-	@(link_name="g_socket_control_message_get_size")
+	@(link_name = "g_socket_control_message_get_size")
 	socket_control_message_get_size :: proc(message: ^SocketControlMessage) -> c.size_t ---
 	// Converts the data in the message to bytes placed in the
 	// message.
@@ -20413,7 +20413,7 @@ foreign lib {
 	// @data is guaranteed to have enough space to fit the size
 	// returned by g_socket_control_message_get_size() on this
 	// object.
-	@(link_name="g_socket_control_message_serialize")
+	@(link_name = "g_socket_control_message_serialize")
 	socket_control_message_serialize :: proc(message: ^SocketControlMessage, data: rawptr) ---
 	// Tries to deserialize a socket control message of a given
 	// @level and @type. This will ask all known (to GType) subclasses
@@ -20423,15 +20423,15 @@ foreign lib {
 	// If there is no implementation for this kind of control message, %NULL
 	// will be returned.
 	// return transfer: full, nullable: true
-	@(link_name="g_socket_control_message_deserialize")
+	@(link_name = "g_socket_control_message_deserialize")
 	socket_control_message_deserialize :: proc(level: c.int, type_: c.int, size: c.size_t, data: [^]u8) -> ^SocketControlMessage ---
-	@(link_name="g_socket_listener_get_type")
+	@(link_name = "g_socket_listener_get_type")
 	socket_listener_get_type :: proc() -> c.size_t ---
 	// Creates a new #GSocketListener with no sockets to listen for.
 	// New listeners can be added with e.g. g_socket_listener_add_address()
 	// or g_socket_listener_add_inet_port().
 	// return transfer: full, nullable: false
-	@(link_name="g_socket_listener_new")
+	@(link_name = "g_socket_listener_new")
 	socket_listener_new :: proc() -> ^SocketListener ---
 	// Blocks waiting for a client to connect to any of the sockets added
 	// to the listener. Returns a #GSocketConnection for the socket that was
@@ -20445,18 +20445,18 @@ foreign lib {
 	// triggering the cancellable object from another thread. If the operation
 	// was cancelled, the error %G_IO_ERROR_CANCELLED will be returned.
 	// return transfer: full, nullable: false
-	@(link_name="g_socket_listener_accept")
+	@(link_name = "g_socket_listener_accept")
 	socket_listener_accept :: proc(listener: ^SocketListener, source_object: ^^gobject.Object, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^SocketConnection ---
 	// This is the asynchronous version of g_socket_listener_accept().
 	//
 	// When the operation is finished @callback will be
 	// called. You can then call g_socket_listener_accept_finish()
 	// to get the result of the operation.
-	@(link_name="g_socket_listener_accept_async")
+	@(link_name = "g_socket_listener_accept_async")
 	socket_listener_accept_async :: proc(listener: ^SocketListener, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes an async accept operation. See g_socket_listener_accept_async()
 	// return transfer: full, nullable: false
-	@(link_name="g_socket_listener_accept_finish")
+	@(link_name = "g_socket_listener_accept_finish")
 	socket_listener_accept_finish :: proc(listener: ^SocketListener, result: ^AsyncResult, source_object: ^^gobject.Object, error_: ^^glib.Error) -> ^SocketConnection ---
 	// Blocks waiting for a client to connect to any of the sockets added
 	// to the listener. Returns the #GSocket that was accepted.
@@ -20473,18 +20473,18 @@ foreign lib {
 	// triggering the cancellable object from another thread. If the operation
 	// was cancelled, the error %G_IO_ERROR_CANCELLED will be returned.
 	// return transfer: full, nullable: false
-	@(link_name="g_socket_listener_accept_socket")
+	@(link_name = "g_socket_listener_accept_socket")
 	socket_listener_accept_socket :: proc(listener: ^SocketListener, source_object: ^^gobject.Object, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^Socket ---
 	// This is the asynchronous version of g_socket_listener_accept_socket().
 	//
 	// When the operation is finished @callback will be
 	// called. You can then call g_socket_listener_accept_socket_finish()
 	// to get the result of the operation.
-	@(link_name="g_socket_listener_accept_socket_async")
+	@(link_name = "g_socket_listener_accept_socket_async")
 	socket_listener_accept_socket_async :: proc(listener: ^SocketListener, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes an async accept operation. See g_socket_listener_accept_socket_async()
 	// return transfer: full, nullable: false
-	@(link_name="g_socket_listener_accept_socket_finish")
+	@(link_name = "g_socket_listener_accept_socket_finish")
 	socket_listener_accept_socket_finish :: proc(listener: ^SocketListener, result: ^AsyncResult, source_object: ^^gobject.Object, error_: ^^glib.Error) -> ^Socket ---
 	// Creates a socket of type @type and protocol @protocol, binds
 	// it to @address and adds it to the set of sockets we're accepting
@@ -20509,7 +20509,7 @@ foreign lib {
 	// Call g_socket_listener_close() to stop listening on @address; this will not
 	// be done automatically when you drop your final reference to @listener, as
 	// references may be held internally.
-	@(link_name="g_socket_listener_add_address")
+	@(link_name = "g_socket_listener_add_address")
 	socket_listener_add_address :: proc(listener: ^SocketListener, address: ^SocketAddress, type_: SocketType, protocol: SocketProtocol, source_object: ^gobject.Object, effective_address: ^^SocketAddress, error_: ^^glib.Error) -> b32 ---
 	// Listens for TCP connections on any available port number for both
 	// IPv6 and IPv4 (if each is available).
@@ -20529,7 +20529,7 @@ foreign lib {
 	// to accept to identify this particular source, which is
 	// useful if you're listening on multiple addresses and do
 	// different things depending on what address is connected to.
-	@(link_name="g_socket_listener_add_any_inet_port")
+	@(link_name = "g_socket_listener_add_any_inet_port")
 	socket_listener_add_any_inet_port :: proc(listener: ^SocketListener, source_object: ^gobject.Object, error_: ^^glib.Error) -> u16 ---
 	// Helper function for g_socket_listener_add_address() that
 	// creates a TCP/IP socket listening on IPv4 and IPv6 (if
@@ -20551,7 +20551,7 @@ foreign lib {
 	// Call g_socket_listener_close() to stop listening on @port; this will not
 	// be done automatically when you drop your final reference to @listener, as
 	// references may be held internally.
-	@(link_name="g_socket_listener_add_inet_port")
+	@(link_name = "g_socket_listener_add_inet_port")
 	socket_listener_add_inet_port :: proc(listener: ^SocketListener, port: u16, source_object: ^gobject.Object, error_: ^^glib.Error) -> b32 ---
 	// Adds @socket to the set of sockets that we try to accept
 	// new clients from. The socket must be bound to a local
@@ -20569,19 +20569,19 @@ foreign lib {
 	// unless the listener held the final reference to the socket. Before GLib 2.42,
 	// the @socket was automatically closed on finalization of the @listener, even
 	// if references to it were held elsewhere.
-	@(link_name="g_socket_listener_add_socket")
+	@(link_name = "g_socket_listener_add_socket")
 	socket_listener_add_socket :: proc(listener: ^SocketListener, socket: ^Socket, source_object: ^gobject.Object, error_: ^^glib.Error) -> b32 ---
 	// Closes all the sockets in the listener.
-	@(link_name="g_socket_listener_close")
+	@(link_name = "g_socket_listener_close")
 	socket_listener_close :: proc(listener: ^SocketListener) ---
 	// Sets the listen backlog on the sockets in the listener. This must be called
 	// before adding any sockets, addresses or ports to the #GSocketListener (for
 	// example, by calling g_socket_listener_add_inet_port()) to be effective.
 	//
 	// See g_socket_set_listen_backlog() for details
-	@(link_name="g_socket_listener_set_backlog")
+	@(link_name = "g_socket_listener_set_backlog")
 	socket_listener_set_backlog :: proc(listener: ^SocketListener, listen_backlog: c.int) ---
-	@(link_name="g_socket_service_get_type")
+	@(link_name = "g_socket_service_get_type")
 	socket_service_get_type :: proc() -> c.size_t ---
 	// Creates a new #GSocketService with no sockets to listen for.
 	// New listeners can be added with e.g. g_socket_listener_add_address()
@@ -20591,13 +20591,13 @@ foreign lib {
 	// g_socket_service_start(), unless g_socket_service_stop() has been
 	// called before.
 	// return transfer: full, nullable: false
-	@(link_name="g_socket_service_new")
+	@(link_name = "g_socket_service_new")
 	socket_service_new :: proc() -> ^SocketService ---
 	// Check whether the service is active or not. An active
 	// service will accept new clients that connect, while
 	// a non-active service will let connecting clients queue
 	// up until the service is started.
-	@(link_name="g_socket_service_is_active")
+	@(link_name = "g_socket_service_is_active")
 	socket_service_is_active :: proc(service: ^SocketService) -> b32 ---
 	// Restarts the service, i.e. start accepting connections
 	// from the added sockets when the mainloop runs. This only needs
@@ -20606,7 +20606,7 @@ foreign lib {
 	//
 	// This call is thread-safe, so it may be called from a thread
 	// handling an incoming client request.
-	@(link_name="g_socket_service_start")
+	@(link_name = "g_socket_service_start")
 	socket_service_start :: proc(service: ^SocketService) ---
 	// Stops the service, i.e. stops accepting connections
 	// from the added sockets when the mainloop runs.
@@ -20623,15 +20623,15 @@ foreign lib {
 	// This must be called before calling g_socket_listener_close() as
 	// the socket service will start accepting connections immediately
 	// when a new socket is added.
-	@(link_name="g_socket_service_stop")
+	@(link_name = "g_socket_service_stop")
 	socket_service_stop :: proc(service: ^SocketService) ---
-	@(link_name="g_subprocess_get_type")
+	@(link_name = "g_subprocess_get_type")
 	subprocess_get_type :: proc() -> c.size_t ---
 	// Create a new process with the given flags and argument list.
 	//
 	// The argument list is expected to be %NULL-terminated.
 	// return transfer: full, nullable: false
-	@(link_name="g_subprocess_newv")
+	@(link_name = "g_subprocess_newv")
 	subprocess_newv :: proc(argv: [^]cstring, flags: SubprocessFlags, error_: ^^glib.Error) -> ^Subprocess ---
 	// Communicate with the subprocess until it terminates, and all input
 	// and output has been completed.
@@ -20674,28 +20674,28 @@ foreign lib {
 	// even if the operation was cancelled.  You should especially not
 	// attempt to interact with the pipes while the operation is in progress
 	// (either from another thread or if using the asynchronous version).
-	@(link_name="g_subprocess_communicate")
+	@(link_name = "g_subprocess_communicate")
 	subprocess_communicate :: proc(subprocess: ^Subprocess, stdin_buf: ^glib.Bytes, cancellable: ^Cancellable, stdout_buf: ^^glib.Bytes, stderr_buf: ^^glib.Bytes, error_: ^^glib.Error) -> b32 ---
 	// Asynchronous version of g_subprocess_communicate().  Complete
 	// invocation with g_subprocess_communicate_finish().
-	@(link_name="g_subprocess_communicate_async")
+	@(link_name = "g_subprocess_communicate_async")
 	subprocess_communicate_async :: proc(subprocess: ^Subprocess, stdin_buf: ^glib.Bytes, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Complete an invocation of g_subprocess_communicate_async().
-	@(link_name="g_subprocess_communicate_finish")
+	@(link_name = "g_subprocess_communicate_finish")
 	subprocess_communicate_finish :: proc(subprocess: ^Subprocess, result: ^AsyncResult, stdout_buf: ^^glib.Bytes, stderr_buf: ^^glib.Bytes, error_: ^^glib.Error) -> b32 ---
 	// Like g_subprocess_communicate(), but validates the output of the
 	// process as UTF-8, and returns it as a regular NUL terminated string.
 	//
 	// On error, @stdout_buf and @stderr_buf will be set to undefined values and
 	// should not be used.
-	@(link_name="g_subprocess_communicate_utf8")
+	@(link_name = "g_subprocess_communicate_utf8")
 	subprocess_communicate_utf8 :: proc(subprocess: ^Subprocess, stdin_buf: cstring, cancellable: ^Cancellable, stdout_buf: ^cstring, stderr_buf: ^cstring, error_: ^^glib.Error) -> b32 ---
 	// Asynchronous version of g_subprocess_communicate_utf8().  Complete
 	// invocation with g_subprocess_communicate_utf8_finish().
-	@(link_name="g_subprocess_communicate_utf8_async")
+	@(link_name = "g_subprocess_communicate_utf8_async")
 	subprocess_communicate_utf8_async :: proc(subprocess: ^Subprocess, stdin_buf: cstring, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Complete an invocation of g_subprocess_communicate_utf8_async().
-	@(link_name="g_subprocess_communicate_utf8_finish")
+	@(link_name = "g_subprocess_communicate_utf8_finish")
 	subprocess_communicate_utf8_finish :: proc(subprocess: ^Subprocess, result: ^AsyncResult, stdout_buf: ^cstring, stderr_buf: ^cstring, error_: ^^glib.Error) -> b32 ---
 	// Use an operating-system specific method to attempt an immediate,
 	// forceful termination of the process.  There is no mechanism to
@@ -20704,7 +20704,7 @@ foreign lib {
 	// the process after calling this function.
 	//
 	// On Unix, this function sends %SIGKILL.
-	@(link_name="g_subprocess_force_exit")
+	@(link_name = "g_subprocess_force_exit")
 	subprocess_force_exit :: proc(subprocess: ^Subprocess) ---
 	// Check the exit status of the subprocess, given that it exited
 	// normally.  This is the value passed to the exit() system call or the
@@ -20714,13 +20714,13 @@ foreign lib {
 	//
 	// It is an error to call this function before g_subprocess_wait() and
 	// unless g_subprocess_get_if_exited() returned %TRUE.
-	@(link_name="g_subprocess_get_exit_status")
+	@(link_name = "g_subprocess_get_exit_status")
 	subprocess_get_exit_status :: proc(subprocess: ^Subprocess) -> c.int ---
 	// On UNIX, returns the process ID as a decimal string.
 	// On Windows, returns the result of GetProcessId() also as a string.
 	// If the subprocess has terminated, this will return %NULL.
 	// return transfer: none, nullable: true
-	@(link_name="g_subprocess_get_identifier")
+	@(link_name = "g_subprocess_get_identifier")
 	subprocess_get_identifier :: proc(subprocess: ^Subprocess) -> cstring ---
 	// Check if the given subprocess exited normally (ie: by way of exit()
 	// or return from main()).
@@ -20729,7 +20729,7 @@ foreign lib {
 	//
 	// It is an error to call this function before g_subprocess_wait() has
 	// returned.
-	@(link_name="g_subprocess_get_if_exited")
+	@(link_name = "g_subprocess_get_if_exited")
 	subprocess_get_if_exited :: proc(subprocess: ^Subprocess) -> b32 ---
 	// Check if the given subprocess terminated in response to a signal.
 	//
@@ -20737,7 +20737,7 @@ foreign lib {
 	//
 	// It is an error to call this function before g_subprocess_wait() has
 	// returned.
-	@(link_name="g_subprocess_get_if_signaled")
+	@(link_name = "g_subprocess_get_if_signaled")
 	subprocess_get_if_signaled :: proc(subprocess: ^Subprocess) -> b32 ---
 	// Gets the raw status code of the process, as from waitpid().
 	//
@@ -20750,7 +20750,7 @@ foreign lib {
 	//
 	// It is an error to call this function before g_subprocess_wait() has
 	// returned.
-	@(link_name="g_subprocess_get_status")
+	@(link_name = "g_subprocess_get_status")
 	subprocess_get_status :: proc(subprocess: ^Subprocess) -> c.int ---
 	// Gets the #GInputStream from which to read the stderr output of
 	// @subprocess.
@@ -20758,7 +20758,7 @@ foreign lib {
 	// The process must have been created with %G_SUBPROCESS_FLAGS_STDERR_PIPE,
 	// otherwise %NULL will be returned.
 	// return transfer: none, nullable: true
-	@(link_name="g_subprocess_get_stderr_pipe")
+	@(link_name = "g_subprocess_get_stderr_pipe")
 	subprocess_get_stderr_pipe :: proc(subprocess: ^Subprocess) -> ^InputStream ---
 	// Gets the #GOutputStream that you can write to in order to give data
 	// to the stdin of @subprocess.
@@ -20766,7 +20766,7 @@ foreign lib {
 	// The process must have been created with %G_SUBPROCESS_FLAGS_STDIN_PIPE and
 	// not %G_SUBPROCESS_FLAGS_STDIN_INHERIT, otherwise %NULL will be returned.
 	// return transfer: none, nullable: true
-	@(link_name="g_subprocess_get_stdin_pipe")
+	@(link_name = "g_subprocess_get_stdin_pipe")
 	subprocess_get_stdin_pipe :: proc(subprocess: ^Subprocess) -> ^OutputStream ---
 	// Gets the #GInputStream from which to read the stdout output of
 	// @subprocess.
@@ -20774,7 +20774,7 @@ foreign lib {
 	// The process must have been created with %G_SUBPROCESS_FLAGS_STDOUT_PIPE,
 	// otherwise %NULL will be returned.
 	// return transfer: none, nullable: true
-	@(link_name="g_subprocess_get_stdout_pipe")
+	@(link_name = "g_subprocess_get_stdout_pipe")
 	subprocess_get_stdout_pipe :: proc(subprocess: ^Subprocess) -> ^InputStream ---
 	// Checks if the process was "successful".  A process is considered
 	// successful if it exited cleanly with an exit status of 0, either by
@@ -20782,7 +20782,7 @@ foreign lib {
 	//
 	// It is an error to call this function before g_subprocess_wait() has
 	// returned.
-	@(link_name="g_subprocess_get_successful")
+	@(link_name = "g_subprocess_get_successful")
 	subprocess_get_successful :: proc(subprocess: ^Subprocess) -> b32 ---
 	// Get the signal number that caused the subprocess to terminate, given
 	// that it terminated due to a signal.
@@ -20791,7 +20791,7 @@ foreign lib {
 	//
 	// It is an error to call this function before g_subprocess_wait() and
 	// unless g_subprocess_get_if_signaled() returned %TRUE.
-	@(link_name="g_subprocess_get_term_sig")
+	@(link_name = "g_subprocess_get_term_sig")
 	subprocess_get_term_sig :: proc(subprocess: ^Subprocess) -> c.int ---
 	// Sends the UNIX signal @signal_num to the subprocess, if it is still
 	// running.
@@ -20800,7 +20800,7 @@ foreign lib {
 	// be signalled.
 	//
 	// This API is not available on Windows.
-	@(link_name="g_subprocess_send_signal")
+	@(link_name = "g_subprocess_send_signal")
 	subprocess_send_signal :: proc(subprocess: ^Subprocess, signal_num: c.int) ---
 	// Synchronously wait for the subprocess to terminate.
 	//
@@ -20813,30 +20813,30 @@ foreign lib {
 	//
 	// Cancelling @cancellable doesn't kill the subprocess.  Call
 	// g_subprocess_force_exit() if it is desirable.
-	@(link_name="g_subprocess_wait")
+	@(link_name = "g_subprocess_wait")
 	subprocess_wait :: proc(subprocess: ^Subprocess, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Wait for the subprocess to terminate.
 	//
 	// This is the asynchronous version of g_subprocess_wait().
-	@(link_name="g_subprocess_wait_async")
+	@(link_name = "g_subprocess_wait_async")
 	subprocess_wait_async :: proc(subprocess: ^Subprocess, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Combines g_subprocess_wait() with g_spawn_check_wait_status().
-	@(link_name="g_subprocess_wait_check")
+	@(link_name = "g_subprocess_wait_check")
 	subprocess_wait_check :: proc(subprocess: ^Subprocess, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Combines g_subprocess_wait_async() with g_spawn_check_wait_status().
 	//
 	// This is the asynchronous version of g_subprocess_wait_check().
-	@(link_name="g_subprocess_wait_check_async")
+	@(link_name = "g_subprocess_wait_check_async")
 	subprocess_wait_check_async :: proc(subprocess: ^Subprocess, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Collects the result of a previous call to
 	// g_subprocess_wait_check_async().
-	@(link_name="g_subprocess_wait_check_finish")
+	@(link_name = "g_subprocess_wait_check_finish")
 	subprocess_wait_check_finish :: proc(subprocess: ^Subprocess, result: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
 	// Collects the result of a previous call to
 	// g_subprocess_wait_async().
-	@(link_name="g_subprocess_wait_finish")
+	@(link_name = "g_subprocess_wait_finish")
 	subprocess_wait_finish :: proc(subprocess: ^Subprocess, result: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
-	@(link_name="g_subprocess_launcher_get_type")
+	@(link_name = "g_subprocess_launcher_get_type")
 	subprocess_launcher_get_type :: proc() -> c.size_t ---
 	// Creates a new #GSubprocessLauncher.
 	//
@@ -20844,7 +20844,7 @@ foreign lib {
 	// environment of the calling process is made at the time of this call
 	// and will be used as the environment that the process is launched in.
 	// return transfer: full, nullable: false
-	@(link_name="g_subprocess_launcher_new")
+	@(link_name = "g_subprocess_launcher_new")
 	subprocess_launcher_new :: proc(flags: SubprocessFlags) -> ^SubprocessLauncher ---
 	// Closes all the file descriptors previously passed to the object with
 	// g_subprocess_launcher_take_fd(), g_subprocess_launcher_take_stderr_fd(), etc.
@@ -20856,7 +20856,7 @@ foreign lib {
 	// This function is called automatically when the #GSubprocessLauncher
 	// is disposed, but is provided separately so that garbage collected
 	// language bindings can call it earlier to guarantee when FDs are closed.
-	@(link_name="g_subprocess_launcher_close")
+	@(link_name = "g_subprocess_launcher_close")
 	subprocess_launcher_close :: proc(self: ^SubprocessLauncher) ---
 	// Returns the value of the environment variable @variable in the
 	// environment of processes launched from this launcher.
@@ -20864,14 +20864,14 @@ foreign lib {
 	// On UNIX, the returned string can be an arbitrary byte string.
 	// On Windows, it will be UTF-8.
 	// return transfer: none, nullable: true
-	@(link_name="g_subprocess_launcher_getenv")
+	@(link_name = "g_subprocess_launcher_getenv")
 	subprocess_launcher_getenv :: proc(self: ^SubprocessLauncher, variable: cstring) -> cstring ---
 	// Sets the current working directory that processes will be launched
 	// with.
 	//
 	// By default processes are launched with the current working directory
 	// of the launching process at the time of launch.
-	@(link_name="g_subprocess_launcher_set_cwd")
+	@(link_name = "g_subprocess_launcher_set_cwd")
 	subprocess_launcher_set_cwd :: proc(self: ^SubprocessLauncher, cwd: cstring) ---
 	// Replace the entire environment of processes launched from this
 	// launcher with the given 'environ' variable.
@@ -20892,7 +20892,7 @@ foreign lib {
 	//
 	// On UNIX, all strings in this array can be arbitrary byte strings.
 	// On Windows, they should be in UTF-8.
-	@(link_name="g_subprocess_launcher_set_environ")
+	@(link_name = "g_subprocess_launcher_set_environ")
 	subprocess_launcher_set_environ :: proc(self: ^SubprocessLauncher, env: [^]cstring) ---
 	// Sets the flags on the launcher.
 	//
@@ -20906,7 +20906,7 @@ foreign lib {
 	// You may also not set a flag that conflicts with a previous call to a
 	// function like g_subprocess_launcher_set_stdin_file_path() or
 	// g_subprocess_launcher_take_stdout_fd().
-	@(link_name="g_subprocess_launcher_set_flags")
+	@(link_name = "g_subprocess_launcher_set_flags")
 	subprocess_launcher_set_flags :: proc(self: ^SubprocessLauncher, flags: SubprocessFlags) ---
 	// Sets the file path to use as the stderr for spawned processes.
 	//
@@ -20922,7 +20922,7 @@ foreign lib {
 	// if the launcher flags contain any flags directing stderr elsewhere.
 	//
 	// This feature is only available on UNIX.
-	@(link_name="g_subprocess_launcher_set_stderr_file_path")
+	@(link_name = "g_subprocess_launcher_set_stderr_file_path")
 	subprocess_launcher_set_stderr_file_path :: proc(self: ^SubprocessLauncher, path: cstring) ---
 	// Sets the file path to use as the stdin for spawned processes.
 	//
@@ -20934,7 +20934,7 @@ foreign lib {
 	// the launcher flags contain any flags directing stdin elsewhere.
 	//
 	// This feature is only available on UNIX.
-	@(link_name="g_subprocess_launcher_set_stdin_file_path")
+	@(link_name = "g_subprocess_launcher_set_stdin_file_path")
 	subprocess_launcher_set_stdin_file_path :: proc(self: ^SubprocessLauncher, path: cstring) ---
 	// Sets the file path to use as the stdout for spawned processes.
 	//
@@ -20947,7 +20947,7 @@ foreign lib {
 	// if the launcher flags contain any flags directing stdout elsewhere.
 	//
 	// This feature is only available on UNIX.
-	@(link_name="g_subprocess_launcher_set_stdout_file_path")
+	@(link_name = "g_subprocess_launcher_set_stdout_file_path")
 	subprocess_launcher_set_stdout_file_path :: proc(self: ^SubprocessLauncher, path: cstring) ---
 	// Sets the environment variable @variable in the environment of
 	// processes launched from this launcher.
@@ -20955,11 +20955,11 @@ foreign lib {
 	// On UNIX, both the variable's name and value can be arbitrary byte
 	// strings, except that the variable's name cannot contain '='.
 	// On Windows, they should be in UTF-8.
-	@(link_name="g_subprocess_launcher_setenv")
+	@(link_name = "g_subprocess_launcher_setenv")
 	subprocess_launcher_setenv :: proc(self: ^SubprocessLauncher, variable: cstring, value: cstring, overwrite: b32) ---
 	// Creates a #GSubprocess given a provided array of arguments.
 	// return transfer: full, nullable: false
-	@(link_name="g_subprocess_launcher_spawnv")
+	@(link_name = "g_subprocess_launcher_spawnv")
 	subprocess_launcher_spawnv :: proc(self: ^SubprocessLauncher, argv: [^]cstring, error_: ^^glib.Error) -> ^Subprocess ---
 	// Transfer an arbitrary file descriptor from parent process to the
 	// child.  This function takes ownership of the @source_fd; it will be closed
@@ -20973,7 +20973,7 @@ foreign lib {
 	// An example use case is GNUPG, which has a command line argument
 	// `--passphrase-fd` providing a file descriptor number where it expects
 	// the passphrase to be written.
-	@(link_name="g_subprocess_launcher_take_fd")
+	@(link_name = "g_subprocess_launcher_take_fd")
 	subprocess_launcher_take_fd :: proc(self: ^SubprocessLauncher, source_fd: c.int, target_fd: c.int) ---
 	// Sets the file descriptor to use as the stderr for spawned processes.
 	//
@@ -20991,7 +20991,7 @@ foreign lib {
 	// if the launcher flags contain any flags directing stderr elsewhere.
 	//
 	// This feature is only available on UNIX.
-	@(link_name="g_subprocess_launcher_take_stderr_fd")
+	@(link_name = "g_subprocess_launcher_take_stderr_fd")
 	subprocess_launcher_take_stderr_fd :: proc(self: ^SubprocessLauncher, fd: c.int) ---
 	// Sets the file descriptor to use as the stdin for spawned processes.
 	//
@@ -21011,7 +21011,7 @@ foreign lib {
 	// the launcher flags contain any flags directing stdin elsewhere.
 	//
 	// This feature is only available on UNIX.
-	@(link_name="g_subprocess_launcher_take_stdin_fd")
+	@(link_name = "g_subprocess_launcher_take_stdin_fd")
 	subprocess_launcher_take_stdin_fd :: proc(self: ^SubprocessLauncher, fd: c.int) ---
 	// Sets the file descriptor to use as the stdout for spawned processes.
 	//
@@ -21030,16 +21030,16 @@ foreign lib {
 	// if the launcher flags contain any flags directing stdout elsewhere.
 	//
 	// This feature is only available on UNIX.
-	@(link_name="g_subprocess_launcher_take_stdout_fd")
+	@(link_name = "g_subprocess_launcher_take_stdout_fd")
 	subprocess_launcher_take_stdout_fd :: proc(self: ^SubprocessLauncher, fd: c.int) ---
 	// Removes the environment variable @variable from the environment of
 	// processes launched from this launcher.
 	//
 	// On UNIX, the variable's name can be an arbitrary byte string not
 	// containing '='. On Windows, it should be in UTF-8.
-	@(link_name="g_subprocess_launcher_unsetenv")
+	@(link_name = "g_subprocess_launcher_unsetenv")
 	subprocess_launcher_unsetenv :: proc(self: ^SubprocessLauncher, variable: cstring) ---
-	@(link_name="g_task_get_type")
+	@(link_name = "g_task_get_type")
 	task_get_type :: proc() -> c.size_t ---
 	// Creates a #GTask acting on @source_object, which will eventually be
 	// used to invoke @callback in the current thread-default main context
@@ -21058,20 +21058,20 @@ foreign lib {
 	// do not want this behavior, you can use
 	// g_task_set_check_cancellable() to change it.
 	// return transfer: full, nullable: false
-	@(link_name="g_task_new")
+	@(link_name = "g_task_new")
 	task_new :: proc(source_object: ^gobject.Object, cancellable: ^Cancellable, callback: AsyncReadyCallback, callback_data: rawptr) -> ^Task ---
 	// Gets @task's #GCancellable
 	// return transfer: none, nullable: true
-	@(link_name="g_task_get_cancellable")
+	@(link_name = "g_task_get_cancellable")
 	task_get_cancellable :: proc(task: ^Task) -> ^Cancellable ---
 	// Gets @task's check-cancellable flag. See
 	// g_task_set_check_cancellable() for more details.
-	@(link_name="g_task_get_check_cancellable")
+	@(link_name = "g_task_get_check_cancellable")
 	task_get_check_cancellable :: proc(task: ^Task) -> b32 ---
 	// Gets the value of #GTask:completed. This changes from %FALSE to %TRUE after
 	// the task’s callback is invoked, and will return %FALSE if called from inside
 	// the callback.
-	@(link_name="g_task_get_completed")
+	@(link_name = "g_task_get_completed")
 	task_get_completed :: proc(task: ^Task) -> b32 ---
 	// Gets the #GMainContext that @task will return its result in (that
 	// is, the context that was the thread-default main context
@@ -21080,34 +21080,34 @@ foreign lib {
 	//
 	// This will always return a non-%NULL value, even if the task's
 	// context is the default #GMainContext.
-	@(link_name="g_task_get_context")
+	@(link_name = "g_task_get_context")
 	task_get_context :: proc(task: ^Task) -> ^glib.MainContext ---
 	// Gets @task’s name. See g_task_set_name().
 	// return transfer: none, nullable: true
-	@(link_name="g_task_get_name")
+	@(link_name = "g_task_get_name")
 	task_get_name :: proc(task: ^Task) -> cstring ---
 	// Gets @task's priority
-	@(link_name="g_task_get_priority")
+	@(link_name = "g_task_get_priority")
 	task_get_priority :: proc(task: ^Task) -> c.int ---
 	// Gets @task's return-on-cancel flag. See
 	// g_task_set_return_on_cancel() for more details.
-	@(link_name="g_task_get_return_on_cancel")
+	@(link_name = "g_task_get_return_on_cancel")
 	task_get_return_on_cancel :: proc(task: ^Task) -> b32 ---
 	// Gets the source object from @task. Like
 	// g_async_result_get_source_object(), but does not ref the object.
 	// return transfer: none, nullable: true
-	@(link_name="g_task_get_source_object")
+	@(link_name = "g_task_get_source_object")
 	task_get_source_object :: proc(task: ^Task) -> ^gobject.Object ---
 	// Gets @task's source tag. See g_task_set_source_tag().
 	// return transfer: none, nullable: true
-	@(link_name="g_task_get_source_tag")
+	@(link_name = "g_task_get_source_tag")
 	task_get_source_tag :: proc(task: ^Task) -> rawptr ---
 	// Gets @task's `task_data`.
 	// return transfer: none, nullable: true
-	@(link_name="g_task_get_task_data")
+	@(link_name = "g_task_get_task_data")
 	task_get_task_data :: proc(task: ^Task) -> rawptr ---
 	// Tests if @task resulted in an error.
-	@(link_name="g_task_had_error")
+	@(link_name = "g_task_had_error")
 	task_had_error :: proc(task: ^Task) -> b32 ---
 	// Gets the result of @task as a #gboolean.
 	//
@@ -21116,7 +21116,7 @@ foreign lib {
 	//
 	// Since this method transfers ownership of the return value (or
 	// error) to the caller, you may only call it once.
-	@(link_name="g_task_propagate_boolean")
+	@(link_name = "g_task_propagate_boolean")
 	task_propagate_boolean :: proc(task: ^Task, error_: ^^glib.Error) -> b32 ---
 	// Gets the result of @task as an integer (#gssize).
 	//
@@ -21125,7 +21125,7 @@ foreign lib {
 	//
 	// Since this method transfers ownership of the return value (or
 	// error) to the caller, you may only call it once.
-	@(link_name="g_task_propagate_int")
+	@(link_name = "g_task_propagate_int")
 	task_propagate_int :: proc(task: ^Task, error_: ^^glib.Error) -> c.ssize_t ---
 	// Gets the result of @task as a pointer, and transfers ownership
 	// of that value to the caller.
@@ -21136,7 +21136,7 @@ foreign lib {
 	// Since this method transfers ownership of the return value (or
 	// error) to the caller, you may only call it once.
 	// return transfer: full, nullable: true
-	@(link_name="g_task_propagate_pointer")
+	@(link_name = "g_task_propagate_pointer")
 	task_propagate_pointer :: proc(task: ^Task, error_: ^^glib.Error) -> rawptr ---
 	// Gets the result of @task as a #GValue, and transfers ownership of
 	// that value to the caller. As with g_task_return_value(), this is
@@ -21148,12 +21148,12 @@ foreign lib {
 	//
 	// Since this method transfers ownership of the return value (or
 	// error) to the caller, you may only call it once.
-	@(link_name="g_task_propagate_value")
+	@(link_name = "g_task_propagate_value")
 	task_propagate_value :: proc(task: ^Task, value: ^gobject.Value, error_: ^^glib.Error) -> b32 ---
 	// Sets @task's result to @result and completes the task (see
 	// g_task_return_pointer() for more discussion of exactly what this
 	// means).
-	@(link_name="g_task_return_boolean")
+	@(link_name = "g_task_return_boolean")
 	task_return_boolean :: proc(task: ^Task, result: b32) ---
 	// Sets @task's result to @error (which @task assumes ownership of)
 	// and completes the task (see g_task_return_pointer() for more
@@ -21167,18 +21167,18 @@ foreign lib {
 	//
 	// See also [method@Gio.Task.return_new_error],
 	// [method@Gio.Task.return_new_error_literal].
-	@(link_name="g_task_return_error")
+	@(link_name = "g_task_return_error")
 	task_return_error :: proc(task: ^Task, error_: ^glib.Error) ---
 	// Checks if @task's #GCancellable has been cancelled, and if so, sets
 	// @task's error accordingly and completes the task (see
 	// g_task_return_pointer() for more discussion of exactly what this
 	// means).
-	@(link_name="g_task_return_error_if_cancelled")
+	@(link_name = "g_task_return_error_if_cancelled")
 	task_return_error_if_cancelled :: proc(task: ^Task) -> b32 ---
 	// Sets @task's result to @result and completes the task (see
 	// g_task_return_pointer() for more discussion of exactly what this
 	// means).
-	@(link_name="g_task_return_int")
+	@(link_name = "g_task_return_int")
 	task_return_int :: proc(task: ^Task, result: c.ssize_t) ---
 	// Sets @task’s result to a new [type@GLib.Error] created from @domain, @code,
 	// @message and completes the task.
@@ -21187,7 +21187,7 @@ foreign lib {
 	// ‘completing the task’ means.
 	//
 	// See also [method@Gio.Task.return_new_error].
-	@(link_name="g_task_return_new_error_literal")
+	@(link_name = "g_task_return_new_error_literal")
 	task_return_new_error_literal :: proc(task: ^Task, domain: glib.Quark, code: c.int, message: cstring) ---
 	// Sets @task's result to @result and completes the task. If @result
 	// is not %NULL, then @result_destroy will be used to free @result if
@@ -21207,7 +21207,7 @@ foreign lib {
 	// g_task_return_pointer(), you cannot assume that @result is still
 	// valid after calling this, unless you are still holding another
 	// reference on it.
-	@(link_name="g_task_return_pointer")
+	@(link_name = "g_task_return_pointer")
 	task_return_pointer :: proc(task: ^Task, result: rawptr, result_destroy: glib.DestroyNotify) ---
 	// Sets @task's result to @result (by copying it) and completes the task.
 	//
@@ -21217,7 +21217,7 @@ foreign lib {
 	// This is a very generic low-level method intended primarily for use
 	// by language bindings; for C code, g_task_return_pointer() and the
 	// like will normally be much easier to use.
-	@(link_name="g_task_return_value")
+	@(link_name = "g_task_return_value")
 	task_return_value :: proc(task: ^Task, result: ^gobject.Value) ---
 	// Runs @task_func in another thread. When @task_func returns, @task's
 	// #GAsyncReadyCallback will be invoked in @task's #GMainContext.
@@ -21238,7 +21238,7 @@ foreign lib {
 	// exhaust the thread pool. If this situation is possible, consider using a
 	// separate worker thread or thread pool explicitly, rather than using
 	// g_task_run_in_thread().
-	@(link_name="g_task_run_in_thread")
+	@(link_name = "g_task_run_in_thread")
 	task_run_in_thread :: proc(task: ^Task, task_func: TaskThreadFunc) ---
 	// Runs @task_func in another thread, and waits for it to return or be
 	// cancelled. You can use g_task_propagate_pointer(), etc, afterward
@@ -21256,7 +21256,7 @@ foreign lib {
 	// always do this. If you have a very large number of tasks to run,
 	// but don't want them to all run at once, you should only queue a
 	// limited number of them at a time.
-	@(link_name="g_task_run_in_thread_sync")
+	@(link_name = "g_task_run_in_thread_sync")
 	task_run_in_thread_sync :: proc(task: ^Task, task_func: TaskThreadFunc) ---
 	// Sets or clears @task's check-cancellable flag. If this is %TRUE
 	// (the default), then g_task_propagate_pointer(), etc, and
@@ -21272,7 +21272,7 @@ foreign lib {
 	//
 	// If you are using g_task_set_return_on_cancel() as well, then
 	// you must leave check-cancellable set %TRUE.
-	@(link_name="g_task_set_check_cancellable")
+	@(link_name = "g_task_set_check_cancellable")
 	task_set_check_cancellable :: proc(task: ^Task, check_cancellable: b32) ---
 	// Sets @task’s name, used in debugging and profiling. The name defaults to
 	// %NULL.
@@ -21283,7 +21283,7 @@ foreign lib {
 	//
 	// This function may only be called before the @task is first used in a thread
 	// other than the one it was constructed in.
-	@(link_name="g_task_set_name")
+	@(link_name = "g_task_set_name")
 	task_set_name :: proc(task: ^Task, name: cstring) ---
 	// Sets @task's priority. If you do not call this, it will default to
 	// %G_PRIORITY_DEFAULT.
@@ -21292,7 +21292,7 @@ foreign lib {
 	// g_task_attach_source() and the scheduling of tasks run in threads,
 	// and can also be explicitly retrieved later via
 	// g_task_get_priority().
-	@(link_name="g_task_set_priority")
+	@(link_name = "g_task_set_priority")
 	task_set_priority :: proc(task: ^Task, priority: c.int) ---
 	// Sets or clears @task's return-on-cancel flag. This is only
 	// meaningful for tasks run via g_task_run_in_thread() or
@@ -21322,7 +21322,7 @@ foreign lib {
 	// g_task_run_in_thread()/g_task_run_in_thread_sync(), then the
 	// #GTaskThreadFunc will still be run (for consistency), but the task
 	// will also be completed right away.
-	@(link_name="g_task_set_return_on_cancel")
+	@(link_name = "g_task_set_return_on_cancel")
 	task_set_return_on_cancel :: proc(task: ^Task, return_on_cancel: b32) -> b32 ---
 	// Sets @task's source tag.
 	//
@@ -21336,7 +21336,7 @@ foreign lib {
 	// A macro wrapper around this function will automatically set the
 	// task’s name to the string form of @source_tag if it’s not already
 	// set, for convenience.
-	@(link_name="g_task_set_source_tag")
+	@(link_name = "g_task_set_source_tag")
 	task_set_source_tag :: proc(task: ^Task, source_tag: rawptr) ---
 	// Sets @task’s name, used in debugging and profiling.
 	//
@@ -21344,15 +21344,15 @@ foreign lib {
 	//
 	// This function is called automatically by [method@Gio.Task.set_source_tag]
 	// unless a name is set.
-	@(link_name="g_task_set_static_name")
+	@(link_name = "g_task_set_static_name")
 	task_set_static_name :: proc(task: ^Task, name: cstring) ---
 	// Sets @task's task data (freeing the existing task data, if any).
-	@(link_name="g_task_set_task_data")
+	@(link_name = "g_task_set_task_data")
 	task_set_task_data :: proc(task: ^Task, task_data: rawptr, task_data_destroy: glib.DestroyNotify) ---
 	// Checks that @result is a #GTask, and that @source_object is its
 	// source object (or that @source_object is %NULL and @result has no
 	// source object). This can be used in g_return_if_fail() checks.
-	@(link_name="g_task_is_valid")
+	@(link_name = "g_task_is_valid")
 	task_is_valid :: proc(result: ^AsyncResult, source_object: ^gobject.Object) -> b32 ---
 	// Creates a #GTask and then immediately calls g_task_return_error()
 	// on it. Use this in the wrapper function of an asynchronous method
@@ -21362,13 +21362,13 @@ foreign lib {
 	// wrapper method, and deal with it appropriately if so.
 	//
 	// See also g_task_report_new_error().
-	@(link_name="g_task_report_error")
+	@(link_name = "g_task_report_error")
 	task_report_error :: proc(source_object: ^gobject.Object, callback: AsyncReadyCallback, callback_data: rawptr, source_tag: rawptr, error_: ^glib.Error) ---
-	@(link_name="g_tcp_connection_get_type")
+	@(link_name = "g_tcp_connection_get_type")
 	tcp_connection_get_type :: proc() -> c.size_t ---
 	// Checks if graceful disconnects are used. See
 	// g_tcp_connection_set_graceful_disconnect().
-	@(link_name="g_tcp_connection_get_graceful_disconnect")
+	@(link_name = "g_tcp_connection_get_graceful_disconnect")
 	tcp_connection_get_graceful_disconnect :: proc(connection: ^TcpConnection) -> b32 ---
 	// This enables graceful disconnects on close. A graceful disconnect
 	// means that we signal the receiving end that the connection is terminated
@@ -21379,42 +21379,42 @@ foreign lib {
 	// However, it also means we have to wait for all the data to reach the
 	// other side and for it to acknowledge this by closing the socket, which may
 	// take a while. For this reason it is disabled by default.
-	@(link_name="g_tcp_connection_set_graceful_disconnect")
+	@(link_name = "g_tcp_connection_set_graceful_disconnect")
 	tcp_connection_set_graceful_disconnect :: proc(connection: ^TcpConnection, graceful_disconnect: b32) ---
-	@(link_name="g_tcp_wrapper_connection_get_type")
+	@(link_name = "g_tcp_wrapper_connection_get_type")
 	tcp_wrapper_connection_get_type :: proc() -> c.size_t ---
 	// Wraps @base_io_stream and @socket together as a #GSocketConnection.
 	// return transfer: full, nullable: false
-	@(link_name="g_tcp_wrapper_connection_new")
+	@(link_name = "g_tcp_wrapper_connection_new")
 	tcp_wrapper_connection_new :: proc(base_io_stream: ^IOStream, socket: ^Socket) -> ^SocketConnection ---
 	// Gets @conn's base #GIOStream
-	@(link_name="g_tcp_wrapper_connection_get_base_io_stream")
+	@(link_name = "g_tcp_wrapper_connection_get_base_io_stream")
 	tcp_wrapper_connection_get_base_io_stream :: proc(conn: ^TcpWrapperConnection) -> ^IOStream ---
-	@(link_name="g_test_dbus_get_type")
+	@(link_name = "g_test_dbus_get_type")
 	test_dbus_get_type :: proc() -> c.size_t ---
 	// Create a new #GTestDBus object.
 	// return transfer: full, nullable: false
-	@(link_name="g_test_dbus_new")
+	@(link_name = "g_test_dbus_new")
 	test_dbus_new :: proc(flags: TestDBusFlags) -> ^TestDBus ---
 	// Add a path where dbus-daemon will look up .service files. This can't be
 	// called after g_test_dbus_up().
-	@(link_name="g_test_dbus_add_service_dir")
+	@(link_name = "g_test_dbus_add_service_dir")
 	test_dbus_add_service_dir :: proc(self: ^TestDBus, path: cstring) ---
 	// Stop the session bus started by g_test_dbus_up().
 	//
 	// This will wait for the singleton returned by g_bus_get() or g_bus_get_sync()
 	// to be destroyed. This is done to ensure that the next unit test won't get a
 	// leaked singleton from this test.
-	@(link_name="g_test_dbus_down")
+	@(link_name = "g_test_dbus_down")
 	test_dbus_down :: proc(self: ^TestDBus) ---
 	// Get the address on which dbus-daemon is running. If g_test_dbus_up() has not
 	// been called yet, %NULL is returned. This can be used with
 	// g_dbus_connection_new_for_address().
 	// return transfer: none, nullable: true
-	@(link_name="g_test_dbus_get_bus_address")
+	@(link_name = "g_test_dbus_get_bus_address")
 	test_dbus_get_bus_address :: proc(self: ^TestDBus) -> cstring ---
 	// Get the flags of the #GTestDBus object.
-	@(link_name="g_test_dbus_get_flags")
+	@(link_name = "g_test_dbus_get_flags")
 	test_dbus_get_flags :: proc(self: ^TestDBus) -> TestDBusFlags ---
 	// Stop the session bus started by g_test_dbus_up().
 	//
@@ -21422,7 +21422,7 @@ foreign lib {
 	// singleton returned by g_bus_get() or g_bus_get_sync() is destroyed. Unit
 	// tests wanting to verify behaviour after the session bus has been stopped
 	// can use this function but should still call g_test_dbus_down() when done.
-	@(link_name="g_test_dbus_stop")
+	@(link_name = "g_test_dbus_stop")
 	test_dbus_stop :: proc(self: ^TestDBus) ---
 	// Start a dbus-daemon instance and set DBUS_SESSION_BUS_ADDRESS. After this
 	// call, it is safe for unit tests to start sending messages on the session bus.
@@ -21432,7 +21432,7 @@ foreign lib {
 	//
 	// If this function is called from unit test's main(), then g_test_dbus_down()
 	// must be called after g_test_run().
-	@(link_name="g_test_dbus_up")
+	@(link_name = "g_test_dbus_up")
 	test_dbus_up :: proc(self: ^TestDBus) ---
 	// Unset DISPLAY and DBUS_SESSION_BUS_ADDRESS env variables to ensure the test
 	// won't use user's session bus.
@@ -21440,17 +21440,17 @@ foreign lib {
 	// This is useful for unit tests that want to verify behaviour when no session
 	// bus is running. It is not necessary to call this if unit test already calls
 	// g_test_dbus_up() before acquiring the session bus.
-	@(link_name="g_test_dbus_unset")
+	@(link_name = "g_test_dbus_unset")
 	test_dbus_unset :: proc() ---
-	@(link_name="g_themed_icon_get_type")
+	@(link_name = "g_themed_icon_get_type")
 	themed_icon_get_type :: proc() -> c.size_t ---
 	// Creates a new themed icon for @iconname.
 	// return transfer: full, nullable: false
-	@(link_name="g_themed_icon_new")
+	@(link_name = "g_themed_icon_new")
 	themed_icon_new :: proc(iconname: cstring) -> ^ThemedIcon ---
 	// Creates a new themed icon for @iconnames.
 	// return transfer: full, nullable: false
-	@(link_name="g_themed_icon_new_from_names")
+	@(link_name = "g_themed_icon_new_from_names")
 	themed_icon_new_from_names :: proc(iconnames: [^]cstring, len_: c.int) -> ^ThemedIcon ---
 	// Creates a new themed icon for @iconname, and all the names
 	// that can be created by shortening @iconname at '-' characters.
@@ -21468,33 +21468,33 @@ foreign lib {
 	// icon2 = g_themed_icon_new_with_default_fallbacks ("gnome-dev-cdrom-audio");
 	// ]|
 	// return transfer: full, nullable: false
-	@(link_name="g_themed_icon_new_with_default_fallbacks")
+	@(link_name = "g_themed_icon_new_with_default_fallbacks")
 	themed_icon_new_with_default_fallbacks :: proc(iconname: cstring) -> ^ThemedIcon ---
 	// Append a name to the list of icons from within @icon.
 	//
 	// Note that doing so invalidates the hash computed by prior calls
 	// to g_icon_hash().
-	@(link_name="g_themed_icon_append_name")
+	@(link_name = "g_themed_icon_append_name")
 	themed_icon_append_name :: proc(icon: ^ThemedIcon, iconname: cstring) ---
 	// Gets the names of icons from within @icon.
-	@(link_name="g_themed_icon_get_names")
+	@(link_name = "g_themed_icon_get_names")
 	themed_icon_get_names :: proc(icon: ^ThemedIcon) -> [^]cstring ---
 	// Prepend a name to the list of icons from within @icon.
 	//
 	// Note that doing so invalidates the hash computed by prior calls
 	// to g_icon_hash().
-	@(link_name="g_themed_icon_prepend_name")
+	@(link_name = "g_themed_icon_prepend_name")
 	themed_icon_prepend_name :: proc(icon: ^ThemedIcon, iconname: cstring) ---
-	@(link_name="g_threaded_resolver_get_type")
+	@(link_name = "g_threaded_resolver_get_type")
 	threaded_resolver_get_type :: proc() -> c.size_t ---
-	@(link_name="g_threaded_socket_service_get_type")
+	@(link_name = "g_threaded_socket_service_get_type")
 	threaded_socket_service_get_type :: proc() -> c.size_t ---
 	// Creates a new #GThreadedSocketService with no listeners. Listeners
 	// must be added with one of the #GSocketListener "add" methods.
 	// return transfer: full, nullable: false
-	@(link_name="g_threaded_socket_service_new")
+	@(link_name = "g_threaded_socket_service_new")
 	threaded_socket_service_new :: proc(max_threads: c.int) -> ^SocketService ---
-	@(link_name="g_tls_certificate_get_type")
+	@(link_name = "g_tls_certificate_get_type")
 	tls_certificate_get_type :: proc() -> c.size_t ---
 	// Creates a #GTlsCertificate from the data in @file.
 	//
@@ -21506,7 +21506,7 @@ foreign lib {
 	// If @file cannot be read or parsed, the function will return %NULL and
 	// set @error.
 	// return transfer: full, nullable: false
-	@(link_name="g_tls_certificate_new_from_file")
+	@(link_name = "g_tls_certificate_new_from_file")
 	tls_certificate_new_from_file :: proc(file: cstring, error_: ^^glib.Error) -> ^TlsCertificate ---
 	// Creates a #GTlsCertificate from the data in @file.
 	//
@@ -21517,7 +21517,7 @@ foreign lib {
 	// Currently only `.p12` and `.pfx` files are supported.
 	// See g_tls_certificate_new_from_pkcs12() for more details.
 	// return transfer: full, nullable: false
-	@(link_name="g_tls_certificate_new_from_file_with_password")
+	@(link_name = "g_tls_certificate_new_from_file_with_password")
 	tls_certificate_new_from_file_with_password :: proc(file: cstring, password: cstring, error_: ^^glib.Error) -> ^TlsCertificate ---
 	// Creates a #GTlsCertificate from the PEM-encoded data in @cert_file
 	// and @key_file. The returned certificate will be the first certificate
@@ -21534,7 +21534,7 @@ foreign lib {
 	// %NULL and set @error. Otherwise, this behaves like
 	// g_tls_certificate_new_from_pem().
 	// return transfer: full, nullable: false
-	@(link_name="g_tls_certificate_new_from_files")
+	@(link_name = "g_tls_certificate_new_from_files")
 	tls_certificate_new_from_files :: proc(cert_file: cstring, key_file: cstring, error_: ^^glib.Error) -> ^TlsCertificate ---
 	// Creates a #GTlsCertificate from the PEM-encoded data in @data. If
 	// @data includes both a certificate and a private key, then the
@@ -21551,7 +21551,7 @@ foreign lib {
 	// certificate in the chain cannot be verified, the first certificate in
 	// the file will still be returned.
 	// return transfer: full, nullable: false
-	@(link_name="g_tls_certificate_new_from_pem")
+	@(link_name = "g_tls_certificate_new_from_pem")
 	tls_certificate_new_from_pem :: proc(data: cstring, length: c.ssize_t, error_: ^^glib.Error) -> ^TlsCertificate ---
 	// Creates a #GTlsCertificate from a
 	// [PKCS \#11](https://docs.oasis-open.org/pkcs11/pkcs11-base/v3.0/os/pkcs11-base-v3.0-os.html) URI.
@@ -21578,7 +21578,7 @@ foreign lib {
 	//
 	// Note that the private key is not accessed until usage and may fail or require a PIN later.
 	// return transfer: full, nullable: false
-	@(link_name="g_tls_certificate_new_from_pkcs11_uris")
+	@(link_name = "g_tls_certificate_new_from_pkcs11_uris")
 	tls_certificate_new_from_pkcs11_uris :: proc(pkcs11_uri: cstring, private_key_pkcs11_uri: cstring, error_: ^^glib.Error) -> ^TlsCertificate ---
 	// Creates a #GTlsCertificate from the data in @data. It must contain
 	// a certificate and matching private key.
@@ -21598,42 +21598,42 @@ foreign lib {
 	//
 	// Other parsing failures will error with %G_TLS_ERROR_BAD_CERTIFICATE.
 	// return transfer: full, nullable: false
-	@(link_name="g_tls_certificate_new_from_pkcs12")
+	@(link_name = "g_tls_certificate_new_from_pkcs12")
 	tls_certificate_new_from_pkcs12 :: proc(data: [^]u8, length: c.size_t, password: cstring, error_: ^^glib.Error) -> ^TlsCertificate ---
 	// Gets the value of #GTlsCertificate:dns-names.
 	// return transfer: container, nullable: true
-	@(link_name="g_tls_certificate_get_dns_names")
+	@(link_name = "g_tls_certificate_get_dns_names")
 	tls_certificate_get_dns_names :: proc(cert: ^TlsCertificate) -> [^]glib.Bytes ---
 	// Gets the value of #GTlsCertificate:ip-addresses.
 	// return transfer: container, nullable: true
-	@(link_name="g_tls_certificate_get_ip_addresses")
+	@(link_name = "g_tls_certificate_get_ip_addresses")
 	tls_certificate_get_ip_addresses :: proc(cert: ^TlsCertificate) -> [^]InetAddress ---
 	// Gets the #GTlsCertificate representing @cert's issuer, if known
 	// return transfer: none, nullable: true
-	@(link_name="g_tls_certificate_get_issuer")
+	@(link_name = "g_tls_certificate_get_issuer")
 	tls_certificate_get_issuer :: proc(cert: ^TlsCertificate) -> ^TlsCertificate ---
 	// Returns the issuer name from the certificate.
 	// return transfer: full, nullable: true
-	@(link_name="g_tls_certificate_get_issuer_name")
+	@(link_name = "g_tls_certificate_get_issuer_name")
 	tls_certificate_get_issuer_name :: proc(cert: ^TlsCertificate) -> cstring ---
 	// Returns the time at which the certificate became or will become invalid.
 	// return transfer: full, nullable: true
-	@(link_name="g_tls_certificate_get_not_valid_after")
+	@(link_name = "g_tls_certificate_get_not_valid_after")
 	tls_certificate_get_not_valid_after :: proc(cert: ^TlsCertificate) -> ^glib.DateTime ---
 	// Returns the time at which the certificate became or will become valid.
 	// return transfer: full, nullable: true
-	@(link_name="g_tls_certificate_get_not_valid_before")
+	@(link_name = "g_tls_certificate_get_not_valid_before")
 	tls_certificate_get_not_valid_before :: proc(cert: ^TlsCertificate) -> ^glib.DateTime ---
 	// Returns the subject name from the certificate.
 	// return transfer: full, nullable: true
-	@(link_name="g_tls_certificate_get_subject_name")
+	@(link_name = "g_tls_certificate_get_subject_name")
 	tls_certificate_get_subject_name :: proc(cert: ^TlsCertificate) -> cstring ---
 	// Check if two #GTlsCertificate objects represent the same certificate.
 	// The raw DER byte data of the two certificates are checked for equality.
 	// This has the effect that two certificates may compare equal even if
 	// their #GTlsCertificate:issuer, #GTlsCertificate:private-key, or
 	// #GTlsCertificate:private-key-pem properties differ.
-	@(link_name="g_tls_certificate_is_same")
+	@(link_name = "g_tls_certificate_is_same")
 	tls_certificate_is_same :: proc(cert_one: ^TlsCertificate, cert_two: ^TlsCertificate) -> b32 ---
 	// This verifies @cert and returns a set of #GTlsCertificateFlags
 	// indicating any problems found with it. This can be used to verify a
@@ -21668,7 +21668,7 @@ foreign lib {
 	// revocation checks may not be performed. The best way to verify TLS
 	// certificates used by a TLS connection is to let #GTlsConnection
 	// handle the verification.
-	@(link_name="g_tls_certificate_verify")
+	@(link_name = "g_tls_certificate_verify")
 	tls_certificate_verify :: proc(cert: ^TlsCertificate, identity: ^SocketConnectable, trusted_ca: ^TlsCertificate) -> TlsCertificateFlags ---
 	// Creates one or more #GTlsCertificates from the PEM-encoded
 	// data in @file. If @file cannot be read or parsed, the function will
@@ -21676,18 +21676,18 @@ foreign lib {
 	// PEM-encoded certificates, this will return an empty list and not
 	// set @error.
 	// return transfer: full, nullable: false
-	@(link_name="g_tls_certificate_list_new_from_file")
+	@(link_name = "g_tls_certificate_list_new_from_file")
 	tls_certificate_list_new_from_file :: proc(file: cstring, error_: ^^glib.Error) -> ^glib.List ---
-	@(link_name="g_tls_connection_get_type")
+	@(link_name = "g_tls_connection_get_type")
 	tls_connection_get_type :: proc() -> c.size_t ---
 	// Used by #GTlsConnection implementations to emit the
 	// #GTlsConnection::accept-certificate signal.
-	@(link_name="g_tls_connection_emit_accept_certificate")
+	@(link_name = "g_tls_connection_emit_accept_certificate")
 	tls_connection_emit_accept_certificate :: proc(conn: ^TlsConnection, peer_cert: ^TlsCertificate, errors: TlsCertificateFlags) -> b32 ---
 	// Gets @conn's certificate, as set by
 	// g_tls_connection_set_certificate().
 	// return transfer: none, nullable: true
-	@(link_name="g_tls_connection_get_certificate")
+	@(link_name = "g_tls_connection_get_certificate")
 	tls_connection_get_certificate :: proc(conn: ^TlsConnection) -> ^TlsCertificate ---
 	// Query the TLS backend for TLS channel binding data of @type for @conn.
 	//
@@ -21702,7 +21702,7 @@ foreign lib {
 	// will be available though.  That could happen if TLS connection does not
 	// support @type or the binding data is not available yet due to additional
 	// negotiation or input required.
-	@(link_name="g_tls_connection_get_channel_binding_data")
+	@(link_name = "g_tls_connection_get_channel_binding_data")
 	tls_connection_get_channel_binding_data :: proc(conn: ^TlsConnection, type_: TlsChannelBindingType, data: [^]u8, error_: ^^glib.Error) -> b32 ---
 	// Returns the name of the current TLS ciphersuite, or %NULL if the
 	// connection has not handshaked or has been closed. Beware that the TLS
@@ -21713,18 +21713,18 @@ foreign lib {
 	// displayed to the user for informative purposes only, and parsing it
 	// is not recommended.
 	// return transfer: full, nullable: true
-	@(link_name="g_tls_connection_get_ciphersuite_name")
+	@(link_name = "g_tls_connection_get_ciphersuite_name")
 	tls_connection_get_ciphersuite_name :: proc(conn: ^TlsConnection) -> cstring ---
 	// Gets the certificate database that @conn uses to verify
 	// peer certificates. See g_tls_connection_set_database().
 	// return transfer: none, nullable: true
-	@(link_name="g_tls_connection_get_database")
+	@(link_name = "g_tls_connection_get_database")
 	tls_connection_get_database :: proc(conn: ^TlsConnection) -> ^TlsDatabase ---
 	// Get the object that will be used to interact with the user. It will be used
 	// for things like prompting the user for passwords. If %NULL is returned, then
 	// no user interaction will occur for this connection.
 	// return transfer: none, nullable: true
-	@(link_name="g_tls_connection_get_interaction")
+	@(link_name = "g_tls_connection_get_interaction")
 	tls_connection_get_interaction :: proc(conn: ^TlsConnection) -> ^TlsInteraction ---
 	// Gets the name of the application-layer protocol negotiated during
 	// the handshake.
@@ -21734,39 +21734,39 @@ foreign lib {
 	// does not support ALPN, then this will be %NULL. See
 	// g_tls_connection_set_advertised_protocols().
 	// return transfer: none, nullable: true
-	@(link_name="g_tls_connection_get_negotiated_protocol")
+	@(link_name = "g_tls_connection_get_negotiated_protocol")
 	tls_connection_get_negotiated_protocol :: proc(conn: ^TlsConnection) -> cstring ---
 	// Gets @conn's peer's certificate after the handshake has completed
 	// or failed. (It is not set during the emission of
 	// #GTlsConnection::accept-certificate.)
 	// return transfer: none, nullable: true
-	@(link_name="g_tls_connection_get_peer_certificate")
+	@(link_name = "g_tls_connection_get_peer_certificate")
 	tls_connection_get_peer_certificate :: proc(conn: ^TlsConnection) -> ^TlsCertificate ---
 	// Gets the errors associated with validating @conn's peer's
 	// certificate, after the handshake has completed or failed. (It is
 	// not set during the emission of #GTlsConnection::accept-certificate.)
 	//
 	// See #GTlsConnection:peer-certificate-errors for more information.
-	@(link_name="g_tls_connection_get_peer_certificate_errors")
+	@(link_name = "g_tls_connection_get_peer_certificate_errors")
 	tls_connection_get_peer_certificate_errors :: proc(conn: ^TlsConnection) -> TlsCertificateFlags ---
 	// Returns the current TLS protocol version, which may be
 	// %G_TLS_PROTOCOL_VERSION_UNKNOWN if the connection has not handshaked, or
 	// has been closed, or if the TLS backend has implemented a protocol version
 	// that is not a recognized #GTlsProtocolVersion.
-	@(link_name="g_tls_connection_get_protocol_version")
+	@(link_name = "g_tls_connection_get_protocol_version")
 	tls_connection_get_protocol_version :: proc(conn: ^TlsConnection) -> TlsProtocolVersion ---
 	// Gets @conn rehandshaking mode. See
 	// g_tls_connection_set_rehandshake_mode() for details.
-	@(link_name="g_tls_connection_get_rehandshake_mode")
+	@(link_name = "g_tls_connection_get_rehandshake_mode")
 	tls_connection_get_rehandshake_mode :: proc(conn: ^TlsConnection) -> TlsRehandshakeMode ---
 	// Tests whether or not @conn expects a proper TLS close notification
 	// when the connection is closed. See
 	// g_tls_connection_set_require_close_notify() for details.
-	@(link_name="g_tls_connection_get_require_close_notify")
+	@(link_name = "g_tls_connection_get_require_close_notify")
 	tls_connection_get_require_close_notify :: proc(conn: ^TlsConnection) -> b32 ---
 	// Gets whether @conn uses the system certificate database to verify
 	// peer certificates. See g_tls_connection_set_use_system_certdb().
-	@(link_name="g_tls_connection_get_use_system_certdb")
+	@(link_name = "g_tls_connection_get_use_system_certdb")
 	tls_connection_get_use_system_certdb :: proc(conn: ^TlsConnection) -> b32 ---
 	// Attempts a TLS handshake on @conn.
 	//
@@ -21799,15 +21799,15 @@ foreign lib {
 	//
 	// #GTlsConnection::accept_certificate may be emitted during the
 	// handshake.
-	@(link_name="g_tls_connection_handshake")
+	@(link_name = "g_tls_connection_handshake")
 	tls_connection_handshake :: proc(conn: ^TlsConnection, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Asynchronously performs a TLS handshake on @conn. See
 	// g_tls_connection_handshake() for more information.
-	@(link_name="g_tls_connection_handshake_async")
+	@(link_name = "g_tls_connection_handshake_async")
 	tls_connection_handshake_async :: proc(conn: ^TlsConnection, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finish an asynchronous TLS handshake operation. See
 	// g_tls_connection_handshake() for more information.
-	@(link_name="g_tls_connection_handshake_finish")
+	@(link_name = "g_tls_connection_handshake_finish")
 	tls_connection_handshake_finish :: proc(conn: ^TlsConnection, result: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
 	// Sets the list of application-layer protocols to advertise that the
 	// caller is willing to speak on this connection. The
@@ -21819,7 +21819,7 @@ foreign lib {
 	//
 	// See [IANA TLS ALPN Protocol IDs](https://www.iana.org/assignments/tls-extensiontype-values/tls-extensiontype-values.xhtml#alpn-protocol-ids)
 	// for a list of registered protocol IDs.
-	@(link_name="g_tls_connection_set_advertised_protocols")
+	@(link_name = "g_tls_connection_set_advertised_protocols")
 	tls_connection_set_advertised_protocols :: proc(conn: ^TlsConnection, protocols: [^]cstring) ---
 	// This sets the certificate that @conn will present to its peer
 	// during the TLS handshake. For a #GTlsServerConnection, it is
@@ -21839,7 +21839,7 @@ foreign lib {
 	// certificate, you can tell that the server requested one by the fact
 	// that g_tls_client_connection_get_accepted_cas() will return
 	// non-%NULL.)
-	@(link_name="g_tls_connection_set_certificate")
+	@(link_name = "g_tls_connection_set_certificate")
 	tls_connection_set_certificate :: proc(conn: ^TlsConnection, certificate: ^TlsCertificate) ---
 	// Sets the certificate database that is used to verify peer certificates.
 	// This is set to the default database by default. See
@@ -21852,7 +21852,7 @@ foreign lib {
 	//
 	// There are nonintuitive security implications when using a non-default
 	// database. See #GTlsConnection:database for details.
-	@(link_name="g_tls_connection_set_database")
+	@(link_name = "g_tls_connection_set_database")
 	tls_connection_set_database :: proc(conn: ^TlsConnection, database: ^TlsDatabase) ---
 	// Set the object that will be used to interact with the user. It will be used
 	// for things like prompting the user for passwords.
@@ -21860,13 +21860,13 @@ foreign lib {
 	// The @interaction argument will normally be a derived subclass of
 	// #GTlsInteraction. %NULL can also be provided if no user interaction
 	// should occur for this connection.
-	@(link_name="g_tls_connection_set_interaction")
+	@(link_name = "g_tls_connection_set_interaction")
 	tls_connection_set_interaction :: proc(conn: ^TlsConnection, interaction: ^TlsInteraction) ---
 	// Since GLib 2.64, changing the rehandshake mode is no longer supported
 	// and will have no effect. With TLS 1.3, rehandshaking has been removed from
 	// the TLS protocol, replaced by separate post-handshake authentication and
 	// rekey operations.
-	@(link_name="g_tls_connection_set_rehandshake_mode")
+	@(link_name = "g_tls_connection_set_rehandshake_mode")
 	tls_connection_set_rehandshake_mode :: proc(conn: ^TlsConnection, mode: TlsRehandshakeMode) ---
 	// Sets whether or not @conn expects a proper TLS close notification
 	// before the connection is closed. If this is %TRUE (the default),
@@ -21895,7 +21895,7 @@ foreign lib {
 	// close, you can close @conn's #GTlsConnection:base-io-stream rather
 	// than closing @conn itself, but note that this may only be done when no other
 	// operations are pending on @conn or the base I/O stream.
-	@(link_name="g_tls_connection_set_require_close_notify")
+	@(link_name = "g_tls_connection_set_require_close_notify")
 	tls_connection_set_require_close_notify :: proc(conn: ^TlsConnection, require_close_notify: b32) ---
 	// Sets whether @conn uses the system certificate database to verify
 	// peer certificates. This is %TRUE by default. If set to %FALSE, then
@@ -21904,9 +21904,9 @@ foreign lib {
 	// #GTlsConnection::accept-certificate will always be emitted on
 	// client-side connections, unless that bit is not set in
 	// #GTlsClientConnection:validation-flags).
-	@(link_name="g_tls_connection_set_use_system_certdb")
+	@(link_name = "g_tls_connection_set_use_system_certdb")
 	tls_connection_set_use_system_certdb :: proc(conn: ^TlsConnection, use_system_certdb: b32) ---
-	@(link_name="g_tls_database_get_type")
+	@(link_name = "g_tls_database_get_type")
 	tls_database_get_type :: proc() -> c.size_t ---
 	// Create a handle string for the certificate. The database will only be able
 	// to create a handle for certificates that originate from the database. In
@@ -21917,7 +21917,7 @@ foreign lib {
 	// and between applications. If a certificate is modified in the database,
 	// then it is not guaranteed that this handle will continue to point to it.
 	// return transfer: full, nullable: true
-	@(link_name="g_tls_database_create_certificate_handle")
+	@(link_name = "g_tls_database_create_certificate_handle")
 	tls_database_create_certificate_handle :: proc(self: ^TlsDatabase, certificate: ^TlsCertificate) -> cstring ---
 	// Look up a certificate by its handle.
 	//
@@ -21932,11 +21932,11 @@ foreign lib {
 	// This function can block, use g_tls_database_lookup_certificate_for_handle_async() to perform
 	// the lookup operation asynchronously.
 	// return transfer: full, nullable: true
-	@(link_name="g_tls_database_lookup_certificate_for_handle")
+	@(link_name = "g_tls_database_lookup_certificate_for_handle")
 	tls_database_lookup_certificate_for_handle :: proc(self: ^TlsDatabase, handle: cstring, interaction: ^TlsInteraction, flags: TlsDatabaseLookupFlags, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^TlsCertificate ---
 	// Asynchronously look up a certificate by its handle in the database. See
 	// g_tls_database_lookup_certificate_for_handle() for more information.
-	@(link_name="g_tls_database_lookup_certificate_for_handle_async")
+	@(link_name = "g_tls_database_lookup_certificate_for_handle_async")
 	tls_database_lookup_certificate_for_handle_async :: proc(self: ^TlsDatabase, handle: cstring, interaction: ^TlsInteraction, flags: TlsDatabaseLookupFlags, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finish an asynchronous lookup of a certificate by its handle. See
 	// g_tls_database_lookup_certificate_for_handle() for more information.
@@ -21944,7 +21944,7 @@ foreign lib {
 	// If the handle is no longer valid, or does not point to a certificate in
 	// this database, then %NULL will be returned.
 	// return transfer: full, nullable: false
-	@(link_name="g_tls_database_lookup_certificate_for_handle_finish")
+	@(link_name = "g_tls_database_lookup_certificate_for_handle_finish")
 	tls_database_lookup_certificate_for_handle_finish :: proc(self: ^TlsDatabase, result: ^AsyncResult, error_: ^^glib.Error) -> ^TlsCertificate ---
 	// Look up the issuer of @certificate in the database. The
 	// #GTlsCertificate:issuer property of @certificate is not modified, and
@@ -21967,23 +21967,23 @@ foreign lib {
 	// security-related decisions. Only GLib itself should make security
 	// decisions about TLS certificates.
 	// return transfer: full, nullable: false
-	@(link_name="g_tls_database_lookup_certificate_issuer")
+	@(link_name = "g_tls_database_lookup_certificate_issuer")
 	tls_database_lookup_certificate_issuer :: proc(self: ^TlsDatabase, certificate: ^TlsCertificate, interaction: ^TlsInteraction, flags: TlsDatabaseLookupFlags, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^TlsCertificate ---
 	// Asynchronously look up the issuer of @certificate in the database. See
 	// g_tls_database_lookup_certificate_issuer() for more information.
-	@(link_name="g_tls_database_lookup_certificate_issuer_async")
+	@(link_name = "g_tls_database_lookup_certificate_issuer_async")
 	tls_database_lookup_certificate_issuer_async :: proc(self: ^TlsDatabase, certificate: ^TlsCertificate, interaction: ^TlsInteraction, flags: TlsDatabaseLookupFlags, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finish an asynchronous lookup issuer operation. See
 	// g_tls_database_lookup_certificate_issuer() for more information.
 	// return transfer: full, nullable: false
-	@(link_name="g_tls_database_lookup_certificate_issuer_finish")
+	@(link_name = "g_tls_database_lookup_certificate_issuer_finish")
 	tls_database_lookup_certificate_issuer_finish :: proc(self: ^TlsDatabase, result: ^AsyncResult, error_: ^^glib.Error) -> ^TlsCertificate ---
 	// Look up certificates issued by this issuer in the database.
 	//
 	// This function can block, use g_tls_database_lookup_certificates_issued_by_async() to perform
 	// the lookup operation asynchronously.
 	// return transfer: full, nullable: false
-	@(link_name="g_tls_database_lookup_certificates_issued_by")
+	@(link_name = "g_tls_database_lookup_certificates_issued_by")
 	tls_database_lookup_certificates_issued_by :: proc(self: ^TlsDatabase, issuer_raw_dn: [^]u8, interaction: ^TlsInteraction, flags: TlsDatabaseLookupFlags, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^glib.List ---
 	// Asynchronously look up certificates issued by this issuer in the database. See
 	// g_tls_database_lookup_certificates_issued_by() for more information.
@@ -21991,12 +21991,12 @@ foreign lib {
 	// The database may choose to hold a reference to the issuer byte array for the duration
 	// of this asynchronous operation. The byte array should not be modified during
 	// this time.
-	@(link_name="g_tls_database_lookup_certificates_issued_by_async")
+	@(link_name = "g_tls_database_lookup_certificates_issued_by_async")
 	tls_database_lookup_certificates_issued_by_async :: proc(self: ^TlsDatabase, issuer_raw_dn: [^]u8, interaction: ^TlsInteraction, flags: TlsDatabaseLookupFlags, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finish an asynchronous lookup of certificates. See
 	// g_tls_database_lookup_certificates_issued_by() for more information.
 	// return transfer: full, nullable: false
-	@(link_name="g_tls_database_lookup_certificates_issued_by_finish")
+	@(link_name = "g_tls_database_lookup_certificates_issued_by_finish")
 	tls_database_lookup_certificates_issued_by_finish :: proc(self: ^TlsDatabase, result: ^AsyncResult, error_: ^^glib.Error) -> ^glib.List ---
 	// Determines the validity of a certificate chain, outside the context
 	// of a TLS session.
@@ -22058,12 +22058,12 @@ foreign lib {
 	//
 	// This function can block. Use g_tls_database_verify_chain_async() to
 	// perform the verification operation asynchronously.
-	@(link_name="g_tls_database_verify_chain")
+	@(link_name = "g_tls_database_verify_chain")
 	tls_database_verify_chain :: proc(self: ^TlsDatabase, chain: ^TlsCertificate, purpose: cstring, identity: ^SocketConnectable, interaction: ^TlsInteraction, flags: TlsDatabaseVerifyFlags, cancellable: ^Cancellable, error_: ^^glib.Error) -> TlsCertificateFlags ---
 	// Asynchronously determines the validity of a certificate chain after
 	// looking up and adding any missing certificates to the chain. See
 	// g_tls_database_verify_chain() for more information.
-	@(link_name="g_tls_database_verify_chain_async")
+	@(link_name = "g_tls_database_verify_chain_async")
 	tls_database_verify_chain_async :: proc(self: ^TlsDatabase, chain: ^TlsCertificate, purpose: cstring, identity: ^SocketConnectable, interaction: ^TlsInteraction, flags: TlsDatabaseVerifyFlags, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finish an asynchronous verify chain operation. See
 	// g_tls_database_verify_chain() for more information.
@@ -22076,9 +22076,9 @@ foreign lib {
 	// %G_TLS_CERTIFICATE_GENERIC_ERROR and @error will be set
 	// accordingly. @error is not set when @chain is successfully analyzed
 	// but found to be invalid.
-	@(link_name="g_tls_database_verify_chain_finish")
+	@(link_name = "g_tls_database_verify_chain_finish")
 	tls_database_verify_chain_finish :: proc(self: ^TlsDatabase, result: ^AsyncResult, error_: ^^glib.Error) -> TlsCertificateFlags ---
-	@(link_name="g_tls_interaction_get_type")
+	@(link_name = "g_tls_interaction_get_type")
 	tls_interaction_get_type :: proc() -> c.size_t ---
 	// Run synchronous interaction to ask the user for a password. In general,
 	// g_tls_interaction_invoke_ask_password() should be used instead of this
@@ -22093,7 +22093,7 @@ foreign lib {
 	// user then %G_TLS_INTERACTION_FAILED will be returned with an error that
 	// contains a %G_IO_ERROR_CANCELLED error code. Certain implementations may
 	// not support immediate cancellation.
-	@(link_name="g_tls_interaction_ask_password")
+	@(link_name = "g_tls_interaction_ask_password")
 	tls_interaction_ask_password :: proc(interaction: ^TlsInteraction, password: ^TlsPassword, cancellable: ^Cancellable, error_: ^^glib.Error) -> TlsInteractionResult ---
 	// Run asynchronous interaction to ask the user for a password. In general,
 	// g_tls_interaction_invoke_ask_password() should be used instead of this
@@ -22110,7 +22110,7 @@ foreign lib {
 	// not support immediate cancellation.
 	//
 	// Certain implementations may not support immediate cancellation.
-	@(link_name="g_tls_interaction_ask_password_async")
+	@(link_name = "g_tls_interaction_ask_password_async")
 	tls_interaction_ask_password_async :: proc(interaction: ^TlsInteraction, password: ^TlsPassword, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Complete an ask password user interaction request. This should be once
 	// the g_tls_interaction_ask_password_async() completion callback is called.
@@ -22121,7 +22121,7 @@ foreign lib {
 	// If the interaction is cancelled by the cancellation object, or by the
 	// user then %G_TLS_INTERACTION_FAILED will be returned with an error that
 	// contains a %G_IO_ERROR_CANCELLED error code.
-	@(link_name="g_tls_interaction_ask_password_finish")
+	@(link_name = "g_tls_interaction_ask_password_finish")
 	tls_interaction_ask_password_finish :: proc(interaction: ^TlsInteraction, result: ^AsyncResult, error_: ^^glib.Error) -> TlsInteractionResult ---
 	// Invoke the interaction to ask the user for a password. It invokes this
 	// interaction in the main loop, specifically the #GMainContext returned by
@@ -22142,7 +22142,7 @@ foreign lib {
 	// user then %G_TLS_INTERACTION_FAILED will be returned with an error that
 	// contains a %G_IO_ERROR_CANCELLED error code. Certain implementations may
 	// not support immediate cancellation.
-	@(link_name="g_tls_interaction_invoke_ask_password")
+	@(link_name = "g_tls_interaction_invoke_ask_password")
 	tls_interaction_invoke_ask_password :: proc(interaction: ^TlsInteraction, password: ^TlsPassword, cancellable: ^Cancellable, error_: ^^glib.Error) -> TlsInteractionResult ---
 	// Invoke the interaction to ask the user to choose a certificate to
 	// use with the connection. It invokes this interaction in the main
@@ -22164,7 +22164,7 @@ foreign lib {
 	// user then %G_TLS_INTERACTION_FAILED will be returned with an error that
 	// contains a %G_IO_ERROR_CANCELLED error code. Certain implementations may
 	// not support immediate cancellation.
-	@(link_name="g_tls_interaction_invoke_request_certificate")
+	@(link_name = "g_tls_interaction_invoke_request_certificate")
 	tls_interaction_invoke_request_certificate :: proc(interaction: ^TlsInteraction, connection: ^TlsConnection, flags: TlsCertificateRequestFlags, cancellable: ^Cancellable, error_: ^^glib.Error) -> TlsInteractionResult ---
 	// Run synchronous interaction to ask the user to choose a certificate to use
 	// with the connection. In general, g_tls_interaction_invoke_request_certificate()
@@ -22182,7 +22182,7 @@ foreign lib {
 	// user then %G_TLS_INTERACTION_FAILED will be returned with an error that
 	// contains a %G_IO_ERROR_CANCELLED error code. Certain implementations may
 	// not support immediate cancellation.
-	@(link_name="g_tls_interaction_request_certificate")
+	@(link_name = "g_tls_interaction_request_certificate")
 	tls_interaction_request_certificate :: proc(interaction: ^TlsInteraction, connection: ^TlsConnection, flags: TlsCertificateRequestFlags, cancellable: ^Cancellable, error_: ^^glib.Error) -> TlsInteractionResult ---
 	// Run asynchronous interaction to ask the user for a certificate to use with
 	// the connection. In general, g_tls_interaction_invoke_request_certificate() should
@@ -22192,7 +22192,7 @@ foreign lib {
 	// also choose to provide a certificate from elsewhere. @callback will be called
 	// when the operation completes. Alternatively the user may abort this certificate
 	// request, which will usually abort the TLS connection.
-	@(link_name="g_tls_interaction_request_certificate_async")
+	@(link_name = "g_tls_interaction_request_certificate_async")
 	tls_interaction_request_certificate_async :: proc(interaction: ^TlsInteraction, connection: ^TlsConnection, flags: TlsCertificateRequestFlags, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Complete a request certificate user interaction request. This should be once
 	// the g_tls_interaction_request_certificate_async() completion callback is called.
@@ -22204,37 +22204,37 @@ foreign lib {
 	// If the interaction is cancelled by the cancellation object, or by the
 	// user then %G_TLS_INTERACTION_FAILED will be returned with an error that
 	// contains a %G_IO_ERROR_CANCELLED error code.
-	@(link_name="g_tls_interaction_request_certificate_finish")
+	@(link_name = "g_tls_interaction_request_certificate_finish")
 	tls_interaction_request_certificate_finish :: proc(interaction: ^TlsInteraction, result: ^AsyncResult, error_: ^^glib.Error) -> TlsInteractionResult ---
-	@(link_name="g_tls_password_get_type")
+	@(link_name = "g_tls_password_get_type")
 	tls_password_get_type :: proc() -> c.size_t ---
 	// Create a new #GTlsPassword object.
 	// return transfer: full, nullable: false
-	@(link_name="g_tls_password_new")
+	@(link_name = "g_tls_password_new")
 	tls_password_new :: proc(flags: TlsPasswordFlags, description: cstring) -> ^TlsPassword ---
 	// Get a description string about what the password will be used for.
-	@(link_name="g_tls_password_get_description")
+	@(link_name = "g_tls_password_get_description")
 	tls_password_get_description :: proc(password: ^TlsPassword) -> cstring ---
 	// Get flags about the password.
-	@(link_name="g_tls_password_get_flags")
+	@(link_name = "g_tls_password_get_flags")
 	tls_password_get_flags :: proc(password: ^TlsPassword) -> TlsPasswordFlags ---
 	// Get the password value. If @length is not %NULL then it will be
 	// filled in with the length of the password value. (Note that the
 	// password value is not nul-terminated, so you can only pass %NULL
 	// for @length in contexts where you know the password will have a
 	// certain fixed length.)
-	@(link_name="g_tls_password_get_value")
+	@(link_name = "g_tls_password_get_value")
 	tls_password_get_value :: proc(password: ^TlsPassword, length: ^c.size_t) -> [^]u8 ---
 	// Get a user readable translated warning. Usually this warning is a
 	// representation of the password flags returned from
 	// g_tls_password_get_flags().
-	@(link_name="g_tls_password_get_warning")
+	@(link_name = "g_tls_password_get_warning")
 	tls_password_get_warning :: proc(password: ^TlsPassword) -> cstring ---
 	// Set a description string about what the password will be used for.
-	@(link_name="g_tls_password_set_description")
+	@(link_name = "g_tls_password_set_description")
 	tls_password_set_description :: proc(password: ^TlsPassword, description: cstring) ---
 	// Set flags about the password.
-	@(link_name="g_tls_password_set_flags")
+	@(link_name = "g_tls_password_set_flags")
 	tls_password_set_flags :: proc(password: ^TlsPassword, flags: TlsPasswordFlags) ---
 	// Set the value for this password. The @value will be copied by the password
 	// object.
@@ -22243,7 +22243,7 @@ foreign lib {
 	// @length if using a nul-terminated password, and @length will be
 	// calculated automatically. (Note that the terminating nul is not
 	// considered part of the password in this case.)
-	@(link_name="g_tls_password_set_value")
+	@(link_name = "g_tls_password_set_value")
 	tls_password_set_value :: proc(password: ^TlsPassword, value: [^]u8, length: c.ssize_t) ---
 	// Provide the value for this password.
 	//
@@ -22254,14 +22254,14 @@ foreign lib {
 	// @length if using a nul-terminated password, and @length will be
 	// calculated automatically. (Note that the terminating nul is not
 	// considered part of the password in this case.)
-	@(link_name="g_tls_password_set_value_full")
+	@(link_name = "g_tls_password_set_value_full")
 	tls_password_set_value_full :: proc(password: ^TlsPassword, value: [^]u8, length: c.ssize_t, destroy: glib.DestroyNotify) ---
 	// Set a user readable translated warning. Usually this warning is a
 	// representation of the password flags returned from
 	// g_tls_password_get_flags().
-	@(link_name="g_tls_password_set_warning")
+	@(link_name = "g_tls_password_set_warning")
 	tls_password_set_warning :: proc(password: ^TlsPassword, warning: cstring) ---
-	@(link_name="g_unix_connection_get_type")
+	@(link_name = "g_unix_connection_get_type")
 	unix_connection_get_type :: proc() -> c.size_t ---
 	// Receives credentials from the sending end of the connection.  The
 	// sending end has to call g_unix_connection_send_credentials() (or
@@ -22282,7 +22282,7 @@ foreign lib {
 	// Other ways to exchange credentials with a foreign peer includes the
 	// #GUnixCredentialsMessage type and g_socket_get_credentials() function.
 	// return transfer: full, nullable: false
-	@(link_name="g_unix_connection_receive_credentials")
+	@(link_name = "g_unix_connection_receive_credentials")
 	unix_connection_receive_credentials :: proc(connection: ^UnixConnection, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^Credentials ---
 	// Asynchronously receive credentials.
 	//
@@ -22291,12 +22291,12 @@ foreign lib {
 	//
 	// When the operation is finished, @callback will be called. You can then call
 	// g_unix_connection_receive_credentials_finish() to get the result of the operation.
-	@(link_name="g_unix_connection_receive_credentials_async")
+	@(link_name = "g_unix_connection_receive_credentials_async")
 	unix_connection_receive_credentials_async :: proc(connection: ^UnixConnection, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes an asynchronous receive credentials operation started with
 	// g_unix_connection_receive_credentials_async().
 	// return transfer: full, nullable: false
-	@(link_name="g_unix_connection_receive_credentials_finish")
+	@(link_name = "g_unix_connection_receive_credentials_finish")
 	unix_connection_receive_credentials_finish :: proc(connection: ^UnixConnection, result: ^AsyncResult, error_: ^^glib.Error) -> ^Credentials ---
 	// Receives a file descriptor from the sending end of the connection.
 	// The sending end has to call g_unix_connection_send_fd() for this
@@ -22305,7 +22305,7 @@ foreign lib {
 	// As well as reading the fd this also reads a single byte from the
 	// stream, as this is required for fd passing to work on some
 	// implementations.
-	@(link_name="g_unix_connection_receive_fd")
+	@(link_name = "g_unix_connection_receive_fd")
 	unix_connection_receive_fd :: proc(connection: ^UnixConnection, cancellable: ^Cancellable, error_: ^^glib.Error) -> c.int ---
 	// Passes the credentials of the current user the receiving side
 	// of the connection. The receiving end has to call
@@ -22326,7 +22326,7 @@ foreign lib {
 	//
 	// Other ways to exchange credentials with a foreign peer includes the
 	// #GUnixCredentialsMessage type and g_socket_get_credentials() function.
-	@(link_name="g_unix_connection_send_credentials")
+	@(link_name = "g_unix_connection_send_credentials")
 	unix_connection_send_credentials :: proc(connection: ^UnixConnection, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Asynchronously send credentials.
 	//
@@ -22335,11 +22335,11 @@ foreign lib {
 	//
 	// When the operation is finished, @callback will be called. You can then call
 	// g_unix_connection_send_credentials_finish() to get the result of the operation.
-	@(link_name="g_unix_connection_send_credentials_async")
+	@(link_name = "g_unix_connection_send_credentials_async")
 	unix_connection_send_credentials_async :: proc(connection: ^UnixConnection, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes an asynchronous send credentials operation started with
 	// g_unix_connection_send_credentials_async().
-	@(link_name="g_unix_connection_send_credentials_finish")
+	@(link_name = "g_unix_connection_send_credentials_finish")
 	unix_connection_send_credentials_finish :: proc(connection: ^UnixConnection, result: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
 	// Passes a file descriptor to the receiving side of the
 	// connection. The receiving end has to call g_unix_connection_receive_fd()
@@ -22348,29 +22348,29 @@ foreign lib {
 	// As well as sending the fd this also writes a single byte to the
 	// stream, as this is required for fd passing to work on some
 	// implementations.
-	@(link_name="g_unix_connection_send_fd")
+	@(link_name = "g_unix_connection_send_fd")
 	unix_connection_send_fd :: proc(connection: ^UnixConnection, fd: c.int, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
-	@(link_name="g_unix_credentials_message_get_type")
+	@(link_name = "g_unix_credentials_message_get_type")
 	unix_credentials_message_get_type :: proc() -> c.size_t ---
 	// Creates a new #GUnixCredentialsMessage with credentials matching the current processes.
 	// return transfer: full, nullable: false
-	@(link_name="g_unix_credentials_message_new")
+	@(link_name = "g_unix_credentials_message_new")
 	unix_credentials_message_new :: proc() -> ^SocketControlMessage ---
 	// Creates a new #GUnixCredentialsMessage holding @credentials.
 	// return transfer: full, nullable: false
-	@(link_name="g_unix_credentials_message_new_with_credentials")
+	@(link_name = "g_unix_credentials_message_new_with_credentials")
 	unix_credentials_message_new_with_credentials :: proc(credentials: ^Credentials) -> ^SocketControlMessage ---
 	// Gets the credentials stored in @message.
-	@(link_name="g_unix_credentials_message_get_credentials")
+	@(link_name = "g_unix_credentials_message_get_credentials")
 	unix_credentials_message_get_credentials :: proc(message: ^UnixCredentialsMessage) -> ^Credentials ---
 	// Checks if passing #GCredentials on a #GSocket is supported on this platform.
-	@(link_name="g_unix_credentials_message_is_supported")
+	@(link_name = "g_unix_credentials_message_is_supported")
 	unix_credentials_message_is_supported :: proc() -> b32 ---
-	@(link_name="g_unix_fd_list_get_type")
+	@(link_name = "g_unix_fd_list_get_type")
 	unix_fd_list_get_type :: proc() -> c.size_t ---
 	// Creates a new #GUnixFDList containing no file descriptors.
 	// return transfer: full, nullable: false
-	@(link_name="g_unix_fd_list_new")
+	@(link_name = "g_unix_fd_list_new")
 	unix_fd_list_new :: proc() -> ^UnixFDList ---
 	// Creates a new #GUnixFDList containing the file descriptors given in
 	// @fds.  The file descriptors become the property of the new list and
@@ -22381,7 +22381,7 @@ foreign lib {
 	//
 	// If @n_fds is -1 then @fds must be terminated with -1.
 	// return transfer: full, nullable: false
-	@(link_name="g_unix_fd_list_new_from_array")
+	@(link_name = "g_unix_fd_list_new_from_array")
 	unix_fd_list_new_from_array :: proc(fds: [^]c.int, n_fds: c.int) -> ^UnixFDList ---
 	// Adds a file descriptor to @list.
 	//
@@ -22395,7 +22395,7 @@ foreign lib {
 	// The index of the file descriptor in the list is returned.  If you use
 	// this index with g_unix_fd_list_get() then you will receive back a
 	// duplicated copy of the same file descriptor.
-	@(link_name="g_unix_fd_list_append")
+	@(link_name = "g_unix_fd_list_append")
 	unix_fd_list_append :: proc(list: ^UnixFDList, fd: c.int, error_: ^^glib.Error) -> c.int ---
 	// Gets a file descriptor out of @list.
 	//
@@ -22409,11 +22409,11 @@ foreign lib {
 	//
 	// A possible cause of failure is exceeding the per-process or
 	// system-wide file descriptor limit.
-	@(link_name="g_unix_fd_list_get")
+	@(link_name = "g_unix_fd_list_get")
 	unix_fd_list_get :: proc(list: ^UnixFDList, index_: c.int, error_: ^^glib.Error) -> c.int ---
 	// Gets the length of @list (ie: the number of file descriptors
 	// contained within).
-	@(link_name="g_unix_fd_list_get_length")
+	@(link_name = "g_unix_fd_list_get_length")
 	unix_fd_list_get_length :: proc(list: ^UnixFDList) -> c.int ---
 	// Returns the array of file descriptors that is contained in this
 	// object.
@@ -22428,7 +22428,7 @@ foreign lib {
 	//
 	// This function never returns %NULL. In case there are no file
 	// descriptors contained in @list, an empty array is returned.
-	@(link_name="g_unix_fd_list_peek_fds")
+	@(link_name = "g_unix_fd_list_peek_fds")
 	unix_fd_list_peek_fds :: proc(list: ^UnixFDList, length: ^c.int) -> [^]c.int ---
 	// Returns the array of file descriptors that is contained in this
 	// object.
@@ -22449,21 +22449,21 @@ foreign lib {
 	// This function never returns %NULL. In case there are no file
 	// descriptors contained in @list, an empty array is returned.
 	// return transfer: full, nullable: false
-	@(link_name="g_unix_fd_list_steal_fds")
+	@(link_name = "g_unix_fd_list_steal_fds")
 	unix_fd_list_steal_fds :: proc(list: ^UnixFDList, length: ^c.int) -> [^]c.int ---
-	@(link_name="g_unix_socket_address_get_type")
+	@(link_name = "g_unix_socket_address_get_type")
 	unix_socket_address_get_type :: proc() -> c.size_t ---
 	// Creates a new #GUnixSocketAddress for @path.
 	//
 	// To create abstract socket addresses, on systems that support that,
 	// use g_unix_socket_address_new_abstract().
 	// return transfer: full, nullable: false
-	@(link_name="g_unix_socket_address_new")
+	@(link_name = "g_unix_socket_address_new")
 	unix_socket_address_new :: proc(path: cstring) -> ^SocketAddress ---
 	// Creates a new %G_UNIX_SOCKET_ADDRESS_ABSTRACT_PADDED
 	// #GUnixSocketAddress for @path.
 	// return transfer: full, nullable: false
-	@(link_name="g_unix_socket_address_new_abstract")
+	@(link_name = "g_unix_socket_address_new_abstract")
 	unix_socket_address_new_abstract :: proc(path: [^]c.char, path_len: c.int) -> ^SocketAddress ---
 	// Creates a new #GUnixSocketAddress of type @type with name @path.
 	//
@@ -22497,13 +22497,13 @@ foreign lib {
 	// use the appropriate type corresponding to how that process created
 	// its listening socket.
 	// return transfer: full, nullable: false
-	@(link_name="g_unix_socket_address_new_with_type")
+	@(link_name = "g_unix_socket_address_new_with_type")
 	unix_socket_address_new_with_type :: proc(path: [^]c.char, path_len: c.int, type_: UnixSocketAddressType) -> ^SocketAddress ---
 	// Gets @address's type.
-	@(link_name="g_unix_socket_address_get_address_type")
+	@(link_name = "g_unix_socket_address_get_address_type")
 	unix_socket_address_get_address_type :: proc(address: ^UnixSocketAddress) -> UnixSocketAddressType ---
 	// Tests if @address is abstract.
-	@(link_name="g_unix_socket_address_get_is_abstract")
+	@(link_name = "g_unix_socket_address_get_is_abstract")
 	unix_socket_address_get_is_abstract :: proc(address: ^UnixSocketAddress) -> b32 ---
 	// Gets @address's path, or for abstract sockets the "name".
 	//
@@ -22511,21 +22511,21 @@ foreign lib {
 	// may contain embedded zeros, and thus you should use
 	// g_unix_socket_address_get_path_len() to get the true length
 	// of this string.
-	@(link_name="g_unix_socket_address_get_path")
+	@(link_name = "g_unix_socket_address_get_path")
 	unix_socket_address_get_path :: proc(address: ^UnixSocketAddress) -> cstring ---
 	// Gets the length of @address's path.
 	//
 	// For details, see g_unix_socket_address_get_path().
-	@(link_name="g_unix_socket_address_get_path_len")
+	@(link_name = "g_unix_socket_address_get_path_len")
 	unix_socket_address_get_path_len :: proc(address: ^UnixSocketAddress) -> c.size_t ---
 	// Checks if abstract UNIX domain socket names are supported.
-	@(link_name="g_unix_socket_address_abstract_names_supported")
+	@(link_name = "g_unix_socket_address_abstract_names_supported")
 	unix_socket_address_abstract_names_supported :: proc() -> b32 ---
-	@(link_name="g_vfs_get_type")
+	@(link_name = "g_vfs_get_type")
 	vfs_get_type :: proc() -> c.size_t ---
 	// Gets a #GFile for @path.
 	// return transfer: full, nullable: false
-	@(link_name="g_vfs_get_file_for_path")
+	@(link_name = "g_vfs_get_file_for_path")
 	vfs_get_file_for_path :: proc(vfs: ^Vfs, path: cstring) -> ^File ---
 	// Gets a #GFile for @uri.
 	//
@@ -22533,19 +22533,19 @@ foreign lib {
 	// might not support any I/O operation if the URI
 	// is malformed or if the URI scheme is not supported.
 	// return transfer: full, nullable: false
-	@(link_name="g_vfs_get_file_for_uri")
+	@(link_name = "g_vfs_get_file_for_uri")
 	vfs_get_file_for_uri :: proc(vfs: ^Vfs, uri: cstring) -> ^File ---
 	// Gets a list of URI schemes supported by @vfs.
-	@(link_name="g_vfs_get_supported_uri_schemes")
+	@(link_name = "g_vfs_get_supported_uri_schemes")
 	vfs_get_supported_uri_schemes :: proc(vfs: ^Vfs) -> [^]cstring ---
 	// Checks if the VFS is active.
-	@(link_name="g_vfs_is_active")
+	@(link_name = "g_vfs_is_active")
 	vfs_is_active :: proc(vfs: ^Vfs) -> b32 ---
 	// This operation never fails, but the returned object might
 	// not support any I/O operations if the @parse_name cannot
 	// be parsed by the #GVfs module.
 	// return transfer: full, nullable: false
-	@(link_name="g_vfs_parse_name")
+	@(link_name = "g_vfs_parse_name")
 	vfs_parse_name :: proc(vfs: ^Vfs, parse_name: cstring) -> ^File ---
 	// Registers @uri_func and @parse_name_func as the #GFile URI and parse name
 	// lookup functions for URIs with a scheme matching @scheme.
@@ -22567,48 +22567,48 @@ foreign lib {
 	//
 	// It's an error to call this function twice with the same scheme. To unregister
 	// a custom URI scheme, use g_vfs_unregister_uri_scheme().
-	@(link_name="g_vfs_register_uri_scheme")
+	@(link_name = "g_vfs_register_uri_scheme")
 	vfs_register_uri_scheme :: proc(vfs: ^Vfs, scheme: cstring, uri_func: VfsFileLookupFunc, uri_data: rawptr, uri_destroy: glib.DestroyNotify, parse_name_func: VfsFileLookupFunc, parse_name_data: rawptr, parse_name_destroy: glib.DestroyNotify) -> b32 ---
 	// Unregisters the URI handler for @scheme previously registered with
 	// g_vfs_register_uri_scheme().
-	@(link_name="g_vfs_unregister_uri_scheme")
+	@(link_name = "g_vfs_unregister_uri_scheme")
 	vfs_unregister_uri_scheme :: proc(vfs: ^Vfs, scheme: cstring) -> b32 ---
 	// Gets the default #GVfs for the system.
-	@(link_name="g_vfs_get_default")
+	@(link_name = "g_vfs_get_default")
 	vfs_get_default :: proc() -> ^Vfs ---
 	// Gets the local #GVfs for the system.
-	@(link_name="g_vfs_get_local")
+	@(link_name = "g_vfs_get_local")
 	vfs_get_local :: proc() -> ^Vfs ---
-	@(link_name="g_volume_monitor_get_type")
+	@(link_name = "g_volume_monitor_get_type")
 	volume_monitor_get_type :: proc() -> c.size_t ---
 	// Gets a list of drives connected to the system.
 	//
 	// The returned list should be freed with g_list_free(), after
 	// its elements have been unreffed with g_object_unref().
 	// return transfer: full, nullable: false
-	@(link_name="g_volume_monitor_get_connected_drives")
+	@(link_name = "g_volume_monitor_get_connected_drives")
 	volume_monitor_get_connected_drives :: proc(volume_monitor: ^VolumeMonitor) -> ^glib.List ---
 	// Finds a #GMount object by its UUID (see g_mount_get_uuid())
 	// return transfer: full, nullable: true
-	@(link_name="g_volume_monitor_get_mount_for_uuid")
+	@(link_name = "g_volume_monitor_get_mount_for_uuid")
 	volume_monitor_get_mount_for_uuid :: proc(volume_monitor: ^VolumeMonitor, uuid: cstring) -> ^Mount ---
 	// Gets a list of the mounts on the system.
 	//
 	// The returned list should be freed with g_list_free(), after
 	// its elements have been unreffed with g_object_unref().
 	// return transfer: full, nullable: false
-	@(link_name="g_volume_monitor_get_mounts")
+	@(link_name = "g_volume_monitor_get_mounts")
 	volume_monitor_get_mounts :: proc(volume_monitor: ^VolumeMonitor) -> ^glib.List ---
 	// Finds a #GVolume object by its UUID (see g_volume_get_uuid())
 	// return transfer: full, nullable: true
-	@(link_name="g_volume_monitor_get_volume_for_uuid")
+	@(link_name = "g_volume_monitor_get_volume_for_uuid")
 	volume_monitor_get_volume_for_uuid :: proc(volume_monitor: ^VolumeMonitor, uuid: cstring) -> ^Volume ---
 	// Gets a list of the volumes on the system.
 	//
 	// The returned list should be freed with g_list_free(), after
 	// its elements have been unreffed with g_object_unref().
 	// return transfer: full, nullable: false
-	@(link_name="g_volume_monitor_get_volumes")
+	@(link_name = "g_volume_monitor_get_volumes")
 	volume_monitor_get_volumes :: proc(volume_monitor: ^VolumeMonitor) -> ^glib.List ---
 	// This function should be called by any #GVolumeMonitor
 	// implementation when a new #GMount object is created that is not
@@ -22639,50 +22639,50 @@ foreign lib {
 	// is to return #GVolume objects representing entries in the users
 	// "favorite servers" list or similar.
 	// return transfer: full, nullable: false
-	@(link_name="g_volume_monitor_adopt_orphan_mount")
+	@(link_name = "g_volume_monitor_adopt_orphan_mount")
 	volume_monitor_adopt_orphan_mount :: proc(mount: ^Mount) -> ^Volume ---
 	// Gets the volume monitor used by gio.
 	// return transfer: full, nullable: false
-	@(link_name="g_volume_monitor_get")
+	@(link_name = "g_volume_monitor_get")
 	volume_monitor_get :: proc() -> ^VolumeMonitor ---
-	@(link_name="g_zlib_compressor_get_type")
+	@(link_name = "g_zlib_compressor_get_type")
 	zlib_compressor_get_type :: proc() -> c.size_t ---
 	// Creates a compressor.
 	// return transfer: full, nullable: false
-	@(link_name="g_zlib_compressor_new")
+	@(link_name = "g_zlib_compressor_new")
 	zlib_compressor_new :: proc(format: ZlibCompressorFormat, level: c.int) -> ^ZlibCompressor ---
 	// Gets the [property@Gio.ZlibCompressor:file-info] property.
 	// return transfer: none, nullable: true
-	@(link_name="g_zlib_compressor_get_file_info")
+	@(link_name = "g_zlib_compressor_get_file_info")
 	zlib_compressor_get_file_info :: proc(compressor: ^ZlibCompressor) -> ^FileInfo ---
 	// Gets the [property@Gio.ZlibCompressor:os] property.
-	@(link_name="g_zlib_compressor_get_os")
+	@(link_name = "g_zlib_compressor_get_os")
 	zlib_compressor_get_os :: proc(compressor: ^ZlibCompressor) -> c.int ---
 	// Sets the [property@Gio.ZlibCompressor:file-info] property.
 	//
 	// Note: it is an error to call this function while a compression is in
 	// progress; it may only be called immediately after creation of @compressor,
 	// or after resetting it with [method@Gio.Converter.reset].
-	@(link_name="g_zlib_compressor_set_file_info")
+	@(link_name = "g_zlib_compressor_set_file_info")
 	zlib_compressor_set_file_info :: proc(compressor: ^ZlibCompressor, file_info: ^FileInfo) ---
 	// Sets the [property@Gio.ZlibCompressor:os] property.
 	//
 	// Note: it is an error to call this function while a compression is in
 	// progress; it may only be called immediately after creation of @compressor,
 	// or after resetting it with [method@Gio.Converter.reset].
-	@(link_name="g_zlib_compressor_set_os")
+	@(link_name = "g_zlib_compressor_set_os")
 	zlib_compressor_set_os :: proc(compressor: ^ZlibCompressor, os: c.int) ---
-	@(link_name="g_zlib_decompressor_get_type")
+	@(link_name = "g_zlib_decompressor_get_type")
 	zlib_decompressor_get_type :: proc() -> c.size_t ---
 	// Creates a new decompressor.
 	// return transfer: full, nullable: false
-	@(link_name="g_zlib_decompressor_new")
+	@(link_name = "g_zlib_decompressor_new")
 	zlib_decompressor_new :: proc(format: ZlibCompressorFormat) -> ^ZlibDecompressor ---
 	// Gets the [property@Gio.ZlibDecompressor:file-info] property.
 	// return transfer: none, nullable: true
-	@(link_name="g_zlib_decompressor_get_file_info")
+	@(link_name = "g_zlib_decompressor_get_file_info")
 	zlib_decompressor_get_file_info :: proc(decompressor: ^ZlibDecompressor) -> ^FileInfo ---
-	@(link_name="g_action_get_type")
+	@(link_name = "g_action_get_type")
 	action_get_type :: proc() -> c.size_t ---
 	// Activates the action.
 	//
@@ -22691,7 +22691,7 @@ foreign lib {
 	// type was `NULL` then @parameter must also be `NULL`.
 	//
 	// If the @parameter [type@GLib.Variant] is floating, it is consumed.
-	@(link_name="g_action_activate")
+	@(link_name = "g_action_activate")
 	action_activate :: proc(action: ^Action, parameter: ^glib.Variant) ---
 	// Request for the state of @action to be changed to @value.
 	//
@@ -22703,16 +22703,16 @@ foreign lib {
 	// See [method@Gio.Action.get_state_hint].
 	//
 	// If the @value [type@GLib.Variant] is floating, it is consumed.
-	@(link_name="g_action_change_state")
+	@(link_name = "g_action_change_state")
 	action_change_state :: proc(action: ^Action, value: ^glib.Variant) ---
 	// Checks if @action is currently enabled.
 	//
 	// An action must be enabled in order to be activated or in order to
 	// have its state changed from outside callers.
-	@(link_name="g_action_get_enabled")
+	@(link_name = "g_action_get_enabled")
 	action_get_enabled :: proc(action: ^Action) -> b32 ---
 	// Queries the name of @action.
-	@(link_name="g_action_get_name")
+	@(link_name = "g_action_get_name")
 	action_get_name :: proc(action: ^Action) -> cstring ---
 	// Queries the type of the parameter that must be given when activating
 	// @action.
@@ -22724,7 +22724,7 @@ foreign lib {
 	// In the case that this function returns `NULL`, you must not give any
 	// [type@GLib.Variant], but `NULL` instead.
 	// return transfer: none, nullable: true
-	@(link_name="g_action_get_parameter_type")
+	@(link_name = "g_action_get_parameter_type")
 	action_get_parameter_type :: proc(action: ^Action) -> ^glib.VariantType ---
 	// Queries the current state of @action.
 	//
@@ -22735,7 +22735,7 @@ foreign lib {
 	// The return value (if non-`NULL`) should be freed with
 	// [method@GLib.Variant.unref] when it is no longer required.
 	// return transfer: full, nullable: true
-	@(link_name="g_action_get_state")
+	@(link_name = "g_action_get_state")
 	action_get_state :: proc(action: ^Action) -> ^glib.Variant ---
 	// Requests a hint about the valid range of values for the state of
 	// @action.
@@ -22756,7 +22756,7 @@ foreign lib {
 	// The return value (if non-`NULL`) should be freed with
 	// [method@GLib.Variant.unref] when it is no longer required.
 	// return transfer: full, nullable: true
-	@(link_name="g_action_get_state_hint")
+	@(link_name = "g_action_get_state_hint")
 	action_get_state_hint :: proc(action: ^Action) -> ^glib.Variant ---
 	// Queries the type of the state of @action.
 	//
@@ -22771,7 +22771,7 @@ foreign lib {
 	// then this function will return `NULL`. In that case, [method@Gio.Action.get_state]
 	// will return `NULL` and you must not call [method@Gio.Action.change_state].
 	// return transfer: none, nullable: true
-	@(link_name="g_action_get_state_type")
+	@(link_name = "g_action_get_state_type")
 	action_get_state_type :: proc(action: ^Action) -> ^glib.VariantType ---
 	// Checks if @action_name is valid.
 	//
@@ -22780,7 +22780,7 @@ foreign lib {
 	//
 	// It is an error to call this function with a non-UTF-8 @action_name.
 	// @action_name must not be `NULL`.
-	@(link_name="g_action_name_is_valid")
+	@(link_name = "g_action_name_is_valid")
 	g_action_name_is_valid :: proc(action_name: cstring) -> b32 ---
 	// Parses a detailed action name into its separate name and target
 	// components.
@@ -22812,7 +22812,7 @@ foreign lib {
 	// returned in @target_value, as the @detailed_name may not contain a target.
 	//
 	// If returned, the [type@GLib.Variant] in @target_value is guaranteed to not be floating.
-	@(link_name="g_action_parse_detailed_name")
+	@(link_name = "g_action_parse_detailed_name")
 	g_action_parse_detailed_name :: proc(detailed_name: cstring, action_name: ^cstring, target_value: ^^glib.Variant, error_: ^^glib.Error) -> b32 ---
 	// Formats a detailed action name from @action_name and @target_value.
 	//
@@ -22825,29 +22825,29 @@ foreign lib {
 	// See that function for the types of strings that will be printed by
 	// this function.
 	// return transfer: full, nullable: false
-	@(link_name="g_action_print_detailed_name")
+	@(link_name = "g_action_print_detailed_name")
 	g_action_print_detailed_name :: proc(action_name: cstring, target_value: ^glib.Variant) -> cstring ---
-	@(link_name="g_action_group_get_type")
+	@(link_name = "g_action_group_get_type")
 	action_group_get_type :: proc() -> c.size_t ---
 	// Emits the [signal@Gio.ActionGroup::action-added] signal on @action_group.
 	//
 	// This function should only be called by [type@Gio.ActionGroup] implementations.
-	@(link_name="g_action_group_action_added")
+	@(link_name = "g_action_group_action_added")
 	action_group_action_added :: proc(action_group: ^ActionGroup, action_name: cstring) ---
 	// Emits the [signal@Gio.ActionGroup::action-enabled-changed] signal on @action_group.
 	//
 	// This function should only be called by [type@Gio.ActionGroup] implementations.
-	@(link_name="g_action_group_action_enabled_changed")
+	@(link_name = "g_action_group_action_enabled_changed")
 	action_group_action_enabled_changed :: proc(action_group: ^ActionGroup, action_name: cstring, enabled: b32) ---
 	// Emits the [signal@Gio.ActionGroup::action-removed] signal on @action_group.
 	//
 	// This function should only be called by [type@Gio.ActionGroup] implementations.
-	@(link_name="g_action_group_action_removed")
+	@(link_name = "g_action_group_action_removed")
 	action_group_action_removed :: proc(action_group: ^ActionGroup, action_name: cstring) ---
 	// Emits the [signal@Gio.ActionGroup::action-state-changed] signal on @action_group.
 	//
 	// This function should only be called by [type@Gio.ActionGroup] implementations.
-	@(link_name="g_action_group_action_state_changed")
+	@(link_name = "g_action_group_action_state_changed")
 	action_group_action_state_changed :: proc(action_group: ^ActionGroup, action_name: cstring, state: ^glib.Variant) ---
 	// Activate the named action within @action_group.
 	//
@@ -22882,7 +22882,7 @@ foreign lib {
 	//
 	// exit (0);
 	// ```
-	@(link_name="g_action_group_activate_action")
+	@(link_name = "g_action_group_activate_action")
 	action_group_activate_action :: proc(action_group: ^ActionGroup, action_name: cstring, parameter: ^glib.Variant) ---
 	// Request for the state of the named action within @action_group to be
 	// changed to @value.
@@ -22895,13 +22895,13 @@ foreign lib {
 	// See [method@Gio.ActionGroup.get_action_state_hint].
 	//
 	// If the @value GVariant is floating, it is consumed.
-	@(link_name="g_action_group_change_action_state")
+	@(link_name = "g_action_group_change_action_state")
 	action_group_change_action_state :: proc(action_group: ^ActionGroup, action_name: cstring, value: ^glib.Variant) ---
 	// Checks if the named action within @action_group is currently enabled.
 	//
 	// An action must be enabled in order to be activated or in order to
 	// have its state changed from outside callers.
-	@(link_name="g_action_group_get_action_enabled")
+	@(link_name = "g_action_group_get_action_enabled")
 	action_group_get_action_enabled :: proc(action_group: ^ActionGroup, action_name: cstring) -> b32 ---
 	// Queries the type of the parameter that must be given when activating
 	// the named action within @action_group.
@@ -22917,7 +22917,7 @@ foreign lib {
 	// possible for an action to be removed and for a new action to be added
 	// with the same name but a different parameter type.
 	// return transfer: none, nullable: true
-	@(link_name="g_action_group_get_action_parameter_type")
+	@(link_name = "g_action_group_get_action_parameter_type")
 	action_group_get_action_parameter_type :: proc(action_group: ^ActionGroup, action_name: cstring) -> ^glib.VariantType ---
 	// Queries the current state of the named action within @action_group.
 	//
@@ -22928,7 +22928,7 @@ foreign lib {
 	// The return value (if non-`NULL`) should be freed with
 	// [method@GLib.Variant.unref] when it is no longer required.
 	// return transfer: full, nullable: true
-	@(link_name="g_action_group_get_action_state")
+	@(link_name = "g_action_group_get_action_state")
 	action_group_get_action_state :: proc(action_group: ^ActionGroup, action_name: cstring) -> ^glib.Variant ---
 	// Requests a hint about the valid range of values for the state of the
 	// named action within @action_group.
@@ -22949,7 +22949,7 @@ foreign lib {
 	// The return value (if non-`NULL`) should be freed with
 	// [method@GLib.Variant.unref] when it is no longer required.
 	// return transfer: full, nullable: true
-	@(link_name="g_action_group_get_action_state_hint")
+	@(link_name = "g_action_group_get_action_state_hint")
 	action_group_get_action_state_hint :: proc(action_group: ^ActionGroup, action_name: cstring) -> ^glib.Variant ---
 	// Queries the type of the state of the named action within
 	// @action_group.
@@ -22968,17 +22968,17 @@ foreign lib {
 	// possible for an action to be removed and for a new action to be added
 	// with the same name but a different state type.
 	// return transfer: none, nullable: true
-	@(link_name="g_action_group_get_action_state_type")
+	@(link_name = "g_action_group_get_action_state_type")
 	action_group_get_action_state_type :: proc(action_group: ^ActionGroup, action_name: cstring) -> ^glib.VariantType ---
 	// Checks if the named action exists within @action_group.
-	@(link_name="g_action_group_has_action")
+	@(link_name = "g_action_group_has_action")
 	action_group_has_action :: proc(action_group: ^ActionGroup, action_name: cstring) -> b32 ---
 	// Lists the actions contained within @action_group.
 	//
 	// The caller is responsible for freeing the list with [func@GLib.strfreev] when
 	// it is no longer required.
 	// return transfer: full, nullable: false
-	@(link_name="g_action_group_list_actions")
+	@(link_name = "g_action_group_list_actions")
 	action_group_list_actions :: proc(action_group: ^ActionGroup) -> [^]cstring ---
 	// Queries all aspects of the named action within an @action_group.
 	//
@@ -23007,9 +23007,9 @@ foreign lib {
 	// fields (as indicated by having a non-`NULL` reference passed in) are
 	// filled.  If the action doesn’t exist, `FALSE` is returned and the
 	// fields may or may not have been modified.
-	@(link_name="g_action_group_query_action")
+	@(link_name = "g_action_group_query_action")
 	action_group_query_action :: proc(action_group: ^ActionGroup, action_name: cstring, enabled: ^b32, parameter_type: ^^glib.VariantType, state_type: ^^glib.VariantType, state_hint: ^^glib.Variant, state: ^^glib.Variant) -> b32 ---
-	@(link_name="g_action_map_get_type")
+	@(link_name = "g_action_map_get_type")
 	action_map_get_type :: proc() -> c.size_t ---
 	// Adds an action to the @action_map.
 	//
@@ -23017,7 +23017,7 @@ foreign lib {
 	// as @action then the old action is dropped from the action map.
 	//
 	// The action map takes its own reference on @action.
-	@(link_name="g_action_map_add_action")
+	@(link_name = "g_action_map_add_action")
 	action_map_add_action :: proc(action_map: ^ActionMap, action: ^Action) ---
 	// A convenience function for creating multiple [class@Gio.SimpleAction]
 	// instances and adding them to a [iface@Gio.ActionMap].
@@ -23056,18 +23056,18 @@ foreign lib {
 	//   return G_ACTION_GROUP (group);
 	// }
 	// ```
-	@(link_name="g_action_map_add_action_entries")
+	@(link_name = "g_action_map_add_action_entries")
 	action_map_add_action_entries :: proc(action_map: ^ActionMap, entries: [^]ActionEntry, n_entries: c.int, user_data: rawptr) ---
 	// Looks up the action with the name @action_name in @action_map.
 	//
 	// If no such action exists, returns `NULL`.
 	// return transfer: none, nullable: true
-	@(link_name="g_action_map_lookup_action")
+	@(link_name = "g_action_map_lookup_action")
 	action_map_lookup_action :: proc(action_map: ^ActionMap, action_name: cstring) -> ^Action ---
 	// Removes the named action from the action map.
 	//
 	// If no action of this name is in the map then nothing happens.
-	@(link_name="g_action_map_remove_action")
+	@(link_name = "g_action_map_remove_action")
 	action_map_remove_action :: proc(action_map: ^ActionMap, action_name: cstring) ---
 	// Remove actions from a [iface@Gio.ActionMap]. This is meant as the reverse of
 	// [method@Gio.ActionMap.add_action_entries].
@@ -23091,62 +23091,62 @@ foreign lib {
 	//   g_action_map_remove_action_entries (map, entries, G_N_ELEMENTS (entries));
 	// }
 	// ```
-	@(link_name="g_action_map_remove_action_entries")
+	@(link_name = "g_action_map_remove_action_entries")
 	action_map_remove_action_entries :: proc(action_map: ^ActionMap, entries: [^]ActionEntry, n_entries: c.int) ---
-	@(link_name="g_app_info_get_type")
+	@(link_name = "g_app_info_get_type")
 	app_info_get_type :: proc() -> c.size_t ---
 	// Adds a content type to the application information to indicate the
 	// application is capable of opening files with the given content type.
-	@(link_name="g_app_info_add_supports_type")
+	@(link_name = "g_app_info_add_supports_type")
 	app_info_add_supports_type :: proc(appinfo: ^AppInfo, content_type: cstring, error_: ^^glib.Error) -> b32 ---
 	// Obtains the information whether the [iface@Gio.AppInfo] can be deleted.
 	// See [method@Gio.AppInfo.delete].
-	@(link_name="g_app_info_can_delete")
+	@(link_name = "g_app_info_can_delete")
 	app_info_can_delete :: proc(appinfo: ^AppInfo) -> b32 ---
 	// Checks if a supported content type can be removed from an application.
-	@(link_name="g_app_info_can_remove_supports_type")
+	@(link_name = "g_app_info_can_remove_supports_type")
 	app_info_can_remove_supports_type :: proc(appinfo: ^AppInfo) -> b32 ---
 	// Tries to delete a [iface@Gio.AppInfo].
 	//
 	// On some platforms, there may be a difference between user-defined
 	// [iface@Gio.AppInfo]s which can be deleted, and system-wide ones which cannot.
 	// See [method@Gio.AppInfo.can_delete].
-	@(link_name="g_app_info_delete")
+	@(link_name = "g_app_info_delete")
 	app_info_delete :: proc(appinfo: ^AppInfo) -> b32 ---
 	// Creates a duplicate of a [iface@Gio.AppInfo].
 	// return transfer: full, nullable: false
-	@(link_name="g_app_info_dup")
+	@(link_name = "g_app_info_dup")
 	app_info_dup :: proc(appinfo: ^AppInfo) -> ^AppInfo ---
 	// Checks if two [iface@Gio.AppInfo]s are equal.
 	//
 	// Note that the check *may not* compare each individual field, and only does
 	// an identity check. In case detecting changes in the contents is needed,
 	// program code must additionally compare relevant fields.
-	@(link_name="g_app_info_equal")
+	@(link_name = "g_app_info_equal")
 	app_info_equal :: proc(appinfo1: ^AppInfo, appinfo2: ^AppInfo) -> b32 ---
 	// Gets the commandline with which the application will be
 	// started.
 	// return transfer: none, nullable: true
-	@(link_name="g_app_info_get_commandline")
+	@(link_name = "g_app_info_get_commandline")
 	app_info_get_commandline :: proc(appinfo: ^AppInfo) -> cstring ---
 	// Gets a human-readable description of an installed application.
 	// return transfer: none, nullable: true
-	@(link_name="g_app_info_get_description")
+	@(link_name = "g_app_info_get_description")
 	app_info_get_description :: proc(appinfo: ^AppInfo) -> cstring ---
 	// Gets the display name of the application. The display name is often more
 	// descriptive to the user than the name itself.
-	@(link_name="g_app_info_get_display_name")
+	@(link_name = "g_app_info_get_display_name")
 	app_info_get_display_name :: proc(appinfo: ^AppInfo) -> cstring ---
 	// Gets the executable’s name for the installed application.
 	//
 	// This is intended to be used for debugging or labelling what program is going
 	// to be run. To launch the executable, use [method@Gio.AppInfo.launch] and related
 	// functions, rather than spawning the return value from this function.
-	@(link_name="g_app_info_get_executable")
+	@(link_name = "g_app_info_get_executable")
 	app_info_get_executable :: proc(appinfo: ^AppInfo) -> cstring ---
 	// Gets the icon for the application.
 	// return transfer: none, nullable: true
-	@(link_name="g_app_info_get_icon")
+	@(link_name = "g_app_info_get_icon")
 	app_info_get_icon :: proc(appinfo: ^AppInfo) -> ^Icon ---
 	// Gets the ID of an application. An id is a string that identifies the
 	// application. The exact format of the id is platform dependent. For instance,
@@ -23155,10 +23155,10 @@ foreign lib {
 	// Note that the returned ID may be `NULL`, depending on how the @appinfo has
 	// been constructed.
 	// return transfer: none, nullable: true
-	@(link_name="g_app_info_get_id")
+	@(link_name = "g_app_info_get_id")
 	app_info_get_id :: proc(appinfo: ^AppInfo) -> cstring ---
 	// Gets the installed name of the application.
-	@(link_name="g_app_info_get_name")
+	@(link_name = "g_app_info_get_name")
 	app_info_get_name :: proc(appinfo: ^AppInfo) -> cstring ---
 	// Retrieves the list of content types that @app_info claims to support.
 	// If this information is not provided by the environment, this function
@@ -23168,7 +23168,7 @@ foreign lib {
 	// [method@Gio.AppInfo.add_supports_type], but only those exported directly by
 	// the application.
 	// return transfer: none, nullable: true
-	@(link_name="g_app_info_get_supported_types")
+	@(link_name = "g_app_info_get_supported_types")
 	app_info_get_supported_types :: proc(appinfo: ^AppInfo) -> [^]cstring ---
 	// Launches the application. Passes @files to the launched application
 	// as arguments, using the optional @context to get information
@@ -23197,7 +23197,7 @@ foreign lib {
 	// should it be inherited by further processes. The `DISPLAY`,
 	// `XDG_ACTIVATION_TOKEN` and `DESKTOP_STARTUP_ID` environment
 	// variables are also set, based on information provided in @context.
-	@(link_name="g_app_info_launch")
+	@(link_name = "g_app_info_launch")
 	app_info_launch :: proc(appinfo: ^AppInfo, files: ^glib.List, context_: ^AppLaunchContext, error_: ^^glib.Error) -> b32 ---
 	// Launches the application. This passes the @uris to the launched application
 	// as arguments, using the optional @context to get information
@@ -23211,7 +23211,7 @@ foreign lib {
 	// Note that even if the launch is successful the application launched
 	// can fail to start if it runs into problems during startup. There is
 	// no way to detect this.
-	@(link_name="g_app_info_launch_uris")
+	@(link_name = "g_app_info_launch_uris")
 	app_info_launch_uris :: proc(appinfo: ^AppInfo, uris: ^glib.List, context_: ^AppLaunchContext, error_: ^^glib.Error) -> b32 ---
 	// Async version of [method@Gio.AppInfo.launch_uris].
 	//
@@ -23219,35 +23219,35 @@ foreign lib {
 	// waits for activation in case of D-Bus–activated applications and also provides
 	// extended error information for sandboxed applications, see notes for
 	// [func@Gio.AppInfo.launch_default_for_uri_async].
-	@(link_name="g_app_info_launch_uris_async")
+	@(link_name = "g_app_info_launch_uris_async")
 	app_info_launch_uris_async :: proc(appinfo: ^AppInfo, uris: ^glib.List, context_: ^AppLaunchContext, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes a [method@Gio.AppInfo.launch_uris_async] operation.
-	@(link_name="g_app_info_launch_uris_finish")
+	@(link_name = "g_app_info_launch_uris_finish")
 	app_info_launch_uris_finish :: proc(appinfo: ^AppInfo, result: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
 	// Removes a supported type from an application, if possible.
-	@(link_name="g_app_info_remove_supports_type")
+	@(link_name = "g_app_info_remove_supports_type")
 	app_info_remove_supports_type :: proc(appinfo: ^AppInfo, content_type: cstring, error_: ^^glib.Error) -> b32 ---
 	// Sets the application as the default handler for the given file extension.
-	@(link_name="g_app_info_set_as_default_for_extension")
+	@(link_name = "g_app_info_set_as_default_for_extension")
 	app_info_set_as_default_for_extension :: proc(appinfo: ^AppInfo, extension: cstring, error_: ^^glib.Error) -> b32 ---
 	// Sets the application as the default handler for a given type.
-	@(link_name="g_app_info_set_as_default_for_type")
+	@(link_name = "g_app_info_set_as_default_for_type")
 	app_info_set_as_default_for_type :: proc(appinfo: ^AppInfo, content_type: cstring, error_: ^^glib.Error) -> b32 ---
 	// Sets the application as the last used application for a given type. This
 	// will make the application appear as first in the list returned by
 	// [func@Gio.AppInfo.get_recommended_for_type], regardless of the default
 	// application for that content type.
-	@(link_name="g_app_info_set_as_last_used_for_type")
+	@(link_name = "g_app_info_set_as_last_used_for_type")
 	app_info_set_as_last_used_for_type :: proc(appinfo: ^AppInfo, content_type: cstring, error_: ^^glib.Error) -> b32 ---
 	// Checks if the application info should be shown in menus that
 	// list available applications.
-	@(link_name="g_app_info_should_show")
+	@(link_name = "g_app_info_should_show")
 	app_info_should_show :: proc(appinfo: ^AppInfo) -> b32 ---
 	// Checks if the application accepts files as arguments.
-	@(link_name="g_app_info_supports_files")
+	@(link_name = "g_app_info_supports_files")
 	app_info_supports_files :: proc(appinfo: ^AppInfo) -> b32 ---
 	// Checks if the application supports reading files and directories from URIs.
-	@(link_name="g_app_info_supports_uris")
+	@(link_name = "g_app_info_supports_uris")
 	app_info_supports_uris :: proc(appinfo: ^AppInfo) -> b32 ---
 	// Creates a new [iface@Gio.AppInfo] from the given information.
 	//
@@ -23259,7 +23259,7 @@ foreign lib {
 	// [the specification](https://specifications.freedesktop.org/desktop-entry-spec/latest/ar01s07.html)
 	// for exact quoting rules.
 	// return transfer: full, nullable: false
-	@(link_name="g_app_info_create_from_commandline")
+	@(link_name = "g_app_info_create_from_commandline")
 	g_app_info_create_from_commandline :: proc(commandline: cstring, application_name: cstring, flags: AppInfoCreateFlags, error_: ^^glib.Error) -> ^AppInfo ---
 	// Gets a list of all of the applications currently registered
 	// on this system.
@@ -23275,22 +23275,22 @@ foreign lib {
 	// [`Hidden` key](https://specifications.freedesktop.org/desktop-entry-spec/latest/ar01s06.html#key-hidden)
 	// set.
 	// return transfer: full, nullable: false
-	@(link_name="g_app_info_get_all")
+	@(link_name = "g_app_info_get_all")
 	g_app_info_get_all :: proc() -> ^glib.List ---
 	// Gets a list of all [iface@Gio.AppInfo]s for a given content type,
 	// including the recommended and fallback [iface@Gio.AppInfo]s. See
 	// [func@Gio.AppInfo.get_recommended_for_type] and
 	// [func@Gio.AppInfo.get_fallback_for_type].
 	// return transfer: full, nullable: false
-	@(link_name="g_app_info_get_all_for_type")
+	@(link_name = "g_app_info_get_all_for_type")
 	g_app_info_get_all_for_type :: proc(content_type: cstring) -> ^glib.List ---
 	// Gets the default [iface@Gio.AppInfo] for a given content type.
 	// return transfer: full, nullable: true
-	@(link_name="g_app_info_get_default_for_type")
+	@(link_name = "g_app_info_get_default_for_type")
 	g_app_info_get_default_for_type :: proc(content_type: cstring, must_support_uris: b32) -> ^AppInfo ---
 	// Asynchronously gets the default [iface@Gio.AppInfo] for a given content
 	// type.
-	@(link_name="g_app_info_get_default_for_type_async")
+	@(link_name = "g_app_info_get_default_for_type_async")
 	g_app_info_get_default_for_type_async :: proc(content_type: cstring, must_support_uris: b32, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes a default [iface@Gio.AppInfo] lookup started by
 	// [func@Gio.AppInfo.get_default_for_type_async].
@@ -23298,20 +23298,20 @@ foreign lib {
 	// If no #[iface@Gio.AppInfo] is found, then @error will be set to
 	// [error@Gio.IOErrorEnum.NOT_FOUND].
 	// return transfer: full, nullable: false
-	@(link_name="g_app_info_get_default_for_type_finish")
+	@(link_name = "g_app_info_get_default_for_type_finish")
 	g_app_info_get_default_for_type_finish :: proc(result: ^AsyncResult, error_: ^^glib.Error) -> ^AppInfo ---
 	// Gets the default application for handling URIs with the given URI scheme.
 	//
 	// A URI scheme is the initial part of the URI, up to but not including the `:`.
 	// For example, `http`, `ftp` or `sip`.
 	// return transfer: full, nullable: true
-	@(link_name="g_app_info_get_default_for_uri_scheme")
+	@(link_name = "g_app_info_get_default_for_uri_scheme")
 	g_app_info_get_default_for_uri_scheme :: proc(uri_scheme: cstring) -> ^AppInfo ---
 	// Asynchronously gets the default application for handling URIs with
 	// the given URI scheme. A URI scheme is the initial part
 	// of the URI, up to but not including the `:`, e.g. `http`,
 	// `ftp` or `sip`.
-	@(link_name="g_app_info_get_default_for_uri_scheme_async")
+	@(link_name = "g_app_info_get_default_for_uri_scheme_async")
 	g_app_info_get_default_for_uri_scheme_async :: proc(uri_scheme: cstring, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes a default [iface@Gio.AppInfo] lookup started by
 	// [func@Gio.AppInfo.get_default_for_uri_scheme_async].
@@ -23319,13 +23319,13 @@ foreign lib {
 	// If no [iface@Gio.AppInfo] is found, then @error will be set to
 	// [error@Gio.IOErrorEnum.NOT_FOUND].
 	// return transfer: full, nullable: false
-	@(link_name="g_app_info_get_default_for_uri_scheme_finish")
+	@(link_name = "g_app_info_get_default_for_uri_scheme_finish")
 	g_app_info_get_default_for_uri_scheme_finish :: proc(result: ^AsyncResult, error_: ^^glib.Error) -> ^AppInfo ---
 	// Gets a list of fallback [iface@Gio.AppInfo]s for a given content type, i.e.
 	// those applications which claim to support the given content type by MIME
 	// type subclassing and not directly.
 	// return transfer: full, nullable: false
-	@(link_name="g_app_info_get_fallback_for_type")
+	@(link_name = "g_app_info_get_fallback_for_type")
 	g_app_info_get_fallback_for_type :: proc(content_type: cstring) -> ^glib.List ---
 	// Gets a list of recommended [iface@Gio.AppInfo]s for a given content type,
 	// i.e. those applications which claim to support the given content type
@@ -23335,7 +23335,7 @@ foreign lib {
 	// the last one for which [method@Gio.AppInfo.set_as_last_used_for_type] has
 	// been called.
 	// return transfer: full, nullable: false
-	@(link_name="g_app_info_get_recommended_for_type")
+	@(link_name = "g_app_info_get_recommended_for_type")
 	g_app_info_get_recommended_for_type :: proc(content_type: cstring) -> ^glib.List ---
 	// Utility function that launches the default application registered to handle
 	// the specified uri. Synchronous I/O is done on the uri to detect the type of
@@ -23344,7 +23344,7 @@ foreign lib {
 	// The D-Bus–activated applications don’t have to be started if your application
 	// terminates too soon after this function. To prevent this, use
 	// [func@Gio.AppInfo.launch_default_for_uri_async] instead.
-	@(link_name="g_app_info_launch_default_for_uri")
+	@(link_name = "g_app_info_launch_default_for_uri")
 	g_app_info_launch_default_for_uri :: proc(uri: cstring, context_: ^AppLaunchContext, error_: ^^glib.Error) -> b32 ---
 	// Async version of [func@Gio.AppInfo.launch_default_for_uri].
 	//
@@ -23355,19 +23355,19 @@ foreign lib {
 	// This is also useful if you want to be sure that the D-Bus–activated
 	// applications are really started before termination and if you are interested
 	// in receiving error information from their activation.
-	@(link_name="g_app_info_launch_default_for_uri_async")
+	@(link_name = "g_app_info_launch_default_for_uri_async")
 	g_app_info_launch_default_for_uri_async :: proc(uri: cstring, context_: ^AppLaunchContext, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes an asynchronous launch-default-for-uri operation.
-	@(link_name="g_app_info_launch_default_for_uri_finish")
+	@(link_name = "g_app_info_launch_default_for_uri_finish")
 	g_app_info_launch_default_for_uri_finish :: proc(result: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
 	// Removes all changes to the type associations done by
 	// [method@Gio.AppInfo.set_as_default_for_type],
 	// [method@Gio.AppInfo.set_as_default_for_extension],
 	// [method@Gio.AppInfo.add_supports_type] or
 	// [method@Gio.AppInfo.remove_supports_type].
-	@(link_name="g_app_info_reset_type_associations")
+	@(link_name = "g_app_info_reset_type_associations")
 	g_app_info_reset_type_associations :: proc(content_type: cstring) ---
-	@(link_name="g_async_initable_get_type")
+	@(link_name = "g_async_initable_get_type")
 	async_initable_get_type :: proc() -> c.size_t ---
 	// Starts asynchronous initialization of the object implementing the
 	// interface. This must be done before any real use of the object after
@@ -23405,16 +23405,16 @@ foreign lib {
 	// in a thread, so if you want to support asynchronous initialization via
 	// threads, just implement the #GAsyncInitable interface without overriding
 	// any interface methods.
-	@(link_name="g_async_initable_init_async")
+	@(link_name = "g_async_initable_init_async")
 	async_initable_init_async :: proc(initable: ^AsyncInitable, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes asynchronous initialization and returns the result.
 	// See g_async_initable_init_async().
-	@(link_name="g_async_initable_init_finish")
+	@(link_name = "g_async_initable_init_finish")
 	async_initable_init_finish :: proc(initable: ^AsyncInitable, res: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
 	// Finishes the async construction for the various g_async_initable_new
 	// calls, returning the created object or %NULL on error.
 	// return transfer: full, nullable: false
-	@(link_name="g_async_initable_new_finish")
+	@(link_name = "g_async_initable_new_finish")
 	async_initable_new_finish :: proc(initable: ^AsyncInitable, res: ^AsyncResult, error_: ^^glib.Error) -> ^gobject.Object ---
 	// Helper function for constructing #GAsyncInitable object. This is
 	// similar to g_object_newv() but also initializes the object asynchronously.
@@ -23422,21 +23422,21 @@ foreign lib {
 	// When the initialization is finished, @callback will be called. You can
 	// then call g_async_initable_new_finish() to get the new object and check
 	// for any errors.
-	@(link_name="g_async_initable_newv_async")
+	@(link_name = "g_async_initable_newv_async")
 	g_async_initable_newv_async :: proc(object_type: c.size_t, n_parameters: c.uint, parameters: ^gobject.Parameter, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
-	@(link_name="g_async_result_get_type")
+	@(link_name = "g_async_result_get_type")
 	async_result_get_type :: proc() -> c.size_t ---
 	// Gets the source object from a [iface@Gio.AsyncResult].
 	// return transfer: full, nullable: true
-	@(link_name="g_async_result_get_source_object")
+	@(link_name = "g_async_result_get_source_object")
 	async_result_get_source_object :: proc(res: ^AsyncResult) -> ^gobject.Object ---
 	// Gets the user data from a [iface@Gio.AsyncResult].
 	// return transfer: full, nullable: true
-	@(link_name="g_async_result_get_user_data")
+	@(link_name = "g_async_result_get_user_data")
 	async_result_get_user_data :: proc(res: ^AsyncResult) -> rawptr ---
 	// Checks if @res has the given @source_tag (generally a function
 	// pointer indicating the function @res was created by).
-	@(link_name="g_async_result_is_tagged")
+	@(link_name = "g_async_result_is_tagged")
 	async_result_is_tagged :: proc(res: ^AsyncResult, source_tag: rawptr) -> b32 ---
 	// If @res is a [class@Gio.SimpleAsyncResult], this is equivalent to
 	// [method@Gio.SimpleAsyncResult.propagate_error]. Otherwise it returns
@@ -23448,9 +23448,9 @@ foreign lib {
 	// This should not be used in new code; [iface@Gio.AsyncResult] errors that are
 	// set by virtual methods should also be extracted by virtual methods,
 	// to enable subclasses to chain up correctly.
-	@(link_name="g_async_result_legacy_propagate_error")
+	@(link_name = "g_async_result_legacy_propagate_error")
 	async_result_legacy_propagate_error :: proc(res: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
-	@(link_name="g_converter_get_type")
+	@(link_name = "g_converter_get_type")
 	converter_get_type :: proc() -> c.size_t ---
 	// This is the main operation used when converting data. It is to be called
 	// multiple times in a loop, and each time it will do some work, i.e.
@@ -23534,22 +23534,22 @@ foreign lib {
 	// at a partial multibyte sequence). Converters are supposed to try
 	// to produce as much output as possible and then return an error
 	// (typically %G_IO_ERROR_PARTIAL_INPUT).
-	@(link_name="g_converter_convert")
+	@(link_name = "g_converter_convert")
 	converter_convert :: proc(converter: ^Converter, inbuf: [^]u8, inbuf_size: c.size_t, outbuf: [^]u8, outbuf_size: c.size_t, flags: ConverterFlags, bytes_read: ^c.size_t, bytes_written: ^c.size_t, error_: ^^glib.Error) -> ConverterResult ---
 	// Applies @converter to the data in @bytes.
 	// return transfer: full, nullable: false
-	@(link_name="g_converter_convert_bytes")
+	@(link_name = "g_converter_convert_bytes")
 	converter_convert_bytes :: proc(converter: ^Converter, bytes: ^glib.Bytes, error_: ^^glib.Error) -> ^glib.Bytes ---
 	// Resets all internal state in the converter, making it behave
 	// as if it was just created. If the converter has any internal
 	// state that would produce output then that output is lost.
-	@(link_name="g_converter_reset")
+	@(link_name = "g_converter_reset")
 	converter_reset :: proc(converter: ^Converter) ---
-	@(link_name="g_dbus_interface_get_type")
+	@(link_name = "g_dbus_interface_get_type")
 	dbus_interface_get_type :: proc() -> c.size_t ---
 	// Gets the #GDBusObject that @interface_ belongs to, if any.
 	// return transfer: full, nullable: true
-	@(link_name="g_dbus_interface_dup_object")
+	@(link_name = "g_dbus_interface_dup_object")
 	dbus_interface_dup_object :: proc(interface_: ^DBusInterface) -> ^DBusObject ---
 	// Gets D-Bus introspection information for the D-Bus interface
 	// implemented by @interface_.
@@ -23559,46 +23559,46 @@ foreign lib {
 	// For example, #GDBusProxy implements #GDBusInterface but allows for a %NULL
 	// #GDBusInterfaceInfo.
 	// return transfer: none, nullable: true
-	@(link_name="g_dbus_interface_get_info")
+	@(link_name = "g_dbus_interface_get_info")
 	dbus_interface_get_info :: proc(interface_: ^DBusInterface) -> ^DBusInterfaceInfo ---
 	// Sets the #GDBusObject for @interface_ to @object.
 	//
 	// Note that @interface_ will hold a weak reference to @object.
-	@(link_name="g_dbus_interface_set_object")
+	@(link_name = "g_dbus_interface_set_object")
 	dbus_interface_set_object :: proc(interface_: ^DBusInterface, object: ^DBusObject) ---
-	@(link_name="g_dbus_object_get_type")
+	@(link_name = "g_dbus_object_get_type")
 	dbus_object_get_type :: proc() -> c.size_t ---
 	// Gets the D-Bus interface with name @interface_name associated with
 	// @object, if any.
 	// return transfer: full, nullable: true
-	@(link_name="g_dbus_object_get_interface")
+	@(link_name = "g_dbus_object_get_interface")
 	dbus_object_get_interface :: proc(object: ^DBusObject, interface_name: cstring) -> ^DBusInterface ---
 	// Gets the D-Bus interfaces associated with @object.
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_object_get_interfaces")
+	@(link_name = "g_dbus_object_get_interfaces")
 	dbus_object_get_interfaces :: proc(object: ^DBusObject) -> ^glib.List ---
 	// Gets the object path for @object.
-	@(link_name="g_dbus_object_get_object_path")
+	@(link_name = "g_dbus_object_get_object_path")
 	dbus_object_get_object_path :: proc(object: ^DBusObject) -> cstring ---
-	@(link_name="g_dbus_object_manager_get_type")
+	@(link_name = "g_dbus_object_manager_get_type")
 	dbus_object_manager_get_type :: proc() -> c.size_t ---
 	// Gets the interface proxy for @interface_name at @object_path, if
 	// any.
 	// return transfer: full, nullable: true
-	@(link_name="g_dbus_object_manager_get_interface")
+	@(link_name = "g_dbus_object_manager_get_interface")
 	dbus_object_manager_get_interface :: proc(manager: ^DBusObjectManager, object_path: cstring, interface_name: cstring) -> ^DBusInterface ---
 	// Gets the #GDBusObject at @object_path, if any.
 	// return transfer: full, nullable: true
-	@(link_name="g_dbus_object_manager_get_object")
+	@(link_name = "g_dbus_object_manager_get_object")
 	dbus_object_manager_get_object :: proc(manager: ^DBusObjectManager, object_path: cstring) -> ^DBusObject ---
 	// Gets the object path that @manager is for.
-	@(link_name="g_dbus_object_manager_get_object_path")
+	@(link_name = "g_dbus_object_manager_get_object_path")
 	dbus_object_manager_get_object_path :: proc(manager: ^DBusObjectManager) -> cstring ---
 	// Gets all #GDBusObject objects known to @manager.
 	// return transfer: full, nullable: false
-	@(link_name="g_dbus_object_manager_get_objects")
+	@(link_name = "g_dbus_object_manager_get_objects")
 	dbus_object_manager_get_objects :: proc(manager: ^DBusObjectManager) -> ^glib.List ---
-	@(link_name="g_datagram_based_get_type")
+	@(link_name = "g_datagram_based_get_type")
 	datagram_based_get_type :: proc() -> c.size_t ---
 	// Checks on the readiness of @datagram_based to perform operations. The
 	// operations specified in @condition are checked for and masked against the
@@ -23636,7 +23636,7 @@ foreign lib {
 	// these flags, the output is guaranteed to be masked by @condition.
 	//
 	// This call never blocks.
-	@(link_name="g_datagram_based_condition_check")
+	@(link_name = "g_datagram_based_condition_check")
 	datagram_based_condition_check :: proc(datagram_based: ^DatagramBased, condition: glib.IOCondition) -> glib.IOCondition ---
 	// Waits for up to @timeout microseconds for condition to become true on
 	// @datagram_based. If the condition is met, %TRUE is returned.
@@ -23644,7 +23644,7 @@ foreign lib {
 	// If @cancellable is cancelled before the condition is met, or if @timeout is
 	// reached before the condition is met, then %FALSE is returned and @error is
 	// set appropriately (%G_IO_ERROR_CANCELLED or %G_IO_ERROR_TIMED_OUT).
-	@(link_name="g_datagram_based_condition_wait")
+	@(link_name = "g_datagram_based_condition_wait")
 	datagram_based_condition_wait :: proc(datagram_based: ^DatagramBased, condition: glib.IOCondition, timeout: i64, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Creates a #GSource that can be attached to a #GMainContext to monitor for
 	// the availability of the specified @condition on the #GDatagramBased. The
@@ -23661,7 +23661,7 @@ foreign lib {
 	// change). You can check for this in the callback using
 	// g_cancellable_is_cancelled().
 	// return transfer: full, nullable: false
-	@(link_name="g_datagram_based_create_source")
+	@(link_name = "g_datagram_based_create_source")
 	datagram_based_create_source :: proc(datagram_based: ^DatagramBased, condition: glib.IOCondition, cancellable: ^Cancellable) -> ^glib.Source ---
 	// Receive one or more data messages from @datagram_based in one go.
 	//
@@ -23713,7 +23713,7 @@ foreign lib {
 	// messages successfully received before the error will be returned. If
 	// @cancellable is cancelled, %G_IO_ERROR_CANCELLED is returned as with any
 	// other error.
-	@(link_name="g_datagram_based_receive_messages")
+	@(link_name = "g_datagram_based_receive_messages")
 	datagram_based_receive_messages :: proc(datagram_based: ^DatagramBased, messages: [^]InputMessage, num_messages: c.uint, flags: c.int, timeout: i64, cancellable: ^Cancellable, error_: ^^glib.Error) -> c.int ---
 	// Send one or more data messages from @datagram_based in one go.
 	//
@@ -23756,139 +23756,139 @@ foreign lib {
 	// be returned if zero messages could be sent; otherwise the number of messages
 	// successfully sent before the error will be returned. If @cancellable is
 	// cancelled, %G_IO_ERROR_CANCELLED is returned as with any other error.
-	@(link_name="g_datagram_based_send_messages")
+	@(link_name = "g_datagram_based_send_messages")
 	datagram_based_send_messages :: proc(datagram_based: ^DatagramBased, messages: [^]OutputMessage, num_messages: c.uint, flags: c.int, timeout: i64, cancellable: ^Cancellable, error_: ^^glib.Error) -> c.int ---
-	@(link_name="g_debug_controller_get_type")
+	@(link_name = "g_debug_controller_get_type")
 	debug_controller_get_type :: proc() -> c.size_t ---
 	// Get the value of #GDebugController:debug-enabled.
-	@(link_name="g_debug_controller_get_debug_enabled")
+	@(link_name = "g_debug_controller_get_debug_enabled")
 	debug_controller_get_debug_enabled :: proc(self: ^DebugController) -> b32 ---
 	// Set the value of #GDebugController:debug-enabled.
-	@(link_name="g_debug_controller_set_debug_enabled")
+	@(link_name = "g_debug_controller_set_debug_enabled")
 	debug_controller_set_debug_enabled :: proc(self: ^DebugController, debug_enabled: b32) ---
-	@(link_name="g_drive_get_type")
+	@(link_name = "g_drive_get_type")
 	drive_get_type :: proc() -> c.size_t ---
 	// Checks if a drive can be ejected.
-	@(link_name="g_drive_can_eject")
+	@(link_name = "g_drive_can_eject")
 	drive_can_eject :: proc(drive: ^Drive) -> b32 ---
 	// Checks if a drive can be polled for media changes.
-	@(link_name="g_drive_can_poll_for_media")
+	@(link_name = "g_drive_can_poll_for_media")
 	drive_can_poll_for_media :: proc(drive: ^Drive) -> b32 ---
 	// Checks if a drive can be started.
-	@(link_name="g_drive_can_start")
+	@(link_name = "g_drive_can_start")
 	drive_can_start :: proc(drive: ^Drive) -> b32 ---
 	// Checks if a drive can be started degraded.
-	@(link_name="g_drive_can_start_degraded")
+	@(link_name = "g_drive_can_start_degraded")
 	drive_can_start_degraded :: proc(drive: ^Drive) -> b32 ---
 	// Checks if a drive can be stopped.
-	@(link_name="g_drive_can_stop")
+	@(link_name = "g_drive_can_stop")
 	drive_can_stop :: proc(drive: ^Drive) -> b32 ---
 	// Asynchronously ejects a drive.
 	//
 	// When the operation is finished, @callback will be called.
 	// You can then call g_drive_eject_finish() to obtain the
 	// result of the operation.
-	@(link_name="g_drive_eject")
+	@(link_name = "g_drive_eject")
 	drive_eject :: proc(drive: ^Drive, flags: MountUnmountFlags, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes ejecting a drive.
-	@(link_name="g_drive_eject_finish")
+	@(link_name = "g_drive_eject_finish")
 	drive_eject_finish :: proc(drive: ^Drive, result: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
 	// Ejects a drive. This is an asynchronous operation, and is
 	// finished by calling g_drive_eject_with_operation_finish() with the @drive
 	// and #GAsyncResult data returned in the @callback.
-	@(link_name="g_drive_eject_with_operation")
+	@(link_name = "g_drive_eject_with_operation")
 	drive_eject_with_operation :: proc(drive: ^Drive, flags: MountUnmountFlags, mount_operation: ^MountOperation, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes ejecting a drive. If any errors occurred during the operation,
 	// @error will be set to contain the errors and %FALSE will be returned.
-	@(link_name="g_drive_eject_with_operation_finish")
+	@(link_name = "g_drive_eject_with_operation_finish")
 	drive_eject_with_operation_finish :: proc(drive: ^Drive, result: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
 	// Gets the kinds of identifiers that @drive has.
 	// Use g_drive_get_identifier() to obtain the identifiers
 	// themselves.
 	// return transfer: full, nullable: false
-	@(link_name="g_drive_enumerate_identifiers")
+	@(link_name = "g_drive_enumerate_identifiers")
 	drive_enumerate_identifiers :: proc(drive: ^Drive) -> [^]cstring ---
 	// Gets the icon for @drive.
 	// return transfer: full, nullable: false
-	@(link_name="g_drive_get_icon")
+	@(link_name = "g_drive_get_icon")
 	drive_get_icon :: proc(drive: ^Drive) -> ^Icon ---
 	// Gets the identifier of the given kind for @drive. The only
 	// identifier currently available is
 	// %G_DRIVE_IDENTIFIER_KIND_UNIX_DEVICE.
 	// return transfer: full, nullable: true
-	@(link_name="g_drive_get_identifier")
+	@(link_name = "g_drive_get_identifier")
 	drive_get_identifier :: proc(drive: ^Drive, kind: cstring) -> cstring ---
 	// Gets the name of @drive.
 	// return transfer: full, nullable: false
-	@(link_name="g_drive_get_name")
+	@(link_name = "g_drive_get_name")
 	drive_get_name :: proc(drive: ^Drive) -> cstring ---
 	// Gets the sort key for @drive, if any.
 	// return transfer: none, nullable: true
-	@(link_name="g_drive_get_sort_key")
+	@(link_name = "g_drive_get_sort_key")
 	drive_get_sort_key :: proc(drive: ^Drive) -> cstring ---
 	// Gets a hint about how a drive can be started/stopped.
-	@(link_name="g_drive_get_start_stop_type")
+	@(link_name = "g_drive_get_start_stop_type")
 	drive_get_start_stop_type :: proc(drive: ^Drive) -> DriveStartStopType ---
 	// Gets the icon for @drive.
 	// return transfer: full, nullable: false
-	@(link_name="g_drive_get_symbolic_icon")
+	@(link_name = "g_drive_get_symbolic_icon")
 	drive_get_symbolic_icon :: proc(drive: ^Drive) -> ^Icon ---
 	// Get a list of mountable volumes for @drive.
 	//
 	// The returned list should be freed with g_list_free(), after
 	// its elements have been unreffed with g_object_unref().
 	// return transfer: full, nullable: false
-	@(link_name="g_drive_get_volumes")
+	@(link_name = "g_drive_get_volumes")
 	drive_get_volumes :: proc(drive: ^Drive) -> ^glib.List ---
 	// Checks if the @drive has media. Note that the OS may not be polling
 	// the drive for media changes; see g_drive_is_media_check_automatic()
 	// for more details.
-	@(link_name="g_drive_has_media")
+	@(link_name = "g_drive_has_media")
 	drive_has_media :: proc(drive: ^Drive) -> b32 ---
 	// Check if @drive has any mountable volumes.
-	@(link_name="g_drive_has_volumes")
+	@(link_name = "g_drive_has_volumes")
 	drive_has_volumes :: proc(drive: ^Drive) -> b32 ---
 	// Checks if @drive is capable of automatically detecting media changes.
-	@(link_name="g_drive_is_media_check_automatic")
+	@(link_name = "g_drive_is_media_check_automatic")
 	drive_is_media_check_automatic :: proc(drive: ^Drive) -> b32 ---
 	// Checks if the @drive supports removable media.
-	@(link_name="g_drive_is_media_removable")
+	@(link_name = "g_drive_is_media_removable")
 	drive_is_media_removable :: proc(drive: ^Drive) -> b32 ---
 	// Checks if the #GDrive and/or its media is considered removable by the user.
 	// See g_drive_is_media_removable().
-	@(link_name="g_drive_is_removable")
+	@(link_name = "g_drive_is_removable")
 	drive_is_removable :: proc(drive: ^Drive) -> b32 ---
 	// Asynchronously polls @drive to see if media has been inserted or removed.
 	//
 	// When the operation is finished, @callback will be called.
 	// You can then call g_drive_poll_for_media_finish() to obtain the
 	// result of the operation.
-	@(link_name="g_drive_poll_for_media")
+	@(link_name = "g_drive_poll_for_media")
 	drive_poll_for_media :: proc(drive: ^Drive, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes an operation started with g_drive_poll_for_media() on a drive.
-	@(link_name="g_drive_poll_for_media_finish")
+	@(link_name = "g_drive_poll_for_media_finish")
 	drive_poll_for_media_finish :: proc(drive: ^Drive, result: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
 	// Asynchronously starts a drive.
 	//
 	// When the operation is finished, @callback will be called.
 	// You can then call g_drive_start_finish() to obtain the
 	// result of the operation.
-	@(link_name="g_drive_start")
+	@(link_name = "g_drive_start")
 	drive_start :: proc(drive: ^Drive, flags: DriveStartFlags, mount_operation: ^MountOperation, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes starting a drive.
-	@(link_name="g_drive_start_finish")
+	@(link_name = "g_drive_start_finish")
 	drive_start_finish :: proc(drive: ^Drive, result: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
 	// Asynchronously stops a drive.
 	//
 	// When the operation is finished, @callback will be called.
 	// You can then call g_drive_stop_finish() to obtain the
 	// result of the operation.
-	@(link_name="g_drive_stop")
+	@(link_name = "g_drive_stop")
 	drive_stop :: proc(drive: ^Drive, flags: MountUnmountFlags, mount_operation: ^MountOperation, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes stopping a drive.
-	@(link_name="g_drive_stop_finish")
+	@(link_name = "g_drive_stop_finish")
 	drive_stop_finish :: proc(drive: ^Drive, result: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
-	@(link_name="g_dtls_client_connection_get_type")
+	@(link_name = "g_dtls_client_connection_get_type")
 	dtls_client_connection_get_type :: proc() -> c.size_t ---
 	// Gets the list of distinguished names of the Certificate Authorities
 	// that the server will accept certificates from. This will be set
@@ -23898,23 +23898,23 @@ foreign lib {
 	// Each item in the list is a #GByteArray which contains the complete
 	// subject DN of the certificate authority.
 	// return transfer: full, nullable: false
-	@(link_name="g_dtls_client_connection_get_accepted_cas")
+	@(link_name = "g_dtls_client_connection_get_accepted_cas")
 	dtls_client_connection_get_accepted_cas :: proc(conn: ^DtlsClientConnection) -> ^glib.List ---
 	// Gets @conn's expected server identity
-	@(link_name="g_dtls_client_connection_get_server_identity")
+	@(link_name = "g_dtls_client_connection_get_server_identity")
 	dtls_client_connection_get_server_identity :: proc(conn: ^DtlsClientConnection) -> ^SocketConnectable ---
 	// Gets @conn's validation flags
 	//
 	// This function does not work as originally designed and is impossible
 	// to use correctly. See #GDtlsClientConnection:validation-flags for more
 	// information.
-	@(link_name="g_dtls_client_connection_get_validation_flags")
+	@(link_name = "g_dtls_client_connection_get_validation_flags")
 	dtls_client_connection_get_validation_flags :: proc(conn: ^DtlsClientConnection) -> TlsCertificateFlags ---
 	// Sets @conn's expected server identity, which is used both to tell
 	// servers on virtual hosts which certificate to present, and also
 	// to let @conn know what name to look for in the certificate when
 	// performing %G_TLS_CERTIFICATE_BAD_IDENTITY validation, if enabled.
-	@(link_name="g_dtls_client_connection_set_server_identity")
+	@(link_name = "g_dtls_client_connection_set_server_identity")
 	dtls_client_connection_set_server_identity :: proc(conn: ^DtlsClientConnection, identity: ^SocketConnectable) ---
 	// Sets @conn's validation flags, to override the default set of
 	// checks performed when validating a server certificate. By default,
@@ -23923,14 +23923,14 @@ foreign lib {
 	// This function does not work as originally designed and is impossible
 	// to use correctly. See #GDtlsClientConnection:validation-flags for more
 	// information.
-	@(link_name="g_dtls_client_connection_set_validation_flags")
+	@(link_name = "g_dtls_client_connection_set_validation_flags")
 	dtls_client_connection_set_validation_flags :: proc(conn: ^DtlsClientConnection, flags: TlsCertificateFlags) ---
 	// Creates a new #GDtlsClientConnection wrapping @base_socket which is
 	// assumed to communicate with the server identified by @server_identity.
 	// return transfer: full, nullable: false
-	@(link_name="g_dtls_client_connection_new")
+	@(link_name = "g_dtls_client_connection_new")
 	g_dtls_client_connection_new :: proc(base_socket: ^DatagramBased, server_identity: ^SocketConnectable, error_: ^^glib.Error) -> ^DtlsClientConnection ---
-	@(link_name="g_dtls_connection_get_type")
+	@(link_name = "g_dtls_connection_get_type")
 	dtls_connection_get_type :: proc() -> c.size_t ---
 	// Close the DTLS connection. This is equivalent to calling
 	// g_dtls_connection_shutdown() to shut down both sides of the connection.
@@ -23951,24 +23951,24 @@ foreign lib {
 	// If @cancellable is cancelled, the #GDtlsConnection may be left
 	// partially-closed and any pending untransmitted data may be lost. Call
 	// g_dtls_connection_close() again to complete closing the #GDtlsConnection.
-	@(link_name="g_dtls_connection_close")
+	@(link_name = "g_dtls_connection_close")
 	dtls_connection_close :: proc(conn: ^DtlsConnection, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Asynchronously close the DTLS connection. See g_dtls_connection_close() for
 	// more information.
-	@(link_name="g_dtls_connection_close_async")
+	@(link_name = "g_dtls_connection_close_async")
 	dtls_connection_close_async :: proc(conn: ^DtlsConnection, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finish an asynchronous TLS close operation. See g_dtls_connection_close()
 	// for more information.
-	@(link_name="g_dtls_connection_close_finish")
+	@(link_name = "g_dtls_connection_close_finish")
 	dtls_connection_close_finish :: proc(conn: ^DtlsConnection, result: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
 	// Used by #GDtlsConnection implementations to emit the
 	// #GDtlsConnection::accept-certificate signal.
-	@(link_name="g_dtls_connection_emit_accept_certificate")
+	@(link_name = "g_dtls_connection_emit_accept_certificate")
 	dtls_connection_emit_accept_certificate :: proc(conn: ^DtlsConnection, peer_cert: ^TlsCertificate, errors: TlsCertificateFlags) -> b32 ---
 	// Gets @conn's certificate, as set by
 	// g_dtls_connection_set_certificate().
 	// return transfer: none, nullable: true
-	@(link_name="g_dtls_connection_get_certificate")
+	@(link_name = "g_dtls_connection_get_certificate")
 	dtls_connection_get_certificate :: proc(conn: ^DtlsConnection) -> ^TlsCertificate ---
 	// Query the TLS backend for TLS channel binding data of @type for @conn.
 	//
@@ -23983,7 +23983,7 @@ foreign lib {
 	// will be available though.  That could happen if TLS connection does not
 	// support @type or the binding data is not available yet due to additional
 	// negotiation or input required.
-	@(link_name="g_dtls_connection_get_channel_binding_data")
+	@(link_name = "g_dtls_connection_get_channel_binding_data")
 	dtls_connection_get_channel_binding_data :: proc(conn: ^DtlsConnection, type_: TlsChannelBindingType, data: [^]u8, error_: ^^glib.Error) -> b32 ---
 	// Returns the name of the current DTLS ciphersuite, or %NULL if the
 	// connection has not handshaked or has been closed. Beware that the TLS
@@ -23994,18 +23994,18 @@ foreign lib {
 	// displayed to the user for informative purposes only, and parsing it
 	// is not recommended.
 	// return transfer: full, nullable: true
-	@(link_name="g_dtls_connection_get_ciphersuite_name")
+	@(link_name = "g_dtls_connection_get_ciphersuite_name")
 	dtls_connection_get_ciphersuite_name :: proc(conn: ^DtlsConnection) -> cstring ---
 	// Gets the certificate database that @conn uses to verify
 	// peer certificates. See g_dtls_connection_set_database().
 	// return transfer: none, nullable: true
-	@(link_name="g_dtls_connection_get_database")
+	@(link_name = "g_dtls_connection_get_database")
 	dtls_connection_get_database :: proc(conn: ^DtlsConnection) -> ^TlsDatabase ---
 	// Get the object that will be used to interact with the user. It will be used
 	// for things like prompting the user for passwords. If %NULL is returned, then
 	// no user interaction will occur for this connection.
 	// return transfer: none, nullable: true
-	@(link_name="g_dtls_connection_get_interaction")
+	@(link_name = "g_dtls_connection_get_interaction")
 	dtls_connection_get_interaction :: proc(conn: ^DtlsConnection) -> ^TlsInteraction ---
 	// Gets the name of the application-layer protocol negotiated during
 	// the handshake.
@@ -24015,33 +24015,33 @@ foreign lib {
 	// does not support ALPN, then this will be %NULL. See
 	// g_dtls_connection_set_advertised_protocols().
 	// return transfer: none, nullable: true
-	@(link_name="g_dtls_connection_get_negotiated_protocol")
+	@(link_name = "g_dtls_connection_get_negotiated_protocol")
 	dtls_connection_get_negotiated_protocol :: proc(conn: ^DtlsConnection) -> cstring ---
 	// Gets @conn's peer's certificate after the handshake has completed
 	// or failed. (It is not set during the emission of
 	// #GDtlsConnection::accept-certificate.)
 	// return transfer: none, nullable: true
-	@(link_name="g_dtls_connection_get_peer_certificate")
+	@(link_name = "g_dtls_connection_get_peer_certificate")
 	dtls_connection_get_peer_certificate :: proc(conn: ^DtlsConnection) -> ^TlsCertificate ---
 	// Gets the errors associated with validating @conn's peer's
 	// certificate, after the handshake has completed or failed. (It is
 	// not set during the emission of #GDtlsConnection::accept-certificate.)
-	@(link_name="g_dtls_connection_get_peer_certificate_errors")
+	@(link_name = "g_dtls_connection_get_peer_certificate_errors")
 	dtls_connection_get_peer_certificate_errors :: proc(conn: ^DtlsConnection) -> TlsCertificateFlags ---
 	// Returns the current DTLS protocol version, which may be
 	// %G_TLS_PROTOCOL_VERSION_UNKNOWN if the connection has not handshaked, or
 	// has been closed, or if the TLS backend has implemented a protocol version
 	// that is not a recognized #GTlsProtocolVersion.
-	@(link_name="g_dtls_connection_get_protocol_version")
+	@(link_name = "g_dtls_connection_get_protocol_version")
 	dtls_connection_get_protocol_version :: proc(conn: ^DtlsConnection) -> TlsProtocolVersion ---
 	// Gets @conn rehandshaking mode. See
 	// g_dtls_connection_set_rehandshake_mode() for details.
-	@(link_name="g_dtls_connection_get_rehandshake_mode")
+	@(link_name = "g_dtls_connection_get_rehandshake_mode")
 	dtls_connection_get_rehandshake_mode :: proc(conn: ^DtlsConnection) -> TlsRehandshakeMode ---
 	// Tests whether or not @conn expects a proper TLS close notification
 	// when the connection is closed. See
 	// g_dtls_connection_set_require_close_notify() for details.
-	@(link_name="g_dtls_connection_get_require_close_notify")
+	@(link_name = "g_dtls_connection_get_require_close_notify")
 	dtls_connection_get_require_close_notify :: proc(conn: ^DtlsConnection) -> b32 ---
 	// Attempts a TLS handshake on @conn.
 	//
@@ -24069,15 +24069,15 @@ foreign lib {
 	//
 	// #GDtlsConnection::accept_certificate may be emitted during the
 	// handshake.
-	@(link_name="g_dtls_connection_handshake")
+	@(link_name = "g_dtls_connection_handshake")
 	dtls_connection_handshake :: proc(conn: ^DtlsConnection, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Asynchronously performs a TLS handshake on @conn. See
 	// g_dtls_connection_handshake() for more information.
-	@(link_name="g_dtls_connection_handshake_async")
+	@(link_name = "g_dtls_connection_handshake_async")
 	dtls_connection_handshake_async :: proc(conn: ^DtlsConnection, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finish an asynchronous TLS handshake operation. See
 	// g_dtls_connection_handshake() for more information.
-	@(link_name="g_dtls_connection_handshake_finish")
+	@(link_name = "g_dtls_connection_handshake_finish")
 	dtls_connection_handshake_finish :: proc(conn: ^DtlsConnection, result: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
 	// Sets the list of application-layer protocols to advertise that the
 	// caller is willing to speak on this connection. The
@@ -24089,7 +24089,7 @@ foreign lib {
 	//
 	// See [IANA TLS ALPN Protocol IDs](https://www.iana.org/assignments/tls-extensiontype-values/tls-extensiontype-values.xhtml#alpn-protocol-ids)
 	// for a list of registered protocol IDs.
-	@(link_name="g_dtls_connection_set_advertised_protocols")
+	@(link_name = "g_dtls_connection_set_advertised_protocols")
 	dtls_connection_set_advertised_protocols :: proc(conn: ^DtlsConnection, protocols: [^]cstring) ---
 	// This sets the certificate that @conn will present to its peer
 	// during the TLS handshake. For a #GDtlsServerConnection, it is
@@ -24109,7 +24109,7 @@ foreign lib {
 	// certificate, you can tell that the server requested one by the fact
 	// that g_dtls_client_connection_get_accepted_cas() will return
 	// non-%NULL.)
-	@(link_name="g_dtls_connection_set_certificate")
+	@(link_name = "g_dtls_connection_set_certificate")
 	dtls_connection_set_certificate :: proc(conn: ^DtlsConnection, certificate: ^TlsCertificate) ---
 	// Sets the certificate database that is used to verify peer certificates.
 	// This is set to the default database by default. See
@@ -24122,7 +24122,7 @@ foreign lib {
 	//
 	// There are nonintuitive security implications when using a non-default
 	// database. See #GDtlsConnection:database for details.
-	@(link_name="g_dtls_connection_set_database")
+	@(link_name = "g_dtls_connection_set_database")
 	dtls_connection_set_database :: proc(conn: ^DtlsConnection, database: ^TlsDatabase) ---
 	// Set the object that will be used to interact with the user. It will be used
 	// for things like prompting the user for passwords.
@@ -24130,13 +24130,13 @@ foreign lib {
 	// The @interaction argument will normally be a derived subclass of
 	// #GTlsInteraction. %NULL can also be provided if no user interaction
 	// should occur for this connection.
-	@(link_name="g_dtls_connection_set_interaction")
+	@(link_name = "g_dtls_connection_set_interaction")
 	dtls_connection_set_interaction :: proc(conn: ^DtlsConnection, interaction: ^TlsInteraction) ---
 	// Since GLib 2.64, changing the rehandshake mode is no longer supported
 	// and will have no effect. With TLS 1.3, rehandshaking has been removed from
 	// the TLS protocol, replaced by separate post-handshake authentication and
 	// rekey operations.
-	@(link_name="g_dtls_connection_set_rehandshake_mode")
+	@(link_name = "g_dtls_connection_set_rehandshake_mode")
 	dtls_connection_set_rehandshake_mode :: proc(conn: ^DtlsConnection, mode: TlsRehandshakeMode) ---
 	// Sets whether or not @conn expects a proper TLS close notification
 	// before the connection is closed. If this is %TRUE (the default),
@@ -24163,7 +24163,7 @@ foreign lib {
 	// setting of this property. If you explicitly want to do an unclean
 	// close, you can close @conn's #GDtlsConnection:base-socket rather
 	// than closing @conn itself.
-	@(link_name="g_dtls_connection_set_require_close_notify")
+	@(link_name = "g_dtls_connection_set_require_close_notify")
 	dtls_connection_set_require_close_notify :: proc(conn: ^DtlsConnection, require_close_notify: b32) ---
 	// Shut down part or all of a DTLS connection.
 	//
@@ -24181,23 +24181,23 @@ foreign lib {
 	// If @cancellable is cancelled, the #GDtlsConnection may be left
 	// partially-closed and any pending untransmitted data may be lost. Call
 	// g_dtls_connection_shutdown() again to complete closing the #GDtlsConnection.
-	@(link_name="g_dtls_connection_shutdown")
+	@(link_name = "g_dtls_connection_shutdown")
 	dtls_connection_shutdown :: proc(conn: ^DtlsConnection, shutdown_read: b32, shutdown_write: b32, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Asynchronously shut down part or all of the DTLS connection. See
 	// g_dtls_connection_shutdown() for more information.
-	@(link_name="g_dtls_connection_shutdown_async")
+	@(link_name = "g_dtls_connection_shutdown_async")
 	dtls_connection_shutdown_async :: proc(conn: ^DtlsConnection, shutdown_read: b32, shutdown_write: b32, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finish an asynchronous TLS shutdown operation. See
 	// g_dtls_connection_shutdown() for more information.
-	@(link_name="g_dtls_connection_shutdown_finish")
+	@(link_name = "g_dtls_connection_shutdown_finish")
 	dtls_connection_shutdown_finish :: proc(conn: ^DtlsConnection, result: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
-	@(link_name="g_dtls_server_connection_get_type")
+	@(link_name = "g_dtls_server_connection_get_type")
 	dtls_server_connection_get_type :: proc() -> c.size_t ---
 	// Creates a new #GDtlsServerConnection wrapping @base_socket.
 	// return transfer: full, nullable: false
-	@(link_name="g_dtls_server_connection_new")
+	@(link_name = "g_dtls_server_connection_new")
 	g_dtls_server_connection_new :: proc(base_socket: ^DatagramBased, certificate: ^TlsCertificate, error_: ^^glib.Error) -> ^DtlsServerConnection ---
-	@(link_name="g_file_get_type")
+	@(link_name = "g_file_get_type")
 	file_get_type :: proc() -> c.size_t ---
 	// Gets an output stream for appending data to the file.
 	// If the file doesn't already exist it is created.
@@ -24217,7 +24217,7 @@ foreign lib {
 	// %G_IO_ERROR_IS_DIRECTORY error will be returned. Other errors are
 	// possible too, and depend on what kind of filesystem the file is on.
 	// return transfer: full, nullable: false
-	@(link_name="g_file_append_to")
+	@(link_name = "g_file_append_to")
 	file_append_to :: proc(file: ^File, flags: FileCreateFlags, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^FileOutputStream ---
 	// Asynchronously opens @file for appending.
 	//
@@ -24227,12 +24227,12 @@ foreign lib {
 	// When the operation is finished, @callback will be called.
 	// You can then call g_file_append_to_finish() to get the result
 	// of the operation.
-	@(link_name="g_file_append_to_async")
+	@(link_name = "g_file_append_to_async")
 	file_append_to_async :: proc(file: ^File, flags: FileCreateFlags, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes an asynchronous file append operation started with
 	// g_file_append_to_async().
 	// return transfer: full, nullable: false
-	@(link_name="g_file_append_to_finish")
+	@(link_name = "g_file_append_to_finish")
 	file_append_to_finish :: proc(file: ^File, res: ^AsyncResult, error_: ^^glib.Error) -> ^FileOutputStream ---
 	// Prepares the file attribute query string for copying to @file.
 	//
@@ -24244,7 +24244,7 @@ foreign lib {
 	// when one needs to query and set the attributes in two
 	// stages (e.g., for recursive move of a directory).
 	// return transfer: full, nullable: false
-	@(link_name="g_file_build_attribute_list_for_copy")
+	@(link_name = "g_file_build_attribute_list_for_copy")
 	file_build_attribute_list_for_copy :: proc(file: ^File, flags: FileCopyFlags, cancellable: ^Cancellable, error_: ^^glib.Error) -> cstring ---
 	// Copies the file @source to the location specified by @destination.
 	// Can not handle recursive copies of directories.
@@ -24286,7 +24286,7 @@ foreign lib {
 	//
 	// If you are interested in copying the #GFile object itself (not the on-disk
 	// file), see g_file_dup().
-	@(link_name="g_file_copy")
+	@(link_name = "g_file_copy")
 	file_copy :: proc(source: ^File, destination: ^File, flags: FileCopyFlags, cancellable: ^Cancellable, progress_callback: FileProgressCallback, progress_callback_data: rawptr, error_: ^^glib.Error) -> b32 ---
 	// Copies the file @source to the location specified by @destination
 	// asynchronously. For details of the behaviour, see g_file_copy().
@@ -24298,11 +24298,11 @@ foreign lib {
 	//
 	// When the operation is finished, @callback will be called. You can then call
 	// g_file_copy_finish() to get the result of the operation.
-	@(link_name="g_file_copy_async")
+	@(link_name = "g_file_copy_async")
 	file_copy_async :: proc(source: ^File, destination: ^File, flags: FileCopyFlags, io_priority: c.int, cancellable: ^Cancellable, progress_callback: FileProgressCallback, progress_callback_data: rawptr, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Version of [method@Gio.File.copy_async] using closures instead of callbacks for
 	// easier binding in other languages.
-	@(link_name="g_file_copy_async_with_closures")
+	@(link_name = "g_file_copy_async_with_closures")
 	file_copy_async_with_closures :: proc(source: ^File, destination: ^File, flags: FileCopyFlags, io_priority: c.int, cancellable: ^Cancellable, progress_callback_closure: ^gobject.Closure, ready_callback_closure: ^gobject.Closure) ---
 	// Copies the file attributes from @source to @destination.
 	//
@@ -24312,10 +24312,10 @@ foreign lib {
 	// if %G_FILE_COPY_ALL_METADATA is specified in @flags, then
 	// all the metadata that is possible to copy is copied. This
 	// is useful when implementing move by copy + delete source.
-	@(link_name="g_file_copy_attributes")
+	@(link_name = "g_file_copy_attributes")
 	file_copy_attributes :: proc(source: ^File, destination: ^File, flags: FileCopyFlags, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Finishes copying the file started with g_file_copy_async().
-	@(link_name="g_file_copy_finish")
+	@(link_name = "g_file_copy_finish")
 	file_copy_finish :: proc(file: ^File, res: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
 	// Creates a new file and returns an output stream for writing to it.
 	// The file must not already exist.
@@ -24337,7 +24337,7 @@ foreign lib {
 	// be returned. Other errors are possible too, and depend on what kind
 	// of filesystem the file is on.
 	// return transfer: full, nullable: false
-	@(link_name="g_file_create")
+	@(link_name = "g_file_create")
 	file_create :: proc(file: ^File, flags: FileCreateFlags, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^FileOutputStream ---
 	// Asynchronously creates a new file and returns an output stream
 	// for writing to it. The file must not already exist.
@@ -24348,12 +24348,12 @@ foreign lib {
 	// When the operation is finished, @callback will be called.
 	// You can then call g_file_create_finish() to get the result
 	// of the operation.
-	@(link_name="g_file_create_async")
+	@(link_name = "g_file_create_async")
 	file_create_async :: proc(file: ^File, flags: FileCreateFlags, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes an asynchronous file create operation started with
 	// g_file_create_async().
 	// return transfer: full, nullable: false
-	@(link_name="g_file_create_finish")
+	@(link_name = "g_file_create_finish")
 	file_create_finish :: proc(file: ^File, res: ^AsyncResult, error_: ^^glib.Error) -> ^FileOutputStream ---
 	// Creates a new file and returns a stream for reading and
 	// writing to it. The file must not already exist.
@@ -24379,7 +24379,7 @@ foreign lib {
 	// not supported, so make sure you really need to do read and write
 	// streaming, rather than just opening for reading or writing.
 	// return transfer: full, nullable: false
-	@(link_name="g_file_create_readwrite")
+	@(link_name = "g_file_create_readwrite")
 	file_create_readwrite :: proc(file: ^File, flags: FileCreateFlags, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^FileIOStream ---
 	// Asynchronously creates a new file and returns a stream
 	// for reading and writing to it. The file must not already exist.
@@ -24390,12 +24390,12 @@ foreign lib {
 	// When the operation is finished, @callback will be called.
 	// You can then call g_file_create_readwrite_finish() to get
 	// the result of the operation.
-	@(link_name="g_file_create_readwrite_async")
+	@(link_name = "g_file_create_readwrite_async")
 	file_create_readwrite_async :: proc(file: ^File, flags: FileCreateFlags, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes an asynchronous file create operation started with
 	// g_file_create_readwrite_async().
 	// return transfer: full, nullable: false
-	@(link_name="g_file_create_readwrite_finish")
+	@(link_name = "g_file_create_readwrite_finish")
 	file_create_readwrite_finish :: proc(file: ^File, res: ^AsyncResult, error_: ^^glib.Error) -> ^FileIOStream ---
 	// Deletes a file. If the @file is a directory, it will only be
 	// deleted if it is empty. This has the same semantics as g_unlink().
@@ -24418,15 +24418,15 @@ foreign lib {
 	// If @cancellable is not %NULL, then the operation can be cancelled by
 	// triggering the cancellable object from another thread. If the operation
 	// was cancelled, the error %G_IO_ERROR_CANCELLED will be returned.
-	@(link_name="g_file_delete")
+	@(link_name = "g_file_delete")
 	file_delete :: proc(file: ^File, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Asynchronously delete a file. If the @file is a directory, it will
 	// only be deleted if it is empty.  This has the same semantics as
 	// g_unlink().
-	@(link_name="g_file_delete_async")
+	@(link_name = "g_file_delete_async")
 	file_delete_async :: proc(file: ^File, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes deleting a file started with g_file_delete_async().
-	@(link_name="g_file_delete_finish")
+	@(link_name = "g_file_delete_finish")
 	file_delete_finish :: proc(file: ^File, result: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
 	// Duplicates a #GFile handle. This operation does not duplicate
 	// the actual file or directory represented by the #GFile; see
@@ -24439,7 +24439,7 @@ foreign lib {
 	//
 	// This call does no blocking I/O.
 	// return transfer: full, nullable: false
-	@(link_name="g_file_dup")
+	@(link_name = "g_file_dup")
 	file_dup :: proc(file: ^File) -> ^File ---
 	// Starts an asynchronous eject on a mountable.
 	// When this operation has completed, @callback will be called with
@@ -24449,11 +24449,11 @@ foreign lib {
 	// If @cancellable is not %NULL, then the operation can be cancelled by
 	// triggering the cancellable object from another thread. If the operation
 	// was cancelled, the error %G_IO_ERROR_CANCELLED will be returned.
-	@(link_name="g_file_eject_mountable")
+	@(link_name = "g_file_eject_mountable")
 	file_eject_mountable :: proc(file: ^File, flags: MountUnmountFlags, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes an asynchronous eject operation started by
 	// g_file_eject_mountable().
-	@(link_name="g_file_eject_mountable_finish")
+	@(link_name = "g_file_eject_mountable_finish")
 	file_eject_mountable_finish :: proc(file: ^File, result: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
 	// Starts an asynchronous eject on a mountable.
 	// When this operation has completed, @callback will be called with
@@ -24463,11 +24463,11 @@ foreign lib {
 	// If @cancellable is not %NULL, then the operation can be cancelled by
 	// triggering the cancellable object from another thread. If the operation
 	// was cancelled, the error %G_IO_ERROR_CANCELLED will be returned.
-	@(link_name="g_file_eject_mountable_with_operation")
+	@(link_name = "g_file_eject_mountable_with_operation")
 	file_eject_mountable_with_operation :: proc(file: ^File, flags: MountUnmountFlags, mount_operation: ^MountOperation, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes an asynchronous eject operation started by
 	// g_file_eject_mountable_with_operation().
-	@(link_name="g_file_eject_mountable_with_operation_finish")
+	@(link_name = "g_file_eject_mountable_with_operation_finish")
 	file_eject_mountable_with_operation_finish :: proc(file: ^File, result: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
 	// Gets the requested information about the files in a directory.
 	// The result is a [class@FileEnumerator] object that will give out
@@ -24495,7 +24495,7 @@ foreign lib {
 	// be returned. If the file is not a directory, the [error@Gio.IOErrorEnum.NOT_DIRECTORY]
 	// error will be returned. Other errors are possible too.
 	// return transfer: full, nullable: false
-	@(link_name="g_file_enumerate_children")
+	@(link_name = "g_file_enumerate_children")
 	file_enumerate_children :: proc(file: ^File, attributes: cstring, flags: FileQueryInfoFlags, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^FileEnumerator ---
 	// Asynchronously gets the requested information about the files
 	// in a directory. The result is a #GFileEnumerator object that will
@@ -24507,12 +24507,12 @@ foreign lib {
 	// When the operation is finished, @callback will be called. You can
 	// then call g_file_enumerate_children_finish() to get the result of
 	// the operation.
-	@(link_name="g_file_enumerate_children_async")
+	@(link_name = "g_file_enumerate_children_async")
 	file_enumerate_children_async :: proc(file: ^File, attributes: cstring, flags: FileQueryInfoFlags, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes an async enumerate children operation.
 	// See g_file_enumerate_children_async().
 	// return transfer: full, nullable: false
-	@(link_name="g_file_enumerate_children_finish")
+	@(link_name = "g_file_enumerate_children_finish")
 	file_enumerate_children_finish :: proc(file: ^File, res: ^AsyncResult, error_: ^^glib.Error) -> ^FileEnumerator ---
 	// Checks if the two given #GFiles refer to the same file.
 	//
@@ -24529,7 +24529,7 @@ foreign lib {
 	// [const@Gio.FILE_ATTRIBUTE_ID_FILE].
 	//
 	// This call does no blocking I/O.
-	@(link_name="g_file_equal")
+	@(link_name = "g_file_equal")
 	file_equal :: proc(file1: ^File, file2: ^File) -> b32 ---
 	// Gets a #GMount for the #GFile.
 	//
@@ -24541,7 +24541,7 @@ foreign lib {
 	// triggering the cancellable object from another thread. If the operation
 	// was cancelled, the error %G_IO_ERROR_CANCELLED will be returned.
 	// return transfer: full, nullable: false
-	@(link_name="g_file_find_enclosing_mount")
+	@(link_name = "g_file_find_enclosing_mount")
 	file_find_enclosing_mount :: proc(file: ^File, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^Mount ---
 	// Asynchronously gets the mount for the file.
 	//
@@ -24551,12 +24551,12 @@ foreign lib {
 	// When the operation is finished, @callback will be called.
 	// You can then call g_file_find_enclosing_mount_finish() to
 	// get the result of the operation.
-	@(link_name="g_file_find_enclosing_mount_async")
+	@(link_name = "g_file_find_enclosing_mount_async")
 	file_find_enclosing_mount_async :: proc(file: ^File, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes an asynchronous find mount request.
 	// See g_file_find_enclosing_mount_async().
 	// return transfer: full, nullable: false
-	@(link_name="g_file_find_enclosing_mount_finish")
+	@(link_name = "g_file_find_enclosing_mount_finish")
 	file_find_enclosing_mount_finish :: proc(file: ^File, res: ^AsyncResult, error_: ^^glib.Error) -> ^Mount ---
 	// Gets the base name (the last component of the path) for a given #GFile.
 	//
@@ -24572,7 +24572,7 @@ foreign lib {
 	//
 	// This call does no blocking I/O.
 	// return transfer: full, nullable: true
-	@(link_name="g_file_get_basename")
+	@(link_name = "g_file_get_basename")
 	file_get_basename :: proc(file: ^File) -> cstring ---
 	// Gets a child of @file with basename equal to @name.
 	//
@@ -24582,7 +24582,7 @@ foreign lib {
 	//
 	// This call does no blocking I/O.
 	// return transfer: full, nullable: false
-	@(link_name="g_file_get_child")
+	@(link_name = "g_file_get_child")
 	file_get_child :: proc(file: ^File, name: cstring) -> ^File ---
 	// Gets the child of @file for a given @display_name (i.e. a UTF-8
 	// version of the name). If this function fails, it returns %NULL
@@ -24593,7 +24593,7 @@ foreign lib {
 	//
 	// This call does no blocking I/O.
 	// return transfer: full, nullable: false
-	@(link_name="g_file_get_child_for_display_name")
+	@(link_name = "g_file_get_child_for_display_name")
 	file_get_child_for_display_name :: proc(file: ^File, display_name: cstring, error_: ^^glib.Error) -> ^File ---
 	// Gets the parent directory for the @file.
 	// If the @file represents the root directory of the
@@ -24601,7 +24601,7 @@ foreign lib {
 	//
 	// This call does no blocking I/O.
 	// return transfer: full, nullable: true
-	@(link_name="g_file_get_parent")
+	@(link_name = "g_file_get_parent")
 	file_get_parent :: proc(file: ^File) -> ^File ---
 	// Gets the parse name of the @file.
 	// A parse name is a UTF-8 string that describes the
@@ -24618,26 +24618,26 @@ foreign lib {
 	//
 	// This call does no blocking I/O.
 	// return transfer: full, nullable: false
-	@(link_name="g_file_get_parse_name")
+	@(link_name = "g_file_get_parse_name")
 	file_get_parse_name :: proc(file: ^File) -> cstring ---
 	// Gets the local pathname for #GFile, if one exists. If non-%NULL, this is
 	// guaranteed to be an absolute, canonical path. It might contain symlinks.
 	//
 	// This call does no blocking I/O.
 	// return transfer: full, nullable: true
-	@(link_name="g_file_get_path")
+	@(link_name = "g_file_get_path")
 	file_get_path :: proc(file: ^File) -> cstring ---
 	// Gets the path for @descendant relative to @parent.
 	//
 	// This call does no blocking I/O.
 	// return transfer: full, nullable: true
-	@(link_name="g_file_get_relative_path")
+	@(link_name = "g_file_get_relative_path")
 	file_get_relative_path :: proc(parent: ^File, descendant: ^File) -> cstring ---
 	// Gets the URI for the @file.
 	//
 	// This call does no blocking I/O.
 	// return transfer: full, nullable: false
-	@(link_name="g_file_get_uri")
+	@(link_name = "g_file_get_uri")
 	file_get_uri :: proc(file: ^File) -> cstring ---
 	// Gets the URI scheme for a #GFile.
 	// RFC 3986 decodes the scheme as:
@@ -24651,14 +24651,14 @@ foreign lib {
 	//
 	// This call does no blocking I/O.
 	// return transfer: full, nullable: true
-	@(link_name="g_file_get_uri_scheme")
+	@(link_name = "g_file_get_uri_scheme")
 	file_get_uri_scheme :: proc(file: ^File) -> cstring ---
 	// Checks if @file has a parent, and optionally, if it is @parent.
 	//
 	// If @parent is %NULL then this function returns %TRUE if @file has any
 	// parent at all.  If @parent is non-%NULL then %TRUE is only returned
 	// if @file is an immediate child of @parent.
-	@(link_name="g_file_has_parent")
+	@(link_name = "g_file_has_parent")
 	file_has_parent :: proc(file: ^File, parent: ^File) -> b32 ---
 	// Checks whether @file has the prefix specified by @prefix.
 	//
@@ -24674,17 +24674,17 @@ foreign lib {
 	// sometimes return %FALSE even if @file is inside a @prefix (from a
 	// filesystem point of view), because the prefix of @file is an alias
 	// of @prefix.
-	@(link_name="g_file_has_prefix")
+	@(link_name = "g_file_has_prefix")
 	file_has_prefix :: proc(file: ^File, prefix: ^File) -> b32 ---
 	// Checks to see if a #GFile has a given URI scheme.
 	//
 	// This call does no blocking I/O.
-	@(link_name="g_file_has_uri_scheme")
+	@(link_name = "g_file_has_uri_scheme")
 	file_has_uri_scheme :: proc(file: ^File, uri_scheme: cstring) -> b32 ---
 	// Creates a hash value for a #GFile.
 	//
 	// This call does no blocking I/O.
-	@(link_name="g_file_hash")
+	@(link_name = "g_file_hash")
 	file_hash :: proc(file: ^File) -> c.uint ---
 	// Checks to see if a file is native to the platform.
 	//
@@ -24697,7 +24697,7 @@ foreign lib {
 	// will return %FALSE, but g_file_get_path() will still return a native path.
 	//
 	// This call does no blocking I/O.
-	@(link_name="g_file_is_native")
+	@(link_name = "g_file_is_native")
 	file_is_native :: proc(file: ^File) -> b32 ---
 	// Loads the contents of @file and returns it as #GBytes.
 	//
@@ -24711,7 +24711,7 @@ foreign lib {
 	// this is not included in the #GBytes length. The resulting #GBytes should be
 	// freed with g_bytes_unref() when no longer in use.
 	// return transfer: full, nullable: false
-	@(link_name="g_file_load_bytes")
+	@(link_name = "g_file_load_bytes")
 	file_load_bytes :: proc(file: ^File, cancellable: ^Cancellable, etag_out: ^cstring, error_: ^^glib.Error) -> ^glib.Bytes ---
 	// Asynchronously loads the contents of @file as #GBytes.
 	//
@@ -24723,7 +24723,7 @@ foreign lib {
 	// asynchronous operation.
 	//
 	// See g_file_load_bytes() for more information.
-	@(link_name="g_file_load_bytes_async")
+	@(link_name = "g_file_load_bytes_async")
 	file_load_bytes_async :: proc(file: ^File, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Completes an asynchronous request to g_file_load_bytes_async().
 	//
@@ -24735,7 +24735,7 @@ foreign lib {
 	//
 	// See g_file_load_bytes() for more information.
 	// return transfer: full, nullable: false
-	@(link_name="g_file_load_bytes_finish")
+	@(link_name = "g_file_load_bytes_finish")
 	file_load_bytes_finish :: proc(file: ^File, result: ^AsyncResult, etag_out: ^cstring, error_: ^^glib.Error) -> ^glib.Bytes ---
 	// Loads the content of the file into memory. The data is always
 	// zero-terminated, but this is not included in the resultant @length.
@@ -24745,7 +24745,7 @@ foreign lib {
 	// If @cancellable is not %NULL, then the operation can be cancelled by
 	// triggering the cancellable object from another thread. If the operation
 	// was cancelled, the error %G_IO_ERROR_CANCELLED will be returned.
-	@(link_name="g_file_load_contents")
+	@(link_name = "g_file_load_contents")
 	file_load_contents :: proc(file: ^File, cancellable: ^Cancellable, contents: ^[^]u8, length: ^c.size_t, etag_out: ^cstring, error_: ^^glib.Error) -> b32 ---
 	// Starts an asynchronous load of the @file's contents.
 	//
@@ -24760,21 +24760,21 @@ foreign lib {
 	// If @cancellable is not %NULL, then the operation can be cancelled by
 	// triggering the cancellable object from another thread. If the operation
 	// was cancelled, the error %G_IO_ERROR_CANCELLED will be returned.
-	@(link_name="g_file_load_contents_async")
+	@(link_name = "g_file_load_contents_async")
 	file_load_contents_async :: proc(file: ^File, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes an asynchronous load of the @file's contents.
 	// The contents are placed in @contents, and @length is set to the
 	// size of the @contents string. The @contents should be freed with
 	// g_free() when no longer needed. If @etag_out is present, it will be
 	// set to the new entity tag for the @file.
-	@(link_name="g_file_load_contents_finish")
+	@(link_name = "g_file_load_contents_finish")
 	file_load_contents_finish :: proc(file: ^File, res: ^AsyncResult, contents: ^[^]u8, length: ^c.size_t, etag_out: ^cstring, error_: ^^glib.Error) -> b32 ---
 	// Finishes an asynchronous partial load operation that was started
 	// with g_file_load_partial_contents_async(). The data is always
 	// zero-terminated, but this is not included in the resultant @length.
 	// The returned @contents should be freed with g_free() when no longer
 	// needed.
-	@(link_name="g_file_load_partial_contents_finish")
+	@(link_name = "g_file_load_partial_contents_finish")
 	file_load_partial_contents_finish :: proc(file: ^File, res: ^AsyncResult, contents: ^[^]u8, length: ^c.size_t, etag_out: ^cstring, error_: ^^glib.Error) -> b32 ---
 	// Creates a directory.
 	//
@@ -24794,14 +24794,14 @@ foreign lib {
 	// If @cancellable is not %NULL, then the operation can be cancelled by
 	// triggering the cancellable object from another thread. If the operation
 	// was cancelled, the error %G_IO_ERROR_CANCELLED will be returned.
-	@(link_name="g_file_make_directory")
+	@(link_name = "g_file_make_directory")
 	file_make_directory :: proc(file: ^File, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Asynchronously creates a directory.
-	@(link_name="g_file_make_directory_async")
+	@(link_name = "g_file_make_directory_async")
 	file_make_directory_async :: proc(file: ^File, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes an asynchronous directory creation, started with
 	// g_file_make_directory_async().
-	@(link_name="g_file_make_directory_finish")
+	@(link_name = "g_file_make_directory_finish")
 	file_make_directory_finish :: proc(file: ^File, result: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
 	// Creates a directory and any parent directories that may not
 	// exist similar to 'mkdir -p'. If the file system does not support
@@ -24816,7 +24816,7 @@ foreign lib {
 	// If @cancellable is not %NULL, then the operation can be cancelled by
 	// triggering the cancellable object from another thread. If the operation
 	// was cancelled, the error %G_IO_ERROR_CANCELLED will be returned.
-	@(link_name="g_file_make_directory_with_parents")
+	@(link_name = "g_file_make_directory_with_parents")
 	file_make_directory_with_parents :: proc(file: ^File, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Creates a symbolic link named @file which contains the string
 	// @symlink_value.
@@ -24824,15 +24824,15 @@ foreign lib {
 	// If @cancellable is not %NULL, then the operation can be cancelled by
 	// triggering the cancellable object from another thread. If the operation
 	// was cancelled, the error %G_IO_ERROR_CANCELLED will be returned.
-	@(link_name="g_file_make_symbolic_link")
+	@(link_name = "g_file_make_symbolic_link")
 	file_make_symbolic_link :: proc(file: ^File, symlink_value: cstring, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Asynchronously creates a symbolic link named @file which contains the
 	// string @symlink_value.
-	@(link_name="g_file_make_symbolic_link_async")
+	@(link_name = "g_file_make_symbolic_link_async")
 	file_make_symbolic_link_async :: proc(file: ^File, symlink_value: cstring, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes an asynchronous symbolic link creation, started with
 	// g_file_make_symbolic_link_async().
-	@(link_name="g_file_make_symbolic_link_finish")
+	@(link_name = "g_file_make_symbolic_link_finish")
 	file_make_symbolic_link_finish :: proc(file: ^File, result: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
 	// Recursively measures the disk usage of @file.
 	//
@@ -24852,12 +24852,12 @@ foreign lib {
 	// periodic progress updates while scanning.  See the documentation for
 	// #GFileMeasureProgressCallback for information about when and how the
 	// callback will be invoked.
-	@(link_name="g_file_measure_disk_usage")
+	@(link_name = "g_file_measure_disk_usage")
 	file_measure_disk_usage :: proc(file: ^File, flags: FileMeasureFlags, cancellable: ^Cancellable, progress_callback: FileMeasureProgressCallback, progress_data: rawptr, disk_usage: ^u64, num_dirs: ^u64, num_files: ^u64, error_: ^^glib.Error) -> b32 ---
 	// Collects the results from an earlier call to
 	// g_file_measure_disk_usage_async().  See g_file_measure_disk_usage() for
 	// more information.
-	@(link_name="g_file_measure_disk_usage_finish")
+	@(link_name = "g_file_measure_disk_usage_finish")
 	file_measure_disk_usage_finish :: proc(file: ^File, result: ^AsyncResult, disk_usage: ^u64, num_dirs: ^u64, num_files: ^u64, error_: ^^glib.Error) -> b32 ---
 	// Obtains a file or directory monitor for the given file,
 	// depending on the type of the file.
@@ -24866,7 +24866,7 @@ foreign lib {
 	// triggering the cancellable object from another thread. If the operation
 	// was cancelled, the error %G_IO_ERROR_CANCELLED will be returned.
 	// return transfer: full, nullable: false
-	@(link_name="g_file_monitor")
+	@(link_name = "g_file_monitor")
 	file_monitor :: proc(file: ^File, flags: FileMonitorFlags, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^FileMonitor ---
 	// Obtains a directory monitor for the given file.
 	// This may fail if directory monitoring is not supported.
@@ -24881,7 +24881,7 @@ foreign lib {
 	// directory for changes made via hard links; if you want to do this then
 	// you must register individual watches with g_file_monitor().
 	// return transfer: full, nullable: false
-	@(link_name="g_file_monitor_directory")
+	@(link_name = "g_file_monitor_directory")
 	file_monitor_directory :: proc(file: ^File, flags: FileMonitorFlags, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^FileMonitor ---
 	// Obtains a file monitor for the given file. If no file notification
 	// mechanism exists, then regular polling of the file is used.
@@ -24898,7 +24898,7 @@ foreign lib {
 	// usage, and may not have any effect depending on the #GFileMonitor
 	// backend and/or filesystem type.
 	// return transfer: full, nullable: false
-	@(link_name="g_file_monitor_file")
+	@(link_name = "g_file_monitor_file")
 	file_monitor_file :: proc(file: ^File, flags: FileMonitorFlags, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^FileMonitor ---
 	// Starts a @mount_operation, mounting the volume that contains
 	// the file @location.
@@ -24910,10 +24910,10 @@ foreign lib {
 	// If @cancellable is not %NULL, then the operation can be cancelled by
 	// triggering the cancellable object from another thread. If the operation
 	// was cancelled, the error %G_IO_ERROR_CANCELLED will be returned.
-	@(link_name="g_file_mount_enclosing_volume")
+	@(link_name = "g_file_mount_enclosing_volume")
 	file_mount_enclosing_volume :: proc(location: ^File, flags: MountMountFlags, mount_operation: ^MountOperation, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes a mount operation started by g_file_mount_enclosing_volume().
-	@(link_name="g_file_mount_enclosing_volume_finish")
+	@(link_name = "g_file_mount_enclosing_volume_finish")
 	file_mount_enclosing_volume_finish :: proc(location: ^File, result: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
 	// Mounts a file of type G_FILE_TYPE_MOUNTABLE.
 	// Using @mount_operation, you can request callbacks when, for instance,
@@ -24926,14 +24926,14 @@ foreign lib {
 	// When the operation is finished, @callback will be called.
 	// You can then call g_file_mount_mountable_finish() to get
 	// the result of the operation.
-	@(link_name="g_file_mount_mountable")
+	@(link_name = "g_file_mount_mountable")
 	file_mount_mountable :: proc(file: ^File, flags: MountMountFlags, mount_operation: ^MountOperation, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes a mount operation. See g_file_mount_mountable() for details.
 	//
 	// Finish an asynchronous mount operation that was started
 	// with g_file_mount_mountable().
 	// return transfer: full, nullable: false
-	@(link_name="g_file_mount_mountable_finish")
+	@(link_name = "g_file_mount_mountable_finish")
 	file_mount_mountable_finish :: proc(file: ^File, result: ^AsyncResult, error_: ^^glib.Error) -> ^File ---
 	// Tries to move the file or directory @source to the location specified
 	// by @destination. If native move operations are supported then this is
@@ -24968,7 +24968,7 @@ foreign lib {
 	// %G_FILE_COPY_OVERWRITE is specified and the target is a file, then
 	// the %G_IO_ERROR_WOULD_RECURSE error may be returned (if the native
 	// move operation isn't available).
-	@(link_name="g_file_move")
+	@(link_name = "g_file_move")
 	file_move :: proc(source: ^File, destination: ^File, flags: FileCopyFlags, cancellable: ^Cancellable, progress_callback: FileProgressCallback, progress_callback_data: rawptr, error_: ^^glib.Error) -> b32 ---
 	// Asynchronously moves a file @source to the location of @destination. For details of the behaviour, see g_file_move().
 	//
@@ -24979,15 +24979,15 @@ foreign lib {
 	//
 	// When the operation is finished, @callback will be called. You can then call
 	// g_file_move_finish() to get the result of the operation.
-	@(link_name="g_file_move_async")
+	@(link_name = "g_file_move_async")
 	file_move_async :: proc(source: ^File, destination: ^File, flags: FileCopyFlags, io_priority: c.int, cancellable: ^Cancellable, progress_callback: FileProgressCallback, progress_callback_data: rawptr, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Version of [method@Gio.File.move_async] using closures instead of callbacks for
 	// easier binding in other languages.
-	@(link_name="g_file_move_async_with_closures")
+	@(link_name = "g_file_move_async_with_closures")
 	file_move_async_with_closures :: proc(source: ^File, destination: ^File, flags: FileCopyFlags, io_priority: c.int, cancellable: ^Cancellable, progress_callback_closure: ^gobject.Closure, ready_callback_closure: ^gobject.Closure) ---
 	// Finishes an asynchronous file movement, started with
 	// g_file_move_async().
-	@(link_name="g_file_move_finish")
+	@(link_name = "g_file_move_finish")
 	file_move_finish :: proc(file: ^File, result: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
 	// Opens an existing file for reading and writing. The result is
 	// a #GFileIOStream that can be used to read and write the contents
@@ -25006,7 +25006,7 @@ foreign lib {
 	// really need to do read and write streaming, rather than just opening
 	// for reading or writing.
 	// return transfer: full, nullable: false
-	@(link_name="g_file_open_readwrite")
+	@(link_name = "g_file_open_readwrite")
 	file_open_readwrite :: proc(file: ^File, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^FileIOStream ---
 	// Asynchronously opens @file for reading and writing.
 	//
@@ -25016,12 +25016,12 @@ foreign lib {
 	// When the operation is finished, @callback will be called.
 	// You can then call g_file_open_readwrite_finish() to get
 	// the result of the operation.
-	@(link_name="g_file_open_readwrite_async")
+	@(link_name = "g_file_open_readwrite_async")
 	file_open_readwrite_async :: proc(file: ^File, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes an asynchronous file read operation started with
 	// g_file_open_readwrite_async().
 	// return transfer: full, nullable: false
-	@(link_name="g_file_open_readwrite_finish")
+	@(link_name = "g_file_open_readwrite_finish")
 	file_open_readwrite_finish :: proc(file: ^File, res: ^AsyncResult, error_: ^^glib.Error) -> ^FileIOStream ---
 	// Exactly like g_file_get_path(), but caches the result via
 	// g_object_set_qdata_full().  This is useful for example in C
@@ -25031,7 +25031,7 @@ foreign lib {
 	//
 	// This call does no blocking I/O.
 	// return transfer: none, nullable: true
-	@(link_name="g_file_peek_path")
+	@(link_name = "g_file_peek_path")
 	file_peek_path :: proc(file: ^File) -> cstring ---
 	// Polls a file of type %G_FILE_TYPE_MOUNTABLE.
 	//
@@ -25042,13 +25042,13 @@ foreign lib {
 	// When the operation is finished, @callback will be called.
 	// You can then call g_file_mount_mountable_finish() to get
 	// the result of the operation.
-	@(link_name="g_file_poll_mountable")
+	@(link_name = "g_file_poll_mountable")
 	file_poll_mountable :: proc(file: ^File, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes a poll operation. See g_file_poll_mountable() for details.
 	//
 	// Finish an asynchronous poll operation that was polled
 	// with g_file_poll_mountable().
-	@(link_name="g_file_poll_mountable_finish")
+	@(link_name = "g_file_poll_mountable_finish")
 	file_poll_mountable_finish :: proc(file: ^File, result: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
 	// Returns the #GAppInfo that is registered as the default
 	// application to handle the file specified by @file.
@@ -25057,14 +25057,14 @@ foreign lib {
 	// triggering the cancellable object from another thread. If the operation
 	// was cancelled, the error %G_IO_ERROR_CANCELLED will be returned.
 	// return transfer: full, nullable: false
-	@(link_name="g_file_query_default_handler")
+	@(link_name = "g_file_query_default_handler")
 	file_query_default_handler :: proc(file: ^File, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^AppInfo ---
 	// Async version of g_file_query_default_handler().
-	@(link_name="g_file_query_default_handler_async")
+	@(link_name = "g_file_query_default_handler_async")
 	file_query_default_handler_async :: proc(file: ^File, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes a g_file_query_default_handler_async() operation.
 	// return transfer: full, nullable: false
-	@(link_name="g_file_query_default_handler_finish")
+	@(link_name = "g_file_query_default_handler_finish")
 	file_query_default_handler_finish :: proc(file: ^File, result: ^AsyncResult, error_: ^^glib.Error) -> ^AppInfo ---
 	// Utility function to check if a particular file exists.
 	//
@@ -25091,14 +25091,14 @@ foreign lib {
 	// have to fool users that something is possible and then just show an error
 	// dialog. If you do this, you should make sure to also handle the errors
 	// that can happen due to races when you execute the operation.
-	@(link_name="g_file_query_exists")
+	@(link_name = "g_file_query_exists")
 	file_query_exists :: proc(file: ^File, cancellable: ^Cancellable) -> b32 ---
 	// Utility function to inspect the #GFileType of a file. This is
 	// implemented using g_file_query_info() and as such does blocking I/O.
 	//
 	// The primary use case of this method is to check if a file is
 	// a regular file, directory, or symlink.
-	@(link_name="g_file_query_file_type")
+	@(link_name = "g_file_query_file_type")
 	file_query_file_type :: proc(file: ^File, flags: FileQueryInfoFlags, cancellable: ^Cancellable) -> FileType ---
 	// Similar to g_file_query_info(), but obtains information
 	// about the filesystem the @file is on, rather than the file itself.
@@ -25126,7 +25126,7 @@ foreign lib {
 	// be returned. Other errors are possible too, and depend on what
 	// kind of filesystem the file is on.
 	// return transfer: full, nullable: false
-	@(link_name="g_file_query_filesystem_info")
+	@(link_name = "g_file_query_filesystem_info")
 	file_query_filesystem_info :: proc(file: ^File, attributes: cstring, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^FileInfo ---
 	// Asynchronously gets the requested information about the filesystem
 	// that the specified @file is on. The result is a #GFileInfo object
@@ -25139,12 +25139,12 @@ foreign lib {
 	// When the operation is finished, @callback will be called. You can
 	// then call g_file_query_info_finish() to get the result of the
 	// operation.
-	@(link_name="g_file_query_filesystem_info_async")
+	@(link_name = "g_file_query_filesystem_info_async")
 	file_query_filesystem_info_async :: proc(file: ^File, attributes: cstring, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes an asynchronous filesystem info query.
 	// See g_file_query_filesystem_info_async().
 	// return transfer: full, nullable: false
-	@(link_name="g_file_query_filesystem_info_finish")
+	@(link_name = "g_file_query_filesystem_info_finish")
 	file_query_filesystem_info_finish :: proc(file: ^File, res: ^AsyncResult, error_: ^^glib.Error) -> ^FileInfo ---
 	// Gets the requested information about specified @file.
 	//
@@ -25190,7 +25190,7 @@ foreign lib {
 	// returned. Other errors are possible too, and depend on what kind of
 	// file system the file is on.
 	// return transfer: full, nullable: false
-	@(link_name="g_file_query_info")
+	@(link_name = "g_file_query_info")
 	file_query_info :: proc(file: ^File, attributes: cstring, flags: FileQueryInfoFlags, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^FileInfo ---
 	// Asynchronously gets the requested information about specified @file.
 	// The result is a #GFileInfo object that contains key-value attributes
@@ -25201,12 +25201,12 @@ foreign lib {
 	//
 	// When the operation is finished, @callback will be called. You can
 	// then call g_file_query_info_finish() to get the result of the operation.
-	@(link_name="g_file_query_info_async")
+	@(link_name = "g_file_query_info_async")
 	file_query_info_async :: proc(file: ^File, attributes: cstring, flags: FileQueryInfoFlags, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes an asynchronous file info query.
 	// See g_file_query_info_async().
 	// return transfer: full, nullable: false
-	@(link_name="g_file_query_info_finish")
+	@(link_name = "g_file_query_info_finish")
 	file_query_info_finish :: proc(file: ^File, res: ^AsyncResult, error_: ^^glib.Error) -> ^FileInfo ---
 	// Obtain the list of settable attributes for the file.
 	//
@@ -25219,7 +25219,7 @@ foreign lib {
 	// triggering the cancellable object from another thread. If the operation
 	// was cancelled, the error %G_IO_ERROR_CANCELLED will be returned.
 	// return transfer: full, nullable: false
-	@(link_name="g_file_query_settable_attributes")
+	@(link_name = "g_file_query_settable_attributes")
 	file_query_settable_attributes :: proc(file: ^File, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^FileAttributeInfoList ---
 	// Obtain the list of attribute namespaces where new attributes
 	// can be created by a user. An example of this is extended
@@ -25229,7 +25229,7 @@ foreign lib {
 	// triggering the cancellable object from another thread. If the operation
 	// was cancelled, the error %G_IO_ERROR_CANCELLED will be returned.
 	// return transfer: full, nullable: false
-	@(link_name="g_file_query_writable_namespaces")
+	@(link_name = "g_file_query_writable_namespaces")
 	file_query_writable_namespaces :: proc(file: ^File, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^FileAttributeInfoList ---
 	// Opens a file for reading. The result is a #GFileInputStream that
 	// can be used to read the contents of the file.
@@ -25243,7 +25243,7 @@ foreign lib {
 	// error will be returned. Other errors are possible too, and depend
 	// on what kind of filesystem the file is on.
 	// return transfer: full, nullable: false
-	@(link_name="g_file_read")
+	@(link_name = "g_file_read")
 	file_read :: proc(file: ^File, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^FileInputStream ---
 	// Asynchronously opens @file for reading.
 	//
@@ -25253,12 +25253,12 @@ foreign lib {
 	// When the operation is finished, @callback will be called.
 	// You can then call g_file_read_finish() to get the result
 	// of the operation.
-	@(link_name="g_file_read_async")
+	@(link_name = "g_file_read_async")
 	file_read_async :: proc(file: ^File, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes an asynchronous file read operation started with
 	// g_file_read_async().
 	// return transfer: full, nullable: false
-	@(link_name="g_file_read_finish")
+	@(link_name = "g_file_read_finish")
 	file_read_finish :: proc(file: ^File, res: ^AsyncResult, error_: ^^glib.Error) -> ^FileInputStream ---
 	// Returns an output stream for overwriting the file, possibly
 	// creating a backup copy of the file first. If the file doesn't exist,
@@ -25302,7 +25302,7 @@ foreign lib {
 	// %G_IO_ERROR_FILENAME_TOO_LONG will be returned. Other errors are
 	// possible too, and depend on what kind of filesystem the file is on.
 	// return transfer: full, nullable: false
-	@(link_name="g_file_replace")
+	@(link_name = "g_file_replace")
 	file_replace :: proc(file: ^File, etag: cstring, make_backup: b32, flags: FileCreateFlags, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^FileOutputStream ---
 	// Asynchronously overwrites the file, replacing the contents,
 	// possibly creating a backup copy of the file first.
@@ -25313,7 +25313,7 @@ foreign lib {
 	// When the operation is finished, @callback will be called.
 	// You can then call g_file_replace_finish() to get the result
 	// of the operation.
-	@(link_name="g_file_replace_async")
+	@(link_name = "g_file_replace_async")
 	file_replace_async :: proc(file: ^File, etag: cstring, make_backup: b32, flags: FileCreateFlags, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Replaces the contents of @file with @contents of @length bytes.
 	//
@@ -25331,7 +25331,7 @@ foreign lib {
 	//
 	// The returned @new_etag can be used to verify that the file hasn't
 	// changed the next time it is saved over.
-	@(link_name="g_file_replace_contents")
+	@(link_name = "g_file_replace_contents")
 	file_replace_contents :: proc(file: ^File, contents: [^]u8, length: c.size_t, etag: cstring, make_backup: b32, flags: FileCreateFlags, new_etag: ^cstring, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Starts an asynchronous replacement of @file with the given
 	// @contents of @length bytes. @etag will replace the document's
@@ -25352,7 +25352,7 @@ foreign lib {
 	// until @callback is called. See g_file_replace_contents_bytes_async()
 	// for a #GBytes version that will automatically hold a reference to the
 	// contents (without copying) for the duration of the call.
-	@(link_name="g_file_replace_contents_async")
+	@(link_name = "g_file_replace_contents_async")
 	file_replace_contents_async :: proc(file: ^File, contents: [^]u8, length: c.size_t, etag: cstring, make_backup: b32, flags: FileCreateFlags, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Same as g_file_replace_contents_async() but takes a #GBytes input instead.
 	// This function will keep a ref on @contents until the operation is done.
@@ -25362,17 +25362,17 @@ foreign lib {
 	// When this operation has completed, @callback will be called with
 	// @user_user data, and the operation can be finalized with
 	// g_file_replace_contents_finish().
-	@(link_name="g_file_replace_contents_bytes_async")
+	@(link_name = "g_file_replace_contents_bytes_async")
 	file_replace_contents_bytes_async :: proc(file: ^File, contents: ^glib.Bytes, etag: cstring, make_backup: b32, flags: FileCreateFlags, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes an asynchronous replace of the given @file. See
 	// g_file_replace_contents_async(). Sets @new_etag to the new entity
 	// tag for the document, if present.
-	@(link_name="g_file_replace_contents_finish")
+	@(link_name = "g_file_replace_contents_finish")
 	file_replace_contents_finish :: proc(file: ^File, res: ^AsyncResult, new_etag: ^cstring, error_: ^^glib.Error) -> b32 ---
 	// Finishes an asynchronous file replace operation started with
 	// g_file_replace_async().
 	// return transfer: full, nullable: false
-	@(link_name="g_file_replace_finish")
+	@(link_name = "g_file_replace_finish")
 	file_replace_finish :: proc(file: ^File, res: ^AsyncResult, error_: ^^glib.Error) -> ^FileOutputStream ---
 	// Returns an output stream for overwriting the file in readwrite mode,
 	// possibly creating a backup copy of the file first. If the file doesn't
@@ -25385,7 +25385,7 @@ foreign lib {
 	// supported, so make sure you really need to do read and write streaming,
 	// rather than just opening for reading or writing.
 	// return transfer: full, nullable: false
-	@(link_name="g_file_replace_readwrite")
+	@(link_name = "g_file_replace_readwrite")
 	file_replace_readwrite :: proc(file: ^File, etag: cstring, make_backup: b32, flags: FileCreateFlags, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^FileIOStream ---
 	// Asynchronously overwrites the file in read-write mode,
 	// replacing the contents, possibly creating a backup copy
@@ -25397,12 +25397,12 @@ foreign lib {
 	// When the operation is finished, @callback will be called.
 	// You can then call g_file_replace_readwrite_finish() to get
 	// the result of the operation.
-	@(link_name="g_file_replace_readwrite_async")
+	@(link_name = "g_file_replace_readwrite_async")
 	file_replace_readwrite_async :: proc(file: ^File, etag: cstring, make_backup: b32, flags: FileCreateFlags, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes an asynchronous file replace operation started with
 	// g_file_replace_readwrite_async().
 	// return transfer: full, nullable: false
-	@(link_name="g_file_replace_readwrite_finish")
+	@(link_name = "g_file_replace_readwrite_finish")
 	file_replace_readwrite_finish :: proc(file: ^File, res: ^AsyncResult, error_: ^^glib.Error) -> ^FileIOStream ---
 	// Resolves a relative path for @file to an absolute path.
 	//
@@ -25411,7 +25411,7 @@ foreign lib {
 	// If the @relative_path is an absolute path name, the resolution
 	// is done absolutely (without taking @file path as base).
 	// return transfer: full, nullable: false
-	@(link_name="g_file_resolve_relative_path")
+	@(link_name = "g_file_resolve_relative_path")
 	file_resolve_relative_path :: proc(file: ^File, relative_path: cstring) -> ^File ---
 	// Sets an attribute in the file with attribute name @attribute to @value_p.
 	//
@@ -25421,7 +25421,7 @@ foreign lib {
 	// If @cancellable is not %NULL, then the operation can be cancelled by
 	// triggering the cancellable object from another thread. If the operation
 	// was cancelled, the error %G_IO_ERROR_CANCELLED will be returned.
-	@(link_name="g_file_set_attribute")
+	@(link_name = "g_file_set_attribute")
 	file_set_attribute :: proc(file: ^File, attribute: cstring, type_: FileAttributeType, value_p: rawptr, flags: FileQueryInfoFlags, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Sets @attribute of type %G_FILE_ATTRIBUTE_TYPE_BYTE_STRING to @value.
 	// If @attribute is of a different type, this operation will fail,
@@ -25430,7 +25430,7 @@ foreign lib {
 	// If @cancellable is not %NULL, then the operation can be cancelled by
 	// triggering the cancellable object from another thread. If the operation
 	// was cancelled, the error %G_IO_ERROR_CANCELLED will be returned.
-	@(link_name="g_file_set_attribute_byte_string")
+	@(link_name = "g_file_set_attribute_byte_string")
 	file_set_attribute_byte_string :: proc(file: ^File, attribute: cstring, value: cstring, flags: FileQueryInfoFlags, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Sets @attribute of type %G_FILE_ATTRIBUTE_TYPE_INT32 to @value.
 	// If @attribute is of a different type, this operation will fail.
@@ -25438,7 +25438,7 @@ foreign lib {
 	// If @cancellable is not %NULL, then the operation can be cancelled by
 	// triggering the cancellable object from another thread. If the operation
 	// was cancelled, the error %G_IO_ERROR_CANCELLED will be returned.
-	@(link_name="g_file_set_attribute_int32")
+	@(link_name = "g_file_set_attribute_int32")
 	file_set_attribute_int32 :: proc(file: ^File, attribute: cstring, value: i32, flags: FileQueryInfoFlags, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Sets @attribute of type %G_FILE_ATTRIBUTE_TYPE_INT64 to @value.
 	// If @attribute is of a different type, this operation will fail.
@@ -25446,7 +25446,7 @@ foreign lib {
 	// If @cancellable is not %NULL, then the operation can be cancelled by
 	// triggering the cancellable object from another thread. If the operation
 	// was cancelled, the error %G_IO_ERROR_CANCELLED will be returned.
-	@(link_name="g_file_set_attribute_int64")
+	@(link_name = "g_file_set_attribute_int64")
 	file_set_attribute_int64 :: proc(file: ^File, attribute: cstring, value: i64, flags: FileQueryInfoFlags, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Sets @attribute of type %G_FILE_ATTRIBUTE_TYPE_STRING to @value.
 	// If @attribute is of a different type, this operation will fail.
@@ -25454,7 +25454,7 @@ foreign lib {
 	// If @cancellable is not %NULL, then the operation can be cancelled by
 	// triggering the cancellable object from another thread. If the operation
 	// was cancelled, the error %G_IO_ERROR_CANCELLED will be returned.
-	@(link_name="g_file_set_attribute_string")
+	@(link_name = "g_file_set_attribute_string")
 	file_set_attribute_string :: proc(file: ^File, attribute: cstring, value: cstring, flags: FileQueryInfoFlags, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Sets @attribute of type %G_FILE_ATTRIBUTE_TYPE_UINT32 to @value.
 	// If @attribute is of a different type, this operation will fail.
@@ -25462,7 +25462,7 @@ foreign lib {
 	// If @cancellable is not %NULL, then the operation can be cancelled by
 	// triggering the cancellable object from another thread. If the operation
 	// was cancelled, the error %G_IO_ERROR_CANCELLED will be returned.
-	@(link_name="g_file_set_attribute_uint32")
+	@(link_name = "g_file_set_attribute_uint32")
 	file_set_attribute_uint32 :: proc(file: ^File, attribute: cstring, value: u32, flags: FileQueryInfoFlags, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Sets @attribute of type %G_FILE_ATTRIBUTE_TYPE_UINT64 to @value.
 	// If @attribute is of a different type, this operation will fail.
@@ -25470,7 +25470,7 @@ foreign lib {
 	// If @cancellable is not %NULL, then the operation can be cancelled by
 	// triggering the cancellable object from another thread. If the operation
 	// was cancelled, the error %G_IO_ERROR_CANCELLED will be returned.
-	@(link_name="g_file_set_attribute_uint64")
+	@(link_name = "g_file_set_attribute_uint64")
 	file_set_attribute_uint64 :: proc(file: ^File, attribute: cstring, value: u64, flags: FileQueryInfoFlags, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Asynchronously sets the attributes of @file with @info.
 	//
@@ -25480,10 +25480,10 @@ foreign lib {
 	// When the operation is finished, @callback will be called.
 	// You can then call g_file_set_attributes_finish() to get
 	// the result of the operation.
-	@(link_name="g_file_set_attributes_async")
+	@(link_name = "g_file_set_attributes_async")
 	file_set_attributes_async :: proc(file: ^File, info: ^FileInfo, flags: FileQueryInfoFlags, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes setting an attribute started in g_file_set_attributes_async().
-	@(link_name="g_file_set_attributes_finish")
+	@(link_name = "g_file_set_attributes_finish")
 	file_set_attributes_finish :: proc(file: ^File, result: ^AsyncResult, info: ^^FileInfo, error_: ^^glib.Error) -> b32 ---
 	// Tries to set all attributes in the #GFileInfo on the target
 	// values, not stopping on the first error.
@@ -25497,7 +25497,7 @@ foreign lib {
 	// If @cancellable is not %NULL, then the operation can be cancelled by
 	// triggering the cancellable object from another thread. If the operation
 	// was cancelled, the error %G_IO_ERROR_CANCELLED will be returned.
-	@(link_name="g_file_set_attributes_from_info")
+	@(link_name = "g_file_set_attributes_from_info")
 	file_set_attributes_from_info :: proc(file: ^File, info: ^FileInfo, flags: FileQueryInfoFlags, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Renames @file to the specified display name.
 	//
@@ -25515,7 +25515,7 @@ foreign lib {
 	// triggering the cancellable object from another thread. If the operation
 	// was cancelled, the error %G_IO_ERROR_CANCELLED will be returned.
 	// return transfer: full, nullable: false
-	@(link_name="g_file_set_display_name")
+	@(link_name = "g_file_set_display_name")
 	file_set_display_name :: proc(file: ^File, display_name: cstring, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^File ---
 	// Asynchronously sets the display name for a given #GFile.
 	//
@@ -25525,12 +25525,12 @@ foreign lib {
 	// When the operation is finished, @callback will be called.
 	// You can then call g_file_set_display_name_finish() to get
 	// the result of the operation.
-	@(link_name="g_file_set_display_name_async")
+	@(link_name = "g_file_set_display_name_async")
 	file_set_display_name_async :: proc(file: ^File, display_name: cstring, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes setting a display name started with
 	// g_file_set_display_name_async().
 	// return transfer: full, nullable: false
-	@(link_name="g_file_set_display_name_finish")
+	@(link_name = "g_file_set_display_name_finish")
 	file_set_display_name_finish :: proc(file: ^File, res: ^AsyncResult, error_: ^^glib.Error) -> ^File ---
 	// Starts a file of type %G_FILE_TYPE_MOUNTABLE.
 	// Using @start_operation, you can request callbacks when, for instance,
@@ -25543,13 +25543,13 @@ foreign lib {
 	// When the operation is finished, @callback will be called.
 	// You can then call g_file_mount_mountable_finish() to get
 	// the result of the operation.
-	@(link_name="g_file_start_mountable")
+	@(link_name = "g_file_start_mountable")
 	file_start_mountable :: proc(file: ^File, flags: DriveStartFlags, start_operation: ^MountOperation, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes a start operation. See g_file_start_mountable() for details.
 	//
 	// Finish an asynchronous start operation that was started
 	// with g_file_start_mountable().
-	@(link_name="g_file_start_mountable_finish")
+	@(link_name = "g_file_start_mountable_finish")
 	file_start_mountable_finish :: proc(file: ^File, result: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
 	// Stops a file of type %G_FILE_TYPE_MOUNTABLE.
 	//
@@ -25560,19 +25560,19 @@ foreign lib {
 	// When the operation is finished, @callback will be called.
 	// You can then call g_file_stop_mountable_finish() to get
 	// the result of the operation.
-	@(link_name="g_file_stop_mountable")
+	@(link_name = "g_file_stop_mountable")
 	file_stop_mountable :: proc(file: ^File, flags: MountUnmountFlags, mount_operation: ^MountOperation, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes a stop operation, see g_file_stop_mountable() for details.
 	//
 	// Finish an asynchronous stop operation that was started
 	// with g_file_stop_mountable().
-	@(link_name="g_file_stop_mountable_finish")
+	@(link_name = "g_file_stop_mountable_finish")
 	file_stop_mountable_finish :: proc(file: ^File, result: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
 	// Checks if @file supports thread-default main contexts
 	// (see [method@GLib.MainContext.push_thread_default])
 	// If this returns %FALSE, you cannot perform asynchronous operations on
 	// @file in a thread that has a thread-default context.
-	@(link_name="g_file_supports_thread_contexts")
+	@(link_name = "g_file_supports_thread_contexts")
 	file_supports_thread_contexts :: proc(file: ^File) -> b32 ---
 	// Sends @file to the "Trashcan", if possible. This is similar to
 	// deleting it, but the user can recover it before emptying the trashcan.
@@ -25587,14 +25587,14 @@ foreign lib {
 	// If @cancellable is not %NULL, then the operation can be cancelled by
 	// triggering the cancellable object from another thread. If the operation
 	// was cancelled, the error %G_IO_ERROR_CANCELLED will be returned.
-	@(link_name="g_file_trash")
+	@(link_name = "g_file_trash")
 	file_trash :: proc(file: ^File, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Asynchronously sends @file to the Trash location, if possible.
-	@(link_name="g_file_trash_async")
+	@(link_name = "g_file_trash_async")
 	file_trash_async :: proc(file: ^File, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes an asynchronous file trashing operation, started with
 	// g_file_trash_async().
-	@(link_name="g_file_trash_finish")
+	@(link_name = "g_file_trash_finish")
 	file_trash_finish :: proc(file: ^File, result: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
 	// Unmounts a file of type G_FILE_TYPE_MOUNTABLE.
 	//
@@ -25605,13 +25605,13 @@ foreign lib {
 	// When the operation is finished, @callback will be called.
 	// You can then call g_file_unmount_mountable_finish() to get
 	// the result of the operation.
-	@(link_name="g_file_unmount_mountable")
+	@(link_name = "g_file_unmount_mountable")
 	file_unmount_mountable :: proc(file: ^File, flags: MountUnmountFlags, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes an unmount operation, see g_file_unmount_mountable() for details.
 	//
 	// Finish an asynchronous unmount operation that was started
 	// with g_file_unmount_mountable().
-	@(link_name="g_file_unmount_mountable_finish")
+	@(link_name = "g_file_unmount_mountable_finish")
 	file_unmount_mountable_finish :: proc(file: ^File, result: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
 	// Unmounts a file of type %G_FILE_TYPE_MOUNTABLE.
 	//
@@ -25622,14 +25622,14 @@ foreign lib {
 	// When the operation is finished, @callback will be called.
 	// You can then call g_file_unmount_mountable_finish() to get
 	// the result of the operation.
-	@(link_name="g_file_unmount_mountable_with_operation")
+	@(link_name = "g_file_unmount_mountable_with_operation")
 	file_unmount_mountable_with_operation :: proc(file: ^File, flags: MountUnmountFlags, mount_operation: ^MountOperation, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes an unmount operation,
 	// see g_file_unmount_mountable_with_operation() for details.
 	//
 	// Finish an asynchronous unmount operation that was started
 	// with g_file_unmount_mountable_with_operation().
-	@(link_name="g_file_unmount_mountable_with_operation_finish")
+	@(link_name = "g_file_unmount_mountable_with_operation_finish")
 	file_unmount_mountable_with_operation_finish :: proc(file: ^File, result: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
 	// Constructs a #GFile from a vector of elements using the correct
 	// separator for filenames.
@@ -25637,7 +25637,7 @@ foreign lib {
 	// Using this function is equivalent to calling g_build_filenamev(),
 	// followed by g_file_new_for_path() on the result.
 	// return transfer: full, nullable: false
-	@(link_name="g_file_new_build_filenamev")
+	@(link_name = "g_file_new_build_filenamev")
 	g_file_new_build_filenamev :: proc(args: [^]cstring) -> ^File ---
 	// Creates a #GFile with the given argument from the command line.
 	// The value of @arg can be either a URI, an absolute path or a
@@ -25654,7 +25654,7 @@ foreign lib {
 	// for you there.  It is also always possible to use this function with
 	// #GOptionContext arguments of type %G_OPTION_ARG_FILENAME.
 	// return transfer: full, nullable: false
-	@(link_name="g_file_new_for_commandline_arg")
+	@(link_name = "g_file_new_for_commandline_arg")
 	g_file_new_for_commandline_arg :: proc(arg: cstring) -> ^File ---
 	// Creates a #GFile with the given argument from the command line.
 	//
@@ -25668,20 +25668,20 @@ foreign lib {
 	//
 	// See also g_application_command_line_create_file_for_arg().
 	// return transfer: full, nullable: false
-	@(link_name="g_file_new_for_commandline_arg_and_cwd")
+	@(link_name = "g_file_new_for_commandline_arg_and_cwd")
 	g_file_new_for_commandline_arg_and_cwd :: proc(arg: cstring, cwd: cstring) -> ^File ---
 	// Constructs a #GFile for a given path. This operation never
 	// fails, but the returned object might not support any I/O
 	// operation if @path is malformed.
 	// return transfer: full, nullable: false
-	@(link_name="g_file_new_for_path")
+	@(link_name = "g_file_new_for_path")
 	g_file_new_for_path :: proc(path: cstring) -> ^File ---
 	// Constructs a #GFile for a given URI. This operation never
 	// fails, but the returned object might not support any I/O
 	// operation if @uri is malformed or if the uri type is
 	// not supported.
 	// return transfer: full, nullable: false
-	@(link_name="g_file_new_for_uri")
+	@(link_name = "g_file_new_for_uri")
 	g_file_new_for_uri :: proc(uri: cstring) -> ^File ---
 	// Opens a file in the preferred directory for temporary files (as
 	// returned by g_get_tmp_dir()) and returns a #GFile and
@@ -25694,7 +25694,7 @@ foreign lib {
 	// Unlike the other #GFile constructors, this will return %NULL if
 	// a temporary file could not be created.
 	// return transfer: full, nullable: false
-	@(link_name="g_file_new_tmp")
+	@(link_name = "g_file_new_tmp")
 	g_file_new_tmp :: proc(tmpl: cstring, iostream: ^^FileIOStream, error_: ^^glib.Error) -> ^File ---
 	// Asynchronously opens a file in the preferred directory for temporary files
 	//  (as returned by g_get_tmp_dir()) as g_file_new_tmp().
@@ -25702,7 +25702,7 @@ foreign lib {
 	// @tmpl should be a string in the GLib file name encoding
 	// containing a sequence of six 'X' characters, and containing no
 	// directory components. If it is %NULL, a default template is used.
-	@(link_name="g_file_new_tmp_async")
+	@(link_name = "g_file_new_tmp_async")
 	g_file_new_tmp_async :: proc(tmpl: cstring, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Asynchronously creates a directory in the preferred directory for
 	// temporary files (as returned by g_get_tmp_dir()) as g_dir_make_tmp().
@@ -25710,31 +25710,31 @@ foreign lib {
 	// @tmpl should be a string in the GLib file name encoding
 	// containing a sequence of six 'X' characters, and containing no
 	// directory components. If it is %NULL, a default template is used.
-	@(link_name="g_file_new_tmp_dir_async")
+	@(link_name = "g_file_new_tmp_dir_async")
 	g_file_new_tmp_dir_async :: proc(tmpl: cstring, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes a temporary directory creation started by
 	// g_file_new_tmp_dir_async().
 	// return transfer: full, nullable: false
-	@(link_name="g_file_new_tmp_dir_finish")
+	@(link_name = "g_file_new_tmp_dir_finish")
 	g_file_new_tmp_dir_finish :: proc(result: ^AsyncResult, error_: ^^glib.Error) -> ^File ---
 	// Finishes a temporary file creation started by g_file_new_tmp_async().
 	// return transfer: full, nullable: false
-	@(link_name="g_file_new_tmp_finish")
+	@(link_name = "g_file_new_tmp_finish")
 	g_file_new_tmp_finish :: proc(result: ^AsyncResult, iostream: ^^FileIOStream, error_: ^^glib.Error) -> ^File ---
 	// Constructs a #GFile with the given @parse_name (i.e. something
 	// given by g_file_get_parse_name()). This operation never fails,
 	// but the returned object might not support any I/O operation if
 	// the @parse_name cannot be parsed.
 	// return transfer: full, nullable: false
-	@(link_name="g_file_parse_name")
+	@(link_name = "g_file_parse_name")
 	g_file_parse_name :: proc(parse_name: cstring) -> ^File ---
-	@(link_name="g_icon_get_type")
+	@(link_name = "g_icon_get_type")
 	icon_get_type :: proc() -> c.size_t ---
 	// Checks if two icons are equal.
-	@(link_name="g_icon_equal")
+	@(link_name = "g_icon_equal")
 	icon_equal :: proc(icon1: ^Icon, icon2: ^Icon) -> b32 ---
 	// Gets a hash for an icon.
-	@(link_name="g_icon_hash")
+	@(link_name = "g_icon_hash")
 	icon_hash :: proc(icon: ^Icon) -> c.uint ---
 	// Serializes a #GIcon into a #GVariant. An equivalent #GIcon can be retrieved
 	// back by calling g_icon_deserialize() on the returned value.
@@ -25742,7 +25742,7 @@ foreign lib {
 	// makes sense to transfer the #GVariant between processes on the same machine,
 	// (as opposed to over the network), and within the same file system namespace.
 	// return transfer: full, nullable: true
-	@(link_name="g_icon_serialize")
+	@(link_name = "g_icon_serialize")
 	icon_serialize :: proc(icon: ^Icon) -> ^glib.Variant ---
 	// Generates a textual representation of @icon that can be used for
 	// serialization such as when passing @icon to a different process or
@@ -25761,11 +25761,11 @@ foreign lib {
 	// - If @icon is a #GThemedIcon with exactly one name and no fallbacks,
 	//   the encoding is simply the name (such as `network-server`).
 	// return transfer: full, nullable: true
-	@(link_name="g_icon_to_string")
+	@(link_name = "g_icon_to_string")
 	icon_to_string :: proc(icon: ^Icon) -> cstring ---
 	// Deserializes a #GIcon previously serialized using g_icon_serialize().
 	// return transfer: full, nullable: true
-	@(link_name="g_icon_deserialize")
+	@(link_name = "g_icon_deserialize")
 	g_icon_deserialize :: proc(value: ^glib.Variant) -> ^Icon ---
 	// Generate a #GIcon instance from @str. This function can fail if
 	// @str is not valid - see g_icon_to_string() for discussion.
@@ -25774,9 +25774,9 @@ foreign lib {
 	// implementations you need to ensure that each #GType is registered
 	// with the type system prior to calling g_icon_new_for_string().
 	// return transfer: full, nullable: false
-	@(link_name="g_icon_new_for_string")
+	@(link_name = "g_icon_new_for_string")
 	g_icon_new_for_string :: proc(str: cstring, error_: ^^glib.Error) -> ^Icon ---
-	@(link_name="g_initable_get_type")
+	@(link_name = "g_initable_get_type")
 	initable_get_type :: proc() -> c.size_t ---
 	// Initializes the object implementing the interface.
 	//
@@ -25816,15 +25816,15 @@ foreign lib {
 	// In this pattern, a caller would expect to be able to call g_initable_init()
 	// on the result of g_object_new(), regardless of whether it is in fact a new
 	// instance.
-	@(link_name="g_initable_init")
+	@(link_name = "g_initable_init")
 	initable_init :: proc(initable: ^Initable, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Helper function for constructing #GInitable object. This is
 	// similar to g_object_newv() but also initializes the object
 	// and returns %NULL, setting an error on failure.
 	// return transfer: full, nullable: false
-	@(link_name="g_initable_newv")
+	@(link_name = "g_initable_newv")
 	g_initable_newv :: proc(object_type: c.size_t, n_parameters: c.uint, parameters: [^]gobject.Parameter, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^gobject.Object ---
-	@(link_name="g_list_model_get_type")
+	@(link_name = "g_list_model_get_type")
 	list_model_get_type :: proc() -> c.size_t ---
 	// Gets the type of the items in @list.
 	//
@@ -25834,14 +25834,14 @@ foreign lib {
 	//
 	// The item type of a #GListModel can not change during the life of the
 	// model.
-	@(link_name="g_list_model_get_item_type")
+	@(link_name = "g_list_model_get_item_type")
 	list_model_get_item_type :: proc(list: ^ListModel) -> c.size_t ---
 	// Gets the number of items in @list.
 	//
 	// Depending on the model implementation, calling this function may be
 	// less efficient than iterating the list with increasing values for
 	// @position until g_list_model_get_item() returns %NULL.
-	@(link_name="g_list_model_get_n_items")
+	@(link_name = "g_list_model_get_n_items")
 	list_model_get_n_items :: proc(list: ^ListModel) -> c.uint ---
 	// Get the item at @position.
 	//
@@ -25856,7 +25856,7 @@ foreign lib {
 	//
 	// See also: g_list_model_get_n_items()
 	// return transfer: full, nullable: true
-	@(link_name="g_list_model_get_object")
+	@(link_name = "g_list_model_get_object")
 	list_model_get_object :: proc(list: ^ListModel, position: c.uint) -> ^gobject.Object ---
 	// Emits the #GListModel::items-changed signal on @list.
 	//
@@ -25878,99 +25878,99 @@ foreign lib {
 	// series of accesses to the model via the API, without returning to the
 	// mainloop, and without calling other code, will continue to view the
 	// same contents of the model.
-	@(link_name="g_list_model_items_changed")
+	@(link_name = "g_list_model_items_changed")
 	list_model_items_changed :: proc(list: ^ListModel, position: c.uint, removed: c.uint, added: c.uint) ---
-	@(link_name="g_loadable_icon_get_type")
+	@(link_name = "g_loadable_icon_get_type")
 	loadable_icon_get_type :: proc() -> c.size_t ---
 	// Loads a loadable icon. For the asynchronous version of this function,
 	// see g_loadable_icon_load_async().
 	// return transfer: full, nullable: false
-	@(link_name="g_loadable_icon_load")
+	@(link_name = "g_loadable_icon_load")
 	loadable_icon_load :: proc(icon: ^LoadableIcon, size: c.int, type_: ^cstring, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^InputStream ---
 	// Loads an icon asynchronously. To finish this function, see
 	// g_loadable_icon_load_finish(). For the synchronous, blocking
 	// version of this function, see g_loadable_icon_load().
-	@(link_name="g_loadable_icon_load_async")
+	@(link_name = "g_loadable_icon_load_async")
 	loadable_icon_load_async :: proc(icon: ^LoadableIcon, size: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes an asynchronous icon load started in g_loadable_icon_load_async().
 	// return transfer: full, nullable: false
-	@(link_name="g_loadable_icon_load_finish")
+	@(link_name = "g_loadable_icon_load_finish")
 	loadable_icon_load_finish :: proc(icon: ^LoadableIcon, res: ^AsyncResult, type_: ^cstring, error_: ^^glib.Error) -> ^InputStream ---
-	@(link_name="g_memory_monitor_get_type")
+	@(link_name = "g_memory_monitor_get_type")
 	memory_monitor_get_type :: proc() -> c.size_t ---
 	// Gets a reference to the default #GMemoryMonitor for the system.
 	// return transfer: full, nullable: false
-	@(link_name="g_memory_monitor_dup_default")
+	@(link_name = "g_memory_monitor_dup_default")
 	g_memory_monitor_dup_default :: proc() -> ^MemoryMonitor ---
-	@(link_name="g_mount_get_type")
+	@(link_name = "g_mount_get_type")
 	mount_get_type :: proc() -> c.size_t ---
 	// Checks if @mount can be ejected.
-	@(link_name="g_mount_can_eject")
+	@(link_name = "g_mount_can_eject")
 	mount_can_eject :: proc(mount: ^Mount) -> b32 ---
 	// Checks if @mount can be unmounted.
-	@(link_name="g_mount_can_unmount")
+	@(link_name = "g_mount_can_unmount")
 	mount_can_unmount :: proc(mount: ^Mount) -> b32 ---
 	// Ejects a mount. This is an asynchronous operation, and is
 	// finished by calling g_mount_eject_finish() with the @mount
 	// and #GAsyncResult data returned in the @callback.
-	@(link_name="g_mount_eject")
+	@(link_name = "g_mount_eject")
 	mount_eject :: proc(mount: ^Mount, flags: MountUnmountFlags, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes ejecting a mount. If any errors occurred during the operation,
 	// @error will be set to contain the errors and %FALSE will be returned.
-	@(link_name="g_mount_eject_finish")
+	@(link_name = "g_mount_eject_finish")
 	mount_eject_finish :: proc(mount: ^Mount, result: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
 	// Ejects a mount. This is an asynchronous operation, and is
 	// finished by calling g_mount_eject_with_operation_finish() with the @mount
 	// and #GAsyncResult data returned in the @callback.
-	@(link_name="g_mount_eject_with_operation")
+	@(link_name = "g_mount_eject_with_operation")
 	mount_eject_with_operation :: proc(mount: ^Mount, flags: MountUnmountFlags, mount_operation: ^MountOperation, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes ejecting a mount. If any errors occurred during the operation,
 	// @error will be set to contain the errors and %FALSE will be returned.
-	@(link_name="g_mount_eject_with_operation_finish")
+	@(link_name = "g_mount_eject_with_operation_finish")
 	mount_eject_with_operation_finish :: proc(mount: ^Mount, result: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
 	// Gets the default location of @mount. The default location of the given
 	// @mount is a path that reflects the main entry point for the user (e.g.
 	// the home directory, or the root of the volume).
 	// return transfer: full, nullable: false
-	@(link_name="g_mount_get_default_location")
+	@(link_name = "g_mount_get_default_location")
 	mount_get_default_location :: proc(mount: ^Mount) -> ^File ---
 	// Gets the drive for the @mount.
 	//
 	// This is a convenience method for getting the #GVolume and then
 	// using that object to get the #GDrive.
 	// return transfer: full, nullable: true
-	@(link_name="g_mount_get_drive")
+	@(link_name = "g_mount_get_drive")
 	mount_get_drive :: proc(mount: ^Mount) -> ^Drive ---
 	// Gets the icon for @mount.
 	// return transfer: full, nullable: false
-	@(link_name="g_mount_get_icon")
+	@(link_name = "g_mount_get_icon")
 	mount_get_icon :: proc(mount: ^Mount) -> ^Icon ---
 	// Gets the name of @mount.
 	// return transfer: full, nullable: false
-	@(link_name="g_mount_get_name")
+	@(link_name = "g_mount_get_name")
 	mount_get_name :: proc(mount: ^Mount) -> cstring ---
 	// Gets the root directory on @mount.
 	// return transfer: full, nullable: false
-	@(link_name="g_mount_get_root")
+	@(link_name = "g_mount_get_root")
 	mount_get_root :: proc(mount: ^Mount) -> ^File ---
 	// Gets the sort key for @mount, if any.
 	// return transfer: none, nullable: true
-	@(link_name="g_mount_get_sort_key")
+	@(link_name = "g_mount_get_sort_key")
 	mount_get_sort_key :: proc(mount: ^Mount) -> cstring ---
 	// Gets the symbolic icon for @mount.
 	// return transfer: full, nullable: false
-	@(link_name="g_mount_get_symbolic_icon")
+	@(link_name = "g_mount_get_symbolic_icon")
 	mount_get_symbolic_icon :: proc(mount: ^Mount) -> ^Icon ---
 	// Gets the UUID for the @mount. The reference is typically based on
 	// the file system UUID for the mount in question and should be
 	// considered an opaque string. Returns %NULL if there is no UUID
 	// available.
 	// return transfer: full, nullable: true
-	@(link_name="g_mount_get_uuid")
+	@(link_name = "g_mount_get_uuid")
 	mount_get_uuid :: proc(mount: ^Mount) -> cstring ---
 	// Gets the volume for the @mount.
 	// return transfer: full, nullable: true
-	@(link_name="g_mount_get_volume")
+	@(link_name = "g_mount_get_volume")
 	mount_get_volume :: proc(mount: ^Mount) -> ^Volume ---
 	// Tries to guess the type of content stored on @mount. Returns one or
 	// more textual identifiers of well-known content types (typically
@@ -25983,7 +25983,7 @@ foreign lib {
 	// g_mount_guess_content_type_sync() for the synchronous version), and
 	// is finished by calling g_mount_guess_content_type_finish() with the
 	// @mount and #GAsyncResult data returned in the @callback.
-	@(link_name="g_mount_guess_content_type")
+	@(link_name = "g_mount_guess_content_type")
 	mount_guess_content_type :: proc(mount: ^Mount, force_rescan: b32, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes guessing content types of @mount. If any errors occurred
 	// during the operation, @error will be set to contain the errors and
@@ -25991,7 +25991,7 @@ foreign lib {
 	// %G_IO_ERROR_NOT_SUPPORTED if the mount does not support content
 	// guessing.
 	// return transfer: full, nullable: false
-	@(link_name="g_mount_guess_content_type_finish")
+	@(link_name = "g_mount_guess_content_type_finish")
 	mount_guess_content_type_finish :: proc(mount: ^Mount, result: ^AsyncResult, error_: ^^glib.Error) -> [^]cstring ---
 	// Tries to guess the type of content stored on @mount. Returns one or
 	// more textual identifiers of well-known content types (typically
@@ -26003,7 +26003,7 @@ foreign lib {
 	// This is a synchronous operation and as such may block doing IO;
 	// see g_mount_guess_content_type() for the asynchronous version.
 	// return transfer: full, nullable: false
-	@(link_name="g_mount_guess_content_type_sync")
+	@(link_name = "g_mount_guess_content_type_sync")
 	mount_guess_content_type_sync :: proc(mount: ^Mount, force_rescan: b32, cancellable: ^Cancellable, error_: ^^glib.Error) -> [^]cstring ---
 	// Determines if @mount is shadowed. Applications or libraries should
 	// avoid displaying @mount in the user interface if it is shadowed.
@@ -26028,7 +26028,7 @@ foreign lib {
 	// The proxy monitor in GVfs 2.26 and later, automatically creates and
 	// manage shadow mounts (and shadows the underlying mount) if the
 	// activation root on a #GVolume is set.
-	@(link_name="g_mount_is_shadowed")
+	@(link_name = "g_mount_is_shadowed")
 	mount_is_shadowed :: proc(mount: ^Mount) -> b32 ---
 	// Remounts a mount. This is an asynchronous operation, and is
 	// finished by calling g_mount_remount_finish() with the @mount
@@ -26039,43 +26039,43 @@ foreign lib {
 	// take affect. While this is semantically equivalent with unmounting
 	// and then remounting not all backends might need to actually be
 	// unmounted.
-	@(link_name="g_mount_remount")
+	@(link_name = "g_mount_remount")
 	mount_remount :: proc(mount: ^Mount, flags: MountMountFlags, mount_operation: ^MountOperation, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes remounting a mount. If any errors occurred during the operation,
 	// @error will be set to contain the errors and %FALSE will be returned.
-	@(link_name="g_mount_remount_finish")
+	@(link_name = "g_mount_remount_finish")
 	mount_remount_finish :: proc(mount: ^Mount, result: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
 	// Increments the shadow count on @mount. Usually used by
 	// #GVolumeMonitor implementations when creating a shadow mount for
 	// @mount, see g_mount_is_shadowed() for more information. The caller
 	// will need to emit the #GMount::changed signal on @mount manually.
-	@(link_name="g_mount_shadow")
+	@(link_name = "g_mount_shadow")
 	mount_shadow :: proc(mount: ^Mount) ---
 	// Unmounts a mount. This is an asynchronous operation, and is
 	// finished by calling g_mount_unmount_finish() with the @mount
 	// and #GAsyncResult data returned in the @callback.
-	@(link_name="g_mount_unmount")
+	@(link_name = "g_mount_unmount")
 	mount_unmount :: proc(mount: ^Mount, flags: MountUnmountFlags, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes unmounting a mount. If any errors occurred during the operation,
 	// @error will be set to contain the errors and %FALSE will be returned.
-	@(link_name="g_mount_unmount_finish")
+	@(link_name = "g_mount_unmount_finish")
 	mount_unmount_finish :: proc(mount: ^Mount, result: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
 	// Unmounts a mount. This is an asynchronous operation, and is
 	// finished by calling g_mount_unmount_with_operation_finish() with the @mount
 	// and #GAsyncResult data returned in the @callback.
-	@(link_name="g_mount_unmount_with_operation")
+	@(link_name = "g_mount_unmount_with_operation")
 	mount_unmount_with_operation :: proc(mount: ^Mount, flags: MountUnmountFlags, mount_operation: ^MountOperation, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes unmounting a mount. If any errors occurred during the operation,
 	// @error will be set to contain the errors and %FALSE will be returned.
-	@(link_name="g_mount_unmount_with_operation_finish")
+	@(link_name = "g_mount_unmount_with_operation_finish")
 	mount_unmount_with_operation_finish :: proc(mount: ^Mount, result: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
 	// Decrements the shadow count on @mount. Usually used by
 	// #GVolumeMonitor implementations when destroying a shadow mount for
 	// @mount, see g_mount_is_shadowed() for more information. The caller
 	// will need to emit the #GMount::changed signal on @mount manually.
-	@(link_name="g_mount_unshadow")
+	@(link_name = "g_mount_unshadow")
 	mount_unshadow :: proc(mount: ^Mount) ---
-	@(link_name="g_network_monitor_get_type")
+	@(link_name = "g_network_monitor_get_type")
 	network_monitor_get_type :: proc() -> c.size_t ---
 	// Attempts to determine whether or not the host pointed to by
 	// @connectable can be reached, without actually trying to connect to
@@ -26094,7 +26094,7 @@ foreign lib {
 	// @connectable, it may still block for a brief period of time (eg,
 	// trying to do multicast DNS on the local network), so if you do not
 	// want to block, you should use g_network_monitor_can_reach_async().
-	@(link_name="g_network_monitor_can_reach")
+	@(link_name = "g_network_monitor_can_reach")
 	network_monitor_can_reach :: proc(monitor: ^NetworkMonitor, connectable: ^SocketConnectable, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Asynchronously attempts to determine whether or not the host
 	// pointed to by @connectable can be reached, without actually
@@ -26105,11 +26105,11 @@ foreign lib {
 	// When the operation is finished, @callback will be called.
 	// You can then call g_network_monitor_can_reach_finish()
 	// to get the result of the operation.
-	@(link_name="g_network_monitor_can_reach_async")
+	@(link_name = "g_network_monitor_can_reach_async")
 	network_monitor_can_reach_async :: proc(monitor: ^NetworkMonitor, connectable: ^SocketConnectable, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes an async network connectivity test.
 	// See g_network_monitor_can_reach_async().
-	@(link_name="g_network_monitor_can_reach_finish")
+	@(link_name = "g_network_monitor_can_reach_finish")
 	network_monitor_can_reach_finish :: proc(monitor: ^NetworkMonitor, result: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
 	// Gets a more detailed networking state than
 	// g_network_monitor_get_network_available().
@@ -26130,22 +26130,22 @@ foreign lib {
 	// reachable but others are not. In this case, applications can
 	// attempt to connect to remote servers, but should gracefully fall
 	// back to their "offline" behavior if the connection attempt fails.
-	@(link_name="g_network_monitor_get_connectivity")
+	@(link_name = "g_network_monitor_get_connectivity")
 	network_monitor_get_connectivity :: proc(monitor: ^NetworkMonitor) -> NetworkConnectivity ---
 	// Checks if the network is available. "Available" here means that the
 	// system has a default route available for at least one of IPv4 or
 	// IPv6. It does not necessarily imply that the public Internet is
 	// reachable. See #GNetworkMonitor:network-available for more details.
-	@(link_name="g_network_monitor_get_network_available")
+	@(link_name = "g_network_monitor_get_network_available")
 	network_monitor_get_network_available :: proc(monitor: ^NetworkMonitor) -> b32 ---
 	// Checks if the network is metered.
 	// See #GNetworkMonitor:network-metered for more details.
-	@(link_name="g_network_monitor_get_network_metered")
+	@(link_name = "g_network_monitor_get_network_metered")
 	network_monitor_get_network_metered :: proc(monitor: ^NetworkMonitor) -> b32 ---
 	// Gets the default #GNetworkMonitor for the system.
-	@(link_name="g_network_monitor_get_default")
+	@(link_name = "g_network_monitor_get_default")
 	g_network_monitor_get_default :: proc() -> ^NetworkMonitor ---
-	@(link_name="g_pollable_input_stream_get_type")
+	@(link_name = "g_pollable_input_stream_get_type")
 	pollable_input_stream_get_type :: proc() -> c.size_t ---
 	// Checks if @stream is actually pollable. Some classes may implement
 	// #GPollableInputStream but have only certain instances of that class
@@ -26154,7 +26154,7 @@ foreign lib {
 	//
 	// For any given stream, the value returned by this method is constant;
 	// a stream cannot switch from pollable to non-pollable or vice versa.
-	@(link_name="g_pollable_input_stream_can_poll")
+	@(link_name = "g_pollable_input_stream_can_poll")
 	pollable_input_stream_can_poll :: proc(stream: ^PollableInputStream) -> b32 ---
 	// Creates a #GSource that triggers when @stream can be read, or
 	// @cancellable is triggered or an error occurs. The callback on the
@@ -26168,7 +26168,7 @@ foreign lib {
 	// The behaviour of this method is undefined if
 	// g_pollable_input_stream_can_poll() returns %FALSE for @stream.
 	// return transfer: full, nullable: false
-	@(link_name="g_pollable_input_stream_create_source")
+	@(link_name = "g_pollable_input_stream_create_source")
 	pollable_input_stream_create_source :: proc(stream: ^PollableInputStream, cancellable: ^Cancellable) -> ^glib.Source ---
 	// Checks if @stream can be read.
 	//
@@ -26181,7 +26181,7 @@ foreign lib {
 	//
 	// The behaviour of this method is undefined if
 	// g_pollable_input_stream_can_poll() returns %FALSE for @stream.
-	@(link_name="g_pollable_input_stream_is_readable")
+	@(link_name = "g_pollable_input_stream_is_readable")
 	pollable_input_stream_is_readable :: proc(stream: ^PollableInputStream) -> b32 ---
 	// Attempts to read up to @count bytes from @stream into @buffer, as
 	// with g_input_stream_read(). If @stream is not currently readable,
@@ -26197,9 +26197,9 @@ foreign lib {
 	//
 	// The behaviour of this method is undefined if
 	// g_pollable_input_stream_can_poll() returns %FALSE for @stream.
-	@(link_name="g_pollable_input_stream_read_nonblocking")
+	@(link_name = "g_pollable_input_stream_read_nonblocking")
 	pollable_input_stream_read_nonblocking :: proc(stream: ^PollableInputStream, buffer: [^]u8, count: c.size_t, cancellable: ^Cancellable, error_: ^^glib.Error) -> c.ssize_t ---
-	@(link_name="g_pollable_output_stream_get_type")
+	@(link_name = "g_pollable_output_stream_get_type")
 	pollable_output_stream_get_type :: proc() -> c.size_t ---
 	// Checks if @stream is actually pollable. Some classes may implement
 	// #GPollableOutputStream but have only certain instances of that
@@ -26208,7 +26208,7 @@ foreign lib {
 	//
 	// For any given stream, the value returned by this method is constant;
 	// a stream cannot switch from pollable to non-pollable or vice versa.
-	@(link_name="g_pollable_output_stream_can_poll")
+	@(link_name = "g_pollable_output_stream_can_poll")
 	pollable_output_stream_can_poll :: proc(stream: ^PollableOutputStream) -> b32 ---
 	// Creates a #GSource that triggers when @stream can be written, or
 	// @cancellable is triggered or an error occurs. The callback on the
@@ -26222,7 +26222,7 @@ foreign lib {
 	// The behaviour of this method is undefined if
 	// g_pollable_output_stream_can_poll() returns %FALSE for @stream.
 	// return transfer: full, nullable: false
-	@(link_name="g_pollable_output_stream_create_source")
+	@(link_name = "g_pollable_output_stream_create_source")
 	pollable_output_stream_create_source :: proc(stream: ^PollableOutputStream, cancellable: ^Cancellable) -> ^glib.Source ---
 	// Checks if @stream can be written.
 	//
@@ -26235,7 +26235,7 @@ foreign lib {
 	//
 	// The behaviour of this method is undefined if
 	// g_pollable_output_stream_can_poll() returns %FALSE for @stream.
-	@(link_name="g_pollable_output_stream_is_writable")
+	@(link_name = "g_pollable_output_stream_is_writable")
 	pollable_output_stream_is_writable :: proc(stream: ^PollableOutputStream) -> b32 ---
 	// Attempts to write up to @count bytes from @buffer to @stream, as
 	// with g_output_stream_write(). If @stream is not currently writable,
@@ -26255,7 +26255,7 @@ foreign lib {
 	//
 	// The behaviour of this method is undefined if
 	// g_pollable_output_stream_can_poll() returns %FALSE for @stream.
-	@(link_name="g_pollable_output_stream_write_nonblocking")
+	@(link_name = "g_pollable_output_stream_write_nonblocking")
 	pollable_output_stream_write_nonblocking :: proc(stream: ^PollableOutputStream, buffer: [^]u8, count: c.size_t, cancellable: ^Cancellable, error_: ^^glib.Error) -> c.ssize_t ---
 	// Attempts to write the bytes contained in the @n_vectors @vectors to @stream,
 	// as with g_output_stream_writev(). If @stream is not currently writable,
@@ -26276,36 +26276,36 @@ foreign lib {
 	//
 	// The behaviour of this method is undefined if
 	// g_pollable_output_stream_can_poll() returns %FALSE for @stream.
-	@(link_name="g_pollable_output_stream_writev_nonblocking")
+	@(link_name = "g_pollable_output_stream_writev_nonblocking")
 	pollable_output_stream_writev_nonblocking :: proc(stream: ^PollableOutputStream, vectors: [^]OutputVector, n_vectors: c.size_t, bytes_written: ^c.size_t, cancellable: ^Cancellable, error_: ^^glib.Error) -> PollableReturn ---
-	@(link_name="g_power_profile_monitor_get_type")
+	@(link_name = "g_power_profile_monitor_get_type")
 	power_profile_monitor_get_type :: proc() -> c.size_t ---
 	// Gets whether the system is in “Power Saver” mode.
 	//
 	// You are expected to listen to the
 	// #GPowerProfileMonitor::notify::power-saver-enabled signal to know when the profile has
 	// changed.
-	@(link_name="g_power_profile_monitor_get_power_saver_enabled")
+	@(link_name = "g_power_profile_monitor_get_power_saver_enabled")
 	power_profile_monitor_get_power_saver_enabled :: proc(monitor: ^PowerProfileMonitor) -> b32 ---
 	// Gets a reference to the default #GPowerProfileMonitor for the system.
 	// return transfer: full, nullable: false
-	@(link_name="g_power_profile_monitor_dup_default")
+	@(link_name = "g_power_profile_monitor_dup_default")
 	g_power_profile_monitor_dup_default :: proc() -> ^PowerProfileMonitor ---
-	@(link_name="g_proxy_get_type")
+	@(link_name = "g_proxy_get_type")
 	proxy_get_type :: proc() -> c.size_t ---
 	// Given @connection to communicate with a proxy (eg, a
 	// #GSocketConnection that is connected to the proxy server), this
 	// does the necessary handshake to connect to @proxy_address, and if
 	// required, wraps the #GIOStream to handle proxy payload.
 	// return transfer: full, nullable: false
-	@(link_name="g_proxy_connect")
+	@(link_name = "g_proxy_connect")
 	proxy_connect :: proc(proxy: ^Proxy, connection: ^IOStream, proxy_address: ^ProxyAddress, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^IOStream ---
 	// Asynchronous version of g_proxy_connect().
-	@(link_name="g_proxy_connect_async")
+	@(link_name = "g_proxy_connect_async")
 	proxy_connect_async :: proc(proxy: ^Proxy, connection: ^IOStream, proxy_address: ^ProxyAddress, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// See g_proxy_connect().
 	// return transfer: full, nullable: false
-	@(link_name="g_proxy_connect_finish")
+	@(link_name = "g_proxy_connect_finish")
 	proxy_connect_finish :: proc(proxy: ^Proxy, result: ^AsyncResult, error_: ^^glib.Error) -> ^IOStream ---
 	// Some proxy protocols expect to be passed a hostname, which they
 	// will resolve to an IP address themselves. Others, like SOCKS4, do
@@ -26314,19 +26314,19 @@ foreign lib {
 	// should resolve the destination hostname first, and then pass a
 	// #GProxyAddress containing the stringified IP address to
 	// g_proxy_connect() or g_proxy_connect_async().
-	@(link_name="g_proxy_supports_hostname")
+	@(link_name = "g_proxy_supports_hostname")
 	proxy_supports_hostname :: proc(proxy: ^Proxy) -> b32 ---
 	// Find the `gio-proxy` extension point for a proxy implementation that supports
 	// the specified protocol.
 	// return transfer: full, nullable: true
-	@(link_name="g_proxy_get_default_for_protocol")
+	@(link_name = "g_proxy_get_default_for_protocol")
 	g_proxy_get_default_for_protocol :: proc(protocol: cstring) -> ^Proxy ---
-	@(link_name="g_proxy_resolver_get_type")
+	@(link_name = "g_proxy_resolver_get_type")
 	proxy_resolver_get_type :: proc() -> c.size_t ---
 	// Checks if @resolver can be used on this system. (This is used
 	// internally; g_proxy_resolver_get_default() will only return a proxy
 	// resolver that returns %TRUE for this method.)
-	@(link_name="g_proxy_resolver_is_supported")
+	@(link_name = "g_proxy_resolver_is_supported")
 	proxy_resolver_is_supported :: proc(resolver: ^ProxyResolver) -> b32 ---
 	// Looks into the system proxy configuration to determine what proxy,
 	// if any, to use to connect to @uri. The returned proxy URIs are of
@@ -26344,22 +26344,22 @@ foreign lib {
 	// Direct connection should not be attempted unless it is part of the
 	// returned array of proxies.
 	// return transfer: full, nullable: false
-	@(link_name="g_proxy_resolver_lookup")
+	@(link_name = "g_proxy_resolver_lookup")
 	proxy_resolver_lookup :: proc(resolver: ^ProxyResolver, uri: cstring, cancellable: ^Cancellable, error_: ^^glib.Error) -> [^]cstring ---
 	// Asynchronous lookup of proxy. See g_proxy_resolver_lookup() for more
 	// details.
-	@(link_name="g_proxy_resolver_lookup_async")
+	@(link_name = "g_proxy_resolver_lookup_async")
 	proxy_resolver_lookup_async :: proc(resolver: ^ProxyResolver, uri: cstring, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Call this function to obtain the array of proxy URIs when
 	// g_proxy_resolver_lookup_async() is complete. See
 	// g_proxy_resolver_lookup() for more details.
 	// return transfer: full, nullable: false
-	@(link_name="g_proxy_resolver_lookup_finish")
+	@(link_name = "g_proxy_resolver_lookup_finish")
 	proxy_resolver_lookup_finish :: proc(resolver: ^ProxyResolver, result: ^AsyncResult, error_: ^^glib.Error) -> [^]cstring ---
 	// Gets the default #GProxyResolver for the system.
-	@(link_name="g_proxy_resolver_get_default")
+	@(link_name = "g_proxy_resolver_get_default")
 	g_proxy_resolver_get_default :: proc() -> ^ProxyResolver ---
-	@(link_name="g_remote_action_group_get_type")
+	@(link_name = "g_remote_action_group_get_type")
 	remote_action_group_get_type :: proc() -> c.size_t ---
 	// Activates the remote action.
 	//
@@ -26370,7 +26370,7 @@ foreign lib {
 	//
 	// @platform_data must be non-%NULL and must have the type
 	// %G_VARIANT_TYPE_VARDICT.  If it is floating, it will be consumed.
-	@(link_name="g_remote_action_group_activate_action_full")
+	@(link_name = "g_remote_action_group_activate_action_full")
 	remote_action_group_activate_action_full :: proc(remote: ^RemoteActionGroup, action_name: cstring, parameter: ^glib.Variant, platform_data: ^glib.Variant) ---
 	// Changes the state of a remote action.
 	//
@@ -26381,16 +26381,16 @@ foreign lib {
 	//
 	// @platform_data must be non-%NULL and must have the type
 	// %G_VARIANT_TYPE_VARDICT.  If it is floating, it will be consumed.
-	@(link_name="g_remote_action_group_change_action_state_full")
+	@(link_name = "g_remote_action_group_change_action_state_full")
 	remote_action_group_change_action_state_full :: proc(remote: ^RemoteActionGroup, action_name: cstring, value: ^glib.Variant, platform_data: ^glib.Variant) ---
-	@(link_name="g_seekable_get_type")
+	@(link_name = "g_seekable_get_type")
 	seekable_get_type :: proc() -> c.size_t ---
 	// Tests if the stream supports the #GSeekableIface.
-	@(link_name="g_seekable_can_seek")
+	@(link_name = "g_seekable_can_seek")
 	seekable_can_seek :: proc(seekable: ^Seekable) -> b32 ---
 	// Tests if the length of the stream can be adjusted with
 	// g_seekable_truncate().
-	@(link_name="g_seekable_can_truncate")
+	@(link_name = "g_seekable_can_truncate")
 	seekable_can_truncate :: proc(seekable: ^Seekable) -> b32 ---
 	// Seeks in the stream by the given @offset, modified by @type.
 	//
@@ -26406,10 +26406,10 @@ foreign lib {
 	// If @cancellable is not %NULL, then the operation can be cancelled by
 	// triggering the cancellable object from another thread. If the operation
 	// was cancelled, the error %G_IO_ERROR_CANCELLED will be returned.
-	@(link_name="g_seekable_seek")
+	@(link_name = "g_seekable_seek")
 	seekable_seek :: proc(seekable: ^Seekable, offset: i64, type_: glib.SeekType, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Tells the current position within the stream.
-	@(link_name="g_seekable_tell")
+	@(link_name = "g_seekable_tell")
 	seekable_tell :: proc(seekable: ^Seekable) -> i64 ---
 	// Sets the length of the stream to @offset. If the stream was previously
 	// larger than @offset, the extra data is discarded. If the stream was
@@ -26420,13 +26420,13 @@ foreign lib {
 	// was cancelled, the error %G_IO_ERROR_CANCELLED will be returned. If an
 	// operation was partially finished when the operation was cancelled the
 	// partial result will be returned, without an error.
-	@(link_name="g_seekable_truncate")
+	@(link_name = "g_seekable_truncate")
 	seekable_truncate :: proc(seekable: ^Seekable, offset: i64, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
-	@(link_name="g_socket_connectable_get_type")
+	@(link_name = "g_socket_connectable_get_type")
 	socket_connectable_get_type :: proc() -> c.size_t ---
 	// Creates a #GSocketAddressEnumerator for @connectable.
 	// return transfer: full, nullable: false
-	@(link_name="g_socket_connectable_enumerate")
+	@(link_name = "g_socket_connectable_enumerate")
 	socket_connectable_enumerate :: proc(connectable: ^SocketConnectable) -> ^SocketAddressEnumerator ---
 	// Creates a #GSocketAddressEnumerator for @connectable that will
 	// return a #GProxyAddress for each of its addresses that you must connect
@@ -26436,7 +26436,7 @@ foreign lib {
 	// g_socket_connectable_proxy_enumerate(), this will fall back to
 	// calling g_socket_connectable_enumerate().
 	// return transfer: full, nullable: false
-	@(link_name="g_socket_connectable_proxy_enumerate")
+	@(link_name = "g_socket_connectable_proxy_enumerate")
 	socket_connectable_proxy_enumerate :: proc(connectable: ^SocketConnectable) -> ^SocketAddressEnumerator ---
 	// Format a #GSocketConnectable as a string. This is a human-readable format for
 	// use in debugging output, and is not a stable serialization format. It is not
@@ -26446,31 +26446,31 @@ foreign lib {
 	// If the #GSocketConnectable implementation does not support string formatting,
 	// the implementation’s type name will be returned as a fallback.
 	// return transfer: full, nullable: false
-	@(link_name="g_socket_connectable_to_string")
+	@(link_name = "g_socket_connectable_to_string")
 	socket_connectable_to_string :: proc(connectable: ^SocketConnectable) -> cstring ---
-	@(link_name="g_tls_backend_get_type")
+	@(link_name = "g_tls_backend_get_type")
 	tls_backend_get_type :: proc() -> c.size_t ---
 	// Gets the #GType of @backend's #GTlsCertificate implementation.
-	@(link_name="g_tls_backend_get_certificate_type")
+	@(link_name = "g_tls_backend_get_certificate_type")
 	tls_backend_get_certificate_type :: proc(backend: ^TlsBackend) -> c.size_t ---
 	// Gets the #GType of @backend's #GTlsClientConnection implementation.
-	@(link_name="g_tls_backend_get_client_connection_type")
+	@(link_name = "g_tls_backend_get_client_connection_type")
 	tls_backend_get_client_connection_type :: proc(backend: ^TlsBackend) -> c.size_t ---
 	// Gets the default #GTlsDatabase used to verify TLS connections.
 	// return transfer: full, nullable: false
-	@(link_name="g_tls_backend_get_default_database")
+	@(link_name = "g_tls_backend_get_default_database")
 	tls_backend_get_default_database :: proc(backend: ^TlsBackend) -> ^TlsDatabase ---
 	// Gets the #GType of @backend’s #GDtlsClientConnection implementation.
-	@(link_name="g_tls_backend_get_dtls_client_connection_type")
+	@(link_name = "g_tls_backend_get_dtls_client_connection_type")
 	tls_backend_get_dtls_client_connection_type :: proc(backend: ^TlsBackend) -> c.size_t ---
 	// Gets the #GType of @backend’s #GDtlsServerConnection implementation.
-	@(link_name="g_tls_backend_get_dtls_server_connection_type")
+	@(link_name = "g_tls_backend_get_dtls_server_connection_type")
 	tls_backend_get_dtls_server_connection_type :: proc(backend: ^TlsBackend) -> c.size_t ---
 	// Gets the #GType of @backend's #GTlsFileDatabase implementation.
-	@(link_name="g_tls_backend_get_file_database_type")
+	@(link_name = "g_tls_backend_get_file_database_type")
 	tls_backend_get_file_database_type :: proc(backend: ^TlsBackend) -> c.size_t ---
 	// Gets the #GType of @backend's #GTlsServerConnection implementation.
-	@(link_name="g_tls_backend_get_server_connection_type")
+	@(link_name = "g_tls_backend_get_server_connection_type")
 	tls_backend_get_server_connection_type :: proc(backend: ^TlsBackend) -> c.size_t ---
 	// Set the default #GTlsDatabase used to verify TLS connections
 	//
@@ -26480,20 +26480,20 @@ foreign lib {
 	//
 	// Setting a %NULL default database will reset to using the system default
 	// database as if g_tls_backend_set_default_database() had never been called.
-	@(link_name="g_tls_backend_set_default_database")
+	@(link_name = "g_tls_backend_set_default_database")
 	tls_backend_set_default_database :: proc(backend: ^TlsBackend, database: ^TlsDatabase) ---
 	// Checks if DTLS is supported. DTLS support may not be available even if TLS
 	// support is available, and vice-versa.
-	@(link_name="g_tls_backend_supports_dtls")
+	@(link_name = "g_tls_backend_supports_dtls")
 	tls_backend_supports_dtls :: proc(backend: ^TlsBackend) -> b32 ---
 	// Checks if TLS is supported; if this returns %FALSE for the default
 	// #GTlsBackend, it means no "real" TLS backend is available.
-	@(link_name="g_tls_backend_supports_tls")
+	@(link_name = "g_tls_backend_supports_tls")
 	tls_backend_supports_tls :: proc(backend: ^TlsBackend) -> b32 ---
 	// Gets the default #GTlsBackend for the system.
-	@(link_name="g_tls_backend_get_default")
+	@(link_name = "g_tls_backend_get_default")
 	g_tls_backend_get_default :: proc() -> ^TlsBackend ---
-	@(link_name="g_tls_client_connection_get_type")
+	@(link_name = "g_tls_client_connection_get_type")
 	tls_client_connection_get_type :: proc() -> c.size_t ---
 	// Possibly copies session state from one connection to another, for use
 	// in TLS session resumption. This is not normally needed, but may be
@@ -26523,7 +26523,7 @@ foreign lib {
 	// previously been used for session resumption, since session ticket
 	// reuse would be a privacy weakness. Using this function causes the
 	// ticket to be copied without regard for privacy considerations.
-	@(link_name="g_tls_client_connection_copy_session_state")
+	@(link_name = "g_tls_client_connection_copy_session_state")
 	tls_client_connection_copy_session_state :: proc(conn: ^TlsClientConnection, source: ^TlsClientConnection) ---
 	// Gets the list of distinguished names of the Certificate Authorities
 	// that the server will accept certificates from. This will be set
@@ -26533,28 +26533,28 @@ foreign lib {
 	// Each item in the list is a #GByteArray which contains the complete
 	// subject DN of the certificate authority.
 	// return transfer: full, nullable: false
-	@(link_name="g_tls_client_connection_get_accepted_cas")
+	@(link_name = "g_tls_client_connection_get_accepted_cas")
 	tls_client_connection_get_accepted_cas :: proc(conn: ^TlsClientConnection) -> ^glib.List ---
 	// Gets @conn's expected server identity
 	// return transfer: none, nullable: true
-	@(link_name="g_tls_client_connection_get_server_identity")
+	@(link_name = "g_tls_client_connection_get_server_identity")
 	tls_client_connection_get_server_identity :: proc(conn: ^TlsClientConnection) -> ^SocketConnectable ---
 	// SSL 3.0 is no longer supported. See
 	// g_tls_client_connection_set_use_ssl3() for details.
-	@(link_name="g_tls_client_connection_get_use_ssl3")
+	@(link_name = "g_tls_client_connection_get_use_ssl3")
 	tls_client_connection_get_use_ssl3 :: proc(conn: ^TlsClientConnection) -> b32 ---
 	// Gets @conn's validation flags
 	//
 	// This function does not work as originally designed and is impossible
 	// to use correctly. See #GTlsClientConnection:validation-flags for more
 	// information.
-	@(link_name="g_tls_client_connection_get_validation_flags")
+	@(link_name = "g_tls_client_connection_get_validation_flags")
 	tls_client_connection_get_validation_flags :: proc(conn: ^TlsClientConnection) -> TlsCertificateFlags ---
 	// Sets @conn's expected server identity, which is used both to tell
 	// servers on virtual hosts which certificate to present, and also
 	// to let @conn know what name to look for in the certificate when
 	// performing %G_TLS_CERTIFICATE_BAD_IDENTITY validation, if enabled.
-	@(link_name="g_tls_client_connection_set_server_identity")
+	@(link_name = "g_tls_client_connection_set_server_identity")
 	tls_client_connection_set_server_identity :: proc(conn: ^TlsClientConnection, identity: ^SocketConnectable) ---
 	// Since GLib 2.42.1, SSL 3.0 is no longer supported.
 	//
@@ -26566,7 +26566,7 @@ foreign lib {
 	// acceptable.
 	//
 	// Since GLib 2.64, this function does nothing.
-	@(link_name="g_tls_client_connection_set_use_ssl3")
+	@(link_name = "g_tls_client_connection_set_use_ssl3")
 	tls_client_connection_set_use_ssl3 :: proc(conn: ^TlsClientConnection, use_ssl3: b32) ---
 	// Sets @conn's validation flags, to override the default set of
 	// checks performed when validating a server certificate. By default,
@@ -26575,7 +26575,7 @@ foreign lib {
 	// This function does not work as originally designed and is impossible
 	// to use correctly. See #GTlsClientConnection:validation-flags for more
 	// information.
-	@(link_name="g_tls_client_connection_set_validation_flags")
+	@(link_name = "g_tls_client_connection_set_validation_flags")
 	tls_client_connection_set_validation_flags :: proc(conn: ^TlsClientConnection, flags: TlsCertificateFlags) ---
 	// Creates a new #GTlsClientConnection wrapping @base_io_stream (which
 	// must have pollable input and output streams) which is assumed to
@@ -26585,18 +26585,18 @@ foreign lib {
 	// on when application code can run operations on the @base_io_stream after
 	// this function has returned.
 	// return transfer: full, nullable: false
-	@(link_name="g_tls_client_connection_new")
+	@(link_name = "g_tls_client_connection_new")
 	g_tls_client_connection_new :: proc(base_io_stream: ^IOStream, server_identity: ^SocketConnectable, error_: ^^glib.Error) -> ^TlsClientConnection ---
-	@(link_name="g_tls_file_database_get_type")
+	@(link_name = "g_tls_file_database_get_type")
 	tls_file_database_get_type :: proc() -> c.size_t ---
 	// Creates a new #GTlsFileDatabase which uses anchor certificate authorities
 	// in @anchors to verify certificate chains.
 	//
 	// The certificates in @anchors must be PEM encoded.
 	// return transfer: full, nullable: false
-	@(link_name="g_tls_file_database_new")
+	@(link_name = "g_tls_file_database_new")
 	g_tls_file_database_new :: proc(anchors: cstring, error_: ^^glib.Error) -> ^TlsFileDatabase ---
-	@(link_name="g_tls_server_connection_get_type")
+	@(link_name = "g_tls_server_connection_get_type")
 	tls_server_connection_get_type :: proc() -> c.size_t ---
 	// Creates a new #GTlsServerConnection wrapping @base_io_stream (which
 	// must have pollable input and output streams).
@@ -26605,38 +26605,38 @@ foreign lib {
 	// on when application code can run operations on the @base_io_stream after
 	// this function has returned.
 	// return transfer: full, nullable: false
-	@(link_name="g_tls_server_connection_new")
+	@(link_name = "g_tls_server_connection_new")
 	g_tls_server_connection_new :: proc(base_io_stream: ^IOStream, certificate: ^TlsCertificate, error_: ^^glib.Error) -> ^TlsServerConnection ---
-	@(link_name="g_volume_get_type")
+	@(link_name = "g_volume_get_type")
 	volume_get_type :: proc() -> c.size_t ---
 	// Checks if a volume can be ejected.
-	@(link_name="g_volume_can_eject")
+	@(link_name = "g_volume_can_eject")
 	volume_can_eject :: proc(volume: ^Volume) -> b32 ---
 	// Checks if a volume can be mounted.
-	@(link_name="g_volume_can_mount")
+	@(link_name = "g_volume_can_mount")
 	volume_can_mount :: proc(volume: ^Volume) -> b32 ---
 	// Ejects a volume. This is an asynchronous operation, and is
 	// finished by calling g_volume_eject_finish() with the @volume
 	// and #GAsyncResult returned in the @callback.
-	@(link_name="g_volume_eject")
+	@(link_name = "g_volume_eject")
 	volume_eject :: proc(volume: ^Volume, flags: MountUnmountFlags, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes ejecting a volume. If any errors occurred during the operation,
 	// @error will be set to contain the errors and %FALSE will be returned.
-	@(link_name="g_volume_eject_finish")
+	@(link_name = "g_volume_eject_finish")
 	volume_eject_finish :: proc(volume: ^Volume, result: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
 	// Ejects a volume. This is an asynchronous operation, and is
 	// finished by calling g_volume_eject_with_operation_finish() with the @volume
 	// and #GAsyncResult data returned in the @callback.
-	@(link_name="g_volume_eject_with_operation")
+	@(link_name = "g_volume_eject_with_operation")
 	volume_eject_with_operation :: proc(volume: ^Volume, flags: MountUnmountFlags, mount_operation: ^MountOperation, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes ejecting a volume. If any errors occurred during the operation,
 	// @error will be set to contain the errors and %FALSE will be returned.
-	@(link_name="g_volume_eject_with_operation_finish")
+	@(link_name = "g_volume_eject_with_operation_finish")
 	volume_eject_with_operation_finish :: proc(volume: ^Volume, result: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
 	// Gets the kinds of [identifiers](#volume-identifiers) that @volume has.
 	// Use g_volume_get_identifier() to obtain the identifiers themselves.
 	// return transfer: full, nullable: false
-	@(link_name="g_volume_enumerate_identifiers")
+	@(link_name = "g_volume_enumerate_identifiers")
 	volume_enumerate_identifiers :: proc(volume: ^Volume) -> [^]cstring ---
 	// Gets the activation root for a #GVolume if it is known ahead of
 	// mount time. Returns %NULL otherwise. If not %NULL and if @volume
@@ -26665,49 +26665,49 @@ foreign lib {
 	// implementations to find the underlying mount to shadow, see
 	// g_mount_is_shadowed() for more details.
 	// return transfer: full, nullable: true
-	@(link_name="g_volume_get_activation_root")
+	@(link_name = "g_volume_get_activation_root")
 	volume_get_activation_root :: proc(volume: ^Volume) -> ^File ---
 	// Gets the drive for the @volume.
 	// return transfer: full, nullable: true
-	@(link_name="g_volume_get_drive")
+	@(link_name = "g_volume_get_drive")
 	volume_get_drive :: proc(volume: ^Volume) -> ^Drive ---
 	// Gets the icon for @volume.
 	// return transfer: full, nullable: false
-	@(link_name="g_volume_get_icon")
+	@(link_name = "g_volume_get_icon")
 	volume_get_icon :: proc(volume: ^Volume) -> ^Icon ---
 	// Gets the identifier of the given kind for @volume.
 	// See the [introduction](#volume-identifiers) for more
 	// information about volume identifiers.
 	// return transfer: full, nullable: true
-	@(link_name="g_volume_get_identifier")
+	@(link_name = "g_volume_get_identifier")
 	volume_get_identifier :: proc(volume: ^Volume, kind: cstring) -> cstring ---
 	// Gets the mount for the @volume.
 	// return transfer: full, nullable: true
-	@(link_name="g_volume_get_mount")
+	@(link_name = "g_volume_get_mount")
 	volume_get_mount :: proc(volume: ^Volume) -> ^Mount ---
 	// Gets the name of @volume.
 	// return transfer: full, nullable: false
-	@(link_name="g_volume_get_name")
+	@(link_name = "g_volume_get_name")
 	volume_get_name :: proc(volume: ^Volume) -> cstring ---
 	// Gets the sort key for @volume, if any.
 	// return transfer: none, nullable: true
-	@(link_name="g_volume_get_sort_key")
+	@(link_name = "g_volume_get_sort_key")
 	volume_get_sort_key :: proc(volume: ^Volume) -> cstring ---
 	// Gets the symbolic icon for @volume.
 	// return transfer: full, nullable: false
-	@(link_name="g_volume_get_symbolic_icon")
+	@(link_name = "g_volume_get_symbolic_icon")
 	volume_get_symbolic_icon :: proc(volume: ^Volume) -> ^Icon ---
 	// Gets the UUID for the @volume. The reference is typically based on
 	// the file system UUID for the volume in question and should be
 	// considered an opaque string. Returns %NULL if there is no UUID
 	// available.
 	// return transfer: full, nullable: true
-	@(link_name="g_volume_get_uuid")
+	@(link_name = "g_volume_get_uuid")
 	volume_get_uuid :: proc(volume: ^Volume) -> cstring ---
 	// Mounts a volume. This is an asynchronous operation, and is
 	// finished by calling g_volume_mount_finish() with the @volume
 	// and #GAsyncResult returned in the @callback.
-	@(link_name="g_volume_mount")
+	@(link_name = "g_volume_mount")
 	volume_mount :: proc(volume: ^Volume, flags: MountMountFlags, mount_operation: ^MountOperation, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes mounting a volume. If any errors occurred during the operation,
 	// @error will be set to contain the errors and %FALSE will be returned.
@@ -26716,10 +26716,10 @@ foreign lib {
 	// is guaranteed to return the mount right after calling this
 	// function; there's no need to listen for the 'mount-added' signal on
 	// #GVolumeMonitor.
-	@(link_name="g_volume_mount_finish")
+	@(link_name = "g_volume_mount_finish")
 	volume_mount_finish :: proc(volume: ^Volume, result: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
 	// Returns whether the volume should be automatically mounted.
-	@(link_name="g_volume_should_automount")
+	@(link_name = "g_volume_should_automount")
 	volume_should_automount :: proc(volume: ^Volume) -> b32 ---
 }
 
