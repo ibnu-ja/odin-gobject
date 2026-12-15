@@ -521,6 +521,12 @@ TabViewShortcuts_ALL_SHORTCUTS :: TabViewShortcuts{.CONTROL_TAB, .CONTROL_SHIFT_
 // Prototype for animation targets based on user callbacks.
 AnimationTargetFunc :: #type proc "c" (value: c.double, user_data: rawptr)
 
+// Prototype for mapping properties to CSS classes for a [class@CssClassBinding].
+CssClassBindingMapToClassFunc :: #type proc "c" (self: ^CssClassBinding, property_value: ^gobject.Value, user_data: rawptr) -> b32
+
+// Prototype for mapping CSS classes to properties for a [class@CssClassBinding].
+CssClassBindingMapToPropertyFunc :: #type proc "c" (self: ^CssClassBinding, class_applied: b32, property_value: ^gobject.Value, user_data: rawptr)
+
 // Called for sidebars that are bound to a [iface@Gio.ListModel] with
 // [method@SidebarSection.bind_model] for each
 // item that gets added to the model.
@@ -629,6 +635,10 @@ ComboRowClass :: struct {
 	// The parent class
 	parent_class: ActionRowClass,
 	padding: [4]rawptr,
+}
+
+CssClassBindingClass :: struct {
+	parent_class: gobject.ObjectClass,
 }
 
 DialogClass :: struct {
@@ -1093,6 +1103,10 @@ WrapLayoutClass :: struct {
 //
 // `AdwAboutDialog` can show links to your other apps at the end of the main
 // page. To add them, use [method@AboutDialog.add_other_app].
+//
+// By default the other apps section will have "Other Apps by
+// [property@AboutDialog:developer-name]" as its title. Use
+// [property@AboutDialog:other-apps-title] to override it.
 //
 // ## Constructing
 //
@@ -1617,7 +1631,7 @@ Application :: struct {
 //         <object class="AdwHeaderBar"/>
 //       </child>
 //       <property name="content">
-//         <!-- ... -->
+//         <!-- put your content here -->
 //       </property>
 //     </object>
 //   </property>
@@ -2231,6 +2245,55 @@ ComboRow :: struct {
 	parent_instance: ActionRow,
 }
 
+// A binding between a [class@GObject.Object] property and a CSS class on a
+// [class@Gtk.Widget].
+//
+// To create a binding, use [func@Adw.bind_property_to_css_class].
+//
+// Whenever the source property changes, a CSS class is toggled on the target
+// object; for instance, given the following binding:
+//
+// ```c
+// adw_bind_property_to_css_class (source, "property",
+//                                 target, "css-class",
+//                                 G_BINDING_DEFAULT);
+// ```
+//
+// when `property` is a boolean property, `css-class` will be set every time the
+// value of `property` is changed to `TRUE`, and vice versa.
+//
+// Using [func@Adw.bind_property_to_css_class_full], it's possible to define a
+// custom mapping between a property and the boolean enable state, that is,
+// defining a mapping between any arbitrary property type and a boolean type.
+// This allows for any property, not just boolean properties, to be bound to a
+// CSS class; for instance, the following binding
+//
+// ```c
+// adw_bind_property_to_css_class_full (source, "property",
+//                                      target, "css-class",
+//                                      G_BINDING_DEFAULT,
+//                                      int_to_bool,
+//                                      bool_to_int,
+//                                      NULL, NULL);
+// ```
+//
+// will map an integer-typed `property` to a boolean value, and use the value of
+// that boolean to toggle the CSS class.
+//
+// It is possible to invert the type of a boolean without using a custom map
+// function by using the [flags@GObject.BindingFlags.INVERT_BOOLEAN] flag.
+//
+// A binding will be removed, and any allocated resources freed, whenever either
+// one of the source or target instances are finalized, or when the binding
+// instances loses its last reference.
+//
+// Languages with garbage collection, or developers wanting to fully control the
+// lifecycle of a binding may use [method@CssClassBinding.unbind] to expliticly
+// release a binding, instead of relying on the last reference on the binding,
+// source, and target instances to drop.
+// parent: GObject.Object
+CssClassBinding :: struct {}
+
 // An adaptive dialog container.
 //
 // <picture>
@@ -2838,10 +2901,10 @@ MessageDialog :: struct {
 //     </object>
 //   </child>
 //   <child type="primary">
-//     <!-- ... -->
+//     <!-- put your primary child here -->
 //   </child>
 //   <child type="secondary">
-//     <!-- ... -->
+//     <!-- put your secondary child here -->
 //   </child>
 // </object>
 // ```
@@ -2923,7 +2986,15 @@ NavigationPage :: struct {
 //         <object class="AdwNavigationPage">
 //           <property name="title" translatable="yes">Sidebar</property>
 //           <property name="child">
-//             <!-- ... -->
+//             <object class="AdwToolbarView">
+//               <child type="top">
+//                 <object class="AdwHeaderBar"/>
+//               </child>
+//               <property name="content">
+//                 <!-- put your sidebar here, e.g.
+//                      AdwSidebar or AdwViewSwitcherSidebar -->
+//               </property>
+//             <object>
 //           </property>
 //         </object>
 //       </property>
@@ -2931,7 +3002,14 @@ NavigationPage :: struct {
 //         <object class="AdwNavigationPage">
 //           <property name="title" translatable="yes">Content</property>
 //           <property name="child">
-//             <!-- ... -->
+//             <object class="AdwToolbarView">
+//               <child type="top">
+//                 <object class="AdwHeaderBar"/>
+//               </child>
+//               <property name="content">
+//                 <!-- put your content here -->
+//               </property>
+//             <object>
 //           </property>
 //         </object>
 //       </property>
@@ -3154,7 +3232,7 @@ NavigationSplitView :: struct {}
 //             <object class="AdwHeaderBar"/>
 //           </child>
 //           <property name="content">
-//             <!-- ... -->
+//             <!-- put your content here -->
 //           </property>
 //         </object>
 //       </property>
@@ -3233,10 +3311,10 @@ NoneAnimationTarget :: struct {}
 //   <property name="content">
 //     <object class="AdwOverlaySplitView" id="split_view">
 //       <property name="sidebar">
-//         <!-- ... -->
+//         <!-- put your sidebar here -->
 //       </property>
 //       <property name="content">
-//         <!-- ... -->
+//         <!-- put your content here -->
 //       </property>
 //     </object>
 //   </property>
@@ -3299,12 +3377,12 @@ NoneAnimationTarget :: struct {}
 //     ╰── [content child]
 // ```
 //
-// When collapsed, the one containing the sidebar child has the `.background`
+// When collapsed, the one containing the sidebar child has the `.overlay-pane`
 // style class and the other one has no style classes.
 //
 // ```
 // overlay-split-view
-// ├── widget.background
+// ├── widget.overlay-pane
 // │   ╰── [sidebar child]
 // ╰── widget
 //     ╰── [content child]
@@ -3721,7 +3799,7 @@ ShortcutsSection :: struct {}
 //     <object class="AdwNavigationSplitView" id="split_view">
 //       <property name="sidebar">
 //         <object class="AdwNavigationPage">
-//           <property name="title" translatable="yes">Sidebar</property>
+//           <property name="title" translatable="yes">Items</property>
 //           <property name="child">
 //             <object class="AdwToolbarView">
 //               <child type="top">
@@ -3731,7 +3809,7 @@ ShortcutsSection :: struct {}
 //                 <object class="AdwSidebar" id="sidebar">
 //                   <!-- Calls adw_navigation_split_view_set_show_content (split_view, TRUE); -->
 //                   <signal name="activated" handler="sidebar_activated_cb"/>
-//                   <!-- ... -->
+//                   <!-- put your items here -->
 //                 </object>
 //               </property>
 //             </object>
@@ -3740,9 +3818,9 @@ ShortcutsSection :: struct {}
 //       </property>
 //       <property name="content">
 //         <object class="AdwNavigationPage">
-//           <property name="title" translatable="yes">Content</property>
+//           <property name="title" translatable="yes">Details</property>
 //           <property name="child">
-//             <!-- ... -->
+//             <!-- put your details view here -->
 //           </property>
 //         </object>
 //       </property>
@@ -3796,6 +3874,12 @@ ShortcutsSection :: struct {}
 // Regardless of whether a drop target was set up, dragging content over sidebar
 // items activates them after a timeout. To disable this behavior for specific
 // items, set [property@SidebarItem:drag-motion-activate] to `FALSE` on them.
+//
+// ## Prefix and Suffix
+//
+// `AdwSidebar` can display additional widgets before and after the sidebar
+// items. Use the [property@Sidebar:prefix] and [property@Sidebar:suffix]
+// properties to add them.
 //
 // ## `AdwSidebar` as `GtkBuildable`
 //
@@ -3885,9 +3969,10 @@ Sidebar :: struct {}
 // To add a tooltip, use [property@SidebarItem:tooltip]. Tooltips always use
 // Pango markup.
 //
-// Items can have an arbitrary suffix widget, set with the
-// [property@SidebarItem:suffix] properties. It will be displayed at the end of
-// its row, or before the arrow in the [enum@Adw.SidebarMode.page] mode.
+// Items can have an arbitrary prefix and suffix widgets, set with the
+// [property@SidebarItem:prefix] and [property@SidebarItem:suffix] properties.
+// They will be displayed at the start (before icon) and end of its row, and
+// before the arrow in the [enum@Adw.SidebarMode.page] mode.
 //
 // To hide or disable the item, use the [property@SidebarItem:visible] and
 // [property@SidebarItem:enabled] properties respectively.
@@ -3916,6 +4001,10 @@ SidebarItem :: struct {
 // [property@SidebarSection:title] property. If a title is not set, the section
 // will have a separator in front of it, or just spacing in the
 // [enum@Adw.SidebarMode.page] mode.
+//
+// Sections can also have an arbitrary suffix widget, set with the
+// [property@SidebarSection:suffix] properties. It will be displayed at the end
+// of its header.
 //
 // To add items, use [method@SidebarSection.append],
 // [method@SidebarSection.prepend] or [method@SidebarSection.insert].
@@ -5149,6 +5238,10 @@ ViewSwitcherBar :: struct {}
 // widget. It will be shown when all items have been filtered out, or the
 // sidebar has no items otherwise.
 //
+// Like `AdwSidebar`, `AdwViewSwitcherSidebar` supports prefix and suffix
+// widgets via the [property@Sidebar:prefix] and [property@Sidebar:suffix]
+// properties.
+//
 // ## CSS nodes
 //
 // `AdwViewSwitcherSidebar` has a single CSS node with name
@@ -5240,7 +5333,7 @@ ViewSwitcherTitle :: struct {}
 //         <object class="AdwHeaderBar"/>
 //       </child>
 //       <property name="content">
-//         <!-- ... -->
+//         <!-- put your content here -->
 //       </property>
 //     </object>
 //   </property>
@@ -5271,7 +5364,7 @@ ViewSwitcherTitle :: struct {}
 //         <object class="AdwHeaderBar"/>
 //       </child>
 //       <property name="content">
-//         <!-- ... -->
+//         <!-- put your content here -->
 //       </property>
 //       <child type="bottom">
 //         <object class="GtkActionBar" id="bottom_bar">
@@ -5448,12 +5541,12 @@ DURATION_INFINITE :: 4294967295
 // Adwaita major version component (e.g. 1 if the version is 1.2.3).
 MAJOR_VERSION :: 1
 // Adwaita micro version component (e.g. 3 if the version is 1.2.3).
-MICRO_VERSION :: 2
+MICRO_VERSION :: 0
 // Adwaita minor version component (e.g. 2 if the version is 1.2.3).
-MINOR_VERSION :: 9
+MINOR_VERSION :: 10
 // Adwaita version, encoded as a string, useful for printing and
 // concatenation.
-VERSION_S :: "1.9.2"
+VERSION_S :: "1.10.0"
 
 foreign import lib "system:adwaita-1"
 
@@ -5469,6 +5562,49 @@ foreign lib {
 	// background, ensuring contrast.
 	@(link_name = "adw_accent_color_to_standalone_rgba")
 	accent_color_to_standalone_rgba :: proc(self: AccentColor, dark: b32, rgba: ^gdk.RGBA) ---
+	// Creates a binding between a property on @source and a CSS class on @target.
+	//
+	// Whenever @source_property is changed the @target_css_class is toggled either
+	// on or off on @target using the boolean value of @source_property.
+	//
+	// For instance:
+	//
+	// ```c
+	// adw_bind_property_to_css_class (action, "active", widget, "active-widget", 0);
+	// ```
+	//
+	// will result in the `active-widget` CSS class on the widget instance being
+	// applied when `active` is `TRUE`, and `active-widget` being removed when
+	// `active` is `FALSE`.
+	//
+	// The binding will automatically be removed when either the @source or @target
+	// instances are finalized. To remove the binding without affecting the @source
+	// or @target, call [method@GObject.Object.unref] on the returned binding. It is
+	// recommended to only call [method@GObject.Object.unref] when it is clear that
+	// both @source and @target will outlive the binding.
+	//
+	// This function is not thread safe. A source can have multiple bindings.
+	//
+	// See also: [func@Adw.bind_property_to_css_class_full].
+	@(link_name = "adw_bind_property_to_css_class")
+	bind_property_to_css_class :: proc(source: ^gobject.Object, source_property: cstring, target: ^gtk.Widget, target_css_class: cstring, flags: gobject.BindingFlags) -> ^CssClassBinding ---
+	// Creates a binding between a property on @source and a CSS class on @target
+	// with a custom mapping using closures.
+	//
+	// This function is the language bindings friendly version of
+	// [func@Adw.bind_property_to_css_class_full].
+	//
+	// The binding will automatically be removed when either the @source or @target
+	// instances are finalized. To remove the binding without affecting the @source
+	// or @target, call [method@GObject.Object.unref] on the returned binding. It is
+	// recommended to only call [method@GObject.Object.unref] when it is clear that
+	// both @source and @target will outlive the binding.
+	//
+	// This function is not thread safe. A source can have multiple bindings.
+	//
+	// See also: [func@Adw.bind_property_to_css_class].
+	@(link_name = "adw_bind_property_to_css_class_with_closures")
+	bind_property_to_css_class_with_closures :: proc(source: ^gobject.Object, source_property: cstring, target: ^gtk.Widget, target_css_class: cstring, flags: gobject.BindingFlags, map_to_class: ^gobject.Closure, map_to_property: ^gobject.Closure) -> ^CssClassBinding ---
 	// Parses a condition from a string.
 	//
 	// Length conditions are specified as `<type>: <value>[<unit>]`, where:
@@ -5999,6 +6135,9 @@ foreign lib {
 	// Gets the license type for @self.
 	@(link_name = "adw_about_dialog_get_license_type")
 	about_dialog_get_license_type :: proc(self: ^AboutDialog) -> gtk.License ---
+	// Gets The other apps section title for @self.
+	@(link_name = "adw_about_dialog_get_other_apps_title")
+	about_dialog_get_other_apps_title :: proc(self: ^AboutDialog) -> cstring ---
 	// Gets the release notes for @self.
 	@(link_name = "adw_about_dialog_get_release_notes")
 	about_dialog_get_release_notes :: proc(self: ^AboutDialog) -> cstring ---
@@ -6187,6 +6326,13 @@ foreign lib {
 	// for the application dependencies or other components.
 	@(link_name = "adw_about_dialog_set_license_type")
 	about_dialog_set_license_type :: proc(self: ^AboutDialog, license_type: gtk.License) ---
+	// Sets the "Other apps" section title for @self.
+	//
+	// If not set, the section will say "Other Apps by (developer name)".
+	//
+	// See [method@AboutDialog.add_other_app].
+	@(link_name = "adw_about_dialog_set_other_apps_title")
+	about_dialog_set_other_apps_title :: proc(self: ^AboutDialog, title: cstring) ---
 	// Sets the release notes for @self.
 	//
 	// Release notes are displayed on the the What's New page.
@@ -7877,6 +8023,46 @@ foreign lib {
 	// [property@PreferencesRow:use-markup] is set to `TRUE`.
 	@(link_name = "adw_combo_row_set_use_subtitle")
 	combo_row_set_use_subtitle :: proc(self: ^ComboRow, use_subtitle: b32) ---
+	@(link_name = "adw_css_class_binding_get_type")
+	css_class_binding_get_type :: proc() -> c.size_t ---
+	// Gets the flags passed when constructing the binding.
+	@(link_name = "adw_css_class_binding_get_flags")
+	css_class_binding_get_flags :: proc(self: ^CssClassBinding) -> gobject.BindingFlags ---
+	// Gets the object instance passed as the source of the binding.
+	//
+	// While a binding can outlive the source as the binding doesn't hold a strong
+	// reference to the source, the binding will try to finalize itself when it does
+	// not have a valid source. If the source, however, is destroyed before the
+	// binding is fully finalized then this function will return `NULL`.
+	// return transfer: full, nullable: true
+	@(link_name = "adw_css_class_binding_get_source")
+	css_class_binding_get_source :: proc(self: ^CssClassBinding) -> ^gobject.Object ---
+	// Gets the name of the property bound from [property@CssClassBinding:source].
+	@(link_name = "adw_css_class_binding_get_source_property")
+	css_class_binding_get_source_property :: proc(self: ^CssClassBinding) -> cstring ---
+	// Gets the widget instance passed as the target of the binding.
+	//
+	// While a binding can outlive the target as the binding doesn't hold a strong
+	// reference to the target, the binding will try to finalize itself when it does
+	// not have a valid target. If the target, however, is destroyed before the
+	// binding is fully finalized then this function will return `NULL`.
+	// return transfer: full, nullable: true
+	@(link_name = "adw_css_class_binding_get_target")
+	css_class_binding_get_target :: proc(self: ^CssClassBinding) -> ^gtk.Widget ---
+	// Gets the CSS class to toggle on [property@CssClassBinding:target].
+	@(link_name = "adw_css_class_binding_get_target_css_class")
+	css_class_binding_get_target_css_class :: proc(self: ^CssClassBinding) -> cstring ---
+	// Explicitly releases the binding between the source and the target.
+	//
+	// This function will release the reference that is being held on @self if the
+	// binding is still bound; if you want to hold on to the binding instance after
+	// calling this method, you will need to manually hold a reference to it.
+	//
+	// Note that this function does not take ownership of @self, it only unrefs the
+	// instance that was initially created by [func@Adw.bind_property_to_css_class]
+	// and is owned by the binding.
+	@(link_name = "adw_css_class_binding_unbind")
+	css_class_binding_unbind :: proc(self: ^CssClassBinding) ---
 	@(link_name = "adw_dialog_get_type")
 	dialog_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwDialog`.
@@ -9853,6 +10039,10 @@ foreign lib {
 	// return transfer: none, nullable: true
 	@(link_name = "adw_sidebar_get_placeholder")
 	sidebar_get_placeholder :: proc(self: ^Sidebar) -> ^gtk.Widget ---
+	// Gets the widget displayed before the sidebar items.
+	// return transfer: none, nullable: true
+	@(link_name = "adw_sidebar_get_prefix")
+	sidebar_get_prefix :: proc(self: ^Sidebar) -> ^gtk.Widget ---
 	// Gets the section at @index within @self.
 	//
 	// Can return `NULL` if @index is larger or equal to the number of sections.
@@ -9881,6 +10071,10 @@ foreign lib {
 	// return transfer: none, nullable: true
 	@(link_name = "adw_sidebar_get_selected_item")
 	sidebar_get_selected_item :: proc(self: ^Sidebar) -> ^SidebarItem ---
+	// Gets the widget displayed after sidebar items.
+	// return transfer: none, nullable: true
+	@(link_name = "adw_sidebar_get_suffix")
+	sidebar_get_suffix :: proc(self: ^Sidebar) -> ^gtk.Widget ---
 	// Inserts @section at @position to @self.
 	//
 	// If @position is -1, or larger than the total number of sections in @self,
@@ -9944,6 +10138,9 @@ foreign lib {
 	// been filtered out by [property@Sidebar:filter].
 	@(link_name = "adw_sidebar_set_placeholder")
 	sidebar_set_placeholder :: proc(self: ^Sidebar, placeholder: ^gtk.Widget) ---
+	// Sets the widget to be displayed before the sidebar items.
+	@(link_name = "adw_sidebar_set_prefix")
+	sidebar_set_prefix :: proc(self: ^Sidebar, prefix: ^gtk.Widget) ---
 	// Selects the item at @selected.
 	//
 	// If set to [const@Gtk.INVALID_LIST_POSITION], no item is selected.
@@ -9955,6 +10152,13 @@ foreign lib {
 	// See also: [property@Sidebar:selected-item].
 	@(link_name = "adw_sidebar_set_selected")
 	sidebar_set_selected :: proc(self: ^Sidebar, selected: c.uint) ---
+	// Sets the widget to be displayed after the sidebar items.
+	//
+	// The suffix will be displayed immediately after the items. To display it at
+	// the bottom of the sidebar instead, set [property@Gtk.Widget:vexpand] to
+	// `TRUE` and [property@Gtk.Widget:valign] to [enum@Gtk.Align.END].
+	@(link_name = "adw_sidebar_set_suffix")
+	sidebar_set_suffix :: proc(self: ^Sidebar, suffix: ^gtk.Widget) ---
 	// Sets up a drop target on the items.
 	//
 	// This allows to drag arbitrary content onto items.
@@ -9993,6 +10197,10 @@ foreign lib {
 	// [method@Sidebar.get_item].
 	@(link_name = "adw_sidebar_item_get_index")
 	sidebar_item_get_index :: proc(self: ^SidebarItem) -> c.uint ---
+	// Gets the prefix widget for @self.
+	// return transfer: none, nullable: true
+	@(link_name = "adw_sidebar_item_get_prefix")
+	sidebar_item_get_prefix :: proc(self: ^SidebarItem) -> ^gtk.Widget ---
 	// Gets the section @self is in.
 	// return transfer: none, nullable: true
 	@(link_name = "adw_sidebar_item_get_section")
@@ -10049,6 +10257,11 @@ foreign lib {
 	// Mutually exclusive with [property@SidebarItem:icon-name].
 	@(link_name = "adw_sidebar_item_set_icon_paintable")
 	sidebar_item_set_icon_paintable :: proc(self: ^SidebarItem, paintable: ^gdk.Paintable) ---
+	// Sets the prefix widget for @self.
+	//
+	// Prefix will be shown at the start of the item's row, before the icon.
+	@(link_name = "adw_sidebar_item_set_prefix")
+	sidebar_item_set_prefix :: proc(self: ^SidebarItem, prefix: ^gtk.Widget) ---
 	// Sets the subtitle of @self.
 	@(link_name = "adw_sidebar_item_set_subtitle")
 	sidebar_item_set_subtitle :: proc(self: ^SidebarItem, subtitle: cstring) ---
@@ -10126,6 +10339,10 @@ foreign lib {
 	// return transfer: none, nullable: true
 	@(link_name = "adw_sidebar_section_get_sidebar")
 	sidebar_section_get_sidebar :: proc(self: ^SidebarSection) -> ^Sidebar ---
+	// Gets the suffix widget for @self.
+	// return transfer: none, nullable: true
+	@(link_name = "adw_sidebar_section_get_suffix")
+	sidebar_section_get_suffix :: proc(self: ^SidebarSection) -> ^gtk.Widget ---
 	// Gets the title of @self.
 	// return transfer: none, nullable: true
 	@(link_name = "adw_sidebar_section_get_title")
@@ -10162,6 +10379,11 @@ foreign lib {
 	// If not set, [property@Sidebar:menu-model] will be used instead.
 	@(link_name = "adw_sidebar_section_set_menu_model")
 	sidebar_section_set_menu_model :: proc(self: ^SidebarSection, menu_model: ^gio.MenuModel) ---
+	// Sets the suffix widget for @self.
+	//
+	// Suffix will be shown at the end of the header.
+	@(link_name = "adw_sidebar_section_set_suffix")
+	sidebar_section_set_suffix :: proc(self: ^SidebarSection, suffix: ^gtk.Widget) ---
 	// Sets the title of @self.
 	//
 	// If set, it will be displayed instead of the separator before the section.
@@ -12303,10 +12525,18 @@ foreign lib {
 	// return transfer: none, nullable: true
 	@(link_name = "adw_view_switcher_sidebar_get_placeholder")
 	view_switcher_sidebar_get_placeholder :: proc(self: ^ViewSwitcherSidebar) -> ^gtk.Widget ---
+	// Gets the widget displayed before the sidebar items.
+	// return transfer: none, nullable: true
+	@(link_name = "adw_view_switcher_sidebar_get_prefix")
+	view_switcher_sidebar_get_prefix :: proc(self: ^ViewSwitcherSidebar) -> ^gtk.Widget ---
 	// Gets the stack @self controls.
 	// return transfer: none, nullable: true
 	@(link_name = "adw_view_switcher_sidebar_get_stack")
 	view_switcher_sidebar_get_stack :: proc(self: ^ViewSwitcherSidebar) -> ^ViewStack ---
+	// Gets the widget displayed after sidebar items.
+	// return transfer: none, nullable: true
+	@(link_name = "adw_view_switcher_sidebar_get_suffix")
+	view_switcher_sidebar_get_suffix :: proc(self: ^ViewSwitcherSidebar) -> ^gtk.Widget ---
 	// Sets the item filter for @self.
 	//
 	// Can be used to implement search within the sidebar.
@@ -12347,9 +12577,23 @@ foreign lib {
 	// See [method@Sidebar.set_placeholder].
 	@(link_name = "adw_view_switcher_sidebar_set_placeholder")
 	view_switcher_sidebar_set_placeholder :: proc(self: ^ViewSwitcherSidebar, placeholder: ^gtk.Widget) ---
+	// Sets the widget to be displayed before the sidebar items.
+	//
+	// See [method@Sidebar.set_prefix].
+	@(link_name = "adw_view_switcher_sidebar_set_prefix")
+	view_switcher_sidebar_set_prefix :: proc(self: ^ViewSwitcherSidebar, prefix: ^gtk.Widget) ---
 	// Sets the stack to control.
 	@(link_name = "adw_view_switcher_sidebar_set_stack")
 	view_switcher_sidebar_set_stack :: proc(self: ^ViewSwitcherSidebar, stack: ^ViewStack) ---
+	// Sets the widget to be displayed after the sidebar items.
+	//
+	// The suffix will be displayed immediately after the items. To display it at
+	// the bottom of the sidebar instead, set [property@Gtk.Widget:vexpand] to
+	// `TRUE` and [property@Gtk.Widget:valign] to [enum@Gtk.Align.END].
+	//
+	// See [method@Sidebar.set_suffix].
+	@(link_name = "adw_view_switcher_sidebar_set_suffix")
+	view_switcher_sidebar_set_suffix :: proc(self: ^ViewSwitcherSidebar, suffix: ^gtk.Widget) ---
 	@(link_name = "adw_view_switcher_title_get_type")
 	view_switcher_title_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwViewSwitcherTitle`.

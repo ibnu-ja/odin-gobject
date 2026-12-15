@@ -126,6 +126,8 @@ AttrType :: enum c.int {
 	BASELINE_SHIFT       = 36,
 	// font-relative size change ([struct@Pango.AttrInt]). Since 1.50
 	FONT_SCALE           = 37,
+	// font width ([struct@Pango.AttrInt]). Since: 1.58
+	WIDTH                = 38,
 }
 
 // An enumeration that affects baseline shifts between runs.
@@ -787,6 +789,33 @@ Weight :: enum c.int {
 	ULTRAHEAVY = 1000,
 }
 
+// An enumeration specifying the width of the font relative to other designs
+// within a family.
+//
+// The enumeration values match [enum@PangoStretch], but
+// the numeric values are expanded to allow intermediate
+// values.
+Width :: enum c.int {
+	// ultra condensed width
+	ULTRA_CONDENSED = 500,
+	// extra condensed width
+	EXTRA_CONDENSED = 625,
+	// condensed width
+	CONDENSED       = 750,
+	// semi condensed width
+	SEMI_CONDENSED  = 875,
+	// the normal width
+	NORMAL          = 1000,
+	// semi expanded width
+	SEMI_EXPANDED   = 1125,
+	// expanded width
+	EXPANDED        = 1250,
+	// extra expanded width
+	EXTRA_EXPANDED  = 1500,
+	// ultra expanded width
+	ULTRA_EXPANDED  = 2000,
+}
+
 // `PangoWrapMode` describes how to wrap the lines of a `PangoLayout`
 // to the desired width.
 //
@@ -817,8 +846,12 @@ FontMask_Flag :: enum c.int {
 	VARIANT    = 2,
 	// the font weight is specified.
 	WEIGHT     = 3,
-	// the font stretch is specified.
-	STRETCH    = 4,
+	// Font width is specified.
+	//
+	// This is an alias for [flags@Pango.FontMask.STRETCH].
+	//
+	// 1.58
+	WIDTH      = 4,
 	// the font size is specified.
 	SIZE       = 5,
 	// The font gravity is specified.
@@ -854,6 +887,29 @@ LayoutSerializeFlags_Flag :: enum c.int {
 }
 LayoutSerializeFlags :: bit_set[LayoutSerializeFlags_Flag;c.uint]
 LayoutSerializeFlags_DEFAULT :: LayoutSerializeFlags{}
+
+// Flags that specify which components of a layout to include
+// in renderer output.
+//
+// This is more or less parallel to the [enum@Pango.RenderPart] enum,
+// but allows separating plain and color glyphs, and specifying more
+// than one component.
+RenderComponent_Flag :: enum c.int {
+	// The plain glyphs of the layout
+	PLAIN_GLYPH   = 0,
+	// The color glyphs of the layout
+	COLOR_GLYPH   = 1,
+	// Background of the layout
+	BACKGROUND    = 2,
+	// Underlines of the layout
+	UNDERLINE     = 3,
+	// Strikethrough lines of the layout
+	STRIKETHROUGH = 4,
+	// Overlines of the layout
+	OVERLINE      = 5,
+}
+RenderComponent :: bit_set[RenderComponent_Flag;c.uint]
+RenderComponent_NONE :: RenderComponent{}
 
 // Flags influencing the shaping process.
 //
@@ -1471,6 +1527,12 @@ Rectangle :: struct {
 // and must be implemented:
 // - draw_trapezoid
 // - draw_glyph
+//
+// The following vfuncs should look at the components value and
+// skip color or plain glyphs accordingly:
+// - draw_glyphs
+// - draw_glyph_item
+// - draw_glyph
 RendererClass :: struct {
 	parent_class: gobject.ObjectClass,
 	// draws a `PangoGlyphString`
@@ -1685,6 +1747,7 @@ GLYPH_INVALID_INPUT :: 4294967295
 //
 // Such unknown-character glyphs may be rendered as a 'hex box'.
 GLYPH_UNKNOWN_FLAG :: 268435456
+RENDER_COMPONENT_ALL :: 63
 // The scale between dimensions used for Pango distances and device units.
 //
 // The definition of device units is dependent on the output device; it will
@@ -1697,11 +1760,11 @@ SCALE :: 1024
 // The major component of the version of Pango available at compile-time.
 VERSION_MAJOR :: 1
 // The micro component of the version of Pango available at compile-time.
-VERSION_MICRO :: 1
+VERSION_MICRO :: 3
 // The minor component of the version of Pango available at compile-time.
-VERSION_MINOR :: 57
+VERSION_MINOR :: 58
 // A string literal containing the version of Pango available at compile-time.
-VERSION_STRING :: "1.57.1"
+VERSION_STRING :: "1.58.3"
 
 foreign import lib "system:pango-1.0"
 
@@ -1950,6 +2013,10 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name = "pango_attr_weight_new")
 	attr_weight_new :: proc(weight: Weight) -> ^Attribute ---
+	// Create a new font width attribute.
+	// return transfer: full, nullable: false
+	@(link_name = "pango_attr_width_new")
+	attr_width_new :: proc(width: Width) -> ^Attribute ---
 	// Marks the range of the attribute as a single word.
 	//
 	// Note that this may require adjustments to word and
@@ -2738,6 +2805,8 @@ foreign lib {
 	variant_get_type :: proc() -> c.size_t ---
 	@(link_name = "pango_weight_get_type")
 	weight_get_type :: proc() -> c.size_t ---
+	@(link_name = "pango_width_get_type")
+	width_get_type :: proc() -> c.size_t ---
 	@(link_name = "pango_wrap_mode_get_type")
 	wrap_mode_get_type :: proc() -> c.size_t ---
 	@(link_name = "pango_font_mask_get_type")
@@ -2746,6 +2815,8 @@ foreign lib {
 	layout_deserialize_flags_get_type :: proc() -> c.size_t ---
 	@(link_name = "pango_layout_serialize_flags_get_type")
 	layout_serialize_flags_get_type :: proc() -> c.size_t ---
+	@(link_name = "pango_render_component_get_type")
+	render_component_get_type :: proc() -> c.size_t ---
 	@(link_name = "pango_shape_flags_get_type")
 	shape_flags_get_type :: proc() -> c.size_t ---
 	@(link_name = "pango_show_flags_get_type")
@@ -3120,7 +3191,7 @@ foreign lib {
 	// for @desc than those of @old_match are, or if @old_match is %NULL,
 	// determines if @new_match is a match at all.
 	//
-	// Approximate matching is done for weight and style; other style attributes
+	// Approximate matching is done for weight, width and style; other style attributes
 	// must match exactly. Style attributes are all attributes other than family
 	// and size-related attributes. Approximate matching for style considers
 	// %PANGO_STYLE_OBLIQUE and %PANGO_STYLE_ITALIC as matches, but not as good
@@ -3218,6 +3289,11 @@ foreign lib {
 	// See [method@Pango.FontDescription.set_weight].
 	@(link_name = "pango_font_description_get_weight")
 	font_description_get_weight :: proc(desc: ^FontDescription) -> Weight ---
+	// Gets the width field of a font description.
+	//
+	// See [method@Pango.FontDescription.set_width].
+	@(link_name = "pango_font_description_get_width")
+	font_description_get_width :: proc(desc: ^FontDescription) -> Width ---
 	// Computes a hash of a `PangoFontDescription` structure.
 	//
 	// This is suitable to be used, for example, as an argument
@@ -3386,6 +3462,14 @@ foreign lib {
 	// intermediate numeric values are possible.
 	@(link_name = "pango_font_description_set_weight")
 	font_description_set_weight :: proc(desc: ^FontDescription, weight: Weight) ---
+	// Sets the width field of a font description.
+	//
+	// The width field specifies how narrow or wide the
+	// font should be. In addition to the values of the
+	// [enum@Pango.Width] enumeration, other
+	// intermediate numeric values are possible.
+	@(link_name = "pango_font_description_set_width")
+	font_description_set_width :: proc(desc: ^FontDescription, width: Width) ---
 	// Creates a filename representation of a font description.
 	//
 	// The filename is identical to the result from calling
@@ -5521,6 +5605,9 @@ foreign lib {
 	// return transfer: none, nullable: true
 	@(link_name = "pango_renderer_get_color")
 	renderer_get_color :: proc(renderer: ^Renderer, part: RenderPart) -> ^Color ---
+	// Gets the components that are included in the output of the renderer.
+	@(link_name = "pango_renderer_get_components")
+	renderer_get_components :: proc(renderer: ^Renderer) -> RenderComponent ---
 	// Gets the layout currently being rendered using @renderer.
 	//
 	// Calling this function only makes sense from inside a subclass's
@@ -5576,6 +5663,9 @@ foreign lib {
 	// Also see [method@Pango.Renderer.set_alpha].
 	@(link_name = "pango_renderer_set_color")
 	renderer_set_color :: proc(renderer: ^Renderer, part: RenderPart, color: ^Color) ---
+	// Sets the components to include in the output of the renderer.
+	@(link_name = "pango_renderer_set_components")
+	renderer_set_components :: proc(renderer: ^Renderer, components: RenderComponent) ---
 	// Sets the transformation matrix that will be applied when rendering.
 	@(link_name = "pango_renderer_set_matrix")
 	renderer_set_matrix :: proc(renderer: ^Renderer, matrix_: ^Matrix) ---

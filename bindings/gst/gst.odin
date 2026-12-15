@@ -16,9 +16,6 @@ import gobject "../gobject"
 // }
 // ```
 //
-// #GstMapInfo cannot be used with g_auto() because it is ambiguous whether it
-// needs to be unmapped using gst_buffer_unmap() or gst_memory_unmap().
-//
 // See also #GstMemoryMapInfo.
 BufferMapInfo :: MapInfo
 
@@ -45,9 +42,6 @@ ElementFactoryListType :: u64
 //   // No need to call gst_memory_unmap()
 // }
 // ```
-//
-// #GstMapInfo cannot be used with g_auto() because it is ambiguous whether it
-// needs to be unmapped using gst_buffer_unmap() or gst_memory_unmap().
 //
 // See also #GstBufferMapInfo.
 MemoryMapInfo :: MapInfo
@@ -1377,14 +1371,49 @@ LockFlags_Flag :: enum c.int {
 }
 LockFlags :: bit_set[LockFlags_Flag;c.uint]
 
+// Flags to control the behavior of a #GstLogContext.
+LogContextFlags_Flag :: enum c.int {
+	// Enable message throttling/deduplication. This
+	//  makes the context track which messages have been logged already based on
+	//  their message hash, and only log them once (or periodically if an
+	//  interval is set). Without this flag, all messages will be logged regardless
+	//  of whether they've been logged before.
+	THROTTLE = 0,
+}
+LogContextFlags :: bit_set[LogContextFlags_Flag;c.uint]
+LogContextFlags_NONE :: LogContextFlags{}
+
+// Flags to control how the message hash is calculated in a #GstLogContext.
+// The message hash is used to determine if a message is a duplicate of a previously
+// logged message.
+LogContextHashFlags_Flag :: enum c.int {
+	// Ignore object pointer or object ID when calculating message hash
+	IGNORE_OBJECT   = 0,
+	// Ignore the "format" part of the debug
+	// log message
+	IGNORE_FORMAT   = 1,
+	// Ignore file name when calculating message hash
+	IGNORE_FILE     = 2,
+	// Use line number when calculating message hash (not used by default)
+	USE_LINE_NUMBER = 3,
+	// Use the arguments part of the string message (not used by default)
+	USE_STRING_ARGS = 4,
+}
+LogContextHashFlags :: bit_set[LogContextHashFlags_Flag;c.uint]
+LogContextHashFlags_DEFAULT :: LogContextHashFlags{}
+
 // Flags used when mapping memory
 MapFlags_Flag :: enum c.int {
 	// map for read access
-	READ      = 0,
+	READ       = 0,
 	// map for write access
-	WRITE     = 1,
+	WRITE      = 1,
+	// Take another reference of the memory and store it in the GstMapInfo. This
+	// makes sure that the memory stays valid  while it is mapped and
+	// automatically unrefs it on unmap.
+	REF_MEMORY = 8,
 	// first flag that can be used for custom purposes
-	FLAG_LAST = 16,
+	FLAG_LAST  = 16,
 }
 MapFlags :: bit_set[MapFlags_Flag;c.uint]
 
@@ -1536,6 +1565,7 @@ MessageType_STREAMS_SELECTED :: MessageType{.EOS, .WARNING, .EXTENDED}
 MessageType_REDIRECT :: MessageType{.ERROR, .WARNING, .EXTENDED}
 MessageType_DEVICE_CHANGED :: MessageType{.EOS, .ERROR, .WARNING, .EXTENDED}
 MessageType_INSTANT_RATE_REQUEST :: MessageType{.INFO, .EXTENDED}
+MessageType_DEVICE_MONITOR_STARTED :: MessageType{.EOS, .INFO, .EXTENDED}
 MessageType_ANY :: MessageType{.EOS, .ERROR, .WARNING, .INFO, .TAG, .BUFFERING, .STATE_CHANGED, .STATE_DIRTY, .STEP_DONE, .CLOCK_PROVIDE, .CLOCK_LOST, .NEW_CLOCK, .STRUCTURE_CHANGE, .STREAM_STATUS, .APPLICATION, .ELEMENT, .SEGMENT_START, .SEGMENT_DONE, .DURATION_CHANGED, .LATENCY, .ASYNC_START, .ASYNC_DONE, .REQUEST_STATE, .STEP_START, .QOS, .PROGRESS, .TOC, .RESET_TIME, .STREAM_START, .NEED_CONTEXT, .HAVE_CONTEXT, .EXTENDED}
 
 // Extra metadata flags.
@@ -1983,6 +2013,8 @@ StreamType_Flag :: enum c.int {
 	CONTAINER = 3,
 	// The stream contains subtitle / subpicture data.
 	TEXT      = 4,
+	// The stream contains metadata.
+	METADATA  = 5,
 }
 StreamType :: bit_set[StreamType_Flag;c.uint]
 
@@ -2045,6 +2077,9 @@ BusFunc :: #type proc "c" (bus: ^Bus, message: ^Message, user_data: rawptr) -> b
 // If the handler returns %GST_BUS_DROP, it should unref the message, else the
 // message should not be unreffed by the sync handler.
 BusSyncHandler :: #type proc "c" (bus: ^Bus, message: ^Message, user_data: rawptr) -> BusSyncReply
+
+// Callback prototype used in #gst_call_async
+CallAsyncFunc :: #type proc "c" (user_data: rawptr)
 
 // A function that will be called in gst_caps_filter_and_map_in_place().
 // The function may modify @features and @structure, and both will be
@@ -2219,6 +2254,9 @@ MiniObjectFreeFunction :: #type proc "c" (obj: ^MiniObject)
 // callback that gets triggered when gst_mini_object_unref() drops the
 // last ref and @obj is about to be freed.
 MiniObjectNotify :: #type proc "c" (user_data: rawptr, obj: ^MiniObject)
+
+// Callback prototype used in #gst_object_call_async
+ObjectCallAsyncFunc :: #type proc "c" (object: ^Object, user_data: rawptr)
 
 // This function is called when the pad is activated during the element
 // READY to PAUSED state change. By default this function will call the
@@ -2410,6 +2448,9 @@ ValueDeserializeFunc :: #type proc "c" (dest: ^gobject.Value, s: cstring) -> b32
 
 // Used by gst_value_deserialize_with_pspec() to parse a non-binary form into the #GValue.
 ValueDeserializeWithPSpecFunc :: #type proc "c" (dest: ^gobject.Value, s: cstring, pspec: ^gobject.ParamSpec) -> b32
+
+// Used by gst_value_hash() to calculate a hash of @value.
+ValueHashFunc :: #type proc "c" (value: ^gobject.Value, res: ^c.uint) -> b32
 
 // Used by gst_value_serialize() to obtain a non-binary form of the #GValue.
 //
@@ -3122,6 +3163,59 @@ Iterator :: struct {
 	_gst_reserved: [4]rawptr,
 }
 
+// A context for controlling logging behavior, for example to handle
+// logging once or periodic logging, avoiding to
+// spam the terminal with the same log message multiple times.
+//
+// ## Simple log context using static macros
+//
+// ``` c
+// // At global/file scope:
+// GST_LOG_CONTEXT_STATIC_DEFINE(my_context, GST_LOG_CONTEXT_FLAG_THROTTLE, );
+// #define MY_CONTEXT GST_LOG_CONTEXT_LAZY_INIT(my_context)
+//
+// // Then in code:
+// GST_CTX_INFO(MY_CONTEXT, "This will only appear once per file/line");
+// ```
+//
+// ## Periodic logging
+//
+// For messages that should be logged periodically (e.g., maximum once per minute):
+//
+// ``` c
+// // At global/file scope:
+// GST_LOG_CONTEXT_STATIC_DEFINE(my_periodic_context, GST_LOG_CONTEXT_FLAG_THROTTLE,
+//   GST_LOG_CONTEXT_BUILDER_SET_INTERVAL(60 * GST_SECOND);
+// );
+// #define MY_PERIODIC_CONTEXT GST_LOG_CONTEXT_LAZY_INIT(my_periodic_context)
+//
+// // Then in code:
+// GST_CTX_INFO(MY_PERIODIC_CONTEXT, "This appears once per minute");
+// ```
+//
+// ## Customizing Message hash with custom flags and category
+//
+// By default, a message's hash is determined by the file name, object pointer,
+// and format string. You can customize this with builder operations:
+//
+// ``` c
+// // Ignore the object pointer when determining message hash (with throttling)
+// GST_LOG_CONTEXT_STATIC_DEFINE(obj_independent_ctx, GST_LOG_CONTEXT_FLAG_THROTTLE,
+//   GST_LOG_CONTEXT_BUILDER_SET_HASH_FLAGS(GST_LOG_CONTEXT_IGNORE_OBJECT);
+// );
+//
+// // Use a custom category (without throttling)
+// GST_LOG_CONTEXT_STATIC_DEFINE(custom_cat_ctx, GST_LOG_CONTEXT_FLAG_NONE,
+//   GST_LOG_CONTEXT_BUILDER_SET_CATEGORY(my_category);
+// );
+// ```
+LogContext :: struct {}
+
+// A builder for creating a #GstLogContext. This provides a flexible way to
+// configure a log context with various options while maintaining immutability
+// of the resulting context.
+LogContextBuilder :: struct {}
+
 // A structure containing the result of a map operation such as
 // gst_memory_map(). It contains the data and size.
 //
@@ -3253,6 +3347,8 @@ Meta :: struct {
 	// pointer to the #GstMetaInfo
 	info: ^MetaInfo,
 }
+
+MetaFactoryClass :: struct {}
 
 // The #GstMetaInfo provides information about a specific metadata
 // structure.
@@ -3657,6 +3753,13 @@ Query :: struct {
 //
 // Since 1.24 it can be serialized using gst_meta_serialize() and
 // gst_meta_deserialize().
+//
+// Since 1.28 additional information about the timestamp can be provided via the
+// optional @info structure. This should only be used for information about the
+// timestamp and not for information about the clock source. The latter should
+// be stored in the @reference instead.
+//
+// Interpretation of the fields of @info depends on the @reference.
 ReferenceTimestampMeta :: struct {
 	// the parent #GstMeta structure
 	parent: Meta,
@@ -3666,6 +3769,8 @@ ReferenceTimestampMeta :: struct {
 	timestamp: ClockTime,
 	// duration, or %GST_CLOCK_TIME_NONE
 	duration: ClockTime,
+	// Additional information about the timestamp.
+	info: ^Structure,
 }
 
 RegistryClass :: struct {
@@ -4128,7 +4233,9 @@ ValueTable :: struct {
 	deserialize: ValueDeserializeFunc,
 	// a #GstValueDeserializeWithPSpecFunc
 	deserialize_with_pspec: ValueDeserializeWithPSpecFunc,
-	_gst_reserved: [3]rawptr,
+	// a #GstValueHashFunc
+	hash: ValueHashFunc,
+	_gst_reserved: [2]rawptr,
 }
 
 // #GstVecDeque is an object that provides standard double-ended queue (deque)
@@ -4694,7 +4801,7 @@ DynamicTypeFactory :: struct {}
 // Each element has a state (see #GstState).  You can get and set the state
 // of an element with gst_element_get_state() and gst_element_set_state().
 // Setting a state triggers a #GstStateChange. To get a string representation
-// of a #GstState, use gst_element_state_get_name().
+// of a #GstState, use gst_state_get_name().
 //
 // You can get and set a #GstClock on an element using gst_element_get_clock()
 // and gst_element_set_clock().
@@ -4825,6 +4932,27 @@ Int64Range :: struct {}
 
 // A fundamental type that describes a #gint range
 IntRange :: struct {}
+
+// Register a #GstMetaInfo that can be automatically loaded the first time it is
+// used.
+//
+// In general, applications and plugins don't need to use the factory
+// beyond registering the meta in a plugin init function. Once that is
+// done, the meta is stored in the registry, and ready as soon as the
+// registry is loaded.
+//
+// ## Registering a meta for dynamic loading
+//
+// |[<!-- language="C" -->
+//
+// static gboolean
+// plugin_init (GstPlugin * plugin)
+// {
+//   return gst_meta_factory_register (plugin, my_meta_get_info());
+// }
+// ]|
+// parent: PluginFeature
+MetaFactory :: struct {}
 
 // #GstObject provides a root for the object hierarchy tree filed in by the
 // GStreamer library.  It is currently a thin wrapper on top of
@@ -5479,6 +5607,9 @@ ValueArray :: struct {}
 // A fundamental type that describes an unordered list of #GValue
 ValueList :: struct {}
 
+// A fundamental type that describes a set of #GValue
+ValueUniqueList :: struct {}
+
 // This interface abstracts handling of property sets for elements with
 // children. Imagine elements such as mixers or polyphonic generators. They all
 // have multiple #GstPad or some kind of voice objects. Another use case are
@@ -5815,8 +5946,10 @@ TAG_ALBUM :: "album"
 TAG_ALBUM_ARTIST :: "album-artist"
 // The artist of the entire album, as it should be sorted.
 TAG_ALBUM_ARTIST_SORTNAME :: "album-artist-sortname"
-// album gain in db (double)
+// album gain in dB (double)
 TAG_ALBUM_GAIN :: "replaygain-album-gain"
+// track gain in dB (double)
+TAG_ALBUM_GAIN_R128 :: "r128-album-gain"
 // peak of the album (double)
 TAG_ALBUM_PEAK :: "replaygain-album-peak"
 // album containing this data, as used for sorting (string)
@@ -6065,8 +6198,10 @@ TAG_TITLE :: "title"
 TAG_TITLE_SORTNAME :: "title-sortname"
 // count of tracks inside collection this track belongs to (unsigned integer)
 TAG_TRACK_COUNT :: "track-count"
-// track gain in db (double)
+// track gain in dB (double)
 TAG_TRACK_GAIN :: "replaygain-track-gain"
+// track gain in dB (double)
+TAG_TRACK_GAIN_R128 :: "r128-track-gain"
 // track number inside a collection (unsigned integer)
 TAG_TRACK_NUMBER :: "track-number"
 // peak of the track (double)
@@ -6079,6 +6214,15 @@ TAG_USER_RATING :: "user-rating"
 TAG_VERSION :: "version"
 // codec the video data is stored in (string)
 TAG_VIDEO_CODEC :: "video-codec"
+// The well-known context type for sharing a #GstTaskPool between elements
+// in a pipeline.
+//
+// Elements that support this context will post a %GST_MESSAGE_NEED_CONTEXT
+// message on the bus when they need a task pool. Applications can respond
+// by setting the context on the element or the pipeline. Elements will not
+// query neighbors for this context type as the task pool is optional and
+// elements will fall back to their default behavior if no pool is provided.
+TASK_POOL_CONTEXT_TYPE :: "gst.task.pool"
 // printf format type used to debug GStreamer ClockTime pointers. You can use
 // this in combination with GStreamer's debug logging system as well as the
 // functions gst_info_vasprintf(), gst_info_strdup_vprintf() and
@@ -6117,9 +6261,9 @@ VALUE_UNORDERED :: 2
 // The major version of GStreamer at compile time:
 VERSION_MAJOR :: 1
 // The micro version of GStreamer at compile time:
-VERSION_MICRO :: 11
+VERSION_MICRO :: 6
 // The minor version of GStreamer at compile time:
-VERSION_MINOR :: 26
+VERSION_MINOR :: 28
 // The nano version of GStreamer at compile time:
 // Actual releases have 0, GIT versions have 1, prerelease versions have 2-...
 VERSION_NANO :: 0
@@ -6147,6 +6291,9 @@ foreign lib {
 	// that it takes ownership of @new_list.
 	@(link_name = "gst_buffer_list_take")
 	buffer_list_take :: proc(old_list: ^^BufferList, new_list: ^BufferList) -> b32 ---
+	// Calls @func from another thread and passes @user_data to it.
+	@(link_name = "gst_call_async")
+	call_async :: proc(func: CallAsyncFunc, user_data: rawptr) ---
 	// Creates a #GstCapsFeatures from a string representation.
 	// return transfer: full, nullable: true
 	@(link_name = "gst_caps_features_from_string")
@@ -6158,6 +6305,10 @@ foreign lib {
 	// return transfer: full, nullable: true
 	@(link_name = "gst_caps_from_string")
 	caps_from_string :: proc(string_: cstring) -> ^Caps ---
+	// Applications might want to check if the runtime GStreamer version is greater
+	// or equal to the version specified using @major, @minor and @micro.
+	@(link_name = "gst_check_version")
+	check_version :: proc(major: c.uint, minor: c.uint, micro: c.uint) -> b32 ---
 	// Modifies a pointer to a #GstContext to point to a different #GstContext. The
 	// modification is done atomically (so this is useful for ensuring thread safety
 	// in some cases), and the reference counts are updated appropriately (the old
@@ -6168,6 +6319,30 @@ foreign lib {
 	context_replace :: proc(old_context: ^^Context, new_context: ^Context) -> b32 ---
 	@(link_name = "gst_core_error_quark")
 	core_error_quark :: proc() -> glib.Quark ---
+	@(link_name = "gst_cpuid_supports_arm_neon")
+	cpuid_supports_arm_neon :: proc() -> b32 ---
+	@(link_name = "gst_cpuid_supports_arm_neon64")
+	cpuid_supports_arm_neon64 :: proc() -> b32 ---
+	@(link_name = "gst_cpuid_supports_x86_3dnow")
+	cpuid_supports_x86_3dnow :: proc() -> b32 ---
+	@(link_name = "gst_cpuid_supports_x86_avx")
+	cpuid_supports_x86_avx :: proc() -> b32 ---
+	@(link_name = "gst_cpuid_supports_x86_avx2")
+	cpuid_supports_x86_avx2 :: proc() -> b32 ---
+	@(link_name = "gst_cpuid_supports_x86_mmx")
+	cpuid_supports_x86_mmx :: proc() -> b32 ---
+	@(link_name = "gst_cpuid_supports_x86_mmxext")
+	cpuid_supports_x86_mmxext :: proc() -> b32 ---
+	@(link_name = "gst_cpuid_supports_x86_sse2")
+	cpuid_supports_x86_sse2 :: proc() -> b32 ---
+	@(link_name = "gst_cpuid_supports_x86_sse3")
+	cpuid_supports_x86_sse3 :: proc() -> b32 ---
+	@(link_name = "gst_cpuid_supports_x86_sse4_1")
+	cpuid_supports_x86_sse4_1 :: proc() -> b32 ---
+	@(link_name = "gst_cpuid_supports_x86_sse4_2")
+	cpuid_supports_x86_sse4_2 :: proc() -> b32 ---
+	@(link_name = "gst_cpuid_supports_x86_ssse3")
+	cpuid_supports_x86_ssse3 :: proc() -> b32 ---
 	// Adds the logging function to the list of logging functions.
 	// Be sure to use #G_GNUC_NO_INSTRUMENT on that function, it is needed.
 	@(link_name = "gst_debug_add_log_function")
@@ -6259,9 +6434,22 @@ foreign lib {
 	// Logs the given message using the currently registered debugging handlers.
 	@(link_name = "gst_debug_log_id_literal")
 	debug_log_id_literal :: proc(category: ^DebugCategory, level: DebugLevel, file: cstring, function: cstring, line: c.int, id: cstring, message_string: cstring) ---
+	// Logs a message with the specified context and ID. If the context has already
+	// seen this message based on its flags configuration, the message will not be
+	// logged.
+	//
+	// @level >= %GST_LEVEL_MEMDUMP is not supported.
+	@(link_name = "gst_debug_log_id_literal_with_context")
+	debug_log_id_literal_with_context :: proc(ctx: ^LogContext, level: DebugLevel, file: cstring, function: cstring, line: c.int, id: cstring, message: cstring) ---
 	// Logs the given message using the currently registered debugging handlers.
 	@(link_name = "gst_debug_log_literal")
 	debug_log_literal :: proc(category: ^DebugCategory, level: DebugLevel, file: cstring, function: cstring, line: c.int, object: ^gobject.Object, message_string: cstring) ---
+	// Logs a literal message with the specified context. Depending on the context
+	// state, the message may not be logged at all.
+	//
+	// @level >= %GST_LEVEL_MEMDUMP is not supported.
+	@(link_name = "gst_debug_log_literal_with_context")
+	debug_log_literal_with_context :: proc(ctx: ^LogContext, level: DebugLevel, file: cstring, function: cstring, line: c.int, object: ^gobject.Object, message: cstring) ---
 	// Returns a string that represents @ptr. This is safe to call with
 	// %GstStructure, %GstCapsFeatures, %GstMiniObject s (e.g. %GstCaps,
 	// %GstBuffer or %GstMessage), and %GObjects (e.g. %GstElement or %GstPad).
@@ -6487,6 +6675,8 @@ foreign lib {
 	// This function sets the aggregator function for a specific API type.
 	@(link_name = "gst_meta_api_type_set_params_aggregator")
 	meta_api_type_set_params_aggregator :: proc(api: c.size_t, aggregator: AllocationMetaParamsAggregator) ---
+	@(link_name = "gst_meta_api_type_tags_contain_only")
+	meta_api_type_tags_contain_only :: proc(api: c.size_t, valid_tags: [^]cstring) -> b32 ---
 	// Recreate a #GstMeta from serialized data returned by
 	// gst_meta_serialize() and add it to @buffer.
 	//
@@ -6498,7 +6688,7 @@ foreign lib {
 	// not allow to determine that size, @consumed is set to 0.
 	// return transfer: none, nullable: true
 	@(link_name = "gst_meta_deserialize")
-	meta_deserialize :: proc(buffer: ^Buffer, data: ^u8, size: c.size_t, consumed: ^u32) -> ^Meta ---
+	meta_deserialize :: proc(buffer: ^Buffer, data: [^]u8, size: c.size_t, consumed: ^u32) -> ^Meta ---
 	// Lookup a previously registered meta info structure by its implementation name
 	// @impl.
 	// return transfer: none, nullable: true
@@ -6680,6 +6870,12 @@ foreign lib {
 	// Gets a string representing the given state transition.
 	@(link_name = "gst_state_change_get_name")
 	state_change_get_name :: proc(transition: StateChange) -> cstring ---
+	// Gets a string representing the given state change result.
+	@(link_name = "gst_state_change_return_get_name")
+	state_change_return_get_name :: proc(state_ret: StateChangeReturn) -> cstring ---
+	// Gets a string representing the given state.
+	@(link_name = "gst_state_get_name")
+	state_get_name :: proc(state: State) -> cstring ---
 	@(link_name = "gst_stream_error_quark")
 	stream_error_quark :: proc() -> glib.Quark ---
 	// Get a descriptive string for a given #GstStreamType
@@ -7126,6 +7322,10 @@ foreign lib {
 	// Gets the contents of @value.
 	@(link_name = "gst_value_get_structure")
 	value_get_structure :: proc(value: ^gobject.Value) -> ^Structure ---
+	// Compute a hash value of @value.
+	// #GValue considered as equals by gst_value_compare() will have the same hash value.
+	@(link_name = "gst_value_hash")
+	value_hash :: proc(value: ^gobject.Value, res: ^c.uint) -> b32 ---
 	// Initialises the target value to be of the same type as source and then copies
 	// the contents from source to target.
 	@(link_name = "gst_value_init_and_copy")
@@ -7142,7 +7342,9 @@ foreign lib {
 	// ranges) value.
 	@(link_name = "gst_value_is_fixed")
 	value_is_fixed :: proc(value: ^gobject.Value) -> b32 ---
-	// Check that @value1 is a subset of @value2.
+	// Check that @value1 is a subset of @value2. If @value1 and @value2 is are
+	// fixed value, value1 must be a subset of value2 and not equal to @value2 to
+	// be a subset of @value2.
 	@(link_name = "gst_value_is_subset")
 	value_is_subset :: proc(value1: ^gobject.Value, value2: ^gobject.Value) -> b32 ---
 	// Registers functions to perform calculations on #GValue items of a given
@@ -7342,6 +7544,9 @@ foreign lib {
 	seek_type_get_type :: proc() -> c.size_t ---
 	@(link_name = "gst_state_get_type")
 	state_get_type :: proc() -> c.size_t ---
+	// Gets a string representing the given state.
+	@(link_name = "gst_state_get_name")
+	gst_state_get_name :: proc(state: State) -> cstring ---
 	@(link_name = "gst_state_change_get_type")
 	state_change_get_type :: proc() -> c.size_t ---
 	// Gets a string representing the given state transition.
@@ -7349,6 +7554,9 @@ foreign lib {
 	gst_state_change_get_name :: proc(transition: StateChange) -> cstring ---
 	@(link_name = "gst_state_change_return_get_type")
 	state_change_return_get_type :: proc() -> c.size_t ---
+	// Gets a string representing the given state change result.
+	@(link_name = "gst_state_change_return_get_name")
+	gst_state_change_return_get_name :: proc(state_ret: StateChangeReturn) -> cstring ---
 	@(link_name = "gst_stream_error_get_type")
 	stream_error_get_type :: proc() -> c.size_t ---
 	@(link_name = "gst_stream_error_quark")
@@ -7412,6 +7620,10 @@ foreign lib {
 	gap_flags_get_type :: proc() -> c.size_t ---
 	@(link_name = "gst_lock_flags_get_type")
 	lock_flags_get_type :: proc() -> c.size_t ---
+	@(link_name = "gst_log_context_flags_get_type")
+	log_context_flags_get_type :: proc() -> c.size_t ---
+	@(link_name = "gst_log_context_hash_flags_get_type")
+	log_context_hash_flags_get_type :: proc() -> c.size_t ---
 	@(link_name = "gst_map_flags_get_type")
 	map_flags_get_type :: proc() -> c.size_t ---
 	@(link_name = "gst_memory_flags_get_type")
@@ -7892,9 +8104,27 @@ foreign lib {
 	// A -1 value for @idx will append the buffer at the end.
 	@(link_name = "gst_buffer_list_insert")
 	buffer_list_insert :: proc(list: ^BufferList, idx: c.int, buffer: ^Buffer) ---
+	// Tests if you can safely modify @list. It is only safe to modify buffer list when
+	// there is only one owner of the buffer list - ie, the object is writable.
+	@(link_name = "gst_buffer_list_is_writable")
+	buffer_list_is_writable :: proc(list: ^BufferList) -> b32 ---
 	// Returns the number of buffers in @list.
 	@(link_name = "gst_buffer_list_length")
 	buffer_list_length :: proc(list: ^BufferList) -> c.uint ---
+	// Returns a writable copy of @list.
+	//
+	// If there is only one reference count on @list, the caller must be the owner,
+	// and so this function will return the buffer list object unchanged. If on the other
+	// hand there is more than one reference on the object, a new buffer list object will
+	// be returned. The caller's reference on @list will be removed, and instead the
+	// caller will own a reference to the returned object.
+	//
+	// In short, this function unrefs the buffer_list in the argument and refs the buffer list
+	// that it returns. Don't access the argument after calling this function. See
+	// also: gst_buffer_list_ref().
+	// return transfer: full, nullable: false
+	@(link_name = "gst_buffer_list_make_writable")
+	buffer_list_make_writable :: proc(list: ^BufferList) -> ^BufferList ---
 	// Removes @length buffers starting from @idx in @list. The following buffers
 	// are moved to close the gap.
 	@(link_name = "gst_buffer_list_remove")
@@ -8083,6 +8313,24 @@ foreign lib {
 	// for more information.
 	@(link_name = "gst_caps_is_subset_structure_full")
 	caps_is_subset_structure_full :: proc(caps: ^Caps, structure: ^Structure, features: ^CapsFeatures) -> b32 ---
+	// Tests if you can safely modify @caps. It is only safe to modify caps when
+	// there is only one owner of the caps - ie, the object is writable.
+	@(link_name = "gst_caps_is_writable")
+	caps_is_writable :: proc(caps: ^Caps) -> b32 ---
+	// Returns a writable copy of @caps.
+	//
+	// If there is only one reference count on @caps, the caller must be the owner,
+	// and so this function will return the caps object unchanged. If on the other
+	// hand there is more than one reference on the object, a new caps object will
+	// be returned. The caller's reference on @caps will be removed, and instead the
+	// caller will own a reference to the returned object.
+	//
+	// In short, this function unrefs the caps in the argument and refs the caps
+	// that it returns. Don't access the argument after calling this function. See
+	// also: gst_caps_ref().
+	// return transfer: full, nullable: false
+	@(link_name = "gst_caps_make_writable")
+	caps_make_writable :: proc(caps: ^Caps) -> ^Caps ---
 	// Calls the provided function once for each structure and caps feature in the
 	// #GstCaps. In contrast to gst_caps_foreach(), the function may modify but not
 	// delete the structures and features. The caps must be mutable.
@@ -8291,12 +8539,6 @@ foreign lib {
 	// Removes @feature from @features.
 	@(link_name = "gst_caps_features_remove_id_str")
 	caps_features_remove_id_str :: proc(features: ^CapsFeatures, feature: ^IdStr) ---
-	// Sets the parent_refcount field of #GstCapsFeatures. This field is used to
-	// determine whether a caps features is mutable or not. This function should only be
-	// called by code implementing parent objects of #GstCapsFeatures, as described in
-	// [the MT refcounting design document](additional/design/MT-refcounting.md).
-	@(link_name = "gst_caps_features_set_parent_refcount")
-	caps_features_set_parent_refcount :: proc(features: ^CapsFeatures, refcount: ^c.int) -> b32 ---
 	// Converts @features to a human-readable string representation.
 	//
 	// For debugging purposes its easier to do something like this:
@@ -8329,16 +8571,42 @@ foreign lib {
 	// Accesses the structure of the context.
 	@(link_name = "gst_context_get_structure")
 	context_get_structure :: proc(context_: ^Context) -> ^Structure ---
+	// Gets the task pool from @context.
+	@(link_name = "gst_context_get_task_pool")
+	context_get_task_pool :: proc(context_: ^Context, pool: ^^TaskPool) -> b32 ---
 	// Checks if @context has @context_type.
 	@(link_name = "gst_context_has_context_type")
 	context_has_context_type :: proc(context_: ^Context, context_type: cstring) -> b32 ---
 	// Checks if @context is persistent.
 	@(link_name = "gst_context_is_persistent")
 	context_is_persistent :: proc(context_: ^Context) -> b32 ---
+	// Tests if you can safely modify @context. It is only safe to modify context when
+	// there is only one owner of the context - ie, the object is writable.
+	@(link_name = "gst_context_is_writable")
+	context_is_writable :: proc(context_: ^Context) -> b32 ---
+	// Returns a writable copy of @context.
+	//
+	// If there is only one reference count on @context, the caller must be the owner,
+	// and so this function will return the context object unchanged. If on the other
+	// hand there is more than one reference on the object, a new context object will
+	// be returned. The caller's reference on @context will be removed, and instead the
+	// caller will own a reference to the returned object.
+	//
+	// In short, this function unrefs the context in the argument and refs the context
+	// that it returns. Don't access the argument after calling this function. See
+	// also: gst_context_ref().
+	// return transfer: full, nullable: false
+	@(link_name = "gst_context_make_writable")
+	context_make_writable :: proc(context_: ^Context) -> ^Context ---
 	// Convenience macro to increase the reference count of the context.
 	// return transfer: full, nullable: false
 	@(link_name = "gst_context_ref")
 	context_ref :: proc(context_: ^Context) -> ^Context ---
+	// Sets @pool on @context as the task pool to be shared between elements.
+	// If @pool is %NULL, any previously set task pool will be removed from
+	// the context.
+	@(link_name = "gst_context_set_task_pool")
+	context_set_task_pool :: proc(context_: ^Context, pool: ^TaskPool) ---
 	// Convenience macro to decrease the reference count of the context, possibly
 	// freeing it.
 	@(link_name = "gst_context_unref")
@@ -9090,6 +9358,24 @@ foreign lib {
 	// check the name of a custom event.
 	@(link_name = "gst_event_has_name_id")
 	event_has_name_id :: proc(event: ^Event, name: glib.Quark) -> b32 ---
+	// Tests if you can safely modify @event. It is only safe to modify event when
+	// there is only one owner of the event - ie, the object is writable.
+	@(link_name = "gst_event_is_writable")
+	event_is_writable :: proc(event: ^Event) -> b32 ---
+	// Returns a writable copy of @event.
+	//
+	// If there is only one reference count on @event, the caller must be the owner,
+	// and so this function will return the event object unchanged. If on the other
+	// hand there is more than one reference on the object, a new event object will
+	// be returned. The caller's reference on @event will be removed, and instead the
+	// caller will own a reference to the returned object.
+	//
+	// In short, this function unrefs the event in the argument and refs the event
+	// that it returns. Don't access the argument after calling this function. See
+	// also: gst_event_ref().
+	// return transfer: full, nullable: false
+	@(link_name = "gst_event_make_writable")
+	event_make_writable :: proc(event: ^Event) -> ^Event ---
 	// Get the format, minsize, maxsize and async-flag in the buffersize event.
 	@(link_name = "gst_event_parse_buffer_size")
 	event_parse_buffer_size :: proc(event: ^Event, format: ^Format, minsize: ^i64, maxsize: ^i64, async: ^b32) ---
@@ -9388,6 +9674,21 @@ foreign lib {
 	// MT safe.
 	@(link_name = "gst_iterator_resync")
 	iterator_resync :: proc(it: ^Iterator) ---
+	// Free the logging context, clearing all tracked messages.
+	@(link_name = "gst_log_context_free")
+	log_context_free :: proc(ctx: ^LogContext) ---
+	// Resets the logging context, clearing all tracked messages.
+	@(link_name = "gst_log_context_reset")
+	log_context_reset :: proc(ctx: ^LogContext) ---
+	// Release the memory obtained with gst_memory_map()
+	@(link_name = "gst_map_info_clear")
+	map_info_clear :: proc(info: ^MapInfo) ---
+	// return transfer: none, nullable: true
+	@(link_name = "gst_map_info_get_data")
+	map_info_get_data :: proc(info: ^MapInfo, size: ^c.size_t) -> [^]u8 ---
+	// Initializes @info.
+	@(link_name = "gst_map_info_init")
+	map_info_init :: proc(info: ^MapInfo) ---
 	@(link_name = "gst_memory_get_type")
 	memory_get_type :: proc() -> c.size_t ---
 	// Allocate a new memory block that wraps the given @data.
@@ -9417,6 +9718,10 @@ foreign lib {
 	// Check if @mem if allocated with an allocator for @mem_type.
 	@(link_name = "gst_memory_is_type")
 	memory_is_type :: proc(mem: ^Memory, mem_type: cstring) -> b32 ---
+	// Tests if you can safely modify @memory. It is only safe to modify memory when
+	// there is only one owner of the memory - ie, the object is writable.
+	@(link_name = "gst_memory_is_writable")
+	memory_is_writable :: proc(memory: ^Memory) -> b32 ---
 	// Create a #GstMemory object that is mapped with @flags. If @mem is mappable
 	// with @flags, this function returns the mapped @mem directly. Otherwise a
 	// mapped copy of @mem is returned.
@@ -9426,6 +9731,20 @@ foreign lib {
 	// return transfer: full, nullable: true
 	@(link_name = "gst_memory_make_mapped")
 	memory_make_mapped :: proc(mem: ^Memory, info: ^MapInfo, flags: MapFlags) -> ^Memory ---
+	// Returns a writable copy of @memory.
+	//
+	// If there is only one reference count on @memory, the caller must be the owner,
+	// and so this function will return the memory object unchanged. If on the other
+	// hand there is more than one reference on the object, a new memory object will
+	// be returned. The caller's reference on @memory will be removed, and instead the
+	// caller will own a reference to the returned object.
+	//
+	// In short, this function unrefs the memory in the argument and refs the memory
+	// that it returns. Don't access the argument after calling this function. See
+	// also: gst_memory_ref().
+	// return transfer: full, nullable: false
+	@(link_name = "gst_memory_make_writable")
+	memory_make_writable :: proc(memory: ^Memory) -> ^Memory ---
 	// Fill @info with the pointer and sizes of the memory in @mem that can be
 	// accessed according to @flags.
 	//
@@ -9527,6 +9846,14 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name = "gst_message_new_device_changed")
 	message_new_device_changed :: proc(src: ^Object, device: ^Device, changed_device: ^Device) -> ^Message ---
+	// Creates a new device-monitor-started message. The device-monitor-started
+	// message is produced by a #GstDeviceMonitor once it has started probing
+	// devices. It does not indicate whether any #GstDeviceProvider instances
+	// support monitoring at all, only whether at least one was able to start
+	// probing.
+	// return transfer: full, nullable: false
+	@(link_name = "gst_message_new_device_monitor_started")
+	message_new_device_monitor_started :: proc(src: ^Object, success: b32) -> ^Message ---
 	// Creates a new device-removed message. The device-removed message is produced
 	// by #GstDeviceProvider or a #GstDeviceMonitor. They announce the
 	// disappearance of monitored devices.
@@ -9813,6 +10140,24 @@ foreign lib {
 	// check the name of a custom message.
 	@(link_name = "gst_message_has_name")
 	message_has_name :: proc(message: ^Message, name: cstring) -> b32 ---
+	// Tests if you can safely modify @message. It is only safe to modify message when
+	// there is only one owner of the message - ie, the object is writable.
+	@(link_name = "gst_message_is_writable")
+	message_is_writable :: proc(message: ^Message) -> b32 ---
+	// Returns a writable copy of @message.
+	//
+	// If there is only one reference count on @message, the caller must be the owner,
+	// and so this function will return the message object unchanged. If on the other
+	// hand there is more than one reference on the object, a new message object will
+	// be returned. The caller's reference on @message will be removed, and instead the
+	// caller will own a reference to the returned object.
+	//
+	// In short, this function unrefs the message in the argument and refs the message
+	// that it returns. Don't access the argument after calling this function. See
+	// also: gst_message_ref().
+	// return transfer: full, nullable: false
+	@(link_name = "gst_message_make_writable")
+	message_make_writable :: proc(message: ^Message) -> ^Message ---
 	// Extract the running_time from the async_done message.
 	//
 	// MT safe.
@@ -9853,6 +10198,11 @@ foreign lib {
 	// changed and @device represents the new modified version of @changed_device.
 	@(link_name = "gst_message_parse_device_changed")
 	message_parse_device_changed :: proc(message: ^Message, device: ^^Device, changed_device: ^^Device) ---
+	// Parses a device-monitor-started message. The device-monitor-started message
+	// is produced by a #GstDeviceMonitor once at least one #GstDeviceProvider
+	// successfully starts probing.
+	@(link_name = "gst_message_parse_device_monitor_started")
+	message_parse_device_monitor_started :: proc(message: ^Message, success: ^b32) ---
 	// Parses a device-removed message. The device-removed message is produced by
 	// #GstDeviceProvider or a #GstDeviceMonitor. It announces the
 	// disappearance of monitored devices.
@@ -9992,8 +10342,8 @@ foreign lib {
 	//       gst_message_parse_state_changed (msg, &old_state, &new_state, NULL);
 	//       g_print ("Element %s changed state from %s to %s.\n",
 	//           GST_OBJECT_NAME (msg->src),
-	//           gst_element_state_get_name (old_state),
-	//           gst_element_state_get_name (new_state));
+	//           gst_state_get_name (old_state),
+	//           gst_state_get_name (new_state));
 	//       break;
 	//     }
 	//     ...
@@ -10191,6 +10541,8 @@ foreign lib {
 	// This function sets the aggregator function for a specific API type.
 	@(link_name = "gst_meta_api_type_set_params_aggregator")
 	gst_meta_api_type_set_params_aggregator :: proc(api: c.size_t, aggregator: AllocationMetaParamsAggregator) ---
+	@(link_name = "gst_meta_api_type_tags_contain_only")
+	gst_meta_api_type_tags_contain_only :: proc(api: c.size_t, valid_tags: [^]cstring) -> b32 ---
 	// Recreate a #GstMeta from serialized data returned by
 	// gst_meta_serialize() and add it to @buffer.
 	//
@@ -10202,7 +10554,7 @@ foreign lib {
 	// not allow to determine that size, @consumed is set to 0.
 	// return transfer: none, nullable: true
 	@(link_name = "gst_meta_deserialize")
-	gst_meta_deserialize :: proc(buffer: ^Buffer, data: ^u8, size: c.size_t, consumed: ^u32) -> ^Meta ---
+	gst_meta_deserialize :: proc(buffer: ^Buffer, data: [^]u8, size: c.size_t, consumed: ^u32) -> ^Meta ---
 	// Lookup a previously registered meta info structure by its implementation name
 	// @impl.
 	// return transfer: none, nullable: true
@@ -10319,9 +10671,31 @@ foreign lib {
 	// return transfer: none, nullable: true
 	@(link_name = "gst_pad_probe_info_get_event")
 	pad_probe_info_get_event :: proc(info: ^PadProbeInfo) -> ^Event ---
+	@(link_name = "gst_pad_probe_info_get_flow_return")
+	pad_probe_info_get_flow_return :: proc(info: ^PadProbeInfo) -> FlowReturn ---
+	@(link_name = "gst_pad_probe_info_get_id")
+	pad_probe_info_get_id :: proc(info: ^PadProbeInfo) -> c.ulong ---
+	@(link_name = "gst_pad_probe_info_get_offset")
+	pad_probe_info_get_offset :: proc(info: ^PadProbeInfo) -> u64 ---
 	// return transfer: none, nullable: true
 	@(link_name = "gst_pad_probe_info_get_query")
 	pad_probe_info_get_query :: proc(info: ^PadProbeInfo) -> ^Query ---
+	@(link_name = "gst_pad_probe_info_get_size")
+	pad_probe_info_get_size :: proc(info: ^PadProbeInfo) -> c.size_t ---
+	@(link_name = "gst_pad_probe_info_get_type")
+	pad_probe_info_get_type :: proc(info: ^PadProbeInfo) -> PadProbeType ---
+	// Updates @info with @buffer or %NULL.
+	@(link_name = "gst_pad_probe_info_set_buffer")
+	pad_probe_info_set_buffer :: proc(info: ^PadProbeInfo, buffer: ^Buffer) ---
+	// Updates @info with @list or %NULL.
+	@(link_name = "gst_pad_probe_info_set_buffer_list")
+	pad_probe_info_set_buffer_list :: proc(info: ^PadProbeInfo, list: ^BufferList) ---
+	// Updates @info with @event or %NULL.
+	@(link_name = "gst_pad_probe_info_set_event")
+	pad_probe_info_set_event :: proc(info: ^PadProbeInfo, event: ^Event) ---
+	// Updates @info with @flow_ret.
+	@(link_name = "gst_pad_probe_info_set_flow_return")
+	pad_probe_info_set_flow_return :: proc(info: ^PadProbeInfo, flow_ret: FlowReturn) ---
 	// Gets the global #GstMetaInfo describing  the #GstParentBufferMeta meta.
 	@(link_name = "gst_parent_buffer_meta_get_info")
 	gst_parent_buffer_meta_get_info :: proc() -> ^MetaInfo ---
@@ -10718,6 +11092,24 @@ foreign lib {
 	// query scheduling flags.
 	@(link_name = "gst_query_has_scheduling_mode_with_flags")
 	query_has_scheduling_mode_with_flags :: proc(query: ^Query, mode: PadMode, flags: SchedulingFlags) -> b32 ---
+	// Tests if you can safely modify @query. It is only safe to modify query when
+	// there is only one owner of the query - ie, the object is writable.
+	@(link_name = "gst_query_is_writable")
+	query_is_writable :: proc(query: ^Query) -> b32 ---
+	// Returns a writable copy of @query.
+	//
+	// If there is only one reference count on @query, the caller must be the owner,
+	// and so this function will return the query object unchanged. If on the other
+	// hand there is more than one reference on the object, a new query object will
+	// be returned. The caller's reference on @query will be removed, and instead the
+	// caller will own a reference to the returned object.
+	//
+	// In short, this function unrefs the query in the argument and refs the query
+	// that it returns. Don't access the argument after calling this function. See
+	// also: gst_query_ref().
+	// return transfer: full, nullable: false
+	@(link_name = "gst_query_make_writable")
+	query_make_writable :: proc(query: ^Query) -> ^Query ---
 	// Get the caps from @query. The caps remains valid as long as @query remains
 	// valid.
 	@(link_name = "gst_query_parse_accept_caps")
@@ -10974,6 +11366,28 @@ foreign lib {
 	// Get the segment associated with @sample
 	@(link_name = "gst_sample_get_segment")
 	sample_get_segment :: proc(sample: ^Sample) -> ^Segment ---
+	// Tests if you can safely set the buffer and / or buffer list of @sample.
+	@(link_name = "gst_sample_is_writable")
+	sample_is_writable :: proc(sample: ^Sample) -> b32 ---
+	// Returns a writable copy of @sample. If the source sample is
+	// already writable, this will simply return the same sample.
+	//
+	// Use this function to ensure that a sample can be safely modified before
+	// making changes to it, for example before calling gst_sample_set_buffer()
+	//
+	// If the reference count of the source sample @sample is exactly one, the caller
+	// is the sole owner and this function will return the sample object unchanged.
+	//
+	// If there is more than one reference on the object, a copy will be made using
+	// gst_sample_copy(). The passed-in @sample will be unreffed in that case, and the
+	// caller will now own a reference to the new returned sample object.
+	//
+	// In short, this function unrefs the sample in the argument and refs the sample
+	// that it returns. Don't access the argument after calling this function unless
+	// you have an additional reference to it.
+	// return transfer: full, nullable: false
+	@(link_name = "gst_sample_make_writable")
+	sample_make_writable :: proc(sample: ^Sample) -> ^Sample ---
 	// Set the buffer associated with @sample. @sample must be writable.
 	@(link_name = "gst_sample_set_buffer")
 	sample_set_buffer :: proc(sample: ^Sample, buffer: ^Buffer) ---
@@ -11328,6 +11742,11 @@ foreign lib {
 	// and has the correct type.
 	@(link_name = "gst_structure_get_boolean")
 	structure_get_boolean :: proc(structure: ^Structure, fieldname: cstring, value: ^b32) -> b32 ---
+	// Set pointer pointed by @caps to the address of the value of type caps
+	// correspondind to field with fieldname @fieldname. Caller is responsible
+	// for making sure the field exists and has the correct type.
+	@(link_name = "gst_structure_get_caps")
+	structure_get_caps :: proc(structure: ^Structure, fieldname: cstring, caps: ^^Caps) -> b32 ---
 	// Sets the clock time pointed to by @value corresponding to the clock time
 	// of the given field.  Caller is responsible for making sure the field exists
 	// and has the correct type.
@@ -11581,12 +12000,6 @@ foreign lib {
 	// to be a static string.
 	@(link_name = "gst_structure_set_name_static_str")
 	structure_set_name_static_str :: proc(structure: ^Structure, name: cstring) ---
-	// Sets the parent_refcount field of #GstStructure. This field is used to
-	// determine whether a structure is mutable or not. This function should only be
-	// called by code implementing parent objects of #GstStructure, as described in
-	// the MT Refcounting section of the design documents.
-	@(link_name = "gst_structure_set_parent_refcount")
-	structure_set_parent_refcount :: proc(structure: ^Structure, refcount: ^c.int) -> b32 ---
 	// Sets the field with the given name @field to @value.  If the field
 	// does not exist, it is created.  If the field exists, the previous
 	// value is replaced and freed.
@@ -11822,6 +12235,24 @@ foreign lib {
 	// Checks if the two given taglists are equal.
 	@(link_name = "gst_tag_list_is_equal")
 	tag_list_is_equal :: proc(list1: ^TagList, list2: ^TagList) -> b32 ---
+	// Tests if you can safely modify @taglist. It is only safe to modify taglist when
+	// there is only one owner of the taglist - ie, the object is writable.
+	@(link_name = "gst_tag_list_is_writable")
+	tag_list_is_writable :: proc(taglist: ^TagList) -> b32 ---
+	// Returns a writable copy of @taglist.
+	//
+	// If there is only one reference count on @taglist, the caller must be the owner,
+	// and so this function will return the taglist object unchanged. If on the other
+	// hand there is more than one reference on the object, a new taglist object will
+	// be returned. The caller's reference on @taglist will be removed, and instead the
+	// caller will own a reference to the returned object.
+	//
+	// In short, this function unrefs the taglist in the argument and refs the taglist
+	// that it returns. Don't access the argument after calling this function. See
+	// also: gst_tag_list_ref().
+	// return transfer: full, nullable: false
+	@(link_name = "gst_tag_list_make_writable")
+	tag_list_make_writable :: proc(taglist: ^TagList) -> ^TagList ---
 	// Merges the two given lists into a new list. If one of the lists is %NULL, a
 	// copy of the other is returned. If both lists are %NULL, %NULL is returned.
 	//
@@ -11984,7 +12415,7 @@ foreign lib {
 	// returns and must not be freed.
 	// return transfer: none, nullable: true
 	@(link_name = "gst_type_find_peek")
-	type_find_peek :: proc(find: ^TypeFind, offset: i64, size: c.uint) -> ^u8 ---
+	type_find_peek :: proc(find: ^TypeFind, offset: i64, size: ^c.uint) -> [^]u8 ---
 	// If a #GstTypeFindFunction calls this function it suggests the caps with the
 	// given probability. A #GstTypeFindFunction may supply different suggestions
 	// in one call.
@@ -12373,28 +12804,28 @@ foreign lib {
 	// Looks for all elements inside the bin with the given element factory name.
 	// The function recurses inside child bins. The iterator will yield a series of
 	// #GstElement.
-	// return transfer: full, nullable: true
+	// return transfer: full, nullable: false
 	@(link_name = "gst_bin_iterate_all_by_element_factory_name")
 	bin_iterate_all_by_element_factory_name :: proc(bin: ^Bin, factory_name: cstring) -> ^Iterator ---
 	// Looks for all elements inside the bin that implements the given
 	// interface. You can safely cast all returned elements to the given interface.
 	// The function recurses inside child bins. The iterator will yield a series
 	// of #GstElement.
-	// return transfer: full, nullable: true
+	// return transfer: full, nullable: false
 	@(link_name = "gst_bin_iterate_all_by_interface")
 	bin_iterate_all_by_interface :: proc(bin: ^Bin, iface: c.size_t) -> ^Iterator ---
 	// Gets an iterator for the elements in this bin.
-	// return transfer: full, nullable: true
+	// return transfer: full, nullable: false
 	@(link_name = "gst_bin_iterate_elements")
 	bin_iterate_elements :: proc(bin: ^Bin) -> ^Iterator ---
 	// Gets an iterator for the elements in this bin.
 	// This iterator recurses into GstBin children.
-	// return transfer: full, nullable: true
+	// return transfer: full, nullable: false
 	@(link_name = "gst_bin_iterate_recurse")
 	bin_iterate_recurse :: proc(bin: ^Bin) -> ^Iterator ---
 	// Gets an iterator for all elements in the bin that have the
 	// #GST_ELEMENT_FLAG_SINK flag set.
-	// return transfer: full, nullable: true
+	// return transfer: full, nullable: false
 	@(link_name = "gst_bin_iterate_sinks")
 	bin_iterate_sinks :: proc(bin: ^Bin) -> ^Iterator ---
 	// Gets an iterator for the elements in this bin in topologically
@@ -12403,12 +12834,12 @@ foreign lib {
 	//
 	// This function is used internally to perform the state changes
 	// of the bin elements and for clock selection.
-	// return transfer: full, nullable: true
+	// return transfer: full, nullable: false
 	@(link_name = "gst_bin_iterate_sorted")
 	bin_iterate_sorted :: proc(bin: ^Bin) -> ^Iterator ---
 	// Gets an iterator for all elements in the bin that have the
 	// #GST_ELEMENT_FLAG_SOURCE flag set.
-	// return transfer: full, nullable: true
+	// return transfer: full, nullable: false
 	@(link_name = "gst_bin_iterate_sources")
 	bin_iterate_sources :: proc(bin: ^Bin) -> ^Iterator ---
 	// Queries @bin for the current latency and reconfigures this latency on all the
@@ -12853,6 +13284,10 @@ foreign lib {
 	// %GST_CLOCK_FLAG_NEEDS_STARTUP_SYNC is set.
 	@(link_name = "gst_clock_is_synced")
 	clock_is_synced :: proc(clock: ^Clock) -> b32 ---
+	// Checks that @clock is the default system clock, as returned by
+	// gst_system_clock_obtain(), and is of type %GST_CLOCK_TYPE_MONOTONIC.
+	@(link_name = "gst_clock_is_system_monotonic")
+	clock_is_system_monotonic :: proc(clock: ^Clock) -> b32 ---
 	// Gets an ID from @clock to trigger a periodic notification.
 	// The periodic notifications will start at time @start_time and
 	// will then be fired with the given @interval.
@@ -13108,6 +13543,9 @@ foreign lib {
 	device_monitor_get_bus :: proc(monitor: ^DeviceMonitor) -> ^Bus ---
 	// Gets a list of devices from all of the relevant monitors. This may actually
 	// probe the hardware if the monitor is not currently started.
+	//
+	// Since 1.28.3, this function will block until the monitor has finished
+	// starting if gst_device_monitor_start() has been called.
 	// return transfer: full, nullable: true
 	@(link_name = "gst_device_monitor_get_devices")
 	device_monitor_get_devices :: proc(monitor: ^DeviceMonitor) -> ^glib.List ---
@@ -13129,9 +13567,18 @@ foreign lib {
 	// providers. Setting @show_all to true might show some devices multiple times.
 	@(link_name = "gst_device_monitor_set_show_all_devices")
 	device_monitor_set_show_all_devices :: proc(monitor: ^DeviceMonitor, show_all: b32) ---
-	// Starts monitoring the devices, one this has succeeded, the
+	// Starts monitoring the devices, once this has succeeded, the
 	// %GST_MESSAGE_DEVICE_ADDED and %GST_MESSAGE_DEVICE_REMOVED messages
 	// will be emitted on the bus when the list of devices changes.
+	//
+	// Since 1.28, device providers are started asynchronously and
+	// %GST_MESSAGE_DEVICE_MONITOR_STARTED will be emitted once the initial list
+	// of devices has been populated, signalling that monitor startup has
+	// completed.
+	//
+	// The monitor will hold a strong reference to itself while it is populating
+	// devices asynchronously, so you must call gst_device_monitor_stop() before
+	// unreffing if you want monitoring to stop immediately.
 	@(link_name = "gst_device_monitor_start")
 	device_monitor_start :: proc(monitor: ^DeviceMonitor) -> b32 ---
 	// Stops monitoring the devices.
@@ -13170,8 +13617,8 @@ foreign lib {
 	// Gets a list of devices that this provider understands. This may actually
 	// probe the hardware if the provider is not currently started.
 	//
-	// If the provider has been started, this will returned the same #GstDevice
-	// objedcts that have been returned by the #GST_MESSAGE_DEVICE_ADDED messages.
+	// If the provider has been started, this will return the same #GstDevice
+	// objects that have been returned by the #GST_MESSAGE_DEVICE_ADDED messages.
 	// return transfer: full, nullable: false
 	@(link_name = "gst_device_provider_get_devices")
 	device_provider_get_devices :: proc(provider: ^DeviceProvider) -> ^glib.List ---
@@ -14015,6 +14462,14 @@ foreign lib {
 	int64_range_get_type :: proc() -> c.size_t ---
 	@(link_name = "gst_int_range_get_type")
 	int_range_get_type :: proc() -> c.size_t ---
+	@(link_name = "gst_meta_factory_get_type")
+	meta_factory_get_type :: proc() -> c.size_t ---
+	// Loads a previously registered #GstMetaInfo from the registry.
+	@(link_name = "gst_meta_factory_load")
+	meta_factory_load :: proc(factoryname: cstring) -> ^MetaInfo ---
+	// Registers a new #GstMetaInfo in the registry
+	@(link_name = "gst_meta_factory_register")
+	meta_factory_register :: proc(plugin: ^Plugin, meta_info: ^MetaInfo) -> b32 ---
 	@(link_name = "gst_object_get_type")
 	object_get_type :: proc() -> c.size_t ---
 	// Attach the #GstControlBinding to the object. If there already was a
@@ -14024,6 +14479,10 @@ foreign lib {
 	// reference will be removed (see gst_object_ref_sink())
 	@(link_name = "gst_object_add_control_binding")
 	object_add_control_binding :: proc(object: ^Object, binding: ^ControlBinding) -> b32 ---
+	// Equivalent to gst_element_call_async() but this API allows @func to be called
+	// with #GstObject. See also gst_element_call_async()
+	@(link_name = "gst_object_call_async")
+	object_call_async :: proc(object: ^Object, func: ObjectCallAsyncFunc, user_data: rawptr) ---
 	// A default error function that uses g_printerr() to display the error message
 	// and the optional debug string..
 	//
@@ -14076,6 +14535,11 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name = "gst_object_get_path_string")
 	object_get_path_string :: proc(object: ^Object) -> cstring ---
+	// Returns the toplevel parent of @object. This function increases the refcount
+	// of the toplevel object so you should gst_object_unref() it after usage.
+	// return transfer: full, nullable: false
+	@(link_name = "gst_object_get_toplevel")
+	object_get_toplevel :: proc(object: ^Object) -> ^Object ---
 	// Gets the value for the given controlled property at the requested time.
 	// return transfer: full, nullable: true
 	@(link_name = "gst_object_get_value")
@@ -15590,6 +16054,29 @@ foreign lib {
 	// Prepends @prepend_value to the GstValueList in @value.
 	@(link_name = "gst_value_list_prepend_value")
 	value_list_prepend_value :: proc(value: ^gobject.Value, prepend_value: ^gobject.Value) ---
+	@(link_name = "gst_value_unique_list_get_type")
+	value_unique_list_get_type :: proc() -> c.size_t ---
+	// Appends @append_value to the GstValueUniqueList in @value.
+	@(link_name = "gst_value_unique_list_append_and_take_value")
+	value_unique_list_append_and_take_value :: proc(value: ^gobject.Value, append_value: ^gobject.Value) ---
+	// Appends @append_value to the GstValueUniqueList in @value.
+	@(link_name = "gst_value_unique_list_append_value")
+	value_unique_list_append_value :: proc(value: ^gobject.Value, append_value: ^gobject.Value) ---
+	// Concatenates copies of @value1 and @value2 into a set.  Values that are not
+	// of type #GST_TYPE_UNIQUE_LIST are treated as if they were sets of length 1.
+	// @dest will be initialized to the type #GST_TYPE_UNIQUE_LIST.
+	@(link_name = "gst_value_unique_list_concat")
+	value_unique_list_concat :: proc(dest: ^gobject.Value, value1: ^gobject.Value, value2: ^gobject.Value) ---
+	// Gets the number of values contained in @value.
+	@(link_name = "gst_value_unique_list_get_size")
+	value_unique_list_get_size :: proc(value: ^gobject.Value) -> c.uint ---
+	// Gets the value that is a member of the set contained in @value and
+	// has the index @index.
+	@(link_name = "gst_value_unique_list_get_value")
+	value_unique_list_get_value :: proc(value: ^gobject.Value, index: c.uint) -> ^gobject.Value ---
+	// Prepends @prepend_value to the GstValueUniqueList in @value.
+	@(link_name = "gst_value_unique_list_prepend_value")
+	value_unique_list_prepend_value :: proc(value: ^gobject.Value, prepend_value: ^gobject.Value) ---
 	@(link_name = "gst_child_proxy_get_type")
 	child_proxy_get_type :: proc() -> c.size_t ---
 	// Emits the #GstChildProxy::child-added signal.

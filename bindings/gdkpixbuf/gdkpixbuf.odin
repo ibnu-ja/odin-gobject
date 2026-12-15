@@ -649,7 +649,7 @@ PixbufSimpleAnimIter :: struct {}
 PIXBUF_MAJOR :: 2
 // Micro version of gdk-pixbuf library, that is the "2" in
 // "0.8.2" for example.
-PIXBUF_MICRO :: 7
+PIXBUF_MICRO :: 8
 // Minor version of gdk-pixbuf library, that is the "8" in
 // "0.8.2" for example.
 PIXBUF_MINOR :: 44
@@ -657,7 +657,7 @@ PIXBUF_MINOR :: 44
 //
 // This is the version being compiled against; contrast with
 // `gdk_pixbuf_version`.
-PIXBUF_VERSION :: "2.44.7"
+PIXBUF_VERSION :: "2.44.8"
 
 foreign import lib "system:gdk_pixbuf-2.0"
 

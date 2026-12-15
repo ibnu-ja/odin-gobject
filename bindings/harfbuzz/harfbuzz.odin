@@ -791,6 +791,18 @@ direction_t :: enum c.int {
 	BTT     = 7,
 }
 
+// End-cap shape for hb_draw_line().
+draw_line_cap_t :: enum c.int {
+	// No cap; the line ends exactly at
+	//   its endpoint.
+	BUTT   = 0,
+	// Square cap; the line is extended
+	//   past its endpoint by half the local stroke width.  Useful
+	//   for composing closed shapes from line segments (e.g. a
+	//   rectangle made from four lines).
+	SQUARE = 1,
+}
+
 // Data type holding the memory modes available to
 // client programs.
 //
@@ -822,6 +834,30 @@ memory_mode_t :: enum c.int {
 	WRITABLE                   = 2,
 	// See above
 	READONLY_MAY_MAKE_WRITABLE = 3,
+}
+
+// Bit fields that can be fetched with hb_ot_fetch_bits().
+ot_bits_tag_t :: enum c.int {
+	// `fsType` of the `OS/2` table.
+	FS_TYPE           = 1718842480,
+	// `fsSelection` of the `OS/2` table.
+	FS_SELECTION      = 1718842220,
+	// `macStyle` of the `head` table.
+	MAC_STYLE         = 1835234164,
+	// `isFixedPitch` of the `post` table.
+	IS_FIXED_PITCH    = 1719169140,
+	// `ulUnicodeRange1` of the `OS/2` table.
+	UNICODE_RANGE_1   = 1970433585,
+	// `ulUnicodeRange2` of the `OS/2` table.
+	UNICODE_RANGE_2   = 1970433586,
+	// `ulUnicodeRange3` of the `OS/2` table.
+	UNICODE_RANGE_3   = 1970433587,
+	// `ulUnicodeRange4` of the `OS/2` table.
+	UNICODE_RANGE_4   = 1970433588,
+	// `ulCodePageRange1` of the `OS/2` table.
+	CODE_PAGE_RANGE_1 = 1668313649,
+	// `ulCodePageRange2` of the `OS/2` table.
+	CODE_PAGE_RANGE_2 = 1668313650,
 }
 
 // Baseline tags from [Baseline Tags](https://docs.microsoft.com/en-us/typography/opentype/spec/baselinetags) registry.
@@ -1133,6 +1169,18 @@ ot_name_id_predefined_t :: enum c.int {
 	VARIATIONS_PS_PREFIX  = 25,
 	// Value to represent a nonexistent name ID.
 	INVALID               = 65535,
+}
+
+// Numbers that can be fetched with hb_ot_fetch_number().
+ot_number_tag_t :: enum c.int {
+	// `xMin` of the `head` table.
+	X_MIN = 2020436334,
+	// `yMin` of the `head` table.
+	Y_MIN = 2037213550,
+	// `xMax` of the `head` table.
+	X_MAX = 2020434296,
+	// `yMax` of the `head` table.
+	Y_MAX = 2037211512,
 }
 
 // The values of this enumeration describe the compositing modes
@@ -1597,6 +1645,14 @@ script_t :: enum c.int {
 	TODHRI                 = 1416586354,
 	// `Tutg`, Since: 10.0.0
 	TULU_TIGALARI          = 1416983655,
+	// `Berf`, Since: 11.5.0
+	BERIA_ERFE             = 1113944678,
+	// `Sidt`, Since: 11.5.0
+	SIDETIC                = 1399415924,
+	// `Tayo`, Since: 11.5.0
+	TAI_YO                 = 1415674223,
+	// `Tols`, Since: 11.5.0
+	TOLONG_SIKI            = 1416588403,
 	// No script set
 	INVALID                = 0,
 }
@@ -1916,7 +1972,12 @@ buffer_serialize_flags_t_Flag :: enum c.int {
 	// serialize glyph flags. Since: 1.5.0
 	GLYPH_FLAGS    = 4,
 	// do not serialize glyph advances,
-	//  glyph offsets will reflect absolute glyph positions. Since: 1.8.0
+	//  glyph offsets will reflect absolute glyph positions. Since: 1.8.0.
+	//  Note: when this flag is used with a partial range of the buffer (i.e.
+	//  @start is not 0), calculating the absolute positions has a cost
+	//  proportional to @start. If the buffer is serialized in many small
+	//  chunks, this can lead to quadratic behavior. It is recommended to
+	//  use a larger @buf_size to minimize this cost.
 	NO_ADVANCES    = 5,
 }
 buffer_serialize_flags_t :: bit_set[buffer_serialize_flags_t_Flag;c.uint]
@@ -2176,21 +2237,45 @@ get_table_tags_func_t :: #type proc "c" (face: ^face_t, start_offset: c.uint, ta
 
 // A virtual method for the #hb_paint_funcs_t to paint a
 // color everywhere within the current clip.
+//
+// When @is_foreground is true, this color originates from the
+// foreground-color sentinel in the font's color data.  The
+// @color parameter still carries a fully resolved RGBA value
+// (with any paint-tree alpha already applied), so backends
+// that do not need to distinguish the foreground can simply
+// use @color directly.
+//
+// Backends that defer foreground resolution (e.g. to honor a
+// CSS `currentColor` or a runtime uniform) should substitute
+// their own foreground RGB when @is_foreground is true, but
+// must combine the alpha from @color with their foreground
+// alpha, since it encodes additional modulation from the
+// paint tree.  For this mode to work correctly, the caller
+// should pass a fully-opaque foreground color to
+// hb_font_paint_glyph(), so that the alpha in @color
+// reflects only the paint-tree contribution.
 paint_color_func_t :: #type proc "c" (funcs: ^paint_funcs_t, paint_data: ^rawptr, is_foreground: bool_t, color: color_t, user_data: ^rawptr)
 
 // A virtual method for the #hb_paint_funcs_t to render a color glyph by glyph index.
 paint_color_glyph_func_t :: #type proc "c" (funcs: ^paint_funcs_t, paint_data: ^rawptr, glyph: codepoint_t, font: ^font_t, user_data: ^rawptr) -> bool_t
 
-// A virtual method for the #hb_paint_funcs_t to fetch a color from the custom
-// color palette.
+// A virtual method for #hb_paint_funcs_t to fetch a custom palette override
+// color for @color_index.
 //
-// Custom palette colors override the colors from the fonts selected color
-// palette. It is not necessary to override all palette entries; for entries
-// that should be taken from the font palette, return `false`.
+// Custom palette colors override colors from the font's selected color palette.
+// It is not necessary to override all palette entries; return `false` for
+// entries that should be taken from the font palette.
 //
-// This function might get called multiple times, but the custom palette is
-// expected to remain unchanged for duration of a hb_font_paint_glyph() call.
+// This function might be called multiple times, but the custom palette is
+// expected to remain unchanged for the duration of one
+// hb_font_paint_glyph() call.
 paint_custom_palette_color_func_t :: #type proc "c" (funcs: ^paint_funcs_t, paint_data: ^rawptr, color_index: c.uint, color: ^color_t, user_data: ^rawptr) -> bool_t
+
+// A virtual method for the #hb_paint_funcs_t to fill a glyph's shape with
+// a solid color. If not implemented, a sequence of "push-clip-glyph",
+// "color", "pop-clip" paint operations, in that order, will be emitted
+// instead.
+paint_fill_glyph_func_t :: #type proc "c" (funcs: ^paint_funcs_t, paint_data: ^rawptr, glyph: codepoint_t, font: ^font_t, is_foreground: bool_t, color: color_t, user_data: ^rawptr)
 
 // A virtual method for the #hb_paint_funcs_t to paint a glyph image.
 //
@@ -2218,8 +2303,9 @@ paint_image_func_t :: #type proc "c" (funcs: ^paint_funcs_t, paint_data: ^rawptr
 paint_linear_gradient_func_t :: #type proc "c" (funcs: ^paint_funcs_t, paint_data: ^rawptr, color_line: ^color_line_t, x0: c.float, y0: c.float, x1: c.float, y1: c.float, x2: c.float, y2: c.float, user_data: ^rawptr)
 
 // A virtual method for the #hb_paint_funcs_t to undo
-// the effect of a prior call to the #hb_paint_funcs_push_clip_glyph_func_t
-// or #hb_paint_funcs_push_clip_rectangle_func_t vfuncs.
+// the effect of a prior call to the #hb_paint_funcs_push_clip_glyph_func_t,
+// #hb_paint_funcs_push_clip_rectangle_func_t, or
+// #hb_paint_funcs_push_clip_path_end_func_t vfuncs.
 paint_pop_clip_func_t :: #type proc "c" (funcs: ^paint_funcs_t, paint_data: ^rawptr, user_data: ^rawptr)
 
 // A virtual method for the #hb_paint_funcs_t to undo
@@ -2249,6 +2335,24 @@ paint_pop_transform_func_t :: #type proc "c" (funcs: ^paint_funcs_t, paint_data:
 // the #hb_paint_funcs_pop_clip_func_t vfunc.
 paint_push_clip_glyph_func_t :: #type proc "c" (funcs: ^paint_funcs_t, paint_data: ^rawptr, glyph: codepoint_t, font: ^font_t, user_data: ^rawptr)
 
+// A virtual method for the #hb_paint_funcs_t to close the
+// clip path started by the #hb_paint_push_clip_path_start_func_t
+// vfunc.  The emitted path is now active as a clip; subsequent
+// paint ops are masked by it until a matching
+// #hb_paint_pop_clip_func_t call.
+paint_push_clip_path_end_func_t :: #type proc "c" (funcs: ^paint_funcs_t, paint_data: ^rawptr, user_data: ^rawptr)
+
+// A virtual method for the #hb_paint_funcs_t to begin clipping
+// to an arbitrary path.  The backend returns an
+// #hb_draw_funcs_t it owns (the caller must not free it)
+// that the caller feeds the clip outline to via hb_draw_*()
+// calls, plus a @draw_data value to pass alongside those
+// calls.  Both are only valid until the matching
+// #hb_paint_push_clip_path_end_func_t call; no other paint
+// calls should be made in between.  The clip remains
+// in effect until a later #hb_paint_pop_clip_func_t call.
+paint_push_clip_path_start_func_t :: #type proc "c" (funcs: ^paint_funcs_t, paint_data: ^rawptr, draw_data: ^^rawptr, user_data: ^rawptr) -> ^draw_funcs_t
+
 // A virtual method for the #hb_paint_funcs_t to clip
 // subsequent paint calls to a rectangle.
 //
@@ -2259,6 +2363,15 @@ paint_push_clip_glyph_func_t :: #type proc "c" (funcs: ^paint_funcs_t, paint_dat
 // and remains in effect until a matching call to
 // the #hb_paint_funcs_pop_clip_func_t vfunc.
 paint_push_clip_rectangle_func_t :: #type proc "c" (funcs: ^paint_funcs_t, paint_data: ^rawptr, xmin: c.float, ymin: c.float, xmax: c.float, ymax: c.float, user_data: ^rawptr)
+
+// A virtual method for the #hb_paint_funcs_t to use
+// an intermediate surface for subsequent paint calls,
+// with the compositing mode known in advance.
+//
+// This is like #hb_paint_push_group_func_t, but the
+// compositing mode is provided at push time. By default
+// this calls #hb_paint_push_group_func_t.
+paint_push_group_for_func_t :: #type proc "c" (funcs: ^paint_funcs_t, paint_data: ^rawptr, mode: paint_composite_mode_t, user_data: ^rawptr)
 
 // A virtual method for the #hb_paint_funcs_t to use
 // an intermediate surface for subsequent paint calls.
@@ -2303,6 +2416,10 @@ paint_radial_gradient_func_t :: #type proc "c" (funcs: ^paint_funcs_t, paint_dat
 // section for details on how the points define the direction
 // of the gradient, and how to interpret the @color_line.
 paint_sweep_gradient_func_t :: #type proc "c" (funcs: ^paint_funcs_t, paint_data: ^rawptr, color_line: ^color_line_t, x0: c.float, y0: c.float, start_angle: c.float, end_angle: c.float, user_data: ^rawptr)
+
+// Callback invoked once per (a0, a1) sector of a sweep
+// gradient tiling.  See hb_paint_sweep_gradient_tiles().
+paint_sweep_gradient_tile_func_t :: #type proc "c" (a0: c.float, c0: color_t, a1: c.float, c1: color_t, user_data: ^rawptr)
 
 // Callback function for hb_face_create_for_tables(). The @tag is the tag of the
 // table to reference, and the special tag #HB_TAG_NONE is used to reference the
@@ -2410,6 +2527,9 @@ color_line_t :: struct {
 //
 // Color lines typically have offsets ranging between 0 and 1,
 // but that is not required.
+//
+// The @is_foreground and @color fields have the same semantics
+// as in #hb_paint_color_func_t.
 //
 // Note: despite @color being unpremultiplied here, interpolation in
 // gradients shall happen in premultiplied space. See the OpenType spec
@@ -2789,6 +2909,11 @@ OT_LAYOUT_NO_VARIATIONS_INDEX :: 4294967295
 OT_MAX_TAGS_PER_LANGUAGE :: 3
 // Maximum number of OpenType tags that can correspond to a give #hb_script_t.
 OT_MAX_TAGS_PER_SCRIPT :: 3
+// The serial number of the current internal buffer format.
+//
+// The serial number will increase when internal #hb_glyph_info_t and
+// #hb_glyph_position_t members change their format.
+OT_SHAPE_BUFFER_FORMAT_SERIAL :: 1
 // Do not use.
 OT_VAR_NO_AXIS_INDEX :: 4294967295
 // [Tibetan]
@@ -2797,10 +2922,10 @@ UNICODE_COMBINING_CLASS_CCC133 :: 133
 UNICODE_MAX :: 1114111
 // See Unicode 6.1 for details on the maximum decomposition length.
 UNICODE_MAX_DECOMPOSITION_LEN :: 19
-VERSION_MAJOR :: 11
-VERSION_MICRO :: 5
-VERSION_MINOR :: 4
-VERSION_STRING :: "11.4.5"
+VERSION_MAJOR :: 14
+VERSION_MICRO :: 1
+VERSION_MINOR :: 3
+VERSION_STRING :: "14.3.1"
 
 foreign import lib {
 	"system:harfbuzz-gobject",
@@ -2952,6 +3077,12 @@ foreign lib {
 	// Append (part of) contents of another buffer to this buffer.
 	@(link_name = "hb_buffer_append")
 	buffer_append :: proc(buffer: ^buffer_t, source: ^buffer_t, start: c.uint, end: c.uint) ---
+	// Called by a message callback after modifying buffer glyph indices,
+	// to update internal caches.
+	//
+	// If not called from inside a message callback, does nothing.
+	@(link_name = "hb_buffer_changed")
+	buffer_changed :: proc(buffer: ^buffer_t) ---
 	// Similar to hb_buffer_reset(), but does not clear the Unicode functions and
 	// the replacement code point.
 	@(link_name = "hb_buffer_clear_contents")
@@ -3118,9 +3249,9 @@ foreign lib {
 	// A human-readable, plain text format.
 	// The serialized glyphs will look something like:
 	//
-	// ```
+	// |[<!-- language="plain" -->
 	// [uni0651=0@518,0+0|uni0628=0+1897]
-	// ```
+	// ]|
 	//
 	// - The serialized glyphs are delimited with `[` and `]`.
 	// - Glyphs are separated with `|`
@@ -3128,7 +3259,7 @@ foreign lib {
 	//   #HB_BUFFER_SERIALIZE_FLAG_NO_GLYPH_NAMES flag is set. Then,
 	//   - If #HB_BUFFER_SERIALIZE_FLAG_NO_CLUSTERS is not set, `=` then #hb_glyph_info_t.cluster.
 	//   - If #HB_BUFFER_SERIALIZE_FLAG_NO_POSITIONS is not set, the #hb_glyph_position_t in the format:
-	//     - If both #hb_glyph_position_t.x_offset and #hb_glyph_position_t.y_offset are not 0, `@x_offset,y_offset`. Then,
+	//     - If #hb_glyph_position_t.x_offset and #hb_glyph_position_t.y_offset are not both 0, `@x_offset,y_offset`. Then,
 	//     - `+x_advance`, then `,y_advance` if #hb_glyph_position_t.y_advance is not 0. Then,
 	//   - If #HB_BUFFER_SERIALIZE_FLAG_GLYPH_EXTENTS is set, the #hb_glyph_extents_t in the format `<x_bearing,y_bearing,width,height>`
 	//
@@ -3136,10 +3267,10 @@ foreign lib {
 	// A machine-readable, structured format.
 	// The serialized glyphs will look something like:
 	//
-	// ```
+	// |[<!-- language="plain" -->
 	// [{"g":"uni0651","cl":0,"dx":518,"dy":0,"ax":0,"ay":0},
-	// {"g":"uni0628","cl":0,"dx":0,"dy":0,"ax":1897,"ay":0}]
-	// ```
+	//  {"g":"uni0628","cl":0,"dx":0,"dy":0,"ax":1897,"ay":0}]
+	// ]|
 	//
 	// Each glyph is a JSON object, with the following properties:
 	// - `g`: the glyph name or glyph index if
@@ -3166,9 +3297,9 @@ foreign lib {
 	// A human-readable, plain text format.
 	// The serialized codepoints will look something like:
 	//
-	// ```
+	// |[<!-- language="plain" -->
 	//  <U+0651=0|U+0628=1>
-	// ```
+	// ]|
 	//
 	// - Glyphs are separated with `|`
 	// - Unicode codepoints are expressed as zero-padded four (or more)
@@ -3186,9 +3317,9 @@ foreign lib {
 	//
 	// For example:
 	//
-	// ```
+	// |[<!-- language="plain" -->
 	// [{u:1617,cl:0},{u:1576,cl:1}]
-	// ```
+	// ]|
 	@(link_name = "hb_buffer_serialize_unicode")
 	buffer_serialize_unicode :: proc(buffer: ^buffer_t, start: c.uint, end: c.uint, buf: [^]u8, buf_size: ^c.uint, buf_consumed: ^c.uint, format: buffer_serialize_format_t, flags: buffer_serialize_flags_t) -> c.uint ---
 	// Sets the cluster level of a buffer. The #hb_buffer_cluster_level_t
@@ -3354,6 +3485,13 @@ foreign lib {
 	// Converts an #hb_direction_t to a string.
 	@(link_name = "hb_direction_to_string")
 	direction_to_string :: proc(direction: direction_t) -> cstring ---
+	// Emits a circle approximated by four cubic Bezier curves.  If
+	// @stroke_width is a finite positive value, the circle is
+	// rendered as an outlined ring of that thickness centered on
+	// the nominal radius; if @stroke_width is `NaN`, the circle is
+	// rendered as a filled disc.
+	@(link_name = "hb_draw_circle")
+	draw_circle :: proc(dfuncs: ^draw_funcs_t, draw_data: ^rawptr, st: ^draw_state_t, cx: c.float, cy: c.float, r: c.float, stroke_width: c.float) ---
 	// Perform a "close-path" draw operation.
 	@(link_name = "hb_draw_close_path")
 	draw_close_path :: proc(dfuncs: ^draw_funcs_t, draw_data: ^rawptr, st: ^draw_state_t) ---
@@ -3389,6 +3527,18 @@ foreign lib {
 	// Sets quadratic-to callback to the draw functions object.
 	@(link_name = "hb_draw_funcs_set_quadratic_to_func")
 	draw_funcs_set_quadratic_to_func :: proc(dfuncs: ^draw_funcs_t, func: draw_quadratic_to_func_t, user_data: ^rawptr, destroy: destroy_func_t) ---
+	// Emits a tapered line segment as a filled trapezoid.  @w0 and
+	// @w1 are the full stroke widths at the start and end points
+	// respectively; they may differ for a tapered stroke or match
+	// for a uniform one.  Pass `NaN` for @w1 to use @w0 (uniform
+	// stroke) without repeating the value.
+	//
+	// With #HB_DRAW_LINE_CAP_SQUARE each endpoint is extended along
+	// the line direction by half its local stroke width, so four
+	// `hb_draw_line()` calls form a closed rectangle without gaps
+	// at the corners.
+	@(link_name = "hb_draw_line")
+	draw_line :: proc(dfuncs: ^draw_funcs_t, draw_data: ^rawptr, st: ^draw_state_t, x0: c.float, y0: c.float, w0: c.float, x1: c.float, y1: c.float, w1: c.float, cap_: draw_line_cap_t) ---
 	// Perform a "line-to" draw operation.
 	@(link_name = "hb_draw_line_to")
 	draw_line_to :: proc(dfuncs: ^draw_funcs_t, draw_data: ^rawptr, st: ^draw_state_t, to_x: c.float, to_y: c.float) ---
@@ -3398,6 +3548,20 @@ foreign lib {
 	// Perform a "quadratic-to" draw operation.
 	@(link_name = "hb_draw_quadratic_to")
 	draw_quadratic_to :: proc(dfuncs: ^draw_funcs_t, draw_data: ^rawptr, st: ^draw_state_t, control_x: c.float, control_y: c.float, to_x: c.float, to_y: c.float) ---
+	// Emits an axis-aligned rectangle.  If @stroke_width is a finite
+	// positive value, the rectangle is rendered as an outlined ring
+	// of that thickness centered on the edges; if @stroke_width is
+	// `NaN`, the rectangle is rendered filled.
+	//
+	// Note: stroked rectangles produce a bounding box covering the
+	// full outer rectangle, so if the pen is a GPU fragment-shader
+	// backend, the shader runs for every interior pixel even though
+	// only the outline contributes coverage.  For very thin
+	// outlines where the interior is much larger than the stroke,
+	// emitting four hb_draw_line() segments (one per edge) is
+	// considerably cheaper per frame.
+	@(link_name = "hb_draw_rectangle")
+	draw_rectangle :: proc(dfuncs: ^draw_funcs_t, draw_data: ^rawptr, st: ^draw_state_t, x: c.float, y: c.float, w: c.float, h: c.float, stroke_width: c.float) ---
 	// Add table for @tag with data provided by @blob to the face.  @face must
 	// be created using hb_face_builder_create().
 	@(link_name = "hb_face_builder_add_table")
@@ -3994,11 +4158,12 @@ foreign lib {
 	font_paint_glyph :: proc(font: ^font_t, glyph: codepoint_t, pfuncs: ^paint_funcs_t, paint_data: ^rawptr, palette_index: c.uint, foreground: color_t) ---
 	// Paints a color glyph.
 	//
-	// This function is similar to, but lower-level than,
-	// hb_font_paint_glyph(). It is suitable for clients that
-	// need more control.  If there are no color glyphs available,
-	// it will return `false`. The client can then fall back to
-	// hb_font_draw_glyph_or_fail() for the monochrome outline glyph.
+	// Succeeds if @glyph has color paint layers (COLRv0),
+	// a color paint graph (COLRv1), or a bitmap image that the
+	// font's callbacks render successfully.  Returns `false` if
+	// the font has no color data for @glyph; the client can then
+	// fall back to hb_font_draw_glyph_or_fail() for the monochrome
+	// outline.
 	//
 	// The painting instructions are returned by way of calls to
 	// the callbacks of the @funcs object, with @paint_data passed
@@ -4012,6 +4177,14 @@ foreign lib {
 	// Sets @face as the font-face value of @font.
 	@(link_name = "hb_font_set_face")
 	font_set_face :: proc(font: ^font_t, face: ^face_t) ---
+	// Replaces the font-functions structure attached to a font, updating
+	// the font's user-data with @font-data and the @destroy callback.
+	@(link_name = "hb_font_set_funcs")
+	font_set_funcs :: proc(font: ^font_t, klass: ^font_funcs_t, font_data: ^rawptr, destroy: destroy_func_t) ---
+	// Replaces the user data attached to a font, updating the font's
+	// @destroy callback.
+	@(link_name = "hb_font_set_funcs_data")
+	font_set_funcs_data :: proc(font: ^font_t, font_data: ^rawptr, destroy: destroy_func_t) ---
 	// Sets the font-functions structure to use for a font, based on the
 	// specified name.
 	//
@@ -4147,6 +4320,23 @@ foreign lib {
 	// font data, and fonts created from the returned #hb_face_t will use the native
 	// HarfBuzz font implementation, unless you call hb_ft_font_set_funcs() on them.
 	//
+	// This variant of the function does not provide any life-cycle management.
+	//
+	// Most client programs should use hb_ft_face_create_referenced()
+	// (or, perhaps, hb_ft_face_create_cached()) instead.
+	//
+	// If you know you have valid reasons not to use hb_ft_face_create_referenced(),
+	// then it is the client program's responsibility to destroy @ft_face
+	// after the #hb_face_t face object has been destroyed.
+	// return transfer: full, nullable: false
+	@(link_name = "hb_ft_face_create")
+	ft_face_create :: proc(ft_face: freetype2.Face, destroy: destroy_func_t) -> ^face_t ---
+	// Creates an #hb_face_t face object from the specified FT_Face.
+	//
+	// Note that this is using the FT_Face object just to get at the underlying
+	// font data, and fonts created from the returned #hb_face_t will use the native
+	// HarfBuzz font implementation, unless you call hb_ft_font_set_funcs() on them.
+	//
 	// This variant of the function caches the newly created #hb_face_t
 	// face object, using the @generic pointer of @ft_face. Subsequent function
 	// calls that are passed the same @ft_face parameter will have the same
@@ -4161,7 +4351,7 @@ foreign lib {
 	// Creates an #hb_face_t face object from the specified
 	// font blob and face index.
 	//
-	// This is similar in functionality to hb_face_create_from_blob_or_fail(),
+	// This is similar in functionality to hb_face_create_or_fail(),
 	// but uses the FreeType library for loading the font blob. This can
 	// be useful, for example, to load WOFF and WOFF2 font data.
 	// return transfer: full, nullable: false
@@ -4197,6 +4387,29 @@ foreign lib {
 	// variation-axis settings on the FT_Face.
 	@(link_name = "hb_ft_font_changed")
 	ft_font_changed :: proc(font: ^font_t) ---
+	// Creates an #hb_font_t font object from the specified FT_Face.
+	//
+	// <note>Note: You must set the face size on @ft_face before calling
+	// hb_ft_font_create() on it. HarfBuzz assumes size is always set and will
+	// access `size` member of FT_Face unconditionally.</note>
+	//
+	// This variant of the function does not provide any life-cycle management.
+	//
+	// Most client programs should use hb_ft_font_create_referenced()
+	// instead.
+	//
+	// If you know you have valid reasons not to use hb_ft_font_create_referenced(),
+	// then it is the client program's responsibility to destroy @ft_face
+	// only after the #hb_font_t font object has been destroyed.
+	//
+	// HarfBuzz will use the @destroy callback on the #hb_font_t font object
+	// if it is supplied when you use this function. However, even if @destroy
+	// is provided, it is the client program's responsibility to destroy @ft_face,
+	// and it is the client program's responsibility to ensure that @ft_face is
+	// destroyed only after the #hb_font_t font object has been destroyed.
+	// return transfer: full, nullable: false
+	@(link_name = "hb_ft_font_create")
+	ft_font_create :: proc(ft_face: freetype2.Face, destroy: destroy_func_t) -> ^font_t ---
 	// Creates an #hb_font_t font object from the specified FT_Face.
 	//
 	// <note>Note: You must set the face size on @ft_face before calling
@@ -4370,10 +4583,19 @@ foreign lib {
 	// Add the values of @map to @values.
 	@(link_name = "hb_map_values")
 	map_values :: proc(map_: ^map_t, values: ^set_t) ---
+	// Gets the number of SVG documents in the face `SVG` table.
+	@(link_name = "hb_ot_color_get_svg_document_count")
+	ot_color_get_svg_document_count :: proc(face: ^face_t) -> c.uint ---
+	// Gets the glyph range covered by an `SVG`-table document index.
+	@(link_name = "hb_ot_color_get_svg_document_glyph_range")
+	ot_color_get_svg_document_glyph_range :: proc(face: ^face_t, svg_document_index: c.uint, start_glyph_id: ^codepoint_t, end_glyph_id: ^codepoint_t) -> bool_t ---
 	// Fetches a list of all color layers for the specified glyph index in the specified
 	// face. The list returned will begin at the offset provided.
 	@(link_name = "hb_ot_color_glyph_get_layers")
 	ot_color_glyph_get_layers :: proc(face: ^face_t, glyph: codepoint_t, start_offset: c.uint, layer_count: ^c.uint, layers: [^]ot_color_layer_t) -> c.uint ---
+	// Gets the `SVG`-table document index associated with a glyph.
+	@(link_name = "hb_ot_color_glyph_get_svg_document_index")
+	ot_color_glyph_get_svg_document_index :: proc(face: ^face_t, glyph: codepoint_t, svg_document_index: ^c.uint) -> bool_t ---
 	// Tests where a face includes COLRv1 paint
 	// data for @glyph.
 	@(link_name = "hb_ot_color_glyph_has_paint")
@@ -4442,6 +4664,12 @@ foreign lib {
 	// specific, themed names (e.g., "Spring", "Summer", "Fall", and "Winter").
 	@(link_name = "hb_ot_color_palette_get_name_id")
 	ot_color_palette_get_name_id :: proc(face: ^face_t, palette_index: c.uint) -> ot_name_id_t ---
+	// Fetches a bit field of @face.
+	@(link_name = "hb_ot_fetch_bits")
+	ot_fetch_bits :: proc(face: ^face_t, tag: ot_bits_tag_t) -> u32 ---
+	// Fetches a number of @face in font units.
+	@(link_name = "hb_ot_fetch_number")
+	ot_fetch_number :: proc(face: ^face_t, tag: ot_number_tag_t) -> i32 ---
 	// Sets the font functions to use when working with @font to
 	// the HarfBuzz's native implementation. This is the default
 	// for fonts newly created.
@@ -4489,20 +4717,20 @@ foreign lib {
 	// Useful if the client program wishes to cache the list.
 	@(link_name = "hb_ot_layout_get_attach_points")
 	ot_layout_get_attach_points :: proc(face: ^face_t, glyph: codepoint_t, start_offset: c.uint, point_count: ^c.uint, point_array: [^]c.uint) -> c.uint ---
-	// Fetches a baseline value from the face.
+	// Fetches a baseline value from the font.
 	@(link_name = "hb_ot_layout_get_baseline")
 	ot_layout_get_baseline :: proc(font: ^font_t, baseline_tag: ot_layout_baseline_tag_t, direction: direction_t, script_tag: tag_t, language_tag: tag_t, coord: ^position_t) -> bool_t ---
-	// Fetches a baseline value from the face.
+	// Fetches a baseline value from the font.
 	//
 	// This function is like hb_ot_layout_get_baseline() but takes
 	// #hb_script_t and #hb_language_t instead of OpenType #hb_tag_t.
 	@(link_name = "hb_ot_layout_get_baseline2")
 	ot_layout_get_baseline2 :: proc(font: ^font_t, baseline_tag: ot_layout_baseline_tag_t, direction: direction_t, script: script_t, language: language_t, coord: ^position_t) -> bool_t ---
-	// Fetches a baseline value from the face, and synthesizes
+	// Fetches a baseline value from the font, and synthesizes
 	// it if the font does not have it.
 	@(link_name = "hb_ot_layout_get_baseline_with_fallback")
 	ot_layout_get_baseline_with_fallback :: proc(font: ^font_t, baseline_tag: ot_layout_baseline_tag_t, direction: direction_t, script_tag: tag_t, language_tag: tag_t, coord: ^position_t) ---
-	// Fetches a baseline value from the face, and synthesizes
+	// Fetches a baseline value from the font, and synthesizes
 	// it if the font does not have it.
 	//
 	// This function is like hb_ot_layout_get_baseline_with_fallback() but takes
@@ -4594,6 +4822,26 @@ foreign lib {
 	// underneath the specified script and language.
 	@(link_name = "hb_ot_layout_language_get_required_feature_index")
 	ot_layout_language_get_required_feature_index :: proc(face: ^face_t, table_tag: tag_t, script_index: c.uint, language_index: c.uint, feature_index: ^c.uint) -> bool_t ---
+	// Collects alternates of glyphs from a given GSUB lookup index.
+	//
+	// For one-to-one GSUB glyph substitutions, this function collects the
+	// substituted glyph.
+	//
+	// For lookups that assign multiple alternates to a glyph, all alternate glyphs are collected.
+	//
+	// For other lookup types, nothing is performed and `false` is returned.
+	//
+	// The `alternate_count` mapping will contain the number of alternates for each glyph id.
+	// Upon entry, this mapping should contain the glyph ids as keys, and the number of alternates
+	// currently known for each glyph id as values.
+	//
+	// The `alternate_glyphs` mapping will contain the alternate glyph ids for each glyph id.
+	// The mapping is encoded in the following way, upon entry and after processing:
+	// If G is the glyph id, and A0, A1, ..., A(n-1) are the alternate glyph ids,
+	// the mapping will contain the following entries: (G + (i << 24)) -> A(i)
+	// for i = 0, 1, ..., n-1 where n is the number of alternates for G as per `alternate_count`.
+	@(link_name = "hb_ot_layout_lookup_collect_glyph_alternates")
+	ot_layout_lookup_collect_glyph_alternates :: proc(face: ^face_t, lookup_index: c.uint, alternate_count: ^map_t, alternate_glyphs: ^map_t) -> bool_t ---
 	// Fetches a list of all glyphs affected by the specified lookup in the
 	// specified face's GSUB table or GPOS table.
 	@(link_name = "hb_ot_layout_lookup_collect_glyphs")
@@ -4809,6 +5057,10 @@ foreign lib {
 	// used as long as @face is alive.
 	@(link_name = "hb_ot_name_list_names")
 	ot_name_list_names :: proc(face: ^face_t, num_entries: ^c.uint) -> [^]ot_name_entry_t ---
+	// Returns the serial number of the current internal buffer format.
+	// See #HB_OT_SHAPE_BUFFER_FORMAT_SERIAL for more information.
+	@(link_name = "hb_ot_shape_get_buffer_format_serial")
+	ot_shape_get_buffer_format_serial :: proc() -> c.uint ---
 	// Computes the transitive closure of glyphs needed for a specified
 	// input buffer under the given font and feature list. The closure is
 	// computed as a set, not as a list.
@@ -4902,9 +5154,13 @@ foreign lib {
 	// Perform a "color-glyph" paint operation.
 	@(link_name = "hb_paint_color_glyph")
 	paint_color_glyph :: proc(funcs: ^paint_funcs_t, paint_data: ^rawptr, glyph: codepoint_t, font: ^font_t) -> bool_t ---
-	// Gets the custom palette color for @color_index.
+	// Gets the custom palette override color for @color_index.
 	@(link_name = "hb_paint_custom_palette_color")
 	paint_custom_palette_color :: proc(funcs: ^paint_funcs_t, paint_data: ^rawptr, color_index: c.uint, color: ^color_t) -> bool_t ---
+	// Perform a "fill-glyph" paint operation: fill the glyph's shape
+	// with a solid color.
+	@(link_name = "hb_paint_fill_glyph")
+	paint_fill_glyph :: proc(funcs: ^paint_funcs_t, paint_data: ^rawptr, glyph: codepoint_t, font: ^font_t, is_foreground: bool_t, color: color_t) ---
 	// Creates a new #hb_paint_funcs_t structure of paint functions.
 	//
 	// The initial reference count of 1 should be released with hb_paint_funcs_destroy()
@@ -4933,9 +5189,12 @@ foreign lib {
 	// Sets the color-glyph callback on the paint functions struct.
 	@(link_name = "hb_paint_funcs_set_color_glyph_func")
 	paint_funcs_set_color_glyph_func :: proc(funcs: ^paint_funcs_t, func: paint_color_glyph_func_t, user_data: ^rawptr, destroy: destroy_func_t) ---
-	// Sets the custom-palette-color callback on the paint functions struct.
+	// Sets the custom-palette-color callback on @funcs.
 	@(link_name = "hb_paint_funcs_set_custom_palette_color_func")
 	paint_funcs_set_custom_palette_color_func :: proc(funcs: ^paint_funcs_t, func: paint_custom_palette_color_func_t, user_data: ^rawptr, destroy: destroy_func_t) ---
+	// Sets the fill-glyph callback on the paint functions struct.
+	@(link_name = "hb_paint_funcs_set_fill_glyph_func")
+	paint_funcs_set_fill_glyph_func :: proc(funcs: ^paint_funcs_t, func: paint_fill_glyph_func_t, user_data: ^rawptr, destroy: destroy_func_t) ---
 	// Sets the paint-image callback on the paint functions struct.
 	@(link_name = "hb_paint_funcs_set_image_func")
 	paint_funcs_set_image_func :: proc(funcs: ^paint_funcs_t, func: paint_image_func_t, user_data: ^rawptr, destroy: destroy_func_t) ---
@@ -4954,9 +5213,18 @@ foreign lib {
 	// Sets the push-clip-glyph callback on the paint functions struct.
 	@(link_name = "hb_paint_funcs_set_push_clip_glyph_func")
 	paint_funcs_set_push_clip_glyph_func :: proc(funcs: ^paint_funcs_t, func: paint_push_clip_glyph_func_t, user_data: ^rawptr, destroy: destroy_func_t) ---
+	// Sets the push-clip-path-end callback on the paint functions struct.
+	@(link_name = "hb_paint_funcs_set_push_clip_path_end_func")
+	paint_funcs_set_push_clip_path_end_func :: proc(funcs: ^paint_funcs_t, func: paint_push_clip_path_end_func_t, user_data: ^rawptr, destroy: destroy_func_t) ---
+	// Sets the push-clip-path-start callback on the paint functions struct.
+	@(link_name = "hb_paint_funcs_set_push_clip_path_start_func")
+	paint_funcs_set_push_clip_path_start_func :: proc(funcs: ^paint_funcs_t, func: paint_push_clip_path_start_func_t, user_data: ^rawptr, destroy: destroy_func_t) ---
 	// Sets the push-clip-rect callback on the paint functions struct.
 	@(link_name = "hb_paint_funcs_set_push_clip_rectangle_func")
 	paint_funcs_set_push_clip_rectangle_func :: proc(funcs: ^paint_funcs_t, func: paint_push_clip_rectangle_func_t, user_data: ^rawptr, destroy: destroy_func_t) ---
+	// Sets the push-group-for callback on the paint functions struct.
+	@(link_name = "hb_paint_funcs_set_push_group_for_func")
+	paint_funcs_set_push_group_for_func :: proc(funcs: ^paint_funcs_t, func: paint_push_group_for_func_t, user_data: ^rawptr, destroy: destroy_func_t) ---
 	// Sets the push-group callback on the paint functions struct.
 	@(link_name = "hb_paint_funcs_set_push_group_func")
 	paint_funcs_set_push_group_func :: proc(funcs: ^paint_funcs_t, func: paint_push_group_func_t, user_data: ^rawptr, destroy: destroy_func_t) ---
@@ -4975,6 +5243,14 @@ foreign lib {
 	// Perform a "linear-gradient" paint operation.
 	@(link_name = "hb_paint_linear_gradient")
 	paint_linear_gradient :: proc(funcs: ^paint_funcs_t, paint_data: ^rawptr, color_line: ^color_line_t, x0: c.float, y0: c.float, x1: c.float, y1: c.float, x2: c.float, y2: c.float) ---
+	// Sorts @stops by offset and rescales offsets into [0, 1] in
+	// place.  Writes the original (min, max) to @min / @max so the
+	// caller can shift the gradient geometry (axis endpoints for
+	// linear, centers+radii for radial, start+end angles for sweep)
+	// to keep the rendered gradient visually unchanged after the
+	// rescale.  Empty input is safe: both out-parameters set to 0.
+	@(link_name = "hb_paint_normalize_color_line")
+	paint_normalize_color_line :: proc(stops: [^]color_stop_t, len_: ^c.uint, min_: ^c.float, max_: ^c.float) ---
 	// Perform a "pop-clip" paint operation.
 	@(link_name = "hb_paint_pop_clip")
 	paint_pop_clip :: proc(funcs: ^paint_funcs_t, paint_data: ^rawptr) ---
@@ -4987,6 +5263,37 @@ foreign lib {
 	// Perform a "push-clip-glyph" paint operation.
 	@(link_name = "hb_paint_push_clip_glyph")
 	paint_push_clip_glyph :: proc(funcs: ^paint_funcs_t, paint_data: ^rawptr, glyph: codepoint_t, font: ^font_t) ---
+	// Signal that the arbitrary-clip path started by
+	// hb_paint_push_clip_path_start() is fully drawn.  The
+	// accumulated path now acts as a clip on the paint context
+	// until a matching hb_paint_pop_clip() call.
+	@(link_name = "hb_paint_push_clip_path_end")
+	paint_push_clip_path_end :: proc(funcs: ^paint_funcs_t, paint_data: ^rawptr) ---
+	// Begin clipping to an arbitrary path.  Returns an
+	// #hb_draw_funcs_t owned by the backend (the caller must not
+	// free it) that the caller uses to emit the clip outline via
+	// hb_draw_*() calls, using the returned @draw_data as the
+	// draw data.  The returned draw funcs and draw data are only
+	// valid until the matching hb_paint_push_clip_path_end() call;
+	// no other paint calls should be made between start and end
+	// except hb_draw_*() on the returned funcs.  Finish the path
+	// with hb_paint_push_clip_path_end(); pop the clip later
+	// with hb_paint_pop_clip().
+	//
+	// Usage:
+	//
+	// |[<!-- language="plain" -->
+	// hb_draw_funcs_t *df = hb_paint_push_clip_path_start (pf, pd, &dd);
+	// hb_draw_move_to (df, dd, NULL, ...);
+	// hb_draw_line_to (df, dd, NULL, ...);
+	// ...
+	// hb_draw_close_path (df, dd, NULL);
+	// hb_paint_push_clip_path_end (pf, pd);
+	// /&ast; paint ops here are clipped to the emitted path &ast;/
+	// hb_paint_pop_clip (pf, pd);
+	// ]|
+	@(link_name = "hb_paint_push_clip_path_start")
+	paint_push_clip_path_start :: proc(funcs: ^paint_funcs_t, paint_data: ^rawptr, draw_data: ^^rawptr) -> ^draw_funcs_t ---
 	// Perform a "push-clip-rect" paint operation.
 	@(link_name = "hb_paint_push_clip_rectangle")
 	paint_push_clip_rectangle :: proc(funcs: ^paint_funcs_t, paint_data: ^rawptr, xmin: c.float, ymin: c.float, xmax: c.float, ymax: c.float) ---
@@ -4997,6 +5304,11 @@ foreign lib {
 	// Perform a "push-group" paint operation.
 	@(link_name = "hb_paint_push_group")
 	paint_push_group :: proc(funcs: ^paint_funcs_t, paint_data: ^rawptr) ---
+	// Perform a "push-group" paint operation, with the compositing
+	// mode known in advance.  By default, this calls
+	// hb_paint_push_group().
+	@(link_name = "hb_paint_push_group_for")
+	paint_push_group_for :: proc(funcs: ^paint_funcs_t, paint_data: ^rawptr, mode: paint_composite_mode_t) ---
 	// Push the inverse of the transform reflecting the font's
 	// scale and slant settings onto the paint functions.
 	@(link_name = "hb_paint_push_inverse_font_transform")
@@ -5007,9 +5319,26 @@ foreign lib {
 	// Perform a "radial-gradient" paint operation.
 	@(link_name = "hb_paint_radial_gradient")
 	paint_radial_gradient :: proc(funcs: ^paint_funcs_t, paint_data: ^rawptr, color_line: ^color_line_t, x0: c.float, y0: c.float, r0: c.float, x1: c.float, y1: c.float, r1: c.float) ---
+	// Reduces a COLRv1 linear gradient's 3-anchor spec (P0=color
+	// stop 0, P1=color stop 1, P2=rotation reference) to the
+	// 2-point axis (P0, P1') used by SVG / cairo / most software
+	// renderers.  P1' is the foot of P1 on the line through P0
+	// perpendicular to (P2 - P0); the resulting axis is the
+	// gradient's actual direction (perpendicular to the rotation
+	// line).  Degenerate (P0 == P2) passes through unchanged.
+	@(link_name = "hb_paint_reduce_linear_anchors")
+	paint_reduce_linear_anchors :: proc(x0: c.float, y0: c.float, x1: c.float, y1: c.float, x2: c.float, y2: c.float, xx0: ^c.float, yy0: ^c.float, xx1: ^c.float, yy1: ^c.float) ---
 	// Perform a "sweep-gradient" paint operation.
 	@(link_name = "hb_paint_sweep_gradient")
 	paint_sweep_gradient :: proc(funcs: ^paint_funcs_t, paint_data: ^rawptr, color_line: ^color_line_t, x0: c.float, y0: c.float, start_angle: c.float, end_angle: c.float) ---
+	// Iterates the full 0..2π sweep produced by a color-stop list,
+	// invoking @emit_patch once per (start, end) angular segment.
+	// Handles #HB_PAINT_EXTEND_PAD, #HB_PAINT_EXTEND_REPEAT, and
+	// #HB_PAINT_EXTEND_REFLECT.  Stops must be pre-sorted by
+	// offset; use hb_paint_normalize_color_line() first if they
+	// aren't.
+	@(link_name = "hb_paint_sweep_gradient_tiles")
+	paint_sweep_gradient_tiles :: proc(stops: [^]color_stop_t, n_stops: ^c.uint, extend: paint_extend_t, start_angle: c.float, end_angle: c.float, emit_patch: paint_sweep_gradient_tile_func_t, user_data: ^rawptr) ---
 	// Reallocates the memory pointed to by @ptr to @size bytes, using the
 	// allocator set at compile-time. Typically just realloc().
 	// return transfer: none, nullable: true
@@ -5347,8 +5676,12 @@ foreign lib {
 	gobject_buffer_serialize_format_get_type :: proc() -> c.size_t ---
 	@(link_name = "hb_gobject_direction_get_type")
 	gobject_direction_get_type :: proc() -> c.size_t ---
+	@(link_name = "hb_gobject_draw_line_cap_get_type")
+	gobject_draw_line_cap_get_type :: proc() -> c.size_t ---
 	@(link_name = "hb_gobject_memory_mode_get_type")
 	gobject_memory_mode_get_type :: proc() -> c.size_t ---
+	@(link_name = "hb_gobject_ot_bits_tag_get_type")
+	gobject_ot_bits_tag_get_type :: proc() -> c.size_t ---
 	@(link_name = "hb_gobject_ot_layout_baseline_tag_get_type")
 	gobject_ot_layout_baseline_tag_get_type :: proc() -> c.size_t ---
 	@(link_name = "hb_gobject_ot_layout_glyph_class_get_type")
@@ -5363,6 +5696,8 @@ foreign lib {
 	gobject_ot_metrics_tag_get_type :: proc() -> c.size_t ---
 	@(link_name = "hb_gobject_ot_name_id_predefined_get_type")
 	gobject_ot_name_id_predefined_get_type :: proc() -> c.size_t ---
+	@(link_name = "hb_gobject_ot_number_tag_get_type")
+	gobject_ot_number_tag_get_type :: proc() -> c.size_t ---
 	@(link_name = "hb_gobject_paint_composite_mode_get_type")
 	gobject_paint_composite_mode_get_type :: proc() -> c.size_t ---
 	@(link_name = "hb_gobject_paint_extend_get_type")

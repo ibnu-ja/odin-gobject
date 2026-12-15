@@ -829,8 +829,7 @@ TlsChannelBindingType :: enum c.int {
 	// [`tls-server-end-point`](https://tools.ietf.org/html/rfc5929#section-4)
 	//    binding type
 	SERVER_END_POINT = 1,
-	// [`tls-exporter`](https://www.rfc-editor.org/rfc/rfc9266.html) binding
-	//    type. Since: 2.74
+	// [`tls-exporter`](https://www.rfc-editor.org/rfc/rfc9266.html) binding type.
 	EXPORTER         = 2,
 }
 
@@ -981,8 +980,9 @@ ApplicationFlags_Flag :: enum c.int {
 	IS_LAUNCHER          = 1,
 	// This application handles opening files (in
 	//     the primary instance). Note that this flag only affects the default
-	//     implementation of local_command_line(), and has no effect if
-	//     %G_APPLICATION_HANDLES_COMMAND_LINE is given.
+	//     implementation of local_command_line(). It can be useful even when
+	//     using `G_APPLICATION_HANDLES_COMMAND_LINE` to handle
+	//     `org.freedesktop.Application.open`.
 	//     See g_application_run() for details.
 	HANDLES_OPEN         = 2,
 	// This application handles command line
@@ -1117,12 +1117,15 @@ DBusConnectionFlags_Flag :: enum c.int {
 	// When authenticating
 	// as a server, require the UID of the peer to be the same as the UID of the server. (Since: 2.68)
 	AUTHENTICATION_REQUIRE_SAME_USER = 5,
-	// When authenticating, try to use
-	//  protocols that work across a Linux user namespace boundary, even if this
-	//  reduces interoperability with older D-Bus implementations. This currently
-	//  affects client-side `EXTERNAL` authentication, for which this flag makes
-	//  connections to a server in another user namespace succeed, but causes
-	//  a deadlock when connecting to a GDBus server older than 2.73.3. Since: 2.74
+	// Prefers protocols that work across user namespace boundaries during
+	// authentication.
+	//
+	// When authenticating, try to use protocols that work across a Linux user
+	// namespace boundary, even if this reduces interoperability with older D-Bus
+	// implementations. This currently affects client-side `EXTERNAL`
+	// authentication, for which this flag makes connections to a server in
+	// another user namespace succeed, but causes a deadlock when connecting to a
+	// GDBus server older than 2.73.3.
 	CROSS_NAMESPACE                  = 6,
 }
 DBusConnectionFlags :: bit_set[DBusConnectionFlags_Flag;c.uint]
@@ -2250,6 +2253,10 @@ ConverterOutputStreamPrivate :: struct {}
 // Class structure for #GCredentials.
 CredentialsClass :: struct {}
 
+DBusActionGroupClass :: struct {
+	parent_class: gobject.ObjectClass,
+}
+
 // Information about an annotation.
 DBusAnnotationInfo :: struct {
 	// The reference count or -1 if statically allocated.
@@ -2710,7 +2717,9 @@ DtlsServerConnectionInterface :: struct {
 	g_iface: gobject.TypeInterface,
 }
 
-EmblemClass :: struct {}
+EmblemClass :: struct {
+	parent_class: gobject.ObjectClass,
+}
 
 EmblemedIconClass :: struct {
 	parent_class: gobject.ObjectClass,
@@ -6048,6 +6057,7 @@ MenuLinkIter :: struct {
 // While a wide variety of stateful actions is possible, the following
 // is the minimum that is expected to be supported by all users of exported
 // menu information:
+//
 // - an action with no parameter type and no state
 // - an action with no parameter type and boolean state
 // - an action with string parameter type and string state
@@ -10046,7 +10056,9 @@ foreign lib {
 	action_print_detailed_name :: proc(action_name: cstring, target_value: ^glib.Variant) -> cstring ---
 	// Creates a new [iface@Gio.AppInfo] from the given information.
 	//
-	// Note that for @commandline, the quoting rules of the `Exec` key of the
+	// When constructing @commandline, quote any filenames or potentially-
+	// untrusted input using [func@GLib.shell_quote], and note that the
+	// quoting rules of the `Exec` key of the
 	// [freedesktop.org Desktop Entry Specification](http://freedesktop.org/Standards/desktop-entry-spec)
 	// are applied. For example, if the @commandline contains
 	// percent-encoded URIs, the percent-character must be doubled in order to prevent it from
@@ -11018,6 +11030,12 @@ foreign lib {
 	@(link_name = "g_memory_settings_backend_new")
 	memory_settings_backend_new :: proc() -> ^SettingsBackend ---
 	// Gets the default #GNetworkMonitor for the system.
+	//
+	// Some implementations complete their initialization asynchronously:
+	// properties such as #GNetworkMonitor:network-available may start at their
+	// default values and update shortly afterwards, with notify emissions, once
+	// the state is resolved from the thread-default main context of this first
+	// call.
 	@(link_name = "g_network_monitor_get_default")
 	network_monitor_get_default :: proc() -> ^NetworkMonitor ---
 	// Initializes the platform networking libraries (eg, on Windows, this
@@ -12380,6 +12398,7 @@ foreign lib {
 	//
 	// It is important to use the proper GVariant format when retrieving
 	// the options with g_variant_dict_lookup():
+	//
 	// - for %G_OPTION_ARG_NONE, use `b`
 	// - for %G_OPTION_ARG_STRING, use `&s`
 	// - for %G_OPTION_ARG_INT, use `i`
@@ -14319,32 +14338,39 @@ foreign lib {
 	dbus_menu_model_get :: proc(connection: ^DBusConnection, bus_name: cstring, object_path: cstring) -> ^DBusMenuModel ---
 	@(link_name = "g_dbus_message_get_type")
 	dbus_message_get_type :: proc() -> c.size_t ---
-	// Creates a new empty #GDBusMessage.
+	// Creates a new empty D-Bus message.
 	// return transfer: full, nullable: false
 	@(link_name = "g_dbus_message_new")
 	dbus_message_new :: proc() -> ^DBusMessage ---
-	// Creates a new #GDBusMessage from the data stored at @blob. The byte
-	// order that the message was in can be retrieved using
-	// g_dbus_message_get_byte_order().
+	// Creates a new D-Bus message from the data stored at @blob.
+	//
+	// You must have previously called [func@Gio.DBusMessage.bytes_needed] on @blob,
+	// and ensure that @blob is at least as long as the return value from that
+	// function indicates. In particular, that means that @blob must be at least 16
+	// bytes long (but will typically be much longer).
+	//
+	// The byte order that the message was in can be retrieved using
+	// [method@Gio.DBusMessage.get_byte_order].
 	//
 	// If the @blob cannot be parsed, contains invalid fields, or contains invalid
-	// headers, %G_IO_ERROR_INVALID_ARGUMENT will be returned.
+	// headers, [error@Gio.IOErrorEnum.INVALID_ARGUMENT] will be returned.
 	// return transfer: full, nullable: false
 	@(link_name = "g_dbus_message_new_from_blob")
 	dbus_message_new_from_blob :: proc(blob: [^]u8, blob_len: c.size_t, capabilities: DBusCapabilityFlags, error_: ^^glib.Error) -> ^DBusMessage ---
-	// Creates a new #GDBusMessage for a method call.
+	// Creates a new D-Bus message for a method call.
 	// return transfer: full, nullable: false
 	@(link_name = "g_dbus_message_new_method_call")
 	dbus_message_new_method_call :: proc(name: cstring, path: cstring, interface_: cstring, method: cstring) -> ^DBusMessage ---
-	// Creates a new #GDBusMessage for a signal emission.
+	// Creates a new D-Bus message for a signal emission.
 	// return transfer: full, nullable: false
 	@(link_name = "g_dbus_message_new_signal")
 	dbus_message_new_signal :: proc(path: cstring, interface_: cstring, signal: cstring) -> ^DBusMessage ---
-	// Copies @message. The copy is a deep copy and the returned
-	// #GDBusMessage is completely identical except that it is guaranteed
-	// to not be locked.
+	// Copies @message with a deep copy.
 	//
-	// This operation can fail if e.g. @message contains file descriptors
+	// The returned D-Bus message is completely identical to @message except that it
+	// is guaranteed to not be locked.
+	//
+	// This operation can fail if (for example) @message contains file descriptors
 	// and the per-process or system-wide open files limit is reached.
 	// return transfer: full, nullable: false
 	@(link_name = "g_dbus_message_copy")
@@ -14369,11 +14395,13 @@ foreign lib {
 	// Gets the byte order of @message.
 	@(link_name = "g_dbus_message_get_byte_order")
 	dbus_message_get_byte_order :: proc(message: ^DBusMessage) -> DBusMessageByteOrder ---
-	// Convenience getter for the %G_DBUS_MESSAGE_HEADER_FIELD_DESTINATION header field.
+	// Convenience getter for the [enum@Gio.DBusMessageHeaderField.DESTINATION]
+	// header field.
 	// return transfer: none, nullable: true
 	@(link_name = "g_dbus_message_get_destination")
 	dbus_message_get_destination :: proc(message: ^DBusMessage) -> cstring ---
-	// Convenience getter for the %G_DBUS_MESSAGE_HEADER_FIELD_ERROR_NAME header field.
+	// Convenience getter for the [enum@Gio.DBusMessageHeaderField.ERROR_NAME]
+	// header field.
 	// return transfer: none, nullable: true
 	@(link_name = "g_dbus_message_get_error_name")
 	dbus_message_get_error_name :: proc(message: ^DBusMessage) -> cstring ---
@@ -14382,80 +14410,93 @@ foreign lib {
 	dbus_message_get_flags :: proc(message: ^DBusMessage) -> DBusMessageFlags ---
 	// Gets a header field on @message.
 	//
-	// The caller is responsible for checking the type of the returned #GVariant
-	// matches what is expected.
+	// The caller is responsible for checking the type of the returned
+	// [type@GLib.Variant] matches what is expected.
 	// return transfer: none, nullable: true
 	@(link_name = "g_dbus_message_get_header")
 	dbus_message_get_header :: proc(message: ^DBusMessage, header_field: DBusMessageHeaderField) -> ^glib.Variant ---
 	// Gets an array of all header fields on @message that are set.
+	//
+	// Each element in the array is an `unsigned char`.
+	// return transfer: container, nullable: false
 	@(link_name = "g_dbus_message_get_header_fields")
 	dbus_message_get_header_fields :: proc(message: ^DBusMessage) -> [^]u8 ---
-	// Convenience getter for the %G_DBUS_MESSAGE_HEADER_FIELD_INTERFACE header field.
+	// Convenience getter for the [enum@Gio.DBusMessageHeaderField.INTERFACE] header
+	// field.
 	// return transfer: none, nullable: true
 	@(link_name = "g_dbus_message_get_interface")
 	dbus_message_get_interface :: proc(message: ^DBusMessage) -> cstring ---
-	// Checks whether @message is locked. To monitor changes to this
-	// value, connect to the #GObject::notify signal to listen for changes
-	// on the #GDBusMessage:locked property.
+	// Checks whether @message is locked.
+	//
+	// To monitor changes to this value, connect to the
+	// [signal@GObject.Object::notify] signal to listen for changes on the
+	// [property@Gio.DBusMessage:locked] property.
 	@(link_name = "g_dbus_message_get_locked")
 	dbus_message_get_locked :: proc(message: ^DBusMessage) -> b32 ---
-	// Convenience getter for the %G_DBUS_MESSAGE_HEADER_FIELD_MEMBER header field.
+	// Convenience getter for the [enum@Gio.DBusMessageHeaderField.MEMBER] header
+	// field.
 	// return transfer: none, nullable: true
 	@(link_name = "g_dbus_message_get_member")
 	dbus_message_get_member :: proc(message: ^DBusMessage) -> cstring ---
 	// Gets the type of @message.
 	@(link_name = "g_dbus_message_get_message_type")
 	dbus_message_get_message_type :: proc(message: ^DBusMessage) -> DBusMessageType ---
-	// Convenience getter for the %G_DBUS_MESSAGE_HEADER_FIELD_NUM_UNIX_FDS header field.
+	// Convenience getter for the [enum@Gio.DBusMessageHeaderField.NUM_UNIX_FDS]
+	// header field.
 	@(link_name = "g_dbus_message_get_num_unix_fds")
 	dbus_message_get_num_unix_fds :: proc(message: ^DBusMessage) -> u32 ---
-	// Convenience getter for the %G_DBUS_MESSAGE_HEADER_FIELD_PATH header field.
+	// Convenience getter for the [enum@Gio.DBusMessageHeaderField.PATH] header
+	// field.
 	// return transfer: none, nullable: true
 	@(link_name = "g_dbus_message_get_path")
 	dbus_message_get_path :: proc(message: ^DBusMessage) -> cstring ---
-	// Convenience getter for the %G_DBUS_MESSAGE_HEADER_FIELD_REPLY_SERIAL header field.
+	// Convenience getter for the [enum@Gio.DBusMessageHeaderField.REPLY_SERIAL]
+	// header field.
 	@(link_name = "g_dbus_message_get_reply_serial")
 	dbus_message_get_reply_serial :: proc(message: ^DBusMessage) -> u32 ---
-	// Convenience getter for the %G_DBUS_MESSAGE_HEADER_FIELD_SENDER header field.
+	// Convenience getter for the [enum@Gio.DBusMessageHeaderField.SENDER] header
+	// field.
 	// return transfer: none, nullable: true
 	@(link_name = "g_dbus_message_get_sender")
 	dbus_message_get_sender :: proc(message: ^DBusMessage) -> cstring ---
 	// Gets the serial for @message.
 	@(link_name = "g_dbus_message_get_serial")
 	dbus_message_get_serial :: proc(message: ^DBusMessage) -> u32 ---
-	// Convenience getter for the %G_DBUS_MESSAGE_HEADER_FIELD_SIGNATURE header field.
+	// Convenience getter for the [enum@Gio.DBusMessageHeaderField.SIGNATURE header
+	// field.
 	//
-	// This will always be non-%NULL, but may be an empty string.
+	// This will always be non-`NULL`, but may be an empty string.
 	@(link_name = "g_dbus_message_get_signature")
 	dbus_message_get_signature :: proc(message: ^DBusMessage) -> cstring ---
 	// Gets the UNIX file descriptors associated with @message, if any.
 	//
 	// This method is only available on UNIX.
 	//
-	// The file descriptors normally correspond to %G_VARIANT_TYPE_HANDLE
-	// values in the body of the message. For example,
-	// if g_variant_get_handle() returns 5, that is intended to be a reference
-	// to the file descriptor that can be accessed by
+	// The file descriptors normally correspond to `G_VARIANT_TYPE_HANDLE`
+	// values in the body of the message. For example, if
+	// [method@GLib.Variant.get_handle] returns 5, that is intended to be a
+	// reference to the file descriptor that can be accessed by
 	// `g_unix_fd_list_get (list, 5, ...)`.
 	// return transfer: none, nullable: true
 	@(link_name = "g_dbus_message_get_unix_fd_list")
 	dbus_message_get_unix_fd_list :: proc(message: ^DBusMessage) -> ^UnixFDList ---
-	// If @message is locked, does nothing. Otherwise locks the message.
+	// Locks the message.
+	//
+	// If @message is locked already, this does nothing.
 	@(link_name = "g_dbus_message_lock")
 	dbus_message_lock :: proc(message: ^DBusMessage) ---
-	// Creates a new #GDBusMessage that is an error reply to @method_call_message.
+	// Creates a new D-Bus message that is an error reply to @method_call_message.
 	// return transfer: full, nullable: false
 	@(link_name = "g_dbus_message_new_method_error_literal")
 	dbus_message_new_method_error_literal :: proc(method_call_message: ^DBusMessage, error_name: cstring, error_message: cstring) -> ^DBusMessage ---
-	// Creates a new #GDBusMessage that is a reply to @method_call_message.
+	// Creates a new D-Bus message that is a reply to @method_call_message.
 	// return transfer: full, nullable: false
 	@(link_name = "g_dbus_message_new_method_reply")
 	dbus_message_new_method_reply :: proc(method_call_message: ^DBusMessage) -> ^DBusMessage ---
 	// Produces a human-readable multi-line description of @message.
 	//
-	// The contents of the description has no ABI guarantees, the contents
-	// and formatting is subject to change at any time. Typical output
-	// looks something like this:
+	// The contents and formatting are subject to change at any time and no ABI
+	// guarantees are given. Typical output looks something like this:
 	// ```
 	// Flags:   none
 	// Version: 0
@@ -14486,9 +14527,10 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name = "g_dbus_message_print")
 	dbus_message_print :: proc(message: ^DBusMessage, indent: c.uint) -> cstring ---
-	// Sets the body @message. As a side-effect the
-	// %G_DBUS_MESSAGE_HEADER_FIELD_SIGNATURE header field is set to the
-	// type string of @body (or cleared if @body is %NULL).
+	// Sets the body of @message.
+	//
+	// As a side-effect the [enum@Gio.DBusMessageHeaderField.SIGNATURE] header field
+	//   is set to the type string of @body (or cleared if @body is `NULL`).
 	//
 	// If @body is floating, @message assumes ownership of @body.
 	@(link_name = "g_dbus_message_set_body")
@@ -14496,10 +14538,12 @@ foreign lib {
 	// Sets the byte order of @message.
 	@(link_name = "g_dbus_message_set_byte_order")
 	dbus_message_set_byte_order :: proc(message: ^DBusMessage, byte_order: DBusMessageByteOrder) ---
-	// Convenience setter for the %G_DBUS_MESSAGE_HEADER_FIELD_DESTINATION header field.
+	// Convenience setter for the [enum@Gio.DBusMessageHeaderField.DESTINATION]
+	// header field.
 	@(link_name = "g_dbus_message_set_destination")
 	dbus_message_set_destination :: proc(message: ^DBusMessage, value: cstring) ---
-	// Convenience setter for the %G_DBUS_MESSAGE_HEADER_FIELD_ERROR_NAME header field.
+	// Convenience setter for the [enum@Gio.DBusMessageHeaderField.ERROR_NAME]
+	// header field.
 	@(link_name = "g_dbus_message_set_error_name")
 	dbus_message_set_error_name :: proc(message: ^DBusMessage, value: cstring) ---
 	// Sets the flags to set on @message.
@@ -14510,25 +14554,31 @@ foreign lib {
 	// If @value is floating, @message assumes ownership of @value.
 	@(link_name = "g_dbus_message_set_header")
 	dbus_message_set_header :: proc(message: ^DBusMessage, header_field: DBusMessageHeaderField, value: ^glib.Variant) ---
-	// Convenience setter for the %G_DBUS_MESSAGE_HEADER_FIELD_INTERFACE header field.
+	// Convenience setter for the [enum@Gio.DBusMessageHeaderField.INTERFACE] header
+	// field.
 	@(link_name = "g_dbus_message_set_interface")
 	dbus_message_set_interface :: proc(message: ^DBusMessage, value: cstring) ---
-	// Convenience setter for the %G_DBUS_MESSAGE_HEADER_FIELD_MEMBER header field.
+	// Convenience setter for the [enum@Gio.DBusMessageHeaderField.MEMBER] header
+	// field.
 	@(link_name = "g_dbus_message_set_member")
 	dbus_message_set_member :: proc(message: ^DBusMessage, value: cstring) ---
 	// Sets @message to be of @type.
 	@(link_name = "g_dbus_message_set_message_type")
 	dbus_message_set_message_type :: proc(message: ^DBusMessage, type_: DBusMessageType) ---
-	// Convenience setter for the %G_DBUS_MESSAGE_HEADER_FIELD_NUM_UNIX_FDS header field.
+	// Convenience setter for the [enum@Gio.DBusMessageHeaderField.NUM_UNIX_FDS]
+	// header field.
 	@(link_name = "g_dbus_message_set_num_unix_fds")
 	dbus_message_set_num_unix_fds :: proc(message: ^DBusMessage, value: u32) ---
-	// Convenience setter for the %G_DBUS_MESSAGE_HEADER_FIELD_PATH header field.
+	// Convenience setter for the [enum@Gio.DBusMessageHeaderField.PATH] header
+	// field.
 	@(link_name = "g_dbus_message_set_path")
 	dbus_message_set_path :: proc(message: ^DBusMessage, value: cstring) ---
-	// Convenience setter for the %G_DBUS_MESSAGE_HEADER_FIELD_REPLY_SERIAL header field.
+	// Convenience setter for the [enum@Gio.DBusMessageHeaderField.REPLY_SERIAL]
+	// header field.
 	@(link_name = "g_dbus_message_set_reply_serial")
 	dbus_message_set_reply_serial :: proc(message: ^DBusMessage, value: u32) ---
-	// Convenience setter for the %G_DBUS_MESSAGE_HEADER_FIELD_SENDER header field.
+	// Convenience setter for the [enum@Gio.DBusMessageHeaderField.SENDER] header
+	// field.
 	@(link_name = "g_dbus_message_set_sender")
 	dbus_message_set_sender :: proc(message: ^DBusMessage, value: cstring) ---
 	// Sets the serial for @message.
@@ -14537,38 +14587,47 @@ foreign lib {
 	// does not allow the @serial to be zero.
 	@(link_name = "g_dbus_message_set_serial")
 	dbus_message_set_serial :: proc(message: ^DBusMessage, serial: u32) ---
-	// Convenience setter for the %G_DBUS_MESSAGE_HEADER_FIELD_SIGNATURE header field.
+	// Convenience setter for the [enum@Gio.DBusMessageHeaderField.SIGNATURE] header
+	// field.
 	@(link_name = "g_dbus_message_set_signature")
 	dbus_message_set_signature :: proc(message: ^DBusMessage, value: cstring) ---
-	// Sets the UNIX file descriptors associated with @message. As a
-	// side-effect the %G_DBUS_MESSAGE_HEADER_FIELD_NUM_UNIX_FDS header
+	// Sets the UNIX file descriptors associated with @message.
+	//
+	// As a side-effect the [enum@Gio.DBusMessageHeaderField.NUM_UNIX_FDS] header
 	// field is set to the number of fds in @fd_list (or cleared if
-	// @fd_list is %NULL).
+	// @fd_list is `NULL`).
 	//
 	// This method is only available on UNIX.
 	//
 	// When designing D-Bus APIs that are intended to be interoperable,
 	// please note that non-GDBus implementations of D-Bus can usually only
 	// access file descriptors if they are referenced by a value of type
-	// %G_VARIANT_TYPE_HANDLE in the body of the message.
+	// `G_VARIANT_TYPE_HANDLE` in the body of the message.
 	@(link_name = "g_dbus_message_set_unix_fd_list")
 	dbus_message_set_unix_fd_list :: proc(message: ^DBusMessage, fd_list: ^UnixFDList) ---
-	// Serializes @message to a blob. The byte order returned by
-	// g_dbus_message_get_byte_order() will be used.
+	// Serializes @message to a blob.
+	//
+	// The byte order returned by [method@Gio.DBusMessage.get_byte_order] will be
+	// used.
 	// return transfer: full, nullable: false
 	@(link_name = "g_dbus_message_to_blob")
 	dbus_message_to_blob :: proc(message: ^DBusMessage, out_size: ^c.size_t, capabilities: DBusCapabilityFlags, error_: ^^glib.Error) -> [^]u8 ---
-	// If @message is not of type %G_DBUS_MESSAGE_TYPE_ERROR does
-	// nothing and returns %FALSE.
+	// Encodes the error in @message as a [type@GLib.Error].
 	//
-	// Otherwise this method encodes the error in @message as a #GError
-	// using g_dbus_error_set_dbus_error() using the information in the
-	// %G_DBUS_MESSAGE_HEADER_FIELD_ERROR_NAME header field of @message as
-	// well as the first string item in @message's body.
+	// If @message is of type [enum@Gio.DBusMessageType.ERROR], this function
+	// calls [func@Gio.DBusError.set_dbus_error] using the information in the
+	// [enum@Gio.DBusMessageHeaderField.ERROR_NAME] header field of @message as
+	// well as the first string item in @message’s body.
+	//
+	// If @message is not of type [enum@Gio.DBusMessageType.ERROR], this function
+	// does nothing and returns false.
 	@(link_name = "g_dbus_message_to_gerror")
 	dbus_message_to_gerror :: proc(message: ^DBusMessage, error_: ^^glib.Error) -> b32 ---
 	// Utility function to calculate how many bytes are needed to
 	// completely deserialize the D-Bus message stored at @blob.
+	//
+	// An error will be returned if @blob contains invalid data, or if not enough
+	// data is available to determine the size.
 	@(link_name = "g_dbus_message_bytes_needed")
 	dbus_message_bytes_needed :: proc(blob: [^]u8, blob_len: c.size_t, error_: ^^glib.Error) -> c.ssize_t ---
 	@(link_name = "g_dbus_method_invocation_get_type")
@@ -15479,8 +15538,10 @@ foreign lib {
 	emblemed_icon_get_icon :: proc(emblemed: ^EmblemedIcon) -> ^Icon ---
 	@(link_name = "g_file_enumerator_get_type")
 	file_enumerator_get_type :: proc() -> c.size_t ---
-	// Releases all resources used by this enumerator, making the
-	// enumerator return %G_IO_ERROR_CLOSED on all calls.
+	// Releases all resources used by this enumerator.
+	//
+	// The enumerator will return [error@Gio.IOErrorEnum.CLOSED] on all subsequent
+	// calls.
 	//
 	// This will be automatically called when the last reference
 	// is dropped, but you might want to call this function to make
@@ -15489,41 +15550,42 @@ foreign lib {
 	file_enumerator_close :: proc(enumerator: ^FileEnumerator, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Asynchronously closes the file enumerator.
 	//
-	// If @cancellable is not %NULL, then the operation can be cancelled by
+	// If @cancellable is not `NULL`, then the operation can be cancelled by
 	// triggering the cancellable object from another thread. If the operation
-	// was cancelled, the error %G_IO_ERROR_CANCELLED will be returned in
-	// g_file_enumerator_close_finish().
+	// was cancelled, the error [error@Gio.IOErrorEnum.CANCELLED] will be returned
+	// by [method@Gio.FileEnumerator.close_finish()].
 	@(link_name = "g_file_enumerator_close_async")
 	file_enumerator_close_async :: proc(enumerator: ^FileEnumerator, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
-	// Finishes closing a file enumerator, started from g_file_enumerator_close_async().
+	// Finishes closing a file enumerator, started by
+	// [method@Gio.FileEnumerator.close_async].
 	//
-	// If the file enumerator was already closed when g_file_enumerator_close_async()
-	// was called, then this function will report %G_IO_ERROR_CLOSED in @error, and
-	// return %FALSE. If the file enumerator had pending operation when the close
-	// operation was started, then this function will report %G_IO_ERROR_PENDING, and
-	// return %FALSE.  If @cancellable was not %NULL, then the operation may have been
-	// cancelled by triggering the cancellable object from another thread. If the operation
-	// was cancelled, the error %G_IO_ERROR_CANCELLED will be set, and %FALSE will be
-	// returned.
+	// If the file enumerator was already closed when
+	// [method@Gio.FileEnumerator.close_async] was called, then this function will
+	// report [error@Gio.IOErrorEnum.CLOSED] in @error. If the file enumerator had a
+	// pending operation when the close operation was started, then
+	// [error@Gio.IOErrorEnum.PENDING] will be reported. If the operation was
+	// cancelled from another thread using @cancellable,
+	// [error@Gio.IOErrorEnum.CANCELLED] will be reported.
 	@(link_name = "g_file_enumerator_close_finish")
 	file_enumerator_close_finish :: proc(enumerator: ^FileEnumerator, result: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
-	// Return a new #GFile which refers to the file named by @info in the source
-	// directory of @enumerator.  This function is primarily intended to be used
-	// inside loops with g_file_enumerator_next_file().
+	// Returns a new [iface@Gio.File] which refers to the file named by @info in the
+	// source directory of @enumerator.
 	//
-	// To use this, %G_FILE_ATTRIBUTE_STANDARD_NAME must have been listed in the
-	// attributes list used when creating the #GFileEnumerator.
+	// This function is primarily intended to be used inside loops with
+	// [method@Gio.FileEnumerator.next_file].
+	//
+	// To use this, [const@Gio.FILE_ATTRIBUTE_STANDARD_NAME] must have been listed
+	// in the attributes list used when creating the [class@Gio.FileEnumerator].
 	//
 	// This is a convenience method that's equivalent to:
-	// |[<!-- language="C" -->
-	//   gchar *name = g_file_info_get_name (info);
-	//   GFile *child = g_file_get_child (g_file_enumerator_get_container (enumr),
-	//                                    name);
-	// ]|
+	// ```c
+	// char *name = g_file_info_get_name (info);
+	// GFile *child = g_file_get_child (g_file_enumerator_get_container (enumerator), name);
+	// ```
 	// return transfer: full, nullable: false
 	@(link_name = "g_file_enumerator_get_child")
 	file_enumerator_get_child :: proc(enumerator: ^FileEnumerator, info: ^FileInfo) -> ^File ---
-	// Get the #GFile container which is being enumerated.
+	// Get the [iface@Gio.File] container which is being enumerated.
 	@(link_name = "g_file_enumerator_get_container")
 	file_enumerator_get_container :: proc(enumerator: ^FileEnumerator) -> ^File ---
 	// Checks if the file enumerator has pending operations.
@@ -15532,14 +15594,16 @@ foreign lib {
 	// Checks if the file enumerator has been closed.
 	@(link_name = "g_file_enumerator_is_closed")
 	file_enumerator_is_closed :: proc(enumerator: ^FileEnumerator) -> b32 ---
-	// This is a version of g_file_enumerator_next_file() that's easier to
-	// use correctly from C programs.  With g_file_enumerator_next_file(),
-	// the gboolean return value signifies "end of iteration or error", which
-	// requires allocation of a temporary #GError.
+	// A version of [method@Gio.FileEnumerator.next_file] that’s easier to use
+	// correctly from C programs.
 	//
-	// In contrast, with this function, a %FALSE return from
-	// g_file_enumerator_iterate() *always* means
-	// "error".  End of iteration is signaled by @out_info or @out_child being %NULL.
+	// With [method@Gio.FileEnumerator.next_file], the boolean return value
+	// signifies “end of iteration or error”, which requires allocation of a
+	// temporary [type@GLib.Error] to distinguish which one.
+	//
+	// In contrast, with this function, a false return from
+	// [method@Gio.FileEnumerator.iterate] *always* means “error”.  End of iteration
+	// is signaled by @out_info or @out_child being `NULL`.
 	//
 	// Another crucial difference is that the references for @out_info and
 	// @out_child are owned by @direnum (they are cached as hidden
@@ -15547,62 +15611,70 @@ foreign lib {
 	// memory management significantly easier for C code in combination
 	// with loops.
 	//
-	// Finally, this function optionally allows retrieving a #GFile as
-	// well.
+	// Finally, this function optionally allows retrieving a corresponding
+	// [iface@Gio.File] as well as each [class@Gio.FileInfo].
+	//
+	// To use this, [const@Gio.FILE_ATTRIBUTE_STANDARD_NAME] must have been listed
+	// in the attributes list used when creating the [class@Gio.FileEnumerator].
 	//
 	// You must specify at least one of @out_info or @out_child.
 	//
-	// The code pattern for correctly using g_file_enumerator_iterate() from C
-	// is:
+	// The code pattern for correctly using [method@Gio.FileEnumerator.iterate] from
+	// C is:
 	//
-	// |[
+	// ```c
 	// direnum = g_file_enumerate_children (file, ...);
 	// while (TRUE)
 	//   {
-	//     GFileInfo *info;
+	//     GFileInfo *info = NULL;
+	//
 	//     if (!g_file_enumerator_iterate (direnum, &info, NULL, cancellable, error))
 	//       goto out;
-	//     if (!info)
+	//
+	//     if (info == NULL)
 	//       break;
-	//     ... do stuff with "info"; do not unref it! ...
+	//
+	//     // do stuff with "info"; do not unref it! ...
 	//   }
 	//
 	// out:
 	//   g_object_unref (direnum); // Note: frees the last @info
-	// ]|
+	// ```
 	@(link_name = "g_file_enumerator_iterate")
 	file_enumerator_iterate :: proc(direnum: ^FileEnumerator, out_info: ^^FileInfo, out_child: ^^File, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Returns information for the next file in the enumerated object.
-	// Will block until the information is available. The #GFileInfo
-	// returned from this function will contain attributes that match the
-	// attribute string that was passed when the #GFileEnumerator was created.
 	//
-	// See the documentation of #GFileEnumerator for information about the
+	// Will block until the information is available. The [class@Gio.FileInfo]
+	// returned from this function will contain attributes that match the
+	// attribute string that was passed when the file enumerator was created.
+	//
+	// See the documentation of [class@Gio.FileEnumerator] for information about the
 	// order of returned files.
 	//
-	// On error, returns %NULL and sets @error to the error. If the
-	// enumerator is at the end, %NULL will be returned and @error will
+	// On error, returns `NULL` and sets @error to the error. If the
+	// enumerator is at the end, `NULL` will be returned and @error will
 	// be unset.
 	// return transfer: full, nullable: true
 	@(link_name = "g_file_enumerator_next_file")
 	file_enumerator_next_file :: proc(enumerator: ^FileEnumerator, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^FileInfo ---
 	// Request information for a number of files from the enumerator asynchronously.
+	//
 	// When all I/O for the operation is finished the @callback will be called with
 	// the requested information.
 	//
-	// See the documentation of #GFileEnumerator for information about the
+	// See the documentation of [class@Gio.FileEnumerator] for information about the
 	// order of returned files.
 	//
 	// Once the end of the enumerator is reached, or if an error occurs, the
 	// @callback will be called with an empty list. In this case, the previous call
-	// to g_file_enumerator_next_files_async() will typically have returned fewer
-	// than @num_files items.
+	// to [method@Gio.FileEnumerator.next_files_async] will typically have returned
+	// fewer than @num_files items.
 	//
 	// If a request is cancelled the callback will be called with
-	// %G_IO_ERROR_CANCELLED.
+	// [error@Gio.IOErrorEnum.CANCELLED].
 	//
 	// This leads to the following pseudo-code usage:
-	// |[
+	// ```c
 	// g_autoptr(GFile) dir = get_directory ();
 	// g_autoptr(GFileEnumerator) enumerator = NULL;
 	// g_autolist(GFileInfo) files = NULL;
@@ -15642,17 +15714,18 @@ foreign lib {
 	// if (local_error != NULL &&
 	//     !g_error_matches (local_error, G_IO_ERROR, G_IO_ERROR_CANCELLED))
 	//   g_error ("Error while enumerating: %s", local_error->message);
-	// ]|
+	// ```
 	//
 	// During an async request no other sync and async calls are allowed, and will
-	// result in %G_IO_ERROR_PENDING errors.
+	// result in [error@Gio.IOErrorEnum.PENDING] errors.
 	//
 	// Any outstanding I/O request with higher priority (lower numerical value) will
 	// be executed before an outstanding request with lower priority. Default
-	// priority is %G_PRIORITY_DEFAULT.
+	// priority is [const@GLib.PRIORITY_DEFAULT].
 	@(link_name = "g_file_enumerator_next_files_async")
 	file_enumerator_next_files_async :: proc(enumerator: ^FileEnumerator, num_files: c.int, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
-	// Finishes the asynchronous operation started with g_file_enumerator_next_files_async().
+	// Finishes the asynchronous operation started with
+	// [method@Gio.FileEnumerator.next_files_async()].
 	// return transfer: full, nullable: false
 	@(link_name = "g_file_enumerator_next_files_finish")
 	file_enumerator_next_files_finish :: proc(enumerator: ^FileEnumerator, result: ^AsyncResult, error_: ^^glib.Error) -> ^glib.List ---
@@ -16218,6 +16291,8 @@ foreign lib {
 	@(link_name = "g_filename_completer_get_completion_suffix")
 	filename_completer_get_completion_suffix :: proc(completer: ^FilenameCompleter, initial_text: cstring) -> cstring ---
 	// Gets an array of completion strings for a given initial text.
+	//
+	// The strings are returned in an undefined order.
 	// return transfer: full, nullable: false
 	@(link_name = "g_filename_completer_get_completions")
 	filename_completer_get_completions :: proc(completer: ^FilenameCompleter, initial_text: cstring) -> [^]cstring ---
@@ -16325,7 +16400,11 @@ foreign lib {
 	// Checks if a stream has pending actions.
 	@(link_name = "g_io_stream_has_pending")
 	io_stream_has_pending :: proc(stream: ^IOStream) -> b32 ---
-	// Checks if a stream is closed.
+	// Checks if a stream has been closed.
+	//
+	// This only indicates whether the I/O stream has been closed at the top level
+	// by calling [method@Gio.IOStream.close]. If the underlying input and output
+	// streams have been closed separately, this method will still return false.
 	@(link_name = "g_io_stream_is_closed")
 	io_stream_is_closed :: proc(stream: ^IOStream) -> b32 ---
 	// Sets @stream to have actions pending. If the pending flag is
@@ -16570,7 +16649,13 @@ foreign lib {
 	// Checks if an input stream has pending actions.
 	@(link_name = "g_input_stream_has_pending")
 	input_stream_has_pending :: proc(stream: ^InputStream) -> b32 ---
-	// Checks if an input stream is closed.
+	// Checks if an input stream has been closed.
+	//
+	// This only indicates whether the stream has been closed from this end by
+	// calling [method@Gio.InputStream.close]. If the stream is a pipe or socket,
+	// for example, and the process on the other end has closed its end, this method
+	// will still return false. Methods which try to read from the input stream will
+	// return any remaining data, end-of-file or an error, however.
 	@(link_name = "g_input_stream_is_closed")
 	input_stream_is_closed :: proc(stream: ^InputStream) -> b32 ---
 	// Tries to read @count bytes from the stream into the buffer starting at
@@ -17732,7 +17817,13 @@ foreign lib {
 	// Checks if an output stream has pending actions.
 	@(link_name = "g_output_stream_has_pending")
 	output_stream_has_pending :: proc(stream: ^OutputStream) -> b32 ---
-	// Checks if an output stream has already been closed.
+	// Checks if an output stream has been closed.
+	//
+	// This only indicates whether the stream has been closed from this end by
+	// calling [method@Gio.OutputStream.close]. If the stream is a pipe or socket,
+	// for example, and the process on the other end has closed its end, this method
+	// will still return false. Methods which try to write to the output stream will
+	// return an error, however.
 	@(link_name = "g_output_stream_is_closed")
 	output_stream_is_closed :: proc(stream: ^OutputStream) -> b32 ---
 	// Checks if an output stream is being closed. This can be
@@ -19426,11 +19517,13 @@ foreign lib {
 	// Gets the socket family of the socket.
 	@(link_name = "g_socket_get_family")
 	socket_get_family :: proc(socket: ^Socket) -> SocketFamily ---
-	// Returns the underlying OS socket object. On unix this
-	// is a socket file descriptor, and on Windows this is
-	// a Winsock2 SOCKET handle. This may be useful for
-	// doing platform specific or otherwise unusual operations
-	// on the socket.
+	// Gets the underlying OS socket descriptor.
+	//
+	// On Unix this is a socket file descriptor, and on Windows this is
+	// a Winsock2 `SOCKET` handle.
+	//
+	// This may be useful for doing platform specific or otherwise unusual
+	// operations on the socket.
 	@(link_name = "g_socket_get_fd")
 	socket_get_fd :: proc(socket: ^Socket) -> c.int ---
 	// Gets the keepalive mode of the socket. For details on this,
@@ -22368,14 +22461,13 @@ foreign lib {
 	unix_credentials_message_is_supported :: proc() -> b32 ---
 	@(link_name = "g_unix_fd_list_get_type")
 	unix_fd_list_get_type :: proc() -> c.size_t ---
-	// Creates a new #GUnixFDList containing no file descriptors.
+	// Creates a new [class@Gio.UnixFDList] containing no file descriptors.
 	// return transfer: full, nullable: false
 	@(link_name = "g_unix_fd_list_new")
 	unix_fd_list_new :: proc() -> ^UnixFDList ---
-	// Creates a new #GUnixFDList containing the file descriptors given in
-	// @fds.  The file descriptors become the property of the new list and
-	// may no longer be used by the caller.  The array itself is owned by
-	// the caller.
+	// Creates a new [class@Gio.UnixFDList] containing the file descriptors given
+	// in @fds. The file descriptors become the property of the new list and may no
+	// longer be used by the caller. The array itself is owned by the caller.
 	//
 	// Each file descriptor in the array should be set to close-on-exec.
 	//
@@ -22385,7 +22477,7 @@ foreign lib {
 	unix_fd_list_new_from_array :: proc(fds: [^]c.int, n_fds: c.int) -> ^UnixFDList ---
 	// Adds a file descriptor to @list.
 	//
-	// The file descriptor is duplicated using dup(). You keep your copy
+	// The file descriptor is duplicated using `dup()`. You keep your copy
 	// of the descriptor and the copy contained in @list will be closed
 	// when @list is finalized.
 	//
@@ -22393,18 +22485,31 @@ foreign lib {
 	// system-wide file descriptor limit.
 	//
 	// The index of the file descriptor in the list is returned.  If you use
-	// this index with g_unix_fd_list_get() then you will receive back a
+	// this index with [method@Gio.UnixFDList.get] then you will receive back a
 	// duplicated copy of the same file descriptor.
 	@(link_name = "g_unix_fd_list_append")
 	unix_fd_list_append :: proc(list: ^UnixFDList, fd: c.int, error_: ^^glib.Error) -> c.int ---
+	// Adds a file descriptor to @list.
+	//
+	// After this call, @fd belongs to the @list and may no longer be closed by the
+	// caller.
+	//
+	// The file descriptor @fd should be set to close-on-exec.
+	//
+	// The index of the file descriptor in the list is returned. If you use this
+	// index with [method@Gio.UnixFDList.get] then you will receive back a
+	// duplicated copy of the same file descriptor.
+	@(link_name = "g_unix_fd_list_append_take")
+	unix_fd_list_append_take :: proc(list: ^UnixFDList, fd: c.int) -> c.size_t ---
 	// Gets a file descriptor out of @list.
 	//
 	// @index_ specifies the index of the file descriptor to get.  It is a
-	// programmer error for @index_ to be out of range; see
-	// g_unix_fd_list_get_length().
+	// programmer error for @index_ to be out of range. Either use
+	// [method@Gio.UnixFDList.lookup] to do a checked lookup, or check the index
+	// against the list length using [method@Gio.UnixFDList.get_length].
 	//
-	// The file descriptor is duplicated using dup() and set as
-	// close-on-exec before being returned.  You must call close() on it
+	// The file descriptor is duplicated using `dup()` and set as
+	// close-on-exec before being returned.  You must call `close()` on it
 	// when you are done.
 	//
 	// A possible cause of failure is exceeding the per-process or
@@ -22415,6 +22520,28 @@ foreign lib {
 	// contained within).
 	@(link_name = "g_unix_fd_list_get_length")
 	unix_fd_list_get_length :: proc(list: ^UnixFDList) -> c.int ---
+	// Looks up a file descriptor in @list at position @index_.
+	//
+	// @index_ specifies the index of the file descriptor to get. If no file
+	// descriptor exists at this index, `-1` is returned.
+	//
+	// After this call, the descriptor remains the property of @list. The caller
+	// must not close it. The descriptor is valid only until @list is changed in any
+	// way.
+	@(link_name = "g_unix_fd_list_lookup")
+	unix_fd_list_lookup :: proc(list: ^UnixFDList, index_: c.size_t) -> c.int ---
+	// Gets a file descriptor out of @list.
+	//
+	// @index_ specifies the index of the file descriptor to get. It is a programmer
+	// error for @index_ to be out of range; see [method@Gio.UnixFDList.get_length].
+	//
+	// This will always return a valid (non-negative) file descriptor.
+	//
+	// After this call, the descriptor remains the property of @list. The caller
+	// must not close it. The descriptor is valid only until @list is changed in any
+	// way.
+	@(link_name = "g_unix_fd_list_peek")
+	unix_fd_list_peek :: proc(list: ^UnixFDList, index_: c.size_t) -> c.int ---
 	// Returns the array of file descriptors that is contained in this
 	// object.
 	//
@@ -22422,11 +22549,11 @@ foreign lib {
 	// caller must not close them and must not free the array.  The array is
 	// valid only until @list is changed in any way.
 	//
-	// If @length is non-%NULL then it is set to the number of file
+	// If @length is non-`NULL` then it is set to the number of file
 	// descriptors in the returned array. The returned array is also
-	// terminated with -1.
+	// terminated with `-1`.
 	//
-	// This function never returns %NULL. In case there are no file
+	// This function never returns `NULL`. In case there are no file
 	// descriptors contained in @list, an empty array is returned.
 	@(link_name = "g_unix_fd_list_peek_fds")
 	unix_fd_list_peek_fds :: proc(list: ^UnixFDList, length: ^c.int) -> [^]c.int ---
@@ -22437,16 +22564,16 @@ foreign lib {
 	// @list. Further calls will return an empty list (unless more
 	// descriptors have been added).
 	//
-	// The return result of this function must be freed with g_free().
+	// The return result of this function must be freed with `g_free()`.
 	// The caller is also responsible for closing all of the file
 	// descriptors.  The file descriptors in the array are set to
 	// close-on-exec.
 	//
-	// If @length is non-%NULL then it is set to the number of file
+	// If @length is non-`NULL` then it is set to the number of file
 	// descriptors in the returned array. The returned array is also
-	// terminated with -1.
+	// terminated with `-1`.
 	//
-	// This function never returns %NULL. In case there are no file
+	// This function never returns `NULL`. In case there are no file
 	// descriptors contained in @list, an empty array is returned.
 	// return transfer: full, nullable: false
 	@(link_name = "g_unix_fd_list_steal_fds")
@@ -23251,7 +23378,9 @@ foreign lib {
 	app_info_supports_uris :: proc(appinfo: ^AppInfo) -> b32 ---
 	// Creates a new [iface@Gio.AppInfo] from the given information.
 	//
-	// Note that for @commandline, the quoting rules of the `Exec` key of the
+	// When constructing @commandline, quote any filenames or potentially-
+	// untrusted input using [func@GLib.shell_quote], and note that the
+	// quoting rules of the `Exec` key of the
 	// [freedesktop.org Desktop Entry Specification](http://freedesktop.org/Standards/desktop-entry-spec)
 	// are applied. For example, if the @commandline contains
 	// percent-encoded URIs, the percent-character must be doubled in order to prevent it from
@@ -26143,6 +26272,12 @@ foreign lib {
 	@(link_name = "g_network_monitor_get_network_metered")
 	network_monitor_get_network_metered :: proc(monitor: ^NetworkMonitor) -> b32 ---
 	// Gets the default #GNetworkMonitor for the system.
+	//
+	// Some implementations complete their initialization asynchronously:
+	// properties such as #GNetworkMonitor:network-available may start at their
+	// default values and update shortly afterwards, with notify emissions, once
+	// the state is resolved from the thread-default main context of this first
+	// call.
 	@(link_name = "g_network_monitor_get_default")
 	g_network_monitor_get_default :: proc() -> ^NetworkMonitor ---
 	@(link_name = "g_pollable_input_stream_get_type")

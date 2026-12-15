@@ -594,11 +594,11 @@ Align :: enum c.int {
 	END             = 2,
 	// center natural width of widget inside the allocation
 	CENTER          = 3,
-	// a different name for `GTK_ALIGN_BASELINE`.
+	// stretch to fill all space, but align the baseline.
 	BASELINE_FILL   = 4,
 	// align the widget according to the baseline.
 	BASELINE        = 4,
-	// stretch to fill all space, but align the baseline.
+	// align the baseline.
 	BASELINE_CENTER = 5,
 }
 
@@ -1008,23 +1008,27 @@ DirectionType :: enum c.int {
 // implement the `GtkEditable` interface.
 EditableProperties :: enum c.int {
 	// the property id for [property@Gtk.Editable:text]
-	PROP_TEXT            = 0,
+	PROP_TEXT              = 0,
 	// the property id for [property@Gtk.Editable:cursor-position]
-	PROP_CURSOR_POSITION = 1,
+	PROP_CURSOR_POSITION   = 1,
 	// the property id for [property@Gtk.Editable:selection-bound]
-	PROP_SELECTION_BOUND = 2,
+	PROP_SELECTION_BOUND   = 2,
 	// the property id for [property@Gtk.Editable:editable]
-	PROP_EDITABLE        = 3,
+	PROP_EDITABLE          = 3,
 	// the property id for [property@Gtk.Editable:width-chars]
-	PROP_WIDTH_CHARS     = 4,
+	PROP_WIDTH_CHARS       = 4,
 	// the property id for [property@Gtk.Editable:max-width-chars]
-	PROP_MAX_WIDTH_CHARS = 5,
+	PROP_MAX_WIDTH_CHARS   = 5,
 	// the property id for [property@Gtk.Editable:xalign]
-	PROP_XALIGN          = 6,
+	PROP_XALIGN            = 6,
 	// the property id for [property@Gtk.Editable:enable-undo]
-	PROP_ENABLE_UNDO     = 7,
+	PROP_ENABLE_UNDO       = 7,
+	// the property id for [property@Gtk.Editable:complete-text]
+	PROP_COMPLETE_TEXT     = 8,
+	// the property id for [property@Gtk.Editable:input-interceptor]
+	PROP_INPUT_INTERCEPTOR = 9,
 	// the number of properties
-	NUM_PROPERTIES       = 8,
+	NUM_PROPERTIES         = 10,
 }
 
 // Specifies the side of the entry at which an icon is placed.
@@ -2199,6 +2203,7 @@ SvgError :: enum c.int {
 	//   are not supported by `GtkSvg`. It may be advisable to use
 	//   a different SVG renderer.
 	NOT_IMPLEMENTED   = 9,
+	FEATURE_DISABLED  = 10,
 }
 
 // The indexes of colors passed to symbolic color rendering, such as
@@ -2500,6 +2505,9 @@ DebugFlags_Flag :: enum c.int {
 	BUILDER         = 21,
 	// Information about session saving.
 	SESSION         = 22,
+	// Print information from the GTK inspector 'general' page,
+	// in markdown format.
+	GENERAL_INFO    = 23,
 }
 DebugFlags :: bit_set[DebugFlags_Flag;c.uint]
 
@@ -3764,6 +3772,7 @@ EditableInterface :: struct {
 	get_selection_bounds: #type proc "c" (editable: ^Editable, start_pos: ^c.int, end_pos: ^c.int) -> b32,
 	set_selection_bounds: #type proc "c" (editable: ^Editable, start_pos: c.int, end_pos: c.int),
 	get_delegate: #type proc "c" (editable: ^Editable) -> ^Editable,
+	get_complete_text: #type proc "c" (editable: ^Editable) -> cstring,
 }
 
 EditableLabelClass :: struct {
@@ -3802,6 +3811,14 @@ EntryClass :: struct {
 	//   implementation activates the gtk.activate-default action.
 	activate: #type proc "c" (entry: ^Entry),
 	padding: [8]rawptr,
+}
+
+EnumListClass :: struct {
+	parent_class: gobject.ObjectClass,
+}
+
+EnumListItemClass :: struct {
+	parent_class: gobject.ObjectClass,
 }
 
 EventControllerClass :: struct {}
@@ -3974,8 +3991,8 @@ IMContextClass :: struct {
 	//   [signal@Gtk.IMContext::delete-surrounding] signal.
 	delete_surrounding: #type proc "c" (context_: ^IMContext, offset: c.int, n_chars: c.int) -> b32,
 	// Called via [method@Gtk.IMContext.set_client_widget] when
-	//   the input window where the entered text will appear changes. Override this
-	//   to keep track of the current input window, for instance for the purpose of
+	//   the text input widget attached to the IM context changes. Override this
+	//   to keep track of the current text input widget, for instance for the purpose of
 	//   positioning a status display of your input method.
 	set_client_widget: #type proc "c" (context_: ^IMContext, widget: ^Widget),
 	// Called via [method@Gtk.IMContext.get_preedit_string]
@@ -4648,6 +4665,10 @@ SvgLocation :: struct {
 	line_chars: c.size_t,
 }
 
+SvgWidgetClass :: struct {
+	parent_class: WidgetClass,
+}
+
 // The list of virtual functions for the `GtkSymbolicPaintable` interface.
 // No function must be implemented, default implementations exist for each one.
 SymbolicPaintableInterface :: struct {
@@ -5112,7 +5133,8 @@ WindowClass :: struct {
 	//   keybinding signal.
 	enable_debugging: #type proc "c" (window: ^Window, toggle: b32) -> b32,
 	close_request: #type proc "c" (window: ^Window) -> b32,
-	padding: [8]rawptr,
+	force_close: #type proc "c" (window: ^Window),
+	padding: [7]rawptr,
 }
 
 WindowControlsClass :: struct {
@@ -5627,9 +5649,9 @@ BinLayout :: struct {}
 // It presents a `GListModel` and fills it asynchronously with the
 // `GFileInfo`s returned from that function.
 //
-// The `GFileInfo`s in the list have some attributes in the recent
-// namespace added: `recent::private` (boolean) and `recent:applications`
-// (stringv).
+// The `GFileInfo`s in the list have some attributes in the recent namespace
+// added: `recent::private` (boolean) and `recent:applications` (stringv). They
+// also have the `GFile` referred by the URI in `standard::file` attribute.
 // parent: GObject.Object
 BookmarkList :: struct {}
 
@@ -8094,8 +8116,9 @@ EditableLabel :: struct {}
 //
 // `GtkEmojiChooser` supports the following keyboard shortcuts:
 //
-// - <kbd>Ctrl</kbd>+<kbd>N</kbd> scrolls th the next section.
-// - <kbd>Ctrl</kbd>+<kbd>P</kbd> scrolls th the previous section.
+// - <kbd>Ctrl</kbd>+<kbd>N</kbd> scrolls to the next section.
+// - <kbd>Ctrl</kbd>+<kbd>P</kbd> scrolls to the previous section.
+// - <kbd>Enter</kbd> to select the first emoji result.
 //
 // # Actions
 //
@@ -8276,6 +8299,27 @@ EntryBuffer :: struct {
 // matching iter.
 // parent: GObject.Object
 EntryCompletion :: struct {}
+
+// A [iface@Gio.ListModel] representing values of a given enum.
+//
+// `GtkEnumList` contains objects of type [class@Gtk.EnumListItem].
+//
+// A simple way to use a `GtkEnumList` is to populate a [class@Gtk.DropDown]
+// widget using the short name (or "nick") of the values of an
+// enumeration type:
+//
+// ```c
+// choices = gtk_drop_down_new (G_LIST_MODEL (gtk_enum_list_new (type)),
+//                              gtk_property_expression_new (GTK_TYPE_ENUM_LIST_ITEM,
+//                                                           NULL,
+//                                                           "nick"));
+// ```
+// parent: GObject.Object
+EnumList :: struct {}
+
+// `GtkEnumListItem` is the type of items in a [class@Gtk.EnumList].
+// parent: GObject.Object
+EnumListItem :: struct {}
 
 // The base class for event controllers.
 //
@@ -8529,7 +8573,7 @@ Expander :: struct {}
 //                              "Expression",
 //                              "The expression used by the widget",
 //                              G_PARAM_READWRITE |
-//                              G_PARAM_STATIC_STRINGS |
+//                              G_PARAM_STATIC_NAME |
 //                              G_PARAM_EXPLICIT_NOTIFY);
 // ```
 //
@@ -12736,7 +12780,7 @@ RecentManager :: struct {
 // [method@Gtk.Revealer.set_transition_type].
 //
 // These animations respect the [property@Gtk.Settings:gtk-enable-animations]
-// setting.
+// and [property@GTk.Settings:gtk-interface-reduced-motion] settings.
 //
 // # CSS nodes
 //
@@ -13835,8 +13879,9 @@ Spinner :: struct {}
 //
 // Transitions between pages can be animated as slides or fades. This
 // can be controlled with [method@Gtk.Stack.set_transition_type].
+//
 // These animations respect the [property@Gtk.Settings:gtk-enable-animations]
-// setting.
+// and [property@Gtk.Settings:gtk-interface-reduced-motion] settings.
 //
 // `GtkStack` maintains a [class@Gtk.StackPage] object for each added
 // child, which holds additional per-child properties. You
@@ -14126,25 +14171,23 @@ StyleContext :: struct {
 //
 // ## The supported subset of SVG
 //
-// The paintable supports much of SVG 2, with some exceptions.
+// The paintable supports much of [SVG 2](https://svgwg.org/svg2-draft/),
+// including [animations](https://svgwg.org/specs/animations/), with some
+// exceptions.
 //
-// Among the graphical elements, `<textPath>` and `<foreignObject>`
-// are not supported.
+// Among the graphical elements, `<textPath>` and `<foreignObject>` are
+// not supported.
 //
-// Among the structural elements, `<a>` and `<view>` are not supported.
+// In the `<filter>` element, the following primitives are not supported:
+// feConvolveMatrix, feDiffuseLighting, feMorphology, feSpecularLighting.
 //
-// In the `<filter>` element, the following primitives are not
-// supported: feConvolveMatrix, feDiffuseLighting,
-// feMorphology, feSpecularLighting and feTurbulence.
+// Support for the `mask` attribute is limited to just a url referring to
+// the `<mask>` element by ID.
 //
-// Support for the `mask` attribute is limited to just a url
-// referring to the `<mask>` element by ID.
+// In animation elements, the parsing of `begin` and `end` attributes is
+// limited, and the `min` and `max` attributes are not supported.
 //
-// In animation elements, the parsing of `begin` and `end` attributes
-// is limited, and the `min` and `max` attributes are not supported.
-//
-// Lastly, there is only minimal CSS support (the style attribute,
-// but not `<style>`), and no interactivity.
+// The interactive aspects of SVG are supported by [class@Gtk.SvgWidget].
 //
 //
 // ## SVG Extensions
@@ -14162,6 +14205,7 @@ StyleContext :: struct {
 // defines the circle to be shown in states 0 and 1, and animates a segment
 // of the circle.
 //
+//
 // <image src="svg-renderer1.svg">
 //
 // Note that the generated animations are implemented using standard
@@ -14170,48 +14214,39 @@ StyleContext :: struct {
 // is therefore going to interfere with generated animations.
 //
 // To connect general SVG animations to the states of the paintable,
-// use the custom `gpa:states(...)` condition in the `begin` and `end`
+// use the custom `StateChange(...)` condition in the `begin` and `end`
 // attributes of SVG animation elements. For example,
 //
 //     <animate href='path1'
 //              attributeName='fill'
-//              begin='gpa:states(0).begin'
+//              begin='StateChange(1 2 3, 0)'
 //              dur='300ms'
 //              fill='freeze'
 //              from='black'
 //              to='magenta'/>
 //
 // will make the fill color of path1 transition from black to
-// magenta when the renderer enters state 0.
+// magenta when the renderer enters state 0 from states 1, 2, or 3.
 //
 // <image src="svg-renderer2.svg">
 //
-// The `gpa:states(...)` condition triggers for upcoming state changes
+// The `StateChange(...)` condition triggers for upcoming state changes
 // as well, to support fade-out transitions. For example,
 //
 //     <animate href='path1'
 //              attributeName='opacity'
-//              begin='gpa:states(0).end -300ms'
+//              begin='StateChange(0, 1 2 3) -300ms'
 //              dur='300ms'
 //              fill='freeze'
 //              from='1'
 //              to='0'/>
 //
-// will start a fade-out of path1 300ms before state 0 ends.
+// will start a fade-out of path1 300ms before a transition from state
+// 0 to 1, 2 or 3.
 //
-// A variant of the `gpa:states(...)` condition allows specifying
-// both before and after states:
-//
-//     <animate href='path1'
-//              attributeName='opacity'
-//              begin='gpa:states(0, 1 2)'
-//              dur='300ms'
-//              fill='freeze'
-//              from='1'
-//              to='0'/>
-//
-// will start the animation when the state changes from 0 to 1 or
-// from 0 to 2, but not when it changes from 0 to 3.
+// States can be specified numerically, or by name. It is also possible
+// to say `not STATE` instead of explictly listing all states that are
+// different from `STATE`.
 //
 // In addition to the `gpa:fill` and `gpa:stroke` attributes, symbolic
 // colors can also be specified as a custom paint server reference,
@@ -14224,10 +14259,42 @@ StyleContext :: struct {
 //
 //     fill='url(#gpa:warning) orange'
 //
+// GtkSvg also allows to refer to symbolic colors like system colors
+// in CSS, with names like SymbolicForeground, SymbolicSuccess, etc.
+// These can be used whenever a color is required.
+//
 // In contrast to SVG 1.1 and 2.0, we allow the `transform` attribute
 // to be animated with `<animate>`.
 // parent: GObject.Object
 Svg :: struct {}
+
+// A widget that renders SVG, with animations and event handling.
+//
+// `GtkSvgWidget` uses [class@Gtk.Svg] internally, and should read
+// its documentation to learn about the supported SVG features and
+// extensions.
+//
+// On top of the `GtkSvg` rendering, `GtkSvgWidget` adds event handling.
+// <kbd>Tab</kbd> and <kbd>Shift</kbd>+<kbd>Tab</kbd> keys can be used
+// to move the focus and <kbd>Enter</kbd> and clicks will activate links
+// by emitting the [signal@Gtk.SvgWidget::activate] signal.
+//
+// The `tabindex` and `autofocus` attributes can be used to influence
+// what elements act as focus locations, and where focus goes initially.
+//
+// The styling of the SVG content is following input-related pseudo
+// classes such as `:focus`, `:active`, `:hover` or `:visited`.
+//
+// If [property@Gtk.Widget:has-tooltip] is set, then the content
+// of `<title>` elements will be shown as tooltips.
+//
+// SVG animations and different `<view>`s can be triggered by input
+// events as well. The following events are supported: focus, blur,
+// mouseenter, mouseleave, click.
+// See the [SVG animation](https://svgwg.org/specs/animations/)
+// specification for details.
+// parent: Widget
+SvgWidget :: struct {}
 
 // Shows a "light switch" that has two states: on or off.
 //
@@ -14352,10 +14419,9 @@ Switch :: struct {}
 // ├── undershoot.left
 // ├── undershoot.right
 // ├── [selection]
-// ├── [cursor-handle[.top]
-// ├── [cursor-handle.bottom]
 // ├── [block-cursor]
 // ├── [cursor-handle[.top/.bottom][.insertion-cursor]]
+// ├── [preedit[.whole][.selection][.prediction][.prefix/.suffix][.spelling-error][.compose-error]]
 // ╰── [window.popup]
 // ```
 //
@@ -14378,6 +14444,19 @@ Switch :: struct {}
 // class depending on where they are shown in relation to the selection. If
 // there is just a single handle for the text cursor, it gets the style class
 // `.insertion-cursor`.
+//
+// If using an input method with a pre-edit buffer, this string will be styled
+// with the `preedit` CSS node, the different style classes express the possible
+// roles of a piece of text in the pre-edit buffer:
+//
+// - `.whole` denotes the parts of the pre-edit buffer without a special role
+// - `.selection`, `.prefix` and `.suffix` style classes will be used to
+//   highlight the specific portions of the pre-edit buffer being edited and its
+//   surroundings
+// - `.prediction` will be used for parts of the pre-edit buffer not typed by the
+//   user (e.g. autocompletion)
+// - `.spelling-error` and `.compose-error` will be respectively used to indicate
+//   errors in spelling or character composition (e.g. non-existent transliterations).
 //
 // # Accessibility
 //
@@ -14558,6 +14637,7 @@ TextTagTable :: struct {}
 // ├── border.top
 // ├── border.left
 // ├── text
+// │   ├── [preedit[.whole][.selection][.prediction][.prefix/.suffix][.spelling-error][.compose-error]]
 // │   ╰── [selection]
 // ├── border.right
 // ├── border.bottom
@@ -14573,6 +14653,19 @@ TextTagTable :: struct {}
 //
 // If a context menu is opened, the window node will appear as a subnode
 // of the main node.
+//
+// If using an input method with a pre-edit buffer, this string will be styled
+// with a `preedit` subnode of the `text` node. the different style classes
+// express the possible roles of a piece of text in the pre-edit buffer:
+//
+// - `.whole` denotes the parts of the pre-edit buffer without a special role
+// - `.selection`, `.prefix` and `.suffix` style classes will be used to
+//   highlight the specific portions of the pre-edit buffer being edited and its
+//   surroundings
+// - `.prediction` will be used for parts of the pre-edit buffer not typed by the
+//   user (e.g. autocompletion)
+// - `.spelling-error` and `.compose-error` will be respectively used to indicate
+//   errors in spelling or character composition (e.g. non-existent transliterations).
 //
 // ## Accessibility
 //
@@ -15231,6 +15324,29 @@ VolumeButton :: struct {
 // The base class for all widgets.
 //
 // It manages the widget lifecycle, layout, states and style.
+//
+// ### Minimum and natural size
+//
+// In order to understand geometry management of widgets in GTK, it is
+// helpful to understand the different terminology surrounding sizing of
+// widgets.
+//
+// The two primary terms are: *minimum size* and *natural size*.
+//
+// As a general rule: the *minimum size* is the size required to display
+// the minimum amount of content in a widget. A widget cannot be
+// allocated less than the minimum size it requires.
+//
+// The *natural size* is the amount of content that a widget prefers to
+// display in normal conditions.
+//
+// A widget may be allocated more than the natural size it prefers, or
+// less, depending on the layout management of its parent container.
+// What to do when the widget is allocated a different size than
+// the one it prefers is entirely left to the widget implementation:
+// some widgets decide to add extra room, other widgets may disclose
+// additional content, other widgets may decide to hide content, or show
+// a different layout entirely.
 //
 // ### Height-for-width Geometry Management
 //
@@ -16155,7 +16271,7 @@ ConstraintTarget :: struct {}
 // {
 //   ...
 //   g_object_class_install_properties (object_class, NUM_PROPERTIES, props);
-//   gtk_editable_install_properties (object_clas, NUM_PROPERTIES);
+//   gtk_editable_install_properties (object_class, NUM_PROPERTIES);
 //   ...
 // }
 // ```
@@ -16779,7 +16895,7 @@ ACCESSIBLE_VALUE_UNDEFINED :: -1
 // Like [func@get_binary_age], but from the headers used at
 // application compile time, rather than from the library linked
 // against at application run time.
-BINARY_AGE :: 2204
+BINARY_AGE :: 2402
 // The default name of the extension point.
 IM_MODULE_EXTENSION_POINT_NAME :: "gtk-im-module"
 // Constant to return from a signal handler for the ::input
@@ -16790,7 +16906,7 @@ INPUT_ERROR :: -1
 // Like [func@get_interface_age], but from the headers used at
 // application compile time, rather than from the library linked
 // against at application run time.
-INTERFACE_AGE :: 4
+INTERFACE_AGE :: 2
 // The value used to refer to a guaranteed invalid position
 // in a `GListModel`.
 //
@@ -16820,11 +16936,11 @@ MEDIA_FILE_EXTENSION_POINT_NAME :: "gtk-media-file"
 // Like [func@get_micro_version], but from the headers used at
 // application compile time, rather than from the library linked
 // against at application run time.
-MICRO_VERSION :: 4
+MICRO_VERSION :: 2
 // Like [func@get_minor_version], but from the headers used at
 // application compile time, rather than from the library linked
 // against at application run time.
-MINOR_VERSION :: 22
+MINOR_VERSION :: 24
 // Name for the A3 paper size.
 PAPER_NAME_A3 :: "iso_a3"
 // Name for the A4 paper size.
@@ -17528,6 +17644,11 @@ foreign lib {
 	// return transfer: none, nullable: true
 	@(link_name = "gtk_svg_error_get_end")
 	svg_error_get_end :: proc(error_: ^glib.Error) -> ^SvgLocation ---
+	// Returns a string describing the input source that
+	// the parsing error occurred in.
+	// return transfer: none, nullable: true
+	@(link_name = "gtk_svg_error_get_input")
+	svg_error_get_input :: proc(error_: ^glib.Error) -> cstring ---
 	// Returns context information about the start position
 	// in the document where the parsing error occurred.
 	// return transfer: none, nullable: true
@@ -17861,6 +17982,11 @@ foreign lib {
 	// return transfer: none, nullable: true
 	@(link_name = "gtk_svg_error_get_end")
 	gtk_svg_error_get_end :: proc(error_: ^glib.Error) -> ^SvgLocation ---
+	// Returns a string describing the input source that
+	// the parsing error occurred in.
+	// return transfer: none, nullable: true
+	@(link_name = "gtk_svg_error_get_input")
+	gtk_svg_error_get_input :: proc(error_: ^glib.Error) -> cstring ---
 	// Returns context information about the start position
 	// in the document where the parsing error occurred.
 	// return transfer: none, nullable: true
@@ -20098,6 +20224,11 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name = "gtk_alternative_trigger_new")
 	alternative_trigger_new :: proc(first: ^ShortcutTrigger, second: ^ShortcutTrigger) -> ^ShortcutTrigger ---
+	// Creates a `GtkShortcutTrigger` that will trigger whenever
+	// any of the given triggers gets triggered.
+	// return transfer: full, nullable: false
+	@(link_name = "gtk_alternative_trigger_newv")
+	alternative_trigger_newv :: proc(triggers: [^]^ShortcutTrigger, n_triggers: c.size_t) -> ^ShortcutTrigger ---
 	// Gets the first of the two alternative triggers that may
 	// trigger @self.
 	//
@@ -24349,6 +24480,31 @@ foreign lib {
 	// [property@Gtk.EntryCompletion:text-column] property directly.
 	@(link_name = "gtk_entry_completion_set_text_column")
 	entry_completion_set_text_column :: proc(completion: ^EntryCompletion, column: c.int) ---
+	@(link_name = "gtk_enum_list_get_type")
+	enum_list_get_type :: proc() -> c.size_t ---
+	// Creates a new `GtkEnumList` for @enum_type.
+	// return transfer: full, nullable: false
+	@(link_name = "gtk_enum_list_new")
+	enum_list_new :: proc(enum_type: c.size_t) -> ^EnumList ---
+	// Finds the position of a given enum value in @self.
+	//
+	// If the value is not found, [const@Gtk.INVALID_LIST_POSITION] is returned.
+	@(link_name = "gtk_enum_list_find")
+	enum_list_find :: proc(self: ^EnumList, value: c.int) -> c.uint ---
+	// Gets the type of the enum represented by @self.
+	@(link_name = "gtk_enum_list_get_enum_type")
+	enum_list_get_enum_type :: proc(self: ^EnumList) -> c.size_t ---
+	@(link_name = "gtk_enum_list_item_get_type")
+	enum_list_item_get_type :: proc() -> c.size_t ---
+	// Gets the enum value name.
+	@(link_name = "gtk_enum_list_item_get_name")
+	enum_list_item_get_name :: proc(self: ^EnumListItem) -> cstring ---
+	// Gets the enum value nick.
+	@(link_name = "gtk_enum_list_item_get_nick")
+	enum_list_item_get_nick :: proc(self: ^EnumListItem) -> cstring ---
+	// Gets the enum value.
+	@(link_name = "gtk_enum_list_item_get_value")
+	enum_list_item_get_value :: proc(self: ^EnumListItem) -> c.int ---
 	@(link_name = "gtk_event_controller_get_type")
 	event_controller_get_type :: proc() -> c.size_t ---
 	// Returns the event that is currently being handled by the controller.
@@ -26721,6 +26877,10 @@ foreign lib {
 	// feedback or reset the contexts state to reflect this change.
 	@(link_name = "gtk_im_context_focus_out")
 	im_context_focus_out :: proc(context_: ^IMContext) ---
+	// Retrieves the client widget for the input context.
+	// return transfer: none, nullable: true
+	@(link_name = "gtk_im_context_get_client_widget")
+	im_context_get_client_widget :: proc(context_: ^IMContext) -> ^Widget ---
 	// Retrieve the current preedit string for the input context,
 	// and a list of attributes to apply to the string.
 	//
@@ -32661,7 +32821,7 @@ foreign lib {
 	//   - `never`, for `GtkNeverTrigger`
 	//   - a string parsed by gtk_accelerator_parse(), for a `GtkKeyvalTrigger`, e.g. `<Control>C`
 	//   - underscore, followed by a single character, for `GtkMnemonicTrigger`, e.g. `_l`
-	//   - two valid trigger strings, separated by a `|` character, for a
+	//   - two or more valid trigger strings, separated by a `|` character, for a
 	//     `GtkAlternativeTrigger`: `<Control>q|<Control>w`
 	//
 	// Note that you will have to escape the `<` and `>` characters when specifying
@@ -32738,6 +32898,21 @@ foreign lib {
 	// Checks if the given @event triggers @self.
 	@(link_name = "gtk_shortcut_trigger_trigger")
 	shortcut_trigger_trigger :: proc(self: ^ShortcutTrigger, event: ^gdk.Event, enable_mnemonics: b32) -> gdk.KeyMatch ---
+	// Creates a shortcut trigger that will trigger for
+	// the usual key combinations that trigger a context
+	// menu, such as <kbd>Menu</kbd> or
+	// <kbd>Shift</kbd>+<kbd>F10</kbd>.
+	// return transfer: full, nullable: false
+	@(link_name = "gtk_shortcut_trigger_create_for_menu")
+	shortcut_trigger_create_for_menu :: proc() -> ^ShortcutTrigger ---
+	// Creates a shortcut trigger that will trigger for
+	// any alias of the given key.
+	//
+	// See [func@Gdk.keyval_get_aliases] for more information
+	// on aliases.
+	// return transfer: full, nullable: false
+	@(link_name = "gtk_shortcut_trigger_create_with_aliases")
+	shortcut_trigger_create_with_aliases :: proc(keyval: c.uint, modifiers: gdk.ModifierType) -> ^ShortcutTrigger ---
 	@(link_name = "gtk_shortcuts_group_get_type")
 	shortcuts_group_get_type :: proc() -> c.size_t ---
 	// Adds a shortcut to the shortcuts group.
@@ -33270,6 +33445,13 @@ foreign lib {
 	// Scales @snapshot's coordinate system by the given factors.
 	@(link_name = "gtk_snapshot_scale_3d")
 	snapshot_scale_3d :: proc(snapshot: ^Snapshot, factor_x: c.float, factor_y: c.float, factor_z: c.float) ---
+	// Sets the snapping mode to use when appending snappable content
+	// to the snapshot.
+	//
+	// The snap mode is part of the current state, so [method@Snapshot.save]
+	// and [method@Snapshot.restore] can be used to remember a snap mode.
+	@(link_name = "gtk_snapshot_set_snap")
+	snapshot_set_snap :: proc(self: ^Snapshot, snap: gsk.RectSnap) ---
 	// Returns the render node that was constructed
 	// by @snapshot.
 	//
@@ -34090,6 +34272,9 @@ foreign lib {
 	// Returns the currently enabled features.
 	@(link_name = "gtk_svg_get_features")
 	svg_get_features :: proc(self: ^Svg) -> SvgFeatures ---
+	// Gets the current overflow value.
+	@(link_name = "gtk_svg_get_overflow")
+	svg_get_overflow :: proc(self: ^Svg) -> Overflow ---
 	// Gets the current state of the paintable.
 	@(link_name = "gtk_svg_get_state")
 	svg_get_state :: proc(self: ^Svg) -> c.uint ---
@@ -34103,6 +34288,10 @@ foreign lib {
 	// return transfer: none, nullable: true
 	@(link_name = "gtk_svg_get_state_names")
 	svg_get_state_names :: proc(self: ^Svg, length: ^c.uint) -> [^]cstring ---
+	// Gets the CSS user stylesheet.
+	// return transfer: full, nullable: true
+	@(link_name = "gtk_svg_get_stylesheet")
+	svg_get_stylesheet :: proc(self: ^Svg) -> ^glib.Bytes ---
 	// Gets the value of the weight property.
 	@(link_name = "gtk_svg_get_weight")
 	svg_get_weight :: proc(self: ^Svg) -> c.double ---
@@ -34124,12 +34313,12 @@ foreign lib {
 	svg_load_from_resource :: proc(self: ^Svg, path: cstring) ---
 	// Stop any playing animations and state transitions.
 	//
-	// Animations can be paused and started repeatedly.
+	// SvgAnimations can be paused and started repeatedly.
 	@(link_name = "gtk_svg_pause")
 	svg_pause :: proc(self: ^Svg) ---
 	// Start playing animations and state transitions.
 	//
-	// Animations can be paused and started repeatedly.
+	// SvgAnimations can be paused and started repeatedly.
 	@(link_name = "gtk_svg_play")
 	svg_play :: proc(self: ^Svg) ---
 	// Serializes the content of the renderer as SVG.
@@ -34156,6 +34345,18 @@ foreign lib {
 	// Without a frame clock, GtkSvg will not advance animations.
 	@(link_name = "gtk_svg_set_frame_clock")
 	svg_set_frame_clock :: proc(self: ^Svg, clock: ^gdk.FrameClock) ---
+	// Sets whether the rendering will be clipped
+	// to the bounds.
+	//
+	// Clipping is expected for [iface@Gdk.Paintable]
+	// semantics, so this property should not be
+	// changed when using a `GtkSvg` as a paintable.
+	@(link_name = "gtk_svg_set_overflow")
+	svg_set_overflow :: proc(self: ^Svg, overflow: Overflow) ---
+	// Sets a settings object holding settinsg used when
+	// rendering the SVG.
+	@(link_name = "gtk_svg_set_settings")
+	svg_set_settings :: proc(self: ^Svg, settings: ^Settings) ---
 	// Sets the state of the paintable.
 	//
 	// If the paintable is currently playing, the state change
@@ -34164,6 +34365,13 @@ foreign lib {
 	// effect instantaneously.
 	@(link_name = "gtk_svg_set_state")
 	svg_set_state :: proc(self: ^Svg, state: c.uint) ---
+	// Sets a CSS user stylesheet to use.
+	//
+	// Note that styles are applied at load time,
+	// so this function must be called before
+	// loading SVG.
+	@(link_name = "gtk_svg_set_stylesheet")
+	svg_set_stylesheet :: proc(self: ^Svg, bytes: ^glib.Bytes) ---
 	// Sets the weight that is used when rendering.
 	//
 	// The weight affects the effective linewidth when stroking
@@ -34176,6 +34384,39 @@ foreign lib {
 	// Serializes the paintable, and saves the result to a file.
 	@(link_name = "gtk_svg_write_to_file")
 	svg_write_to_file :: proc(self: ^Svg, filename: cstring, error_: ^^glib.Error) -> b32 ---
+	@(link_name = "gtk_svg_widget_get_type")
+	svg_widget_get_type :: proc() -> c.size_t ---
+	// Creates a new, empty `GtkSvgWidget`.
+	@(link_name = "gtk_svg_widget_new")
+	svg_widget_new :: proc() -> ^SvgWidget ---
+	// Gets the current state of the widget.
+	@(link_name = "gtk_svg_widget_get_state")
+	svg_widget_get_state :: proc(self: ^SvgWidget) -> c.uint ---
+	// Gets the CSS user stylesheet.
+	// return transfer: full, nullable: true
+	@(link_name = "gtk_svg_widget_get_stylesheet")
+	svg_widget_get_stylesheet :: proc(self: ^SvgWidget) -> ^glib.Bytes ---
+	// Loads SVG content into an existing SVG widget.
+	//
+	// To track errors while loading SVG content, connect
+	// to the [signal@Gtk.SvgWidget::error] signal.
+	//
+	// This clears any previously loaded content.
+	@(link_name = "gtk_svg_widget_load_from_bytes")
+	svg_widget_load_from_bytes :: proc(self: ^SvgWidget, bytes: ^glib.Bytes) ---
+	// Sets the state of the widget.
+	//
+	// The state change will apply transitions that are defined
+	// in the SVG. See [class@Gtk.Svg] for details about states
+	// and transitions.
+	@(link_name = "gtk_svg_widget_set_state")
+	svg_widget_set_state :: proc(self: ^SvgWidget, state: c.uint) ---
+	// Sets a CSS user stylesheet to use.
+	//
+	// Note that styles are applied at load time, so this
+	// function must be called before loading SVG.
+	@(link_name = "gtk_svg_widget_set_stylesheet")
+	svg_widget_set_stylesheet :: proc(self: ^SvgWidget, bytes: ^glib.Bytes) ---
 	@(link_name = "gtk_switch_get_type")
 	switch_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkSwitch` widget.
@@ -37357,17 +37598,20 @@ foreign lib {
 	// don't have to worry about when a frame clock is assigned to a widget.
 	//
 	// To remove a tick callback, pass the ID that is returned by this function
-	// to [method@Gtk.Widget.remove_tick_callback].
+	// to [method@Gtk.Widget.remove_tick_callback]. Tick callbacks will be
+	// removed automatically when the widget is destroyed, so you do not have
+	// to remove it yourself.
 	@(link_name = "gtk_widget_add_tick_callback")
 	widget_add_tick_callback :: proc(widget: ^Widget, callback: TickCallback, user_data: rawptr, notify: glib.DestroyNotify) -> c.uint ---
 	// Assigns size, position, (optionally) a baseline and transform
 	// to a child widget.
 	//
-	// In this function, the allocation and baseline may be adjusted.
-	// The given allocation will be forced to be bigger than the
-	// widget's minimum size, as well as at least 0×0 in size.
+	// The given allocation must be large enough for the widget's minimum
+	// size, as well as at least 0×0 in size. See [method@Gtk.Widget.measure]
+	// for querying a minimum size.
 	//
-	// This function is only used by widget implementations.
+	// This function is only used by widget implementations to allocate a size
+	// for their direct children.
 	//
 	// For a version that does not take a transform, see
 	// [method@Gtk.Widget.size_allocate].
@@ -38726,8 +38970,15 @@ foreign lib {
 	// toplevel widget is realized and mapped.
 	@(link_name = "gtk_widget_show")
 	widget_show :: proc(widget: ^Widget) ---
-	// Allocates widget with a transformation that translates
-	// the origin to the position in @allocation.
+	// Allocates widget with a transformation that translates the origin to
+	// the position in @allocation.
+	//
+	// The given allocation must be large enough for the widget's minimum
+	// size, as well as at least 0×0 in size. See [method@Gtk.Widget.measure]
+	// for querying a minimum size.
+	//
+	// This function is only used by widget implementations to allocate a size
+	// for their direct children.
 	//
 	// This is a simple form of [method@Gtk.Widget.allocate].
 	@(link_name = "gtk_widget_size_allocate")
@@ -39850,6 +40101,11 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name = "gtk_editable_get_chars")
 	editable_get_chars :: proc(editable: ^Editable, start_pos: c.int, end_pos: c.int) -> cstring ---
+	// Retrieves the contents of @editable, including *pseudo-content*
+	// such as the preedit buffer.
+	// return transfer: full, nullable: false
+	@(link_name = "gtk_editable_get_complete_text")
+	editable_get_complete_text :: proc(editable: ^Editable) -> cstring ---
 	// Gets the `GtkEditable` that @editable is delegating its
 	// implementation to.
 	//
@@ -39863,6 +40119,11 @@ foreign lib {
 	// Gets if undo/redo actions are enabled for @editable
 	@(link_name = "gtk_editable_get_enable_undo")
 	editable_get_enable_undo :: proc(editable: ^Editable) -> b32 ---
+	// Retrieves the widget that was previously set up as input interceptor
+	// for @editable. See [method@Gtk.Editable.set_input_interceptor].
+	// return transfer: full, nullable: true
+	@(link_name = "gtk_editable_get_input_interceptor")
+	editable_get_input_interceptor :: proc(editable: ^Editable) -> ^Widget ---
 	// Retrieves the desired maximum width of @editable, in characters.
 	@(link_name = "gtk_editable_get_max_width_chars")
 	editable_get_max_width_chars :: proc(editable: ^Editable) -> c.int ---
@@ -39934,6 +40195,18 @@ foreign lib {
 	// when [property@Gtk.Text:visibility] is set to %FALSE.
 	@(link_name = "gtk_editable_set_enable_undo")
 	editable_set_enable_undo :: proc(editable: ^Editable, enable_undo: b32) ---
+	// Sets @interceptor as the widget that @editable will intercept key events from.
+	//
+	// A typical usecase for this is implementing auto-showing search entries, so
+	// that textual input may be intercepted from another widget and handled first
+	// hand by the given editable. The events will be handled in the bubble phase
+	// of @interceptor, which means that editable child widgets of @interceptor will
+	// receive the text input before it can be captured.
+	//
+	// Only those events that would be handled by an input method will be handled,
+	// this excludes combinations of Ctrl/Alt/Mod, and other shortcuts.
+	@(link_name = "gtk_editable_set_input_interceptor")
+	editable_set_input_interceptor :: proc(editable: ^Editable, interceptor: ^Widget) ---
 	// Sets the desired maximum width in characters of @editable.
 	@(link_name = "gtk_editable_set_max_width_chars")
 	editable_set_max_width_chars :: proc(editable: ^Editable, n_chars: c.int) ---
@@ -41077,6 +41350,8 @@ SIGNAL_SPINBUTTON_WRAPPED :: "wrapped"
 SIGNAL_STATUSBAR_TEXT_POPPED :: "text-popped"
 SIGNAL_STATUSBAR_TEXT_PUSHED :: "text-pushed"
 SIGNAL_SVG_ERROR :: "error"
+SIGNAL_SVGWIDGET_ACTIVATE :: "activate"
+SIGNAL_SVGWIDGET_ERROR :: "error"
 SIGNAL_SWITCH_ACTIVATE :: "activate"
 SIGNAL_SWITCH_STATE_SET :: "state-set"
 SIGNAL_TEXT_ACTIVATE :: "activate"
@@ -41158,12 +41433,14 @@ SIGNAL_WINDOW_ACTIVATE_DEFAULT :: "activate-default"
 SIGNAL_WINDOW_ACTIVATE_FOCUS :: "activate-focus"
 SIGNAL_WINDOW_CLOSE_REQUEST :: "close-request"
 SIGNAL_WINDOW_ENABLE_DEBUGGING :: "enable-debugging"
+SIGNAL_WINDOW_FORCE_CLOSE :: "force-close"
 SIGNAL_WINDOW_KEYS_CHANGED :: "keys-changed"
 SIGNAL_CELLEDITABLE_EDITING_DONE :: "editing-done"
 SIGNAL_CELLEDITABLE_REMOVE_WIDGET :: "remove-widget"
 SIGNAL_COLORCHOOSER_COLOR_ACTIVATED :: "color-activated"
 SIGNAL_EDITABLE_CHANGED :: "changed"
 SIGNAL_EDITABLE_DELETE_TEXT :: "delete-text"
+SIGNAL_EDITABLE_INPUT_INTERCEPTED :: "input-intercepted"
 SIGNAL_EDITABLE_INSERT_TEXT :: "insert-text"
 SIGNAL_FONTCHOOSER_FONT_ACTIVATED :: "font-activated"
 SIGNAL_PRINTOPERATIONPREVIEW_GOT_PAGE_SIZE :: "got-page-size"

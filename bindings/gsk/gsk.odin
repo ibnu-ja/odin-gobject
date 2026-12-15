@@ -8,6 +8,9 @@ import graphene "../graphene"
 import pango "../pango"
 import cairo "../cairo"
 
+// The ways a rectangle can be snapped to a grid.
+RectSnap :: c.uint
+
 // The blend modes available for render nodes.
 //
 // The implementation of each blend mode is deferred to the
@@ -353,6 +356,8 @@ RenderNodeType :: enum c.int {
 	DISPLACEMENT_NODE              = 36,
 	// A node that combines two child nodes in an arithmetic way.
 	ARITHMETIC_NODE                = 37,
+	// A node that generates a Perlin noise or fractal Brownian motion pattern.
+	TURBULENCE_NODE                = 38,
 }
 
 // The filters used when scaling texture data.
@@ -380,6 +385,36 @@ SerializationError :: enum c.int {
 	// The given data may not exist in
 	//   a proper serialization
 	INVALID_DATA        = 2,
+}
+
+// The sides of a rectangle as used by `GskRectSnap` or `GskBorderNode`.
+//
+// This is the order used by CSS shorthand arguments.
+Side :: enum c.int {
+	// The top side
+	TOP    = 0,
+	// The right side
+	RIGHT  = 1,
+	// The bottom side
+	BOTTOM = 2,
+	// The left side
+	LEFT   = 3,
+}
+
+// Specifies how a coordinate should be snapped to the pixel grid.
+//
+// Note that the top and left sides of rectangles need to be snapped
+// in the opposite direction from the bottom and right sides to make
+// the rectangle grow or shrink.
+SnapDirection :: enum c.int {
+	// Don't snap the value
+	NONE  = 0,
+	// Use floor() to snap
+	FLOOR = 1,
+	// Use ceil() to snap
+	CEIL  = 2,
+	// Use round() to snap
+	ROUND = 3,
 }
 
 // The categories of matrices relevant for GSK and GTK.
@@ -1096,6 +1131,31 @@ TransformNode :: struct {}
 // parent: Renderer
 VulkanRenderer :: struct {}
 
+// Makes the rectangle grow in every direction.
+//
+// This is useful to avoid seams but can lead to overlap with adjacent content.
+//
+// ![Snap by growing](snap-grow.svg)
+RECT_SNAP_GROW :: 16908801
+// Makes the rectangle not snap at all.
+//
+// This is the default value for snapping.
+RECT_SNAP_NONE :: 0
+// Makes the rectangle round to the closest pixel edge on all sides.
+//
+// This is useful when multiple rectangles are placed next to each other at the same coordinate, and they should
+// do so without any seams.
+//
+// ![Snap by rounding](snap-round.svg)
+RECT_SNAP_ROUND :: 50529027
+// Makes the rectangle shrink in every direction.
+//
+// This is useful to make sure the rectangle fits into the allocated area and does not overlap content
+// that is not snapped.
+//
+// ![Snap by shrinking](snap-shrink.svg)
+RECT_SNAP_SHRINK :: 33620226
+
 foreign import lib "system:gtk-4"
 
 foreign lib {
@@ -1129,6 +1189,12 @@ foreign lib {
 	// return transfer: full, nullable: true
 	@(link_name = "gsk_path_parse")
 	path_parse :: proc(string_: cstring) -> ^Path ---
+	// Queries the way a given border is snapped.
+	@(link_name = "gsk_rect_snap_get_direction")
+	rect_snap_get_direction :: proc(snap: RectSnap, side: Side) -> SnapDirection ---
+	// Creates a new way to snap rectangles for the 4 given sides.
+	@(link_name = "gsk_rect_snap_new")
+	rect_snap_new :: proc(top: SnapDirection, right: SnapDirection, bottom: SnapDirection, left: SnapDirection) -> RectSnap ---
 	// Registers an error quark for [class@Gsk.RenderNode] errors.
 	@(link_name = "gsk_serialization_error_quark")
 	serialization_error_quark :: proc() -> glib.Quark ---
@@ -1196,6 +1262,10 @@ foreign lib {
 	// Registers an error quark for [class@Gsk.RenderNode] errors.
 	@(link_name = "gsk_serialization_error_quark")
 	gsk_serialization_error_quark :: proc() -> glib.Quark ---
+	@(link_name = "gsk_side_get_type")
+	side_get_type :: proc() -> c.size_t ---
+	@(link_name = "gsk_snap_direction_get_type")
+	snap_direction_get_type :: proc() -> c.size_t ---
 	@(link_name = "gsk_transform_category_get_type")
 	transform_category_get_type :: proc() -> c.size_t ---
 	@(link_name = "gsk_isolation_get_type")
@@ -1575,7 +1645,9 @@ foreign lib {
 	// control point.
 	//
 	// The weight determines how strongly the curve is pulled towards the control point.
-	// A conic with weight 1 is identical to a quadratic Bézier curve with the same points.
+	// A conic with weight 1 is identical to a quadratic Bézier curve with the same points,
+	// a conic with weight 0 is identical to a straight line from the start point to
+	// the end point.
 	//
 	// Conic curves can be used to draw ellipses and circles. They are also known as
 	// rational quadratic Bézier curves.
@@ -2419,12 +2491,18 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name = "gsk_border_node_new")
 	border_node_new :: proc(outline: ^RoundedRect, border_width: ^[4]c.float, border_color: ^[4]gdk.RGBA) -> ^BorderNode ---
+	// Retrieves the snap value for the border
+	@(link_name = "gsk_border_node_get_border_snap")
+	border_node_get_border_snap :: proc(node: ^BorderNode) -> RectSnap ---
 	// Retrieves the colors of the border.
 	@(link_name = "gsk_border_node_get_colors")
 	border_node_get_colors :: proc(node: ^BorderNode) -> ^[4]gdk.RGBA ---
 	// Retrieves the outline of the border.
 	@(link_name = "gsk_border_node_get_outline")
 	border_node_get_outline :: proc(node: ^BorderNode) -> ^RoundedRect ---
+	// Retrieves the snap value for this node
+	@(link_name = "gsk_border_node_get_snap")
+	border_node_get_snap :: proc(node: ^BorderNode) -> RectSnap ---
 	// Retrieves the stroke widths of the border.
 	@(link_name = "gsk_border_node_get_widths")
 	border_node_get_widths :: proc(node: ^BorderNode) -> ^[4]c.float ---
@@ -2487,6 +2565,9 @@ foreign lib {
 	// Retrieves the clip rectangle for @node.
 	@(link_name = "gsk_clip_node_get_clip")
 	clip_node_get_clip :: proc(node: ^ClipNode) -> ^graphene.Rect ---
+	// Retrieves the snap value for this node
+	@(link_name = "gsk_clip_node_get_snap")
+	clip_node_get_snap :: proc(node: ^ClipNode) -> RectSnap ---
 	@(link_name = "gsk_color_matrix_node_get_type")
 	color_matrix_node_get_type :: proc() -> c.size_t ---
 	// Creates a `GskRenderNode` that will drawn the @child with
@@ -2510,6 +2591,9 @@ foreign lib {
 	// Retrieves the color offset used by the @node.
 	@(link_name = "gsk_color_matrix_node_get_color_offset")
 	color_matrix_node_get_color_offset :: proc(node: ^ColorMatrixNode) -> ^graphene.Vec4 ---
+	// Retrieves the snap value for this node
+	@(link_name = "gsk_color_matrix_node_get_snap")
+	color_matrix_node_get_snap :: proc(node: ^ColorMatrixNode) -> RectSnap ---
 	@(link_name = "gsk_color_node_get_type")
 	color_node_get_type :: proc() -> c.size_t ---
 	// Creates a `GskRenderNode` that will render the color specified by @rgba into
@@ -2523,6 +2607,9 @@ foreign lib {
 	// if the render node was created for a non-sRGB color.
 	@(link_name = "gsk_color_node_get_color")
 	color_node_get_color :: proc(node: ^ColorNode) -> ^gdk.RGBA ---
+	// Retrieves the snap value for this node
+	@(link_name = "gsk_color_node_get_snap")
+	color_node_get_snap :: proc(node: ^ColorNode) -> RectSnap ---
 	@(link_name = "gsk_component_transfer_node_get_type")
 	component_transfer_node_get_type :: proc() -> c.size_t ---
 	// Creates a render node that will apply component
@@ -2587,6 +2674,9 @@ foreign lib {
 	// Retrieves the rotation for the gradient in degrees.
 	@(link_name = "gsk_conic_gradient_node_get_rotation")
 	conic_gradient_node_get_rotation :: proc(node: ^ConicGradientNode) -> c.float ---
+	// Retrieves the snap value for this node
+	@(link_name = "gsk_conic_gradient_node_get_snap")
+	conic_gradient_node_get_snap :: proc(node: ^ConicGradientNode) -> RectSnap ---
 	@(link_name = "gsk_container_node_get_type")
 	container_node_get_type :: proc() -> c.size_t ---
 	// Creates a new `GskRenderNode` instance for holding the given @children.
@@ -2815,6 +2905,9 @@ foreign lib {
 	// Retrieves the outline rectangle of the inset shadow.
 	@(link_name = "gsk_inset_shadow_node_get_outline")
 	inset_shadow_node_get_outline :: proc(node: ^InsetShadowNode) -> ^RoundedRect ---
+	// Retrieves the snap value for this node
+	@(link_name = "gsk_inset_shadow_node_get_snap")
+	inset_shadow_node_get_snap :: proc(node: ^InsetShadowNode) -> RectSnap ---
 	// Retrieves how much the shadow spreads inwards.
 	@(link_name = "gsk_inset_shadow_node_get_spread")
 	inset_shadow_node_get_spread :: proc(node: ^InsetShadowNode) -> c.float ---
@@ -2854,6 +2947,9 @@ foreign lib {
 	// Retrieves the number of color stops in the gradient.
 	@(link_name = "gsk_linear_gradient_node_get_n_color_stops")
 	linear_gradient_node_get_n_color_stops :: proc(node: ^LinearGradientNode) -> c.size_t ---
+	// Retrieves the snap value for this node
+	@(link_name = "gsk_linear_gradient_node_get_snap")
+	linear_gradient_node_get_snap :: proc(node: ^LinearGradientNode) -> RectSnap ---
 	// Retrieves the initial point of the linear gradient.
 	@(link_name = "gsk_linear_gradient_node_get_start")
 	linear_gradient_node_get_start :: proc(node: ^LinearGradientNode) -> ^graphene.Point ---
@@ -2920,6 +3016,9 @@ foreign lib {
 	// Retrieves the outline rectangle of the outset shadow.
 	@(link_name = "gsk_outset_shadow_node_get_outline")
 	outset_shadow_node_get_outline :: proc(node: ^OutsetShadowNode) -> ^RoundedRect ---
+	// Retrieves the snap value for this node
+	@(link_name = "gsk_outset_shadow_node_get_snap")
+	outset_shadow_node_get_snap :: proc(node: ^OutsetShadowNode) -> RectSnap ---
 	// Retrieves how much the shadow spreads outwards.
 	@(link_name = "gsk_outset_shadow_node_get_spread")
 	outset_shadow_node_get_spread :: proc(node: ^OutsetShadowNode) -> c.float ---
@@ -2932,6 +3031,9 @@ foreign lib {
 	// Retrieves the index of the copy that should be pasted.
 	@(link_name = "gsk_paste_node_get_depth")
 	paste_node_get_depth :: proc(node: ^PasteNode) -> c.size_t ---
+	// Retrieves the snap value for this node
+	@(link_name = "gsk_paste_node_get_snap")
+	paste_node_get_snap :: proc(node: ^PasteNode) -> RectSnap ---
 	@(link_name = "gsk_radial_gradient_node_get_type")
 	radial_gradient_node_get_type :: proc() -> c.size_t ---
 	// Creates a `GskRenderNode` that draws a radial gradient.
@@ -2957,6 +3059,9 @@ foreign lib {
 	// Retrieves the number of color stops in the gradient.
 	@(link_name = "gsk_radial_gradient_node_get_n_color_stops")
 	radial_gradient_node_get_n_color_stops :: proc(node: ^RadialGradientNode) -> c.size_t ---
+	// Retrieves the snap value for this node
+	@(link_name = "gsk_radial_gradient_node_get_snap")
+	radial_gradient_node_get_snap :: proc(node: ^RadialGradientNode) -> RectSnap ---
 	// Retrieves the start value for the gradient.
 	@(link_name = "gsk_radial_gradient_node_get_start")
 	radial_gradient_node_get_start :: proc(node: ^RadialGradientNode) -> c.float ---
@@ -3117,6 +3222,13 @@ foreign lib {
 	// Retrieves the bounding rectangle of the child of @node.
 	@(link_name = "gsk_repeat_node_get_child_bounds")
 	repeat_node_get_child_bounds :: proc(node: ^RepeatNode) -> ^graphene.Rect ---
+	// Retrieves the snap value for the child's bounding
+	// rectangle.
+	@(link_name = "gsk_repeat_node_get_child_snap")
+	repeat_node_get_child_snap :: proc(node: ^RepeatNode) -> RectSnap ---
+	// Retrieves the snap value for this node
+	@(link_name = "gsk_repeat_node_get_snap")
+	repeat_node_get_snap :: proc(node: ^RepeatNode) -> RectSnap ---
 	@(link_name = "gsk_repeating_linear_gradient_node_get_type")
 	repeating_linear_gradient_node_get_type :: proc() -> c.size_t ---
 	// Creates a `GskRenderNode` that will create a repeating linear gradient
@@ -3148,6 +3260,9 @@ foreign lib {
 	// Retrieves the rounded rectangle used to clip the contents of the @node.
 	@(link_name = "gsk_rounded_clip_node_get_clip")
 	rounded_clip_node_get_clip :: proc(node: ^RoundedClipNode) -> ^RoundedRect ---
+	// Retrieves the snap value for this node
+	@(link_name = "gsk_rounded_clip_node_get_snap")
+	rounded_clip_node_get_snap :: proc(node: ^RoundedClipNode) -> RectSnap ---
 	@(link_name = "gsk_shadow_node_get_type")
 	shadow_node_get_type :: proc() -> c.size_t ---
 	// Creates a `GskRenderNode` that will draw a @child with the given
@@ -3232,6 +3347,9 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name = "gsk_texture_node_new")
 	texture_node_new :: proc(texture: ^gdk.Texture, bounds: ^graphene.Rect) -> ^TextureNode ---
+	// Retrieves the snap value for this node
+	@(link_name = "gsk_texture_node_get_snap")
+	texture_node_get_snap :: proc(node: ^TextureNode) -> RectSnap ---
 	// Retrieves the `GdkTexture` used when creating this `GskRenderNode`.
 	@(link_name = "gsk_texture_node_get_texture")
 	texture_node_get_texture :: proc(node: ^TextureNode) -> ^gdk.Texture ---
@@ -3255,6 +3373,9 @@ foreign lib {
 	// Retrieves the `GskScalingFilter` used when creating this `GskRenderNode`.
 	@(link_name = "gsk_texture_scale_node_get_filter")
 	texture_scale_node_get_filter :: proc(node: ^TextureScaleNode) -> ScalingFilter ---
+	// Retrieves the snap value for this node
+	@(link_name = "gsk_texture_scale_node_get_snap")
+	texture_scale_node_get_snap :: proc(node: ^TextureScaleNode) -> RectSnap ---
 	// Retrieves the `GdkTexture` used when creating this `GskRenderNode`.
 	@(link_name = "gsk_texture_scale_node_get_texture")
 	texture_scale_node_get_texture :: proc(node: ^TextureScaleNode) -> ^gdk.Texture ---

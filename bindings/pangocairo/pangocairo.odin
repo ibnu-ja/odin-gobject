@@ -161,6 +161,13 @@ foreign lib {
 	// current point of the cairo context.
 	@(link_name = "pango_cairo_layout_path")
 	layout_path :: proc(cr: ^cairo.Context, layout: ^pango.Layout) ---
+	// Adds components of a `PangoLayout` to the current path
+	// in the specified cairo context.
+	//
+	// The top-left corner of the `PangoLayout` will be at the
+	// current point of the cairo context.
+	@(link_name = "pango_cairo_layout_path_for_components")
+	layout_path_for_components :: proc(cr: ^cairo.Context, layout: ^pango.Layout, components: pango.RenderComponent) ---
 	// Draw a squiggly line in the specified cairo context that approximately
 	// covers the given rectangle in the style of an underline used to indicate a
 	// spelling error.

@@ -225,6 +225,54 @@ EventType :: enum c.int {
 	EVENT_LAST         = 30,
 }
 
+// An enumeration describing the process of rendering a frame.
+// Rendering a frame starts with the frame clock cycle and then follows
+// the rendered frame (if there was one) through the display server
+// until it appears on screen.
+//
+// It is relevant in particular for [struct@Gdk.FrameTimings] which
+// may still be waiting for values to be filled in.
+FrameResult :: enum c.int {
+	// The frame is currently being prepared and rendered by GTK.
+	// This is the initial state.
+	PREPARING   = 0,
+	// GTK has determined that nothing needs to be rendered because
+	// there are no visual changes. No rendering will be submitted to
+	// the display server and because of that no information will
+	// be forthcoming from the display server.
+	//
+	// The frame is complete.
+	SKIPPED     = 1,
+	// GTK has determined that nothing needs to be rendered because
+	// there are no visual changes. This information has been submitted
+	// to the display server. The presentation time has been updated to
+	// reflect when this frame would have been displayed.
+	//
+	// The frame is complete.
+	EMPTY       = 2,
+	// A frame has been drawn and submitted to the display server, but
+	// the display server will not provide any further feedback about when
+	// or how the frame is going to be displayed.
+	//
+	// The frame is complete.
+	SUBMITTED   = 3,
+	// The frame has been drawn and submitted to the display server, but the
+	// display server has not yet replied what is going to happen with the
+	// rendered image.
+	OUTSTANDING = 4,
+	// The frame has been drawn and submitted to the display server, but the
+	// display server has not displayed it. No presentation time will be available.
+	//
+	// The frame is complete.
+	DISCARDED   = 5,
+	// The frame has been drawn and submitted to the display server, and the
+	// display server has rendered it and displayed the result. The presentation
+	// time is accurately reflecting when that happened.
+	//
+	// The frame is complete.
+	PRESENTED   = 6,
+}
+
 // Indicates which monitor a surface should span over when in fullscreen mode.
 FullscreenMode :: enum c.int {
 	// Fullscreen on current monitor only.
@@ -315,9 +363,28 @@ KeyMatch :: enum c.int {
 // `CAIRO_FORMAT_ARGB32` is represented by different `GdkMemoryFormats`
 // on architectures with different endiannesses.
 //
-// Its naming is modelled after
-// [VkFormat](https://www.khronos.org/registry/vulkan/specs/1.0/html/vkspec.html#VkFormat)
-// for details).
+// # A note on naming
+//
+// The format names are roughly modelled after
+// [VkFormat](https://www.khronos.org/registry/vulkan/specs/1.0/html/vkspec.html#VkFormat).
+// A name follows `GDK_MEMORY_<CHANNELS>_<DATA_TYPE>_<SUBSAMPLING> <PREMULTIPLIED>`
+// where CHANNELS describe how the RGBA channels are layed out in memory, with an
+// X denoting padding. DATA_TYPE is unsigned normalized integer if not present, or
+// otherwise FLOAT. The optional SUBSAMPLING defines the subsampling method used.
+// The optional ENDIAN term describes the endianness if it is not
+// host-endian. Finally, an optional PREMULTIPLIED term indicates that the color
+// channels are premultiplied with the alpha value, if it is omitted, the data is
+// not premultiplied or there is no alpha channel.
+//
+// The CHANNELS are given as a list of planes seperated by underscores where
+// each plane is split into multiple elements describing one or more bytes of memory.
+// Each element is given as the list of channels folowed by the amount of bits taken
+// up.
+//
+// So the fictional format `RGB565_A8_PREMULTIPLIED` would describe a format with 2
+// planes where the first plane is an unsigned 16 bit integer containing the RGB
+// channels with 5, 6, and 5 bits respectively while the 2nd plane contains the
+// alpha channel as an unisnged 8bit integer.
 MemoryFormat :: enum c.int {
 	// 4 bytes; for blue, green, red, alpha.
 	//   The color values are premultiplied with the alpha value.
@@ -842,9 +909,47 @@ MemoryFormat :: enum c.int {
 	//
 	// Commonly known by the fourcc "S416".
 	G16_B16_R16_444                  = 64,
+	// 4 bytes per pixel
+	//
+	// Bits 31..30 contain the alpha channel, 29..20 red, 19..10 green
+	// and 9..0 blue.
+	//
+	// The color values are premultiplied with the alpha value.
+	ARGB2101010_PREMULTIPLIED        = 65,
+	// 4 bytes per pixel
+	//
+	// Bits 31..30 contain the alpha channel, 29..20 red, 19..10 green
+	// and 9..0 blue.
+	ARGB2101010                      = 66,
+	// 4 bytes per pixel
+	//
+	// Bits 31..30 are padding, bits 29..20 contain red, 19..10 green
+	// and 9..0 blue.
+	//
+	// The format is opaque.
+	XRGB2101010                      = 67,
+	// 4 bytes per pixel
+	//
+	// Bits 31..30 contain the alpha channel, 29..20 blue, 19..10 green
+	// and 9..0 red.
+	//
+	// The color values are premultiplied with the alpha value.
+	ABGR2101010_PREMULTIPLIED        = 68,
+	// 4 bytes per pixel
+	//
+	// Bits 31..30 contain the alpha channel, 29..20 blue, 19..10 green
+	// and 9..0 red.
+	ABGR2101010                      = 69,
+	// 4 bytes per pixel
+	//
+	// Bits 31..30 are padding, bits 29..20 contain blue, 19..10 green
+	// and 9..0 red.
+	//
+	// The format is opaque.
+	XBGR2101010                      = 70,
 	// The number of formats. This value will change as
 	//   more formats get added, so do not rely on its concrete integer.
-	N_FORMATS                        = 65,
+	N_FORMATS                        = 71,
 }
 
 // Specifies the kind of crossing for enter and leave events.
@@ -1307,7 +1412,13 @@ ContentSerializeFunc :: #type proc "c" (serializer: ^ContentSerializer)
 // the fallback cursor will be used.
 CursorGetTextureCallback :: #type proc "c" (cursor: ^Cursor, cursor_size: c.int, scale: c.double, width: ^c.int, height: ^c.int, hotspot_x: ^c.int, hotspot_y: ^c.int, data: rawptr) -> ^Texture
 
+AppLaunchContextClass :: struct {}
+
+CairoContextClass :: struct {}
+
 CicpParamsClass :: struct {}
+
+ClipboardClass :: struct {}
 
 // Provides information to interpret colors and pixels in a variety of ways.
 //
@@ -1319,6 +1430,10 @@ CicpParamsClass :: struct {}
 //
 // `GdkColorState` objects are immutable and therefore threadsafe.
 ColorState :: struct {}
+
+ContentDeserializerClass :: struct {
+	parent_class: gobject.ObjectClass,
+}
 
 // Used to advertise and negotiate the format of content.
 //
@@ -1371,7 +1486,25 @@ ContentProviderClass :: struct {
 	padding: [8]rawptr,
 }
 
+ContentSerializerClass :: struct {
+	parent_class: gobject.ObjectClass,
+}
+
+CursorClass :: struct {
+	parent_class: gobject.ObjectClass,
+}
+
+DeviceClass :: struct {}
+
+DevicePadClass :: struct {}
+
 DevicePadInterface :: struct {}
+
+DeviceToolClass :: struct {}
+
+DisplayClass :: struct {}
+
+DisplayManagerClass :: struct {}
 
 // Provides information about supported DMA buffer formats.
 //
@@ -1398,11 +1531,17 @@ DmabufTextureBuilderClass :: struct {}
 
 DmabufTextureClass :: struct {}
 
+DragClass :: struct {}
+
 // The `GdkDragSurfaceInterface` implementation is private to GDK.
 DragSurfaceInterface :: struct {}
 
 // Contains information that is useful to compute the size of a drag surface.
 DragSurfaceSize :: struct {}
+
+DrawContextClass :: struct {}
+
+DropClass :: struct {}
 
 // An opaque type representing a sequence of related events.
 EventSequence :: struct {}
@@ -1412,8 +1551,6 @@ FileList :: struct {}
 
 FrameClockClass :: struct {}
 
-FrameClockPrivate :: struct {}
-
 // Holds timing information for a single frame of the application’s displays.
 //
 // To retrieve `GdkFrameTimings` objects, use [method@Gdk.FrameClock.get_timings]
@@ -1422,6 +1559,8 @@ FrameClockPrivate :: struct {}
 // the event or audio streams, and for measuring quality metrics for the
 // application’s display, such as latency and jitter.
 FrameTimings :: struct {}
+
+GLContextClass :: struct {}
 
 GLTextureBuilderClass :: struct {}
 
@@ -1573,6 +1712,8 @@ Rectangle :: struct {
 	height: c.int,
 }
 
+SeatClass :: struct {}
+
 SnapshotClass :: struct {}
 
 SurfaceClass :: struct {}
@@ -1620,6 +1761,8 @@ ToplevelLayout :: struct {}
 
 // Contains information that is useful to compute the size of a toplevel.
 ToplevelSize :: struct {}
+
+VulkanContextClass :: struct {}
 
 // Handles launching an application in a graphical context.
 //
@@ -1720,7 +1863,7 @@ ContentDeserializer :: struct {}
 // to add support for application-specific data formats.
 // parent: GObject.Object
 ContentProvider :: struct {
-	parent: gobject.Object,
+	parent_instance: gobject.Object,
 }
 
 // Serializes content for inter-application data transfers.
@@ -4979,6 +5122,16 @@ foreign lib {
 	// but without the leading “GDK_KEY_”.
 	@(link_name = "gdk_keyval_from_name")
 	keyval_from_name :: proc(keyval_name: cstring) -> c.uint ---
+	// Gets keyvals that are 'aliases' for @keyval.
+	//
+	// Aliases are meant to be functionally equivalent and
+	// should be treated the same with respect to keyboard
+	// shortcuts, etc. An example are keypad keys that are
+	// aliases for their normal counterpart, such as
+	// `GDK_KEY_KP_Left` and `GDK_KEY_Left`.
+	// return transfer: none, nullable: true
+	@(link_name = "gdk_keyval_get_aliases")
+	keyval_get_aliases :: proc(keyval: c.uint, n_aliases: ^c.uint) -> [^]c.uint ---
 	// Returns true if the given key value is in lower case.
 	@(link_name = "gdk_keyval_is_lower")
 	keyval_is_lower :: proc(keyval: c.uint) -> b32 ---
@@ -5100,6 +5253,8 @@ foreign lib {
 	drag_cancel_reason_get_type :: proc() -> c.size_t ---
 	@(link_name = "gdk_event_type_get_type")
 	event_type_get_type :: proc() -> c.size_t ---
+	@(link_name = "gdk_frame_result_get_type")
+	frame_result_get_type :: proc() -> c.size_t ---
 	@(link_name = "gdk_fullscreen_mode_get_type")
 	fullscreen_mode_get_type :: proc() -> c.size_t ---
 	@(link_name = "gdk_gl_error_get_type")
@@ -5524,6 +5679,18 @@ foreign lib {
 	// blanking interval”.
 	@(link_name = "gdk_frame_timings_get_refresh_interval")
 	frame_timings_get_refresh_interval :: proc(timings: ^FrameTimings) -> i64 ---
+	// Gets the result of the frame cycle that recorded these timings.
+	//
+	// The timing information in a `GdkFrameTimings` is filled in
+	// incrementally as the frame as drawn and passed off to the
+	// window system for processing and display to the user. The
+	// accessor functions for `GdkFrameTimings` can return 0 to
+	// indicate an unavailable value for two reasons: either because
+	// the information is not yet available, or because it isn't
+	// available at all. Looking at the result of the timings gives
+	// an explanation for why a value is not available.
+	@(link_name = "gdk_frame_timings_get_result")
+	frame_timings_get_result :: proc(timings: ^FrameTimings) -> FrameResult ---
 	// Increases the reference count of @timings.
 	// return transfer: full, nullable: false
 	@(link_name = "gdk_frame_timings_ref")
@@ -5663,6 +5830,7 @@ foreign lib {
 	// percentages.
 	@(link_name = "gdk_rgba_parse")
 	rgba_parse :: proc(rgba: ^RGBA, spec: cstring) -> b32 ---
+	// Appends a representation of @rgba to @string.
 	// return transfer: full, nullable: false
 	@(link_name = "gdk_rgba_print")
 	rgba_print :: proc(rgba: ^RGBA, string_: ^glib.String) -> ^glib.String ---
@@ -5883,7 +6051,7 @@ foreign lib {
 	//
 	// This only works when running under a window manager that
 	// supports multiple workspaces, as described in the
-	// [Extended Window Manager Hints](http://www.freedesktop.org/Standards/wm-spec).
+	// [Extended Window Manager Hints](https://specifications.freedesktop.org/wm/latest/).
 	// Specifically this sets the `_NET_WM_DESKTOP` property described
 	// in that spec.
 	//
@@ -7323,12 +7491,12 @@ foreign lib {
 	// times and frames will be requested until gdk_frame_clock_end_updating()
 	// is called the same number of times.
 	@(link_name = "gdk_frame_clock_begin_updating")
-	frame_clock_begin_updating :: proc(frame_clock: ^FrameClock) ---
+	frame_clock_begin_updating :: proc(self: ^FrameClock) ---
 	// Stops updates for an animation.
 	//
 	// See the documentation for [method@Gdk.FrameClock.begin_updating].
 	@(link_name = "gdk_frame_clock_end_updating")
-	frame_clock_end_updating :: proc(frame_clock: ^FrameClock) ---
+	frame_clock_end_updating :: proc(self: ^FrameClock) ---
 	// Gets the frame timings for the current frame.
 	// return transfer: none, nullable: true
 	@(link_name = "gdk_frame_clock_get_current_timings")
@@ -7349,7 +7517,7 @@ foreign lib {
 	// the actual previous frame time, or if that’s too old, an updated
 	// time.
 	@(link_name = "gdk_frame_clock_get_frame_time")
-	frame_clock_get_frame_time :: proc(frame_clock: ^FrameClock) -> i64 ---
+	frame_clock_get_frame_time :: proc(self: ^FrameClock) -> i64 ---
 	// Returns the frame counter for the oldest frame available in history.
 	//
 	// `GdkFrameClock` internally keeps a history of `GdkFrameTimings`
@@ -7390,7 +7558,7 @@ foreign lib {
 	// since this allows GTK to adjust system parameters to get maximally
 	// smooth animations.
 	@(link_name = "gdk_frame_clock_request_phase")
-	frame_clock_request_phase :: proc(frame_clock: ^FrameClock, phase: FrameClockPhase) ---
+	frame_clock_request_phase :: proc(self: ^FrameClock, phase: FrameClockPhase) ---
 	@(link_name = "gdk_gl_context_get_type")
 	gl_context_get_type :: proc() -> c.size_t ---
 	// Gets the allowed APIs set via gdk_gl_context_set_allowed_apis().

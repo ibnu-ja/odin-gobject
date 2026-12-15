@@ -117,21 +117,21 @@ ParamFlags_READWRITE :: ParamFlags{.READABLE, .WRITABLE}
 
 // The signal flags are used to specify a signal's behaviour.
 SignalFlags_Flag :: enum c.int {
-	// Invoke the object method handler in the first emission stage.
+	// Invoke the default signal handler in the first emission stage
 	RUN_FIRST             = 0,
-	// Invoke the object method handler in the third emission stage.
+	// Invoke the default signal handler in the third emission stage
 	RUN_LAST              = 1,
-	// Invoke the object method handler in the last emission stage.
+	// Invoke the default signal handler in the last emission stage
 	RUN_CLEANUP           = 2,
 	// Signals being emitted for an object while currently being in
 	//  emission for this very object will not be emitted recursively,
 	//  but instead cause the first emission to be restarted.
 	NO_RECURSE            = 3,
-	// This signal supports "::detail" appendices to the signal name
+	// This signal supports `::detail` appendices to the signal name
 	//  upon handler connections and emissions.
 	DETAILED              = 4,
 	// Action signals are signals that may freely be emitted on alive
-	//  objects from user code via g_signal_emit() and friends, without
+	//  objects from user code via [func@GObject.signal_emit] and friends, without
 	//  the need of being embedded into extra code that performs pre or
 	//  post emission adjustments on the object. They can also be thought
 	//  of as object methods which can be called generically by
@@ -2770,15 +2770,18 @@ foreign lib {
 	// Ensures that the indicated @type has been registered with the
 	// type system, and its _class_init() method has been run.
 	//
-	// In theory, simply calling the type's _get_type() method (or using
-	// the corresponding macro) is supposed take care of this. However,
-	// _get_type() methods are often marked %G_GNUC_CONST for performance
-	// reasons, even though this is technically incorrect (since
-	// %G_GNUC_CONST requires that the function not have side effects,
-	// which _get_type() methods do on the first call). As a result, if
-	// you write a bare call to a _get_type() macro, it may get optimized
-	// out by the compiler. Using g_type_ensure() guarantees that the
-	// type's _get_type() method is called.
+	// Typically, calling the type’s `_get_type()` method (or using the
+	// corresponding macro) will take care of this. In situations where a
+	// type is looked up dynamically, however, you may need to explicitly call
+	// `g_type_ensure()` to ensure expected types are registered before the
+	// first lookup. This can happen when using custom widgets from a GTK
+	// `.ui` file, for example.
+	//
+	// Historically, `_get_type()` methods have sometimes been marked as
+	// [`G_GNUC_CONST`](macros.html#compiler). This is incorrect, as the
+	// first call to a `_get_type()` method has side-effects. These
+	// annotations should be removed, as they can cause code to be optimized
+	// out in unexpected ways by the compiler.
 	@(link_name = "g_type_ensure")
 	type_ensure :: proc(type_: c.size_t) ---
 	// Frees an instance of a type, returning it to the instance pool for
