@@ -1,9 +1,15 @@
 package main
 
+import "core:flags"
 import "core:fmt"
 import vmem "core:mem/virtual"
 import "core:os"
 import "core:strings"
+
+VERSION :: "0.1.0"
+
+DEFAULT_GIR_DIR :: "ext/gir-files/linux"
+DEFAULT_OUT_DIR :: "bindings"
 
 DEFAULT_TARGETS :: []Gir_Include {
 	{name = "GLib", version = "2.0"},
@@ -20,6 +26,14 @@ DEFAULT_TARGETS :: []Gir_Include {
 	{name = "Gst", version = "1.0"},
 }
 
+Options :: struct {
+	gir_dir:       [dynamic]string `args:"name=gir-dir" usage:"Directory to search for .gir files (repeatable; default: ext/gir-files/linux)."`,
+	out:           string `args:"name=out" usage:"Output directory for generated packages (default: bindings)."`,
+	list_defaults: bool `args:"name=list-defaults" usage:"Print the default target list and exit."`,
+	version:       bool `args:"name=version" usage:"Print version and exit."`,
+	overflow:      [dynamic]string `usage:"Target GIR namespaces in Name-Version format."`,
+}
+
 main :: proc() {
 	arena: vmem.Arena
 	if err := vmem.arena_init_growing(&arena); err != .None {
@@ -29,37 +43,40 @@ main :: proc() {
 	defer vmem.arena_destroy(&arena)
 	alloc := vmem.arena_allocator(&arena)
 
-	gir_dirs := make([dynamic]string, 0, 4, alloc)
-	targets := make([dynamic]Gir_Include, 0, 16, alloc)
-	out_dir := "bindings"
+	opt := Options {
+		out = DEFAULT_OUT_DIR,
+	}
+	flags.parse_or_exit(&opt, os.args, .Unix)
 
-	args := os.args[1:]
-	for i := 0; i < len(args); i += 1 {
-		a := args[i]
-		switch a {
-		case "--gir-dir":
-			if i + 1 < len(args) {
-				i += 1
-				append(&gir_dirs, args[i])
-			}
-		case "--out":
-			if i + 1 < len(args) {
-				i += 1
-				out_dir = args[i]
-			}
-		case:
-			if dash := strings.index_byte(a, '-'); dash > 0 {
-				append(&targets, Gir_Include{name = a[:dash], version = a[dash + 1:]})
-			} else {
-				fmt.eprintf("error: invalid target '%s' (expected Name-Version)\n", a)
-				os.exit(1)
-			}
+	if opt.version {
+		fmt.printf("odin-gir %s\n", VERSION)
+		return
+	}
+	if opt.list_defaults {
+		for t in DEFAULT_TARGETS {
+			fmt.printf("%s-%s\n", t.name, t.version)
+		}
+		return
+	}
+
+	gir_dirs := make([dynamic]string, 0, max(len(opt.gir_dir), 1), alloc)
+	for d in opt.gir_dir {
+		append(&gir_dirs, d)
+	}
+	if len(gir_dirs) == 0 {
+		append(&gir_dirs, DEFAULT_GIR_DIR)
+	}
+
+	targets := make([dynamic]Gir_Include, 0, max(len(opt.overflow), len(DEFAULT_TARGETS)), alloc)
+	for a in opt.overflow {
+		if dash := strings.index_byte(a, '-'); dash > 0 && dash + 1 < len(a) {
+			append(&targets, Gir_Include{name = a[:dash], version = a[dash + 1:]})
+		} else {
+			fmt.eprintf("error: invalid target '%s' (expected Name-Version)\n", a)
+			os.exit(1)
 		}
 	}
-
-	if len(gir_dirs) == 0 {
-		append(&gir_dirs, "ext/gir-files/linux")
-	}
+	out_dir := opt.out
 	if len(targets) == 0 {
 		for t in DEFAULT_TARGETS {
 			append(&targets, t)
