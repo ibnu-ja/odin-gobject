@@ -725,6 +725,18 @@ CClosure :: struct {
 // - [method@Closure.invalidate] and invalidation notifiers allow callbacks to be
 //   automatically removed when the objects they point to go away.
 Closure :: struct {
+	_bits_0: bit_field u32 {
+		ref_count: u32 | 15,
+		meta_marshal_nouse: u32 | 1,
+		n_guards: u32 | 1,
+		n_fnotifiers: u32 | 2,
+		n_inotifiers: u32 | 8,
+		in_inotify: u32 | 1,
+		floating: u32 | 1,
+		derivative_flag: u32 | 1,
+		in_marshal: u32 | 1,
+		is_invalid: u32 | 1,
+	},
 	marshal: #type proc "c" (closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr),
 	data: rawptr,
 	notifiers: ^ClosureNotifyData,
@@ -1652,6 +1664,10 @@ ParamSpecString :: struct {
 	cset_nth: cstring,
 	// the replacement byte for bytes which don't match @cset_first or @cset_nth.
 	substitutor: c.char,
+	_bits_0: bit_field u32 {
+		null_fold_if_empty: u32 | 1,
+		ensure_non_null: u32 | 1,
+	},
 }
 
 // A #GParamSpec derived structure that contains the meta data for unsigned character properties.
@@ -2939,6 +2955,10 @@ foreign lib {
 	value_type_transformable :: proc(src_type: c.size_t, dest_type: c.size_t) -> b32 ---
 	@(link_name="g_variant_get_gtype")
 	variant_get_gtype :: proc() -> c.size_t ---
+	@(link_name="g_binding_flags_get_type")
+	binding_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="g_io_condition_get_type")
+	io_condition_get_type :: proc() -> c.size_t ---
 	// A #GClosureMarshal function for use with signals with handlers that
 	// take two boxed pointers as arguments and return a boolean.  If you
 	// have such a signal, you will probably also need to use an
@@ -3042,6 +3062,8 @@ foreign lib {
 	// but used automatically by GLib when specifying a %NULL marshaller.
 	@(link_name="g_cclosure_marshal_generic")
 	g_cclosure_marshal_generic :: proc(closure: ^Closure, return_gvalue: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
+	@(link_name="g_closure_get_type")
+	closure_get_type :: proc() -> c.size_t ---
 	// A variant of g_closure_new_simple() which stores @object in the
 	// @data field of the closure and calls g_object_watch_closure() on
 	// @object and the created closure. This function is mainly useful
@@ -3452,6 +3474,8 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name="g_type_interface_prerequisites")
 	g_type_interface_prerequisites :: proc(interface_type: c.size_t, n_prerequisites: ^c.uint) -> [^]c.size_t ---
+	@(link_name="g_value_get_type")
+	value_get_type :: proc() -> c.size_t ---
 	// Copies the value of @src_value into @dest_value.
 	@(link_name="g_value_copy")
 	value_copy :: proc(src_value: ^Value, dest_value: ^Value) ---
@@ -3759,6 +3783,8 @@ foreign lib {
 	// [func@GObject.Value.register_transform_func].
 	@(link_name="g_value_type_transformable")
 	g_value_type_transformable :: proc(src_type: c.size_t, dest_type: c.size_t) -> b32 ---
+	@(link_name="g_value_array_get_type")
+	value_array_get_type :: proc() -> c.size_t ---
 	// Allocate and initialize a new #GValueArray, optionally preserve space
 	// for @n_prealloced elements. New arrays always contain 0 elements,
 	// regardless of the value of @n_prealloced.
@@ -3802,6 +3828,8 @@ foreign lib {
 	// C qsort() function.
 	@(link_name="g_value_array_sort_with_data")
 	value_array_sort_with_data :: proc(value_array: ^ValueArray, compare_func: glib.CompareDataFunc, user_data: rawptr) -> ^ValueArray ---
+	@(link_name="g_binding_get_type")
+	binding_get_type :: proc() -> c.size_t ---
 	// Retrieves the #GObject instance used as the source of the binding.
 	//
 	// A #GBinding can outlive the source #GObject as the binding does not hold a
@@ -3866,6 +3894,8 @@ foreign lib {
 	// g_object_bind_property() and is owned by the binding.
 	@(link_name="g_binding_unbind")
 	binding_unbind :: proc(binding: ^Binding) ---
+	@(link_name="g_binding_group_get_type")
+	binding_group_get_type :: proc() -> c.size_t ---
 	// Creates a new #GBindingGroup.
 	// return transfer: full, nullable: false
 	@(link_name="g_binding_group_new")
@@ -3909,6 +3939,10 @@ foreign lib {
 	// Note that all properties that have been bound must exist on @source.
 	@(link_name="g_binding_group_set_source")
 	binding_group_set_source :: proc(self: ^BindingGroup, source: ^Object) ---
+	@(link_name="g_initially_unowned_get_type")
+	initially_unowned_get_type :: proc() -> c.size_t ---
+	@(link_name="g_object_get_type")
+	object_get_type :: proc() -> c.size_t ---
 	// Creates a new instance of a #GObject subtype and sets its properties.
 	//
 	// Construction parameters (see %G_PARAM_CONSTRUCT, %G_PARAM_CONSTRUCT_ONLY)
@@ -4307,6 +4341,8 @@ foreign lib {
 	// for details of the rules for valid names.
 	@(link_name="g_param_spec_is_valid_name")
 	param_spec_is_valid_name :: proc(name: cstring) -> b32 ---
+	@(link_name="g_signal_group_get_type")
+	signal_group_get_type :: proc() -> c.size_t ---
 	// Creates a new #GSignalGroup for target instances of @target_type.
 	// return transfer: full, nullable: false
 	@(link_name="g_signal_group_new")
@@ -4356,6 +4392,8 @@ foreign lib {
 	// has been blocked to become active again.
 	@(link_name="g_signal_group_unblock")
 	signal_group_unblock :: proc(self: ^SignalGroup) ---
+	@(link_name="g_type_module_get_type")
+	type_module_get_type :: proc() -> c.size_t ---
 	// Registers an additional interface for a type, whose interface lives
 	// in the given type plugin. If the interface was already registered
 	// for the type in this plugin, nothing will be done.
@@ -4423,6 +4461,8 @@ foreign lib {
 	// its prior value.
 	@(link_name="g_type_module_use")
 	type_module_use :: proc(module: ^TypeModule) -> b32 ---
+	@(link_name="g_type_plugin_get_type")
+	type_plugin_get_type :: proc() -> c.size_t ---
 	// Calls the @complete_interface_info function from the
 	// #GTypePluginClass of @plugin. There should be no need to use this
 	// function outside of the GObject type system itself.

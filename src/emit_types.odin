@@ -204,13 +204,65 @@ emit_bitfield :: proc(w: ^Writer, r: ^Resolver, e: Gir_Enum, used: ^map[string]b
 	writer_blank(w)
 }
 
+@(private)
+bitfield_unit_bits :: proc(type_ref: ^Gir_Type_Ref) -> (bits: int, backing: string) {
+	if type_ref == nil {
+		return 32, "u32"
+	}
+	switch type_ref.name {
+	case "guint8", "gint8", "uint8", "int8", "guchar", "gchar", "char":
+		return 8, "u8"
+	case "guint16", "gint16", "uint16", "int16", "gshort", "gushort", "short", "ushort":
+		return 16, "u16"
+	case "guint64", "gint64", "uint64", "int64":
+		return 64, "u64"
+	case:
+		return 32, "u32"
+	}
+}
+
 emit_struct_fields :: proc(w: ^Writer, r: ^Resolver, ns_name: string, fields: []Gir_Field) {
 	seen := make(map[string]bool, len(fields), r.allocator)
-	for f, idx in fields {
+	bf_idx := 0
+	for i := 0; i < len(fields); {
+		f := fields[i]
 		if f.bits > 0 {
-			// Skip C bitfield members inside Odin struct body (ABI handled explicitly if needed)
+			// Pack consecutive C bitfield members sharing the same storage unit into Odin bit_field.
+			unit_bits, backing := bitfield_unit_bits(f.type_ref)
+			start := i
+			used_bits := 0
+			for i < len(fields) && fields[i].bits > 0 {
+				ub, _ := bitfield_unit_bits(fields[i].type_ref)
+				if ub != unit_bits || used_bits + fields[i].bits > unit_bits {
+					break
+				}
+				used_bits += fields[i].bits
+				i += 1
+			}
+			// Emit Odin bit_field backing unit
+			bf_name := fmt.aprintf("_bits_%d", bf_idx, allocator = r.allocator)
+			bf_idx += 1
+			writer_linef(w, "%s: bit_field %s {{", bf_name, backing)
+			writer_indent(w)
+			for j := start; j < i; j += 1 {
+				bf := fields[j]
+				mname := escape_ident(bf.name, r.allocator)
+				if len(bf.name) == 0 {
+					mname = fmt.aprintf("_b_%d", j, allocator = r.allocator)
+				}
+				if seen[mname] {
+					mname = fmt.aprintf("%s_%d", mname, j, allocator = r.allocator)
+				}
+				seen[mname] = true
+				writer_linef(w, "%s: %s | %d,", mname, backing, bf.bits)
+			}
+			writer_dedent(w)
+			writer_line(w, "},")
 			continue
 		}
+
+		idx := i
+		i += 1
 		fname := escape_ident(f.name, r.allocator)
 		if len(f.name) == 0 {
 			fname = fmt.aprintf("_field_%d", idx, allocator = r.allocator)

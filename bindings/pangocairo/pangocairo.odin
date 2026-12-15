@@ -214,12 +214,16 @@ foreign lib {
 	// surface of a Cairo context.
 	@(link_name="pango_cairo_update_layout")
 	update_layout :: proc(cr: ^cairo.Context, layout: ^pango.Layout) ---
+	@(link_name="pango_cairo_font_get_type")
+	font_get_type :: proc() -> c.size_t ---
 	// Gets the `cairo_scaled_font_t` used by @font.
 	// The scaled font can be referenced and kept using
 	// cairo_scaled_font_reference().
 	// return transfer: none, nullable: true
 	@(link_name="pango_cairo_font_get_scaled_font")
 	font_get_scaled_font :: proc(font: ^Font) -> ^cairo.ScaledFont ---
+	@(link_name="pango_cairo_font_map_get_type")
+	font_map_get_type :: proc() -> c.size_t ---
 	// Gets the type of Cairo font backend that @fontmap uses.
 	@(link_name="pango_cairo_font_map_get_font_type")
 	font_map_get_font_type :: proc(fontmap: ^FontMap) -> cairo.FontType ---

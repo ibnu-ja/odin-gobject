@@ -2976,6 +2976,16 @@ Data :: struct {}
 //
 // GLib also features `GDateTime` which represents a precise time.
 Date :: struct {
+	_bits_0: bit_field u32 {
+		julian_days: u32 | 32,
+	},
+	_bits_1: bit_field u32 {
+		julian: u32 | 1,
+		dmy: u32 | 1,
+		day: u32 | 6,
+		month: u32 | 4,
+		year: u32 | 16,
+	},
 }
 
 // `GDateTime` is a structure that combines a Gregorian date and time
@@ -3093,6 +3103,10 @@ Hook :: struct {
 HookList :: struct {
 	// the next free #GHook id
 	seq_id: c.ulong,
+	_bits_0: bit_field u32 {
+		hook_size: u32 | 16,
+		is_setup: u32 | 1,
+	},
 	// the first #GHook element in the list
 	hooks: ^Hook,
 	// unused
@@ -3157,6 +3171,14 @@ IOChannel :: struct {
 	encoded_read_buf: ^String,
 	write_buf: ^String,
 	partial_write_buf: [6]c.char,
+	_bits_0: bit_field u32 {
+		use_buffer: u32 | 1,
+		do_encode: u32 | 1,
+		close_on_unref: u32 | 1,
+		is_readable: u32 | 1,
+		is_writeable: u32 | 1,
+		is_seekable: u32 | 1,
+	},
 	reserved1: rawptr,
 	reserved2: rawptr,
 }
@@ -3994,6 +4016,30 @@ ScannerConfig :: struct {
 	//     that single-line comments start with a '#' and continue until
 	//     a '\n' (end of line).
 	cpair_comment_single: cstring,
+	_bits_0: bit_field u32 {
+		case_sensitive: u32 | 1,
+		skip_comment_multi: u32 | 1,
+		skip_comment_single: u32 | 1,
+		scan_comment_multi: u32 | 1,
+		scan_identifier: u32 | 1,
+		scan_identifier_1char: u32 | 1,
+		scan_identifier_NULL: u32 | 1,
+		scan_symbols: u32 | 1,
+		scan_binary: u32 | 1,
+		scan_octal: u32 | 1,
+		scan_float: u32 | 1,
+		scan_hex: u32 | 1,
+		scan_hex_dollar: u32 | 1,
+		scan_string_sq: u32 | 1,
+		scan_string_dq: u32 | 1,
+		numbers_2_int: u32 | 1,
+		int_2_float: u32 | 1,
+		identifier_2_string: u32 | 1,
+		char_2_token: u32 | 1,
+		symbol_2_token: u32 | 1,
+		scope_0_fallback: u32 | 1,
+		store_int64: u32 | 1,
+	},
 	padding_dummy: c.uint,
 }
 
@@ -12682,6 +12728,12 @@ foreign lib {
 	// see [func@GLib.VariantType.string_is_valid].
 	@(link_name="g_variant_type_string_scan")
 	variant_type_string_scan :: proc(string_: cstring, limit: cstring, endptr: ^cstring) -> b32 ---
+	@(link_name="g_normalize_mode_get_type")
+	normalize_mode_get_type :: proc() -> c.size_t ---
+	@(link_name="g_unicode_break_type_get_type")
+	unicode_break_type_get_type :: proc() -> c.size_t ---
+	@(link_name="g_unicode_script_get_type")
+	unicode_script_get_type :: proc() -> c.size_t ---
 	// Looks up the Unicode script for @iso15924.  ISO 15924 assigns four-letter
 	// codes to scripts.  For example, the code for Arabic is 'Arab'.
 	// This function accepts four letter codes encoded as a @guint32 in a
@@ -12704,8 +12756,14 @@ foreign lib {
 	// for details.
 	@(link_name="g_unicode_script_to_iso15924")
 	g_unicode_script_to_iso15924 :: proc(script: UnicodeScript) -> u32 ---
+	@(link_name="g_unicode_type_get_type")
+	unicode_type_get_type :: proc() -> c.size_t ---
+	@(link_name="g_io_condition_get_type")
+	io_condition_get_type :: proc() -> c.size_t ---
 	@(link_name="g_allocator_free")
 	allocator_free :: proc(allocator: ^Allocator) ---
+	@(link_name="g_array_get_type")
+	array_get_type :: proc() -> c.size_t ---
 	// Returns the length of the queue.
 	//
 	// Actually this function returns the number of data items in
@@ -12938,6 +12996,8 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name="g_async_queue_new_full")
 	g_async_queue_new_full :: proc(item_free_func: DestroyNotify) -> ^AsyncQueue ---
+	@(link_name="g_bookmark_file_get_type")
+	bookmark_file_get_type :: proc() -> c.size_t ---
 	// Creates a new empty #GBookmarkFile object.
 	//
 	// Use g_bookmark_file_load_from_file(), g_bookmark_file_load_from_data()
@@ -13338,6 +13398,8 @@ foreign lib {
 	bookmark_file_to_file :: proc(bookmark: ^BookmarkFile, filename: cstring, error_: ^^Error) -> b32 ---
 	@(link_name="g_bookmark_file_error_quark")
 	g_bookmark_file_error_quark :: proc() -> Quark ---
+	@(link_name="g_byte_array_get_type")
+	byte_array_get_type :: proc() -> c.size_t ---
 	// Adds the given bytes to the end of the `GByteArray`.
 	// The array will grow in size automatically if necessary.
 	@(link_name="g_byte_array_append")
@@ -13437,6 +13499,8 @@ foreign lib {
 	// thread.
 	@(link_name="g_byte_array_unref")
 	g_byte_array_unref :: proc(array: [^]u8) ---
+	@(link_name="g_bytes_get_type")
+	bytes_get_type :: proc() -> c.size_t ---
 	// Creates a new [struct@GLib.Bytes] from @data.
 	//
 	// @data is copied. If @size is 0, @data may be `NULL`.
@@ -13613,6 +13677,8 @@ foreign lib {
 	// Calls the given function for each of the values in the #GCache.
 	@(link_name="g_cache_value_foreach")
 	cache_value_foreach :: proc(cache: ^Cache, func: HFunc, user_data: rawptr) ---
+	@(link_name="g_checksum_get_type")
+	checksum_get_type :: proc() -> c.size_t ---
 	// Creates a new #GChecksum, using the checksum algorithm @checksum_type.
 	// If the @checksum_type is not known, %NULL is returned.
 	// A #GChecksum can be used to compute the checksum, or digest, of an
@@ -13776,6 +13842,8 @@ foreign lib {
 	// time of more than 5 seconds).
 	@(link_name="g_cond_wait_until")
 	cond_wait_until :: proc(cond: ^Cond, mutex: ^Mutex, end_time: i64) -> b32 ---
+	@(link_name="g_date_get_type")
+	date_get_type :: proc() -> c.size_t ---
 	// Allocates a #GDate and initializes
 	// it to a safe state. The new date will
 	// be cleared (as if you'd called g_date_clear()) but invalid (it won't
@@ -14072,6 +14140,8 @@ foreign lib {
 	// though there is a 16-bit limit to what #GDate will understand.
 	@(link_name="g_date_valid_year")
 	g_date_valid_year :: proc(year: DateYear) -> b32 ---
+	@(link_name="g_date_time_get_type")
+	date_time_get_type :: proc() -> c.size_t ---
 	// Creates a new #GDateTime corresponding to the given date and time in
 	// the time zone @tz.
 	//
@@ -14655,6 +14725,8 @@ foreign lib {
 	// @datetime are freed
 	@(link_name="g_date_time_unref")
 	date_time_unref :: proc(datetime: ^DateTime) ---
+	@(link_name="g_dir_get_type")
+	dir_get_type :: proc() -> c.size_t ---
 	// Opens a directory for reading. The names of the files in the
 	// directory can then be retrieved using g_dir_read_name().  Note
 	// that the ordering is not defined.
@@ -14721,6 +14793,8 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name="g_dir_make_tmp")
 	g_dir_make_tmp :: proc(tmpl: cstring, error_: ^^Error) -> cstring ---
+	@(link_name="g_error_get_type")
+	error_get_type :: proc() -> c.size_t ---
 	// Creates a new #GError; unlike g_error_new(), @message is
 	// not a printf()-style format string. Use this function if
 	// @message contains text you don't have control over,
@@ -14771,6 +14845,8 @@ foreign lib {
 	// already takes care of passing valid information to this function.
 	@(link_name="g_error_domain_register_static")
 	g_error_domain_register_static :: proc(error_type_name: cstring, error_type_private_size: c.size_t, error_type_init: ErrorInitFunc, error_type_copy: ErrorCopyFunc, error_type_clear: ErrorClearFunc) -> Quark ---
+	@(link_name="g_hash_table_get_type")
+	hash_table_get_type :: proc() -> c.size_t ---
 	// This is a convenience function for using a #GHashTable as a set.  It
 	// is equivalent to calling g_hash_table_replace() with @key as both the
 	// key and the value.
@@ -15022,6 +15098,8 @@ foreign lib {
 	// be called more than once for the same key/value pair.
 	@(link_name="g_hash_table_iter_steal")
 	hash_table_iter_steal :: proc(iter: ^HashTableIter) ---
+	@(link_name="g_hmac_get_type")
+	hmac_get_type :: proc() -> c.size_t ---
 	// Creates a new #GHmac, using the digest algorithm @digest_type.
 	// If the @digest_type is not known, %NULL is returned.
 	// A #GHmac can be used to compute the HMAC of a key and an
@@ -15132,6 +15210,8 @@ foreign lib {
 	// function returns %FALSE.
 	@(link_name="g_hook_list_marshal_check")
 	hook_list_marshal_check :: proc(hook_list: ^HookList, may_recurse: b32, marshaller: HookCheckMarshaller, marshal_data: rawptr) ---
+	@(link_name="g_io_channel_get_type")
+	io_channel_get_type :: proc() -> c.size_t ---
 	// Open a file @filename as a #GIOChannel using mode @mode. This
 	// channel will be closed when the last reference to it is dropped,
 	// so there is no need to call g_io_channel_close() (though doing
@@ -15361,6 +15441,8 @@ foreign lib {
 	g_io_channel_error_from_errno :: proc(en: c.int) -> IOChannelError ---
 	@(link_name="g_io_channel_error_quark")
 	g_io_channel_error_quark :: proc() -> Quark ---
+	@(link_name="g_key_file_get_type")
+	key_file_get_type :: proc() -> c.size_t ---
 	// Creates a new empty [struct@GLib.KeyFile] object.
 	//
 	// Use [method@GLib.KeyFile.load_from_file],
@@ -15742,6 +15824,8 @@ foreign lib {
 	g_list_pop_allocator :: proc() ---
 	@(link_name="g_list_push_allocator")
 	g_list_push_allocator :: proc(allocator: ^Allocator) ---
+	@(link_name="g_main_context_get_type")
+	main_context_get_type :: proc() -> c.size_t ---
 	// Creates a new [struct@GLib.MainContext] structure.
 	// return transfer: full, nullable: false
 	@(link_name="g_main_context_new")
@@ -15917,46 +16001,6 @@ foreign lib {
 	// see `g_file_supports_thread_contexts()`.
 	@(link_name="g_main_context_push_thread_default")
 	main_context_push_thread_default :: proc(context_: ^MainContext) ---
-	// Push @main_context as the new thread-default main context for the current
-	// thread, using [method@GLib.MainContext.push_thread_default], and return a
-	// new [alias@GLib.MainContextPusher]. Pop with g_main_context_pusher_free().
-	// Using [method@GLib.MainContext.pop_thread_default] on @main_context while a
-	// [alias@GLib.MainContextPusher] exists for it can lead to undefined behaviour.
-	//
-	// Using two [alias@GLib.MainContextPusher]s in the same scope is not allowed,
-	// as it leads to an undefined pop order.
-	//
-	// This is intended to be used with g_autoptr().  Note that g_autoptr()
-	// is only available when using GCC or clang, so the following example
-	// will only work with those compilers:
-	// |[
-	// typedef struct
-	// {
-	//   ...
-	//   GMainContext *context;
-	//   ...
-	// } MyObject;
-	//
-	// static void
-	// my_object_do_stuff (MyObject *self)
-	// {
-	//   g_autoptr(GMainContextPusher) pusher = g_main_context_pusher_new (self->context);
-	//
-	//   // Code with main context as the thread default here
-	//
-	//   if (cond)
-	//     // No need to pop
-	//     return;
-	//
-	//   // Optionally early pop
-	//   g_clear_pointer (&pusher, g_main_context_pusher_free);
-	//
-	//   // Code with main context no longer the thread default here
-	// }
-	// ]|
-	// return transfer: full, nullable: false
-	@(link_name="g_main_context_pusher_new")
-	main_context_pusher_new :: proc(main_context: ^MainContext) -> ^MainContextPusher ---
 	// Determines information necessary to poll this main loop.
 	//
 	// You should
@@ -16070,6 +16114,8 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name="g_main_context_ref_thread_default")
 	g_main_context_ref_thread_default :: proc() -> ^MainContext ---
+	@(link_name="g_main_loop_get_type")
+	main_loop_get_type :: proc() -> c.size_t ---
 	// Creates a new [struct@GLib.MainLoop] structure.
 	// return transfer: full, nullable: false
 	@(link_name="g_main_loop_new")
@@ -16104,6 +16150,8 @@ foreign lib {
 	// If the result is zero, the loop and all associated memory are freed.
 	@(link_name="g_main_loop_unref")
 	main_loop_unref :: proc(loop: ^MainLoop) ---
+	@(link_name="g_mapped_file_get_type")
+	mapped_file_get_type :: proc() -> c.size_t ---
 	// Maps a file into memory. On UNIX, this is using the mmap() function.
 	//
 	// If @writable is %TRUE, the mapped buffer may be modified, otherwise
@@ -16172,6 +16220,8 @@ foreign lib {
 	// Since 2.22
 	@(link_name="g_mapped_file_unref")
 	mapped_file_unref :: proc(file: ^MappedFile) ---
+	@(link_name="g_markup_parse_context_get_type")
+	markup_parse_context_get_type :: proc() -> c.size_t ---
 	// Creates a new parse context. A parse context is used to parse
 	// marked-up documents. You can feed any number of documents into
 	// a context, as long as no errors occur; once an error occurs,
@@ -16402,6 +16452,8 @@ foreign lib {
 	// drops to 0, it is freed.
 	@(link_name="g_markup_parse_context_unref")
 	markup_parse_context_unref :: proc(context_: ^MarkupParseContext) ---
+	@(link_name="g_match_info_get_type")
+	match_info_get_type :: proc() -> c.size_t ---
 	// Returns a new string containing the text in @string_to_expand with
 	// references and escape sequences expanded. References refer to the last
 	// match done with @string against @regex and have the same syntax used by
@@ -17075,6 +17127,8 @@ foreign lib {
 	// user-visible strings.
 	@(link_name="g_option_context_set_translation_domain")
 	option_context_set_translation_domain :: proc(context_: ^OptionContext, domain: cstring) ---
+	@(link_name="g_option_group_get_type")
+	option_group_get_type :: proc() -> c.size_t ---
 	// Creates a new #GOptionGroup.
 	//
 	// @description is typically used to provide a title for the group. If so, it
@@ -17259,6 +17313,8 @@ foreign lib {
 	// `key_equal_func` parameter.
 	@(link_name="g_path_buf_equal")
 	g_path_buf_equal :: proc(v1: rawptr, v2: rawptr) -> b32 ---
+	@(link_name="g_pattern_spec_get_type")
+	pattern_spec_get_type :: proc() -> c.size_t ---
 	// Compiles a pattern to a [type@GLib.PatternSpec].
 	// return transfer: full, nullable: false
 	@(link_name="g_pattern_spec_new")
@@ -17302,6 +17358,8 @@ foreign lib {
 	// [method@GLib.PatternSpec.match] instead while supplying the reversed string.
 	@(link_name="g_pattern_spec_match_string")
 	pattern_spec_match_string :: proc(pspec: ^PatternSpec, string_: cstring) -> b32 ---
+	@(link_name="g_pollfd_get_type")
+	pollfd_get_type :: proc() -> c.size_t ---
 	// Returns the current value of the thread local variable @key.
 	//
 	// If the value has not yet been set in this thread, %NULL is returned.
@@ -17325,6 +17383,8 @@ foreign lib {
 	// the #GDestroyNotify for @key is not called on the old value.
 	@(link_name="g_private_set")
 	private_set :: proc(key: ^Private, value: rawptr) ---
+	@(link_name="g_ptr_array_get_type")
+	ptr_array_get_type :: proc() -> c.size_t ---
 	// Removes all the elements in @queue. If queue elements contain
 	// dynamically-allocated memory, they should be freed first.
 	@(link_name="g_queue_clear")
@@ -17501,6 +17561,8 @@ foreign lib {
 	// by the current thread leads to undefined behaviour.
 	@(link_name="g_rw_lock_writer_unlock")
 	rw_lock_writer_unlock :: proc(rw_lock: ^RWLock) ---
+	@(link_name="g_rand_get_type")
+	rand_get_type :: proc() -> c.size_t ---
 	// Creates a new random number generator initialized with a seed taken
 	// either from `/dev/urandom` (if existing) or from the current time
 	// (as a fallback).
@@ -17611,6 +17673,8 @@ foreign lib {
 	// locked by the current thread leads to undefined behaviour.
 	@(link_name="g_rec_mutex_unlock")
 	rec_mutex_unlock :: proc(rec_mutex: ^RecMutex) ---
+	@(link_name="g_regex_get_type")
+	regex_get_type :: proc() -> c.size_t ---
 	// Compiles the regular expression to an internal form, and does
 	// the initial setup of the #GRegex structure.
 	// return transfer: full, nullable: true
@@ -18375,6 +18439,8 @@ foreign lib {
 	// If @iter is the begin iterator, the begin iterator is returned.
 	@(link_name="g_sequence_iter_prev")
 	sequence_iter_prev :: proc(iter: ^SequenceIter) -> ^SequenceIter ---
+	@(link_name="g_source_get_type")
+	source_get_type :: proc() -> c.size_t ---
 	// Creates a new [struct@GLib.Source] structure.
 	//
 	// The size is specified to
@@ -18855,6 +18921,8 @@ foreign lib {
 	g_source_set_name_by_id :: proc(tag: c.uint, name: cstring) ---
 	@(link_name="g_static_mutex_get_mutex_impl")
 	static_mutex_get_mutex_impl :: proc(mutex: ^StaticMutex) -> ^Mutex ---
+	@(link_name="g_gstring_get_type")
+	gstring_get_type :: proc() -> c.size_t ---
 	// Creates a new #GString, initialized with the given string.
 	// return transfer: full, nullable: false
 	@(link_name="g_string_new")
@@ -19105,6 +19173,8 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name="g_string_chunk_insert_len")
 	string_chunk_insert_len :: proc(chunk: ^StringChunk, string_: cstring, len_: c.ssize_t) -> cstring ---
+	@(link_name="g_strv_builder_get_type")
+	strv_builder_get_type :: proc() -> c.size_t ---
 	// Creates a new #GStrvBuilder with a reference count of 1.
 	// Use g_strv_builder_unref() on the returned value when no longer needed.
 	// return transfer: full, nullable: false
@@ -19184,6 +19254,8 @@ foreign lib {
 	// Frees the @suite and all nested suites.
 	@(link_name="g_test_suite_free")
 	test_suite_free :: proc(suite: ^TestSuite) ---
+	@(link_name="g_thread_get_type")
+	thread_get_type :: proc() -> c.size_t ---
 	// This function creates a new thread. The new thread starts by invoking
 	// @func with the argument data. The thread will run until @func returns
 	// or until g_thread_exit() is called from the new thread. The return value
@@ -19456,6 +19528,8 @@ foreign lib {
 	// ]|
 	@(link_name="g_time_val_from_iso8601")
 	g_time_val_from_iso8601 :: proc(iso_date: cstring, time_: ^TimeVal) -> b32 ---
+	@(link_name="g_time_zone_get_type")
+	time_zone_get_type :: proc() -> c.size_t ---
 	// A version of g_time_zone_new_identifier() which returns the UTC time zone
 	// if @identifier could not be parsed or loaded.
 	//
@@ -19694,6 +19768,8 @@ foreign lib {
 	// Pushes a piece of memory onto a #GTrashStack.
 	@(link_name="g_trash_stack_push")
 	g_trash_stack_push :: proc(stack_p: ^^TrashStack, data_p: rawptr) ---
+	@(link_name="g_tree_get_type")
+	tree_get_type :: proc() -> c.size_t ---
 	// Creates a new #GTree like g_tree_new() and allows to specify functions
 	// to free the memory allocated for the key and value that get called when
 	// removing the entry from the #GTree.
@@ -19915,6 +19991,8 @@ foreign lib {
 	// return transfer: none, nullable: true
 	@(link_name="g_tuples_index")
 	tuples_index :: proc(tuples: ^Tuples, index_: c.int, field: c.int) -> rawptr ---
+	@(link_name="g_uri_get_type")
+	uri_get_type :: proc() -> c.size_t ---
 	// Gets @uri's authentication parameters, which may contain
 	// `%`-encoding, depending on the flags with which @uri was created.
 	// (If @uri was not created with %G_URI_FLAGS_HAS_AUTH_PARAMS then this will
@@ -21128,6 +21206,8 @@ foreign lib {
 	// Same as g_variant_error_quark().
 	@(link_name="g_variant_parser_get_error_quark")
 	g_variant_parser_get_error_quark :: proc() -> Quark ---
+	@(link_name="g_variant_builder_get_type")
+	variant_builder_get_type :: proc() -> c.size_t ---
 	// Allocates and initialises a new #GVariantBuilder.
 	//
 	// You should call g_variant_builder_unref() on the return value when it
@@ -21233,6 +21313,8 @@ foreign lib {
 	// things will happen.
 	@(link_name="g_variant_builder_unref")
 	variant_builder_unref :: proc(builder: ^VariantBuilder) ---
+	@(link_name="g_variant_dict_get_type")
+	variant_dict_get_type :: proc() -> c.size_t ---
 	// Allocates and initialises a new #GVariantDict.
 	//
 	// You should call g_variant_dict_unref() on the return value when it
@@ -21354,6 +21436,8 @@ foreign lib {
 	// return transfer: full, nullable: true
 	@(link_name="g_variant_iter_next_value")
 	variant_iter_next_value :: proc(iter: ^VariantIter) -> ^Variant ---
+	@(link_name="g_variant_type_get_gtype")
+	variant_type_get_gtype :: proc() -> c.size_t ---
 	// Creates a new [type@GLib.VariantType] corresponding to the type string given
 	// by @type_string.
 	//

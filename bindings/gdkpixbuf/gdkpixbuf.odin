@@ -664,8 +664,20 @@ foreign import lib "system:gdk_pixbuf-2.0"
 foreign lib {
 	@(link_name="gdk_pixbuf_error_quark")
 	pixbuf_error_quark :: proc() -> glib.Quark ---
+	@(link_name="gdk_colorspace_get_type")
+	colorspace_get_type :: proc() -> c.size_t ---
+	@(link_name="gdk_interp_type_get_type")
+	interp_type_get_type :: proc() -> c.size_t ---
+	@(link_name="gdk_pixbuf_alpha_mode_get_type")
+	pixbuf_alpha_mode_get_type :: proc() -> c.size_t ---
+	@(link_name="gdk_pixbuf_error_get_type")
+	pixbuf_error_get_type :: proc() -> c.size_t ---
 	@(link_name="gdk_pixbuf_error_quark")
 	gdk_pixbuf_error_quark :: proc() -> glib.Quark ---
+	@(link_name="gdk_pixbuf_rotation_get_type")
+	pixbuf_rotation_get_type :: proc() -> c.size_t ---
+	@(link_name="gdk_pixbuf_format_get_type")
+	pixbuf_format_get_type :: proc() -> c.size_t ---
 	// Creates a copy of `format`.
 	// return transfer: full, nullable: true
 	@(link_name="gdk_pixbuf_format_copy")
@@ -728,6 +740,8 @@ foreign lib {
 	// inappropriate license, see gdk_pixbuf_format_get_license().
 	@(link_name="gdk_pixbuf_format_set_disabled")
 	pixbuf_format_set_disabled :: proc(format: ^PixbufFormat, disabled: b32) ---
+	@(link_name="gdk_pixbuf_get_type")
+	pixbuf_get_type :: proc() -> c.size_t ---
 	// Creates a new `GdkPixbuf` structure and allocates a buffer for it.
 	//
 	// If the allocation of the buffer failed, this function will return `NULL`.
@@ -1309,6 +1323,8 @@ foreign lib {
 	// gdk_pixbuf_save_to_stream_async().
 	@(link_name="gdk_pixbuf_save_to_stream_finish")
 	pixbuf_save_to_stream_finish :: proc(async_result: ^gio.AsyncResult, error_: ^^glib.Error) -> b32 ---
+	@(link_name="gdk_pixbuf_animation_get_type")
+	pixbuf_animation_get_type :: proc() -> c.size_t ---
 	// Creates a new animation by loading it from a file.
 	//
 	// The file format is detected automatically.
@@ -1421,6 +1437,8 @@ foreign lib {
 	// result of the operation.
 	@(link_name="gdk_pixbuf_animation_new_from_stream_async")
 	pixbuf_animation_new_from_stream_async :: proc(stream: ^gio.InputStream, cancellable: ^gio.Cancellable, callback: gio.AsyncReadyCallback, user_data: rawptr) ---
+	@(link_name="gdk_pixbuf_animation_iter_get_type")
+	pixbuf_animation_iter_get_type :: proc() -> c.size_t ---
 	// Possibly advances an animation to a new frame.
 	//
 	// Chooses the frame based on the start time passed to
@@ -1480,6 +1498,8 @@ foreign lib {
 	// you will need to redraw the screen for the updated area.
 	@(link_name="gdk_pixbuf_animation_iter_on_currently_loading_frame")
 	pixbuf_animation_iter_on_currently_loading_frame :: proc(iter: ^PixbufAnimationIter) -> b32 ---
+	@(link_name="gdk_pixbuf_loader_get_type")
+	pixbuf_loader_get_type :: proc() -> c.size_t ---
 	// Creates a new pixbuf loader object.
 	// return transfer: full, nullable: false
 	@(link_name="gdk_pixbuf_loader_new")
@@ -1586,9 +1606,13 @@ foreign lib {
 	// Parses the next contents of the given image buffer.
 	@(link_name="gdk_pixbuf_loader_write_bytes")
 	pixbuf_loader_write_bytes :: proc(loader: ^PixbufLoader, buffer: ^glib.Bytes, error_: ^^glib.Error) -> b32 ---
+	@(link_name="gdk_pixbuf_non_anim_get_type")
+	pixbuf_non_anim_get_type :: proc() -> c.size_t ---
 	// return transfer: full, nullable: false
 	@(link_name="gdk_pixbuf_non_anim_new")
 	pixbuf_non_anim_new :: proc(pixbuf: ^Pixbuf) -> ^PixbufAnimation ---
+	@(link_name="gdk_pixbuf_simple_anim_get_type")
+	pixbuf_simple_anim_get_type :: proc() -> c.size_t ---
 	// Creates a new, empty animation.
 	// return transfer: full, nullable: false
 	@(link_name="gdk_pixbuf_simple_anim_new")
@@ -1604,6 +1628,8 @@ foreign lib {
 	// Sets whether @animation should loop indefinitely when it reaches the end.
 	@(link_name="gdk_pixbuf_simple_anim_set_loop")
 	pixbuf_simple_anim_set_loop :: proc(animation: ^PixbufSimpleAnim, loop: b32) ---
+	@(link_name="gdk_pixbuf_simple_anim_iter_get_type")
+	pixbuf_simple_anim_iter_get_type :: proc() -> c.size_t ---
 }
 
 SIGNAL_PIXBUFLOADER_AREA_PREPARED :: "area-prepared"

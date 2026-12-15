@@ -17600,46 +17600,242 @@ foreign lib {
 	// This function transfers the ownership of the `expression` to the `GValue`.
 	@(link_name="gtk_value_take_expression")
 	value_take_expression :: proc(value: ^gobject.Value, expression: ^Expression) ---
+	@(link_name="gtk_accessible_announcement_priority_get_type")
+	accessible_announcement_priority_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_accessible_autocomplete_get_type")
+	accessible_autocomplete_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_accessible_invalid_state_get_type")
+	accessible_invalid_state_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_accessible_platform_state_get_type")
+	accessible_platform_state_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_accessible_property_get_type")
+	accessible_property_get_type :: proc() -> c.size_t ---
 	// Initializes @value with the appropriate type for the @property.
 	//
 	// This function is mostly meant for language bindings, in conjunction
 	// with gtk_accessible_update_property_value().
 	@(link_name="gtk_accessible_property_init_value")
 	gtk_accessible_property_init_value :: proc(property: AccessibleProperty, value: ^gobject.Value) ---
+	@(link_name="gtk_accessible_relation_get_type")
+	accessible_relation_get_type :: proc() -> c.size_t ---
 	// Initializes @value with the appropriate type for the @relation.
 	//
 	// This function is mostly meant for language bindings, in conjunction
 	// with gtk_accessible_update_relation_value().
 	@(link_name="gtk_accessible_relation_init_value")
 	gtk_accessible_relation_init_value :: proc(relation: AccessibleRelation, value: ^gobject.Value) ---
+	@(link_name="gtk_accessible_role_get_type")
+	accessible_role_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_accessible_sort_get_type")
+	accessible_sort_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_accessible_state_get_type")
+	accessible_state_get_type :: proc() -> c.size_t ---
 	// Initializes @value with the appropriate type for the @state.
 	//
 	// This function is mostly meant for language bindings, in conjunction
 	// with gtk_accessible_update_relation_state().
 	@(link_name="gtk_accessible_state_init_value")
 	gtk_accessible_state_init_value :: proc(state: AccessibleState, value: ^gobject.Value) ---
+	@(link_name="gtk_accessible_text_content_change_get_type")
+	accessible_text_content_change_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_accessible_text_granularity_get_type")
+	accessible_text_granularity_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_accessible_tristate_get_type")
+	accessible_tristate_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_align_get_type")
+	align_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_arrow_type_get_type")
+	arrow_type_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_assistant_page_type_get_type")
+	assistant_page_type_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_baseline_position_get_type")
+	baseline_position_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_border_style_get_type")
+	border_style_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_builder_error_get_type")
+	builder_error_get_type :: proc() -> c.size_t ---
 	// Registers an error quark for [class@Gtk.Builder] errors.
 	@(link_name="gtk_builder_error_quark")
 	gtk_builder_error_quark :: proc() -> glib.Quark ---
+	@(link_name="gtk_buttons_type_get_type")
+	buttons_type_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_cell_renderer_accel_mode_get_type")
+	cell_renderer_accel_mode_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_cell_renderer_mode_get_type")
+	cell_renderer_mode_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_collation_get_type")
+	collation_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_constraint_attribute_get_type")
+	constraint_attribute_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_constraint_relation_get_type")
+	constraint_relation_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_constraint_strength_get_type")
+	constraint_strength_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_constraint_vfl_parser_error_get_type")
+	constraint_vfl_parser_error_get_type :: proc() -> c.size_t ---
 	// Registers an error quark for VFL error parsing.
 	@(link_name="gtk_constraint_vfl_parser_error_quark")
 	gtk_constraint_vfl_parser_error_quark :: proc() -> glib.Quark ---
+	@(link_name="gtk_content_fit_get_type")
+	content_fit_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_corner_type_get_type")
+	corner_type_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_delete_type_get_type")
+	delete_type_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_dialog_error_get_type")
+	dialog_error_get_type :: proc() -> c.size_t ---
 	// Registers an error quark for an operation that requires a dialog if
 	// necessary.
 	@(link_name="gtk_dialog_error_quark")
 	gtk_dialog_error_quark :: proc() -> glib.Quark ---
+	@(link_name="gtk_direction_type_get_type")
+	direction_type_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_editable_properties_get_type")
+	editable_properties_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_entry_icon_position_get_type")
+	entry_icon_position_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_event_sequence_state_get_type")
+	event_sequence_state_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_file_chooser_action_get_type")
+	file_chooser_action_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_file_chooser_error_get_type")
+	file_chooser_error_get_type :: proc() -> c.size_t ---
 	// Registers an error quark for `GtkFileChooser` errors.
 	@(link_name="gtk_file_chooser_error_quark")
 	gtk_file_chooser_error_quark :: proc() -> glib.Quark ---
+	@(link_name="gtk_filter_change_get_type")
+	filter_change_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_filter_match_get_type")
+	filter_match_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_font_level_get_type")
+	font_level_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_font_rendering_get_type")
+	font_rendering_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_graphics_offload_enabled_get_type")
+	graphics_offload_enabled_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_icon_size_get_type")
+	icon_size_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_icon_theme_error_get_type")
+	icon_theme_error_get_type :: proc() -> c.size_t ---
 	// Registers an error quark for [class@Gtk.IconTheme] errors.
 	@(link_name="gtk_icon_theme_error_quark")
 	gtk_icon_theme_error_quark :: proc() -> glib.Quark ---
+	@(link_name="gtk_icon_view_drop_position_get_type")
+	icon_view_drop_position_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_image_type_get_type")
+	image_type_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_input_purpose_get_type")
+	input_purpose_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_inscription_overflow_get_type")
+	inscription_overflow_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_interface_color_scheme_get_type")
+	interface_color_scheme_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_interface_contrast_get_type")
+	interface_contrast_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_justification_get_type")
+	justification_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_level_bar_mode_get_type")
+	level_bar_mode_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_license_get_type")
+	license_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_list_tab_behavior_get_type")
+	list_tab_behavior_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_message_type_get_type")
+	message_type_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_movement_step_get_type")
+	movement_step_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_natural_wrap_mode_get_type")
+	natural_wrap_mode_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_notebook_tab_get_type")
+	notebook_tab_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_number_up_layout_get_type")
+	number_up_layout_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_ordering_get_type")
+	ordering_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_orientation_get_type")
+	orientation_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_overflow_get_type")
+	overflow_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_pack_type_get_type")
+	pack_type_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_pad_action_type_get_type")
+	pad_action_type_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_page_orientation_get_type")
+	page_orientation_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_page_set_get_type")
+	page_set_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_pan_direction_get_type")
+	pan_direction_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_policy_type_get_type")
+	policy_type_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_position_type_get_type")
+	position_type_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_print_duplex_get_type")
+	print_duplex_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_print_error_get_type")
+	print_error_get_type :: proc() -> c.size_t ---
 	// Registers an error quark for `GtkPrintOperation` if necessary.
 	@(link_name="gtk_print_error_quark")
 	gtk_print_error_quark :: proc() -> glib.Quark ---
+	@(link_name="gtk_print_operation_action_get_type")
+	print_operation_action_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_print_operation_result_get_type")
+	print_operation_result_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_print_pages_get_type")
+	print_pages_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_print_quality_get_type")
+	print_quality_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_print_status_get_type")
+	print_status_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_propagation_limit_get_type")
+	propagation_limit_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_propagation_phase_get_type")
+	propagation_phase_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_recent_manager_error_get_type")
+	recent_manager_error_get_type :: proc() -> c.size_t ---
 	// Registers an error quark for [class@RecentManager] errors.
 	@(link_name="gtk_recent_manager_error_quark")
 	gtk_recent_manager_error_quark :: proc() -> glib.Quark ---
+	@(link_name="gtk_reduced_motion_get_type")
+	reduced_motion_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_response_type_get_type")
+	response_type_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_revealer_transition_type_get_type")
+	revealer_transition_type_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_scroll_step_get_type")
+	scroll_step_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_scroll_type_get_type")
+	scroll_type_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_scrollable_policy_get_type")
+	scrollable_policy_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_selection_mode_get_type")
+	selection_mode_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_sensitivity_type_get_type")
+	sensitivity_type_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_shortcut_scope_get_type")
+	shortcut_scope_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_shortcut_type_get_type")
+	shortcut_type_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_size_group_mode_get_type")
+	size_group_mode_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_size_request_mode_get_type")
+	size_request_mode_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_sort_type_get_type")
+	sort_type_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_sorter_change_get_type")
+	sorter_change_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_sorter_order_get_type")
+	sorter_order_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_spin_button_update_policy_get_type")
+	spin_button_update_policy_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_spin_type_get_type")
+	spin_type_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_stack_transition_type_get_type")
+	stack_transition_type_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_string_filter_match_mode_get_type")
+	string_filter_match_mode_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_svg_error_get_type")
+	svg_error_get_type :: proc() -> c.size_t ---
 	// Returns context information about what XML attribute
 	// the parsing error occurred in.
 	// return transfer: none, nullable: true
@@ -17662,6 +17858,72 @@ foreign lib {
 	gtk_svg_error_get_start :: proc(error_: ^glib.Error) -> ^SvgLocation ---
 	@(link_name="gtk_svg_error_quark")
 	gtk_svg_error_quark :: proc() -> glib.Quark ---
+	@(link_name="gtk_symbolic_color_get_type")
+	symbolic_color_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_system_setting_get_type")
+	system_setting_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_text_direction_get_type")
+	text_direction_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_text_extend_selection_get_type")
+	text_extend_selection_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_text_view_layer_get_type")
+	text_view_layer_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_text_window_type_get_type")
+	text_window_type_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_tree_view_column_sizing_get_type")
+	tree_view_column_sizing_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_tree_view_drop_position_get_type")
+	tree_view_drop_position_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_tree_view_grid_lines_get_type")
+	tree_view_grid_lines_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_unit_get_type")
+	unit_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_window_gravity_get_type")
+	window_gravity_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_wrap_mode_get_type")
+	wrap_mode_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_application_inhibit_flags_get_type")
+	application_inhibit_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_builder_closure_flags_get_type")
+	builder_closure_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_cell_renderer_state_get_type")
+	cell_renderer_state_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_debug_flags_get_type")
+	debug_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_dialog_flags_get_type")
+	dialog_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_event_controller_scroll_flags_get_type")
+	event_controller_scroll_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_font_chooser_level_get_type")
+	font_chooser_level_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_icon_lookup_flags_get_type")
+	icon_lookup_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_input_hints_get_type")
+	input_hints_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_list_scroll_flags_get_type")
+	list_scroll_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_pick_flags_get_type")
+	pick_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_popover_menu_flags_get_type")
+	popover_menu_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_print_capabilities_get_type")
+	print_capabilities_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_shortcut_action_flags_get_type")
+	shortcut_action_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_state_flags_get_type")
+	state_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_style_context_print_flags_get_type")
+	style_context_print_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_svg_features_get_type")
+	svg_features_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_text_buffer_notify_flags_get_type")
+	text_buffer_notify_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_text_search_flags_get_type")
+	text_search_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_tree_model_flags_get_type")
+	tree_model_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_accessible_list_get_type")
+	accessible_list_get_type :: proc() -> c.size_t ---
 	// Allocates a new list of accessible objects.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_accessible_list_new_from_array")
@@ -17675,6 +17937,8 @@ foreign lib {
 	// return transfer: container, nullable: false
 	@(link_name="gtk_accessible_list_get_objects")
 	accessible_list_get_objects :: proc(accessible_list: ^AccessibleList) -> ^glib.List ---
+	@(link_name="gtk_bitset_get_type")
+	bitset_get_type :: proc() -> c.size_t ---
 	// Creates a new empty bitset.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_bitset_new_empty")
@@ -17827,6 +18091,8 @@ foreign lib {
 	// freed.
 	@(link_name="gtk_bitset_unref")
 	bitset_unref :: proc(self: ^Bitset) ---
+	@(link_name="gtk_bitset_iter_get_type")
+	bitset_iter_get_type :: proc() -> c.size_t ---
 	// Gets the current value that @iter points to.
 	//
 	// If @iter is not valid and [method@Gtk.BitsetIter.is_valid]
@@ -17866,6 +18132,8 @@ foreign lib {
 	// If @set is empty, %FALSE is returned.
 	@(link_name="gtk_bitset_iter_init_last")
 	gtk_bitset_iter_init_last :: proc(iter: ^BitsetIter, set: ^Bitset, value: ^c.uint) -> b32 ---
+	@(link_name="gtk_border_get_type")
+	border_get_type :: proc() -> c.size_t ---
 	// Allocates a new `GtkBorder` struct and initializes its elements to zero.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_border_new")
@@ -17961,6 +18229,8 @@ foreign lib {
 	// return transfer: container, nullable: false
 	@(link_name="gtk_cell_area_class_list_cell_properties")
 	cell_area_class_list_cell_properties :: proc(aclass: ^CellAreaClass, n_properties: ^c.uint) -> [^]^gobject.ParamSpec ---
+	@(link_name="gtk_css_section_get_type")
+	css_section_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkCssSection` referring to the section
 	// in the given `file` from the `start` location to the
 	// `end` location.
@@ -18020,6 +18290,8 @@ foreign lib {
 	// structure if the reference count reaches 0.
 	@(link_name="gtk_css_section_unref")
 	css_section_unref :: proc(section: ^CssSection) ---
+	@(link_name="gtk_expression_watch_get_type")
+	expression_watch_get_type :: proc() -> c.size_t ---
 	// Evaluates the watched expression and on success stores the result
 	// in `value`.
 	//
@@ -18043,6 +18315,8 @@ foreign lib {
 	// was established.
 	@(link_name="gtk_expression_watch_unwatch")
 	expression_watch_unwatch :: proc(watch: ^ExpressionWatch) ---
+	@(link_name="gtk_paper_size_get_type")
+	paper_size_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkPaperSize` object by parsing a
 	// [PWG 5101.1-2002](ftp://ftp.pwg.org/pub/pwg/candidates/cs-pwgmsn10-20020226-5101.1.pdf)
 	// paper name.
@@ -18150,6 +18424,8 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name="gtk_paper_size_get_paper_sizes")
 	gtk_paper_size_get_paper_sizes :: proc(include_custom: b32) -> ^glib.List ---
+	@(link_name="gtk_print_setup_get_type")
+	print_setup_get_type :: proc() -> c.size_t ---
 	// Returns the page setup of @setup.
 	//
 	// It may be different from the `GtkPrintDialog`'s page setup
@@ -18172,6 +18448,8 @@ foreign lib {
 	// the object is freed.
 	@(link_name="gtk_print_setup_unref")
 	print_setup_unref :: proc(setup: ^PrintSetup) ---
+	@(link_name="gtk_recent_info_get_type")
+	recent_info_get_type :: proc() -> c.size_t ---
 	// Creates a `GAppInfo` for the specified `GtkRecentInfo`
 	//
 	// In case of error, @error will be set either with a
@@ -18289,6 +18567,8 @@ foreign lib {
 	// deallocated, and the memory freed.
 	@(link_name="gtk_recent_info_unref")
 	recent_info_unref :: proc(info: ^RecentInfo) ---
+	@(link_name="gtk_requisition_get_type")
+	requisition_get_type :: proc() -> c.size_t ---
 	// Allocates a new `GtkRequisition`.
 	//
 	// The struct is initialized to zero.
@@ -18302,6 +18582,8 @@ foreign lib {
 	// Frees a `GtkRequisition`.
 	@(link_name="gtk_requisition_free")
 	requisition_free :: proc(requisition: ^Requisition) ---
+	@(link_name="gtk_scroll_info_get_type")
+	scroll_info_get_type :: proc() -> c.size_t ---
 	// Creates a new scroll info for scrolling an element into view.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_scroll_info_new")
@@ -18327,6 +18609,8 @@ foreign lib {
 	// If the resulting reference count is zero, frees the self.
 	@(link_name="gtk_scroll_info_unref")
 	scroll_info_unref :: proc(self: ^ScrollInfo) ---
+	@(link_name="gtk_text_iter_get_type")
+	text_iter_get_type :: proc() -> c.size_t ---
 	// Assigns the value of @other to @iter.
 	//
 	// This function is not useful in applications, because
@@ -19040,6 +19324,8 @@ foreign lib {
 	// gtk_text_iter_ends_tag())
 	@(link_name="gtk_text_iter_toggles_tag")
 	text_iter_toggles_tag :: proc(iter: ^TextIter, tag: ^TextTag) -> b32 ---
+	@(link_name="gtk_tree_iter_get_type")
+	tree_iter_get_type :: proc() -> c.size_t ---
 	// Creates a dynamically allocated tree iterator as a copy of @iter.
 	//
 	// This function is not intended for use in applications,
@@ -19054,6 +19340,8 @@ foreign lib {
 	// This function is mainly used for language bindings.
 	@(link_name="gtk_tree_iter_free")
 	tree_iter_free :: proc(iter: ^TreeIter) ---
+	@(link_name="gtk_tree_path_get_type")
+	tree_path_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkTreePath`
 	// This refers to a row.
 	// return transfer: full, nullable: false
@@ -19142,6 +19430,8 @@ foreign lib {
 	// Moves the @path to point to its parent node, if it has a parent.
 	@(link_name="gtk_tree_path_up")
 	tree_path_up :: proc(path: ^TreePath) -> b32 ---
+	@(link_name="gtk_tree_row_reference_get_type")
+	tree_row_reference_get_type :: proc() -> c.size_t ---
 	// Creates a row reference based on @path.
 	//
 	// This reference will keep pointing to the node pointed to
@@ -19388,6 +19678,8 @@ foreign lib {
 	// initializer after calling [method@Gtk.WidgetClass.set_template].
 	@(link_name="gtk_widget_class_set_template_scope")
 	widget_class_set_template_scope :: proc(widget_class: ^WidgetClass, scope: ^BuilderScope) ---
+	@(link_name="gtk_at_context_get_type")
+	at_context_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkATContext` instance for the given accessible role,
 	// accessible instance, and display connection.
 	//
@@ -19402,6 +19694,8 @@ foreign lib {
 	// Retrieves the accessible role of this context.
 	@(link_name="gtk_at_context_get_accessible_role")
 	at_context_get_accessible_role :: proc(self: ^ATContext) -> AccessibleRole ---
+	@(link_name="gtk_about_dialog_get_type")
+	about_dialog_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkAboutDialog`.
 	@(link_name="gtk_about_dialog_new")
 	about_dialog_new :: proc() -> ^Widget ---
@@ -19561,6 +19855,8 @@ foreign lib {
 	// automatically wrapped.
 	@(link_name="gtk_about_dialog_set_wrap_license")
 	about_dialog_set_wrap_license :: proc(about: ^AboutDialog, wrap_license: b32) ---
+	@(link_name="gtk_accessible_hyperlink_get_type")
+	accessible_hyperlink_get_type :: proc() -> c.size_t ---
 	// Creates an accessible object that represents a hyperlink.
 	//
 	// This is meant to be used with an implementation of the
@@ -19571,6 +19867,8 @@ foreign lib {
 	// Sets a platform state on the accessible.
 	@(link_name="gtk_accessible_hyperlink_set_platform_state")
 	accessible_hyperlink_set_platform_state :: proc(self: ^AccessibleHyperlink, state: AccessiblePlatformState, enabled: b32) ---
+	@(link_name="gtk_action_bar_get_type")
+	action_bar_get_type :: proc() -> c.size_t ---
 	// Creates a new action bar widget.
 	@(link_name="gtk_action_bar_new")
 	action_bar_new :: proc() -> ^Widget ---
@@ -19602,12 +19900,16 @@ foreign lib {
 	// no effect if the action bar is hidden.
 	@(link_name="gtk_action_bar_set_revealed")
 	action_bar_set_revealed :: proc(action_bar: ^ActionBar, revealed: b32) ---
+	@(link_name="gtk_activate_action_get_type")
+	activate_action_get_type :: proc() -> c.size_t ---
 	// Gets the activate action.
 	//
 	// This is an action that calls gtk_widget_activate()
 	// on the given widget upon activation.
 	@(link_name="gtk_activate_action_get")
 	activate_action_get :: proc() -> ^ActivateAction ---
+	@(link_name="gtk_adjustment_get_type")
+	adjustment_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkAdjustment`.
 	@(link_name="gtk_adjustment_new")
 	adjustment_new :: proc(value: c.double, lower: c.double, upper: c.double, step_increment: c.double, page_increment: c.double, page_size: c.double) -> ^Adjustment ---
@@ -19709,6 +20011,8 @@ foreign lib {
 	// [property@Gtk.Adjustment:upper] - [property@Gtk.Adjustment:page-size].
 	@(link_name="gtk_adjustment_set_value")
 	adjustment_set_value :: proc(adjustment: ^Adjustment, value: c.double) ---
+	@(link_name="gtk_alert_dialog_get_type")
+	alert_dialog_get_type :: proc() -> c.size_t ---
 	// Shows the alert to the user.
 	//
 	// It is ok to pass `NULL` for the callback if the alert
@@ -19774,6 +20078,8 @@ foreign lib {
 	// [class@Gio.Cancellable] and callback respectively.
 	@(link_name="gtk_alert_dialog_show")
 	alert_dialog_show :: proc(self: ^AlertDialog, parent: ^Window) ---
+	@(link_name="gtk_alternative_trigger_get_type")
+	alternative_trigger_get_type :: proc() -> c.size_t ---
 	// Creates a `GtkShortcutTrigger` that will trigger whenever
 	// either of the two given triggers gets triggered.
 	//
@@ -19796,6 +20102,8 @@ foreign lib {
 	// the other one.
 	@(link_name="gtk_alternative_trigger_get_second")
 	alternative_trigger_get_second :: proc(self: ^AlternativeTrigger) -> ^ShortcutTrigger ---
+	@(link_name="gtk_any_filter_get_type")
+	any_filter_get_type :: proc() -> c.size_t ---
 	// Creates a new empty "any" filter.
 	//
 	// Use [method@Gtk.MultiFilter.append] to add filters to it.
@@ -19806,6 +20114,8 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name="gtk_any_filter_new")
 	any_filter_new :: proc() -> ^AnyFilter ---
+	@(link_name="gtk_app_chooser_button_get_type")
+	app_chooser_button_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkAppChooserButton` for applications
 	// that can handle content of the given type.
 	@(link_name="gtk_app_chooser_button_new")
@@ -19864,6 +20174,8 @@ foreign lib {
 	// entry to trigger a `GtkAppChooserDialog`.
 	@(link_name="gtk_app_chooser_button_set_show_dialog_item")
 	app_chooser_button_set_show_dialog_item :: proc(self: ^AppChooserButton, setting: b32) ---
+	@(link_name="gtk_app_chooser_dialog_get_type")
+	app_chooser_dialog_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkAppChooserDialog` for the provided `GFile`.
 	//
 	// The dialog will show applications that can open the file.
@@ -19886,6 +20198,8 @@ foreign lib {
 	// If the heading is not set, the dialog displays a default text.
 	@(link_name="gtk_app_chooser_dialog_set_heading")
 	app_chooser_dialog_set_heading :: proc(self: ^AppChooserDialog, heading: cstring) ---
+	@(link_name="gtk_app_chooser_widget_get_type")
+	app_chooser_widget_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkAppChooserWidget` for applications
 	// that can handle content of the given type.
 	@(link_name="gtk_app_chooser_widget_new")
@@ -19939,6 +20253,8 @@ foreign lib {
 	// for the content type in a separate section.
 	@(link_name="gtk_app_chooser_widget_set_show_recommended")
 	app_chooser_widget_set_show_recommended :: proc(self: ^AppChooserWidget, setting: b32) ---
+	@(link_name="gtk_application_get_type")
+	application_get_type :: proc() -> c.size_t ---
 	// Creates a new application instance.
 	//
 	// When using `GtkApplication`, it is not necessary to call [func@Gtk.init]
@@ -20124,6 +20440,8 @@ foreign lib {
 	// Inhibitors are also cleared when the application exits.
 	@(link_name="gtk_application_uninhibit")
 	application_uninhibit :: proc(application: ^Application, cookie: c.uint) ---
+	@(link_name="gtk_application_window_get_type")
+	application_window_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkApplicationWindow`.
 	@(link_name="gtk_application_window_new")
 	application_window_new :: proc(application: ^Application) -> ^Widget ---
@@ -20154,6 +20472,8 @@ foreign lib {
 	// and menubar as needed.
 	@(link_name="gtk_application_window_set_show_menubar")
 	application_window_set_show_menubar :: proc(window: ^ApplicationWindow, show_menubar: b32) ---
+	@(link_name="gtk_aspect_frame_get_type")
+	aspect_frame_get_type :: proc() -> c.size_t ---
 	// Create a new `GtkAspectFrame`.
 	@(link_name="gtk_aspect_frame_new")
 	aspect_frame_new :: proc(xalign: c.float, yalign: c.float, ratio: c.float, obey_child: b32) -> ^Widget ---
@@ -20195,6 +20515,8 @@ foreign lib {
 	// of the `GtkAspectFrame`.
 	@(link_name="gtk_aspect_frame_set_yalign")
 	aspect_frame_set_yalign :: proc(self: ^AspectFrame, yalign: c.float) ---
+	@(link_name="gtk_assistant_get_type")
+	assistant_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkAssistant`.
 	@(link_name="gtk_assistant_new")
 	assistant_new :: proc() -> ^Widget ---
@@ -20316,13 +20638,19 @@ foreign lib {
 	// affects the future page flow of the assistant.
 	@(link_name="gtk_assistant_update_buttons_state")
 	assistant_update_buttons_state :: proc(assistant: ^Assistant) ---
+	@(link_name="gtk_assistant_page_get_type")
+	assistant_page_get_type :: proc() -> c.size_t ---
 	// Returns the child to which @page belongs.
 	@(link_name="gtk_assistant_page_get_child")
 	assistant_page_get_child :: proc(page: ^AssistantPage) -> ^Widget ---
+	@(link_name="gtk_bin_layout_get_type")
+	bin_layout_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkBinLayout` instance.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_bin_layout_new")
 	bin_layout_new :: proc() -> ^LayoutManager ---
+	@(link_name="gtk_bookmark_list_get_type")
+	bookmark_list_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkBookmarkList` with the given @attributes.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_bookmark_list_new")
@@ -20356,6 +20684,8 @@ foreign lib {
 	// The default IO priority is %G_PRIORITY_DEFAULT.
 	@(link_name="gtk_bookmark_list_set_io_priority")
 	bookmark_list_set_io_priority :: proc(self: ^BookmarkList, io_priority: c.int) ---
+	@(link_name="gtk_bool_filter_get_type")
+	bool_filter_get_type :: proc() -> c.size_t ---
 	// Creates a new bool filter.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_bool_filter_new")
@@ -20377,6 +20707,8 @@ foreign lib {
 	// Sets whether the filter should invert the expression.
 	@(link_name="gtk_bool_filter_set_invert")
 	bool_filter_set_invert :: proc(self: ^BoolFilter, invert: b32) ---
+	@(link_name="gtk_box_get_type")
+	box_get_type :: proc() -> c.size_t ---
 	// Creates a new box.
 	@(link_name="gtk_box_new")
 	box_new :: proc(orientation: Orientation, spacing: c.int) -> ^Widget ---
@@ -20443,6 +20775,8 @@ foreign lib {
 	// Sets the number of pixels to place between children.
 	@(link_name="gtk_box_set_spacing")
 	box_set_spacing :: proc(box: ^Box, spacing: c.int) ---
+	@(link_name="gtk_box_layout_get_type")
+	box_layout_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkBoxLayout`.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_box_layout_new")
@@ -20479,6 +20813,8 @@ foreign lib {
 	// Sets how much spacing to put between children.
 	@(link_name="gtk_box_layout_set_spacing")
 	box_layout_set_spacing :: proc(box_layout: ^BoxLayout, spacing: c.uint) ---
+	@(link_name="gtk_builder_get_type")
+	builder_get_type :: proc() -> c.size_t ---
 	// Creates a new empty builder object.
 	//
 	// This function is only useful if you intend to make multiple calls
@@ -20708,6 +21044,8 @@ foreign lib {
 	// assigned a `GError` from the %GTK_BUILDER_ERROR domain.
 	@(link_name="gtk_builder_value_from_string_type")
 	builder_value_from_string_type :: proc(builder: ^Builder, type_: c.size_t, string_: cstring, value: ^gobject.Value, error_: ^^glib.Error) -> b32 ---
+	@(link_name="gtk_builder_cscope_get_type")
+	builder_cscope_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkBuilderCScope` object to use with future
 	// `GtkBuilder` instances.
 	//
@@ -20726,6 +21064,8 @@ foreign lib {
 	// namespace.
 	@(link_name="gtk_builder_cscope_add_callback_symbol")
 	builder_cscope_add_callback_symbol :: proc(self: ^BuilderCScope, callback_name: cstring, callback_symbol: gobject.Callback) ---
+	@(link_name="gtk_builder_list_item_factory_get_type")
+	builder_list_item_factory_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkBuilderListItemFactory` that instantiates widgets
 	// using @bytes as the data to pass to `GtkBuilder`.
 	// return transfer: full, nullable: false
@@ -20748,6 +21088,8 @@ foreign lib {
 	// return transfer: none, nullable: true
 	@(link_name="gtk_builder_list_item_factory_get_scope")
 	builder_list_item_factory_get_scope :: proc(self: ^BuilderListItemFactory) -> ^BuilderScope ---
+	@(link_name="gtk_button_get_type")
+	button_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkButton` widget.
 	//
 	// To add a child widget to the button, use [method@Gtk.Button.set_child].
@@ -20843,6 +21185,8 @@ foreign lib {
 	// the next character should be used for the mnemonic accelerator key.
 	@(link_name="gtk_button_set_use_underline")
 	button_set_use_underline :: proc(button: ^Button, use_underline: b32) ---
+	@(link_name="gtk_cclosure_expression_get_type")
+	cclosure_expression_get_type :: proc() -> c.size_t ---
 	// Creates a `GtkExpression` that calls `callback_func` when it is evaluated.
 	//
 	// This function is a variant of [ctor@Gtk.ClosureExpression.new] that
@@ -20851,6 +21195,8 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name="gtk_cclosure_expression_new")
 	cclosure_expression_new :: proc(value_type: c.size_t, marshal: gobject.ClosureMarshal, n_params: c.uint, params: [^]^Expression, callback_func: gobject.Callback, user_data: rawptr, user_destroy: gobject.ClosureNotify) -> ^CClosureExpression ---
+	@(link_name="gtk_calendar_get_type")
+	calendar_get_type :: proc() -> c.size_t ---
 	// Creates a new calendar, with the current date being selected.
 	@(link_name="gtk_calendar_new")
 	calendar_new :: proc() -> ^Widget ---
@@ -20938,11 +21284,15 @@ foreign lib {
 	// Removes the visual marker from a particular day.
 	@(link_name="gtk_calendar_unmark_day")
 	calendar_unmark_day :: proc(calendar: ^Calendar, day: c.uint) ---
+	@(link_name="gtk_callback_action_get_type")
+	callback_action_get_type :: proc() -> c.size_t ---
 	// Create a custom action that calls the given @callback when
 	// activated.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_callback_action_new")
 	callback_action_new :: proc(callback: ShortcutFunc, data: rawptr, destroy: glib.DestroyNotify) -> ^CallbackAction ---
+	@(link_name="gtk_cell_area_get_type")
+	cell_area_get_type :: proc() -> c.size_t ---
 	// Activates @area, usually by activating the currently focused
 	// cell, however some subclasses which embed widgets in the area
 	// can also activate a widget if it currently has the focus.
@@ -21178,6 +21528,8 @@ foreign lib {
 	// See gtk_cell_area_get_edited_cell() and gtk_cell_area_get_edit_widget().
 	@(link_name="gtk_cell_area_stop_editing")
 	cell_area_stop_editing :: proc(area: ^CellArea, canceled: b32) ---
+	@(link_name="gtk_cell_area_box_get_type")
+	cell_area_box_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkCellAreaBox`.
 	@(link_name="gtk_cell_area_box_new")
 	cell_area_box_new :: proc() -> ^CellArea ---
@@ -21199,6 +21551,8 @@ foreign lib {
 	// Sets the spacing to add between cell renderers in @box.
 	@(link_name="gtk_cell_area_box_set_spacing")
 	cell_area_box_set_spacing :: proc(box: ^CellAreaBox, spacing: c.int) ---
+	@(link_name="gtk_cell_area_context_get_type")
+	cell_area_context_get_type :: proc() -> c.size_t ---
 	// Allocates a width and/or a height for all rows which are to be
 	// rendered with @context.
 	//
@@ -21300,6 +21654,8 @@ foreign lib {
 	// gtk_cell_area_get_preferred_height_for_width().
 	@(link_name="gtk_cell_area_context_reset")
 	cell_area_context_reset :: proc(context_: ^CellAreaContext) ---
+	@(link_name="gtk_cell_renderer_get_type")
+	cell_renderer_get_type :: proc() -> c.size_t ---
 	// Passes an activate event to the cell renderer for possible processing.
 	// Some cell renderers may use events; for example, `GtkCellRendererToggle`
 	// toggles when it gets a mouse click.
@@ -21404,9 +21760,13 @@ foreign lib {
 	// `GtkCellEditable`.
 	@(link_name="gtk_cell_renderer_stop_editing")
 	cell_renderer_stop_editing :: proc(cell: ^CellRenderer, canceled: b32) ---
+	@(link_name="gtk_cell_renderer_accel_get_type")
+	cell_renderer_accel_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkCellRendererAccel`.
 	@(link_name="gtk_cell_renderer_accel_new")
 	cell_renderer_accel_new :: proc() -> ^CellRenderer ---
+	@(link_name="gtk_cell_renderer_combo_get_type")
+	cell_renderer_combo_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkCellRendererCombo`.
 	// Adjust how text is drawn using object properties.
 	// Object properties can be set globally (with g_object_set()).
@@ -21416,6 +21776,8 @@ foreign lib {
 	// a different string in each row of the `GtkTreeView`.
 	@(link_name="gtk_cell_renderer_combo_new")
 	cell_renderer_combo_new :: proc() -> ^CellRenderer ---
+	@(link_name="gtk_cell_renderer_pixbuf_get_type")
+	cell_renderer_pixbuf_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkCellRendererPixbuf`. Adjust rendering
 	// parameters using object properties. Object properties can be set
 	// globally (with g_object_set()). Also, with `GtkTreeViewColumn`, you
@@ -21425,16 +21787,24 @@ foreign lib {
 	// `GtkTreeView`.
 	@(link_name="gtk_cell_renderer_pixbuf_new")
 	cell_renderer_pixbuf_new :: proc() -> ^CellRenderer ---
+	@(link_name="gtk_cell_renderer_progress_get_type")
+	cell_renderer_progress_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkCellRendererProgress`.
 	@(link_name="gtk_cell_renderer_progress_new")
 	cell_renderer_progress_new :: proc() -> ^CellRenderer ---
+	@(link_name="gtk_cell_renderer_spin_get_type")
+	cell_renderer_spin_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkCellRendererSpin`.
 	@(link_name="gtk_cell_renderer_spin_new")
 	cell_renderer_spin_new :: proc() -> ^CellRenderer ---
+	@(link_name="gtk_cell_renderer_spinner_get_type")
+	cell_renderer_spinner_get_type :: proc() -> c.size_t ---
 	// Returns a new cell renderer which will show a spinner to indicate
 	// activity.
 	@(link_name="gtk_cell_renderer_spinner_new")
 	cell_renderer_spinner_new :: proc() -> ^CellRenderer ---
+	@(link_name="gtk_cell_renderer_text_get_type")
+	cell_renderer_text_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkCellRendererText`. Adjust how text is drawn using
 	// object properties. Object properties can be
 	// set globally (with g_object_set()). Also, with `GtkTreeViewColumn`,
@@ -21453,6 +21823,8 @@ foreign lib {
 	// the height is determined by the properties again.
 	@(link_name="gtk_cell_renderer_text_set_fixed_height_from_font")
 	cell_renderer_text_set_fixed_height_from_font :: proc(renderer: ^CellRendererText, number_of_rows: c.int) ---
+	@(link_name="gtk_cell_renderer_toggle_get_type")
+	cell_renderer_toggle_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkCellRendererToggle`. Adjust rendering
 	// parameters using object properties. Object properties can be set
 	// globally (with g_object_set()). Also, with `GtkTreeViewColumn`, you
@@ -21488,6 +21860,8 @@ foreign lib {
 	// columns with cell renderer properties).
 	@(link_name="gtk_cell_renderer_toggle_set_radio")
 	cell_renderer_toggle_set_radio :: proc(toggle: ^CellRendererToggle, radio: b32) ---
+	@(link_name="gtk_cell_view_get_type")
+	cell_view_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkCellView` widget.
 	@(link_name="gtk_cell_view_new")
 	cell_view_new :: proc() -> ^Widget ---
@@ -21558,6 +21932,8 @@ foreign lib {
 	// %NULL, then it will unset the old model.
 	@(link_name="gtk_cell_view_set_model")
 	cell_view_set_model :: proc(cell_view: ^CellView, model: ^TreeModel) ---
+	@(link_name="gtk_center_box_get_type")
+	center_box_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkCenterBox`.
 	@(link_name="gtk_center_box_new")
 	center_box_new :: proc() -> ^Widget ---
@@ -21615,6 +21991,8 @@ foreign lib {
 	// To remove the existing start widget, pass `NULL`.
 	@(link_name="gtk_center_box_set_start_widget")
 	center_box_set_start_widget :: proc(self: ^CenterBox, child: ^Widget) ---
+	@(link_name="gtk_center_layout_get_type")
+	center_layout_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkCenterLayout`.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_center_layout_new")
@@ -21671,6 +22049,8 @@ foreign lib {
 	// To remove the existing start widget, pass %NULL.
 	@(link_name="gtk_center_layout_set_start_widget")
 	center_layout_set_start_widget :: proc(self: ^CenterLayout, widget: ^Widget) ---
+	@(link_name="gtk_check_button_get_type")
+	check_button_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkCheckButton`.
 	@(link_name="gtk_check_button_new")
 	check_button_new :: proc() -> ^Widget ---
@@ -21746,6 +22126,8 @@ foreign lib {
 	// to [property@Gtk.Label:use-underline].
 	@(link_name="gtk_check_button_set_use_underline")
 	check_button_set_use_underline :: proc(self: ^CheckButton, setting: b32) ---
+	@(link_name="gtk_closure_expression_get_type")
+	closure_expression_get_type :: proc() -> c.size_t ---
 	// Creates a `GtkExpression` that calls `closure` when it is evaluated.
 	//
 	// `closure` is called with the `this` object and the results of evaluating
@@ -21753,6 +22135,8 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name="gtk_closure_expression_new")
 	closure_expression_new :: proc(value_type: c.size_t, closure: ^gobject.Closure, n_params: c.uint, params: [^]^Expression) -> ^ClosureExpression ---
+	@(link_name="gtk_color_button_get_type")
+	color_button_get_type :: proc() -> c.size_t ---
 	// Creates a new color button.
 	//
 	// This returns a widget in the form of a small button containing
@@ -21777,12 +22161,18 @@ foreign lib {
 	// Sets the title for the color chooser dialog.
 	@(link_name="gtk_color_button_set_title")
 	color_button_set_title :: proc(button: ^ColorButton, title: cstring) ---
+	@(link_name="gtk_color_chooser_dialog_get_type")
+	color_chooser_dialog_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkColorChooserDialog`.
 	@(link_name="gtk_color_chooser_dialog_new")
 	color_chooser_dialog_new :: proc(title: cstring, parent: ^Window) -> ^Widget ---
+	@(link_name="gtk_color_chooser_widget_get_type")
+	color_chooser_widget_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkColorChooserWidget`.
 	@(link_name="gtk_color_chooser_widget_new")
 	color_chooser_widget_new :: proc() -> ^Widget ---
+	@(link_name="gtk_color_dialog_get_type")
+	color_dialog_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkColorDialog` object.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_color_dialog_new")
@@ -21821,6 +22211,8 @@ foreign lib {
 	// Sets whether colors may have alpha.
 	@(link_name="gtk_color_dialog_set_with_alpha")
 	color_dialog_set_with_alpha :: proc(self: ^ColorDialog, with_alpha: b32) ---
+	@(link_name="gtk_color_dialog_button_get_type")
+	color_dialog_button_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkColorDialogButton` with the
 	// given `GtkColorDialog`.
 	//
@@ -21847,6 +22239,8 @@ foreign lib {
 	// Sets the color of the button.
 	@(link_name="gtk_color_dialog_button_set_rgba")
 	color_dialog_button_set_rgba :: proc(self: ^ColorDialogButton, color: ^gdk.RGBA) ---
+	@(link_name="gtk_column_view_get_type")
+	column_view_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkColumnView`.
 	//
 	// You most likely want to call [method@Gtk.ColumnView.append_column]
@@ -21992,6 +22386,8 @@ foreign lib {
 	// If @column is unset, the view will be unsorted.
 	@(link_name="gtk_column_view_sort_by_column")
 	column_view_sort_by_column :: proc(self: ^ColumnView, column: ^ColumnViewColumn, direction: SortType) ---
+	@(link_name="gtk_column_view_cell_get_type")
+	column_view_cell_get_type :: proc() -> c.size_t ---
 	// Gets the child previously set via gtk_column_view_cell_set_child() or
 	// %NULL if none was set.
 	// return transfer: none, nullable: true
@@ -22036,6 +22432,8 @@ foreign lib {
 	// By default, list items are focusable.
 	@(link_name="gtk_column_view_cell_set_focusable")
 	column_view_cell_set_focusable :: proc(self: ^ColumnViewCell, focusable: b32) ---
+	@(link_name="gtk_column_view_column_get_type")
+	column_view_column_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkColumnViewColumn` that uses the given @factory for
 	// mapping items to widgets.
 	//
@@ -22145,6 +22543,8 @@ foreign lib {
 	// Sets whether this column should be visible in views.
 	@(link_name="gtk_column_view_column_set_visible")
 	column_view_column_set_visible :: proc(self: ^ColumnViewColumn, visible: b32) ---
+	@(link_name="gtk_column_view_row_get_type")
+	column_view_row_get_type :: proc() -> c.size_t ---
 	// Gets the accessible description of @self.
 	@(link_name="gtk_column_view_row_get_accessible_description")
 	column_view_row_get_accessible_description :: proc(self: ^ColumnViewRow) -> cstring ---
@@ -22224,6 +22624,8 @@ foreign lib {
 	// By default, rows are selectable.
 	@(link_name="gtk_column_view_row_set_selectable")
 	column_view_row_set_selectable :: proc(self: ^ColumnViewRow, selectable: b32) ---
+	@(link_name="gtk_column_view_sorter_get_type")
+	column_view_sorter_get_type :: proc() -> c.size_t ---
 	// Returns the number of columns by which the sorter sorts.
 	//
 	// If the sorter of the primary sort column does not determine
@@ -22258,6 +22660,8 @@ foreign lib {
 	// `GTK_SORT_ASCENDING`.
 	@(link_name="gtk_column_view_sorter_get_primary_sort_order")
 	column_view_sorter_get_primary_sort_order :: proc(self: ^ColumnViewSorter) -> SortType ---
+	@(link_name="gtk_combo_box_get_type")
+	combo_box_get_type :: proc() -> c.size_t ---
 	// Creates a new empty `GtkComboBox`.
 	@(link_name="gtk_combo_box_new")
 	combo_box_new :: proc() -> ^Widget ---
@@ -22422,6 +22826,8 @@ foreign lib {
 	// This is the default value.
 	@(link_name="gtk_combo_box_set_row_separator_func")
 	combo_box_set_row_separator_func :: proc(combo_box: ^ComboBox, func: TreeViewRowSeparatorFunc, data: rawptr, destroy: glib.DestroyNotify) ---
+	@(link_name="gtk_combo_box_text_get_type")
+	combo_box_text_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkComboBoxText`.
 	@(link_name="gtk_combo_box_text_new")
 	combo_box_text_new :: proc() -> ^Widget ---
@@ -22487,6 +22893,8 @@ foreign lib {
 	// Removes all the text entries from the combo box.
 	@(link_name="gtk_combo_box_text_remove_all")
 	combo_box_text_remove_all :: proc(combo_box: ^ComboBoxText) ---
+	@(link_name="gtk_constant_expression_get_type")
+	constant_expression_get_type :: proc() -> c.size_t ---
 	// Creates an expression that always evaluates to the given `value`.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_constant_expression_new_for_value")
@@ -22494,6 +22902,8 @@ foreign lib {
 	// Gets the value that a constant expression evaluates to.
 	@(link_name="gtk_constant_expression_get_value")
 	constant_expression_get_value :: proc(expression: ^ConstantExpression) -> ^gobject.Value ---
+	@(link_name="gtk_constraint_get_type")
+	constraint_get_type :: proc() -> c.size_t ---
 	// Creates a new constraint representing a relation between a layout
 	// attribute on a source and a layout attribute on a target.
 	// return transfer: full, nullable: false
@@ -22551,6 +22961,8 @@ foreign lib {
 	// constraint layout.
 	@(link_name="gtk_constraint_is_required")
 	constraint_is_required :: proc(constraint: ^Constraint) -> b32 ---
+	@(link_name="gtk_constraint_guide_get_type")
+	constraint_guide_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkConstraintGuide` object.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_constraint_guide_new")
@@ -22598,6 +23010,8 @@ foreign lib {
 	// given `GtkConstraintGuide`.
 	@(link_name="gtk_constraint_guide_set_strength")
 	constraint_guide_set_strength :: proc(guide: ^ConstraintGuide, strength: ConstraintStrength) ---
+	@(link_name="gtk_constraint_layout_get_type")
+	constraint_layout_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkConstraintLayout` layout manager.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_constraint_layout_new")
@@ -22741,6 +23155,10 @@ foreign lib {
 	// so that it no longer influences the layout.
 	@(link_name="gtk_constraint_layout_remove_guide")
 	constraint_layout_remove_guide :: proc(layout: ^ConstraintLayout, guide: ^ConstraintGuide) ---
+	@(link_name="gtk_constraint_layout_child_get_type")
+	constraint_layout_child_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_css_provider_get_type")
+	css_provider_get_type :: proc() -> c.size_t ---
 	// Returns a newly created `GtkCssProvider`.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_css_provider_new")
@@ -22793,6 +23211,8 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name="gtk_css_provider_to_string")
 	css_provider_to_string :: proc(provider: ^CssProvider) -> cstring ---
+	@(link_name="gtk_custom_filter_get_type")
+	custom_filter_get_type :: proc() -> c.size_t ---
 	// Creates a new filter using the given function to filter items.
 	//
 	// If @match_func is `NULL`, the filter matches all items.
@@ -22813,6 +23233,8 @@ foreign lib {
 	// will be called.
 	@(link_name="gtk_custom_filter_set_filter_func")
 	custom_filter_set_filter_func :: proc(self: ^CustomFilter, match_func: CustomFilterFunc, user_data: rawptr, user_destroy: glib.DestroyNotify) ---
+	@(link_name="gtk_custom_layout_get_type")
+	custom_layout_get_type :: proc() -> c.size_t ---
 	// Creates a new legacy layout manager.
 	//
 	// Legacy layout managers map to the old `GtkWidget` size negotiation
@@ -22821,6 +23243,8 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name="gtk_custom_layout_new")
 	custom_layout_new :: proc(request_mode: CustomRequestModeFunc, measure: CustomMeasureFunc, allocate: CustomAllocateFunc) -> ^LayoutManager ---
+	@(link_name="gtk_custom_sorter_get_type")
+	custom_sorter_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkSorter` that works by calling
 	// @sort_func to compare items.
 	//
@@ -22839,6 +23263,8 @@ foreign lib {
 	// called now.
 	@(link_name="gtk_custom_sorter_set_sort_func")
 	custom_sorter_set_sort_func :: proc(self: ^CustomSorter, sort_func: glib.CompareDataFunc, user_data: rawptr, user_destroy: glib.DestroyNotify) ---
+	@(link_name="gtk_dialog_get_type")
+	dialog_get_type :: proc() -> c.size_t ---
 	// Creates a new dialog box.
 	//
 	// Widgets should not be packed into the `GtkWindow`
@@ -22899,6 +23325,8 @@ foreign lib {
 	// for each widget in the dialog’s action area with the given @response_id.
 	@(link_name="gtk_dialog_set_response_sensitive")
 	dialog_set_response_sensitive :: proc(dialog: ^Dialog, response_id: c.int, setting: b32) ---
+	@(link_name="gtk_directory_list_get_type")
+	directory_list_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkDirectoryList`.
 	//
 	// The `GtkDirectoryList` is querying the given @file
@@ -22975,6 +23403,8 @@ foreign lib {
 	// and when monitoring was turned on.
 	@(link_name="gtk_directory_list_set_monitored")
 	directory_list_set_monitored :: proc(self: ^DirectoryList, monitored: b32) ---
+	@(link_name="gtk_drag_icon_get_type")
+	drag_icon_get_type :: proc() -> c.size_t ---
 	// Gets the `GtkDragIcon` in use with @drag.
 	//
 	// If no drag icon exists yet, a new one will be created
@@ -23008,6 +23438,8 @@ foreign lib {
 	// hotspot of the cursor.
 	@(link_name="gtk_drag_icon_set_from_paintable")
 	drag_icon_set_from_paintable :: proc(drag: ^gdk.Drag, paintable: ^gdk.Paintable, hot_x: c.int, hot_y: c.int) ---
+	@(link_name="gtk_drag_source_get_type")
+	drag_source_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkDragSource` object.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_drag_source_new")
@@ -23061,6 +23493,8 @@ foreign lib {
 	// [signal@Gtk.DragSource::drag-begin] signal handler.
 	@(link_name="gtk_drag_source_set_icon")
 	drag_source_set_icon :: proc(source: ^DragSource, paintable: ^gdk.Paintable, hot_x: c.int, hot_y: c.int) ---
+	@(link_name="gtk_drawing_area_get_type")
+	drawing_area_get_type :: proc() -> c.size_t ---
 	// Creates a new drawing area.
 	@(link_name="gtk_drawing_area_new")
 	drawing_area_new :: proc() -> ^Widget ---
@@ -23106,6 +23540,8 @@ foreign lib {
 	// on the drawing area. This will cause a redraw and will call @draw_func again.
 	@(link_name="gtk_drawing_area_set_draw_func")
 	drawing_area_set_draw_func :: proc(self: ^DrawingArea, draw_func: DrawingAreaDrawFunc, user_data: rawptr, destroy: glib.DestroyNotify) ---
+	@(link_name="gtk_drop_controller_motion_get_type")
+	drop_controller_motion_get_type :: proc() -> c.size_t ---
 	// Creates a new event controller that will handle pointer motion
 	// events during drag and drop.
 	// return transfer: full, nullable: false
@@ -23124,6 +23560,8 @@ foreign lib {
 	// @self, not one of its children.
 	@(link_name="gtk_drop_controller_motion_is_pointer")
 	drop_controller_motion_is_pointer :: proc(self: ^DropControllerMotion) -> b32 ---
+	@(link_name="gtk_drop_down_get_type")
+	drop_down_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkDropDown`.
 	//
 	// You may want to call [method@Gtk.DropDown.set_factory]
@@ -23210,6 +23648,8 @@ foreign lib {
 	// Sets whether an arrow will be displayed within the widget.
 	@(link_name="gtk_drop_down_set_show_arrow")
 	drop_down_set_show_arrow :: proc(self: ^DropDown, show_arrow: b32) ---
+	@(link_name="gtk_drop_target_get_type")
+	drop_target_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkDropTarget` object.
 	//
 	// If the drop target should support more than 1 type, pass
@@ -23271,6 +23711,8 @@ foreign lib {
 	// Sets whether data should be preloaded on hover.
 	@(link_name="gtk_drop_target_set_preload")
 	drop_target_set_preload :: proc(self: ^DropTarget, preload: b32) ---
+	@(link_name="gtk_drop_target_async_get_type")
+	drop_target_async_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkDropTargetAsync` object.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_drop_target_async_new")
@@ -23297,6 +23739,8 @@ foreign lib {
 	// Sets the data formats that this drop target will accept.
 	@(link_name="gtk_drop_target_async_set_formats")
 	drop_target_async_set_formats :: proc(self: ^DropTargetAsync, formats: ^gdk.ContentFormats) ---
+	@(link_name="gtk_editable_label_get_type")
+	editable_label_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkEditableLabel` widget.
 	@(link_name="gtk_editable_label_new")
 	editable_label_new :: proc(str: cstring) -> ^Widget ---
@@ -23314,9 +23758,13 @@ foreign lib {
 	// previous [property@Gtk.Editable:text] property value.
 	@(link_name="gtk_editable_label_stop_editing")
 	editable_label_stop_editing :: proc(self: ^EditableLabel, commit: b32) ---
+	@(link_name="gtk_emoji_chooser_get_type")
+	emoji_chooser_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkEmojiChooser`.
 	@(link_name="gtk_emoji_chooser_new")
 	emoji_chooser_new :: proc() -> ^Widget ---
+	@(link_name="gtk_entry_get_type")
+	entry_get_type :: proc() -> c.size_t ---
 	// Creates a new entry.
 	@(link_name="gtk_entry_new")
 	entry_new :: proc() -> ^Widget ---
@@ -23695,6 +24143,8 @@ foreign lib {
 	// is used again. See [method@Gtk.Entry.set_invisible_char].
 	@(link_name="gtk_entry_unset_invisible_char")
 	entry_unset_invisible_char :: proc(entry: ^Entry) ---
+	@(link_name="gtk_entry_buffer_get_type")
+	entry_buffer_get_type :: proc() -> c.size_t ---
 	// Create a new `GtkEntryBuffer` object.
 	//
 	// Optionally, specify initial text to set in the buffer.
@@ -23763,6 +24213,8 @@ foreign lib {
 	// Note that @n_chars is in characters, not in bytes.
 	@(link_name="gtk_entry_buffer_set_text")
 	entry_buffer_set_text :: proc(buffer: ^EntryBuffer, chars: cstring, n_chars: c.int) ---
+	@(link_name="gtk_entry_completion_get_type")
+	entry_completion_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkEntryCompletion` object.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_entry_completion_new")
@@ -23887,6 +24339,8 @@ foreign lib {
 	// [property@Gtk.EntryCompletion:text-column] property directly.
 	@(link_name="gtk_entry_completion_set_text_column")
 	entry_completion_set_text_column :: proc(completion: ^EntryCompletion, column: c.int) ---
+	@(link_name="gtk_event_controller_get_type")
+	event_controller_get_type :: proc() -> c.size_t ---
 	// Returns the event that is currently being handled by the controller.
 	//
 	// At other times, %NULL is returned.
@@ -23948,6 +24402,8 @@ foreign lib {
 	// Sets a name on the controller that can be used for debugging.
 	@(link_name="gtk_event_controller_set_static_name")
 	event_controller_set_static_name :: proc(controller: ^EventController, name: cstring) ---
+	@(link_name="gtk_event_controller_focus_get_type")
+	event_controller_focus_get_type :: proc() -> c.size_t ---
 	// Creates a new event controller that will handle focus events.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_event_controller_focus_new")
@@ -23958,6 +24414,8 @@ foreign lib {
 	// Returns %TRUE if focus is within @self, but not one of its children.
 	@(link_name="gtk_event_controller_focus_is_focus")
 	event_controller_focus_is_focus :: proc(self: ^EventControllerFocus) -> b32 ---
+	@(link_name="gtk_event_controller_key_get_type")
+	event_controller_key_get_type :: proc() -> c.size_t ---
 	// Creates a new event controller that will handle key events.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_event_controller_key_new")
@@ -23982,10 +24440,14 @@ foreign lib {
 	// Sets the input method context of the key @controller.
 	@(link_name="gtk_event_controller_key_set_im_context")
 	event_controller_key_set_im_context :: proc(controller: ^EventControllerKey, im_context: ^IMContext) ---
+	@(link_name="gtk_event_controller_legacy_get_type")
+	event_controller_legacy_get_type :: proc() -> c.size_t ---
 	// Creates a new legacy event controller.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_event_controller_legacy_new")
 	event_controller_legacy_new :: proc() -> ^EventController ---
+	@(link_name="gtk_event_controller_motion_get_type")
+	event_controller_motion_get_type :: proc() -> c.size_t ---
 	// Creates a new event controller that will handle motion events.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_event_controller_motion_new")
@@ -23996,6 +24458,8 @@ foreign lib {
 	// Returns if a pointer is within @self, but not one of its children.
 	@(link_name="gtk_event_controller_motion_is_pointer")
 	event_controller_motion_is_pointer :: proc(self: ^EventControllerMotion) -> b32 ---
+	@(link_name="gtk_event_controller_scroll_get_type")
+	event_controller_scroll_get_type :: proc() -> c.size_t ---
 	// Creates a new event controller that will handle scroll events.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_event_controller_scroll_new")
@@ -24013,6 +24477,8 @@ foreign lib {
 	// Sets the flags conditioning scroll controller behavior.
 	@(link_name="gtk_event_controller_scroll_set_flags")
 	event_controller_scroll_set_flags :: proc(scroll: ^EventControllerScroll, flags: EventControllerScrollFlags) ---
+	@(link_name="gtk_every_filter_get_type")
+	every_filter_get_type :: proc() -> c.size_t ---
 	// Creates a new empty "every" filter.
 	//
 	// Use [method@Gtk.MultiFilter.append] to add filters to it.
@@ -24023,6 +24489,8 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name="gtk_every_filter_new")
 	every_filter_new :: proc() -> ^EveryFilter ---
+	@(link_name="gtk_expander_get_type")
+	expander_get_type :: proc() -> c.size_t ---
 	// Creates a new expander using @label as the text of the label.
 	@(link_name="gtk_expander_new")
 	expander_new :: proc(label: cstring) -> ^Widget ---
@@ -24099,6 +24567,8 @@ foreign lib {
 	// If true, an underline in the text indicates a mnemonic.
 	@(link_name="gtk_expander_set_use_underline")
 	expander_set_use_underline :: proc(expander: ^Expander, use_underline: b32) ---
+	@(link_name="gtk_expression_get_type")
+	expression_get_type :: proc() -> c.size_t ---
 	// Bind `target`'s property named `property` to `self`.
 	//
 	// The value that `self` evaluates to is set via `g_object_set()` on
@@ -24159,6 +24629,10 @@ foreign lib {
 	// the @notify will be invoked.
 	@(link_name="gtk_expression_watch")
 	expression_watch :: proc(self: ^Expression, this_: ^gobject.Object, notify: ExpressionNotify, user_data: rawptr, user_destroy: glib.DestroyNotify) -> ^ExpressionWatch ---
+	@(link_name="gtk_file_chooser_dialog_get_type")
+	file_chooser_dialog_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_file_chooser_native_get_type")
+	file_chooser_native_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkFileChooserNative`.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_file_chooser_native_new")
@@ -24191,6 +24665,8 @@ foreign lib {
 	// Pressing Alt and that key should activate the button.
 	@(link_name="gtk_file_chooser_native_set_cancel_label")
 	file_chooser_native_set_cancel_label :: proc(self: ^FileChooserNative, cancel_label: cstring) ---
+	@(link_name="gtk_file_chooser_widget_get_type")
+	file_chooser_widget_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkFileChooserWidget`.
 	//
 	// This is a file chooser widget that can be embedded in custom
@@ -24198,6 +24674,8 @@ foreign lib {
 	// `GtkFileChooserDialog`.
 	@(link_name="gtk_file_chooser_widget_new")
 	file_chooser_widget_new :: proc(action: FileChooserAction) -> ^Widget ---
+	@(link_name="gtk_file_dialog_get_type")
+	file_dialog_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkFileDialog` object.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_file_dialog_new")
@@ -24435,6 +24913,8 @@ foreign lib {
 	// Sets the title that will be shown on the file chooser dialog.
 	@(link_name="gtk_file_dialog_set_title")
 	file_dialog_set_title :: proc(self: ^FileDialog, title: cstring) ---
+	@(link_name="gtk_file_filter_get_type")
+	file_filter_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkFileFilter` with no rules added to it.
 	//
 	// Such a filter doesn’t accept any files, so is not
@@ -24520,6 +25000,8 @@ foreign lib {
 	// Serialize a file filter to an `a{sv}` variant.
 	@(link_name="gtk_file_filter_to_gvariant")
 	file_filter_to_gvariant :: proc(filter: ^FileFilter) -> ^glib.Variant ---
+	@(link_name="gtk_file_launcher_get_type")
+	file_launcher_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkFileLauncher` object.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_file_launcher_new")
@@ -24565,6 +25047,8 @@ foreign lib {
 	// Sets whether to make the file writable for the handler.
 	@(link_name="gtk_file_launcher_set_writable")
 	file_launcher_set_writable :: proc(self: ^FileLauncher, writable: b32) ---
+	@(link_name="gtk_filter_get_type")
+	filter_get_type :: proc() -> c.size_t ---
 	// Notifies all users of the filter that it has changed.
 	//
 	// This emits the [signal@Gtk.Filter::changed] signal. Users
@@ -24593,6 +25077,8 @@ foreign lib {
 	// Checks if the given @item is matched by the filter or not.
 	@(link_name="gtk_filter_match")
 	filter_match :: proc(self: ^Filter, item: ^gobject.Object) -> b32 ---
+	@(link_name="gtk_filter_list_model_get_type")
+	filter_list_model_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkFilterListModel` that will filter @model using the given
 	// @filter.
 	// return transfer: full, nullable: false
@@ -24672,6 +25158,8 @@ foreign lib {
 	// By default, watching items is disabled.
 	@(link_name="gtk_filter_list_model_set_watch_items")
 	filter_list_model_set_watch_items :: proc(self: ^FilterListModel, watch_items: b32) ---
+	@(link_name="gtk_fixed_get_type")
+	fixed_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkFixed`.
 	@(link_name="gtk_fixed_new")
 	fixed_new :: proc() -> ^Widget ---
@@ -24703,10 +25191,14 @@ foreign lib {
 	// @widget and calls [method@Gtk.FixedLayoutChild.set_transform].
 	@(link_name="gtk_fixed_set_child_transform")
 	fixed_set_child_transform :: proc(fixed: ^Fixed, widget: ^Widget, transform: ^gsk.Transform) ---
+	@(link_name="gtk_fixed_layout_get_type")
+	fixed_layout_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkFixedLayout`.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_fixed_layout_new")
 	fixed_layout_new :: proc() -> ^LayoutManager ---
+	@(link_name="gtk_fixed_layout_child_get_type")
+	fixed_layout_child_get_type :: proc() -> c.size_t ---
 	// Retrieves the transformation of the child.
 	// return transfer: none, nullable: true
 	@(link_name="gtk_fixed_layout_child_get_transform")
@@ -24714,6 +25206,8 @@ foreign lib {
 	// Sets the transformation of the child of a `GtkFixedLayout`.
 	@(link_name="gtk_fixed_layout_child_set_transform")
 	fixed_layout_child_set_transform :: proc(child: ^FixedLayoutChild, transform: ^gsk.Transform) ---
+	@(link_name="gtk_flatten_list_model_get_type")
+	flatten_list_model_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkFlattenListModel` that flattens @list.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_flatten_list_model_new")
@@ -24729,6 +25223,8 @@ foreign lib {
 	// Sets a new model to be flattened.
 	@(link_name="gtk_flatten_list_model_set_model")
 	flatten_list_model_set_model :: proc(self: ^FlattenListModel, model: ^gio.ListModel) ---
+	@(link_name="gtk_flow_box_get_type")
+	flow_box_get_type :: proc() -> c.size_t ---
 	// Creates a `GtkFlowBox`.
 	@(link_name="gtk_flow_box_new")
 	flow_box_new :: proc() -> ^Widget ---
@@ -24937,6 +25433,8 @@ foreign lib {
 	// mode allows it.
 	@(link_name="gtk_flow_box_unselect_child")
 	flow_box_unselect_child :: proc(box: ^FlowBox, child: ^FlowBoxChild) ---
+	@(link_name="gtk_flow_box_child_get_type")
+	flow_box_child_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkFlowBoxChild`.
 	//
 	// This should only be used as a child of a `GtkFlowBox`.
@@ -24977,6 +25475,8 @@ foreign lib {
 	// Sets the child widget of @self.
 	@(link_name="gtk_flow_box_child_set_child")
 	flow_box_child_set_child :: proc(self: ^FlowBoxChild, child: ^Widget) ---
+	@(link_name="gtk_font_button_get_type")
+	font_button_get_type :: proc() -> c.size_t ---
 	// Creates a new font picker widget.
 	@(link_name="gtk_font_button_new")
 	font_button_new :: proc() -> ^Widget ---
@@ -25009,12 +25509,18 @@ foreign lib {
 	// the selected size.
 	@(link_name="gtk_font_button_set_use_size")
 	font_button_set_use_size :: proc(font_button: ^FontButton, use_size: b32) ---
+	@(link_name="gtk_font_chooser_dialog_get_type")
+	font_chooser_dialog_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkFontChooserDialog`.
 	@(link_name="gtk_font_chooser_dialog_new")
 	font_chooser_dialog_new :: proc(title: cstring, parent: ^Window) -> ^Widget ---
+	@(link_name="gtk_font_chooser_widget_get_type")
+	font_chooser_widget_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkFontChooserWidget`.
 	@(link_name="gtk_font_chooser_widget_new")
 	font_chooser_widget_new :: proc() -> ^Widget ---
+	@(link_name="gtk_font_dialog_get_type")
+	font_dialog_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkFontDialog` object.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_font_dialog_new")
@@ -25121,6 +25627,8 @@ foreign lib {
 	// Sets the title that will be shown on the font chooser dialog.
 	@(link_name="gtk_font_dialog_set_title")
 	font_dialog_set_title :: proc(self: ^FontDialog, title: cstring) ---
+	@(link_name="gtk_font_dialog_button_get_type")
+	font_dialog_button_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkFontDialogButton` with the
 	// given `GtkFontDialog`.
 	//
@@ -25192,6 +25700,8 @@ foreign lib {
 	// using the selected font size.
 	@(link_name="gtk_font_dialog_button_set_use_size")
 	font_dialog_button_set_use_size :: proc(self: ^FontDialogButton, use_size: b32) ---
+	@(link_name="gtk_frame_get_type")
+	frame_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkFrame`, with optional label @label.
 	//
 	// If @label is %NULL, the label is omitted.
@@ -25233,6 +25743,8 @@ foreign lib {
 	// of the frame as a title.
 	@(link_name="gtk_frame_set_label_widget")
 	frame_set_label_widget :: proc(frame: ^Frame, label_widget: ^Widget) ---
+	@(link_name="gtk_gl_area_get_type")
+	gl_area_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkGLArea` widget.
 	@(link_name="gtk_gl_area_new")
 	gl_area_new :: proc() -> ^Widget ---
@@ -25357,6 +25869,8 @@ foreign lib {
 	// with either API.
 	@(link_name="gtk_gl_area_set_use_es")
 	gl_area_set_use_es :: proc(area: ^GLArea, use_es: b32) ---
+	@(link_name="gtk_gesture_get_type")
+	gesture_get_type :: proc() -> c.size_t ---
 	// If there are touch sequences being currently handled by @gesture,
 	// returns %TRUE and fills in @rect with the bounding box containing
 	// all active touches.
@@ -25545,11 +26059,15 @@ foreign lib {
 	// Separates @gesture into an isolated group.
 	@(link_name="gtk_gesture_ungroup")
 	gesture_ungroup :: proc(gesture: ^Gesture) ---
+	@(link_name="gtk_gesture_click_get_type")
+	gesture_click_get_type :: proc() -> c.size_t ---
 	// Returns a newly created `GtkGesture` that recognizes
 	// single and multiple presses.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_gesture_click_new")
 	gesture_click_new :: proc() -> ^Gesture ---
+	@(link_name="gtk_gesture_drag_get_type")
+	gesture_drag_get_type :: proc() -> c.size_t ---
 	// Returns a newly created `GtkGesture` that recognizes drags.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_gesture_drag_new")
@@ -25568,6 +26086,8 @@ foreign lib {
 	// in widget-relative coordinates.
 	@(link_name="gtk_gesture_drag_get_start_point")
 	gesture_drag_get_start_point :: proc(gesture: ^GestureDrag, x: ^c.double, y: ^c.double) -> b32 ---
+	@(link_name="gtk_gesture_long_press_get_type")
+	gesture_long_press_get_type :: proc() -> c.size_t ---
 	// Returns a newly created `GtkGesture` that recognizes long presses.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_gesture_long_press_new")
@@ -25581,6 +26101,8 @@ foreign lib {
 	// Valid values are in the range [0.5..2.0].
 	@(link_name="gtk_gesture_long_press_set_delay_factor")
 	gesture_long_press_set_delay_factor :: proc(gesture: ^GestureLongPress, delay_factor: c.double) ---
+	@(link_name="gtk_gesture_pan_get_type")
+	gesture_pan_get_type :: proc() -> c.size_t ---
 	// Returns a newly created `GtkGesture` that recognizes pan gestures.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_gesture_pan_new")
@@ -25591,6 +26113,8 @@ foreign lib {
 	// Sets the orientation to be expected on pan gestures.
 	@(link_name="gtk_gesture_pan_set_orientation")
 	gesture_pan_set_orientation :: proc(gesture: ^GesturePan, orientation: Orientation) ---
+	@(link_name="gtk_gesture_rotate_get_type")
+	gesture_rotate_get_type :: proc() -> c.size_t ---
 	// Returns a newly created `GtkGesture` that recognizes 2-touch
 	// rotation gestures.
 	// return transfer: full, nullable: false
@@ -25603,6 +26127,8 @@ foreign lib {
 	// not active, 0 is returned.
 	@(link_name="gtk_gesture_rotate_get_angle_delta")
 	gesture_rotate_get_angle_delta :: proc(gesture: ^GestureRotate) -> c.double ---
+	@(link_name="gtk_gesture_single_get_type")
+	gesture_single_get_type :: proc() -> c.size_t ---
 	// Returns the button number @gesture listens for.
 	//
 	// If this is 0, the gesture reacts to any button press.
@@ -25648,6 +26174,8 @@ foreign lib {
 	// mouse events will be handled too.
 	@(link_name="gtk_gesture_single_set_touch_only")
 	gesture_single_set_touch_only :: proc(gesture: ^GestureSingle, touch_only: b32) ---
+	@(link_name="gtk_gesture_stylus_get_type")
+	gesture_stylus_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkGestureStylus`.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_gesture_stylus_new")
@@ -25704,6 +26232,8 @@ foreign lib {
 	// otherwise it'll handle events from any pointing device.
 	@(link_name="gtk_gesture_stylus_set_stylus_only")
 	gesture_stylus_set_stylus_only :: proc(gesture: ^GestureStylus, stylus_only: b32) ---
+	@(link_name="gtk_gesture_swipe_get_type")
+	gesture_swipe_get_type :: proc() -> c.size_t ---
 	// Returns a newly created `GtkGesture` that recognizes swipes.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_gesture_swipe_new")
@@ -25715,6 +26245,8 @@ foreign lib {
 	// last events processed.
 	@(link_name="gtk_gesture_swipe_get_velocity")
 	gesture_swipe_get_velocity :: proc(gesture: ^GestureSwipe, velocity_x: ^c.double, velocity_y: ^c.double) -> b32 ---
+	@(link_name="gtk_gesture_zoom_get_type")
+	gesture_zoom_get_type :: proc() -> c.size_t ---
 	// Returns a newly created `GtkGesture` that recognizes
 	// pinch/zoom gestures.
 	// return transfer: full, nullable: false
@@ -25728,6 +26260,8 @@ foreign lib {
 	// active, 1 is returned.
 	@(link_name="gtk_gesture_zoom_get_scale_delta")
 	gesture_zoom_get_scale_delta :: proc(gesture: ^GestureZoom) -> c.double ---
+	@(link_name="gtk_graphics_offload_get_type")
+	graphics_offload_get_type :: proc() -> c.size_t ---
 	// Creates a new GtkGraphicsOffload widget.
 	@(link_name="gtk_graphics_offload_new")
 	graphics_offload_new :: proc(child: ^Widget) -> ^Widget ---
@@ -25766,6 +26300,8 @@ foreign lib {
 	// to offload the content of its child widget.
 	@(link_name="gtk_graphics_offload_set_enabled")
 	graphics_offload_set_enabled :: proc(self: ^GraphicsOffload, enabled: GraphicsOffloadEnabled) ---
+	@(link_name="gtk_grid_get_type")
+	grid_get_type :: proc() -> c.size_t ---
 	// Creates a new grid widget.
 	@(link_name="gtk_grid_new")
 	grid_new :: proc() -> ^Widget ---
@@ -25884,6 +26420,8 @@ foreign lib {
 	// Sets the amount of space between rows of @grid.
 	@(link_name="gtk_grid_set_row_spacing")
 	grid_set_row_spacing :: proc(grid: ^Grid, spacing: c.uint) ---
+	@(link_name="gtk_grid_layout_get_type")
+	grid_layout_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkGridLayout`.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_grid_layout_new")
@@ -25934,6 +26472,8 @@ foreign lib {
 	// Sets the amount of space to insert between consecutive rows.
 	@(link_name="gtk_grid_layout_set_row_spacing")
 	grid_layout_set_row_spacing :: proc(grid: ^GridLayout, spacing: c.uint) ---
+	@(link_name="gtk_grid_layout_child_get_type")
+	grid_layout_child_get_type :: proc() -> c.size_t ---
 	// Retrieves the column number to which @child attaches its left side.
 	@(link_name="gtk_grid_layout_child_get_column")
 	grid_layout_child_get_column :: proc(child: ^GridLayoutChild) -> c.int ---
@@ -25958,6 +26498,8 @@ foreign lib {
 	// Sets the number of rows @child spans to.
 	@(link_name="gtk_grid_layout_child_set_row_span")
 	grid_layout_child_set_row_span :: proc(child: ^GridLayoutChild, span: c.int) ---
+	@(link_name="gtk_grid_view_get_type")
+	grid_view_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkGridView` that uses the given @factory for
 	// mapping items to widgets.
 	//
@@ -26034,6 +26576,8 @@ foreign lib {
 	// Sets the behavior of the <kbd>Tab</kbd> and <kbd>Shift</kbd>+<kbd>Tab</kbd> keys.
 	@(link_name="gtk_grid_view_set_tab_behavior")
 	grid_view_set_tab_behavior :: proc(self: ^GridView, tab_behavior: ListTabBehavior) ---
+	@(link_name="gtk_header_bar_get_type")
+	header_bar_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkHeaderBar` widget.
 	@(link_name="gtk_header_bar_new")
 	header_bar_new :: proc() -> ^Widget ---
@@ -26113,6 +26657,8 @@ foreign lib {
 	// See also [Using GTK on Apple macOS](osx.html?native-window-controls).
 	@(link_name="gtk_header_bar_set_use_native_controls")
 	header_bar_set_use_native_controls :: proc(bar: ^HeaderBar, setting: b32) ---
+	@(link_name="gtk_im_context_get_type")
+	im_context_get_type :: proc() -> c.size_t ---
 	// Requests the platform to show an on-screen keyboard for user input.
 	//
 	// This method will return %TRUE if this request was actually performed
@@ -26246,6 +26792,8 @@ foreign lib {
 	// it in a child of the root window.
 	@(link_name="gtk_im_context_set_use_preedit")
 	im_context_set_use_preedit :: proc(context_: ^IMContext, use_preedit: b32) ---
+	@(link_name="gtk_im_context_simple_get_type")
+	im_context_simple_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkIMContextSimple`.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_im_context_simple_new")
@@ -26253,6 +26801,8 @@ foreign lib {
 	// Adds an additional table from the X11 compose file.
 	@(link_name="gtk_im_context_simple_add_compose_file")
 	im_context_simple_add_compose_file :: proc(context_simple: ^IMContextSimple, compose_file: cstring) ---
+	@(link_name="gtk_im_multicontext_get_type")
+	im_multicontext_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkIMMulticontext`.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_im_multicontext_new")
@@ -26270,6 +26820,8 @@ foreign lib {
 	// property.
 	@(link_name="gtk_im_multicontext_set_context_id")
 	im_multicontext_set_context_id :: proc(context_: ^IMMulticontext, context_id: cstring) ---
+	@(link_name="gtk_icon_paintable_get_type")
+	icon_paintable_get_type :: proc() -> c.size_t ---
 	// Creates a `GtkIconPaintable` for a file with a given size and scale.
 	//
 	// The icon can then be rendered by using it as a `GdkPaintable`.
@@ -26300,6 +26852,8 @@ foreign lib {
 	// for determining this. This behaviour may change in the future.
 	@(link_name="gtk_icon_paintable_is_symbolic")
 	icon_paintable_is_symbolic :: proc(self: ^IconPaintable) -> b32 ---
+	@(link_name="gtk_icon_theme_get_type")
+	icon_theme_get_type :: proc() -> c.size_t ---
 	// Creates a new icon theme object.
 	//
 	// Icon theme objects are used to lookup up an icon by name
@@ -26437,6 +26991,8 @@ foreign lib {
 	// this function a single icon theme object will be shared between users.
 	@(link_name="gtk_icon_theme_get_for_display")
 	icon_theme_get_for_display :: proc(display: ^gdk.Display) -> ^IconTheme ---
+	@(link_name="gtk_icon_view_get_type")
+	icon_view_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkIconView` widget
 	@(link_name="gtk_icon_view_new")
 	icon_view_new :: proc() -> ^Widget ---
@@ -26748,6 +27304,8 @@ foreign lib {
 	// method sets `GtkIconView`:reorderable to %FALSE.
 	@(link_name="gtk_icon_view_unset_model_drag_source")
 	icon_view_unset_model_drag_source :: proc(icon_view: ^IconView) ---
+	@(link_name="gtk_image_get_type")
+	image_get_type :: proc() -> c.size_t ---
 	// Creates a new empty `GtkImage` widget.
 	@(link_name="gtk_image_new")
 	image_new :: proc() -> ^Widget ---
@@ -26918,6 +27476,8 @@ foreign lib {
 	// of the icon size set by [method@Gtk.Image.set_icon_size].
 	@(link_name="gtk_image_set_pixel_size")
 	image_set_pixel_size :: proc(image: ^Image, pixel_size: c.int) ---
+	@(link_name="gtk_info_bar_get_type")
+	info_bar_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkInfoBar` object.
 	@(link_name="gtk_info_bar_new")
 	info_bar_new :: proc() -> ^Widget ---
@@ -26997,6 +27557,8 @@ foreign lib {
 	// When clicked it emits the response %GTK_RESPONSE_CLOSE.
 	@(link_name="gtk_info_bar_set_show_close_button")
 	info_bar_set_show_close_button :: proc(info_bar: ^InfoBar, setting: b32) ---
+	@(link_name="gtk_inscription_get_type")
+	inscription_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkInscription` with the given text.
 	@(link_name="gtk_inscription_new")
 	inscription_new :: proc(text: cstring) -> ^Widget ---
@@ -27095,6 +27657,8 @@ foreign lib {
 	// See the [property@Gtk.Inscription:yalign] property.
 	@(link_name="gtk_inscription_set_yalign")
 	inscription_set_yalign :: proc(self: ^Inscription, yalign: c.float) ---
+	@(link_name="gtk_keyval_trigger_get_type")
+	keyval_trigger_get_type :: proc() -> c.size_t ---
 	// Creates a `GtkShortcutTrigger` that will trigger whenever
 	// the key with the given @keyval and @modifiers is pressed.
 	// return transfer: full, nullable: false
@@ -27108,6 +27672,8 @@ foreign lib {
 	// triggering @self.
 	@(link_name="gtk_keyval_trigger_get_modifiers")
 	keyval_trigger_get_modifiers :: proc(self: ^KeyvalTrigger) -> gdk.ModifierType ---
+	@(link_name="gtk_label_get_type")
+	label_get_type :: proc() -> c.size_t ---
 	// Creates a new label with the given text inside it.
 	//
 	// You can pass `NULL` to get an empty label widget.
@@ -27472,6 +28038,8 @@ foreign lib {
 	// See the [property@Gtk.Label:yalign] property.
 	@(link_name="gtk_label_set_yalign")
 	label_set_yalign :: proc(self: ^Label, yalign: c.float) ---
+	@(link_name="gtk_layout_child_get_type")
+	layout_child_get_type :: proc() -> c.size_t ---
 	// Retrieves the `GtkWidget` associated to the given @layout_child.
 	@(link_name="gtk_layout_child_get_child_widget")
 	layout_child_get_child_widget :: proc(layout_child: ^LayoutChild) -> ^Widget ---
@@ -27479,6 +28047,8 @@ foreign lib {
 	// given @layout_child.
 	@(link_name="gtk_layout_child_get_layout_manager")
 	layout_child_get_layout_manager :: proc(layout_child: ^LayoutChild) -> ^LayoutManager ---
+	@(link_name="gtk_layout_manager_get_type")
+	layout_manager_get_type :: proc() -> c.size_t ---
 	// Assigns the given @width, @height, and @baseline to
 	// a @widget, and computes the position and sizes of the children of
 	// the @widget using the layout management policy of @manager.
@@ -27514,6 +28084,8 @@ foreign lib {
 	// more details.
 	@(link_name="gtk_layout_manager_measure")
 	layout_manager_measure :: proc(manager: ^LayoutManager, widget: ^Widget, orientation: Orientation, for_size: c.int, minimum: ^c.int, natural: ^c.int, minimum_baseline: ^c.int, natural_baseline: ^c.int) ---
+	@(link_name="gtk_level_bar_get_type")
+	level_bar_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkLevelBar`.
 	@(link_name="gtk_level_bar_new")
 	level_bar_new :: proc() -> ^Widget ---
@@ -27576,6 +28148,8 @@ foreign lib {
 	// Sets the value of the `GtkLevelBar`.
 	@(link_name="gtk_level_bar_set_value")
 	level_bar_set_value :: proc(self: ^LevelBar, value: c.double) ---
+	@(link_name="gtk_link_button_get_type")
+	link_button_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkLinkButton` with the URI as its text.
 	@(link_name="gtk_link_button_new")
 	link_button_new :: proc(uri: cstring) -> ^Widget ---
@@ -27603,6 +28177,10 @@ foreign lib {
 	// See [method@Gtk.LinkButton.get_visited] for more details.
 	@(link_name="gtk_link_button_set_visited")
 	link_button_set_visited :: proc(link_button: ^LinkButton, visited: b32) ---
+	@(link_name="gtk_list_base_get_type")
+	list_base_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_list_box_get_type")
+	list_box_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkListBox` container.
 	@(link_name="gtk_list_box_new")
 	list_box_new :: proc() -> ^Widget ---
@@ -27834,6 +28412,8 @@ foreign lib {
 	// Unselects a single row of @box, if the selection mode allows it.
 	@(link_name="gtk_list_box_unselect_row")
 	list_box_unselect_row :: proc(box: ^ListBox, row: ^ListBoxRow) ---
+	@(link_name="gtk_list_box_row_get_type")
+	list_box_row_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkListBoxRow`.
 	@(link_name="gtk_list_box_row_new")
 	list_box_row_new :: proc() -> ^Widget ---
@@ -27900,6 +28480,8 @@ foreign lib {
 	// Set whether the row can be selected.
 	@(link_name="gtk_list_box_row_set_selectable")
 	list_box_row_set_selectable :: proc(row: ^ListBoxRow, selectable: b32) ---
+	@(link_name="gtk_list_header_get_type")
+	list_header_get_type :: proc() -> c.size_t ---
 	// Gets the child previously set via gtk_list_header_set_child() or
 	// %NULL if none was set.
 	// return transfer: none, nullable: true
@@ -27937,6 +28519,8 @@ foreign lib {
 	// binding it multiple times.
 	@(link_name="gtk_list_header_set_child")
 	list_header_set_child :: proc(self: ^ListHeader, child: ^Widget) ---
+	@(link_name="gtk_list_item_get_type")
+	list_item_get_type :: proc() -> c.size_t ---
 	// Gets the accessible description of @self.
 	@(link_name="gtk_list_item_get_accessible_description")
 	list_item_get_accessible_description :: proc(self: ^ListItem) -> cstring ---
@@ -28032,6 +28616,10 @@ foreign lib {
 	// a new item, they will also be reset to be selectable by GTK.
 	@(link_name="gtk_list_item_set_selectable")
 	list_item_set_selectable :: proc(self: ^ListItem, selectable: b32) ---
+	@(link_name="gtk_list_item_factory_get_type")
+	list_item_factory_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_list_store_get_type")
+	list_store_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkListStore`.
 	//
 	// This function is meant to be used by language bindings.
@@ -28128,6 +28716,8 @@ foreign lib {
 	// unsorted stores.
 	@(link_name="gtk_list_store_swap")
 	list_store_swap :: proc(store: ^ListStore, a: ^TreeIter, b: ^TreeIter) ---
+	@(link_name="gtk_list_view_get_type")
+	list_view_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkListView` that uses the given @factory for
 	// mapping items to widgets.
 	//
@@ -28205,6 +28795,8 @@ foreign lib {
 	// focus in the listview.
 	@(link_name="gtk_list_view_set_tab_behavior")
 	list_view_set_tab_behavior :: proc(self: ^ListView, tab_behavior: ListTabBehavior) ---
+	@(link_name="gtk_lock_button_get_type")
+	lock_button_get_type :: proc() -> c.size_t ---
 	// Creates a new lock button which reflects the @permission.
 	@(link_name="gtk_lock_button_new")
 	lock_button_new :: proc(permission: ^gio.Permission) -> ^Widget ---
@@ -28215,6 +28807,8 @@ foreign lib {
 	// Sets the `GPermission` object that controls @button.
 	@(link_name="gtk_lock_button_set_permission")
 	lock_button_set_permission :: proc(button: ^LockButton, permission: ^gio.Permission) ---
+	@(link_name="gtk_map_list_model_get_type")
+	map_list_model_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkMapListModel` for the given arguments.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_map_list_model_new")
@@ -28246,6 +28840,8 @@ foreign lib {
 	// they are doing and have set up an appropriate map function.
 	@(link_name="gtk_map_list_model_set_model")
 	map_list_model_set_model :: proc(self: ^MapListModel, model: ^gio.ListModel) ---
+	@(link_name="gtk_media_controls_get_type")
+	media_controls_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkMediaControls` managing the @stream passed to it.
 	@(link_name="gtk_media_controls_new")
 	media_controls_new :: proc(stream: ^MediaStream) -> ^Widget ---
@@ -28256,6 +28852,8 @@ foreign lib {
 	// Sets the stream that is controlled by @controls.
 	@(link_name="gtk_media_controls_set_media_stream")
 	media_controls_set_media_stream :: proc(controls: ^MediaControls, stream: ^MediaStream) ---
+	@(link_name="gtk_media_file_get_type")
+	media_file_get_type :: proc() -> c.size_t ---
 	// Creates a new empty media file.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_media_file_new")
@@ -28327,6 +28925,8 @@ foreign lib {
 	// to a `GFile` and calls [method@Gtk.MediaFile.set_file].
 	@(link_name="gtk_media_file_set_resource")
 	media_file_set_resource :: proc(self: ^MediaFile, resource_path: cstring) ---
+	@(link_name="gtk_media_stream_get_type")
+	media_stream_get_type :: proc() -> c.size_t ---
 	// Sets @self into an error state.
 	//
 	// This will pause the stream (you can check for an error
@@ -28549,6 +29149,8 @@ foreign lib {
 	// The media stream must be prepared when this function is called.
 	@(link_name="gtk_media_stream_update")
 	media_stream_update :: proc(self: ^MediaStream, timestamp: i64) ---
+	@(link_name="gtk_menu_button_get_type")
+	menu_button_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkMenuButton` widget with downwards-pointing
 	// arrow as the only child.
 	//
@@ -28710,6 +29312,8 @@ foreign lib {
 	// If true, an underline in the text indicates a mnemonic.
 	@(link_name="gtk_menu_button_set_use_underline")
 	menu_button_set_use_underline :: proc(menu_button: ^MenuButton, use_underline: b32) ---
+	@(link_name="gtk_message_dialog_get_type")
+	message_dialog_get_type :: proc() -> c.size_t ---
 	// Returns the message area of the dialog.
 	//
 	// This is the box where the dialog’s primary and secondary labels
@@ -28721,12 +29325,16 @@ foreign lib {
 	// Sets the text of the message dialog.
 	@(link_name="gtk_message_dialog_set_markup")
 	message_dialog_set_markup :: proc(message_dialog: ^MessageDialog, str: cstring) ---
+	@(link_name="gtk_mnemonic_action_get_type")
+	mnemonic_action_get_type :: proc() -> c.size_t ---
 	// Gets the mnemonic action.
 	//
 	// This is an action that calls gtk_widget_mnemonic_activate()
 	// on the given widget upon activation.
 	@(link_name="gtk_mnemonic_action_get")
 	mnemonic_action_get :: proc() -> ^MnemonicAction ---
+	@(link_name="gtk_mnemonic_trigger_get_type")
+	mnemonic_trigger_get_type :: proc() -> c.size_t ---
 	// Creates a `GtkShortcutTrigger` that will trigger whenever the key with
 	// the given @keyval is pressed and mnemonics have been activated.
 	//
@@ -28738,6 +29346,8 @@ foreign lib {
 	// Gets the keyval that must be pressed to succeed triggering @self.
 	@(link_name="gtk_mnemonic_trigger_get_keyval")
 	mnemonic_trigger_get_keyval :: proc(self: ^MnemonicTrigger) -> c.uint ---
+	@(link_name="gtk_mount_operation_get_type")
+	mount_operation_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkMountOperation`.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_mount_operation_new")
@@ -28761,6 +29371,8 @@ foreign lib {
 	// `GtkMountOperation`.
 	@(link_name="gtk_mount_operation_set_parent")
 	mount_operation_set_parent :: proc(op: ^MountOperation, parent: ^Window) ---
+	@(link_name="gtk_multi_filter_get_type")
+	multi_filter_get_type :: proc() -> c.size_t ---
 	// Adds a filter.
 	@(link_name="gtk_multi_filter_append")
 	multi_filter_append :: proc(self: ^MultiFilter, filter: ^Filter) ---
@@ -28770,6 +29382,8 @@ foreign lib {
 	// nothing happens.
 	@(link_name="gtk_multi_filter_remove")
 	multi_filter_remove :: proc(self: ^MultiFilter, position: c.uint) ---
+	@(link_name="gtk_multi_selection_get_type")
+	multi_selection_get_type :: proc() -> c.size_t ---
 	// Creates a new selection to handle @model.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_multi_selection_new")
@@ -28783,6 +29397,8 @@ foreign lib {
 	// If @model is %NULL, @self will be empty.
 	@(link_name="gtk_multi_selection_set_model")
 	multi_selection_set_model :: proc(self: ^MultiSelection, model: ^gio.ListModel) ---
+	@(link_name="gtk_multi_sorter_get_type")
+	multi_sorter_get_type :: proc() -> c.size_t ---
 	// Creates a new multi sorter.
 	//
 	// This sorter compares items by trying each of the sorters
@@ -28804,6 +29420,8 @@ foreign lib {
 	// If @position is larger than the number of sorters, nothing happens.
 	@(link_name="gtk_multi_sorter_remove")
 	multi_sorter_remove :: proc(self: ^MultiSorter, position: c.uint) ---
+	@(link_name="gtk_named_action_get_type")
+	named_action_get_type :: proc() -> c.size_t ---
 	// Creates an action that when activated, activates
 	// the named action on the widget.
 	//
@@ -28817,6 +29435,8 @@ foreign lib {
 	// Returns the name of the action that will be activated.
 	@(link_name="gtk_named_action_get_action_name")
 	named_action_get_action_name :: proc(self: ^NamedAction) -> cstring ---
+	@(link_name="gtk_native_dialog_get_type")
+	native_dialog_get_type :: proc() -> c.size_t ---
 	// Destroys a dialog.
 	//
 	// When a dialog is destroyed, it will break any references it holds
@@ -28883,6 +29503,8 @@ foreign lib {
 	// Multiple calls while the dialog is visible will be ignored.
 	@(link_name="gtk_native_dialog_show")
 	native_dialog_show :: proc(self: ^NativeDialog) ---
+	@(link_name="gtk_never_trigger_get_type")
+	never_trigger_get_type :: proc() -> c.size_t ---
 	// Gets the never trigger.
 	//
 	// This is a singleton for a trigger that never triggers.
@@ -28890,6 +29512,8 @@ foreign lib {
 	// all virtual functions.
 	@(link_name="gtk_never_trigger_get")
 	never_trigger_get :: proc() -> ^NeverTrigger ---
+	@(link_name="gtk_no_selection_get_type")
+	no_selection_get_type :: proc() -> c.size_t ---
 	// Creates a new selection to handle @model.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_no_selection_new")
@@ -28903,6 +29527,8 @@ foreign lib {
 	// If @model is %NULL, this model will be empty.
 	@(link_name="gtk_no_selection_set_model")
 	no_selection_set_model :: proc(self: ^NoSelection, model: ^gio.ListModel) ---
+	@(link_name="gtk_notebook_get_type")
+	notebook_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkNotebook` widget with no pages.
 	@(link_name="gtk_notebook_new")
 	notebook_new :: proc() -> ^Widget ---
@@ -29143,15 +29769,21 @@ foreign lib {
 	// via drag and drop or not.
 	@(link_name="gtk_notebook_set_tab_reorderable")
 	notebook_set_tab_reorderable :: proc(notebook: ^Notebook, child: ^Widget, reorderable: b32) ---
+	@(link_name="gtk_notebook_page_get_type")
+	notebook_page_get_type :: proc() -> c.size_t ---
 	// Returns the notebook child to which @page belongs.
 	@(link_name="gtk_notebook_page_get_child")
 	notebook_page_get_child :: proc(page: ^NotebookPage) -> ^Widget ---
+	@(link_name="gtk_nothing_action_get_type")
+	nothing_action_get_type :: proc() -> c.size_t ---
 	// Gets the nothing action.
 	//
 	// This is an action that does nothing and where
 	// activating it always fails.
 	@(link_name="gtk_nothing_action_get")
 	nothing_action_get :: proc() -> ^NothingAction ---
+	@(link_name="gtk_numeric_sorter_get_type")
+	numeric_sorter_get_type :: proc() -> c.size_t ---
 	// Creates a new numeric sorter using the given @expression.
 	//
 	// Smaller numbers will be sorted first. You can call
@@ -29178,6 +29810,8 @@ foreign lib {
 	// Sets whether to sort smaller numbers before larger ones.
 	@(link_name="gtk_numeric_sorter_set_sort_order")
 	numeric_sorter_set_sort_order :: proc(self: ^NumericSorter, sort_order: SortType) ---
+	@(link_name="gtk_object_expression_get_type")
+	object_expression_get_type :: proc() -> c.size_t ---
 	// Creates an expression evaluating to the given `object` with a weak reference.
 	//
 	// Once the `object` is disposed, it will fail to evaluate.
@@ -29192,6 +29826,8 @@ foreign lib {
 	// return transfer: none, nullable: true
 	@(link_name="gtk_object_expression_get_object")
 	object_expression_get_object :: proc(expression: ^ObjectExpression) -> ^gobject.Object ---
+	@(link_name="gtk_overlay_get_type")
+	overlay_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkOverlay`.
 	@(link_name="gtk_overlay_new")
 	overlay_new :: proc() -> ^Widget ---
@@ -29232,10 +29868,14 @@ foreign lib {
 	// be drawn outside of @overlay's allocation if they are too large.
 	@(link_name="gtk_overlay_set_measure_overlay")
 	overlay_set_measure_overlay :: proc(overlay: ^Overlay, widget: ^Widget, measure: b32) ---
+	@(link_name="gtk_overlay_layout_get_type")
+	overlay_layout_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkOverlayLayout` instance.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_overlay_layout_new")
 	overlay_layout_new :: proc() -> ^LayoutManager ---
+	@(link_name="gtk_overlay_layout_child_get_type")
+	overlay_layout_child_get_type :: proc() -> c.size_t ---
 	// Retrieves whether the child is clipped.
 	@(link_name="gtk_overlay_layout_child_get_clip_overlay")
 	overlay_layout_child_get_clip_overlay :: proc(child: ^OverlayLayoutChild) -> b32 ---
@@ -29248,6 +29888,8 @@ foreign lib {
 	// Sets whether to measure this child.
 	@(link_name="gtk_overlay_layout_child_set_measure")
 	overlay_layout_child_set_measure :: proc(child: ^OverlayLayoutChild, measure: b32) ---
+	@(link_name="gtk_pad_controller_get_type")
+	pad_controller_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkPadController` that will associate events from @pad to
 	// actions.
 	//
@@ -29282,6 +29924,8 @@ foreign lib {
 	// See [struct@Gtk.PadActionEntry] and [method@Gtk.PadController.set_action].
 	@(link_name="gtk_pad_controller_set_action_entries")
 	pad_controller_set_action_entries :: proc(controller: ^PadController, entries: [^]PadActionEntry, n_entries: c.int) ---
+	@(link_name="gtk_page_setup_get_type")
+	page_setup_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkPageSetup`.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_page_setup_new")
@@ -29402,6 +30046,8 @@ foreign lib {
 	// This function adds the page setup from @setup to @key_file.
 	@(link_name="gtk_page_setup_to_key_file")
 	page_setup_to_key_file :: proc(setup: ^PageSetup, key_file: ^glib.KeyFile, group_name: cstring) ---
+	@(link_name="gtk_page_setup_unix_dialog_get_type")
+	page_setup_unix_dialog_get_type :: proc() -> c.size_t ---
 	// Creates a new page setup dialog.
 	@(link_name="gtk_page_setup_unix_dialog_new")
 	page_setup_unix_dialog_new :: proc(title: cstring, parent: ^Window) -> ^Widget ---
@@ -29420,6 +30066,8 @@ foreign lib {
 	// takes its values.
 	@(link_name="gtk_page_setup_unix_dialog_set_print_settings")
 	page_setup_unix_dialog_set_print_settings :: proc(dialog: ^PageSetupUnixDialog, print_settings: ^PrintSettings) ---
+	@(link_name="gtk_paned_get_type")
+	paned_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkPaned` widget.
 	@(link_name="gtk_paned_new")
 	paned_new :: proc(orientation: Orientation) -> ^Widget ---
@@ -29477,6 +30125,10 @@ foreign lib {
 	// Sets whether the separator should be wide.
 	@(link_name="gtk_paned_set_wide_handle")
 	paned_set_wide_handle :: proc(paned: ^Paned, wide: b32) ---
+	@(link_name="gtk_param_expression_get_type")
+	param_expression_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_password_entry_get_type")
+	password_entry_get_type :: proc() -> c.size_t ---
 	// Creates a `GtkPasswordEntry`.
 	@(link_name="gtk_password_entry_new")
 	password_entry_new :: proc() -> ^Widget ---
@@ -29498,10 +30150,14 @@ foreign lib {
 	// Setting this to %FALSE also hides the text again.
 	@(link_name="gtk_password_entry_set_show_peek_icon")
 	password_entry_set_show_peek_icon :: proc(entry: ^PasswordEntry, show_peek_icon: b32) ---
+	@(link_name="gtk_password_entry_buffer_get_type")
+	password_entry_buffer_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkEntryBuffer` using secure memory allocations.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_password_entry_buffer_new")
 	password_entry_buffer_new :: proc() -> ^EntryBuffer ---
+	@(link_name="gtk_picture_get_type")
+	picture_get_type :: proc() -> c.size_t ---
 	// Creates a new empty `GtkPicture` widget.
 	@(link_name="gtk_picture_new")
 	picture_new :: proc() -> ^Widget ---
@@ -29662,6 +30318,8 @@ foreign lib {
 	// This is a utility function that calls [method@Gtk.Picture.set_file].
 	@(link_name="gtk_picture_set_resource")
 	picture_set_resource :: proc(self: ^Picture, resource_path: cstring) ---
+	@(link_name="gtk_popover_get_type")
+	popover_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkPopover`.
 	@(link_name="gtk_popover_new")
 	popover_new :: proc() -> ^Widget ---
@@ -29773,6 +30431,8 @@ foreign lib {
 	// `GtkPopover` may choose to appear on the opposite side.
 	@(link_name="gtk_popover_set_position")
 	popover_set_position :: proc(popover: ^Popover, position: PositionType) ---
+	@(link_name="gtk_popover_bin_get_type")
+	popover_bin_get_type :: proc() -> c.size_t ---
 	// Creates a new popover bin widget.
 	@(link_name="gtk_popover_bin_new")
 	popover_bin_new :: proc() -> ^Widget ---
@@ -29839,6 +30499,8 @@ foreign lib {
 	// See: [method@Gtk.PopoverBin.set_menu_model]
 	@(link_name="gtk_popover_bin_set_popover")
 	popover_bin_set_popover :: proc(self: ^PopoverBin, popover: ^Popover) ---
+	@(link_name="gtk_popover_menu_get_type")
+	popover_menu_get_type :: proc() -> c.size_t ---
 	// Creates a `GtkPopoverMenu` and populates it according to @model.
 	//
 	// The created buttons are connected to actions found in the
@@ -29893,6 +30555,8 @@ foreign lib {
 	// to @model.
 	@(link_name="gtk_popover_menu_set_menu_model")
 	popover_menu_set_menu_model :: proc(popover: ^PopoverMenu, model: ^gio.MenuModel) ---
+	@(link_name="gtk_popover_menu_bar_get_type")
+	popover_menu_bar_get_type :: proc() -> c.size_t ---
 	// Creates a `GtkPopoverMenuBar` from a `GMenuModel`.
 	@(link_name="gtk_popover_menu_bar_new_from_model")
 	popover_menu_bar_new_from_model :: proc(model: ^gio.MenuModel) -> ^Widget ---
@@ -29914,6 +30578,8 @@ foreign lib {
 	// its contents.
 	@(link_name="gtk_popover_menu_bar_set_menu_model")
 	popover_menu_bar_set_menu_model :: proc(bar: ^PopoverMenuBar, model: ^gio.MenuModel) ---
+	@(link_name="gtk_print_context_get_type")
+	print_context_get_type :: proc() -> c.size_t ---
 	// Creates a new `PangoContext` that can be used with the
 	// `GtkPrintContext`.
 	// return transfer: full, nullable: false
@@ -29962,6 +30628,8 @@ foreign lib {
 	// case.
 	@(link_name="gtk_print_context_set_cairo_context")
 	print_context_set_cairo_context :: proc(context_: ^PrintContext, cr: ^cairo.Context, dpi_x: c.double, dpi_y: c.double) ---
+	@(link_name="gtk_print_dialog_get_type")
+	print_dialog_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkPrintDialog` object.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_print_dialog_new")
@@ -30069,6 +30737,8 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name="gtk_print_dialog_setup_finish")
 	print_dialog_setup_finish :: proc(self: ^PrintDialog, result: ^gio.AsyncResult, error_: ^^glib.Error) -> ^PrintSetup ---
+	@(link_name="gtk_print_job_get_type")
+	print_job_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkPrintJob`.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_print_job_new")
@@ -30191,6 +30861,8 @@ foreign lib {
 	// so it should not be enabled unless needed.
 	@(link_name="gtk_print_job_set_track_print_status")
 	print_job_set_track_print_status :: proc(job: ^PrintJob, track_status: b32) ---
+	@(link_name="gtk_print_operation_get_type")
+	print_operation_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkPrintOperation`.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_print_operation_new")
@@ -30452,6 +31124,8 @@ foreign lib {
 	// is at the top left corner of the imageable area (i.e. inside the margins).
 	@(link_name="gtk_print_operation_set_use_full_page")
 	print_operation_set_use_full_page :: proc(op: ^PrintOperation, full_page: b32) ---
+	@(link_name="gtk_print_settings_get_type")
+	print_settings_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkPrintSettings` object.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_print_settings_new")
@@ -30748,6 +31422,8 @@ foreign lib {
 	// This has the same effect as setting the value to %NULL.
 	@(link_name="gtk_print_settings_unset")
 	print_settings_unset :: proc(settings: ^PrintSettings, key: cstring) ---
+	@(link_name="gtk_print_unix_dialog_get_type")
+	print_unix_dialog_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkPrintUnixDialog`.
 	@(link_name="gtk_print_unix_dialog_new")
 	print_unix_dialog_new :: proc(title: cstring, parent: ^Window) -> ^Widget ---
@@ -30821,6 +31497,8 @@ foreign lib {
 	// Sets whether the print dialog allows user to print a selection.
 	@(link_name="gtk_print_unix_dialog_set_support_selection")
 	print_unix_dialog_set_support_selection :: proc(dialog: ^PrintUnixDialog, support_selection: b32) ---
+	@(link_name="gtk_printer_get_type")
+	printer_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkPrinter`.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_printer_new")
@@ -30932,6 +31610,8 @@ foreign lib {
 	// will be emitted on @printer.
 	@(link_name="gtk_printer_request_details")
 	printer_request_details :: proc(printer: ^Printer) ---
+	@(link_name="gtk_progress_bar_get_type")
+	progress_bar_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkProgressBar`.
 	@(link_name="gtk_progress_bar_new")
 	progress_bar_new :: proc() -> ^Widget ---
@@ -31020,6 +31700,8 @@ foreign lib {
 	// [property@Gtk.ProgressBar:show-text] is %TRUE.
 	@(link_name="gtk_progress_bar_set_text")
 	progress_bar_set_text :: proc(pbar: ^ProgressBar, text: cstring) ---
+	@(link_name="gtk_property_expression_get_type")
+	property_expression_get_type :: proc() -> c.size_t ---
 	// Creates an expression that looks up a property.
 	//
 	// The object to use is found by evaluating the `expression`,
@@ -31053,6 +31735,8 @@ foreign lib {
 	// a property expression.
 	@(link_name="gtk_property_expression_get_pspec")
 	property_expression_get_pspec :: proc(expression: ^PropertyExpression) -> ^gobject.ParamSpec ---
+	@(link_name="gtk_range_get_type")
+	range_get_type :: proc() -> c.size_t ---
 	// Get the adjustment which is the “model” object for `GtkRange`.
 	@(link_name="gtk_range_get_adjustment")
 	range_get_adjustment :: proc(range: ^Range) -> ^Adjustment ---
@@ -31192,6 +31876,8 @@ foreign lib {
 	// [signal@Gtk.Range::value-changed] signal if the value changes.
 	@(link_name="gtk_range_set_value")
 	range_set_value :: proc(range: ^Range, value: c.double) ---
+	@(link_name="gtk_recent_manager_get_type")
+	recent_manager_get_type :: proc() -> c.size_t ---
 	// Creates a new recent manager object.
 	//
 	// Recent manager objects are used to handle the list of recently used
@@ -31268,6 +31954,8 @@ foreign lib {
 	// in your application without caring about memory management.
 	@(link_name="gtk_recent_manager_get_default")
 	recent_manager_get_default :: proc() -> ^RecentManager ---
+	@(link_name="gtk_revealer_get_type")
+	revealer_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkRevealer`.
 	@(link_name="gtk_revealer_new")
 	revealer_new :: proc() -> ^Widget ---
@@ -31315,6 +32003,8 @@ foreign lib {
 	// Available types include various kinds of fades and slides.
 	@(link_name="gtk_revealer_set_transition_type")
 	revealer_set_transition_type :: proc(revealer: ^Revealer, transition: RevealerTransitionType) ---
+	@(link_name="gtk_scale_get_type")
+	scale_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkScale`.
 	@(link_name="gtk_scale_new")
 	scale_new :: proc(orientation: Orientation, adjustment: ^Adjustment) -> ^Widget ---
@@ -31413,6 +32103,8 @@ foreign lib {
 	// Sets the position in which the current value is displayed.
 	@(link_name="gtk_scale_set_value_pos")
 	scale_set_value_pos :: proc(scale: ^Scale, pos: PositionType) ---
+	@(link_name="gtk_scale_button_get_type")
+	scale_button_get_type :: proc() -> c.size_t ---
 	// Creates a `GtkScaleButton`.
 	//
 	// The new scale button has a range between @min and @max,
@@ -31466,6 +32158,8 @@ foreign lib {
 	// signal if the value changes.
 	@(link_name="gtk_scale_button_set_value")
 	scale_button_set_value :: proc(button: ^ScaleButton, value: c.double) ---
+	@(link_name="gtk_scrollbar_get_type")
+	scrollbar_get_type :: proc() -> c.size_t ---
 	// Creates a new scrollbar with the given orientation.
 	@(link_name="gtk_scrollbar_new")
 	scrollbar_new :: proc(orientation: Orientation, adjustment: ^Adjustment) -> ^Widget ---
@@ -31475,6 +32169,8 @@ foreign lib {
 	// Makes the scrollbar use the given adjustment.
 	@(link_name="gtk_scrollbar_set_adjustment")
 	scrollbar_set_adjustment :: proc(self: ^Scrollbar, adjustment: ^Adjustment) ---
+	@(link_name="gtk_scrolled_window_get_type")
+	scrolled_window_get_type :: proc() -> c.size_t ---
 	// Creates a new scrolled window.
 	@(link_name="gtk_scrolled_window_new")
 	scrolled_window_new :: proc() -> ^Widget ---
@@ -31639,6 +32335,8 @@ foreign lib {
 	// it defaults to %GTK_CORNER_TOP_LEFT.
 	@(link_name="gtk_scrolled_window_unset_placement")
 	scrolled_window_unset_placement :: proc(scrolled_window: ^ScrolledWindow) ---
+	@(link_name="gtk_search_bar_get_type")
+	search_bar_get_type :: proc() -> c.size_t ---
 	// Creates a `GtkSearchBar`.
 	//
 	// You will need to tell it about which widget is going to be your text
@@ -31694,6 +32392,8 @@ foreign lib {
 	// of the toggle button.
 	@(link_name="gtk_search_bar_set_show_close_button")
 	search_bar_set_show_close_button :: proc(bar: ^SearchBar, visible: b32) ---
+	@(link_name="gtk_search_entry_get_type")
+	search_entry_get_type :: proc() -> c.size_t ---
 	// Creates a `GtkSearchEntry`.
 	@(link_name="gtk_search_entry_new")
 	search_entry_new :: proc() -> ^Widget ---
@@ -31747,6 +32447,8 @@ foreign lib {
 	// [signal@Gtk.SearchEntry::search-changed] signal being emitted.
 	@(link_name="gtk_search_entry_set_search_delay")
 	search_entry_set_search_delay :: proc(entry: ^SearchEntry, delay: c.uint) ---
+	@(link_name="gtk_selection_filter_model_get_type")
+	selection_filter_model_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkSelectionFilterModel` that will include the
 	// selected items from the underlying selection model.
 	// return transfer: full, nullable: false
@@ -31764,9 +32466,13 @@ foreign lib {
 	// types match.
 	@(link_name="gtk_selection_filter_model_set_model")
 	selection_filter_model_set_model :: proc(self: ^SelectionFilterModel, model: ^SelectionModel) ---
+	@(link_name="gtk_separator_get_type")
+	separator_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkSeparator` with the given orientation.
 	@(link_name="gtk_separator_new")
 	separator_new :: proc(orientation: Orientation) -> ^Widget ---
+	@(link_name="gtk_settings_get_type")
+	settings_get_type :: proc() -> c.size_t ---
 	// Undoes the effect of calling g_object_set() to install an
 	// application-specific value for a setting.
 	//
@@ -31784,6 +32490,8 @@ foreign lib {
 	// Gets the `GtkSettings` object for @display, creating it if necessary.
 	@(link_name="gtk_settings_get_for_display")
 	settings_get_for_display :: proc(display: ^gdk.Display) -> ^Settings ---
+	@(link_name="gtk_shortcut_get_type")
+	shortcut_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkShortcut` that is triggered by
 	// @trigger and then activates @action.
 	// return transfer: full, nullable: false
@@ -31810,6 +32518,8 @@ foreign lib {
 	// Sets the new trigger for @self to be @trigger.
 	@(link_name="gtk_shortcut_set_trigger")
 	shortcut_set_trigger :: proc(self: ^Shortcut, trigger: ^ShortcutTrigger) ---
+	@(link_name="gtk_shortcut_action_get_type")
+	shortcut_action_get_type :: proc() -> c.size_t ---
 	// Tries to parse the given string into an action.
 	//
 	// On success, the parsed action is returned. When parsing
@@ -31849,6 +32559,8 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name="gtk_shortcut_action_to_string")
 	shortcut_action_to_string :: proc(self: ^ShortcutAction) -> cstring ---
+	@(link_name="gtk_shortcut_controller_get_type")
+	shortcut_controller_get_type :: proc() -> c.size_t ---
 	// Creates a new shortcut controller.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_shortcut_controller_new")
@@ -31908,6 +32620,8 @@ foreign lib {
 	// when the widget has focus.
 	@(link_name="gtk_shortcut_controller_set_scope")
 	shortcut_controller_set_scope :: proc(self: ^ShortcutController, scope: ShortcutScope) ---
+	@(link_name="gtk_shortcut_label_get_type")
+	shortcut_label_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkShortcutLabel` with @accelerator set.
 	@(link_name="gtk_shortcut_label_new")
 	shortcut_label_new :: proc(accelerator: cstring) -> ^Widget ---
@@ -31925,6 +32639,8 @@ foreign lib {
 	// Sets the text to be displayed by @self when no accelerator is set.
 	@(link_name="gtk_shortcut_label_set_disabled_text")
 	shortcut_label_set_disabled_text :: proc(self: ^ShortcutLabel, disabled_text: cstring) ---
+	@(link_name="gtk_shortcut_trigger_get_type")
+	shortcut_trigger_get_type :: proc() -> c.size_t ---
 	// Tries to parse the given string into a trigger.
 	//
 	// On success, the parsed trigger is returned.
@@ -32012,6 +32728,8 @@ foreign lib {
 	// Checks if the given @event triggers @self.
 	@(link_name="gtk_shortcut_trigger_trigger")
 	shortcut_trigger_trigger :: proc(self: ^ShortcutTrigger, event: ^gdk.Event, enable_mnemonics: b32) -> gdk.KeyMatch ---
+	@(link_name="gtk_shortcuts_group_get_type")
+	shortcuts_group_get_type :: proc() -> c.size_t ---
 	// Adds a shortcut to the shortcuts group.
 	//
 	// This is the programmatic equivalent to using [class@Gtk.Builder] and a
@@ -32019,6 +32737,8 @@ foreign lib {
 	// appropriate as `GtkShortcutsGroup` manages its children internally.
 	@(link_name="gtk_shortcuts_group_add_shortcut")
 	shortcuts_group_add_shortcut :: proc(self: ^ShortcutsGroup, shortcut: ^ShortcutsShortcut) ---
+	@(link_name="gtk_shortcuts_section_get_type")
+	shortcuts_section_get_type :: proc() -> c.size_t ---
 	// Adds a group to the shortcuts section.
 	//
 	// This is the programmatic equivalent to using [class@Gtk.Builder] and a
@@ -32028,6 +32748,10 @@ foreign lib {
 	// `GtkShortcutsSection` manages its children internally.
 	@(link_name="gtk_shortcuts_section_add_group")
 	shortcuts_section_add_group :: proc(self: ^ShortcutsSection, group: ^ShortcutsGroup) ---
+	@(link_name="gtk_shortcuts_shortcut_get_type")
+	shortcuts_shortcut_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_shortcuts_window_get_type")
+	shortcuts_window_get_type :: proc() -> c.size_t ---
 	// Adds a section to the shortcuts window.
 	//
 	// This is the programmatic equivalent to using [class@Gtk.Builder] and a
@@ -32037,6 +32761,8 @@ foreign lib {
 	// window manages its children internally.
 	@(link_name="gtk_shortcuts_window_add_section")
 	shortcuts_window_add_section :: proc(self: ^ShortcutsWindow, section: ^ShortcutsSection) ---
+	@(link_name="gtk_signal_action_get_type")
+	signal_action_get_type :: proc() -> c.size_t ---
 	// Creates an action that when activated, emits the given action signal
 	// on the provided widget.
 	//
@@ -32047,12 +32773,16 @@ foreign lib {
 	// Returns the name of the signal that will be emitted.
 	@(link_name="gtk_signal_action_get_signal_name")
 	signal_action_get_signal_name :: proc(self: ^SignalAction) -> cstring ---
+	@(link_name="gtk_signal_list_item_factory_get_type")
+	signal_list_item_factory_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkSignalListItemFactory`.
 	//
 	// You need to connect signal handlers before you use it.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_signal_list_item_factory_new")
 	signal_list_item_factory_new :: proc() -> ^ListItemFactory ---
+	@(link_name="gtk_single_selection_get_type")
+	single_selection_get_type :: proc() -> c.size_t ---
 	// Creates a new selection to handle @model.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_single_selection_new")
@@ -32111,6 +32841,8 @@ foreign lib {
 	// is set to %FALSE.
 	@(link_name="gtk_single_selection_set_selected")
 	single_selection_set_selected :: proc(self: ^SingleSelection, position: c.uint) ---
+	@(link_name="gtk_size_group_get_type")
+	size_group_get_type :: proc() -> c.size_t ---
 	// Create a new `GtkSizeGroup`.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_size_group_new")
@@ -32146,6 +32878,8 @@ foreign lib {
 	// in both directions (%GTK_SIZE_GROUP_BOTH).
 	@(link_name="gtk_size_group_set_mode")
 	size_group_set_mode :: proc(size_group: ^SizeGroup, mode: SizeGroupMode) ---
+	@(link_name="gtk_slice_list_model_get_type")
+	slice_list_model_get_type :: proc() -> c.size_t ---
 	// Creates a new slice model.
 	//
 	// It presents the slice from @offset to offset + @size
@@ -32181,6 +32915,8 @@ foreign lib {
 	// or the model sliced from doesn't have enough items.
 	@(link_name="gtk_slice_list_model_set_size")
 	slice_list_model_set_size :: proc(self: ^SliceListModel, size: c.uint) ---
+	@(link_name="gtk_snapshot_get_type")
+	snapshot_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkSnapshot`.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_snapshot_new")
@@ -32558,6 +33294,8 @@ foreign lib {
 	// Translates @snapshot's coordinate system by @point.
 	@(link_name="gtk_snapshot_translate_3d")
 	snapshot_translate_3d :: proc(snapshot: ^Snapshot, point: ^graphene.Point3D) ---
+	@(link_name="gtk_sort_list_model_get_type")
+	sort_list_model_get_type :: proc() -> c.size_t ---
 	// Creates a new sort list model that uses the @sorter to sort @model.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_sort_list_model_new")
@@ -32628,6 +33366,8 @@ foreign lib {
 	// Sets a new sorter on @self.
 	@(link_name="gtk_sort_list_model_set_sorter")
 	sort_list_model_set_sorter :: proc(self: ^SortListModel, sorter: ^Sorter) ---
+	@(link_name="gtk_sorter_get_type")
+	sorter_get_type :: proc() -> c.size_t ---
 	// Notifies all users of the sorter that it has changed.
 	//
 	// This emits the [signal@Gtk.Sorter::changed] signal. Users
@@ -32664,6 +33404,8 @@ foreign lib {
 	// This function is intended to allow optimizations.
 	@(link_name="gtk_sorter_get_order")
 	sorter_get_order :: proc(self: ^Sorter) -> SorterOrder ---
+	@(link_name="gtk_spin_button_get_type")
+	spin_button_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkSpinButton`.
 	@(link_name="gtk_spin_button_new")
 	spin_button_new :: proc(adjustment: ^Adjustment, climb_rate: c.double, digits: c.uint) -> ^Widget ---
@@ -32793,6 +33535,8 @@ foreign lib {
 	// Manually force an update of the spin button.
 	@(link_name="gtk_spin_button_update")
 	spin_button_update :: proc(spin_button: ^SpinButton) ---
+	@(link_name="gtk_spinner_get_type")
+	spinner_get_type :: proc() -> c.size_t ---
 	// Returns a new spinner widget. Not yet started.
 	@(link_name="gtk_spinner_new")
 	spinner_new :: proc() -> ^Widget ---
@@ -32808,6 +33552,8 @@ foreign lib {
 	// Stops the animation of the spinner.
 	@(link_name="gtk_spinner_stop")
 	spinner_stop :: proc(spinner: ^Spinner) ---
+	@(link_name="gtk_stack_get_type")
+	stack_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkStack`.
 	@(link_name="gtk_stack_new")
 	stack_new :: proc() -> ^Widget ---
@@ -32946,6 +33692,8 @@ foreign lib {
 	// child of @stack.
 	@(link_name="gtk_stack_set_visible_child_name")
 	stack_set_visible_child_name :: proc(stack: ^Stack, name: cstring) ---
+	@(link_name="gtk_stack_page_get_type")
+	stack_page_get_type :: proc() -> c.size_t ---
 	// Returns the stack child to which @self belongs.
 	@(link_name="gtk_stack_page_get_child")
 	stack_page_get_child :: proc(self: ^StackPage) -> ^Widget ---
@@ -32991,6 +33739,8 @@ foreign lib {
 	// Sets whether @page is visible in its `GtkStack`.
 	@(link_name="gtk_stack_page_set_visible")
 	stack_page_set_visible :: proc(self: ^StackPage, visible: b32) ---
+	@(link_name="gtk_stack_sidebar_get_type")
+	stack_sidebar_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkStackSidebar`.
 	@(link_name="gtk_stack_sidebar_new")
 	stack_sidebar_new :: proc() -> ^Widget ---
@@ -33004,6 +33754,8 @@ foreign lib {
 	// the order and items within the given `GtkStack`.
 	@(link_name="gtk_stack_sidebar_set_stack")
 	stack_sidebar_set_stack :: proc(self: ^StackSidebar, stack: ^Stack) ---
+	@(link_name="gtk_stack_switcher_get_type")
+	stack_switcher_get_type :: proc() -> c.size_t ---
 	// Create a new `GtkStackSwitcher`.
 	@(link_name="gtk_stack_switcher_new")
 	stack_switcher_new :: proc() -> ^Widget ---
@@ -33014,6 +33766,8 @@ foreign lib {
 	// Sets the stack to control.
 	@(link_name="gtk_stack_switcher_set_stack")
 	stack_switcher_set_stack :: proc(switcher: ^StackSwitcher, stack: ^Stack) ---
+	@(link_name="gtk_statusbar_get_type")
+	statusbar_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkStatusbar` ready for messages.
 	@(link_name="gtk_statusbar_new")
 	statusbar_new :: proc() -> ^Widget ---
@@ -33042,6 +33796,8 @@ foreign lib {
 	// stack with the exact @context_id.
 	@(link_name="gtk_statusbar_remove_all")
 	statusbar_remove_all :: proc(statusbar: ^Statusbar, context_id: c.uint) ---
+	@(link_name="gtk_string_filter_get_type")
+	string_filter_get_type :: proc() -> c.size_t ---
 	// Creates a new string filter.
 	//
 	// You will want to set up the filter by providing a string to search for
@@ -33079,6 +33835,8 @@ foreign lib {
 	// Sets the string to search for.
 	@(link_name="gtk_string_filter_set_search")
 	string_filter_set_search :: proc(self: ^StringFilter, search: cstring) ---
+	@(link_name="gtk_string_list_get_type")
+	string_list_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkStringList` with the given @strings.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_string_list_new")
@@ -33134,6 +33892,8 @@ foreign lib {
 	// ```
 	@(link_name="gtk_string_list_take")
 	string_list_take :: proc(self: ^StringList, string_: cstring) ---
+	@(link_name="gtk_string_object_get_type")
+	string_object_get_type :: proc() -> c.size_t ---
 	// Wraps a string in an object for use with `GListModel`.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_string_object_new")
@@ -33141,6 +33901,8 @@ foreign lib {
 	// Returns the string contained in a `GtkStringObject`.
 	@(link_name="gtk_string_object_get_string")
 	string_object_get_string :: proc(self: ^StringObject) -> cstring ---
+	@(link_name="gtk_string_sorter_get_type")
+	string_sorter_get_type :: proc() -> c.size_t ---
 	// Creates a new string sorter that compares items using the given
 	// @expression.
 	//
@@ -33170,6 +33932,8 @@ foreign lib {
 	// Sets whether the sorter will ignore case differences.
 	@(link_name="gtk_string_sorter_set_ignore_case")
 	string_sorter_set_ignore_case :: proc(self: ^StringSorter, ignore_case: b32) ---
+	@(link_name="gtk_style_context_get_type")
+	style_context_get_type :: proc() -> c.size_t ---
 	// Adds a style class to @context, so later uses of the
 	// style context will make use of this new class for styling.
 	//
@@ -33299,6 +34063,8 @@ foreign lib {
 	// Removes @provider from the global style providers list in @display.
 	@(link_name="gtk_style_context_remove_provider_for_display")
 	style_context_remove_provider_for_display :: proc(display: ^gdk.Display, provider: ^StyleProvider) ---
+	@(link_name="gtk_svg_get_type")
+	svg_get_type :: proc() -> c.size_t ---
 	// Creates a new, empty SVG paintable.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_svg_new")
@@ -33400,6 +34166,8 @@ foreign lib {
 	// Serializes the paintable, and saves the result to a file.
 	@(link_name="gtk_svg_write_to_file")
 	svg_write_to_file :: proc(self: ^Svg, filename: cstring, error_: ^^glib.Error) -> b32 ---
+	@(link_name="gtk_switch_get_type")
+	switch_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkSwitch` widget.
 	@(link_name="gtk_switch_new")
 	switch_new :: proc() -> ^Widget ---
@@ -33420,6 +34188,8 @@ foreign lib {
 	// See [signal@Gtk.Switch::state-set] for details.
 	@(link_name="gtk_switch_set_state")
 	switch_set_state :: proc(self: ^Switch, state: b32) ---
+	@(link_name="gtk_text_get_type")
+	text_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkText`.
 	@(link_name="gtk_text_new")
 	text_new :: proc() -> ^Widget ---
@@ -33619,6 +34389,8 @@ foreign lib {
 	// After calling this, the default invisible char is used again.
 	@(link_name="gtk_text_unset_invisible_char")
 	text_unset_invisible_char :: proc(self: ^Text) ---
+	@(link_name="gtk_text_buffer_get_type")
+	text_buffer_get_type :: proc() -> c.size_t ---
 	// Creates a new text buffer.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_text_buffer_new")
@@ -34209,6 +34981,8 @@ foreign lib {
 	// Undoes the last undoable action on the buffer, if there is one.
 	@(link_name="gtk_text_buffer_undo")
 	text_buffer_undo :: proc(buffer: ^TextBuffer) ---
+	@(link_name="gtk_text_child_anchor_get_type")
+	text_child_anchor_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkTextChildAnchor`.
 	//
 	// Usually you would then insert it into a `GtkTextBuffer` with
@@ -34241,6 +35015,8 @@ foreign lib {
 	// return transfer: container, nullable: false
 	@(link_name="gtk_text_child_anchor_get_widgets")
 	text_child_anchor_get_widgets :: proc(anchor: ^TextChildAnchor, out_len: ^c.uint) -> [^]^Widget ---
+	@(link_name="gtk_text_mark_get_type")
+	text_mark_get_type :: proc() -> c.size_t ---
 	// Creates a text mark.
 	//
 	// Add it to a buffer using [method@Gtk.TextBuffer.add_mark].
@@ -34291,6 +35067,8 @@ foreign lib {
 	// Marks are not visible by default.
 	@(link_name="gtk_text_mark_set_visible")
 	text_mark_set_visible :: proc(mark: ^TextMark, setting: b32) ---
+	@(link_name="gtk_text_tag_get_type")
+	text_tag_get_type :: proc() -> c.size_t ---
 	// Creates a `GtkTextTag`.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_text_tag_new")
@@ -34321,6 +35099,8 @@ foreign lib {
 	// which adds the tag to the buffer’s table automatically.
 	@(link_name="gtk_text_tag_set_priority")
 	text_tag_set_priority :: proc(tag: ^TextTag, priority: c.int) ---
+	@(link_name="gtk_text_tag_table_get_type")
+	text_tag_table_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkTextTagTable`.
 	//
 	// The table contains no tags by default.
@@ -34356,6 +35136,8 @@ foreign lib {
 	// a reference to it.
 	@(link_name="gtk_text_tag_table_remove")
 	text_tag_table_remove :: proc(table: ^TextTagTable, tag: ^TextTag) ---
+	@(link_name="gtk_text_view_get_type")
+	text_view_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkTextView`.
 	//
 	// If you don’t call [method@Gtk.TextView.set_buffer] before using the
@@ -34874,6 +35656,8 @@ foreign lib {
 	// coordinates.
 	@(link_name="gtk_text_view_window_to_buffer_coords")
 	text_view_window_to_buffer_coords :: proc(text_view: ^TextView, win: TextWindowType, window_x: c.int, window_y: c.int, buffer_x: ^c.int, buffer_y: ^c.int) ---
+	@(link_name="gtk_toggle_button_get_type")
+	toggle_button_get_type :: proc() -> c.size_t ---
 	// Creates a new toggle button.
 	//
 	// A widget should be packed into the button, as in [ctor@Gtk.Button.new].
@@ -34919,6 +35703,8 @@ foreign lib {
 	// Emits the ::toggled signal on the `GtkToggleButton`.
 	@(link_name="gtk_toggle_button_toggled")
 	toggle_button_toggled :: proc(toggle_button: ^ToggleButton) ---
+	@(link_name="gtk_tooltip_get_type")
+	tooltip_get_type :: proc() -> c.size_t ---
 	// Replaces the widget packed into the tooltip with
 	// @custom_widget. @custom_widget does not get destroyed when the tooltip goes
 	// away.
@@ -34963,6 +35749,8 @@ foreign lib {
 	// gtk_tree_view_set_tooltip_cell().
 	@(link_name="gtk_tooltip_set_tip_area")
 	tooltip_set_tip_area :: proc(tooltip: ^Tooltip, rect: ^gdk.Rectangle) ---
+	@(link_name="gtk_tree_expander_get_type")
+	tree_expander_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkTreeExpander`
 	@(link_name="gtk_tree_expander_new")
 	tree_expander_new :: proc() -> ^Widget ---
@@ -35008,6 +35796,8 @@ foreign lib {
 	// Sets the tree list row that this expander should manage.
 	@(link_name="gtk_tree_expander_set_list_row")
 	tree_expander_set_list_row :: proc(self: ^TreeExpander, list_row: ^TreeListRow) ---
+	@(link_name="gtk_tree_list_model_get_type")
+	tree_list_model_get_type :: proc() -> c.size_t ---
 	// Creates a new empty `GtkTreeListModel` displaying @root
 	// with all rows collapsed.
 	// return transfer: full, nullable: false
@@ -35072,6 +35862,8 @@ foreign lib {
 	// to the underlying models or via [method@Gtk.TreeListRow.set_expanded].
 	@(link_name="gtk_tree_list_model_set_autoexpand")
 	tree_list_model_set_autoexpand :: proc(self: ^TreeListModel, autoexpand: b32) ---
+	@(link_name="gtk_tree_list_row_get_type")
+	tree_list_row_get_type :: proc() -> c.size_t ---
 	// If @self is not expanded or @position is greater than the
 	// number of children, %NULL is returned.
 	// return transfer: full, nullable: true
@@ -35140,6 +35932,8 @@ foreign lib {
 	// If the row is not expandable, this function does nothing.
 	@(link_name="gtk_tree_list_row_set_expanded")
 	tree_list_row_set_expanded :: proc(self: ^TreeListRow, expanded: b32) ---
+	@(link_name="gtk_tree_list_row_sorter_get_type")
+	tree_list_row_sorter_get_type :: proc() -> c.size_t ---
 	// Create a special-purpose sorter that applies the sorting
 	// of @sorter to the levels of a `GtkTreeListModel`.
 	//
@@ -35158,6 +35952,8 @@ foreign lib {
 	// the tree list rows passed to @self.
 	@(link_name="gtk_tree_list_row_sorter_set_sorter")
 	tree_list_row_sorter_set_sorter :: proc(self: ^TreeListRowSorter, sorter: ^Sorter) ---
+	@(link_name="gtk_tree_model_filter_get_type")
+	tree_model_filter_get_type :: proc() -> c.size_t ---
 	// This function should almost never be called. It clears the @filter
 	// of any cached iterators that haven’t been reffed with
 	// gtk_tree_model_ref_node(). This might be useful if the child model
@@ -35255,6 +36051,8 @@ foreign lib {
 	// once for a given filter model.
 	@(link_name="gtk_tree_model_filter_set_visible_func")
 	tree_model_filter_set_visible_func :: proc(filter: ^TreeModelFilter, func: TreeModelFilterVisibleFunc, data: rawptr, destroy: glib.DestroyNotify) ---
+	@(link_name="gtk_tree_model_sort_get_type")
+	tree_model_sort_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkTreeModelSort`, with @child_model as the child model.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_tree_model_sort_new_with_model")
@@ -35305,6 +36103,8 @@ foreign lib {
 	// is in “unsorted” state.
 	@(link_name="gtk_tree_model_sort_reset_default_sort_func")
 	tree_model_sort_reset_default_sort_func :: proc(tree_model_sort: ^TreeModelSort) ---
+	@(link_name="gtk_tree_selection_get_type")
+	tree_selection_get_type :: proc() -> c.size_t ---
 	// Returns the number of rows that have been selected in @tree.
 	@(link_name="gtk_tree_selection_count_selected_rows")
 	tree_selection_count_selected_rows :: proc(selection: ^TreeSelection) -> c.int ---
@@ -35387,6 +36187,8 @@ foreign lib {
 	// inclusive.
 	@(link_name="gtk_tree_selection_unselect_range")
 	tree_selection_unselect_range :: proc(selection: ^TreeSelection, start_path: ^TreePath, end_path: ^TreePath) ---
+	@(link_name="gtk_tree_store_get_type")
+	tree_store_get_type :: proc() -> c.size_t ---
 	// Creates a new tree store.
 	//
 	// This constructor is meant for language bindings.
@@ -35533,6 +36335,8 @@ foreign lib {
 	// Note that this function only works with unsorted stores.
 	@(link_name="gtk_tree_store_swap")
 	tree_store_swap :: proc(tree_store: ^TreeStore, a: ^TreeIter, b: ^TreeIter) ---
+	@(link_name="gtk_tree_view_get_type")
+	tree_view_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkTreeView` widget.
 	@(link_name="gtk_tree_view_new")
 	tree_view_new :: proc() -> ^Widget ---
@@ -36049,6 +36853,8 @@ foreign lib {
 	// `GtkTreeView`:reorderable to %FALSE.
 	@(link_name="gtk_tree_view_unset_rows_drag_source")
 	tree_view_unset_rows_drag_source :: proc(tree_view: ^TreeView) ---
+	@(link_name="gtk_tree_view_column_get_type")
+	tree_view_column_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkTreeViewColumn`.
 	@(link_name="gtk_tree_view_column_new")
 	tree_view_column_new :: proc() -> ^TreeViewColumn ---
@@ -36291,6 +37097,8 @@ foreign lib {
 	// header button is set with a `GtkLabel` set to the title of @tree_column.
 	@(link_name="gtk_tree_view_column_set_widget")
 	tree_view_column_set_widget :: proc(tree_column: ^TreeViewColumn, widget: ^Widget) ---
+	@(link_name="gtk_try_expression_get_type")
+	try_expression_get_type :: proc() -> c.size_t ---
 	// Creates a `GtkExpression` with an array of expressions.
 	//
 	// When evaluated, the `GtkTryExpression` tries to evaluate each of its expressions until it succeeds.
@@ -36300,6 +37108,8 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name="gtk_try_expression_new")
 	try_expression_new :: proc(n_expressions: c.uint, expressions: [^]^Expression) -> ^TryExpression ---
+	@(link_name="gtk_uri_launcher_get_type")
+	uri_launcher_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkUriLauncher` object.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_uri_launcher_new")
@@ -36327,6 +37137,8 @@ foreign lib {
 	// Sets the uri that will be opened.
 	@(link_name="gtk_uri_launcher_set_uri")
 	uri_launcher_set_uri :: proc(self: ^UriLauncher, uri: cstring) ---
+	@(link_name="gtk_video_get_type")
+	video_get_type :: proc() -> c.size_t ---
 	// Creates a new empty `GtkVideo`.
 	@(link_name="gtk_video_new")
 	video_new :: proc() -> ^Widget ---
@@ -36403,6 +37215,8 @@ foreign lib {
 	// This is a utility function that calls [method@Gtk.Video.set_file].
 	@(link_name="gtk_video_set_resource")
 	video_set_resource :: proc(self: ^Video, resource_path: cstring) ---
+	@(link_name="gtk_viewport_get_type")
+	viewport_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkViewport`.
 	//
 	// The new viewport uses the given adjustments, or default
@@ -36430,6 +37244,8 @@ foreign lib {
 	// to keep the focused child in view.
 	@(link_name="gtk_viewport_set_scroll_to_focus")
 	viewport_set_scroll_to_focus :: proc(viewport: ^Viewport, scroll_to_focus: b32) ---
+	@(link_name="gtk_volume_button_get_type")
+	volume_button_get_type :: proc() -> c.size_t ---
 	// Creates a `GtkVolumeButton`.
 	//
 	// The button has a range between 0.0 and 1.0, with a stepping of 0.02.
@@ -36437,6 +37253,8 @@ foreign lib {
 	// [class@Gtk.ScaleButton].
 	@(link_name="gtk_volume_button_new")
 	volume_button_new :: proc() -> ^Widget ---
+	@(link_name="gtk_widget_get_type")
+	widget_get_type :: proc() -> c.size_t ---
 	// Enables or disables an action installed with
 	// [method@Gtk.WidgetClass.install_action].
 	@(link_name="gtk_widget_action_set_enabled")
@@ -37966,6 +38784,8 @@ foreign lib {
 	// See [method@Gtk.Widget.set_direction].
 	@(link_name="gtk_widget_set_default_direction")
 	widget_set_default_direction :: proc(dir: TextDirection) ---
+	@(link_name="gtk_widget_paintable_get_type")
+	widget_paintable_get_type :: proc() -> c.size_t ---
 	// Creates a new widget paintable observing the given widget.
 	// return transfer: full, nullable: false
 	@(link_name="gtk_widget_paintable_new")
@@ -37977,6 +38797,8 @@ foreign lib {
 	// Sets the widget that should be observed.
 	@(link_name="gtk_widget_paintable_set_widget")
 	widget_paintable_set_widget :: proc(self: ^WidgetPaintable, widget: ^Widget) ---
+	@(link_name="gtk_window_get_type")
+	window_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkWindow`.
 	//
 	// To get an undecorated window (without window borders),
@@ -38531,6 +39353,8 @@ foreign lib {
 	// you should not use this function.
 	@(link_name="gtk_window_set_interactive_debugging")
 	window_set_interactive_debugging :: proc(enable: b32) ---
+	@(link_name="gtk_window_controls_get_type")
+	window_controls_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkWindowControls`.
 	@(link_name="gtk_window_controls_new")
 	window_controls_new :: proc(side: PackType) -> ^Widget ---
@@ -38578,6 +39402,8 @@ foreign lib {
 	// See also [Using GTK on Apple macOS](osx.html?native-window-controls).
 	@(link_name="gtk_window_controls_set_use_native_controls")
 	window_controls_set_use_native_controls :: proc(self: ^WindowControls, setting: b32) ---
+	@(link_name="gtk_window_group_get_type")
+	window_group_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkWindowGroup` object.
 	//
 	// Modality of windows only affects windows
@@ -38595,6 +39421,8 @@ foreign lib {
 	// Removes a window from a `GtkWindowGroup`.
 	@(link_name="gtk_window_group_remove_window")
 	window_group_remove_window :: proc(window_group: ^WindowGroup, window: ^Window) ---
+	@(link_name="gtk_window_handle_get_type")
+	window_handle_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkWindowHandle`.
 	@(link_name="gtk_window_handle_new")
 	window_handle_new :: proc() -> ^Widget ---
@@ -38605,6 +39433,8 @@ foreign lib {
 	// Sets the child widget of @self.
 	@(link_name="gtk_window_handle_set_child")
 	window_handle_set_child :: proc(self: ^WindowHandle, child: ^Widget) ---
+	@(link_name="gtk_accessible_get_type")
+	accessible_get_type :: proc() -> c.size_t ---
 	// Requests the user's screen reader to announce the given message.
 	//
 	// This kind of notification is useful for messages that
@@ -38718,6 +39548,12 @@ foreign lib {
 	// This function is meant to be used by language bindings.
 	@(link_name="gtk_accessible_update_state_value")
 	accessible_update_state_value :: proc(self: ^Accessible, n_states: c.int, states: [^]AccessibleState, values: [^]gobject.Value) ---
+	@(link_name="gtk_accessible_hypertext_get_type")
+	accessible_hypertext_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_accessible_range_get_type")
+	accessible_range_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_accessible_text_get_type")
+	accessible_text_get_type :: proc() -> c.size_t ---
 	// Updates the position of the caret.
 	//
 	// Implementations of the `GtkAccessibleText` interface should call this
@@ -38743,6 +39579,8 @@ foreign lib {
 	// technologies.
 	@(link_name="gtk_accessible_text_update_selection_bound")
 	accessible_text_update_selection_bound :: proc(self: ^AccessibleText) ---
+	@(link_name="gtk_actionable_get_type")
+	actionable_get_type :: proc() -> c.size_t ---
 	// Gets the action name for @actionable.
 	// return transfer: none, nullable: true
 	@(link_name="gtk_actionable_get_action_name")
@@ -38793,6 +39631,8 @@ foreign lib {
 	// [func@Gio.Action.parse_detailed_name].
 	@(link_name="gtk_actionable_set_detailed_action_name")
 	actionable_set_detailed_action_name :: proc(actionable: ^Actionable, detailed_action_name: cstring) ---
+	@(link_name="gtk_app_chooser_get_type")
+	app_chooser_get_type :: proc() -> c.size_t ---
 	// Returns the currently selected application.
 	// return transfer: full, nullable: true
 	@(link_name="gtk_app_chooser_get_app_info")
@@ -38805,6 +39645,8 @@ foreign lib {
 	// Reloads the list of applications.
 	@(link_name="gtk_app_chooser_refresh")
 	app_chooser_refresh :: proc(self: ^AppChooser) ---
+	@(link_name="gtk_buildable_get_type")
+	buildable_get_type :: proc() -> c.size_t ---
 	// Gets the ID of the @buildable object.
 	//
 	// `GtkBuilder` sets the name based on the ID attribute
@@ -38812,6 +39654,10 @@ foreign lib {
 	// return transfer: none, nullable: true
 	@(link_name="gtk_buildable_get_buildable_id")
 	buildable_get_buildable_id :: proc(buildable: ^Buildable) -> cstring ---
+	@(link_name="gtk_builder_scope_get_type")
+	builder_scope_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_cell_editable_get_type")
+	cell_editable_get_type :: proc() -> c.size_t ---
 	// Emits the `GtkCellEditable::editing-done` signal.
 	@(link_name="gtk_cell_editable_editing_done")
 	cell_editable_editing_done :: proc(cell_editable: ^CellEditable) ---
@@ -38830,6 +39676,8 @@ foreign lib {
 	// lifetime is temporary and does not persist across other edits and/or cells.
 	@(link_name="gtk_cell_editable_start_editing")
 	cell_editable_start_editing :: proc(cell_editable: ^CellEditable, event: ^gdk.Event) ---
+	@(link_name="gtk_cell_layout_get_type")
+	cell_layout_get_type :: proc() -> c.size_t ---
 	// Adds an attribute mapping to the list in @cell_layout.
 	//
 	// The @column is the column of the model to get a value from, and the
@@ -38886,6 +39734,8 @@ foreign lib {
 	// @func may be %NULL to remove a previously set function.
 	@(link_name="gtk_cell_layout_set_cell_data_func")
 	cell_layout_set_cell_data_func :: proc(cell_layout: ^CellLayout, cell: ^CellRenderer, func: CellLayoutDataFunc, func_data: rawptr, destroy: glib.DestroyNotify) ---
+	@(link_name="gtk_color_chooser_get_type")
+	color_chooser_get_type :: proc() -> c.size_t ---
 	// Adds a palette to the color chooser.
 	//
 	// If @orientation is horizontal, the colors are grouped in rows,
@@ -38917,6 +39767,10 @@ foreign lib {
 	// Sets whether or not the color chooser should use the alpha channel.
 	@(link_name="gtk_color_chooser_set_use_alpha")
 	color_chooser_set_use_alpha :: proc(chooser: ^ColorChooser, use_alpha: b32) ---
+	@(link_name="gtk_constraint_target_get_type")
+	constraint_target_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_editable_get_type")
+	editable_get_type :: proc() -> c.size_t ---
 	// Retrieves the accessible platform state from the editable delegate.
 	//
 	// This is an helper function to retrieve the accessible state for
@@ -39126,6 +39980,8 @@ foreign lib {
 	// property IDs for these properties.
 	@(link_name="gtk_editable_install_properties")
 	gtk_editable_install_properties :: proc(object_class: ^gobject.ObjectClass, first_prop: c.uint) -> c.uint ---
+	@(link_name="gtk_file_chooser_get_type")
+	file_chooser_get_type :: proc() -> c.size_t ---
 	// Adds a 'choice' to the file chooser.
 	//
 	// This is typically implemented as a combobox or, for boolean choices,
@@ -39321,6 +40177,8 @@ foreign lib {
 	// %GTK_FILE_CHOOSER_ACTION_SELECT_FOLDER.
 	@(link_name="gtk_file_chooser_set_select_multiple")
 	file_chooser_set_select_multiple :: proc(chooser: ^FileChooser, select_multiple: b32) ---
+	@(link_name="gtk_font_chooser_get_type")
+	font_chooser_get_type :: proc() -> c.size_t ---
 	// Gets the currently-selected font name.
 	//
 	// Note that this can be a different string than what you set with
@@ -39443,6 +40301,8 @@ foreign lib {
 	// Shows or hides the editable preview entry.
 	@(link_name="gtk_font_chooser_set_show_preview_entry")
 	font_chooser_set_show_preview_entry :: proc(fontchooser: ^FontChooser, show_preview_entry: b32) ---
+	@(link_name="gtk_native_get_type")
+	native_get_type :: proc() -> c.size_t ---
 	// Returns the renderer that is used for this `GtkNative`.
 	// return transfer: none, nullable: true
 	@(link_name="gtk_native_get_renderer")
@@ -39471,12 +40331,16 @@ foreign lib {
 	// return transfer: none, nullable: true
 	@(link_name="gtk_native_get_for_surface")
 	gtk_native_get_for_surface :: proc(surface: ^gdk.Surface) -> ^Native ---
+	@(link_name="gtk_orientable_get_type")
+	orientable_get_type :: proc() -> c.size_t ---
 	// Retrieves the orientation of the @orientable.
 	@(link_name="gtk_orientable_get_orientation")
 	orientable_get_orientation :: proc(orientable: ^Orientable) -> Orientation ---
 	// Sets the orientation of the @orientable.
 	@(link_name="gtk_orientable_set_orientation")
 	orientable_set_orientation :: proc(orientable: ^Orientable, orientation: Orientation) ---
+	@(link_name="gtk_print_operation_preview_get_type")
+	print_operation_preview_get_type :: proc() -> c.size_t ---
 	// Ends a preview.
 	//
 	// This function must be called to finish a custom print preview.
@@ -39499,6 +40363,8 @@ foreign lib {
 	// be associated with the print context.
 	@(link_name="gtk_print_operation_preview_render_page")
 	print_operation_preview_render_page :: proc(preview: ^PrintOperationPreview, page_nr: c.int) ---
+	@(link_name="gtk_root_get_type")
+	root_get_type :: proc() -> c.size_t ---
 	// Returns the display that this `GtkRoot` is on.
 	@(link_name="gtk_root_get_display")
 	root_get_display :: proc(self: ^Root) -> ^gdk.Display ---
@@ -39521,6 +40387,8 @@ foreign lib {
 	// this function.
 	@(link_name="gtk_root_set_focus")
 	root_set_focus :: proc(self: ^Root, focus: ^Widget) ---
+	@(link_name="gtk_scrollable_get_type")
+	scrollable_get_type :: proc() -> c.size_t ---
 	// Returns the size of a non-scrolling border around the
 	// outside of the scrollable.
 	//
@@ -39561,6 +40429,8 @@ foreign lib {
 	// below the minimum height or below the natural height.
 	@(link_name="gtk_scrollable_set_vscroll_policy")
 	scrollable_set_vscroll_policy :: proc(scrollable: ^Scrollable, policy: ScrollablePolicy) ---
+	@(link_name="gtk_section_model_get_type")
+	section_model_get_type :: proc() -> c.size_t ---
 	// Query the section that covers the given position. The number of
 	// items in the section can be computed by `out_end - out_start`.
 	//
@@ -39585,6 +40455,8 @@ foreign lib {
 	// two signals.
 	@(link_name="gtk_section_model_sections_changed")
 	section_model_sections_changed :: proc(self: ^SectionModel, position: c.uint, n_items: c.uint) ---
+	@(link_name="gtk_selection_model_get_type")
+	selection_model_get_type :: proc() -> c.size_t ---
 	// Gets the set containing all currently selected items in the model.
 	//
 	// This function may be slow, so if you are only interested in single item,
@@ -39665,6 +40537,12 @@ foreign lib {
 	// Requests to unselect a range of items in the model.
 	@(link_name="gtk_selection_model_unselect_range")
 	selection_model_unselect_range :: proc(model: ^SelectionModel, position: c.uint, n_items: c.uint) -> b32 ---
+	@(link_name="gtk_shortcut_manager_get_type")
+	shortcut_manager_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_style_provider_get_type")
+	style_provider_get_type :: proc() -> c.size_t ---
+	@(link_name="gtk_symbolic_paintable_get_type")
+	symbolic_paintable_get_type :: proc() -> c.size_t ---
 	// Snapshots the paintable with the given colors.
 	//
 	// If less than 5 colors are provided, GTK will pad the array with default
@@ -39677,6 +40555,8 @@ foreign lib {
 	// colors.
 	@(link_name="gtk_symbolic_paintable_snapshot_with_weight")
 	symbolic_paintable_snapshot_with_weight :: proc(paintable: ^SymbolicPaintable, snapshot: ^gdk.Snapshot, width: c.double, height: c.double, colors: [^]gdk.RGBA, n_colors: c.size_t, weight: c.double) ---
+	@(link_name="gtk_tree_drag_dest_get_type")
+	tree_drag_dest_get_type :: proc() -> c.size_t ---
 	// Asks the `GtkTreeDragDest` to insert a row before the path @dest,
 	// deriving the contents of the row from @value. If @dest is
 	// outside the tree so that inserting before it is impossible, %FALSE
@@ -39692,6 +40572,8 @@ foreign lib {
 	// parent of @dest_path doesn’t exist, though.
 	@(link_name="gtk_tree_drag_dest_row_drop_possible")
 	tree_drag_dest_row_drop_possible :: proc(drag_dest: ^TreeDragDest, dest_path: ^TreePath, value: ^gobject.Value) -> b32 ---
+	@(link_name="gtk_tree_drag_source_get_type")
+	tree_drag_source_get_type :: proc() -> c.size_t ---
 	// Asks the `GtkTreeDragSource` to delete the row at @path, because
 	// it was moved somewhere else via drag-and-drop. Returns %FALSE
 	// if the deletion fails because @path no longer exists, or for
@@ -39710,6 +40592,8 @@ foreign lib {
 	// this interface, the row is assumed draggable.
 	@(link_name="gtk_tree_drag_source_row_draggable")
 	tree_drag_source_row_draggable :: proc(drag_source: ^TreeDragSource, path: ^TreePath) -> b32 ---
+	@(link_name="gtk_tree_model_get_type")
+	tree_model_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkTreeModel`, with @child_model as the child_model
 	// and @root as the virtual root.
 	// return transfer: full, nullable: false
@@ -39890,6 +40774,8 @@ foreign lib {
 	// Please note that nodes that are deleted are not unreffed.
 	@(link_name="gtk_tree_model_unref_node")
 	tree_model_unref_node :: proc(tree_model: ^TreeModel, iter: ^TreeIter) ---
+	@(link_name="gtk_tree_sortable_get_type")
+	tree_sortable_get_type :: proc() -> c.size_t ---
 	// Fills in @sort_column_id and @order with the current sort column and the
 	// order. It returns %TRUE unless the @sort_column_id is
 	// %GTK_TREE_SORTABLE_DEFAULT_SORT_COLUMN_ID or

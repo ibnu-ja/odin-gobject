@@ -11196,6 +11196,14 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name="g_tls_server_connection_new")
 	tls_server_connection_new :: proc(base_io_stream: ^IOStream, certificate: ^TlsCertificate, error_: ^^glib.Error) -> ^TlsServerConnection ---
+	@(link_name="g_bus_type_get_type")
+	bus_type_get_type :: proc() -> c.size_t ---
+	@(link_name="g_converter_result_get_type")
+	converter_result_get_type :: proc() -> c.size_t ---
+	@(link_name="g_credentials_type_get_type")
+	credentials_type_get_type :: proc() -> c.size_t ---
+	@(link_name="g_dbus_error_get_type")
+	dbus_error_get_type :: proc() -> c.size_t ---
 	// Creates a D-Bus error name to use for @error.
 	//
 	// If @error matches a registered error (see
@@ -11289,18 +11297,178 @@ foreign lib {
 	// [func@Gio.DBusError.register_error].
 	@(link_name="g_dbus_error_unregister_error")
 	g_dbus_error_unregister_error :: proc(error_domain: glib.Quark, error_code: c.int, dbus_error_name: cstring) -> b32 ---
+	@(link_name="g_dbus_message_byte_order_get_type")
+	dbus_message_byte_order_get_type :: proc() -> c.size_t ---
+	@(link_name="g_dbus_message_header_field_get_type")
+	dbus_message_header_field_get_type :: proc() -> c.size_t ---
+	@(link_name="g_dbus_message_type_get_type")
+	dbus_message_type_get_type :: proc() -> c.size_t ---
+	@(link_name="g_data_stream_byte_order_get_type")
+	data_stream_byte_order_get_type :: proc() -> c.size_t ---
+	@(link_name="g_data_stream_newline_type_get_type")
+	data_stream_newline_type_get_type :: proc() -> c.size_t ---
+	@(link_name="g_drive_start_stop_type_get_type")
+	drive_start_stop_type_get_type :: proc() -> c.size_t ---
+	@(link_name="g_ecn_code_point_get_type")
+	ecn_code_point_get_type :: proc() -> c.size_t ---
+	@(link_name="g_emblem_origin_get_type")
+	emblem_origin_get_type :: proc() -> c.size_t ---
+	@(link_name="g_file_attribute_status_get_type")
+	file_attribute_status_get_type :: proc() -> c.size_t ---
+	@(link_name="g_file_attribute_type_get_type")
+	file_attribute_type_get_type :: proc() -> c.size_t ---
+	@(link_name="g_file_monitor_event_get_type")
+	file_monitor_event_get_type :: proc() -> c.size_t ---
+	@(link_name="g_file_type_get_type")
+	file_type_get_type :: proc() -> c.size_t ---
+	@(link_name="g_filesystem_preview_type_get_type")
+	filesystem_preview_type_get_type :: proc() -> c.size_t ---
+	@(link_name="g_io_error_enum_get_type")
+	io_error_enum_get_type :: proc() -> c.size_t ---
+	@(link_name="g_memory_monitor_warning_level_get_type")
+	memory_monitor_warning_level_get_type :: proc() -> c.size_t ---
+	@(link_name="g_mount_operation_result_get_type")
+	mount_operation_result_get_type :: proc() -> c.size_t ---
+	@(link_name="g_network_connectivity_get_type")
+	network_connectivity_get_type :: proc() -> c.size_t ---
+	@(link_name="g_notification_priority_get_type")
+	notification_priority_get_type :: proc() -> c.size_t ---
+	@(link_name="g_password_save_get_type")
+	password_save_get_type :: proc() -> c.size_t ---
+	@(link_name="g_pollable_return_get_type")
+	pollable_return_get_type :: proc() -> c.size_t ---
+	@(link_name="g_resolver_error_get_type")
+	resolver_error_get_type :: proc() -> c.size_t ---
 	// Gets the #GResolver Error Quark.
 	@(link_name="g_resolver_error_quark")
 	g_resolver_error_quark :: proc() -> glib.Quark ---
+	@(link_name="g_resolver_record_type_get_type")
+	resolver_record_type_get_type :: proc() -> c.size_t ---
+	@(link_name="g_resource_error_get_type")
+	resource_error_get_type :: proc() -> c.size_t ---
 	// Gets the [struct@Gio.Resource] Error Quark.
 	@(link_name="g_resource_error_quark")
 	g_resource_error_quark :: proc() -> glib.Quark ---
+	@(link_name="g_socket_client_event_get_type")
+	socket_client_event_get_type :: proc() -> c.size_t ---
+	@(link_name="g_socket_family_get_type")
+	socket_family_get_type :: proc() -> c.size_t ---
+	@(link_name="g_socket_listener_event_get_type")
+	socket_listener_event_get_type :: proc() -> c.size_t ---
+	@(link_name="g_socket_protocol_get_type")
+	socket_protocol_get_type :: proc() -> c.size_t ---
+	@(link_name="g_socket_type_get_type")
+	socket_type_get_type :: proc() -> c.size_t ---
+	@(link_name="g_tls_authentication_mode_get_type")
+	tls_authentication_mode_get_type :: proc() -> c.size_t ---
+	@(link_name="g_tls_channel_binding_error_get_type")
+	tls_channel_binding_error_get_type :: proc() -> c.size_t ---
 	// Gets the TLS channel binding error quark.
 	@(link_name="g_tls_channel_binding_error_quark")
 	g_tls_channel_binding_error_quark :: proc() -> glib.Quark ---
+	@(link_name="g_tls_channel_binding_type_get_type")
+	tls_channel_binding_type_get_type :: proc() -> c.size_t ---
+	@(link_name="g_tls_error_get_type")
+	tls_error_get_type :: proc() -> c.size_t ---
 	// Gets the TLS error quark.
 	@(link_name="g_tls_error_quark")
 	g_tls_error_quark :: proc() -> glib.Quark ---
+	@(link_name="g_tls_interaction_result_get_type")
+	tls_interaction_result_get_type :: proc() -> c.size_t ---
+	@(link_name="g_tls_protocol_version_get_type")
+	tls_protocol_version_get_type :: proc() -> c.size_t ---
+	@(link_name="g_tls_rehandshake_mode_get_type")
+	tls_rehandshake_mode_get_type :: proc() -> c.size_t ---
+	@(link_name="g_unix_socket_address_type_get_type")
+	unix_socket_address_type_get_type :: proc() -> c.size_t ---
+	@(link_name="g_zlib_compressor_format_get_type")
+	zlib_compressor_format_get_type :: proc() -> c.size_t ---
+	@(link_name="g_app_info_create_flags_get_type")
+	app_info_create_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="g_application_flags_get_type")
+	application_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="g_ask_password_flags_get_type")
+	ask_password_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="g_bus_name_owner_flags_get_type")
+	bus_name_owner_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="g_bus_name_watcher_flags_get_type")
+	bus_name_watcher_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="g_converter_flags_get_type")
+	converter_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="g_dbus_call_flags_get_type")
+	dbus_call_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="g_dbus_capability_flags_get_type")
+	dbus_capability_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="g_dbus_connection_flags_get_type")
+	dbus_connection_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="g_dbus_interface_skeleton_flags_get_type")
+	dbus_interface_skeleton_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="g_dbus_message_flags_get_type")
+	dbus_message_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="g_dbus_object_manager_client_flags_get_type")
+	dbus_object_manager_client_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="g_dbus_property_info_flags_get_type")
+	dbus_property_info_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="g_dbus_proxy_flags_get_type")
+	dbus_proxy_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="g_dbus_send_message_flags_get_type")
+	dbus_send_message_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="g_dbus_server_flags_get_type")
+	dbus_server_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="g_dbus_signal_flags_get_type")
+	dbus_signal_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="g_dbus_subtree_flags_get_type")
+	dbus_subtree_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="g_drive_start_flags_get_type")
+	drive_start_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="g_file_attribute_info_flags_get_type")
+	file_attribute_info_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="g_file_copy_flags_get_type")
+	file_copy_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="g_file_create_flags_get_type")
+	file_create_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="g_file_measure_flags_get_type")
+	file_measure_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="g_file_monitor_flags_get_type")
+	file_monitor_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="g_file_query_info_flags_get_type")
+	file_query_info_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="g_io_module_scope_flags_get_type")
+	io_module_scope_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="g_io_stream_splice_flags_get_type")
+	io_stream_splice_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="g_mount_mount_flags_get_type")
+	mount_mount_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="g_mount_unmount_flags_get_type")
+	mount_unmount_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="g_output_stream_splice_flags_get_type")
+	output_stream_splice_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="g_resolver_name_lookup_flags_get_type")
+	resolver_name_lookup_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="g_resource_flags_get_type")
+	resource_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="g_resource_lookup_flags_get_type")
+	resource_lookup_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="g_settings_bind_flags_get_type")
+	settings_bind_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="g_socket_msg_flags_get_type")
+	socket_msg_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="g_subprocess_flags_get_type")
+	subprocess_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="g_test_dbus_flags_get_type")
+	test_dbus_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="g_tls_certificate_flags_get_type")
+	tls_certificate_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="g_tls_certificate_request_flags_get_type")
+	tls_certificate_request_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="g_tls_database_lookup_flags_get_type")
+	tls_database_lookup_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="g_tls_database_verify_flags_get_type")
+	tls_database_verify_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="g_tls_password_flags_get_type")
+	tls_password_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="g_dbus_annotation_info_get_type")
+	dbus_annotation_info_get_type :: proc() -> c.size_t ---
 	// If @info is statically allocated does nothing. Otherwise increases
 	// the reference count.
 	// return transfer: full, nullable: false
@@ -11317,6 +11485,8 @@ foreign lib {
 	// return transfer: none, nullable: true
 	@(link_name="g_dbus_annotation_info_lookup")
 	g_dbus_annotation_info_lookup :: proc(annotations: [^]^DBusAnnotationInfo, name: cstring) -> cstring ---
+	@(link_name="g_dbus_arg_info_get_type")
+	dbus_arg_info_get_type :: proc() -> c.size_t ---
 	// If @info is statically allocated does nothing. Otherwise increases
 	// the reference count.
 	// return transfer: full, nullable: false
@@ -11327,6 +11497,8 @@ foreign lib {
 	// the memory used is freed.
 	@(link_name="g_dbus_arg_info_unref")
 	dbus_arg_info_unref :: proc(info: ^DBusArgInfo) ---
+	@(link_name="g_dbus_interface_info_get_type")
+	dbus_interface_info_get_type :: proc() -> c.size_t ---
 	// Builds a lookup-cache to speed up
 	// g_dbus_interface_info_lookup_method(),
 	// g_dbus_interface_info_lookup_signal() and
@@ -11383,6 +11555,8 @@ foreign lib {
 	// the memory used is freed.
 	@(link_name="g_dbus_interface_info_unref")
 	dbus_interface_info_unref :: proc(info: ^DBusInterfaceInfo) ---
+	@(link_name="g_dbus_method_info_get_type")
+	dbus_method_info_get_type :: proc() -> c.size_t ---
 	// If @info is statically allocated does nothing. Otherwise increases
 	// the reference count.
 	// return transfer: full, nullable: false
@@ -11393,6 +11567,8 @@ foreign lib {
 	// the memory used is freed.
 	@(link_name="g_dbus_method_info_unref")
 	dbus_method_info_unref :: proc(info: ^DBusMethodInfo) ---
+	@(link_name="g_dbus_node_info_get_type")
+	dbus_node_info_get_type :: proc() -> c.size_t ---
 	// Parses @xml_data and returns a #GDBusNodeInfo representing the data.
 	//
 	// The introspection XML must contain exactly one top-level
@@ -11426,6 +11602,8 @@ foreign lib {
 	// the memory used is freed.
 	@(link_name="g_dbus_node_info_unref")
 	dbus_node_info_unref :: proc(info: ^DBusNodeInfo) ---
+	@(link_name="g_dbus_property_info_get_type")
+	dbus_property_info_get_type :: proc() -> c.size_t ---
 	// If @info is statically allocated does nothing. Otherwise increases
 	// the reference count.
 	// return transfer: full, nullable: false
@@ -11436,6 +11614,8 @@ foreign lib {
 	// the memory used is freed.
 	@(link_name="g_dbus_property_info_unref")
 	dbus_property_info_unref :: proc(info: ^DBusPropertyInfo) ---
+	@(link_name="g_dbus_signal_info_get_type")
+	dbus_signal_info_get_type :: proc() -> c.size_t ---
 	// If @info is statically allocated does nothing. Otherwise increases
 	// the reference count.
 	// return transfer: full, nullable: false
@@ -11446,6 +11626,8 @@ foreign lib {
 	// the memory used is freed.
 	@(link_name="g_dbus_signal_info_unref")
 	dbus_signal_info_unref :: proc(info: ^DBusSignalInfo) ---
+	@(link_name="g_file_attribute_info_list_get_type")
+	file_attribute_info_list_get_type :: proc() -> c.size_t ---
 	// Creates a new file attribute info list.
 	// return transfer: full, nullable: false
 	@(link_name="g_file_attribute_info_list_new")
@@ -11469,6 +11651,8 @@ foreign lib {
 	// falls to zero, the @list is deleted.
 	@(link_name="g_file_attribute_info_list_unref")
 	file_attribute_info_list_unref :: proc(list: ^FileAttributeInfoList) ---
+	@(link_name="g_file_attribute_matcher_get_type")
+	file_attribute_matcher_get_type :: proc() -> c.size_t ---
 	// Creates a new file attribute matcher, which matches attributes
 	// against a given string. [GFileAttributeMatchers][struct@FileAttributeMatcher] are reference
 	// counted structures, and are created with a reference count of 1. If
@@ -11601,6 +11785,8 @@ foreign lib {
 	// g_io_scheduler_push_job() or by using refcounting for @user_data.
 	@(link_name="g_io_scheduler_job_send_to_mainloop_async")
 	io_scheduler_job_send_to_mainloop_async :: proc(job: ^IOSchedulerJob, func: glib.SourceFunc, user_data: rawptr, notify: glib.DestroyNotify) ---
+	@(link_name="g_resource_get_type")
+	resource_get_type :: proc() -> c.size_t ---
 	// Creates a [struct@Gio.Resource] from a reference to the binary resource bundle.
 	//
 	// This will keep a reference to @data while the resource lives, so
@@ -11709,6 +11895,8 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name="g_resource_load")
 	g_resource_load :: proc(filename: cstring, error_: ^^glib.Error) -> ^Resource ---
+	@(link_name="g_settings_schema_get_type")
+	settings_schema_get_type :: proc() -> c.size_t ---
 	// Get the ID of @schema.
 	@(link_name="g_settings_schema_get_id")
 	settings_schema_get_id :: proc(schema: ^SettingsSchema) -> cstring ---
@@ -11756,6 +11944,8 @@ foreign lib {
 	// Decrease the reference count of @schema, possibly freeing it.
 	@(link_name="g_settings_schema_unref")
 	settings_schema_unref :: proc(schema: ^SettingsSchema) ---
+	@(link_name="g_settings_schema_key_get_type")
+	settings_schema_key_get_type :: proc() -> c.size_t ---
 	// Gets the default value for @key.
 	//
 	// Note that this is the default value according to the schema.  System
@@ -11855,6 +12045,8 @@ foreign lib {
 	// Decrease the reference count of @key, possibly freeing it.
 	@(link_name="g_settings_schema_key_unref")
 	settings_schema_key_unref :: proc(key: ^SettingsSchemaKey) ---
+	@(link_name="g_settings_schema_source_get_type")
+	settings_schema_source_get_type :: proc() -> c.size_t ---
 	// Attempts to create a new schema source corresponding to the contents
 	// of the given directory.
 	//
@@ -11939,6 +12131,8 @@ foreign lib {
 	// return transfer: none, nullable: true
 	@(link_name="g_settings_schema_source_get_default")
 	g_settings_schema_source_get_default :: proc() -> ^SettingsSchemaSource ---
+	@(link_name="g_srv_target_get_type")
+	srv_target_get_type :: proc() -> c.size_t ---
 	// Creates a new #GSrvTarget with the given parameters.
 	//
 	// You should not need to use this; normally #GSrvTargets are
@@ -11996,6 +12190,8 @@ foreign lib {
 	// and is not typically used by other code.
 	@(link_name="g_static_resource_init")
 	static_resource_init :: proc(static_resource: ^StaticResource) ---
+	@(link_name="g_app_info_monitor_get_type")
+	app_info_monitor_get_type :: proc() -> c.size_t ---
 	// Gets the #GAppInfoMonitor for the current thread-default main
 	// context.
 	//
@@ -12012,6 +12208,8 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name="g_app_info_monitor_get")
 	app_info_monitor_get :: proc() -> ^AppInfoMonitor ---
+	@(link_name="g_app_launch_context_get_type")
+	app_launch_context_get_type :: proc() -> c.size_t ---
 	// Creates a new application launch context. This is not normally used,
 	// instead you instantiate a subclass of this, such as
 	// [`GdkAppLaunchContext`](https://docs.gtk.org/gdk4/class.AppLaunchContext.html).
@@ -12062,6 +12260,8 @@ foreign lib {
 	// is used to launch an application.
 	@(link_name="g_app_launch_context_unsetenv")
 	app_launch_context_unsetenv :: proc(context_: ^AppLaunchContext, variable: cstring) ---
+	@(link_name="g_application_get_type")
+	application_get_type :: proc() -> c.size_t ---
 	// Creates a new #GApplication instance.
 	//
 	// If non-%NULL, the application id must be valid.  See
@@ -12655,6 +12855,8 @@ foreign lib {
 	// archiving application, it might be named `org._7_zip.Archiver`.
 	@(link_name="g_application_id_is_valid")
 	application_id_is_valid :: proc(application_id: cstring) -> b32 ---
+	@(link_name="g_application_command_line_get_type")
+	application_command_line_get_type :: proc() -> c.size_t ---
 	// Creates a #GFile corresponding to a filename that was given as part
 	// of the invocation of @cmdline.
 	//
@@ -12826,6 +13028,8 @@ foreign lib {
 	// been called.
 	@(link_name="g_application_command_line_set_exit_status")
 	application_command_line_set_exit_status :: proc(cmdline: ^ApplicationCommandLine, exit_status: c.int) ---
+	@(link_name="g_buffered_input_stream_get_type")
+	buffered_input_stream_get_type :: proc() -> c.size_t ---
 	// Creates a new [class@Gio.InputStream] from the given @base_stream, with
 	// a buffer set to the default size (4 kilobytes).
 	// return transfer: full, nullable: false
@@ -12909,6 +13113,8 @@ foreign lib {
 	// smaller than its current contents.
 	@(link_name="g_buffered_input_stream_set_buffer_size")
 	buffered_input_stream_set_buffer_size :: proc(stream: ^BufferedInputStream, size: c.size_t) ---
+	@(link_name="g_buffered_output_stream_get_type")
+	buffered_output_stream_get_type :: proc() -> c.size_t ---
 	// Creates a new buffered output stream for a base stream.
 	// return transfer: full, nullable: false
 	@(link_name="g_buffered_output_stream_new")
@@ -12932,6 +13138,8 @@ foreign lib {
 	// Sets the size of the internal buffer to @size.
 	@(link_name="g_buffered_output_stream_set_buffer_size")
 	buffered_output_stream_set_buffer_size :: proc(stream: ^BufferedOutputStream, size: c.size_t) ---
+	@(link_name="g_bytes_icon_get_type")
+	bytes_icon_get_type :: proc() -> c.size_t ---
 	// Creates a new icon for a bytes.
 	//
 	// This cannot fail, but loading and interpreting the bytes may fail later on
@@ -12942,6 +13150,8 @@ foreign lib {
 	// Gets the #GBytes associated with the given @icon.
 	@(link_name="g_bytes_icon_get_bytes")
 	bytes_icon_get_bytes :: proc(icon: ^BytesIcon) -> ^glib.Bytes ---
+	@(link_name="g_cancellable_get_type")
+	cancellable_get_type :: proc() -> c.size_t ---
 	// Creates a new #GCancellable object.
 	//
 	// Applications that want to start one or more operations
@@ -13138,6 +13348,8 @@ foreign lib {
 	// return transfer: none, nullable: true
 	@(link_name="g_cancellable_get_current")
 	cancellable_get_current :: proc() -> ^Cancellable ---
+	@(link_name="g_charset_converter_get_type")
+	charset_converter_get_type :: proc() -> c.size_t ---
 	// Creates a new #GCharsetConverter.
 	// return transfer: full, nullable: false
 	@(link_name="g_charset_converter_new")
@@ -13151,6 +13363,8 @@ foreign lib {
 	// Sets the #GCharsetConverter:use-fallback property.
 	@(link_name="g_charset_converter_set_use_fallback")
 	charset_converter_set_use_fallback :: proc(converter: ^CharsetConverter, use_fallback: b32) ---
+	@(link_name="g_converter_input_stream_get_type")
+	converter_input_stream_get_type :: proc() -> c.size_t ---
 	// Creates a new converter input stream for the @base_stream.
 	// return transfer: full, nullable: false
 	@(link_name="g_converter_input_stream_new")
@@ -13158,6 +13372,8 @@ foreign lib {
 	// Gets the #GConverter that is used by @converter_stream.
 	@(link_name="g_converter_input_stream_get_converter")
 	converter_input_stream_get_converter :: proc(converter_stream: ^ConverterInputStream) -> ^Converter ---
+	@(link_name="g_converter_output_stream_get_type")
+	converter_output_stream_get_type :: proc() -> c.size_t ---
 	// Creates a new converter output stream for the @base_stream.
 	// return transfer: full, nullable: false
 	@(link_name="g_converter_output_stream_new")
@@ -13165,6 +13381,8 @@ foreign lib {
 	// Gets the #GConverter that is used by @converter_stream.
 	@(link_name="g_converter_output_stream_get_converter")
 	converter_output_stream_get_converter :: proc(converter_stream: ^ConverterOutputStream) -> ^Converter ---
+	@(link_name="g_credentials_get_type")
+	credentials_get_type :: proc() -> c.size_t ---
 	// Creates a new #GCredentials object with credentials matching the
 	// the current process.
 	// return transfer: full, nullable: false
@@ -13219,6 +13437,8 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name="g_credentials_to_string")
 	credentials_to_string :: proc(credentials: ^Credentials) -> cstring ---
+	@(link_name="g_dbus_action_group_get_type")
+	dbus_action_group_get_type :: proc() -> c.size_t ---
 	// Obtains a #GDBusActionGroup for the action group which is exported at
 	// the given @bus_name and @object_path.
 	//
@@ -13235,6 +13455,8 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name="g_dbus_action_group_get")
 	dbus_action_group_get :: proc(connection: ^DBusConnection, bus_name: cstring, object_path: cstring) -> ^DBusActionGroup ---
+	@(link_name="g_dbus_auth_observer_get_type")
+	dbus_auth_observer_get_type :: proc() -> c.size_t ---
 	// Creates a new #GDBusAuthObserver object.
 	// return transfer: full, nullable: false
 	@(link_name="g_dbus_auth_observer_new")
@@ -13245,6 +13467,8 @@ foreign lib {
 	// Emits the #GDBusAuthObserver::authorize-authenticated-peer signal on @observer.
 	@(link_name="g_dbus_auth_observer_authorize_authenticated_peer")
 	dbus_auth_observer_authorize_authenticated_peer :: proc(observer: ^DBusAuthObserver, stream: ^IOStream, credentials: ^Credentials) -> b32 ---
+	@(link_name="g_dbus_connection_get_type")
+	dbus_connection_get_type :: proc() -> c.size_t ---
 	// Finishes an operation started with g_dbus_connection_new().
 	// return transfer: full, nullable: false
 	@(link_name="g_dbus_connection_new_finish")
@@ -13975,6 +14199,8 @@ foreign lib {
 	// version.
 	@(link_name="g_dbus_connection_new_for_address")
 	dbus_connection_new_for_address :: proc(address: cstring, flags: DBusConnectionFlags, observer: ^DBusAuthObserver, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
+	@(link_name="g_dbus_interface_skeleton_get_type")
+	dbus_interface_skeleton_get_type :: proc() -> c.size_t ---
 	// Exports @interface_ at @object_path on @connection.
 	//
 	// This can be called multiple times to export the same @interface_
@@ -14041,6 +14267,8 @@ foreign lib {
 	// use g_dbus_interface_skeleton_unexport().
 	@(link_name="g_dbus_interface_skeleton_unexport_from_connection")
 	dbus_interface_skeleton_unexport_from_connection :: proc(interface_: ^DBusInterfaceSkeleton, connection: ^DBusConnection) ---
+	@(link_name="g_dbus_menu_model_get_type")
+	dbus_menu_model_get_type :: proc() -> c.size_t ---
 	// Obtains a #GDBusMenuModel for the menu model which is exported
 	// at the given @bus_name and @object_path.
 	//
@@ -14052,6 +14280,8 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name="g_dbus_menu_model_get")
 	dbus_menu_model_get :: proc(connection: ^DBusConnection, bus_name: cstring, object_path: cstring) -> ^DBusMenuModel ---
+	@(link_name="g_dbus_message_get_type")
+	dbus_message_get_type :: proc() -> c.size_t ---
 	// Creates a new empty #GDBusMessage.
 	// return transfer: full, nullable: false
 	@(link_name="g_dbus_message_new")
@@ -14304,6 +14534,8 @@ foreign lib {
 	// completely deserialize the D-Bus message stored at @blob.
 	@(link_name="g_dbus_message_bytes_needed")
 	dbus_message_bytes_needed :: proc(blob: [^]u8, blob_len: c.size_t, error_: ^^glib.Error) -> c.ssize_t ---
+	@(link_name="g_dbus_method_invocation_get_type")
+	dbus_method_invocation_get_type :: proc() -> c.size_t ---
 	// Gets the #GDBusConnection the method was invoked on.
 	@(link_name="g_dbus_method_invocation_get_connection")
 	dbus_method_invocation_get_connection :: proc(invocation: ^DBusMethodInvocation) -> ^DBusConnection ---
@@ -14437,6 +14669,8 @@ foreign lib {
 	// @invocation.
 	@(link_name="g_dbus_method_invocation_return_value_with_unix_fd_list")
 	dbus_method_invocation_return_value_with_unix_fd_list :: proc(invocation: ^DBusMethodInvocation, parameters: ^glib.Variant, fd_list: ^UnixFDList) ---
+	@(link_name="g_dbus_object_manager_client_get_type")
+	dbus_object_manager_client_get_type :: proc() -> c.size_t ---
 	// Finishes an operation started with g_dbus_object_manager_client_new().
 	// return transfer: full, nullable: false
 	@(link_name="g_dbus_object_manager_client_new_finish")
@@ -14500,6 +14734,8 @@ foreign lib {
 	// g_dbus_object_manager_client_new_for_bus_sync() for the synchronous version.
 	@(link_name="g_dbus_object_manager_client_new_for_bus")
 	dbus_object_manager_client_new_for_bus :: proc(bus_type: BusType, flags: DBusObjectManagerClientFlags, name: cstring, object_path: cstring, get_proxy_type_func: DBusProxyTypeFunc, get_proxy_type_user_data: rawptr, get_proxy_type_destroy_notify: glib.DestroyNotify, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
+	@(link_name="g_dbus_object_manager_server_get_type")
+	dbus_object_manager_server_get_type :: proc() -> c.size_t ---
 	// Creates a new #GDBusObjectManagerServer object.
 	//
 	// The returned server isn't yet exported on any connection. To do so,
@@ -14546,6 +14782,8 @@ foreign lib {
 	// object path for @manager.
 	@(link_name="g_dbus_object_manager_server_unexport")
 	dbus_object_manager_server_unexport :: proc(manager: ^DBusObjectManagerServer, object_path: cstring) -> b32 ---
+	@(link_name="g_dbus_object_proxy_get_type")
+	dbus_object_proxy_get_type :: proc() -> c.size_t ---
 	// Creates a new #GDBusObjectProxy for the given connection and
 	// object path.
 	// return transfer: full, nullable: false
@@ -14554,6 +14792,8 @@ foreign lib {
 	// Gets the connection that @proxy is for.
 	@(link_name="g_dbus_object_proxy_get_connection")
 	dbus_object_proxy_get_connection :: proc(proxy: ^DBusObjectProxy) -> ^DBusConnection ---
+	@(link_name="g_dbus_object_skeleton_get_type")
+	dbus_object_skeleton_get_type :: proc() -> c.size_t ---
 	// Creates a new #GDBusObjectSkeleton.
 	// return transfer: full, nullable: false
 	@(link_name="g_dbus_object_skeleton_new")
@@ -14584,6 +14824,8 @@ foreign lib {
 	// Sets the object path for @object.
 	@(link_name="g_dbus_object_skeleton_set_object_path")
 	dbus_object_skeleton_set_object_path :: proc(object: ^DBusObjectSkeleton, object_path: cstring) ---
+	@(link_name="g_dbus_proxy_get_type")
+	dbus_proxy_get_type :: proc() -> c.size_t ---
 	// Finishes creating a #GDBusProxy.
 	// return transfer: full, nullable: false
 	@(link_name="g_dbus_proxy_new_finish")
@@ -14857,6 +15099,8 @@ foreign lib {
 	// #GDBusProxy is used in this [example][class@Gio.DBusProxy#a-watch-proxy-example].
 	@(link_name="g_dbus_proxy_new_for_bus")
 	dbus_proxy_new_for_bus :: proc(bus_type: BusType, flags: DBusProxyFlags, info: ^DBusInterfaceInfo, name: cstring, object_path: cstring, interface_name: cstring, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
+	@(link_name="g_dbus_server_get_type")
+	dbus_server_get_type :: proc() -> c.size_t ---
 	// Creates a new D-Bus server that listens on the first address in
 	// @address that works.
 	//
@@ -14902,6 +15146,8 @@ foreign lib {
 	// Stops @server.
 	@(link_name="g_dbus_server_stop")
 	dbus_server_stop :: proc(server: ^DBusServer) ---
+	@(link_name="g_data_input_stream_get_type")
+	data_input_stream_get_type :: proc() -> c.size_t ---
 	// Creates a new data input stream for the @base_stream.
 	// return transfer: full, nullable: false
 	@(link_name="g_data_input_stream_new")
@@ -15094,6 +15340,8 @@ foreign lib {
 	// "CR LF", and this might block if there is no more data available.
 	@(link_name="g_data_input_stream_set_newline_type")
 	data_input_stream_set_newline_type :: proc(stream: ^DataInputStream, type_: DataStreamNewlineType) ---
+	@(link_name="g_data_output_stream_get_type")
+	data_output_stream_get_type :: proc() -> c.size_t ---
 	// Creates a new data output stream for @base_stream.
 	// return transfer: full, nullable: false
 	@(link_name="g_data_output_stream_new")
@@ -15128,6 +15376,8 @@ foreign lib {
 	// Sets the byte order of the data output stream to @order.
 	@(link_name="g_data_output_stream_set_byte_order")
 	data_output_stream_set_byte_order :: proc(stream: ^DataOutputStream, order: DataStreamByteOrder) ---
+	@(link_name="g_debug_controller_dbus_get_type")
+	debug_controller_dbus_get_type :: proc() -> c.size_t ---
 	// Create a new #GDebugControllerDBus and synchronously initialize it.
 	//
 	// Initializing the object will export the debug object on @connection. The
@@ -15156,6 +15406,8 @@ foreign lib {
 	// handler will cause a deadlock and must not be done.
 	@(link_name="g_debug_controller_dbus_stop")
 	debug_controller_dbus_stop :: proc(self: ^DebugControllerDBus) ---
+	@(link_name="g_emblem_get_type")
+	emblem_get_type :: proc() -> c.size_t ---
 	// Creates a new emblem for @icon.
 	// return transfer: full, nullable: false
 	@(link_name="g_emblem_new")
@@ -15170,6 +15422,8 @@ foreign lib {
 	// Gets the origin of the emblem.
 	@(link_name="g_emblem_get_origin")
 	emblem_get_origin :: proc(emblem: ^Emblem) -> EmblemOrigin ---
+	@(link_name="g_emblemed_icon_get_type")
+	emblemed_icon_get_type :: proc() -> c.size_t ---
 	// Creates a new emblemed icon for @icon with the emblem @emblem.
 	// return transfer: full, nullable: false
 	@(link_name="g_emblemed_icon_new")
@@ -15186,6 +15440,8 @@ foreign lib {
 	// Gets the main icon for @emblemed.
 	@(link_name="g_emblemed_icon_get_icon")
 	emblemed_icon_get_icon :: proc(emblemed: ^EmblemedIcon) -> ^Icon ---
+	@(link_name="g_file_enumerator_get_type")
+	file_enumerator_get_type :: proc() -> c.size_t ---
 	// Releases all resources used by this enumerator, making the
 	// enumerator return %G_IO_ERROR_CLOSED on all calls.
 	//
@@ -15366,6 +15622,8 @@ foreign lib {
 	// Sets the file enumerator as having pending operations.
 	@(link_name="g_file_enumerator_set_pending")
 	file_enumerator_set_pending :: proc(enumerator: ^FileEnumerator, pending: b32) ---
+	@(link_name="g_file_io_stream_get_type")
+	file_io_stream_get_type :: proc() -> c.size_t ---
 	// Gets the entity tag for the file when it has been written.
 	// This must be called after the stream has been written
 	// and closed, as the etag can change while writing.
@@ -15405,6 +15663,8 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name="g_file_io_stream_query_info_finish")
 	file_io_stream_query_info_finish :: proc(stream: ^FileIOStream, result: ^AsyncResult, error_: ^^glib.Error) -> ^FileInfo ---
+	@(link_name="g_file_icon_get_type")
+	file_icon_get_type :: proc() -> c.size_t ---
 	// Creates a new icon for a file.
 	// return transfer: full, nullable: false
 	@(link_name="g_file_icon_new")
@@ -15412,6 +15672,8 @@ foreign lib {
 	// Gets the #GFile associated with the given @icon.
 	@(link_name="g_file_icon_get_file")
 	file_icon_get_file :: proc(icon: ^FileIcon) -> ^File ---
+	@(link_name="g_file_info_get_type")
+	file_info_get_type :: proc() -> c.size_t ---
 	// Creates a new file info structure.
 	// return transfer: full, nullable: false
 	@(link_name="g_file_info_new")
@@ -15816,6 +16078,8 @@ foreign lib {
 	// is set.
 	@(link_name="g_file_info_unset_attribute_mask")
 	file_info_unset_attribute_mask :: proc(info: ^FileInfo) ---
+	@(link_name="g_file_input_stream_get_type")
+	file_input_stream_get_type :: proc() -> c.size_t ---
 	// Queries a file input stream the given @attributes. This function blocks
 	// while querying the stream. For the asynchronous (non-blocking) version
 	// of this function, see g_file_input_stream_query_info_async(). While the
@@ -15841,6 +16105,8 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name="g_file_input_stream_query_info_finish")
 	file_input_stream_query_info_finish :: proc(stream: ^FileInputStream, result: ^AsyncResult, error_: ^^glib.Error) -> ^FileInfo ---
+	@(link_name="g_file_monitor_get_type")
+	file_monitor_get_type :: proc() -> c.size_t ---
 	// Cancels a file monitor.
 	@(link_name="g_file_monitor_cancel")
 	file_monitor_cancel :: proc(monitor: ^FileMonitor) -> b32 ---
@@ -15860,6 +16126,8 @@ foreign lib {
 	// consecutive change events to the same file.
 	@(link_name="g_file_monitor_set_rate_limit")
 	file_monitor_set_rate_limit :: proc(monitor: ^FileMonitor, limit_msecs: c.int) ---
+	@(link_name="g_file_output_stream_get_type")
+	file_output_stream_get_type :: proc() -> c.size_t ---
 	// Gets the entity tag for the file when it has been written.
 	// This must be called after the stream has been written
 	// and closed, as the etag can change while writing.
@@ -15899,6 +16167,8 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name="g_file_output_stream_query_info_finish")
 	file_output_stream_query_info_finish :: proc(stream: ^FileOutputStream, result: ^AsyncResult, error_: ^^glib.Error) -> ^FileInfo ---
+	@(link_name="g_filename_completer_get_type")
+	filename_completer_get_type :: proc() -> c.size_t ---
 	// Creates a new filename completer.
 	// return transfer: full, nullable: false
 	@(link_name="g_filename_completer_new")
@@ -15921,6 +16191,8 @@ foreign lib {
 	// completer to be populated.
 	@(link_name="g_filename_completer_set_dirs_only")
 	filename_completer_set_dirs_only :: proc(completer: ^FilenameCompleter, dirs_only: b32) ---
+	@(link_name="g_filter_input_stream_get_type")
+	filter_input_stream_get_type :: proc() -> c.size_t ---
 	// Gets the base stream for the filter stream.
 	@(link_name="g_filter_input_stream_get_base_stream")
 	filter_input_stream_get_base_stream :: proc(stream: ^FilterInputStream) -> ^InputStream ---
@@ -15931,6 +16203,8 @@ foreign lib {
 	// Sets whether the base stream will be closed when @stream is closed.
 	@(link_name="g_filter_input_stream_set_close_base_stream")
 	filter_input_stream_set_close_base_stream :: proc(stream: ^FilterInputStream, close_base: b32) ---
+	@(link_name="g_filter_output_stream_get_type")
+	filter_output_stream_get_type :: proc() -> c.size_t ---
 	// Gets the base stream for the filter stream.
 	@(link_name="g_filter_output_stream_get_base_stream")
 	filter_output_stream_get_base_stream :: proc(stream: ^FilterOutputStream) -> ^OutputStream ---
@@ -15941,45 +16215,15 @@ foreign lib {
 	// Sets whether the base stream will be closed when @stream is closed.
 	@(link_name="g_filter_output_stream_set_close_base_stream")
 	filter_output_stream_set_close_base_stream :: proc(stream: ^FilterOutputStream, close_base: b32) ---
+	@(link_name="g_io_module_get_type")
+	io_module_get_type :: proc() -> c.size_t ---
 	// Creates a new GIOModule that will load the specific
 	// shared library when in use.
 	// return transfer: full, nullable: false
 	@(link_name="g_io_module_new")
 	io_module_new :: proc(filename: cstring) -> ^IOModule ---
-	// Optional API for GIO modules to implement.
-	//
-	// Should return a list of all the extension points that may be
-	// implemented in this module.
-	//
-	// This method will not be called in normal use, however it may be
-	// called when probing existing modules and recording which extension
-	// points that this model is used for. This means we won't have to
-	// load and initialize this module unless its needed.
-	//
-	// If this function is not implemented by the module the module will
-	// always be loaded, initialized and then unloaded on application
-	// startup so that it can register its extension points during init.
-	//
-	// Note that a module need not actually implement all the extension
-	// points that g_io_module_query() returns, since the exact list of
-	// extension may depend on runtime issues. However all extension
-	// points actually implemented must be returned by g_io_module_query()
-	// (if defined).
-	//
-	// When installing a module that implements g_io_module_query() you must
-	// run gio-querymodules in order to build the cache files required for
-	// lazy loading.
-	//
-	// Since 2.56, this function should be named `g_io_<modulename>_query`, where
-	// `modulename` is the plugin’s filename with the `lib` or `libgio` prefix and
-	// everything after the first dot removed, and with `-` replaced with `_`
-	// throughout. For example, `libgiognutls-helper.so` becomes `gnutls_helper`.
-	// Using the new symbol names avoids name clashes when building modules
-	// statically. The old symbol names continue to be supported, but cannot be used
-	// for static builds.
-	// return transfer: full, nullable: false
-	@(link_name="g_io_module_query")
-	io_module_query :: proc() -> [^]cstring ---
+	@(link_name="g_io_stream_get_type")
+	io_stream_get_type :: proc() -> c.size_t ---
 	// Clears the pending flag on @stream.
 	@(link_name="g_io_stream_clear_pending")
 	io_stream_clear_pending :: proc(stream: ^IOStream) ---
@@ -16064,6 +16308,8 @@ foreign lib {
 	// Finishes an asynchronous io stream splice operation.
 	@(link_name="g_io_stream_splice_finish")
 	io_stream_splice_finish :: proc(result: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
+	@(link_name="g_ip_tos_message_get_type")
+	ip_tos_message_get_type :: proc() -> c.size_t ---
 	// Creates a new type-of-service message with given DSCP and ECN values.
 	// return transfer: full, nullable: false
 	@(link_name="g_ip_tos_message_new")
@@ -16074,6 +16320,8 @@ foreign lib {
 	// Gets the Explicit Congestion Notification code point stored in @message.
 	@(link_name="g_ip_tos_message_get_ecn")
 	ip_tos_message_get_ecn :: proc(message: ^IPTosMessage) -> EcnCodePoint ---
+	@(link_name="g_ipv6_tclass_message_get_type")
+	ipv6_tclass_message_get_type :: proc() -> c.size_t ---
 	// Creates a new traffic class message with given DSCP and ECN values.
 	// return transfer: full, nullable: false
 	@(link_name="g_ipv6_tclass_message_new")
@@ -16084,6 +16332,8 @@ foreign lib {
 	// Gets the Explicit Congestion Notification code point stored in @message.
 	@(link_name="g_ipv6_tclass_message_get_ecn")
 	ipv6_tclass_message_get_ecn :: proc(message: ^IPv6TclassMessage) -> EcnCodePoint ---
+	@(link_name="g_inet_address_get_type")
+	inet_address_get_type :: proc() -> c.size_t ---
 	// Creates a #GInetAddress for the "any" address (unassigned/"don't
 	// care") for @family.
 	// return transfer: full, nullable: false
@@ -16170,6 +16420,8 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name="g_inet_address_to_string")
 	inet_address_to_string :: proc(address: ^InetAddress) -> cstring ---
+	@(link_name="g_inet_address_mask_get_type")
+	inet_address_mask_get_type :: proc() -> c.size_t ---
 	// Creates a new #GInetAddressMask representing all addresses whose
 	// first @length bits match @addr.
 	// return transfer: full, nullable: false
@@ -16201,6 +16453,8 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name="g_inet_address_mask_to_string")
 	inet_address_mask_to_string :: proc(mask: ^InetAddressMask) -> cstring ---
+	@(link_name="g_inet_socket_address_get_type")
+	inet_socket_address_get_type :: proc() -> c.size_t ---
 	// Creates a new #GInetSocketAddress for @address and @port.
 	// return transfer: full, nullable: false
 	@(link_name="g_inet_socket_address_new")
@@ -16231,6 +16485,8 @@ foreign lib {
 	// If not overridden this value will be inherited from [property@Gio.InetSocketAddress:address].
 	@(link_name="g_inet_socket_address_get_scope_id")
 	inet_socket_address_get_scope_id :: proc(address: ^InetSocketAddress) -> u32 ---
+	@(link_name="g_input_stream_get_type")
+	input_stream_get_type :: proc() -> c.size_t ---
 	// Clears the pending flag on @stream.
 	@(link_name="g_input_stream_clear_pending")
 	input_stream_clear_pending :: proc(stream: ^InputStream) ---
@@ -16476,6 +16732,8 @@ foreign lib {
 	// Finishes a stream skip operation.
 	@(link_name="g_input_stream_skip_finish")
 	input_stream_skip_finish :: proc(stream: ^InputStream, result: ^AsyncResult, error_: ^^glib.Error) -> c.ssize_t ---
+	@(link_name="g_list_store_get_type")
+	list_store_get_type :: proc() -> c.size_t ---
 	// Creates a new #GListStore with items of type @item_type. @item_type
 	// must be a subclass of #GObject.
 	// return transfer: full, nullable: false
@@ -16563,6 +16821,8 @@ foreign lib {
 	// the list at the time this function is called).
 	@(link_name="g_list_store_splice")
 	list_store_splice :: proc(store: ^ListStore, position: c.uint, n_removals: c.uint, additions: [^]gobject.Object, n_additions: c.uint) ---
+	@(link_name="g_memory_input_stream_get_type")
+	memory_input_stream_get_type :: proc() -> c.size_t ---
 	// Creates a new empty #GMemoryInputStream.
 	// return transfer: full, nullable: false
 	@(link_name="g_memory_input_stream_new")
@@ -16581,6 +16841,8 @@ foreign lib {
 	// Appends @data to data that can be read from the input stream
 	@(link_name="g_memory_input_stream_add_data")
 	memory_input_stream_add_data :: proc(stream: ^MemoryInputStream, data: [^]u8, len_: c.ssize_t, destroy: glib.DestroyNotify) ---
+	@(link_name="g_memory_output_stream_get_type")
+	memory_output_stream_get_type :: proc() -> c.size_t ---
 	// Creates a new #GMemoryOutputStream, using g_realloc() and g_free()
 	// for memory allocation.
 	// return transfer: full, nullable: false
@@ -16628,6 +16890,8 @@ foreign lib {
 	// return transfer: full, nullable: true
 	@(link_name="g_memory_output_stream_steal_data")
 	memory_output_stream_steal_data :: proc(ostream: ^MemoryOutputStream) -> rawptr ---
+	@(link_name="g_menu_get_type")
+	menu_get_type :: proc() -> c.size_t ---
 	// Creates a new #GMenu.
 	//
 	// The new menu has no items.
@@ -16733,6 +16997,8 @@ foreign lib {
 	// Removes all items in the menu.
 	@(link_name="g_menu_remove_all")
 	menu_remove_all :: proc(menu: ^Menu) ---
+	@(link_name="g_menu_attribute_iter_get_type")
+	menu_attribute_iter_get_type :: proc() -> c.size_t ---
 	// Gets the name of the attribute at the current iterator position, as
 	// a string.
 	//
@@ -16773,6 +17039,8 @@ foreign lib {
 	// attribute exists at all).
 	@(link_name="g_menu_attribute_iter_next")
 	menu_attribute_iter_next :: proc(iter: ^MenuAttributeIter) -> b32 ---
+	@(link_name="g_menu_item_get_type")
+	menu_item_get_type :: proc() -> c.size_t ---
 	// Creates a new #GMenuItem.
 	//
 	// If @label is non-%NULL it is used to set the "label" attribute of the
@@ -16996,6 +17264,8 @@ foreign lib {
 	// exactly as it sounds.
 	@(link_name="g_menu_item_set_submenu")
 	menu_item_set_submenu :: proc(menu_item: ^MenuItem, submenu: ^MenuModel) ---
+	@(link_name="g_menu_link_iter_get_type")
+	menu_link_iter_get_type :: proc() -> c.size_t ---
 	// Gets the name of the link at the current iterator position.
 	//
 	// The iterator is not advanced.
@@ -17033,6 +17303,8 @@ foreign lib {
 	// at all).
 	@(link_name="g_menu_link_iter_next")
 	menu_link_iter_next :: proc(iter: ^MenuLinkIter) -> b32 ---
+	@(link_name="g_menu_model_get_type")
+	menu_model_get_type :: proc() -> c.size_t ---
 	// Queries the item at position @item_index in @model for the attribute
 	// specified by @attribute.
 	//
@@ -17095,6 +17367,8 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name="g_menu_model_iterate_item_links")
 	menu_model_iterate_item_links :: proc(model: ^MenuModel, item_index: c.int) -> ^MenuLinkIter ---
+	@(link_name="g_mount_operation_get_type")
+	mount_operation_get_type :: proc() -> c.size_t ---
 	// Creates a new mount operation.
 	// return transfer: full, nullable: false
 	@(link_name="g_mount_operation_new")
@@ -17162,10 +17436,16 @@ foreign lib {
 	// Sets the user name within @op to @username.
 	@(link_name="g_mount_operation_set_username")
 	mount_operation_set_username :: proc(op: ^MountOperation, username: cstring) ---
+	@(link_name="g_native_socket_address_get_type")
+	native_socket_address_get_type :: proc() -> c.size_t ---
 	// Creates a new #GNativeSocketAddress for @native and @len.
 	// return transfer: full, nullable: false
 	@(link_name="g_native_socket_address_new")
 	native_socket_address_new :: proc(native: rawptr, len_: c.size_t) -> ^SocketAddress ---
+	@(link_name="g_native_volume_monitor_get_type")
+	native_volume_monitor_get_type :: proc() -> c.size_t ---
+	@(link_name="g_network_address_get_type")
+	network_address_get_type :: proc() -> c.size_t ---
 	// Creates a new #GSocketConnectable for connecting to the given
 	// @hostname and @port.
 	//
@@ -17236,6 +17516,8 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name="g_network_address_parse_uri")
 	network_address_parse_uri :: proc(uri: cstring, default_port: u16, error_: ^^glib.Error) -> ^NetworkAddress ---
+	@(link_name="g_network_service_get_type")
+	network_service_get_type :: proc() -> c.size_t ---
 	// Creates a new #GNetworkService representing the given @service,
 	// @protocol, and @domain. This will initially be unresolved; use the
 	// #GSocketConnectable interface to resolve it.
@@ -17260,6 +17542,8 @@ foreign lib {
 	// is used as scheme.
 	@(link_name="g_network_service_set_scheme")
 	network_service_set_scheme :: proc(srv: ^NetworkService, scheme: cstring) ---
+	@(link_name="g_notification_get_type")
+	notification_get_type :: proc() -> c.size_t ---
 	// Creates a new #GNotification with @title as its title.
 	//
 	// After populating @notification with more details, it can be sent to
@@ -17334,6 +17618,8 @@ foreign lib {
 	// Deprecated in favor of g_notification_set_priority().
 	@(link_name="g_notification_set_urgent")
 	notification_set_urgent :: proc(notification: ^Notification, urgent: b32) ---
+	@(link_name="g_output_stream_get_type")
+	output_stream_get_type :: proc() -> c.size_t ---
 	// Clears the pending flag on @stream.
 	@(link_name="g_output_stream_clear_pending")
 	output_stream_clear_pending :: proc(stream: ^OutputStream) ---
@@ -17695,6 +17981,8 @@ foreign lib {
 	// Finishes a stream writev operation.
 	@(link_name="g_output_stream_writev_finish")
 	output_stream_writev_finish :: proc(stream: ^OutputStream, result: ^AsyncResult, bytes_written: ^c.size_t, error_: ^^glib.Error) -> b32 ---
+	@(link_name="g_permission_get_type")
+	permission_get_type :: proc() -> c.size_t ---
 	// Attempts to acquire the permission represented by @permission.
 	//
 	// The precise method by which this happens depends on the permission
@@ -17777,6 +18065,8 @@ foreign lib {
 	// g_permission_release().
 	@(link_name="g_permission_release_finish")
 	permission_release_finish :: proc(permission: ^Permission, result: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
+	@(link_name="g_property_action_get_type")
+	property_action_get_type :: proc() -> c.size_t ---
 	// Creates a #GAction corresponding to the value of property
 	// @property_name on @object.
 	//
@@ -17788,6 +18078,8 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name="g_property_action_new")
 	property_action_new :: proc(name: cstring, object: ^gobject.Object, property_name: cstring) -> ^PropertyAction ---
+	@(link_name="g_proxy_address_get_type")
+	proxy_address_get_type :: proc() -> c.size_t ---
 	// Creates a new #GProxyAddress for @inetaddr with @protocol that should
 	// tunnel through @dest_hostname and @dest_port.
 	//
@@ -17826,6 +18118,10 @@ foreign lib {
 	// return transfer: none, nullable: true
 	@(link_name="g_proxy_address_get_username")
 	proxy_address_get_username :: proc(proxy: ^ProxyAddress) -> cstring ---
+	@(link_name="g_proxy_address_enumerator_get_type")
+	proxy_address_enumerator_get_type :: proc() -> c.size_t ---
+	@(link_name="g_resolver_get_type")
+	resolver_get_type :: proc() -> c.size_t ---
 	// Get the timeout applied to all resolver lookups. See #GResolver:timeout.
 	@(link_name="g_resolver_get_timeout")
 	resolver_get_timeout :: proc(resolver: ^Resolver) -> c.uint ---
@@ -18007,6 +18303,8 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name="g_resolver_get_default")
 	resolver_get_default :: proc() -> ^Resolver ---
+	@(link_name="g_settings_get_type")
+	settings_get_type :: proc() -> c.size_t ---
 	// Creates a new [class@Gio.Settings] object with the schema specified by
 	// @schema_id.
 	//
@@ -18535,6 +18833,8 @@ foreign lib {
 	// function.
 	@(link_name="g_settings_unbind")
 	settings_unbind :: proc(object: ^gobject.Object, property: cstring) ---
+	@(link_name="g_settings_backend_get_type")
+	settings_backend_get_type :: proc() -> c.size_t ---
 	// Signals that a single key has possibly changed.  Backend
 	// implementations should call this if a key has possibly changed its
 	// value.
@@ -18640,6 +18940,8 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name="g_settings_backend_get_default")
 	settings_backend_get_default :: proc() -> ^SettingsBackend ---
+	@(link_name="g_simple_action_get_type")
+	simple_action_get_type :: proc() -> c.size_t ---
 	// Creates a new action.
 	//
 	// The created action is stateless. See g_simple_action_new_stateful() to create
@@ -18683,6 +18985,8 @@ foreign lib {
 	// action state hints.
 	@(link_name="g_simple_action_set_state_hint")
 	simple_action_set_state_hint :: proc(simple: ^SimpleAction, state_hint: ^glib.Variant) ---
+	@(link_name="g_simple_action_group_get_type")
+	simple_action_group_get_type :: proc() -> c.size_t ---
 	// Creates a new, empty, #GSimpleActionGroup.
 	// return transfer: full, nullable: false
 	@(link_name="g_simple_action_group_new")
@@ -18709,6 +19013,8 @@ foreign lib {
 	// If no action of this name is in the group then nothing happens.
 	@(link_name="g_simple_action_group_remove")
 	simple_action_group_remove :: proc(simple: ^SimpleActionGroup, action_name: cstring) ---
+	@(link_name="g_simple_async_result_get_type")
+	simple_async_result_get_type :: proc() -> c.size_t ---
 	// Creates a #GSimpleAsyncResult.
 	//
 	// The common convention is to create the #GSimpleAsyncResult in the
@@ -18806,16 +19112,22 @@ foreign lib {
 	// check is skipped.)
 	@(link_name="g_simple_async_result_is_valid")
 	simple_async_result_is_valid :: proc(result: ^AsyncResult, source: ^gobject.Object, source_tag: rawptr) -> b32 ---
+	@(link_name="g_simple_io_stream_get_type")
+	simple_io_stream_get_type :: proc() -> c.size_t ---
 	// Creates a new #GSimpleIOStream wrapping @input_stream and @output_stream.
 	// See also #GIOStream.
 	// return transfer: full, nullable: false
 	@(link_name="g_simple_io_stream_new")
 	simple_io_stream_new :: proc(input_stream: ^InputStream, output_stream: ^OutputStream) -> ^IOStream ---
+	@(link_name="g_simple_permission_get_type")
+	simple_permission_get_type :: proc() -> c.size_t ---
 	// Creates a new #GPermission instance that represents an action that is
 	// either always or never allowed.
 	// return transfer: full, nullable: false
 	@(link_name="g_simple_permission_new")
 	simple_permission_new :: proc(allowed: b32) -> ^Permission ---
+	@(link_name="g_simple_proxy_resolver_get_type")
+	simple_proxy_resolver_get_type :: proc() -> c.size_t ---
 	// Sets the default proxy on @resolver, to be used for any URIs that
 	// don't match #GSimpleProxyResolver:ignore-hosts or a proxy set
 	// via g_simple_proxy_resolver_set_uri_proxy().
@@ -18848,6 +19160,8 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name="g_simple_proxy_resolver_new")
 	simple_proxy_resolver_new :: proc(default_proxy: cstring, ignore_hosts: [^]cstring) -> ^ProxyResolver ---
+	@(link_name="g_socket_get_type")
+	socket_get_type :: proc() -> c.size_t ---
 	// Creates a new #GSocket with the defined family, type and protocol.
 	// If @protocol is 0 (%G_SOCKET_PROTOCOL_DEFAULT) the default protocol type
 	// for the family and type is used.
@@ -19625,6 +19939,8 @@ foreign lib {
 	// of speaking IPv4.
 	@(link_name="g_socket_speaks_ipv4")
 	socket_speaks_ipv4 :: proc(socket: ^Socket) -> b32 ---
+	@(link_name="g_socket_address_get_type")
+	socket_address_get_type :: proc() -> c.size_t ---
 	// Creates a #GSocketAddress subclass corresponding to the native
 	// struct sockaddr @native.
 	// return transfer: full, nullable: false
@@ -19646,6 +19962,8 @@ foreign lib {
 	// then a %G_IO_ERROR_NOT_SUPPORTED error is returned.
 	@(link_name="g_socket_address_to_native")
 	socket_address_to_native :: proc(address: ^SocketAddress, dest: rawptr, destlen: c.size_t, error_: ^^glib.Error) -> b32 ---
+	@(link_name="g_socket_address_enumerator_get_type")
+	socket_address_enumerator_get_type :: proc() -> c.size_t ---
 	// Retrieves the next #GSocketAddress from @enumerator. Note that this
 	// may block for some amount of time. (Eg, a #GNetworkAddress may need
 	// to do a DNS lookup before it can return an address.) Use
@@ -19676,6 +19994,8 @@ foreign lib {
 	// return transfer: full, nullable: true
 	@(link_name="g_socket_address_enumerator_next_finish")
 	socket_address_enumerator_next_finish :: proc(enumerator: ^SocketAddressEnumerator, result: ^AsyncResult, error_: ^^glib.Error) -> ^SocketAddress ---
+	@(link_name="g_socket_client_get_type")
+	socket_client_get_type :: proc() -> c.size_t ---
 	// Creates a new #GSocketClient with the default options.
 	// return transfer: full, nullable: false
 	@(link_name="g_socket_client_new")
@@ -19980,6 +20300,8 @@ foreign lib {
 	// information.
 	@(link_name="g_socket_client_set_tls_validation_flags")
 	socket_client_set_tls_validation_flags :: proc(client: ^SocketClient, flags: TlsCertificateFlags) ---
+	@(link_name="g_socket_connection_get_type")
+	socket_connection_get_type :: proc() -> c.size_t ---
 	// Connect @connection to the specified remote address.
 	@(link_name="g_socket_connection_connect")
 	socket_connection_connect :: proc(connection: ^SocketConnection, address: ^SocketAddress, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
@@ -20034,6 +20356,8 @@ foreign lib {
 	// If no type is registered, the #GSocketConnection base type is returned.
 	@(link_name="g_socket_connection_factory_register_type")
 	socket_connection_factory_register_type :: proc(g_type: c.size_t, family: SocketFamily, type_: SocketType, protocol: c.int) ---
+	@(link_name="g_socket_control_message_get_type")
+	socket_control_message_get_type :: proc() -> c.size_t ---
 	// Returns the "level" (i.e. the originating protocol) of the control message.
 	// This is often SOL_SOCKET.
 	@(link_name="g_socket_control_message_get_level")
@@ -20064,6 +20388,8 @@ foreign lib {
 	// return transfer: full, nullable: true
 	@(link_name="g_socket_control_message_deserialize")
 	socket_control_message_deserialize :: proc(level: c.int, type_: c.int, size: c.size_t, data: [^]u8) -> ^SocketControlMessage ---
+	@(link_name="g_socket_listener_get_type")
+	socket_listener_get_type :: proc() -> c.size_t ---
 	// Creates a new #GSocketListener with no sockets to listen for.
 	// New listeners can be added with e.g. g_socket_listener_add_address()
 	// or g_socket_listener_add_inet_port().
@@ -20218,6 +20544,8 @@ foreign lib {
 	// See g_socket_set_listen_backlog() for details
 	@(link_name="g_socket_listener_set_backlog")
 	socket_listener_set_backlog :: proc(listener: ^SocketListener, listen_backlog: c.int) ---
+	@(link_name="g_socket_service_get_type")
+	socket_service_get_type :: proc() -> c.size_t ---
 	// Creates a new #GSocketService with no sockets to listen for.
 	// New listeners can be added with e.g. g_socket_listener_add_address()
 	// or g_socket_listener_add_inet_port().
@@ -20260,6 +20588,8 @@ foreign lib {
 	// when a new socket is added.
 	@(link_name="g_socket_service_stop")
 	socket_service_stop :: proc(service: ^SocketService) ---
+	@(link_name="g_subprocess_get_type")
+	subprocess_get_type :: proc() -> c.size_t ---
 	// Create a new process with the given flags and argument list.
 	//
 	// The argument list is expected to be %NULL-terminated.
@@ -20469,6 +20799,8 @@ foreign lib {
 	// g_subprocess_wait_async().
 	@(link_name="g_subprocess_wait_finish")
 	subprocess_wait_finish :: proc(subprocess: ^Subprocess, result: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
+	@(link_name="g_subprocess_launcher_get_type")
+	subprocess_launcher_get_type :: proc() -> c.size_t ---
 	// Creates a new #GSubprocessLauncher.
 	//
 	// The launcher is created with the default options.  A copy of the
@@ -20670,6 +21002,8 @@ foreign lib {
 	// containing '='. On Windows, it should be in UTF-8.
 	@(link_name="g_subprocess_launcher_unsetenv")
 	subprocess_launcher_unsetenv :: proc(self: ^SubprocessLauncher, variable: cstring) ---
+	@(link_name="g_task_get_type")
+	task_get_type :: proc() -> c.size_t ---
 	// Creates a #GTask acting on @source_object, which will eventually be
 	// used to invoke @callback in the current thread-default main context
 	// (see [method@GLib.MainContext.push_thread_default]).
@@ -20993,6 +21327,8 @@ foreign lib {
 	// See also g_task_report_new_error().
 	@(link_name="g_task_report_error")
 	task_report_error :: proc(source_object: ^gobject.Object, callback: AsyncReadyCallback, callback_data: rawptr, source_tag: rawptr, error_: ^glib.Error) ---
+	@(link_name="g_tcp_connection_get_type")
+	tcp_connection_get_type :: proc() -> c.size_t ---
 	// Checks if graceful disconnects are used. See
 	// g_tcp_connection_set_graceful_disconnect().
 	@(link_name="g_tcp_connection_get_graceful_disconnect")
@@ -21008,6 +21344,8 @@ foreign lib {
 	// take a while. For this reason it is disabled by default.
 	@(link_name="g_tcp_connection_set_graceful_disconnect")
 	tcp_connection_set_graceful_disconnect :: proc(connection: ^TcpConnection, graceful_disconnect: b32) ---
+	@(link_name="g_tcp_wrapper_connection_get_type")
+	tcp_wrapper_connection_get_type :: proc() -> c.size_t ---
 	// Wraps @base_io_stream and @socket together as a #GSocketConnection.
 	// return transfer: full, nullable: false
 	@(link_name="g_tcp_wrapper_connection_new")
@@ -21015,6 +21353,8 @@ foreign lib {
 	// Gets @conn's base #GIOStream
 	@(link_name="g_tcp_wrapper_connection_get_base_io_stream")
 	tcp_wrapper_connection_get_base_io_stream :: proc(conn: ^TcpWrapperConnection) -> ^IOStream ---
+	@(link_name="g_test_dbus_get_type")
+	test_dbus_get_type :: proc() -> c.size_t ---
 	// Create a new #GTestDBus object.
 	// return transfer: full, nullable: false
 	@(link_name="g_test_dbus_new")
@@ -21065,6 +21405,8 @@ foreign lib {
 	// g_test_dbus_up() before acquiring the session bus.
 	@(link_name="g_test_dbus_unset")
 	test_dbus_unset :: proc() ---
+	@(link_name="g_themed_icon_get_type")
+	themed_icon_get_type :: proc() -> c.size_t ---
 	// Creates a new themed icon for @iconname.
 	// return transfer: full, nullable: false
 	@(link_name="g_themed_icon_new")
@@ -21106,11 +21448,17 @@ foreign lib {
 	// to g_icon_hash().
 	@(link_name="g_themed_icon_prepend_name")
 	themed_icon_prepend_name :: proc(icon: ^ThemedIcon, iconname: cstring) ---
+	@(link_name="g_threaded_resolver_get_type")
+	threaded_resolver_get_type :: proc() -> c.size_t ---
+	@(link_name="g_threaded_socket_service_get_type")
+	threaded_socket_service_get_type :: proc() -> c.size_t ---
 	// Creates a new #GThreadedSocketService with no listeners. Listeners
 	// must be added with one of the #GSocketListener "add" methods.
 	// return transfer: full, nullable: false
 	@(link_name="g_threaded_socket_service_new")
 	threaded_socket_service_new :: proc(max_threads: c.int) -> ^SocketService ---
+	@(link_name="g_tls_certificate_get_type")
+	tls_certificate_get_type :: proc() -> c.size_t ---
 	// Creates a #GTlsCertificate from the data in @file.
 	//
 	// As of 2.72, if the filename ends in `.p12` or `.pfx` the data is loaded by
@@ -21293,6 +21641,8 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name="g_tls_certificate_list_new_from_file")
 	tls_certificate_list_new_from_file :: proc(file: cstring, error_: ^^glib.Error) -> ^glib.List ---
+	@(link_name="g_tls_connection_get_type")
+	tls_connection_get_type :: proc() -> c.size_t ---
 	// Used by #GTlsConnection implementations to emit the
 	// #GTlsConnection::accept-certificate signal.
 	@(link_name="g_tls_connection_emit_accept_certificate")
@@ -21519,6 +21869,8 @@ foreign lib {
 	// #GTlsClientConnection:validation-flags).
 	@(link_name="g_tls_connection_set_use_system_certdb")
 	tls_connection_set_use_system_certdb :: proc(conn: ^TlsConnection, use_system_certdb: b32) ---
+	@(link_name="g_tls_database_get_type")
+	tls_database_get_type :: proc() -> c.size_t ---
 	// Create a handle string for the certificate. The database will only be able
 	// to create a handle for certificates that originate from the database. In
 	// cases where the database cannot create a handle for a certificate, %NULL
@@ -21689,6 +22041,8 @@ foreign lib {
 	// but found to be invalid.
 	@(link_name="g_tls_database_verify_chain_finish")
 	tls_database_verify_chain_finish :: proc(self: ^TlsDatabase, result: ^AsyncResult, error_: ^^glib.Error) -> TlsCertificateFlags ---
+	@(link_name="g_tls_interaction_get_type")
+	tls_interaction_get_type :: proc() -> c.size_t ---
 	// Run synchronous interaction to ask the user for a password. In general,
 	// g_tls_interaction_invoke_ask_password() should be used instead of this
 	// function.
@@ -21815,6 +22169,8 @@ foreign lib {
 	// contains a %G_IO_ERROR_CANCELLED error code.
 	@(link_name="g_tls_interaction_request_certificate_finish")
 	tls_interaction_request_certificate_finish :: proc(interaction: ^TlsInteraction, result: ^AsyncResult, error_: ^^glib.Error) -> TlsInteractionResult ---
+	@(link_name="g_tls_password_get_type")
+	tls_password_get_type :: proc() -> c.size_t ---
 	// Create a new #GTlsPassword object.
 	// return transfer: full, nullable: false
 	@(link_name="g_tls_password_new")
@@ -21868,6 +22224,8 @@ foreign lib {
 	// g_tls_password_get_flags().
 	@(link_name="g_tls_password_set_warning")
 	tls_password_set_warning :: proc(password: ^TlsPassword, warning: cstring) ---
+	@(link_name="g_unix_connection_get_type")
+	unix_connection_get_type :: proc() -> c.size_t ---
 	// Receives credentials from the sending end of the connection.  The
 	// sending end has to call g_unix_connection_send_credentials() (or
 	// similar) for this to work.
@@ -21955,6 +22313,8 @@ foreign lib {
 	// implementations.
 	@(link_name="g_unix_connection_send_fd")
 	unix_connection_send_fd :: proc(connection: ^UnixConnection, fd: c.int, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
+	@(link_name="g_unix_credentials_message_get_type")
+	unix_credentials_message_get_type :: proc() -> c.size_t ---
 	// Creates a new #GUnixCredentialsMessage with credentials matching the current processes.
 	// return transfer: full, nullable: false
 	@(link_name="g_unix_credentials_message_new")
@@ -21969,6 +22329,8 @@ foreign lib {
 	// Checks if passing #GCredentials on a #GSocket is supported on this platform.
 	@(link_name="g_unix_credentials_message_is_supported")
 	unix_credentials_message_is_supported :: proc() -> b32 ---
+	@(link_name="g_unix_fd_list_get_type")
+	unix_fd_list_get_type :: proc() -> c.size_t ---
 	// Creates a new #GUnixFDList containing no file descriptors.
 	// return transfer: full, nullable: false
 	@(link_name="g_unix_fd_list_new")
@@ -22052,6 +22414,8 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name="g_unix_fd_list_steal_fds")
 	unix_fd_list_steal_fds :: proc(list: ^UnixFDList, length: ^c.int) -> [^]c.int ---
+	@(link_name="g_unix_socket_address_get_type")
+	unix_socket_address_get_type :: proc() -> c.size_t ---
 	// Creates a new #GUnixSocketAddress for @path.
 	//
 	// To create abstract socket addresses, on systems that support that,
@@ -22120,6 +22484,8 @@ foreign lib {
 	// Checks if abstract UNIX domain socket names are supported.
 	@(link_name="g_unix_socket_address_abstract_names_supported")
 	unix_socket_address_abstract_names_supported :: proc() -> b32 ---
+	@(link_name="g_vfs_get_type")
+	vfs_get_type :: proc() -> c.size_t ---
 	// Gets a #GFile for @path.
 	// return transfer: full, nullable: false
 	@(link_name="g_vfs_get_file_for_path")
@@ -22176,6 +22542,8 @@ foreign lib {
 	// Gets the local #GVfs for the system.
 	@(link_name="g_vfs_get_local")
 	vfs_get_local :: proc() -> ^Vfs ---
+	@(link_name="g_volume_monitor_get_type")
+	volume_monitor_get_type :: proc() -> c.size_t ---
 	// Gets a list of drives connected to the system.
 	//
 	// The returned list should be freed with g_list_free(), after
@@ -22240,6 +22608,8 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name="g_volume_monitor_get")
 	volume_monitor_get :: proc() -> ^VolumeMonitor ---
+	@(link_name="g_zlib_compressor_get_type")
+	zlib_compressor_get_type :: proc() -> c.size_t ---
 	// Creates a compressor.
 	// return transfer: full, nullable: false
 	@(link_name="g_zlib_compressor_new")
@@ -22265,6 +22635,8 @@ foreign lib {
 	// or after resetting it with [method@Gio.Converter.reset].
 	@(link_name="g_zlib_compressor_set_os")
 	zlib_compressor_set_os :: proc(compressor: ^ZlibCompressor, os: c.int) ---
+	@(link_name="g_zlib_decompressor_get_type")
+	zlib_decompressor_get_type :: proc() -> c.size_t ---
 	// Creates a new decompressor.
 	// return transfer: full, nullable: false
 	@(link_name="g_zlib_decompressor_new")
@@ -22273,6 +22645,8 @@ foreign lib {
 	// return transfer: none, nullable: true
 	@(link_name="g_zlib_decompressor_get_file_info")
 	zlib_decompressor_get_file_info :: proc(decompressor: ^ZlibDecompressor) -> ^FileInfo ---
+	@(link_name="g_action_get_type")
+	action_get_type :: proc() -> c.size_t ---
 	// Activates the action.
 	//
 	// @parameter must be the correct type of parameter for the action (ie:
@@ -22416,6 +22790,8 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name="g_action_print_detailed_name")
 	g_action_print_detailed_name :: proc(action_name: cstring, target_value: ^glib.Variant) -> cstring ---
+	@(link_name="g_action_group_get_type")
+	action_group_get_type :: proc() -> c.size_t ---
 	// Emits the [signal@Gio.ActionGroup::action-added] signal on @action_group.
 	//
 	// This function should only be called by [type@Gio.ActionGroup] implementations.
@@ -22596,6 +22972,8 @@ foreign lib {
 	// fields may or may not have been modified.
 	@(link_name="g_action_group_query_action")
 	action_group_query_action :: proc(action_group: ^ActionGroup, action_name: cstring, enabled: ^b32, parameter_type: ^^glib.VariantType, state_type: ^^glib.VariantType, state_hint: ^^glib.Variant, state: ^^glib.Variant) -> b32 ---
+	@(link_name="g_action_map_get_type")
+	action_map_get_type :: proc() -> c.size_t ---
 	// Adds an action to the @action_map.
 	//
 	// If the action map already contains an action with the same name
@@ -22678,6 +23056,8 @@ foreign lib {
 	// ```
 	@(link_name="g_action_map_remove_action_entries")
 	action_map_remove_action_entries :: proc(action_map: ^ActionMap, entries: [^]ActionEntry, n_entries: c.int) ---
+	@(link_name="g_app_info_get_type")
+	app_info_get_type :: proc() -> c.size_t ---
 	// Adds a content type to the application information to indicate the
 	// application is capable of opening files with the given content type.
 	@(link_name="g_app_info_add_supports_type")
@@ -22950,6 +23330,8 @@ foreign lib {
 	// [method@Gio.AppInfo.remove_supports_type].
 	@(link_name="g_app_info_reset_type_associations")
 	g_app_info_reset_type_associations :: proc(content_type: cstring) ---
+	@(link_name="g_async_initable_get_type")
+	async_initable_get_type :: proc() -> c.size_t ---
 	// Starts asynchronous initialization of the object implementing the
 	// interface. This must be done before any real use of the object after
 	// initial construction. If the object also implements #GInitable you can
@@ -23005,6 +23387,8 @@ foreign lib {
 	// for any errors.
 	@(link_name="g_async_initable_newv_async")
 	g_async_initable_newv_async :: proc(object_type: c.size_t, n_parameters: c.uint, parameters: ^gobject.Parameter, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
+	@(link_name="g_async_result_get_type")
+	async_result_get_type :: proc() -> c.size_t ---
 	// Gets the source object from a [iface@Gio.AsyncResult].
 	// return transfer: full, nullable: true
 	@(link_name="g_async_result_get_source_object")
@@ -23029,6 +23413,8 @@ foreign lib {
 	// to enable subclasses to chain up correctly.
 	@(link_name="g_async_result_legacy_propagate_error")
 	async_result_legacy_propagate_error :: proc(res: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
+	@(link_name="g_converter_get_type")
+	converter_get_type :: proc() -> c.size_t ---
 	// This is the main operation used when converting data. It is to be called
 	// multiple times in a loop, and each time it will do some work, i.e.
 	// producing some output (in @outbuf) or consuming some input (from @inbuf) or
@@ -23122,6 +23508,8 @@ foreign lib {
 	// state that would produce output then that output is lost.
 	@(link_name="g_converter_reset")
 	converter_reset :: proc(converter: ^Converter) ---
+	@(link_name="g_dbus_interface_get_type")
+	dbus_interface_get_type :: proc() -> c.size_t ---
 	// Gets the #GDBusObject that @interface_ belongs to, if any.
 	// return transfer: full, nullable: true
 	@(link_name="g_dbus_interface_dup_object")
@@ -23141,6 +23529,8 @@ foreign lib {
 	// Note that @interface_ will hold a weak reference to @object.
 	@(link_name="g_dbus_interface_set_object")
 	dbus_interface_set_object :: proc(interface_: ^DBusInterface, object: ^DBusObject) ---
+	@(link_name="g_dbus_object_get_type")
+	dbus_object_get_type :: proc() -> c.size_t ---
 	// Gets the D-Bus interface with name @interface_name associated with
 	// @object, if any.
 	// return transfer: full, nullable: true
@@ -23153,6 +23543,8 @@ foreign lib {
 	// Gets the object path for @object.
 	@(link_name="g_dbus_object_get_object_path")
 	dbus_object_get_object_path :: proc(object: ^DBusObject) -> cstring ---
+	@(link_name="g_dbus_object_manager_get_type")
+	dbus_object_manager_get_type :: proc() -> c.size_t ---
 	// Gets the interface proxy for @interface_name at @object_path, if
 	// any.
 	// return transfer: full, nullable: true
@@ -23169,6 +23561,8 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name="g_dbus_object_manager_get_objects")
 	dbus_object_manager_get_objects :: proc(manager: ^DBusObjectManager) -> ^glib.List ---
+	@(link_name="g_datagram_based_get_type")
+	datagram_based_get_type :: proc() -> c.size_t ---
 	// Checks on the readiness of @datagram_based to perform operations. The
 	// operations specified in @condition are checked for and masked against the
 	// currently-satisfied conditions on @datagram_based. The result is returned.
@@ -23327,12 +23721,16 @@ foreign lib {
 	// cancelled, %G_IO_ERROR_CANCELLED is returned as with any other error.
 	@(link_name="g_datagram_based_send_messages")
 	datagram_based_send_messages :: proc(datagram_based: ^DatagramBased, messages: [^]OutputMessage, num_messages: c.uint, flags: c.int, timeout: i64, cancellable: ^Cancellable, error_: ^^glib.Error) -> c.int ---
+	@(link_name="g_debug_controller_get_type")
+	debug_controller_get_type :: proc() -> c.size_t ---
 	// Get the value of #GDebugController:debug-enabled.
 	@(link_name="g_debug_controller_get_debug_enabled")
 	debug_controller_get_debug_enabled :: proc(self: ^DebugController) -> b32 ---
 	// Set the value of #GDebugController:debug-enabled.
 	@(link_name="g_debug_controller_set_debug_enabled")
 	debug_controller_set_debug_enabled :: proc(self: ^DebugController, debug_enabled: b32) ---
+	@(link_name="g_drive_get_type")
+	drive_get_type :: proc() -> c.size_t ---
 	// Checks if a drive can be ejected.
 	@(link_name="g_drive_can_eject")
 	drive_can_eject :: proc(drive: ^Drive) -> b32 ---
@@ -23453,6 +23851,8 @@ foreign lib {
 	// Finishes stopping a drive.
 	@(link_name="g_drive_stop_finish")
 	drive_stop_finish :: proc(drive: ^Drive, result: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
+	@(link_name="g_dtls_client_connection_get_type")
+	dtls_client_connection_get_type :: proc() -> c.size_t ---
 	// Gets the list of distinguished names of the Certificate Authorities
 	// that the server will accept certificates from. This will be set
 	// during the TLS handshake if the server requests a certificate.
@@ -23493,6 +23893,8 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name="g_dtls_client_connection_new")
 	g_dtls_client_connection_new :: proc(base_socket: ^DatagramBased, server_identity: ^SocketConnectable, error_: ^^glib.Error) -> ^DtlsClientConnection ---
+	@(link_name="g_dtls_connection_get_type")
+	dtls_connection_get_type :: proc() -> c.size_t ---
 	// Close the DTLS connection. This is equivalent to calling
 	// g_dtls_connection_shutdown() to shut down both sides of the connection.
 	//
@@ -23752,10 +24154,14 @@ foreign lib {
 	// g_dtls_connection_shutdown() for more information.
 	@(link_name="g_dtls_connection_shutdown_finish")
 	dtls_connection_shutdown_finish :: proc(conn: ^DtlsConnection, result: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
+	@(link_name="g_dtls_server_connection_get_type")
+	dtls_server_connection_get_type :: proc() -> c.size_t ---
 	// Creates a new #GDtlsServerConnection wrapping @base_socket.
 	// return transfer: full, nullable: false
 	@(link_name="g_dtls_server_connection_new")
 	g_dtls_server_connection_new :: proc(base_socket: ^DatagramBased, certificate: ^TlsCertificate, error_: ^^glib.Error) -> ^DtlsServerConnection ---
+	@(link_name="g_file_get_type")
+	file_get_type :: proc() -> c.size_t ---
 	// Gets an output stream for appending data to the file.
 	// If the file doesn't already exist it is created.
 	//
@@ -25285,6 +25691,8 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name="g_file_parse_name")
 	g_file_parse_name :: proc(parse_name: cstring) -> ^File ---
+	@(link_name="g_icon_get_type")
+	icon_get_type :: proc() -> c.size_t ---
 	// Checks if two icons are equal.
 	@(link_name="g_icon_equal")
 	icon_equal :: proc(icon1: ^Icon, icon2: ^Icon) -> b32 ---
@@ -25331,6 +25739,8 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name="g_icon_new_for_string")
 	g_icon_new_for_string :: proc(str: cstring, error_: ^^glib.Error) -> ^Icon ---
+	@(link_name="g_initable_get_type")
+	initable_get_type :: proc() -> c.size_t ---
 	// Initializes the object implementing the interface.
 	//
 	// This method is intended for language bindings. If writing in C,
@@ -25377,6 +25787,8 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name="g_initable_newv")
 	g_initable_newv :: proc(object_type: c.size_t, n_parameters: c.uint, parameters: [^]gobject.Parameter, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^gobject.Object ---
+	@(link_name="g_list_model_get_type")
+	list_model_get_type :: proc() -> c.size_t ---
 	// Gets the type of the items in @list.
 	//
 	// All items returned from g_list_model_get_item() are of the type
@@ -25431,6 +25843,8 @@ foreign lib {
 	// same contents of the model.
 	@(link_name="g_list_model_items_changed")
 	list_model_items_changed :: proc(list: ^ListModel, position: c.uint, removed: c.uint, added: c.uint) ---
+	@(link_name="g_loadable_icon_get_type")
+	loadable_icon_get_type :: proc() -> c.size_t ---
 	// Loads a loadable icon. For the asynchronous version of this function,
 	// see g_loadable_icon_load_async().
 	// return transfer: full, nullable: false
@@ -25445,10 +25859,14 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name="g_loadable_icon_load_finish")
 	loadable_icon_load_finish :: proc(icon: ^LoadableIcon, res: ^AsyncResult, type_: ^cstring, error_: ^^glib.Error) -> ^InputStream ---
+	@(link_name="g_memory_monitor_get_type")
+	memory_monitor_get_type :: proc() -> c.size_t ---
 	// Gets a reference to the default #GMemoryMonitor for the system.
 	// return transfer: full, nullable: false
 	@(link_name="g_memory_monitor_dup_default")
 	g_memory_monitor_dup_default :: proc() -> ^MemoryMonitor ---
+	@(link_name="g_mount_get_type")
+	mount_get_type :: proc() -> c.size_t ---
 	// Checks if @mount can be ejected.
 	@(link_name="g_mount_can_eject")
 	mount_can_eject :: proc(mount: ^Mount) -> b32 ---
@@ -25620,6 +26038,8 @@ foreign lib {
 	// will need to emit the #GMount::changed signal on @mount manually.
 	@(link_name="g_mount_unshadow")
 	mount_unshadow :: proc(mount: ^Mount) ---
+	@(link_name="g_network_monitor_get_type")
+	network_monitor_get_type :: proc() -> c.size_t ---
 	// Attempts to determine whether or not the host pointed to by
 	// @connectable can be reached, without actually trying to connect to
 	// it.
@@ -25688,6 +26108,8 @@ foreign lib {
 	// Gets the default #GNetworkMonitor for the system.
 	@(link_name="g_network_monitor_get_default")
 	g_network_monitor_get_default :: proc() -> ^NetworkMonitor ---
+	@(link_name="g_pollable_input_stream_get_type")
+	pollable_input_stream_get_type :: proc() -> c.size_t ---
 	// Checks if @stream is actually pollable. Some classes may implement
 	// #GPollableInputStream but have only certain instances of that class
 	// be pollable. If this method returns %FALSE, then the behavior of
@@ -25740,6 +26162,8 @@ foreign lib {
 	// g_pollable_input_stream_can_poll() returns %FALSE for @stream.
 	@(link_name="g_pollable_input_stream_read_nonblocking")
 	pollable_input_stream_read_nonblocking :: proc(stream: ^PollableInputStream, buffer: [^]u8, count: c.size_t, cancellable: ^Cancellable, error_: ^^glib.Error) -> c.ssize_t ---
+	@(link_name="g_pollable_output_stream_get_type")
+	pollable_output_stream_get_type :: proc() -> c.size_t ---
 	// Checks if @stream is actually pollable. Some classes may implement
 	// #GPollableOutputStream but have only certain instances of that
 	// class be pollable. If this method returns %FALSE, then the behavior
@@ -25817,6 +26241,8 @@ foreign lib {
 	// g_pollable_output_stream_can_poll() returns %FALSE for @stream.
 	@(link_name="g_pollable_output_stream_writev_nonblocking")
 	pollable_output_stream_writev_nonblocking :: proc(stream: ^PollableOutputStream, vectors: [^]OutputVector, n_vectors: c.size_t, bytes_written: ^c.size_t, cancellable: ^Cancellable, error_: ^^glib.Error) -> PollableReturn ---
+	@(link_name="g_power_profile_monitor_get_type")
+	power_profile_monitor_get_type :: proc() -> c.size_t ---
 	// Gets whether the system is in “Power Saver” mode.
 	//
 	// You are expected to listen to the
@@ -25828,6 +26254,8 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name="g_power_profile_monitor_dup_default")
 	g_power_profile_monitor_dup_default :: proc() -> ^PowerProfileMonitor ---
+	@(link_name="g_proxy_get_type")
+	proxy_get_type :: proc() -> c.size_t ---
 	// Given @connection to communicate with a proxy (eg, a
 	// #GSocketConnection that is connected to the proxy server), this
 	// does the necessary handshake to connect to @proxy_address, and if
@@ -25856,6 +26284,8 @@ foreign lib {
 	// return transfer: full, nullable: true
 	@(link_name="g_proxy_get_default_for_protocol")
 	g_proxy_get_default_for_protocol :: proc(protocol: cstring) -> ^Proxy ---
+	@(link_name="g_proxy_resolver_get_type")
+	proxy_resolver_get_type :: proc() -> c.size_t ---
 	// Checks if @resolver can be used on this system. (This is used
 	// internally; g_proxy_resolver_get_default() will only return a proxy
 	// resolver that returns %TRUE for this method.)
@@ -25892,6 +26322,8 @@ foreign lib {
 	// Gets the default #GProxyResolver for the system.
 	@(link_name="g_proxy_resolver_get_default")
 	g_proxy_resolver_get_default :: proc() -> ^ProxyResolver ---
+	@(link_name="g_remote_action_group_get_type")
+	remote_action_group_get_type :: proc() -> c.size_t ---
 	// Activates the remote action.
 	//
 	// This is the same as g_action_group_activate_action() except that it
@@ -25914,6 +26346,8 @@ foreign lib {
 	// %G_VARIANT_TYPE_VARDICT.  If it is floating, it will be consumed.
 	@(link_name="g_remote_action_group_change_action_state_full")
 	remote_action_group_change_action_state_full :: proc(remote: ^RemoteActionGroup, action_name: cstring, value: ^glib.Variant, platform_data: ^glib.Variant) ---
+	@(link_name="g_seekable_get_type")
+	seekable_get_type :: proc() -> c.size_t ---
 	// Tests if the stream supports the #GSeekableIface.
 	@(link_name="g_seekable_can_seek")
 	seekable_can_seek :: proc(seekable: ^Seekable) -> b32 ---
@@ -25951,6 +26385,8 @@ foreign lib {
 	// partial result will be returned, without an error.
 	@(link_name="g_seekable_truncate")
 	seekable_truncate :: proc(seekable: ^Seekable, offset: i64, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
+	@(link_name="g_socket_connectable_get_type")
+	socket_connectable_get_type :: proc() -> c.size_t ---
 	// Creates a #GSocketAddressEnumerator for @connectable.
 	// return transfer: full, nullable: false
 	@(link_name="g_socket_connectable_enumerate")
@@ -25975,6 +26411,8 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name="g_socket_connectable_to_string")
 	socket_connectable_to_string :: proc(connectable: ^SocketConnectable) -> cstring ---
+	@(link_name="g_tls_backend_get_type")
+	tls_backend_get_type :: proc() -> c.size_t ---
 	// Gets the #GType of @backend's #GTlsCertificate implementation.
 	@(link_name="g_tls_backend_get_certificate_type")
 	tls_backend_get_certificate_type :: proc(backend: ^TlsBackend) -> c.size_t ---
@@ -26018,6 +26456,8 @@ foreign lib {
 	// Gets the default #GTlsBackend for the system.
 	@(link_name="g_tls_backend_get_default")
 	g_tls_backend_get_default :: proc() -> ^TlsBackend ---
+	@(link_name="g_tls_client_connection_get_type")
+	tls_client_connection_get_type :: proc() -> c.size_t ---
 	// Possibly copies session state from one connection to another, for use
 	// in TLS session resumption. This is not normally needed, but may be
 	// used when the same session needs to be used between different
@@ -26110,6 +26550,8 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name="g_tls_client_connection_new")
 	g_tls_client_connection_new :: proc(base_io_stream: ^IOStream, server_identity: ^SocketConnectable, error_: ^^glib.Error) -> ^TlsClientConnection ---
+	@(link_name="g_tls_file_database_get_type")
+	tls_file_database_get_type :: proc() -> c.size_t ---
 	// Creates a new #GTlsFileDatabase which uses anchor certificate authorities
 	// in @anchors to verify certificate chains.
 	//
@@ -26117,6 +26559,8 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name="g_tls_file_database_new")
 	g_tls_file_database_new :: proc(anchors: cstring, error_: ^^glib.Error) -> ^TlsFileDatabase ---
+	@(link_name="g_tls_server_connection_get_type")
+	tls_server_connection_get_type :: proc() -> c.size_t ---
 	// Creates a new #GTlsServerConnection wrapping @base_io_stream (which
 	// must have pollable input and output streams).
 	//
@@ -26126,6 +26570,8 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name="g_tls_server_connection_new")
 	g_tls_server_connection_new :: proc(base_io_stream: ^IOStream, certificate: ^TlsCertificate, error_: ^^glib.Error) -> ^TlsServerConnection ---
+	@(link_name="g_volume_get_type")
+	volume_get_type :: proc() -> c.size_t ---
 	// Checks if a volume can be ejected.
 	@(link_name="g_volume_can_eject")
 	volume_can_eject :: proc(volume: ^Volume) -> b32 ---

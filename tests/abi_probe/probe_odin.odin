@@ -21,4 +21,8 @@ main :: proc() {
 	fmt.printf("GdkRGBA size=%d align=%d red=%d green=%d blue=%d alpha=%d\n",
 		size_of(gdk.RGBA), align_of(gdk.RGBA),
 		offset_of(gdk.RGBA, red), offset_of(gdk.RGBA, green), offset_of(gdk.RGBA, blue), offset_of(gdk.RGBA, alpha))
+	fmt.printf("GDate size=%d align=%d\n", size_of(glib.Date), align_of(glib.Date))
+	fmt.printf("GHook size=%d align=%d data=%d next=%d prev=%d\n",
+		size_of(glib.Hook), align_of(glib.Hook),
+		offset_of(glib.Hook, data), offset_of(glib.Hook, next), offset_of(glib.Hook, prev))
 }

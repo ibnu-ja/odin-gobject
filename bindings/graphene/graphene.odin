@@ -418,6 +418,8 @@ foreign lib {
 	// components set to 0.
 	@(link_name="graphene_vec4_zero")
 	vec4_zero :: proc() -> ^Vec4 ---
+	@(link_name="graphene_box_get_type")
+	box_get_type :: proc() -> c.size_t ---
 	// Allocates a new #graphene_box_t.
 	//
 	// The contents of the returned structure are undefined.
@@ -548,6 +550,8 @@ foreign lib {
 	// The returned value is owned by Graphene and should not be modified or freed.
 	@(link_name="graphene_box_zero")
 	graphene_box_zero :: proc() -> ^Box ---
+	@(link_name="graphene_euler_get_type")
+	euler_get_type :: proc() -> c.size_t ---
 	// Allocates a new #graphene_euler_t.
 	//
 	// The contents of the returned structure are undefined.
@@ -666,6 +670,8 @@ foreign lib {
 	// #graphene_vec3_t with them.
 	@(link_name="graphene_euler_to_vec3")
 	euler_to_vec3 :: proc(e: ^Euler, res: ^Vec3) ---
+	@(link_name="graphene_frustum_get_type")
+	frustum_get_type :: proc() -> c.size_t ---
 	// Allocates a new #graphene_frustum_t structure.
 	//
 	// The contents of the returned structure are undefined.
@@ -704,6 +710,8 @@ foreign lib {
 	// a #graphene_frustum_t.
 	@(link_name="graphene_frustum_intersects_sphere")
 	frustum_intersects_sphere :: proc(f: ^Frustum, sphere: ^Sphere) -> b32 ---
+	@(link_name="graphene_matrix_get_type")
+	matrix_get_type :: proc() -> c.size_t ---
 	// Allocates a new #graphene_matrix_t.
 	// return transfer: full, nullable: false
 	@(link_name="graphene_matrix_alloc")
@@ -1063,6 +1071,8 @@ foreign lib {
 	// given matrix, within the given axis aligned rectangular @bounds.
 	@(link_name="graphene_matrix_untransform_point")
 	matrix_untransform_point :: proc(m: ^Matrix, p: ^Point, bounds: ^Rect, res: ^Point) -> b32 ---
+	@(link_name="graphene_plane_get_type")
+	plane_get_type :: proc() -> c.size_t ---
 	// Allocates a new #graphene_plane_t structure.
 	//
 	// The contents of the returned structure are undefined.
@@ -1127,6 +1137,8 @@ foreign lib {
 	// recomputing it every time.
 	@(link_name="graphene_plane_transform")
 	plane_transform :: proc(p: ^Plane, matrix_: ^Matrix, normal_matrix: ^Matrix, res: ^Plane) ---
+	@(link_name="graphene_point_get_type")
+	point_get_type :: proc() -> c.size_t ---
 	// Allocates a new #graphene_point_t structure.
 	//
 	// The coordinates of the returned point are (0, 0).
@@ -1190,6 +1202,8 @@ foreign lib {
 	// Returns a point fixed at (0, 0).
 	@(link_name="graphene_point_zero")
 	graphene_point_zero :: proc() -> ^Point ---
+	@(link_name="graphene_point3d_get_type")
+	point3d_get_type :: proc() -> c.size_t ---
 	// Allocates a #graphene_point3d_t structure.
 	// return transfer: full, nullable: false
 	@(link_name="graphene_point3d_alloc")
@@ -1254,6 +1268,8 @@ foreign lib {
 	// Retrieves a constant point with all three coordinates set to 0.
 	@(link_name="graphene_point3d_zero")
 	graphene_point3d_zero :: proc() -> ^Point3D ---
+	@(link_name="graphene_quad_get_type")
+	quad_get_type :: proc() -> c.size_t ---
 	// Allocates a new #graphene_quad_t instance.
 	//
 	// The contents of the returned instance are undefined.
@@ -1282,6 +1298,8 @@ foreign lib {
 	// given #graphene_rect_t.
 	@(link_name="graphene_quad_init_from_rect")
 	quad_init_from_rect :: proc(q: ^Quad, r: ^Rect) -> ^Quad ---
+	@(link_name="graphene_quaternion_get_type")
+	quaternion_get_type :: proc() -> c.size_t ---
 	// Allocates a new #graphene_quaternion_t.
 	//
 	// The contents of the returned value are undefined.
@@ -1378,6 +1396,8 @@ foreign lib {
 	// #graphene_vec4_t.
 	@(link_name="graphene_quaternion_to_vec4")
 	quaternion_to_vec4 :: proc(q: ^Quaternion, res: ^Vec4) ---
+	@(link_name="graphene_ray_get_type")
+	ray_get_type :: proc() -> c.size_t ---
 	// Allocates a new #graphene_ray_t structure.
 	//
 	// The contents of the returned structure are undefined.
@@ -1459,6 +1479,8 @@ foreign lib {
 	// See also: graphene_ray_intersect_triangle()
 	@(link_name="graphene_ray_intersects_triangle")
 	ray_intersects_triangle :: proc(r: ^Ray, t: ^Triangle) -> b32 ---
+	@(link_name="graphene_rect_get_type")
+	rect_get_type :: proc() -> c.size_t ---
 	// Checks whether a #graphene_rect_t contains the given coordinates.
 	@(link_name="graphene_rect_contains_point")
 	rect_contains_point :: proc(r: ^Rect, p: ^Point) -> b32 ---
@@ -1652,6 +1674,8 @@ foreign lib {
 	// a size of 0, 0.
 	@(link_name="graphene_rect_zero")
 	graphene_rect_zero :: proc() -> ^Rect ---
+	@(link_name="graphene_size_get_type")
+	size_get_type :: proc() -> c.size_t ---
 	// Allocates a new #graphene_size_t.
 	//
 	// The contents of the returned value are undefined.
@@ -1682,6 +1706,8 @@ foreign lib {
 	// equality checks and interpolations.
 	@(link_name="graphene_size_zero")
 	graphene_size_zero :: proc() -> ^Size ---
+	@(link_name="graphene_sphere_get_type")
+	sphere_get_type :: proc() -> c.size_t ---
 	// Allocates a new #graphene_sphere_t.
 	//
 	// The contents of the newly allocated structure are undefined.
@@ -1736,6 +1762,8 @@ foreign lib {
 	// coordinates as the delta of the translation.
 	@(link_name="graphene_sphere_translate")
 	sphere_translate :: proc(s: ^Sphere, point: ^Point3D, res: ^Sphere) ---
+	@(link_name="graphene_triangle_get_type")
+	triangle_get_type :: proc() -> c.size_t ---
 	// Allocates a new #graphene_triangle_t.
 	//
 	// The contents of the returned structure are undefined.
@@ -1819,6 +1847,8 @@ foreign lib {
 	// Initializes a #graphene_triangle_t using the three given vectors.
 	@(link_name="graphene_triangle_init_from_vec3")
 	triangle_init_from_vec3 :: proc(t: ^Triangle, a: ^Vec3, b: ^Vec3, c_: ^Vec3) -> ^Triangle ---
+	@(link_name="graphene_vec2_get_type")
+	vec2_get_type :: proc() -> c.size_t ---
 	// Allocates a new #graphene_vec2_t structure.
 	//
 	// The contents of the returned structure are undefined.
@@ -1913,6 +1943,8 @@ foreign lib {
 	// Retrieves a constant vector with (0, 0) components.
 	@(link_name="graphene_vec2_zero")
 	graphene_vec2_zero :: proc() -> ^Vec2 ---
+	@(link_name="graphene_vec3_get_type")
+	vec3_get_type :: proc() -> c.size_t ---
 	// Allocates a new #graphene_vec3_t structure.
 	//
 	// The contents of the returned structure are undefined.
@@ -2040,6 +2072,8 @@ foreign lib {
 	// all sets to 0.
 	@(link_name="graphene_vec3_zero")
 	graphene_vec3_zero :: proc() -> ^Vec3 ---
+	@(link_name="graphene_vec4_get_type")
+	vec4_get_type :: proc() -> c.size_t ---
 	// Allocates a new #graphene_vec4_t structure.
 	//
 	// The contents of the returned structure are undefined.

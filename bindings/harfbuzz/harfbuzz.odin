@@ -5328,6 +5328,76 @@ foreign lib {
 	// Note that the string won't include any whitespace.
 	@(link_name="hb_variation_to_string")
 	variation_to_string :: proc(variation: ^variation_t, buf: [^]cstring, size: ^c.uint) ---
+	@(link_name="hb_gobject_aat_layout_feature_selector_get_type")
+	gobject_aat_layout_feature_selector_get_type :: proc() -> c.size_t ---
+	@(link_name="hb_gobject_aat_layout_feature_type_get_type")
+	gobject_aat_layout_feature_type_get_type :: proc() -> c.size_t ---
+	@(link_name="hb_gobject_buffer_cluster_level_get_type")
+	gobject_buffer_cluster_level_get_type :: proc() -> c.size_t ---
+	@(link_name="hb_gobject_buffer_content_type_get_type")
+	gobject_buffer_content_type_get_type :: proc() -> c.size_t ---
+	@(link_name="hb_gobject_buffer_serialize_format_get_type")
+	gobject_buffer_serialize_format_get_type :: proc() -> c.size_t ---
+	@(link_name="hb_gobject_direction_get_type")
+	gobject_direction_get_type :: proc() -> c.size_t ---
+	@(link_name="hb_gobject_memory_mode_get_type")
+	gobject_memory_mode_get_type :: proc() -> c.size_t ---
+	@(link_name="hb_gobject_ot_layout_baseline_tag_get_type")
+	gobject_ot_layout_baseline_tag_get_type :: proc() -> c.size_t ---
+	@(link_name="hb_gobject_ot_layout_glyph_class_get_type")
+	gobject_ot_layout_glyph_class_get_type :: proc() -> c.size_t ---
+	@(link_name="hb_gobject_ot_math_constant_get_type")
+	gobject_ot_math_constant_get_type :: proc() -> c.size_t ---
+	@(link_name="hb_gobject_ot_math_kern_get_type")
+	gobject_ot_math_kern_get_type :: proc() -> c.size_t ---
+	@(link_name="hb_gobject_ot_meta_tag_get_type")
+	gobject_ot_meta_tag_get_type :: proc() -> c.size_t ---
+	@(link_name="hb_gobject_ot_metrics_tag_get_type")
+	gobject_ot_metrics_tag_get_type :: proc() -> c.size_t ---
+	@(link_name="hb_gobject_ot_name_id_predefined_get_type")
+	gobject_ot_name_id_predefined_get_type :: proc() -> c.size_t ---
+	@(link_name="hb_gobject_paint_composite_mode_get_type")
+	gobject_paint_composite_mode_get_type :: proc() -> c.size_t ---
+	@(link_name="hb_gobject_paint_extend_get_type")
+	gobject_paint_extend_get_type :: proc() -> c.size_t ---
+	@(link_name="hb_gobject_script_get_type")
+	gobject_script_get_type :: proc() -> c.size_t ---
+	@(link_name="hb_gobject_style_tag_get_type")
+	gobject_style_tag_get_type :: proc() -> c.size_t ---
+	@(link_name="hb_gobject_unicode_combining_class_get_type")
+	gobject_unicode_combining_class_get_type :: proc() -> c.size_t ---
+	@(link_name="hb_gobject_unicode_general_category_get_type")
+	gobject_unicode_general_category_get_type :: proc() -> c.size_t ---
+	@(link_name="hb_gobject_buffer_diff_flags_get_type")
+	gobject_buffer_diff_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="hb_gobject_buffer_flags_get_type")
+	gobject_buffer_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="hb_gobject_buffer_serialize_flags_get_type")
+	gobject_buffer_serialize_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="hb_gobject_glyph_flags_get_type")
+	gobject_glyph_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="hb_gobject_ot_color_palette_flags_get_type")
+	gobject_ot_color_palette_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="hb_gobject_ot_math_glyph_part_flags_get_type")
+	gobject_ot_math_glyph_part_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="hb_gobject_ot_var_axis_flags_get_type")
+	gobject_ot_var_axis_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="hb_gobject_blob_get_type")
+	gobject_blob_get_type :: proc() -> c.size_t ---
+	@(link_name="hb_gobject_buffer_get_type")
+	gobject_buffer_get_type :: proc() -> c.size_t ---
+	@(link_name="hb_gobject_color_line_get_type")
+	gobject_color_line_get_type :: proc() -> c.size_t ---
+	@(link_name="hb_gobject_color_stop_get_type")
+	gobject_color_stop_get_type :: proc() -> c.size_t ---
+	@(link_name="hb_gobject_draw_funcs_get_type")
+	gobject_draw_funcs_get_type :: proc() -> c.size_t ---
+	@(link_name="hb_gobject_draw_state_get_type")
+	gobject_draw_state_get_type :: proc() -> c.size_t ---
+	@(link_name="hb_gobject_face_get_type")
+	gobject_face_get_type :: proc() -> c.size_t ---
+	@(link_name="hb_gobject_feature_get_type")
+	gobject_feature_get_type :: proc() -> c.size_t ---
 	// Converts a #hb_feature_t into a `NULL`-terminated string in the format
 	// understood by hb_feature_from_string(). The client in responsible for
 	// allocating big enough size for @buf, 128 bytes is more than enough.
@@ -5336,9 +5406,37 @@ foreign lib {
 	// string won't include any whitespace.
 	@(link_name="hb_feature_to_string")
 	hb_feature_to_string :: proc(feature: ^feature_t, buf: [^]cstring, size: ^c.uint) ---
+	@(link_name="hb_gobject_font_funcs_get_type")
+	gobject_font_funcs_get_type :: proc() -> c.size_t ---
+	@(link_name="hb_gobject_font_get_type")
+	gobject_font_get_type :: proc() -> c.size_t ---
+	@(link_name="hb_gobject_glyph_info_get_type")
+	gobject_glyph_info_get_type :: proc() -> c.size_t ---
+	@(link_name="hb_gobject_glyph_position_get_type")
+	gobject_glyph_position_get_type :: proc() -> c.size_t ---
 	// Converts an #hb_language_t to a string.
 	@(link_name="hb_language_to_string")
 	hb_language_to_string :: proc(language: language_t) -> cstring ---
+	@(link_name="hb_gobject_map_get_type")
+	gobject_map_get_type :: proc() -> c.size_t ---
+	@(link_name="hb_gobject_ot_math_glyph_part_get_type")
+	gobject_ot_math_glyph_part_get_type :: proc() -> c.size_t ---
+	@(link_name="hb_gobject_ot_math_glyph_variant_get_type")
+	gobject_ot_math_glyph_variant_get_type :: proc() -> c.size_t ---
+	@(link_name="hb_gobject_ot_var_axis_info_get_type")
+	gobject_ot_var_axis_info_get_type :: proc() -> c.size_t ---
+	@(link_name="hb_gobject_paint_funcs_get_type")
+	gobject_paint_funcs_get_type :: proc() -> c.size_t ---
+	@(link_name="hb_gobject_segment_properties_get_type")
+	gobject_segment_properties_get_type :: proc() -> c.size_t ---
+	@(link_name="hb_gobject_set_get_type")
+	gobject_set_get_type :: proc() -> c.size_t ---
+	@(link_name="hb_gobject_shape_plan_get_type")
+	gobject_shape_plan_get_type :: proc() -> c.size_t ---
+	@(link_name="hb_gobject_unicode_funcs_get_type")
+	gobject_unicode_funcs_get_type :: proc() -> c.size_t ---
+	@(link_name="hb_gobject_user_data_key_get_type")
+	gobject_user_data_key_get_type :: proc() -> c.size_t ---
 	// Converts an #hb_variation_t into a `NULL`-terminated string in the format
 	// understood by hb_variation_from_string(). The client in responsible for
 	// allocating big enough size for @buf, 128 bytes is more than enough.

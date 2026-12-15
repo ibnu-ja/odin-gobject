@@ -22,5 +22,9 @@ int main(void) {
     printf("GdkRGBA size=%zu align=%zu red=%zu green=%zu blue=%zu alpha=%zu\n",
            sizeof(GdkRGBA), alignof(GdkRGBA),
            offsetof(GdkRGBA, red), offsetof(GdkRGBA, green), offsetof(GdkRGBA, blue), offsetof(GdkRGBA, alpha));
+    printf("GDate size=%zu align=%zu\n", sizeof(GDate), alignof(GDate));
+    printf("GHook size=%zu align=%zu data=%zu next=%zu prev=%zu\n",
+           sizeof(GHook), alignof(GHook),
+           offsetof(GHook, data), offsetof(GHook, next), offsetof(GHook, prev));
     return 0;
 }

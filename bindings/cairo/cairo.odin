@@ -292,5 +292,73 @@ foreign import lib "system:cairo-gobject"
 foreign lib {
 	@(link_name="cairo_image_surface_create")
 	image_surface_create :: proc() ---
+	@(link_name="cairo_gobject_status_get_type")
+	gobject_status_get_type :: proc() -> c.size_t ---
+	@(link_name="cairo_gobject_content_get_type")
+	gobject_content_get_type :: proc() -> c.size_t ---
+	@(link_name="cairo_gobject_operator_get_type")
+	gobject_operator_get_type :: proc() -> c.size_t ---
+	@(link_name="cairo_gobject_antialias_get_type")
+	gobject_antialias_get_type :: proc() -> c.size_t ---
+	@(link_name="cairo_gobject_fill_rule_get_type")
+	gobject_fill_rule_get_type :: proc() -> c.size_t ---
+	@(link_name="cairo_gobject_line_cap_get_type")
+	gobject_line_cap_get_type :: proc() -> c.size_t ---
+	@(link_name="cairo_gobject_line_join_get_type")
+	gobject_line_join_get_type :: proc() -> c.size_t ---
+	@(link_name="cairo_gobject_text_cluster_flags_get_type")
+	gobject_text_cluster_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="cairo_gobject_font_slant_get_type")
+	gobject_font_slant_get_type :: proc() -> c.size_t ---
+	@(link_name="cairo_gobject_font_weight_get_type")
+	gobject_font_weight_get_type :: proc() -> c.size_t ---
+	@(link_name="cairo_gobject_subpixel_order_get_type")
+	gobject_subpixel_order_get_type :: proc() -> c.size_t ---
+	@(link_name="cairo_gobject_hint_style_get_type")
+	gobject_hint_style_get_type :: proc() -> c.size_t ---
+	@(link_name="cairo_gobject_hint_metrics_get_type")
+	gobject_hint_metrics_get_type :: proc() -> c.size_t ---
+	@(link_name="cairo_gobject_font_type_get_type")
+	gobject_font_type_get_type :: proc() -> c.size_t ---
+	@(link_name="cairo_gobject_path_data_type_get_type")
+	gobject_path_data_type_get_type :: proc() -> c.size_t ---
+	@(link_name="cairo_gobject_device_type_get_type")
+	gobject_device_type_get_type :: proc() -> c.size_t ---
+	@(link_name="cairo_gobject_surface_type_get_type")
+	gobject_surface_type_get_type :: proc() -> c.size_t ---
+	@(link_name="cairo_gobject_format_get_type")
+	gobject_format_get_type :: proc() -> c.size_t ---
+	@(link_name="cairo_gobject_pattern_type_get_type")
+	gobject_pattern_type_get_type :: proc() -> c.size_t ---
+	@(link_name="cairo_gobject_extend_get_type")
+	gobject_extend_get_type :: proc() -> c.size_t ---
+	@(link_name="cairo_gobject_filter_get_type")
+	gobject_filter_get_type :: proc() -> c.size_t ---
+	@(link_name="cairo_gobject_region_overlap_get_type")
+	gobject_region_overlap_get_type :: proc() -> c.size_t ---
+	@(link_name="cairo_gobject_context_get_type")
+	gobject_context_get_type :: proc() -> c.size_t ---
+	@(link_name="cairo_gobject_device_get_type")
+	gobject_device_get_type :: proc() -> c.size_t ---
+	@(link_name="cairo_gobject_surface_get_type")
+	gobject_surface_get_type :: proc() -> c.size_t ---
+	@(link_name="cairo_gobject_pattern_get_type")
+	gobject_pattern_get_type :: proc() -> c.size_t ---
+	@(link_name="cairo_gobject_region_get_type")
+	gobject_region_get_type :: proc() -> c.size_t ---
+	@(link_name="cairo_gobject_font_options_get_type")
+	gobject_font_options_get_type :: proc() -> c.size_t ---
+	@(link_name="cairo_gobject_font_face_get_type")
+	gobject_font_face_get_type :: proc() -> c.size_t ---
+	@(link_name="cairo_gobject_scaled_font_get_type")
+	gobject_scaled_font_get_type :: proc() -> c.size_t ---
+	@(link_name="cairo_gobject_rectangle_get_type")
+	gobject_rectangle_get_type :: proc() -> c.size_t ---
+	@(link_name="cairo_gobject_rectangle_int_get_type")
+	gobject_rectangle_int_get_type :: proc() -> c.size_t ---
+	@(link_name="cairo_gobject_glyph_get_type")
+	gobject_glyph_get_type :: proc() -> c.size_t ---
+	@(link_name="cairo_gobject_text_cluster_get_type")
+	gobject_text_cluster_get_type :: proc() -> c.size_t ---
 }
 

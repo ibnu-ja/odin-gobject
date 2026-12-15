@@ -47,6 +47,7 @@ Gir_Enum :: struct {
 	name:           string,
 	c_type:         string,
 	glib_type_name: string,
+	glib_get_type:  string,
 	is_bitfield:    bool,
 	deprecated:     bool,
 	members:        []Gir_Member,
@@ -156,6 +157,7 @@ Gir_Record :: struct {
 	name:                    string,
 	c_type:                  string,
 	glib_type_name:          string,
+	glib_get_type:           string,
 	glib_is_gtype_struct_for: string,
 	disguised:               bool,
 	opaque:                  bool,
@@ -172,6 +174,7 @@ Gir_Union :: struct {
 	name:           string,
 	c_type:         string,
 	glib_type_name: string,
+	glib_get_type:  string,
 	deprecated:     bool,
 	fields:         []Gir_Field,
 	methods:        []Gir_Callable,
@@ -188,6 +191,7 @@ Gir_Class :: struct {
 	final_:           bool,
 	deprecated:       bool,
 	glib_type_name:   string,
+	glib_get_type:    string,
 	glib_type_struct: string,
 	implements:       []string,
 	fields:           []Gir_Field,
@@ -204,6 +208,7 @@ Gir_Interface :: struct {
 	c_type:           string,
 	deprecated:       bool,
 	glib_type_name:   string,
+	glib_get_type:    string,
 	glib_type_struct: string,
 	prerequisites:    []string,
 	methods:          []Gir_Callable,
@@ -498,6 +503,7 @@ parse_enum :: proc(doc: ^xml.Document, el: ^xml.Element, is_bitfield: bool, allo
 	e.name = xml_attr(el, "name")
 	e.c_type = xml_attr(el, "c:type")
 	e.glib_type_name = xml_attr(el, "glib:type-name")
+	e.glib_get_type = xml_attr(el, "glib:get-type")
 	e.is_bitfield = is_bitfield
 	e.deprecated = xml_attr_bool(el, "deprecated")
 
@@ -741,6 +747,7 @@ parse_record :: proc(doc: ^xml.Document, el: ^xml.Element, allocator: mem.Alloca
 		name                    = xml_attr(el, "name"),
 		c_type                  = xml_attr(el, "c:type"),
 		glib_type_name          = xml_attr(el, "glib:type-name"),
+		glib_get_type           = xml_attr(el, "glib:get-type"),
 		glib_is_gtype_struct_for = xml_attr(el, "glib:is-gtype-struct-for"),
 		disguised               = xml_attr_bool(el, "disguised"),
 		opaque                  = xml_attr_bool(el, "opaque"),
@@ -783,6 +790,7 @@ parse_union :: proc(doc: ^xml.Document, el: ^xml.Element, allocator: mem.Allocat
 		name           = xml_attr(el, "name"),
 		c_type         = xml_attr(el, "c:type"),
 		glib_type_name = xml_attr(el, "glib:type-name"),
+		glib_get_type  = xml_attr(el, "glib:get-type"),
 		deprecated     = xml_attr_bool(el, "deprecated"),
 	}
 	fields := make([dynamic]Gir_Field, 0, 4, allocator)
@@ -825,6 +833,7 @@ parse_class :: proc(doc: ^xml.Document, el: ^xml.Element, allocator: mem.Allocat
 		final_           = xml_attr_bool(el, "final"),
 		deprecated       = xml_attr_bool(el, "deprecated"),
 		glib_type_name   = xml_attr(el, "glib:type-name"),
+		glib_get_type    = xml_attr(el, "glib:get-type"),
 		glib_type_struct = xml_attr(el, "glib:type-struct"),
 	}
 	impls := make([dynamic]string, 0, 4, allocator)
@@ -876,6 +885,7 @@ parse_interface :: proc(doc: ^xml.Document, el: ^xml.Element, allocator: mem.All
 		c_type           = xml_attr(el, "c:type"),
 		deprecated       = xml_attr_bool(el, "deprecated"),
 		glib_type_name   = xml_attr(el, "glib:type-name"),
+		glib_get_type    = xml_attr(el, "glib:get-type"),
 		glib_type_struct = xml_attr(el, "glib:type-struct"),
 	}
 	prereqs := make([dynamic]string, 0, 2, allocator)

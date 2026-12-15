@@ -5070,18 +5070,74 @@ foreign lib {
 	// Registers an error quark for [class@Gdk.VulkanContext] errors.
 	@(link_name="gdk_vulkan_error_quark")
 	vulkan_error_quark :: proc() -> glib.Quark ---
+	@(link_name="gdk_axis_use_get_type")
+	axis_use_get_type :: proc() -> c.size_t ---
+	@(link_name="gdk_cicp_range_get_type")
+	cicp_range_get_type :: proc() -> c.size_t ---
+	@(link_name="gdk_color_channel_get_type")
+	color_channel_get_type :: proc() -> c.size_t ---
+	@(link_name="gdk_crossing_mode_get_type")
+	crossing_mode_get_type :: proc() -> c.size_t ---
+	@(link_name="gdk_device_pad_feature_get_type")
+	device_pad_feature_get_type :: proc() -> c.size_t ---
+	@(link_name="gdk_device_tool_type_get_type")
+	device_tool_type_get_type :: proc() -> c.size_t ---
+	@(link_name="gdk_dmabuf_error_get_type")
+	dmabuf_error_get_type :: proc() -> c.size_t ---
 	// Registers an error quark for [class@Gdk.DmabufTexture] errors.
 	@(link_name="gdk_dmabuf_error_quark")
 	gdk_dmabuf_error_quark :: proc() -> glib.Quark ---
+	@(link_name="gdk_drag_cancel_reason_get_type")
+	drag_cancel_reason_get_type :: proc() -> c.size_t ---
+	@(link_name="gdk_event_type_get_type")
+	event_type_get_type :: proc() -> c.size_t ---
+	@(link_name="gdk_fullscreen_mode_get_type")
+	fullscreen_mode_get_type :: proc() -> c.size_t ---
+	@(link_name="gdk_gl_error_get_type")
+	gl_error_get_type :: proc() -> c.size_t ---
 	// Registers an error quark for [class@Gdk.GLContext] errors.
 	@(link_name="gdk_gl_error_quark")
 	gdk_gl_error_quark :: proc() -> glib.Quark ---
+	@(link_name="gdk_gravity_get_type")
+	gravity_get_type :: proc() -> c.size_t ---
+	@(link_name="gdk_input_source_get_type")
+	input_source_get_type :: proc() -> c.size_t ---
+	@(link_name="gdk_key_match_get_type")
+	key_match_get_type :: proc() -> c.size_t ---
+	@(link_name="gdk_memory_format_get_type")
+	memory_format_get_type :: proc() -> c.size_t ---
+	@(link_name="gdk_notify_type_get_type")
+	notify_type_get_type :: proc() -> c.size_t ---
+	@(link_name="gdk_scroll_direction_get_type")
+	scroll_direction_get_type :: proc() -> c.size_t ---
+	@(link_name="gdk_scroll_relative_direction_get_type")
+	scroll_relative_direction_get_type :: proc() -> c.size_t ---
+	@(link_name="gdk_scroll_unit_get_type")
+	scroll_unit_get_type :: proc() -> c.size_t ---
+	@(link_name="gdk_subpixel_layout_get_type")
+	subpixel_layout_get_type :: proc() -> c.size_t ---
+	@(link_name="gdk_surface_edge_get_type")
+	surface_edge_get_type :: proc() -> c.size_t ---
+	@(link_name="gdk_texture_error_get_type")
+	texture_error_get_type :: proc() -> c.size_t ---
 	// Registers an error quark for [class@Gdk.Texture] errors.
 	@(link_name="gdk_texture_error_quark")
 	gdk_texture_error_quark :: proc() -> glib.Quark ---
+	@(link_name="gdk_titlebar_gesture_get_type")
+	titlebar_gesture_get_type :: proc() -> c.size_t ---
+	@(link_name="gdk_touchpad_gesture_phase_get_type")
+	touchpad_gesture_phase_get_type :: proc() -> c.size_t ---
+	@(link_name="gdk_vulkan_error_get_type")
+	vulkan_error_get_type :: proc() -> c.size_t ---
 	// Registers an error quark for [class@Gdk.VulkanContext] errors.
 	@(link_name="gdk_vulkan_error_quark")
 	gdk_vulkan_error_quark :: proc() -> glib.Quark ---
+	@(link_name="gdk_anchor_hints_get_type")
+	anchor_hints_get_type :: proc() -> c.size_t ---
+	@(link_name="gdk_axis_flags_get_type")
+	axis_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="gdk_drag_action_get_type")
+	drag_action_get_type :: proc() -> c.size_t ---
 	// Checks if @action represents a single action or includes
 	// multiple actions.
 	//
@@ -5089,6 +5145,22 @@ foreign lib {
 	// is returned.
 	@(link_name="gdk_drag_action_is_unique")
 	gdk_drag_action_is_unique :: proc(action: DragAction) -> b32 ---
+	@(link_name="gdk_frame_clock_phase_get_type")
+	frame_clock_phase_get_type :: proc() -> c.size_t ---
+	@(link_name="gdk_gl_api_get_type")
+	gl_api_get_type :: proc() -> c.size_t ---
+	@(link_name="gdk_modifier_type_get_type")
+	modifier_type_get_type :: proc() -> c.size_t ---
+	@(link_name="gdk_paintable_flags_get_type")
+	paintable_flags_get_type :: proc() -> c.size_t ---
+	@(link_name="gdk_seat_capabilities_get_type")
+	seat_capabilities_get_type :: proc() -> c.size_t ---
+	@(link_name="gdk_toplevel_capabilities_get_type")
+	toplevel_capabilities_get_type :: proc() -> c.size_t ---
+	@(link_name="gdk_toplevel_state_get_type")
+	toplevel_state_get_type :: proc() -> c.size_t ---
+	@(link_name="gdk_color_state_get_type")
+	color_state_get_type :: proc() -> c.size_t ---
 	// Create a [class@Gdk.CicpParams] representing the colorstate.
 	//
 	// It is not guaranteed that every `GdkColorState` can be
@@ -5180,6 +5252,8 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name="gdk_color_state_get_srgb_linear")
 	gdk_color_state_get_srgb_linear :: proc() -> ^ColorState ---
+	@(link_name="gdk_content_formats_get_type")
+	content_formats_get_type :: proc() -> c.size_t ---
 	// Creates a new `GdkContentFormats` from an array of mime types.
 	//
 	// The mime types must be valid and different from each other or the
@@ -5291,6 +5365,8 @@ foreign lib {
 	// return transfer: full, nullable: true
 	@(link_name="gdk_content_formats_parse")
 	gdk_content_formats_parse :: proc(string_: cstring) -> ^ContentFormats ---
+	@(link_name="gdk_content_formats_builder_get_type")
+	content_formats_builder_get_type :: proc() -> c.size_t ---
 	// Create a new `GdkContentFormatsBuilder` object.
 	//
 	// The resulting builder would create an empty `GdkContentFormats`.
@@ -5327,6 +5403,8 @@ foreign lib {
 	// Releases a reference on the given @builder.
 	@(link_name="gdk_content_formats_builder_unref")
 	content_formats_builder_unref :: proc(builder: ^ContentFormatsBuilder) ---
+	@(link_name="gdk_dmabuf_formats_get_type")
+	dmabuf_formats_get_type :: proc() -> c.size_t ---
 	// Returns whether a given format is contained in @formats.
 	@(link_name="gdk_dmabuf_formats_contains")
 	dmabuf_formats_contains :: proc(formats: ^DmabufFormats, fourcc: u32, modifier: u64) -> b32 ---
@@ -5356,9 +5434,15 @@ foreign lib {
 	// the object is freed.
 	@(link_name="gdk_dmabuf_formats_unref")
 	dmabuf_formats_unref :: proc(formats: ^DmabufFormats) ---
+	@(link_name="gdk_drag_surface_size_get_type")
+	drag_surface_size_get_type :: proc() -> c.size_t ---
 	// Sets the size the drag surface prefers to be resized to.
 	@(link_name="gdk_drag_surface_size_set_size")
 	drag_surface_size_set_size :: proc(size: ^DragSurfaceSize, width: c.int, height: c.int) ---
+	@(link_name="gdk_event_sequence_get_type")
+	event_sequence_get_type :: proc() -> c.size_t ---
+	@(link_name="gdk_file_list_get_type")
+	file_list_get_type :: proc() -> c.size_t ---
 	// Creates a new `GdkFileList` for the given array of files.
 	//
 	// This function is meant to be used by language bindings.
@@ -5378,6 +5462,8 @@ foreign lib {
 	// return transfer: container, nullable: false
 	@(link_name="gdk_file_list_get_files")
 	file_list_get_files :: proc(file_list: ^FileList) -> ^glib.SList ---
+	@(link_name="gdk_frame_timings_get_type")
+	frame_timings_get_type :: proc() -> c.size_t ---
 	// Returns whether @timings are complete.
 	//
 	// The timing information in a `GdkFrameTimings` is filled in
@@ -5438,6 +5524,8 @@ foreign lib {
 	// If @timings is no longer referenced, it will be freed.
 	@(link_name="gdk_frame_timings_unref")
 	frame_timings_unref :: proc(timings: ^FrameTimings) ---
+	@(link_name="gdk_popup_layout_get_type")
+	popup_layout_get_type :: proc() -> c.size_t ---
 	// Create a popup layout description.
 	//
 	// Used together with [method@Gdk.Popup.present] to describe how a popup
@@ -5513,6 +5601,8 @@ foreign lib {
 	// Decreases the reference count of @value.
 	@(link_name="gdk_popup_layout_unref")
 	popup_layout_unref :: proc(layout: ^PopupLayout) ---
+	@(link_name="gdk_rgba_get_type")
+	rgba_get_type :: proc() -> c.size_t ---
 	// Makes a copy of a `GdkRGBA`.
 	//
 	// The result must be freed through [method@Gdk.RGBA.free].
@@ -5583,6 +5673,8 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name="gdk_rgba_to_string")
 	rgba_to_string :: proc(rgba: ^RGBA) -> cstring ---
+	@(link_name="gdk_rectangle_get_type")
+	rectangle_get_type :: proc() -> c.size_t ---
 	// Returns %TRUE if @rect contains the point described by @x and @y.
 	@(link_name="gdk_rectangle_contains_point")
 	rectangle_contains_point :: proc(rect: ^Rectangle, x: c.int, y: c.int) -> b32 ---
@@ -5608,6 +5700,8 @@ foreign lib {
 	// zero width or height).
 	@(link_name="gdk_rectangle_union")
 	rectangle_union :: proc(src1: ^Rectangle, src2: ^Rectangle, dest: ^Rectangle) ---
+	@(link_name="gdk_texture_downloader_get_type")
+	texture_downloader_get_type :: proc() -> c.size_t ---
 	// Creates a new texture downloader for @texture.
 	//
 	// By default, the downloader will convert the data to
@@ -5674,6 +5768,8 @@ foreign lib {
 	// Changes the texture the downloader will download.
 	@(link_name="gdk_texture_downloader_set_texture")
 	texture_downloader_set_texture :: proc(self: ^TextureDownloader, texture: ^Texture) ---
+	@(link_name="gdk_toplevel_layout_get_type")
+	toplevel_layout_get_type :: proc() -> c.size_t ---
 	// Create a toplevel layout description.
 	//
 	// Used together with [method@Gdk.Toplevel.present] to describe
@@ -5729,6 +5825,8 @@ foreign lib {
 	// Decreases the reference count of @layout.
 	@(link_name="gdk_toplevel_layout_unref")
 	toplevel_layout_unref :: proc(layout: ^ToplevelLayout) ---
+	@(link_name="gdk_toplevel_size_get_type")
+	toplevel_size_get_type :: proc() -> c.size_t ---
 	// Retrieves the bounds the toplevel is placed within.
 	//
 	// The bounds represent the largest size a toplevel may have while still being
@@ -5767,6 +5865,8 @@ foreign lib {
 	// respected by the windowing system, or backend.
 	@(link_name="gdk_toplevel_size_set_size")
 	toplevel_size_set_size :: proc(size: ^ToplevelSize, width: c.int, height: c.int) ---
+	@(link_name="gdk_app_launch_context_get_type")
+	app_launch_context_get_type :: proc() -> c.size_t ---
 	// Gets the `GdkDisplay` that @context is for.
 	@(link_name="gdk_app_launch_context_get_display")
 	app_launch_context_get_display :: proc(context_: ^AppLaunchContext) -> ^Display ---
@@ -5816,9 +5916,13 @@ foreign lib {
 	// prevention'.
 	@(link_name="gdk_app_launch_context_set_timestamp")
 	app_launch_context_set_timestamp :: proc(context_: ^AppLaunchContext, timestamp: u32) ---
+	@(link_name="gdk_button_event_get_type")
+	button_event_get_type :: proc() -> c.size_t ---
 	// Extract the button number from a button event.
 	@(link_name="gdk_button_event_get_button")
 	button_event_get_button :: proc(event: ^ButtonEvent) -> c.uint ---
+	@(link_name="gdk_cairo_context_get_type")
+	cairo_context_get_type :: proc() -> c.size_t ---
 	// Retrieves a Cairo context to be used to draw on the `GdkSurface`
 	// of @context.
 	//
@@ -5830,6 +5934,8 @@ foreign lib {
 	// return transfer: full, nullable: true
 	@(link_name="gdk_cairo_context_cairo_create")
 	cairo_context_cairo_create :: proc(self: ^CairoContext) -> ^cairo.Context ---
+	@(link_name="gdk_cicp_params_get_type")
+	cicp_params_get_type :: proc() -> c.size_t ---
 	// Creates a new `GdkCicpParams` object.
 	//
 	// The initial values of the properties are the values for "undefined"
@@ -5871,6 +5977,8 @@ foreign lib {
 	// Sets the transfer-function property of @self.
 	@(link_name="gdk_cicp_params_set_transfer_function")
 	cicp_params_set_transfer_function :: proc(self: ^CicpParams, transfer_function: c.uint) ---
+	@(link_name="gdk_clipboard_get_type")
+	clipboard_get_type :: proc() -> c.size_t ---
 	// Returns the `GdkContentProvider` currently set on @clipboard.
 	//
 	// If the @clipboard is empty or its contents are not owned by the
@@ -5981,6 +6089,8 @@ foreign lib {
 	// See [method@Gdk.Clipboard.store_async].
 	@(link_name="gdk_clipboard_store_finish")
 	clipboard_store_finish :: proc(clipboard: ^Clipboard, result: ^gio.AsyncResult, error_: ^^glib.Error) -> b32 ---
+	@(link_name="gdk_content_deserializer_get_type")
+	content_deserializer_get_type :: proc() -> c.size_t ---
 	// Gets the cancellable for the current operation.
 	//
 	// This is the `GCancellable` that was passed to [func@Gdk.content_deserialize_async].
@@ -6027,6 +6137,8 @@ foreign lib {
 	// Associate data with the current deserialization operation.
 	@(link_name="gdk_content_deserializer_set_task_data")
 	content_deserializer_set_task_data :: proc(deserializer: ^ContentDeserializer, data: rawptr, notify: glib.DestroyNotify) ---
+	@(link_name="gdk_content_provider_get_type")
+	content_provider_get_type :: proc() -> c.size_t ---
 	// Create a content provider that provides the given @bytes as data for
 	// the given @mime_type.
 	// return transfer: full, nullable: false
@@ -6094,6 +6206,8 @@ foreign lib {
 	// See [method@Gdk.ContentProvider.write_mime_type_async].
 	@(link_name="gdk_content_provider_write_mime_type_finish")
 	content_provider_write_mime_type_finish :: proc(provider: ^ContentProvider, result: ^gio.AsyncResult, error_: ^^glib.Error) -> b32 ---
+	@(link_name="gdk_content_serializer_get_type")
+	content_serializer_get_type :: proc() -> c.size_t ---
 	// Gets the cancellable for the current operation.
 	//
 	// This is the `GCancellable` that was passed to [func@content_serialize_async].
@@ -6140,6 +6254,8 @@ foreign lib {
 	// Associate data with the current serialization operation.
 	@(link_name="gdk_content_serializer_set_task_data")
 	content_serializer_set_task_data :: proc(serializer: ^ContentSerializer, data: rawptr, notify: glib.DestroyNotify) ---
+	@(link_name="gdk_crossing_event_get_type")
+	crossing_event_get_type :: proc() -> c.size_t ---
 	// Extracts the notify detail from a crossing event.
 	@(link_name="gdk_crossing_event_get_detail")
 	crossing_event_get_detail :: proc(event: ^CrossingEvent) -> NotifyType ---
@@ -6149,6 +6265,8 @@ foreign lib {
 	// Extracts the crossing mode from a crossing event.
 	@(link_name="gdk_crossing_event_get_mode")
 	crossing_event_get_mode :: proc(event: ^CrossingEvent) -> CrossingMode ---
+	@(link_name="gdk_cursor_get_type")
+	cursor_get_type :: proc() -> c.size_t ---
 	// Creates a new callback-based cursor object.
 	//
 	// Cursors of this kind produce textures for the cursor
@@ -6248,10 +6366,16 @@ foreign lib {
 	// return transfer: none, nullable: true
 	@(link_name="gdk_cursor_get_texture")
 	cursor_get_texture :: proc(cursor: ^Cursor) -> ^Texture ---
+	@(link_name="gdk_dnd_event_get_type")
+	dnd_event_get_type :: proc() -> c.size_t ---
 	// Gets the `GdkDrop` object from a DND event.
 	// return transfer: none, nullable: true
 	@(link_name="gdk_dnd_event_get_drop")
 	dnd_event_get_drop :: proc(event: ^DNDEvent) -> ^Drop ---
+	@(link_name="gdk_delete_event_get_type")
+	delete_event_get_type :: proc() -> c.size_t ---
+	@(link_name="gdk_device_get_type")
+	device_get_type :: proc() -> c.size_t ---
 	// Retrieves the index of the active layout of the keyboard.
 	//
 	// If there is no valid active layout for the `GdkDevice`, this function will
@@ -6378,6 +6502,8 @@ foreign lib {
 	// This is only relevant for keyboard devices.
 	@(link_name="gdk_device_has_bidi_layouts")
 	device_has_bidi_layouts :: proc(device: ^Device) -> b32 ---
+	@(link_name="gdk_device_tool_get_type")
+	device_tool_get_type :: proc() -> c.size_t ---
 	// Gets the axes of the tool.
 	@(link_name="gdk_device_tool_get_axes")
 	device_tool_get_axes :: proc(tool: ^DeviceTool) -> AxisFlags ---
@@ -6403,6 +6529,8 @@ foreign lib {
 	// Gets the `GdkDeviceToolType` of the tool.
 	@(link_name="gdk_device_tool_get_tool_type")
 	device_tool_get_tool_type :: proc(tool: ^DeviceTool) -> DeviceToolType ---
+	@(link_name="gdk_display_get_type")
+	display_get_type :: proc() -> c.size_t ---
 	// Emits a short beep on @display
 	@(link_name="gdk_display_beep")
 	display_beep :: proc(display: ^Display) ---
@@ -6647,6 +6775,8 @@ foreign lib {
 	// return transfer: none, nullable: true
 	@(link_name="gdk_display_open")
 	display_open :: proc(display_name: cstring) -> ^Display ---
+	@(link_name="gdk_display_manager_get_type")
+	display_manager_get_type :: proc() -> c.size_t ---
 	// Gets the default `GdkDisplay`.
 	// return transfer: none, nullable: true
 	@(link_name="gdk_display_manager_get_default_display")
@@ -6673,6 +6803,10 @@ foreign lib {
 	// backends will be used.
 	@(link_name="gdk_display_manager_get")
 	display_manager_get :: proc() -> ^DisplayManager ---
+	@(link_name="gdk_dmabuf_texture_get_type")
+	dmabuf_texture_get_type :: proc() -> c.size_t ---
+	@(link_name="gdk_dmabuf_texture_builder_get_type")
+	dmabuf_texture_builder_get_type :: proc() -> c.size_t ---
 	// Creates a new texture builder.
 	// return transfer: full, nullable: false
 	@(link_name="gdk_dmabuf_texture_builder_new")
@@ -6816,6 +6950,8 @@ foreign lib {
 	// The width must be set before calling [method@Gdk.DmabufTextureBuilder.build].
 	@(link_name="gdk_dmabuf_texture_builder_set_width")
 	dmabuf_texture_builder_set_width :: proc(self: ^DmabufTextureBuilder, width: c.uint) ---
+	@(link_name="gdk_drag_get_type")
+	drag_get_type :: proc() -> c.size_t ---
 	// Informs GDK that the drop ended.
 	//
 	// Passing %FALSE for @success may trigger a drag cancellation
@@ -6883,6 +7019,8 @@ foreign lib {
 	// return transfer: full, nullable: true
 	@(link_name="gdk_drag_begin")
 	drag_begin :: proc(surface: ^Surface, device: ^Device, content: ^ContentProvider, actions: DragAction, dx: c.double, dy: c.double) -> ^Drag ---
+	@(link_name="gdk_draw_context_get_type")
+	draw_context_get_type :: proc() -> c.size_t ---
 	// Indicates that you are beginning the process of redrawing @region
 	// on the @context's surface.
 	//
@@ -6945,6 +7083,8 @@ foreign lib {
 	// may be effecting the contents of the @context's surface.
 	@(link_name="gdk_draw_context_is_in_frame")
 	draw_context_is_in_frame :: proc(context_: ^DrawContext) -> b32 ---
+	@(link_name="gdk_drop_get_type")
+	drop_get_type :: proc() -> c.size_t ---
 	// Ends the drag operation after a drop.
 	//
 	// The @action must be a single action selected from the actions
@@ -7030,6 +7170,8 @@ foreign lib {
 	// actions first and then later call this function again.
 	@(link_name="gdk_drop_status")
 	drop_status :: proc(self: ^Drop, actions: DragAction, preferred: DragAction) ---
+	@(link_name="gdk_event_get_type")
+	event_get_type :: proc() -> c.size_t ---
 	// Returns the relative angle from @event1 to @event2.
 	//
 	// The relative angle is the angle between the X axis and the line
@@ -7156,10 +7298,14 @@ foreign lib {
 	// If the last reference is dropped, the structure is freed.
 	@(link_name="gdk_event_unref")
 	event_unref :: proc(event: ^Event) ---
+	@(link_name="gdk_focus_event_get_type")
+	focus_event_get_type :: proc() -> c.size_t ---
 	// Extracts whether this event is about focus entering or
 	// leaving the surface.
 	@(link_name="gdk_focus_event_get_in")
 	focus_event_get_in :: proc(event: ^FocusEvent) -> b32 ---
+	@(link_name="gdk_frame_clock_get_type")
+	frame_clock_get_type :: proc() -> c.size_t ---
 	// Starts updates for an animation.
 	//
 	// Until a matching call to [method@Gdk.FrameClock.end_updating] is made,
@@ -7236,6 +7382,8 @@ foreign lib {
 	// smooth animations.
 	@(link_name="gdk_frame_clock_request_phase")
 	frame_clock_request_phase :: proc(frame_clock: ^FrameClock, phase: FrameClockPhase) ---
+	@(link_name="gdk_gl_context_get_type")
+	gl_context_get_type :: proc() -> c.size_t ---
 	// Gets the allowed APIs set via gdk_gl_context_set_allowed_apis().
 	@(link_name="gdk_gl_context_get_allowed_apis")
 	gl_context_get_allowed_apis :: proc(self: ^GLContext) -> GLAPI ---
@@ -7390,6 +7538,8 @@ foreign lib {
 	// return transfer: none, nullable: true
 	@(link_name="gdk_gl_context_get_current")
 	gl_context_get_current :: proc() -> ^GLContext ---
+	@(link_name="gdk_gl_texture_get_type")
+	gl_texture_get_type :: proc() -> c.size_t ---
 	// Creates a new texture for an existing GL texture.
 	//
 	// Note that the GL texture must not be modified until @destroy is called,
@@ -7405,6 +7555,8 @@ foreign lib {
 	// function has been called.
 	@(link_name="gdk_gl_texture_release")
 	gl_texture_release :: proc(self: ^GLTexture) ---
+	@(link_name="gdk_gl_texture_builder_get_type")
+	gl_texture_builder_get_type :: proc() -> c.size_t ---
 	// Creates a new texture builder.
 	// return transfer: full, nullable: false
 	@(link_name="gdk_gl_texture_builder_new")
@@ -7544,12 +7696,16 @@ foreign lib {
 	// The width must be set before calling [method@Gdk.GLTextureBuilder.build].
 	@(link_name="gdk_gl_texture_builder_set_width")
 	gl_texture_builder_set_width :: proc(self: ^GLTextureBuilder, width: c.int) ---
+	@(link_name="gdk_grab_broken_event_get_type")
+	grab_broken_event_get_type :: proc() -> c.size_t ---
 	// Extracts the grab surface from a grab broken event.
 	@(link_name="gdk_grab_broken_event_get_grab_surface")
 	grab_broken_event_get_grab_surface :: proc(event: ^GrabBrokenEvent) -> ^Surface ---
 	// Checks whether the grab broken event is for an implicit grab.
 	@(link_name="gdk_grab_broken_event_get_implicit")
 	grab_broken_event_get_implicit :: proc(event: ^GrabBrokenEvent) -> b32 ---
+	@(link_name="gdk_key_event_get_type")
+	key_event_get_type :: proc() -> c.size_t ---
 	// Extracts the consumed modifiers from a key event.
 	@(link_name="gdk_key_event_get_consumed_modifiers")
 	key_event_get_consumed_modifiers :: proc(event: ^KeyEvent) -> ModifierType ---
@@ -7584,6 +7740,8 @@ foreign lib {
 	// Note that we ignore Caps Lock for matching.
 	@(link_name="gdk_key_event_matches")
 	key_event_matches :: proc(event: ^KeyEvent, keyval: c.uint, modifiers: ModifierType) -> KeyMatch ---
+	@(link_name="gdk_memory_texture_get_type")
+	memory_texture_get_type :: proc() -> c.size_t ---
 	// Creates a new texture for a blob of image data.
 	//
 	// The `GBytes` must contain @stride × @height pixels
@@ -7591,6 +7749,8 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name="gdk_memory_texture_new")
 	memory_texture_new :: proc(width: c.int, height: c.int, format: MemoryFormat, bytes: ^glib.Bytes, stride: c.size_t) -> ^MemoryTexture ---
+	@(link_name="gdk_memory_texture_builder_get_type")
+	memory_texture_builder_get_type :: proc() -> c.size_t ---
 	// Creates a new texture builder.
 	// return transfer: full, nullable: false
 	@(link_name="gdk_memory_texture_builder_new")
@@ -7700,6 +7860,8 @@ foreign lib {
 	// and conform to size requirements of the provided format.
 	@(link_name="gdk_memory_texture_builder_set_width")
 	memory_texture_builder_set_width :: proc(self: ^MemoryTextureBuilder, width: c.int) ---
+	@(link_name="gdk_monitor_get_type")
+	monitor_get_type :: proc() -> c.size_t ---
 	// Gets the name of the monitor's connector, if available.
 	//
 	// These are strings such as "eDP-1", or "HDMI-2". They depend
@@ -7780,6 +7942,10 @@ foreign lib {
 	// is unplugged or removed.
 	@(link_name="gdk_monitor_is_valid")
 	monitor_is_valid :: proc(monitor: ^Monitor) -> b32 ---
+	@(link_name="gdk_motion_event_get_type")
+	motion_event_get_type :: proc() -> c.size_t ---
+	@(link_name="gdk_pad_event_get_type")
+	pad_event_get_type :: proc() -> c.size_t ---
 	// Extracts the information from a pad strip or ring event.
 	@(link_name="gdk_pad_event_get_axis_value")
 	pad_event_get_axis_value :: proc(event: ^PadEvent, index: ^c.uint, value: ^c.double) ---
@@ -7790,6 +7956,10 @@ foreign lib {
 	// Extracts group and mode information from a pad event.
 	@(link_name="gdk_pad_event_get_group_mode")
 	pad_event_get_group_mode :: proc(event: ^PadEvent, group: ^c.uint, mode: ^c.uint) ---
+	@(link_name="gdk_proximity_event_get_type")
+	proximity_event_get_type :: proc() -> c.size_t ---
+	@(link_name="gdk_scroll_event_get_type")
+	scroll_event_get_type :: proc() -> c.size_t ---
 	// Extracts the scroll deltas of a scroll event.
 	//
 	// The deltas will be zero unless the scroll direction
@@ -7822,6 +7992,8 @@ foreign lib {
 	// Stop scroll events always have a delta of 0/0.
 	@(link_name="gdk_scroll_event_is_stop")
 	scroll_event_is_stop :: proc(event: ^ScrollEvent) -> b32 ---
+	@(link_name="gdk_seat_get_type")
+	seat_get_type :: proc() -> c.size_t ---
 	// Returns the capabilities this `GdkSeat` currently has.
 	@(link_name="gdk_seat_get_capabilities")
 	seat_get_capabilities :: proc(seat: ^Seat) -> SeatCapabilities ---
@@ -7844,6 +8016,10 @@ foreign lib {
 	// return transfer: container, nullable: false
 	@(link_name="gdk_seat_get_tools")
 	seat_get_tools :: proc(seat: ^Seat) -> ^glib.List ---
+	@(link_name="gdk_snapshot_get_type")
+	snapshot_get_type :: proc() -> c.size_t ---
+	@(link_name="gdk_surface_get_type")
+	surface_get_type :: proc() -> c.size_t ---
 	// Create a new popup surface.
 	//
 	// The surface will be attached to @parent and can be positioned
@@ -8067,6 +8243,8 @@ foreign lib {
 	// transient-for to the same toplevel (directly or indirectly).
 	@(link_name="gdk_surface_translate_coordinates")
 	surface_translate_coordinates :: proc(from: ^Surface, to: ^Surface, x: ^c.double, y: ^c.double) -> b32 ---
+	@(link_name="gdk_texture_get_type")
+	texture_get_type :: proc() -> c.size_t ---
 	// Creates a new texture object representing the `GdkPixbuf`.
 	//
 	// This function is threadsafe, so that you can e.g. use GTask
@@ -8235,9 +8413,13 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name="gdk_texture_save_to_tiff_bytes")
 	texture_save_to_tiff_bytes :: proc(texture: ^Texture) -> ^glib.Bytes ---
+	@(link_name="gdk_touch_event_get_type")
+	touch_event_get_type :: proc() -> c.size_t ---
 	// Extracts whether a touch event is emulating a pointer event.
 	@(link_name="gdk_touch_event_get_emulating_pointer")
 	touch_event_get_emulating_pointer :: proc(event: ^TouchEvent) -> b32 ---
+	@(link_name="gdk_touchpad_event_get_type")
+	touchpad_event_get_type :: proc() -> c.size_t ---
 	// Extracts delta information from a touchpad event.
 	@(link_name="gdk_touchpad_event_get_deltas")
 	touchpad_event_get_deltas :: proc(event: ^TouchpadEvent, dx: ^c.double, dy: ^c.double) ---
@@ -8253,6 +8435,10 @@ foreign lib {
 	// Extracts the scale from a touchpad pinch event.
 	@(link_name="gdk_touchpad_event_get_pinch_scale")
 	touchpad_event_get_pinch_scale :: proc(event: ^TouchpadEvent) -> c.double ---
+	@(link_name="gdk_vulkan_context_get_type")
+	vulkan_context_get_type :: proc() -> c.size_t ---
+	@(link_name="gdk_device_pad_get_type")
+	device_pad_get_type :: proc() -> c.size_t ---
 	// Returns the group the given @feature and @idx belong to.
 	//
 	// f the feature or index do not exist in @pad, -1 is returned.
@@ -8271,9 +8457,13 @@ foreign lib {
 	// current mode.
 	@(link_name="gdk_device_pad_get_n_groups")
 	device_pad_get_n_groups :: proc(pad: ^DevicePad) -> c.int ---
+	@(link_name="gdk_drag_surface_get_type")
+	drag_surface_get_type :: proc() -> c.size_t ---
 	// Present @drag_surface.
 	@(link_name="gdk_drag_surface_present")
 	drag_surface_present :: proc(drag_surface: ^DragSurface, width: c.int, height: c.int) -> b32 ---
+	@(link_name="gdk_paintable_get_type")
+	paintable_get_type :: proc() -> c.size_t ---
 	// Compute a concrete size for the `GdkPaintable`.
 	//
 	// Applies the sizing algorithm outlined in the
@@ -8386,6 +8576,8 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name="gdk_paintable_new_empty")
 	gdk_paintable_new_empty :: proc(intrinsic_width: c.int, intrinsic_height: c.int) -> ^Paintable ---
+	@(link_name="gdk_popup_get_type")
+	popup_get_type :: proc() -> c.size_t ---
 	// Returns whether this popup is set to hide on outside clicks.
 	@(link_name="gdk_popup_get_autohide")
 	popup_get_autohide :: proc(popup: ^Popup) -> b32 ---
@@ -8428,6 +8620,8 @@ foreign lib {
 	// the [signal@Gdk.Surface::layout] signal will not me emitted.
 	@(link_name="gdk_popup_present")
 	popup_present :: proc(popup: ^Popup, width: c.int, height: c.int, layout: ^PopupLayout) -> b32 ---
+	@(link_name="gdk_toplevel_get_type")
+	toplevel_get_type :: proc() -> c.size_t ---
 	// Begins an interactive move operation.
 	//
 	// You might use this function to implement draggable titlebars.

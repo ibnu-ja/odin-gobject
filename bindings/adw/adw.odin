@@ -5598,6 +5598,8 @@ foreign lib {
 	// background, ensuring contrast.
 	@(link_name="adw_rgba_to_standalone")
 	rgba_to_standalone :: proc(rgba: ^gdk.RGBA, dark: b32, standalone_rgba: ^gdk.RGBA) ---
+	@(link_name="adw_accent_color_get_type")
+	accent_color_get_type :: proc() -> c.size_t ---
 	// Converts @self to a `GdkRGBA` representing its background color.
 	//
 	// The matching foreground color is white.
@@ -5609,17 +5611,69 @@ foreign lib {
 	// background, ensuring contrast.
 	@(link_name="adw_accent_color_to_standalone_rgba")
 	adw_accent_color_to_standalone_rgba :: proc(self: AccentColor, dark: b32, rgba: ^gdk.RGBA) ---
+	@(link_name="adw_animation_state_get_type")
+	animation_state_get_type :: proc() -> c.size_t ---
+	@(link_name="adw_banner_button_style_get_type")
+	banner_button_style_get_type :: proc() -> c.size_t ---
+	@(link_name="adw_breakpoint_condition_length_type_get_type")
+	breakpoint_condition_length_type_get_type :: proc() -> c.size_t ---
+	@(link_name="adw_breakpoint_condition_ratio_type_get_type")
+	breakpoint_condition_ratio_type_get_type :: proc() -> c.size_t ---
+	@(link_name="adw_centering_policy_get_type")
+	centering_policy_get_type :: proc() -> c.size_t ---
+	@(link_name="adw_color_scheme_get_type")
+	color_scheme_get_type :: proc() -> c.size_t ---
+	@(link_name="adw_dialog_presentation_mode_get_type")
+	dialog_presentation_mode_get_type :: proc() -> c.size_t ---
+	@(link_name="adw_easing_get_type")
+	easing_get_type :: proc() -> c.size_t ---
 	// Computes easing with @easing for @value.
 	//
 	// @value should generally be in the [0, 1] range.
 	@(link_name="adw_easing_ease")
 	adw_easing_ease :: proc(self: Easing, value: c.double) -> c.double ---
+	@(link_name="adw_flap_fold_policy_get_type")
+	flap_fold_policy_get_type :: proc() -> c.size_t ---
+	@(link_name="adw_flap_transition_type_get_type")
+	flap_transition_type_get_type :: proc() -> c.size_t ---
+	@(link_name="adw_fold_threshold_policy_get_type")
+	fold_threshold_policy_get_type :: proc() -> c.size_t ---
+	@(link_name="adw_inline_view_switcher_display_mode_get_type")
+	inline_view_switcher_display_mode_get_type :: proc() -> c.size_t ---
+	@(link_name="adw_justify_mode_get_type")
+	justify_mode_get_type :: proc() -> c.size_t ---
+	@(link_name="adw_leaflet_transition_type_get_type")
+	leaflet_transition_type_get_type :: proc() -> c.size_t ---
+	@(link_name="adw_length_unit_get_type")
+	length_unit_get_type :: proc() -> c.size_t ---
 	// Converts @value from pixels to @unit.
 	@(link_name="adw_length_unit_from_px")
 	adw_length_unit_from_px :: proc(unit: LengthUnit, value: c.double, settings: ^gtk.Settings) -> c.double ---
 	// Converts @value from @unit to pixels.
 	@(link_name="adw_length_unit_to_px")
 	adw_length_unit_to_px :: proc(unit: LengthUnit, value: c.double, settings: ^gtk.Settings) -> c.double ---
+	@(link_name="adw_navigation_direction_get_type")
+	navigation_direction_get_type :: proc() -> c.size_t ---
+	@(link_name="adw_pack_direction_get_type")
+	pack_direction_get_type :: proc() -> c.size_t ---
+	@(link_name="adw_response_appearance_get_type")
+	response_appearance_get_type :: proc() -> c.size_t ---
+	@(link_name="adw_sidebar_mode_get_type")
+	sidebar_mode_get_type :: proc() -> c.size_t ---
+	@(link_name="adw_squeezer_transition_type_get_type")
+	squeezer_transition_type_get_type :: proc() -> c.size_t ---
+	@(link_name="adw_toast_priority_get_type")
+	toast_priority_get_type :: proc() -> c.size_t ---
+	@(link_name="adw_toolbar_style_get_type")
+	toolbar_style_get_type :: proc() -> c.size_t ---
+	@(link_name="adw_view_switcher_policy_get_type")
+	view_switcher_policy_get_type :: proc() -> c.size_t ---
+	@(link_name="adw_wrap_policy_get_type")
+	wrap_policy_get_type :: proc() -> c.size_t ---
+	@(link_name="adw_tab_view_shortcuts_get_type")
+	tab_view_shortcuts_get_type :: proc() -> c.size_t ---
+	@(link_name="adw_breakpoint_condition_get_type")
+	breakpoint_condition_get_type :: proc() -> c.size_t ---
 	// Creates a condition that triggers when @condition_1 and @condition_2 are both
 	// true.
 	// return transfer: full, nullable: false
@@ -5711,6 +5765,8 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name="adw_breakpoint_condition_parse")
 	adw_breakpoint_condition_parse :: proc(str: cstring) -> ^BreakpointCondition ---
+	@(link_name="adw_spring_params_get_type")
+	spring_params_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwSpringParams` from @mass, @stiffness and @damping_ratio.
 	//
 	// The damping value is calculated from @damping_ratio and the other two
@@ -5757,6 +5813,8 @@ foreign lib {
 	// If the last reference is dropped, the structure is freed.
 	@(link_name="adw_spring_params_unref")
 	spring_params_unref :: proc(self: ^SpringParams) ---
+	@(link_name="adw_about_dialog_get_type")
+	about_dialog_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwAboutDialog`.
 	@(link_name="adw_about_dialog_new")
 	about_dialog_new :: proc() -> ^Dialog ---
@@ -6209,6 +6267,8 @@ foreign lib {
 	// Applications can add other links below, see [method@AboutDialog.add_link].
 	@(link_name="adw_about_dialog_set_website")
 	about_dialog_set_website :: proc(self: ^AboutDialog, website: cstring) ---
+	@(link_name="adw_about_window_get_type")
+	about_window_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwAboutWindow`.
 	@(link_name="adw_about_window_new")
 	about_window_new :: proc() -> ^gtk.Widget ---
@@ -6637,6 +6697,8 @@ foreign lib {
 	// Applications can add other links below, see [method@AboutWindow.add_link].
 	@(link_name="adw_about_window_set_website")
 	about_window_set_website :: proc(self: ^AboutWindow, website: cstring) ---
+	@(link_name="adw_action_row_get_type")
+	action_row_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwActionRow`.
 	@(link_name="adw_action_row_new")
 	action_row_new :: proc() -> ^gtk.Widget ---
@@ -6711,6 +6773,8 @@ foreign lib {
 	// If the value is 0, the number of lines won't be limited.
 	@(link_name="adw_action_row_set_title_lines")
 	action_row_set_title_lines :: proc(self: ^ActionRow, title_lines: c.int) ---
+	@(link_name="adw_alert_dialog_get_type")
+	alert_dialog_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwAlertDialog`.
 	//
 	// @heading and @body can be set to `NULL`. This can be useful if they need to
@@ -6899,6 +6963,8 @@ foreign lib {
 	// indicates a mnemonic.
 	@(link_name="adw_alert_dialog_set_response_label")
 	alert_dialog_set_response_label :: proc(self: ^AlertDialog, response: cstring, label: cstring) ---
+	@(link_name="adw_animation_get_type")
+	animation_get_type :: proc() -> c.size_t ---
 	// Gets whether @self should be skipped when animations are globally disabled.
 	@(link_name="adw_animation_get_follow_enable_animations_setting")
 	animation_get_follow_enable_animations_setting :: proc(self: ^Animation) -> b32 ---
@@ -6985,6 +7051,10 @@ foreign lib {
 	// Sets [property@Animation:state] to [enum@Adw.AnimationState.finished].
 	@(link_name="adw_animation_skip")
 	animation_skip :: proc(self: ^Animation) ---
+	@(link_name="adw_animation_target_get_type")
+	animation_target_get_type :: proc() -> c.size_t ---
+	@(link_name="adw_application_get_type")
+	application_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwApplication`.
 	//
 	// If `application_id` is not `NULL`, then it must be valid. See
@@ -7001,6 +7071,8 @@ foreign lib {
 	// property bindings or expressions.
 	@(link_name="adw_application_get_style_manager")
 	application_get_style_manager :: proc(self: ^Application) -> ^StyleManager ---
+	@(link_name="adw_application_window_get_type")
+	application_window_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwApplicationWindow` for @app.
 	@(link_name="adw_application_window_new")
 	application_window_new :: proc(app: ^gtk.Application) -> ^gtk.Widget ---
@@ -7046,6 +7118,8 @@ foreign lib {
 	// This method should always be used instead of [method@Gtk.Window.set_child].
 	@(link_name="adw_application_window_set_content")
 	application_window_set_content :: proc(self: ^ApplicationWindow, content: ^gtk.Widget) ---
+	@(link_name="adw_avatar_get_type")
+	avatar_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwAvatar`.
 	@(link_name="adw_avatar_new")
 	avatar_new :: proc(size: c.int, text: cstring, show_initials: b32) -> ^gtk.Widget ---
@@ -7097,6 +7171,8 @@ foreign lib {
 	// `FALSE`.
 	@(link_name="adw_avatar_set_text")
 	avatar_set_text :: proc(self: ^Avatar, text: cstring) ---
+	@(link_name="adw_banner_get_type")
+	banner_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwBanner`.
 	@(link_name="adw_banner_new")
 	banner_new :: proc(title: cstring) -> ^gtk.Widget ---
@@ -7149,6 +7225,8 @@ foreign lib {
 	// See also [func@Pango.parse_markup].
 	@(link_name="adw_banner_set_use_markup")
 	banner_set_use_markup :: proc(self: ^Banner, use_markup: b32) ---
+	@(link_name="adw_bin_get_type")
+	bin_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwBin`.
 	@(link_name="adw_bin_new")
 	bin_new :: proc() -> ^gtk.Widget ---
@@ -7159,6 +7237,8 @@ foreign lib {
 	// Sets the child widget of @self.
 	@(link_name="adw_bin_set_child")
 	bin_set_child :: proc(self: ^Bin, child: ^gtk.Widget) ---
+	@(link_name="adw_bottom_sheet_get_type")
+	bottom_sheet_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwBottomSheet`.
 	@(link_name="adw_bottom_sheet_new")
 	bottom_sheet_new :: proc() -> ^gtk.Widget ---
@@ -7289,6 +7369,8 @@ foreign lib {
 	// the bottom bar up) with a pointer, instead of just touchscreen.
 	@(link_name="adw_bottom_sheet_set_show_drag_handle")
 	bottom_sheet_set_show_drag_handle :: proc(self: ^BottomSheet, show_drag_handle: b32) ---
+	@(link_name="adw_breakpoint_get_type")
+	breakpoint_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwBreakpoint` with @condition.
 	// return transfer: full, nullable: false
 	@(link_name="adw_breakpoint_new")
@@ -7347,6 +7429,8 @@ foreign lib {
 	// Sets the condition for @self.
 	@(link_name="adw_breakpoint_set_condition")
 	breakpoint_set_condition :: proc(self: ^Breakpoint, condition: ^BreakpointCondition) ---
+	@(link_name="adw_breakpoint_bin_get_type")
+	breakpoint_bin_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwBreakpointBin`.
 	@(link_name="adw_breakpoint_bin_new")
 	breakpoint_bin_new :: proc() -> ^gtk.Widget ---
@@ -7367,6 +7451,8 @@ foreign lib {
 	// Sets the child widget of @self.
 	@(link_name="adw_breakpoint_bin_set_child")
 	breakpoint_bin_set_child :: proc(self: ^BreakpointBin, child: ^gtk.Widget) ---
+	@(link_name="adw_button_content_get_type")
+	button_content_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwButtonContent`.
 	@(link_name="adw_button_content_new")
 	button_content_new :: proc() -> ^gtk.Widget ---
@@ -7404,6 +7490,8 @@ foreign lib {
 	// See [property@ButtonContent:label].
 	@(link_name="adw_button_content_set_use_underline")
 	button_content_set_use_underline :: proc(self: ^ButtonContent, use_underline: b32) ---
+	@(link_name="adw_button_row_get_type")
+	button_row_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwButtonRow`.
 	@(link_name="adw_button_row_new")
 	button_row_new :: proc() -> ^gtk.Widget ---
@@ -7421,11 +7509,15 @@ foreign lib {
 	// Sets the start icon name for @self.
 	@(link_name="adw_button_row_set_start_icon_name")
 	button_row_set_start_icon_name :: proc(self: ^ButtonRow, icon_name: cstring) ---
+	@(link_name="adw_callback_animation_target_get_type")
+	callback_animation_target_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwAnimationTarget` that calls the given @callback during
 	// the animation.
 	// return transfer: full, nullable: false
 	@(link_name="adw_callback_animation_target_new")
 	callback_animation_target_new :: proc(callback: AnimationTargetFunc, user_data: rawptr, destroy: glib.DestroyNotify) -> ^AnimationTarget ---
+	@(link_name="adw_carousel_get_type")
+	carousel_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwCarousel`.
 	@(link_name="adw_carousel_new")
 	carousel_new :: proc() -> ^gtk.Widget ---
@@ -7527,6 +7619,8 @@ foreign lib {
 	// Sets spacing between pages in pixels.
 	@(link_name="adw_carousel_set_spacing")
 	carousel_set_spacing :: proc(self: ^Carousel, spacing: c.uint) ---
+	@(link_name="adw_carousel_indicator_dots_get_type")
+	carousel_indicator_dots_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwCarouselIndicatorDots`.
 	@(link_name="adw_carousel_indicator_dots_new")
 	carousel_indicator_dots_new :: proc() -> ^gtk.Widget ---
@@ -7537,6 +7631,8 @@ foreign lib {
 	// Sets the displayed carousel.
 	@(link_name="adw_carousel_indicator_dots_set_carousel")
 	carousel_indicator_dots_set_carousel :: proc(self: ^CarouselIndicatorDots, carousel: ^Carousel) ---
+	@(link_name="adw_carousel_indicator_lines_get_type")
+	carousel_indicator_lines_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwCarouselIndicatorLines`.
 	@(link_name="adw_carousel_indicator_lines_new")
 	carousel_indicator_lines_new :: proc() -> ^gtk.Widget ---
@@ -7547,6 +7643,8 @@ foreign lib {
 	// Sets the displayed carousel.
 	@(link_name="adw_carousel_indicator_lines_set_carousel")
 	carousel_indicator_lines_set_carousel :: proc(self: ^CarouselIndicatorLines, carousel: ^Carousel) ---
+	@(link_name="adw_clamp_get_type")
+	clamp_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwClamp`.
 	@(link_name="adw_clamp_new")
 	clamp_new :: proc() -> ^gtk.Widget ---
@@ -7592,6 +7690,8 @@ foreign lib {
 	// Allows the sizes to vary depending on the text scale factor.
 	@(link_name="adw_clamp_set_unit")
 	clamp_set_unit :: proc(self: ^Clamp, unit: LengthUnit) ---
+	@(link_name="adw_clamp_layout_get_type")
+	clamp_layout_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwClampLayout`.
 	// return transfer: full, nullable: false
 	@(link_name="adw_clamp_layout_new")
@@ -7631,6 +7731,8 @@ foreign lib {
 	// Allows the sizes to vary depending on the text scale factor.
 	@(link_name="adw_clamp_layout_set_unit")
 	clamp_layout_set_unit :: proc(self: ^ClampLayout, unit: LengthUnit) ---
+	@(link_name="adw_clamp_scrollable_get_type")
+	clamp_scrollable_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwClampScrollable`.
 	@(link_name="adw_clamp_scrollable_new")
 	clamp_scrollable_new :: proc() -> ^gtk.Widget ---
@@ -7676,6 +7778,8 @@ foreign lib {
 	// Allows the sizes to vary depending on the text scale factor.
 	@(link_name="adw_clamp_scrollable_set_unit")
 	clamp_scrollable_set_unit :: proc(self: ^ClampScrollable, unit: LengthUnit) ---
+	@(link_name="adw_combo_row_get_type")
+	combo_row_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwComboRow`.
 	@(link_name="adw_combo_row_new")
 	combo_row_new :: proc() -> ^gtk.Widget ---
@@ -7771,6 +7875,8 @@ foreign lib {
 	// [property@PreferencesRow:use-markup] is set to `TRUE`.
 	@(link_name="adw_combo_row_set_use_subtitle")
 	combo_row_set_use_subtitle :: proc(self: ^ComboRow, use_subtitle: b32) ---
+	@(link_name="adw_dialog_get_type")
+	dialog_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwDialog`.
 	@(link_name="adw_dialog_new")
 	dialog_new :: proc() -> ^Dialog ---
@@ -7898,6 +8004,8 @@ foreign lib {
 	// Sets the title of @self.
 	@(link_name="adw_dialog_set_title")
 	dialog_set_title :: proc(self: ^Dialog, title: cstring) ---
+	@(link_name="adw_entry_row_get_type")
+	entry_row_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwEntryRow`.
 	@(link_name="adw_entry_row_new")
 	entry_row_new :: proc() -> ^gtk.Widget ---
@@ -7980,6 +8088,8 @@ foreign lib {
 	// character.
 	@(link_name="adw_entry_row_set_show_apply_button")
 	entry_row_set_show_apply_button :: proc(self: ^EntryRow, show_apply_button: b32) ---
+	@(link_name="adw_enum_list_item_get_type")
+	enum_list_item_get_type :: proc() -> c.size_t ---
 	// Gets the enum value name.
 	@(link_name="adw_enum_list_item_get_name")
 	enum_list_item_get_name :: proc(self: ^EnumListItem) -> cstring ---
@@ -7989,6 +8099,8 @@ foreign lib {
 	// Gets the enum value.
 	@(link_name="adw_enum_list_item_get_value")
 	enum_list_item_get_value :: proc(self: ^EnumListItem) -> c.int ---
+	@(link_name="adw_enum_list_model_get_type")
+	enum_list_model_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwEnumListModel` for @enum_type.
 	// return transfer: full, nullable: false
 	@(link_name="adw_enum_list_model_new")
@@ -8001,6 +8113,8 @@ foreign lib {
 	// Gets the type of the enum represented by @self.
 	@(link_name="adw_enum_list_model_get_enum_type")
 	enum_list_model_get_enum_type :: proc(self: ^EnumListModel) -> c.size_t ---
+	@(link_name="adw_expander_row_get_type")
+	expander_row_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwExpanderRow`.
 	@(link_name="adw_expander_row_new")
 	expander_row_new :: proc() -> ^gtk.Widget ---
@@ -8075,6 +8189,8 @@ foreign lib {
 	// If the value is 0, the number of lines won't be limited.
 	@(link_name="adw_expander_row_set_title_lines")
 	expander_row_set_title_lines :: proc(self: ^ExpanderRow, title_lines: c.int) ---
+	@(link_name="adw_flap_get_type")
+	flap_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwFlap`.
 	@(link_name="adw_flap_new")
 	flap_new :: proc() -> ^gtk.Widget ---
@@ -8221,6 +8337,8 @@ foreign lib {
 	// is unwanted.
 	@(link_name="adw_flap_set_transition_type")
 	flap_set_transition_type :: proc(self: ^Flap, transition_type: FlapTransitionType) ---
+	@(link_name="adw_header_bar_get_type")
+	header_bar_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwHeaderBar`.
 	@(link_name="adw_header_bar_new")
 	header_bar_new :: proc() -> ^gtk.Widget ---
@@ -8321,6 +8439,8 @@ foreign lib {
 	// ```
 	@(link_name="adw_header_bar_set_title_widget")
 	header_bar_set_title_widget :: proc(self: ^HeaderBar, title_widget: ^gtk.Widget) ---
+	@(link_name="adw_inline_view_switcher_get_type")
+	inline_view_switcher_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwInlineViewSwitcher`.
 	@(link_name="adw_inline_view_switcher_new")
 	inline_view_switcher_new :: proc() -> ^gtk.Widget ---
@@ -8362,6 +8482,8 @@ foreign lib {
 	// Sets the stack to control.
 	@(link_name="adw_inline_view_switcher_set_stack")
 	inline_view_switcher_set_stack :: proc(self: ^InlineViewSwitcher, stack: ^ViewStack) ---
+	@(link_name="adw_layout_get_type")
+	layout_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwLayout` that contains @content.
 	// return transfer: full, nullable: false
 	@(link_name="adw_layout_new")
@@ -8376,12 +8498,16 @@ foreign lib {
 	// Sets the name of the layout.
 	@(link_name="adw_layout_set_name")
 	layout_set_name :: proc(self: ^Layout, name: cstring) ---
+	@(link_name="adw_layout_slot_get_type")
+	layout_slot_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwLayoutSlot` with its ID set to @id.
 	@(link_name="adw_layout_slot_new")
 	layout_slot_new :: proc(id: cstring) -> ^gtk.Widget ---
 	// Gets the slot id of @self.
 	@(link_name="adw_layout_slot_get_slot_id")
 	layout_slot_get_slot_id :: proc(self: ^LayoutSlot) -> cstring ---
+	@(link_name="adw_leaflet_get_type")
+	leaflet_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwLeaflet`.
 	@(link_name="adw_leaflet_new")
 	leaflet_new :: proc() -> ^gtk.Widget ---
@@ -8575,6 +8701,8 @@ foreign lib {
 	// See [property@Leaflet:visible-child].
 	@(link_name="adw_leaflet_set_visible_child_name")
 	leaflet_set_visible_child_name :: proc(self: ^Leaflet, name: cstring) ---
+	@(link_name="adw_leaflet_page_get_type")
+	leaflet_page_get_type :: proc() -> c.size_t ---
 	// Gets the leaflet child to which @self belongs.
 	@(link_name="adw_leaflet_page_get_child")
 	leaflet_page_get_child :: proc(self: ^LeafletPage) -> ^gtk.Widget ---
@@ -8596,6 +8724,8 @@ foreign lib {
 	// This can be used used to prevent switching to widgets like separators.
 	@(link_name="adw_leaflet_page_set_navigatable")
 	leaflet_page_set_navigatable :: proc(self: ^LeafletPage, navigatable: b32) ---
+	@(link_name="adw_message_dialog_get_type")
+	message_dialog_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwMessageDialog`.
 	//
 	// @heading and @body can be set to `NULL`. This can be useful if they need to
@@ -8766,6 +8896,8 @@ foreign lib {
 	// indicates a mnemonic.
 	@(link_name="adw_message_dialog_set_response_label")
 	message_dialog_set_response_label :: proc(self: ^MessageDialog, response: cstring, label: cstring) ---
+	@(link_name="adw_multi_layout_view_get_type")
+	multi_layout_view_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwMultiLayoutView`.
 	@(link_name="adw_multi_layout_view_new")
 	multi_layout_view_new :: proc() -> ^gtk.Widget ---
@@ -8806,6 +8938,8 @@ foreign lib {
 	// See [property@Layout:name].
 	@(link_name="adw_multi_layout_view_set_layout_name")
 	multi_layout_view_set_layout_name :: proc(self: ^MultiLayoutView, name: cstring) ---
+	@(link_name="adw_navigation_page_get_type")
+	navigation_page_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwNavigationPage`.
 	@(link_name="adw_navigation_page_new")
 	navigation_page_new :: proc(child: ^gtk.Widget, title: cstring) -> ^NavigationPage ---
@@ -8859,6 +8993,8 @@ foreign lib {
 	// the tooltip on the next page's back button, as well as by screen reader.
 	@(link_name="adw_navigation_page_set_title")
 	navigation_page_set_title :: proc(self: ^NavigationPage, title: cstring) ---
+	@(link_name="adw_navigation_split_view_get_type")
+	navigation_split_view_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwNavigationSplitView`.
 	@(link_name="adw_navigation_split_view_new")
 	navigation_split_view_new :: proc() -> ^gtk.Widget ---
@@ -8958,6 +9094,8 @@ foreign lib {
 	// [property@NavigationSplitView:max-sidebar-width].
 	@(link_name="adw_navigation_split_view_set_sidebar_width_unit")
 	navigation_split_view_set_sidebar_width_unit :: proc(self: ^NavigationSplitView, unit: LengthUnit) ---
+	@(link_name="adw_navigation_view_get_type")
+	navigation_view_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwNavigationView`.
 	@(link_name="adw_navigation_view_new")
 	navigation_view_new :: proc() -> ^gtk.Widget ---
@@ -9143,10 +9281,14 @@ foreign lib {
 	// visible.
 	@(link_name="adw_navigation_view_set_vhomogeneous")
 	navigation_view_set_vhomogeneous :: proc(self: ^NavigationView, vhomogeneous: b32) ---
+	@(link_name="adw_none_animation_target_get_type")
+	none_animation_target_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwAnimationTarget` that doesn't do anything.
 	// return transfer: full, nullable: false
 	@(link_name="adw_none_animation_target_new")
 	none_animation_target_new :: proc() -> ^AnimationTarget ---
+	@(link_name="adw_overlay_split_view_get_type")
+	overlay_split_view_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwOverlaySplitView`.
 	@(link_name="adw_overlay_split_view_new")
 	overlay_split_view_new :: proc() -> ^gtk.Widget ---
@@ -9258,9 +9400,13 @@ foreign lib {
 	// [property@OverlaySplitView:max-sidebar-width].
 	@(link_name="adw_overlay_split_view_set_sidebar_width_unit")
 	overlay_split_view_set_sidebar_width_unit :: proc(self: ^OverlaySplitView, unit: LengthUnit) ---
+	@(link_name="adw_password_entry_row_get_type")
+	password_entry_row_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwPasswordEntryRow`.
 	@(link_name="adw_password_entry_row_new")
 	password_entry_row_new :: proc() -> ^gtk.Widget ---
+	@(link_name="adw_preferences_dialog_get_type")
+	preferences_dialog_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwPreferencesDialog`.
 	@(link_name="adw_preferences_dialog_new")
 	preferences_dialog_new :: proc() -> ^Dialog ---
@@ -9305,6 +9451,8 @@ foreign lib {
 	// See [property@PreferencesDialog:visible-page].
 	@(link_name="adw_preferences_dialog_set_visible_page_name")
 	preferences_dialog_set_visible_page_name :: proc(self: ^PreferencesDialog, name: cstring) ---
+	@(link_name="adw_preferences_group_get_type")
+	preferences_group_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwPreferencesGroup`.
 	@(link_name="adw_preferences_group_new")
 	preferences_group_new :: proc() -> ^gtk.Widget ---
@@ -9359,6 +9507,8 @@ foreign lib {
 	// Sets the title for @self.
 	@(link_name="adw_preferences_group_set_title")
 	preferences_group_set_title :: proc(self: ^PreferencesGroup, title: cstring) ---
+	@(link_name="adw_preferences_page_get_type")
+	preferences_page_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwPreferencesPage`.
 	@(link_name="adw_preferences_page_new")
 	preferences_page_new :: proc() -> ^gtk.Widget ---
@@ -9430,6 +9580,8 @@ foreign lib {
 	// Sets whether an embedded underline in the title indicates a mnemonic.
 	@(link_name="adw_preferences_page_set_use_underline")
 	preferences_page_set_use_underline :: proc(self: ^PreferencesPage, use_underline: b32) ---
+	@(link_name="adw_preferences_row_get_type")
+	preferences_row_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwPreferencesRow`.
 	@(link_name="adw_preferences_row_new")
 	preferences_row_new :: proc() -> ^gtk.Widget ---
@@ -9466,6 +9618,8 @@ foreign lib {
 	// Sets whether an embedded underline in the title indicates a mnemonic.
 	@(link_name="adw_preferences_row_set_use_underline")
 	preferences_row_set_use_underline :: proc(self: ^PreferencesRow, use_underline: b32) ---
+	@(link_name="adw_preferences_window_get_type")
+	preferences_window_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwPreferencesWindow`.
 	@(link_name="adw_preferences_window_new")
 	preferences_window_new :: proc() -> ^gtk.Widget ---
@@ -9540,6 +9694,8 @@ foreign lib {
 	// See [property@PreferencesWindow:visible-page].
 	@(link_name="adw_preferences_window_set_visible_page_name")
 	preferences_window_set_visible_page_name :: proc(self: ^PreferencesWindow, name: cstring) ---
+	@(link_name="adw_property_animation_target_get_type")
+	property_animation_target_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwPropertyAnimationTarget` for the @property_name property on
 	// @object.
 	// return transfer: full, nullable: false
@@ -9560,6 +9716,8 @@ foreign lib {
 	// Gets the `GParamSpec` of the property animated by @self.
 	@(link_name="adw_property_animation_target_get_pspec")
 	property_animation_target_get_pspec :: proc(self: ^PropertyAnimationTarget) -> ^gobject.ParamSpec ---
+	@(link_name="adw_shortcut_label_get_type")
+	shortcut_label_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwShortcutLabel` showing @accelerator.
 	@(link_name="adw_shortcut_label_new")
 	shortcut_label_new :: proc(accelerator: cstring) -> ^gtk.Widget ---
@@ -9575,12 +9733,16 @@ foreign lib {
 	// Sets the text to be displayed by @self when no accelerator is set.
 	@(link_name="adw_shortcut_label_set_disabled_text")
 	shortcut_label_set_disabled_text :: proc(self: ^ShortcutLabel, disabled_text: cstring) ---
+	@(link_name="adw_shortcuts_dialog_get_type")
+	shortcuts_dialog_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwShortcutsDialog`.
 	@(link_name="adw_shortcuts_dialog_new")
 	shortcuts_dialog_new :: proc() -> ^Dialog ---
 	// Adds @section to @self.
 	@(link_name="adw_shortcuts_dialog_add")
 	shortcuts_dialog_add :: proc(self: ^ShortcutsDialog, section: ^ShortcutsSection) ---
+	@(link_name="adw_shortcuts_item_get_type")
+	shortcuts_item_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwShortcutsItem` with @title and @accelerator.
 	// return transfer: full, nullable: false
 	@(link_name="adw_shortcuts_item_new")
@@ -9624,6 +9786,8 @@ foreign lib {
 	// Sets the title of @self.
 	@(link_name="adw_shortcuts_item_set_title")
 	shortcuts_item_set_title :: proc(self: ^ShortcutsItem, title: cstring) ---
+	@(link_name="adw_shortcuts_section_get_type")
+	shortcuts_section_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwShortcutsSection` with @title as its title if provided.
 	// return transfer: full, nullable: false
 	@(link_name="adw_shortcuts_section_new")
@@ -9638,6 +9802,8 @@ foreign lib {
 	// Sets the title of @self.
 	@(link_name="adw_shortcuts_section_set_title")
 	shortcuts_section_set_title :: proc(self: ^ShortcutsSection, title: cstring) ---
+	@(link_name="adw_sidebar_get_type")
+	sidebar_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwSidebar`.
 	@(link_name="adw_sidebar_new")
 	sidebar_new :: proc() -> ^gtk.Widget ---
@@ -9794,6 +9960,8 @@ foreign lib {
 	// The [signal@Sidebar::drop] signal can be used to handle the drop.
 	@(link_name="adw_sidebar_setup_drop_target")
 	sidebar_setup_drop_target :: proc(self: ^Sidebar, actions: gdk.DragAction, types: [^]c.size_t, n_types: c.size_t) ---
+	@(link_name="adw_sidebar_item_get_type")
+	sidebar_item_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwSidebarItem` with @title as its title.
 	// return transfer: full, nullable: false
 	@(link_name="adw_sidebar_item_new")
@@ -9904,6 +10072,8 @@ foreign lib {
 	// Sets whether @self is visible.
 	@(link_name="adw_sidebar_item_set_visible")
 	sidebar_item_set_visible :: proc(self: ^SidebarItem, visible: b32) ---
+	@(link_name="adw_sidebar_section_get_type")
+	sidebar_section_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwSidebarSection`.
 	// return transfer: full, nullable: false
 	@(link_name="adw_sidebar_section_new")
@@ -9995,6 +10165,8 @@ foreign lib {
 	// If set, it will be displayed instead of the separator before the section.
 	@(link_name="adw_sidebar_section_set_title")
 	sidebar_section_set_title :: proc(self: ^SidebarSection, title: cstring) ---
+	@(link_name="adw_spin_row_get_type")
+	spin_row_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwSpinRow`.
 	@(link_name="adw_spin_row_new")
 	spin_row_new :: proc(adjustment: ^gtk.Adjustment, climb_rate: c.double, digits: c.uint) -> ^gtk.Widget ---
@@ -10076,9 +10248,13 @@ foreign lib {
 	// Manually force an update of the spin row.
 	@(link_name="adw_spin_row_update")
 	spin_row_update :: proc(self: ^SpinRow) ---
+	@(link_name="adw_spinner_get_type")
+	spinner_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwSpinner`.
 	@(link_name="adw_spinner_new")
 	spinner_new :: proc() -> ^gtk.Widget ---
+	@(link_name="adw_spinner_paintable_get_type")
+	spinner_paintable_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwSpinnerPaintable` for @widget.
 	// return transfer: full, nullable: false
 	@(link_name="adw_spinner_paintable_new")
@@ -10090,6 +10266,8 @@ foreign lib {
 	// Sets the widget used for frame clock.
 	@(link_name="adw_spinner_paintable_set_widget")
 	spinner_paintable_set_widget :: proc(self: ^SpinnerPaintable, widget: ^gtk.Widget) ---
+	@(link_name="adw_split_button_get_type")
+	split_button_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwSplitButton`.
 	@(link_name="adw_split_button_new")
 	split_button_new :: proc() -> ^gtk.Widget ---
@@ -10197,6 +10375,8 @@ foreign lib {
 	// See [property@SplitButton:label].
 	@(link_name="adw_split_button_set_use_underline")
 	split_button_set_use_underline :: proc(self: ^SplitButton, use_underline: b32) ---
+	@(link_name="adw_spring_animation_get_type")
+	spring_animation_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwSpringAnimation` on @widget.
 	//
 	// The animation will animate @target from @from to @to with the dynamics of a
@@ -10288,6 +10468,8 @@ foreign lib {
 	// this value.
 	@(link_name="adw_spring_animation_set_value_to")
 	spring_animation_set_value_to :: proc(self: ^SpringAnimation, value: c.double) ---
+	@(link_name="adw_squeezer_get_type")
+	squeezer_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwSqueezer`.
 	@(link_name="adw_squeezer_new")
 	squeezer_new :: proc() -> ^gtk.Widget ---
@@ -10400,6 +10582,8 @@ foreign lib {
 	// top side aligned and overflow the bottom side, and 1 means the opposite.
 	@(link_name="adw_squeezer_set_yalign")
 	squeezer_set_yalign :: proc(self: ^Squeezer, yalign: c.float) ---
+	@(link_name="adw_squeezer_page_get_type")
+	squeezer_page_get_type :: proc() -> c.size_t ---
 	// Returns the squeezer child to which @self belongs.
 	@(link_name="adw_squeezer_page_get_child")
 	squeezer_page_get_child :: proc(self: ^SqueezerPage) -> ^gtk.Widget ---
@@ -10418,6 +10602,8 @@ foreign lib {
 	// window width, or any other constraint you find suitable.
 	@(link_name="adw_squeezer_page_set_enabled")
 	squeezer_page_set_enabled :: proc(self: ^SqueezerPage, enabled: b32) ---
+	@(link_name="adw_status_page_get_type")
+	status_page_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwStatusPage`.
 	@(link_name="adw_status_page_new")
 	status_page_new :: proc() -> ^gtk.Widget ---
@@ -10463,6 +10649,8 @@ foreign lib {
 	// The title is displayed below the icon. It is not parsed as Pango markup.
 	@(link_name="adw_status_page_set_title")
 	status_page_set_title :: proc(self: ^StatusPage, title: cstring) ---
+	@(link_name="adw_style_manager_get_type")
+	style_manager_get_type :: proc() -> c.size_t ---
 	// Gets the current system accent color.
 	//
 	// See also [property@StyleManager:accent-color-rgba].
@@ -10579,6 +10767,8 @@ foreign lib {
 	// Most applications should use [func@StyleManager.get_default] instead.
 	@(link_name="adw_style_manager_get_for_display")
 	style_manager_get_for_display :: proc(display: ^gdk.Display) -> ^StyleManager ---
+	@(link_name="adw_swipe_tracker_get_type")
+	swipe_tracker_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwSwipeTracker` for @widget.
 	// return transfer: full, nullable: false
 	@(link_name="adw_swipe_tracker_new")
@@ -10645,6 +10835,8 @@ foreign lib {
 	// the gesture.
 	@(link_name="adw_swipe_tracker_shift_position")
 	swipe_tracker_shift_position :: proc(self: ^SwipeTracker, delta: c.double) ---
+	@(link_name="adw_switch_row_get_type")
+	switch_row_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwSwitchRow`.
 	@(link_name="adw_switch_row_new")
 	switch_row_new :: proc() -> ^gtk.Widget ---
@@ -10654,6 +10846,8 @@ foreign lib {
 	// Sets whether @self is in its "on" or "off" position
 	@(link_name="adw_switch_row_set_active")
 	switch_row_set_active :: proc(self: ^SwitchRow, is_active: b32) ---
+	@(link_name="adw_tab_bar_get_type")
+	tab_bar_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwTabBar`.
 	@(link_name="adw_tab_bar_new")
 	tab_bar_new :: proc() -> ^TabBar ---
@@ -10745,6 +10939,8 @@ foreign lib {
 	// The [signal@TabBar::extra-drag-drop] signal can be used to handle the drop.
 	@(link_name="adw_tab_bar_setup_extra_drop_target")
 	tab_bar_setup_extra_drop_target :: proc(self: ^TabBar, actions: gdk.DragAction, types: [^]c.size_t, n_types: c.size_t) ---
+	@(link_name="adw_tab_button_get_type")
+	tab_button_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwTabButton`.
 	@(link_name="adw_tab_button_new")
 	tab_button_new :: proc() -> ^gtk.Widget ---
@@ -10755,6 +10951,8 @@ foreign lib {
 	// Sets the tab view to display.
 	@(link_name="adw_tab_button_set_view")
 	tab_button_set_view :: proc(self: ^TabButton, view: ^TabView) ---
+	@(link_name="adw_tab_overview_get_type")
+	tab_overview_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwTabOverview`.
 	@(link_name="adw_tab_overview_new")
 	tab_overview_new :: proc() -> ^gtk.Widget ---
@@ -10871,6 +11069,8 @@ foreign lib {
 	// drop.
 	@(link_name="adw_tab_overview_setup_extra_drop_target")
 	tab_overview_setup_extra_drop_target :: proc(self: ^TabOverview, actions: gdk.DragAction, types: [^]c.size_t, n_types: c.size_t) ---
+	@(link_name="adw_tab_page_get_type")
+	tab_page_get_type :: proc() -> c.size_t ---
 	// Gets the child of @self.
 	@(link_name="adw_tab_page_get_child")
 	tab_page_get_child :: proc(self: ^TabPage) -> ^gtk.Widget ---
@@ -11064,6 +11264,8 @@ foreign lib {
 	// [property@TabPage:title] as a tooltip instead.
 	@(link_name="adw_tab_page_set_tooltip")
 	tab_page_set_tooltip :: proc(self: ^TabPage, tooltip: cstring) ---
+	@(link_name="adw_tab_view_get_type")
+	tab_view_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwTabView`.
 	@(link_name="adw_tab_view_new")
 	tab_view_new :: proc() -> ^TabView ---
@@ -11311,6 +11513,8 @@ foreign lib {
 	// one, or a non-pinned page before a pinned one.
 	@(link_name="adw_tab_view_transfer_page")
 	tab_view_transfer_page :: proc(self: ^TabView, page: ^TabPage, other_view: ^TabView, position: c.int) ---
+	@(link_name="adw_timed_animation_get_type")
+	timed_animation_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwTimedAnimation` on @widget to animate @target from @from
 	// to @to.
 	@(link_name="adw_timed_animation_new")
@@ -11375,6 +11579,8 @@ foreign lib {
 	// at this value instead.
 	@(link_name="adw_timed_animation_set_value_to")
 	timed_animation_set_value_to :: proc(self: ^TimedAnimation, value: c.double) ---
+	@(link_name="adw_toast_get_type")
+	toast_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwToast`.
 	//
 	// The toast will use @title as its title.
@@ -11491,6 +11697,8 @@ foreign lib {
 	// See also [func@Pango.parse_markup].
 	@(link_name="adw_toast_set_use_markup")
 	toast_set_use_markup :: proc(self: ^Toast, use_markup: b32) ---
+	@(link_name="adw_toast_overlay_get_type")
+	toast_overlay_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwToastOverlay`.
 	@(link_name="adw_toast_overlay_new")
 	toast_overlay_new :: proc() -> ^gtk.Widget ---
@@ -11518,6 +11726,8 @@ foreign lib {
 	// Sets the child widget of @self.
 	@(link_name="adw_toast_overlay_set_child")
 	toast_overlay_set_child :: proc(self: ^ToastOverlay, child: ^gtk.Widget) ---
+	@(link_name="adw_toggle_get_type")
+	toggle_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwToggle`.
 	// return transfer: full, nullable: false
 	@(link_name="adw_toggle_new")
@@ -11604,6 +11814,8 @@ foreign lib {
 	// See [property@Toggle:label].
 	@(link_name="adw_toggle_set_use_underline")
 	toggle_set_use_underline :: proc(self: ^Toggle, use_underline: b32) ---
+	@(link_name="adw_toggle_group_get_type")
+	toggle_group_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwToggleGroup`.
 	@(link_name="adw_toggle_group_new")
 	toggle_group_new :: proc() -> ^gtk.Widget ---
@@ -11679,6 +11891,8 @@ foreign lib {
 	// Sets whether all toggles take the same size.
 	@(link_name="adw_toggle_group_set_homogeneous")
 	toggle_group_set_homogeneous :: proc(self: ^ToggleGroup, homogeneous: b32) ---
+	@(link_name="adw_toolbar_view_get_type")
+	toolbar_view_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwToolbarView`.
 	@(link_name="adw_toolbar_view_new")
 	toolbar_view_new :: proc() -> ^gtk.Widget ---
@@ -11822,6 +12036,8 @@ foreign lib {
 	// See also [method@ToolbarView.set_bottom_bar_style].
 	@(link_name="adw_toolbar_view_set_top_bar_style")
 	toolbar_view_set_top_bar_style :: proc(self: ^ToolbarView, style: ToolbarStyle) ---
+	@(link_name="adw_view_stack_get_type")
+	view_stack_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwViewStack`.
 	@(link_name="adw_view_stack_new")
 	view_stack_new :: proc() -> ^gtk.Widget ---
@@ -11932,6 +12148,8 @@ foreign lib {
 	// See [property@ViewStack:visible-child].
 	@(link_name="adw_view_stack_set_visible_child_name")
 	view_stack_set_visible_child_name :: proc(self: ^ViewStack, name: cstring) ---
+	@(link_name="adw_view_stack_page_get_type")
+	view_stack_page_get_type :: proc() -> c.size_t ---
 	// Gets the badge number for this page.
 	@(link_name="adw_view_stack_page_get_badge_number")
 	view_stack_page_get_badge_number :: proc(self: ^ViewStackPage) -> c.uint ---
@@ -12014,6 +12232,8 @@ foreign lib {
 	// [property@ViewStackPage:child].
 	@(link_name="adw_view_stack_page_set_visible")
 	view_stack_page_set_visible :: proc(self: ^ViewStackPage, visible: b32) ---
+	@(link_name="adw_view_stack_pages_get_type")
+	view_stack_pages_get_type :: proc() -> c.size_t ---
 	// Gets the [class@ViewStackPage] for the visible child of a view stack
 	//
 	// Gets the [class@ViewStackPage] for the visible child of the associated stack.
@@ -12027,6 +12247,8 @@ foreign lib {
 	// See [property@ViewStack:visible-child].
 	@(link_name="adw_view_stack_pages_set_selected_page")
 	view_stack_pages_set_selected_page :: proc(self: ^ViewStackPages, page: ^ViewStackPage) ---
+	@(link_name="adw_view_switcher_get_type")
+	view_switcher_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwViewSwitcher`.
 	@(link_name="adw_view_switcher_new")
 	view_switcher_new :: proc() -> ^gtk.Widget ---
@@ -12043,6 +12265,8 @@ foreign lib {
 	// Sets the stack controlled by @self.
 	@(link_name="adw_view_switcher_set_stack")
 	view_switcher_set_stack :: proc(self: ^ViewSwitcher, stack: ^ViewStack) ---
+	@(link_name="adw_view_switcher_bar_get_type")
+	view_switcher_bar_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwViewSwitcherBar`.
 	@(link_name="adw_view_switcher_bar_new")
 	view_switcher_bar_new :: proc() -> ^gtk.Widget ---
@@ -12059,6 +12283,8 @@ foreign lib {
 	// Sets the stack controlled by @self.
 	@(link_name="adw_view_switcher_bar_set_stack")
 	view_switcher_bar_set_stack :: proc(self: ^ViewSwitcherBar, stack: ^ViewStack) ---
+	@(link_name="adw_view_switcher_sidebar_get_type")
+	view_switcher_sidebar_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwViewSwitcherSidebar`.
 	@(link_name="adw_view_switcher_sidebar_new")
 	view_switcher_sidebar_new :: proc() -> ^gtk.Widget ---
@@ -12122,6 +12348,8 @@ foreign lib {
 	// Sets the stack to control.
 	@(link_name="adw_view_switcher_sidebar_set_stack")
 	view_switcher_sidebar_set_stack :: proc(self: ^ViewSwitcherSidebar, stack: ^ViewStack) ---
+	@(link_name="adw_view_switcher_title_get_type")
+	view_switcher_title_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwViewSwitcherTitle`.
 	@(link_name="adw_view_switcher_title_new")
 	view_switcher_title_new :: proc() -> ^gtk.Widget ---
@@ -12168,6 +12396,8 @@ foreign lib {
 	// window width, or any other constraint you find suitable.
 	@(link_name="adw_view_switcher_title_set_view_switcher_enabled")
 	view_switcher_title_set_view_switcher_enabled :: proc(self: ^ViewSwitcherTitle, enabled: b32) ---
+	@(link_name="adw_window_get_type")
+	window_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwWindow`.
 	@(link_name="adw_window_new")
 	window_new :: proc() -> ^gtk.Widget ---
@@ -12213,6 +12443,8 @@ foreign lib {
 	// This method should always be used instead of [method@Gtk.Window.set_child].
 	@(link_name="adw_window_set_content")
 	window_set_content :: proc(self: ^Window, content: ^gtk.Widget) ---
+	@(link_name="adw_window_title_get_type")
+	window_title_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwWindowTitle`.
 	@(link_name="adw_window_title_new")
 	window_title_new :: proc(title: cstring, subtitle: cstring) -> ^gtk.Widget ---
@@ -12233,6 +12465,8 @@ foreign lib {
 	// generally does not use the application name.
 	@(link_name="adw_window_title_set_title")
 	window_title_set_title :: proc(self: ^WindowTitle, title: cstring) ---
+	@(link_name="adw_wrap_box_get_type")
+	wrap_box_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwWrapBox`.
 	@(link_name="adw_wrap_box_new")
 	wrap_box_new :: proc() -> ^gtk.Widget ---
@@ -12399,6 +12633,8 @@ foreign lib {
 	// respectively.
 	@(link_name="adw_wrap_box_set_wrap_reverse")
 	wrap_box_set_wrap_reverse :: proc(self: ^WrapBox, wrap_reverse: b32) ---
+	@(link_name="adw_wrap_layout_get_type")
+	wrap_layout_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwWrapLayout`.
 	// return transfer: full, nullable: false
 	@(link_name="adw_wrap_layout_new")
@@ -12541,6 +12777,8 @@ foreign lib {
 	// respectively.
 	@(link_name="adw_wrap_layout_set_wrap_reverse")
 	wrap_layout_set_wrap_reverse :: proc(self: ^WrapLayout, wrap_reverse: b32) ---
+	@(link_name="adw_swipeable_get_type")
+	swipeable_get_type :: proc() -> c.size_t ---
 	// Gets the progress @self will snap back to after the gesture is canceled.
 	@(link_name="adw_swipeable_get_cancel_progress")
 	swipeable_get_cancel_progress :: proc(self: ^Swipeable) -> c.double ---
