@@ -431,6 +431,8 @@ Isolation_Flag :: enum c.int {
 	COPY_PASTE = 1,
 }
 Isolation :: bit_set[Isolation_Flag; c.uint]
+Isolation_NONE :: Isolation{}
+Isolation_ALL :: c.uint(0xffffffff)
 
 // Flags that can be passed to gsk_path_foreach() to influence what
 // kinds of operations the path is decomposed into.
@@ -448,6 +450,7 @@ PathForeachFlags_Flag :: enum c.int {
 	CONIC = 2,
 }
 PathForeachFlags :: bit_set[PathForeachFlags_Flag; c.uint]
+PathForeachFlags_ONLY_LINES :: PathForeachFlags{}
 
 // Type of callback that is called when an error occurs
 // during node deserialization.
@@ -625,7 +628,17 @@ PathMeasure :: struct {}
 // and don't hold a reference to the path object they are obtained from.
 // It is the callers responsibility to keep a reference to the path
 // as long as the `GskPathPoint` is used.
-PathPoint :: struct {}
+PathPoint :: struct {
+	_field_0: struct #raw_union {
+		_field_0: struct {
+			contour: c.size_t,
+			idx: c.size_t,
+			t: c.float,
+		},
+		padding: [8]rawptr,
+		alignment: graphene.Vec4,
+	},
+}
 
 // A facility to replay a [class@Gsk.RenderNode] and its children, potentially
 // modifying them.
@@ -2405,16 +2418,16 @@ foreign lib {
 	// The 4 sides of the border can have different widths and colors.
 	// return transfer: full, nullable: false
 	@(link_name="gsk_border_node_new")
-	border_node_new :: proc(outline: ^RoundedRect, border_width: [4]c.float, border_color: [4]gdk.RGBA) -> ^BorderNode ---
+	border_node_new :: proc(outline: ^RoundedRect, border_width: ^[4]c.float, border_color: ^[4]gdk.RGBA) -> ^BorderNode ---
 	// Retrieves the colors of the border.
 	@(link_name="gsk_border_node_get_colors")
-	border_node_get_colors :: proc(node: ^BorderNode) -> [4]gdk.RGBA ---
+	border_node_get_colors :: proc(node: ^BorderNode) -> ^[4]gdk.RGBA ---
 	// Retrieves the outline of the border.
 	@(link_name="gsk_border_node_get_outline")
 	border_node_get_outline :: proc(node: ^BorderNode) -> ^RoundedRect ---
 	// Retrieves the stroke widths of the border.
 	@(link_name="gsk_border_node_get_widths")
-	border_node_get_widths :: proc(node: ^BorderNode) -> [4]c.float ---
+	border_node_get_widths :: proc(node: ^BorderNode) -> ^[4]c.float ---
 	@(link_name="gsk_broadway_renderer_get_type")
 	broadway_renderer_get_type :: proc() -> c.size_t ---
 	// Creates a new Broadway renderer.

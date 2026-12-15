@@ -329,16 +329,42 @@ resolve_type_expr :: proc(r: ^Resolver, current_ns: string, tr: ^Gir_Type_Ref, i
 
 	if tr.is_array {
 		elem_str := "rawptr"
+		elem_stars := 0
 		if tr.elem_type != nil {
+			if tr.elem_type.name == "utf8" || tr.elem_type.name == "filename" {
+				elem_stars = 1
+			} else {
+				elem_stars = count_c_ptr_depth(tr.elem_type.c_type)
+			}
 			es := resolve_type_expr(r, current_ns, tr.elem_type, false)
 			if len(es) > 0 {
 				elem_str = es
 			}
 		}
 		if tr.fixed_size > 0 {
-			return fmt.aprintf("[%d]%s", tr.fixed_size, elem_str, allocator = r.allocator)
+			arr_str := fmt.aprintf("[%d]%s", tr.fixed_size, elem_str, allocator = r.allocator)
+			total_stars := count_c_ptr_depth(tr.c_type)
+			if total_stars > elem_stars {
+				return strings.concatenate({strings.repeat("^", total_stars - elem_stars, r.allocator), arr_str}, r.allocator)
+			}
+			if is_out_param {
+				return strings.concatenate({"^", arr_str}, r.allocator)
+			}
+			return arr_str
 		}
-		return fmt.aprintf("[^]%s", elem_str, allocator = r.allocator)
+		// C pointer array: compute extra indirection beyond the single [^] level and element pointer depth.
+		total_stars := count_c_ptr_depth(tr.c_type)
+		extra_stars := 0
+		if total_stars > elem_stars + 1 {
+			extra_stars = total_stars - elem_stars - 1
+		} else if is_out_param && total_stars == 0 {
+			extra_stars = 1
+		}
+		base := fmt.aprintf("[^]%s", elem_str, allocator = r.allocator)
+		if extra_stars > 0 {
+			return strings.concatenate({strings.repeat("^", extra_stars, r.allocator), base}, r.allocator)
+		}
+		return base
 	}
 
 	ptr_depth := count_c_ptr_depth(tr.c_type)

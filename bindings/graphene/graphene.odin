@@ -479,7 +479,7 @@ foreign lib {
 	box_get_size :: proc(box: ^Box, size: ^Vec3) ---
 	// Computes the vertices of the given #graphene_box_t.
 	@(link_name="graphene_box_get_vertices")
-	box_get_vertices :: proc(box: ^Box, vertices: [8]Vec3) ---
+	box_get_vertices :: proc(box: ^Box, vertices: ^[8]Vec3) ---
 	// Retrieves the size of the @box on the X axis.
 	@(link_name="graphene_box_get_width")
 	box_get_width :: proc(box: ^Box) -> c.float ---
@@ -690,7 +690,7 @@ foreign lib {
 	frustum_free :: proc(f: ^Frustum) ---
 	// Retrieves the planes that define the given #graphene_frustum_t.
 	@(link_name="graphene_frustum_get_planes")
-	frustum_get_planes :: proc(f: ^Frustum, planes: [6]Plane) ---
+	frustum_get_planes :: proc(f: ^Frustum, planes: ^[6]Plane) ---
 	// Initializes the given #graphene_frustum_t using the provided
 	// clipping planes.
 	@(link_name="graphene_frustum_init")
@@ -801,7 +801,7 @@ foreign lib {
 	// Initializes a #graphene_matrix_t with the given array of floating
 	// point values.
 	@(link_name="graphene_matrix_init_from_float")
-	matrix_init_from_float :: proc(m: ^Matrix, v: [16]c.float) -> ^Matrix ---
+	matrix_init_from_float :: proc(m: ^Matrix, v: ^[16]c.float) -> ^Matrix ---
 	// Initializes a #graphene_matrix_t using the values of the
 	// given matrix.
 	@(link_name="graphene_matrix_init_from_matrix")
@@ -988,7 +988,7 @@ foreign lib {
 	// Converts a #graphene_matrix_t to an array of floating point
 	// values.
 	@(link_name="graphene_matrix_to_float")
-	matrix_to_float :: proc(m: ^Matrix, v: [16]c.float) ---
+	matrix_to_float :: proc(m: ^Matrix, v: ^[16]c.float) ---
 	// Transforms each corner of a #graphene_rect_t using the given matrix @m.
 	//
 	// The result is the axis aligned bounding rectangle containing the coplanar
@@ -1293,7 +1293,7 @@ foreign lib {
 	quad_init :: proc(q: ^Quad, p1: ^Point, p2: ^Point, p3: ^Point, p4: ^Point) -> ^Quad ---
 	// Initializes a #graphene_quad_t using an array of points.
 	@(link_name="graphene_quad_init_from_points")
-	quad_init_from_points :: proc(q: ^Quad, points: [4]Point) -> ^Quad ---
+	quad_init_from_points :: proc(q: ^Quad, points: ^[4]Point) -> ^Quad ---
 	// Initializes a #graphene_quad_t using the four corners of the
 	// given #graphene_rect_t.
 	@(link_name="graphene_quad_init_from_rect")
@@ -1520,7 +1520,7 @@ foreign lib {
 	rect_get_top_right :: proc(r: ^Rect, p: ^Point) ---
 	// Computes the four vertices of a #graphene_rect_t.
 	@(link_name="graphene_rect_get_vertices")
-	rect_get_vertices :: proc(r: ^Rect, vertices: [4]Vec2) ---
+	rect_get_vertices :: proc(r: ^Rect, vertices: ^[4]Vec2) ---
 	// Retrieves the normalized width of the given rectangle.
 	@(link_name="graphene_rect_get_width")
 	rect_get_width :: proc(r: ^Rect) -> c.float ---
@@ -1840,7 +1840,7 @@ foreign lib {
 	// of floating point values, each representing the coordinates of
 	// a point in 3D space.
 	@(link_name="graphene_triangle_init_from_float")
-	triangle_init_from_float :: proc(t: ^Triangle, a: [3]c.float, b: [3]c.float, c_: [3]c.float) -> ^Triangle ---
+	triangle_init_from_float :: proc(t: ^Triangle, a: ^[3]c.float, b: ^[3]c.float, c_: ^[3]c.float) -> ^Triangle ---
 	// Initializes a #graphene_triangle_t using the three given 3D points.
 	@(link_name="graphene_triangle_init_from_point3d")
 	triangle_init_from_point3d :: proc(t: ^Triangle, a: ^Point3D, b: ^Point3D, c_: ^Point3D) -> ^Triangle ---
@@ -1888,7 +1888,7 @@ foreign lib {
 	vec2_init :: proc(v: ^Vec2, x: c.float, y: c.float) -> ^Vec2 ---
 	// Initializes @v with the contents of the given array.
 	@(link_name="graphene_vec2_init_from_float")
-	vec2_init_from_float :: proc(v: ^Vec2, src: [2]c.float) -> ^Vec2 ---
+	vec2_init_from_float :: proc(v: ^Vec2, src: ^[2]c.float) -> ^Vec2 ---
 	// Copies the contents of @src into @v.
 	@(link_name="graphene_vec2_init_from_vec2")
 	vec2_init_from_vec2 :: proc(v: ^Vec2, src: ^Vec2) -> ^Vec2 ---
@@ -1930,7 +1930,7 @@ foreign lib {
 	vec2_subtract :: proc(a: ^Vec2, b: ^Vec2, res: ^Vec2) ---
 	// Stores the components of @v into an array.
 	@(link_name="graphene_vec2_to_float")
-	vec2_to_float :: proc(v: ^Vec2, dest: [2]c.float) ---
+	vec2_to_float :: proc(v: ^Vec2, dest: ^[2]c.float) ---
 	// Retrieves a constant vector with (1, 1) components.
 	@(link_name="graphene_vec2_one")
 	graphene_vec2_one :: proc() -> ^Vec2 ---
@@ -2009,7 +2009,7 @@ foreign lib {
 	vec3_init :: proc(v: ^Vec3, x: c.float, y: c.float, z: c.float) -> ^Vec3 ---
 	// Initializes a #graphene_vec3_t with the values from an array.
 	@(link_name="graphene_vec3_init_from_float")
-	vec3_init_from_float :: proc(v: ^Vec3, src: [3]c.float) -> ^Vec3 ---
+	vec3_init_from_float :: proc(v: ^Vec3, src: ^[3]c.float) -> ^Vec3 ---
 	// Initializes a #graphene_vec3_t with the values of another
 	// #graphene_vec3_t.
 	@(link_name="graphene_vec3_init_from_vec3")
@@ -2051,7 +2051,7 @@ foreign lib {
 	vec3_subtract :: proc(a: ^Vec3, b: ^Vec3, res: ^Vec3) ---
 	// Copies the components of a #graphene_vec3_t into the given array.
 	@(link_name="graphene_vec3_to_float")
-	vec3_to_float :: proc(v: ^Vec3, dest: [3]c.float) ---
+	vec3_to_float :: proc(v: ^Vec3, dest: ^[3]c.float) ---
 	// Provides a constant pointer to a vector with three components,
 	// all sets to 1.
 	@(link_name="graphene_vec3_one")
@@ -2126,7 +2126,7 @@ foreign lib {
 	vec4_init :: proc(v: ^Vec4, x: c.float, y: c.float, z: c.float, w: c.float) -> ^Vec4 ---
 	// Initializes a #graphene_vec4_t with the values inside the given array.
 	@(link_name="graphene_vec4_init_from_float")
-	vec4_init_from_float :: proc(v: ^Vec4, src: [4]c.float) -> ^Vec4 ---
+	vec4_init_from_float :: proc(v: ^Vec4, src: ^[4]c.float) -> ^Vec4 ---
 	// Initializes a #graphene_vec4_t using the components of a
 	// #graphene_vec2_t and the values of @z and @w.
 	@(link_name="graphene_vec4_init_from_vec2")
@@ -2177,7 +2177,7 @@ foreign lib {
 	// Stores the components of the given #graphene_vec4_t into an array
 	// of floating point values.
 	@(link_name="graphene_vec4_to_float")
-	vec4_to_float :: proc(v: ^Vec4, dest: [4]c.float) ---
+	vec4_to_float :: proc(v: ^Vec4, dest: ^[4]c.float) ---
 	// Retrieves a pointer to a #graphene_vec4_t with all its
 	// components set to 1.
 	@(link_name="graphene_vec4_one")

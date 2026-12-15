@@ -132,14 +132,16 @@ Gir_Callable :: struct {
 }
 
 Gir_Field :: struct {
-	name:      string,
-	readable:  bool,
-	writable:  bool,
-	private:   bool,
-	bits:      int, // 0 if not a bitfield member
-	type_ref:  ^Gir_Type_Ref,
-	callback:  ^Gir_Callable,
-	doc:       string,
+	name:          string,
+	readable:      bool,
+	writable:      bool,
+	private:       bool,
+	bits:          int, // 0 if not a bitfield member
+	type_ref:      ^Gir_Type_Ref,
+	callback:      ^Gir_Callable,
+	nested_record: ^Gir_Record,
+	nested_union:  ^Gir_Union,
+	doc:           string,
 }
 
 Gir_Property :: struct {
@@ -769,6 +771,14 @@ parse_record :: proc(doc: ^xml.Document, el: ^xml.Element, allocator: mem.Alloca
 			r.doc = xml_text(child, allocator)
 		case "field":
 			append(&fields, parse_field(doc, child, allocator))
+		case "record":
+			nr := new(Gir_Record, allocator)
+			nr^ = parse_record(doc, child, allocator)
+			append(&fields, Gir_Field{name = nr.name, nested_record = nr})
+		case "union":
+			nu := new(Gir_Union, allocator)
+			nu^ = parse_union(doc, child, allocator)
+			append(&fields, Gir_Field{name = nu.name, nested_union = nu})
 		case "method":
 			append(&methods, parse_callable(doc, child, .Method, allocator))
 		case "constructor":
@@ -808,6 +818,14 @@ parse_union :: proc(doc: ^xml.Document, el: ^xml.Element, allocator: mem.Allocat
 			u.doc = xml_text(child, allocator)
 		case "field":
 			append(&fields, parse_field(doc, child, allocator))
+		case "record":
+			nr := new(Gir_Record, allocator)
+			nr^ = parse_record(doc, child, allocator)
+			append(&fields, Gir_Field{name = nr.name, nested_record = nr})
+		case "union":
+			nu := new(Gir_Union, allocator)
+			nu^ = parse_union(doc, child, allocator)
+			append(&fields, Gir_Field{name = nu.name, nested_union = nu})
 		case "method":
 			append(&methods, parse_callable(doc, child, .Method, allocator))
 		case "constructor":
@@ -856,6 +874,14 @@ parse_class :: proc(doc: ^xml.Document, el: ^xml.Element, allocator: mem.Allocat
 			append(&impls, xml_attr(child, "name"))
 		case "field":
 			append(&fields, parse_field(doc, child, allocator))
+		case "record":
+			nr := new(Gir_Record, allocator)
+			nr^ = parse_record(doc, child, allocator)
+			append(&fields, Gir_Field{name = nr.name, nested_record = nr})
+		case "union":
+			nu := new(Gir_Union, allocator)
+			nu^ = parse_union(doc, child, allocator)
+			append(&fields, Gir_Field{name = nu.name, nested_union = nu})
 		case "method":
 			append(&methods, parse_callable(doc, child, .Method, allocator))
 		case "constructor":

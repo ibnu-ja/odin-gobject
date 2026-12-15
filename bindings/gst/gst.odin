@@ -1151,6 +1151,7 @@ BufferCopyFlags_Flag :: enum c.int {
 	DEEP = 5,
 }
 BufferCopyFlags :: bit_set[BufferCopyFlags_Flag; c.uint]
+BufferCopyFlags_NONE :: BufferCopyFlags{}
 
 // A set of buffer flags used to describe properties of a #GstBuffer.
 BufferFlags_Flag :: enum c.int {
@@ -1224,6 +1225,7 @@ BufferPoolAcquireFlags_Flag :: enum c.int {
 	LAST = 16,
 }
 BufferPoolAcquireFlags :: bit_set[BufferPoolAcquireFlags_Flag; c.uint]
+BufferPoolAcquireFlags_NONE :: BufferPoolAcquireFlags{}
 
 // The standard flags that a bus may have.
 BusFlags_Flag :: enum c.int {
@@ -1284,6 +1286,16 @@ DebugColorFlags_Flag :: enum c.int {
 	UNDERLINE = 9,
 }
 DebugColorFlags :: bit_set[DebugColorFlags_Flag; c.uint]
+DebugColorFlags_FG_BLACK :: DebugColorFlags{}
+DebugColorFlags_FG_YELLOW :: DebugColorFlags{.FG_RED, .FG_GREEN}
+DebugColorFlags_FG_MAGENTA :: DebugColorFlags{.FG_RED, .FG_BLUE}
+DebugColorFlags_FG_CYAN :: DebugColorFlags{.FG_GREEN, .FG_BLUE}
+DebugColorFlags_FG_WHITE :: DebugColorFlags{.FG_RED, .FG_GREEN, .FG_BLUE}
+DebugColorFlags_BG_BLACK :: DebugColorFlags{}
+DebugColorFlags_BG_YELLOW :: DebugColorFlags{.BG_RED, .BG_GREEN}
+DebugColorFlags_BG_MAGENTA :: DebugColorFlags{.BG_RED, .BG_BLUE}
+DebugColorFlags_BG_CYAN :: DebugColorFlags{.BG_GREEN, .BG_BLUE}
+DebugColorFlags_BG_WHITE :: DebugColorFlags{.BG_RED, .BG_GREEN, .BG_BLUE}
 
 // Available details for pipeline graphs produced by GST_DEBUG_BIN_TO_DOT_FILE()
 // and GST_DEBUG_BIN_TO_DOT_FILE_WITH_TS().
@@ -1302,6 +1314,8 @@ DebugGraphDetails_Flag :: enum c.int {
 	FULL_PARAMS = 4,
 }
 DebugGraphDetails :: bit_set[DebugGraphDetails_Flag; c.uint]
+DebugGraphDetails_ALL :: DebugGraphDetails{.MEDIA_TYPE, .CAPS_DETAILS, .NON_DEFAULT_PARAMS, .STATES}
+DebugGraphDetails_VERBOSE :: c.uint(0xffffffff)
 
 // The standard flags that an element may have.
 ElementFlags_Flag :: enum c.int {
@@ -1513,6 +1527,16 @@ MessageType_Flag :: enum c.int {
 	EXTENDED = 31,
 }
 MessageType :: bit_set[MessageType_Flag; c.uint]
+MessageType_UNKNOWN :: MessageType{}
+MessageType_DEVICE_ADDED :: MessageType{.EOS, .EXTENDED}
+MessageType_DEVICE_REMOVED :: MessageType{.ERROR, .EXTENDED}
+MessageType_PROPERTY_NOTIFY :: MessageType{.EOS, .ERROR, .EXTENDED}
+MessageType_STREAM_COLLECTION :: MessageType{.WARNING, .EXTENDED}
+MessageType_STREAMS_SELECTED :: MessageType{.EOS, .WARNING, .EXTENDED}
+MessageType_REDIRECT :: MessageType{.ERROR, .WARNING, .EXTENDED}
+MessageType_DEVICE_CHANGED :: MessageType{.EOS, .ERROR, .WARNING, .EXTENDED}
+MessageType_INSTANT_RATE_REQUEST :: MessageType{.INFO, .EXTENDED}
+MessageType_ANY :: MessageType{.EOS, .ERROR, .WARNING, .INFO, .TAG, .BUFFERING, .STATE_CHANGED, .STATE_DIRTY, .STEP_DONE, .CLOCK_PROVIDE, .CLOCK_LOST, .NEW_CLOCK, .STRUCTURE_CHANGE, .STREAM_STATUS, .APPLICATION, .ELEMENT, .SEGMENT_START, .SEGMENT_DONE, .DURATION_CHANGED, .LATENCY, .ASYNC_START, .ASYNC_DONE, .REQUEST_STATE, .STEP_START, .QOS, .PROGRESS, .TOC, .RESET_TIME, .STREAM_START, .NEED_CONTEXT, .HAVE_CONTEXT, .EXTENDED}
 
 // Extra metadata flags.
 MetaFlags_Flag :: enum c.int {
@@ -1526,6 +1550,7 @@ MetaFlags_Flag :: enum c.int {
 	LAST = 16,
 }
 MetaFlags :: bit_set[MetaFlags_Flag; c.uint]
+MetaFlags_NONE :: MetaFlags{}
 
 // Flags for the mini object
 MiniObjectFlags_Flag :: enum c.int {
@@ -1637,6 +1662,8 @@ PadLinkCheck_Flag :: enum c.int {
 	NO_RECONFIGURE = 3,
 }
 PadLinkCheck :: bit_set[PadLinkCheck_Flag; c.uint]
+PadLinkCheck_NOTHING :: PadLinkCheck{}
+PadLinkCheck_DEFAULT :: PadLinkCheck{.HIERARCHY, .CAPS}
 
 // The different probing types that can occur. When either one of
 // @GST_PAD_PROBE_TYPE_IDLE or @GST_PAD_PROBE_TYPE_BLOCK is used, the probe will be a
@@ -1669,6 +1696,16 @@ PadProbeType_Flag :: enum c.int {
 	PULL = 13,
 }
 PadProbeType :: bit_set[PadProbeType_Flag; c.uint]
+PadProbeType_INVALID :: PadProbeType{}
+PadProbeType_BLOCKING :: PadProbeType{.IDLE, .BLOCK}
+PadProbeType_DATA_DOWNSTREAM :: PadProbeType{.BUFFER, .BUFFER_LIST, .EVENT_DOWNSTREAM}
+PadProbeType_DATA_BOTH :: PadProbeType{.BUFFER, .BUFFER_LIST, .EVENT_DOWNSTREAM, .EVENT_UPSTREAM}
+PadProbeType_BLOCK_DOWNSTREAM :: PadProbeType{.BLOCK, .BUFFER, .BUFFER_LIST, .EVENT_DOWNSTREAM}
+PadProbeType_BLOCK_UPSTREAM :: PadProbeType{.BLOCK, .EVENT_UPSTREAM}
+PadProbeType_EVENT_BOTH :: PadProbeType{.EVENT_DOWNSTREAM, .EVENT_UPSTREAM}
+PadProbeType_QUERY_BOTH :: PadProbeType{.QUERY_DOWNSTREAM, .QUERY_UPSTREAM}
+PadProbeType_ALL_BOTH :: PadProbeType{.BUFFER, .BUFFER_LIST, .EVENT_DOWNSTREAM, .EVENT_UPSTREAM, .QUERY_DOWNSTREAM, .QUERY_UPSTREAM}
+PadProbeType_SCHEDULING :: PadProbeType{.PUSH, .PULL}
 
 // Flags for the padtemplate
 PadTemplateFlags_Flag :: enum c.int {
@@ -1692,6 +1729,7 @@ ParseFlags_Flag :: enum c.int {
 	PLACE_IN_BIN = 2,
 }
 ParseFlags :: bit_set[ParseFlags_Flag; c.uint]
+ParseFlags_NONE :: ParseFlags{}
 
 // Pipeline flags
 PipelineFlags_Flag :: enum c.int {
@@ -1731,6 +1769,7 @@ PluginDependencyFlags_Flag :: enum c.int {
 	PATHS_ARE_RELATIVE_TO_EXE = 4,
 }
 PluginDependencyFlags :: bit_set[PluginDependencyFlags_Flag; c.uint]
+PluginDependencyFlags_NONE :: PluginDependencyFlags{}
 
 // The plugin loading state
 PluginFlags_Flag :: enum c.int {
@@ -1862,6 +1901,8 @@ SeekFlags_Flag :: enum c.int {
 	INSTANT_RATE_CHANGE = 10,
 }
 SeekFlags :: bit_set[SeekFlags_Flag; c.uint]
+SeekFlags_NONE :: SeekFlags{}
+SeekFlags_SNAP_NEAREST :: SeekFlags{.SNAP_BEFORE, .SNAP_AFTER}
 
 // Flags for the GstSegment structure. Currently mapped to the corresponding
 // values of the seek flags.
@@ -1884,6 +1925,7 @@ SegmentFlags_Flag :: enum c.int {
 	TRICKMODE_NO_AUDIO = 8,
 }
 SegmentFlags :: bit_set[SegmentFlags_Flag; c.uint]
+SegmentFlags_NONE :: SegmentFlags{}
 
 SerializeFlags_Flag :: enum c.int {
 	// Serialize using the old format for
@@ -1894,6 +1936,7 @@ SerializeFlags_Flag :: enum c.int {
 	STRICT = 1,
 }
 SerializeFlags :: bit_set[SerializeFlags_Flag; c.uint]
+SerializeFlags_NONE :: SerializeFlags{}
 
 StackTraceFlags_Flag :: enum c.int {
 	// Try to retrieve as much information as possible,
@@ -1902,6 +1945,7 @@ StackTraceFlags_Flag :: enum c.int {
 	FULL = 0,
 }
 StackTraceFlags :: bit_set[StackTraceFlags_Flag; c.uint]
+StackTraceFlags_NONE :: StackTraceFlags{}
 
 StreamFlags_Flag :: enum c.int {
 	// This stream is a sparse stream (e.g. a subtitle
@@ -1920,6 +1964,7 @@ StreamFlags_Flag :: enum c.int {
 	UNSELECT = 2,
 }
 StreamFlags :: bit_set[StreamFlags_Flag; c.uint]
+StreamFlags_NONE :: StreamFlags{}
 
 // #GstStreamType describes a high level classification set for
 // flows of data in #GstStream objects.
@@ -1953,6 +1998,7 @@ TracerValueFlags_Flag :: enum c.int {
 	AGGREGATED = 1,
 }
 TracerValueFlags :: bit_set[TracerValueFlags_Flag; c.uint]
+TracerValueFlags_NONE :: TracerValueFlags{}
 
 // The aggregator function will combine the parameters from @params0 and @param1
 // and write the result back into @aggregated_params.
@@ -3325,6 +3371,12 @@ PadProbeInfo :: struct {
 	// size of pull probe, this field is valid when @type contains
 	//    #GST_PAD_PROBE_TYPE_PULL
 	size: c.uint,
+	ABI: struct #raw_union {
+		_gst_reserved: [4]rawptr,
+		abi: struct {
+			flow_ret: FlowReturn,
+		},
+	},
 }
 
 PadTemplateClass :: struct {
@@ -4438,6 +4490,12 @@ ControlBinding :: struct {
 	pspec: ^gobject.ParamSpec,
 	object: ^Object,
 	disabled: b32,
+	ABI: struct #raw_union {
+		abi: struct {
+			priv: ^ControlBindingPrivate,
+		},
+		_gst_reserved: [4]rawptr,
+	},
 }
 
 // The #GstControlSource is a base class for control value sources that could
@@ -4943,6 +5001,13 @@ Pad :: struct {
 	num_probes: c.int,
 	num_blocked: c.int,
 	priv: ^PadPrivate,
+	ABI: struct #raw_union {
+		_gst_reserved: [4]rawptr,
+		abi: struct {
+			last_flowret: FlowReturn,
+			eventfullfunc: PadEventFullFunction,
+		},
+	},
 }
 
 // Padtemplates describe the possible media types a pad or an elementfactory can
@@ -5012,6 +5077,13 @@ PadTemplate :: struct {
 	direction: PadDirection,
 	presence: PadPresence,
 	caps: ^Caps,
+	ABI: struct #raw_union {
+		_gst_reserved: [4]rawptr,
+		abi: struct {
+			gtype: c.size_t,
+			documentation_caps: ^Caps,
+		},
+	},
 }
 
 // A fundamental type that describes a #GParamSpec for arrays of
@@ -6367,7 +6439,7 @@ foreign lib {
 	// initialize GStreamer for some reason. If you want your program to fall back,
 	// use gst_init_check() instead.
 	@(link_name="gst_init")
-	init :: proc(argc: ^c.int, argv: [^]^cstring) ---
+	init :: proc(argc: ^c.int, argv: ^[^]^cstring) ---
 	// Initializes the GStreamer library, setting up internal path lists,
 	// registering built-in elements, and loading standard plugins.
 	//
@@ -6375,7 +6447,7 @@ foreign lib {
 	// for some reason.  If you want your program to fail fatally,
 	// use gst_init() instead.
 	@(link_name="gst_init_check")
-	init_check :: proc(argc: ^c.int, argv: [^]^cstring, error_: ^^glib.Error) -> b32 ---
+	init_check :: proc(argc: ^c.int, argv: ^[^]^cstring, error_: ^^glib.Error) -> b32 ---
 	// Checks if @obj is a #GstCapsFeatures
 	@(link_name="gst_is_caps_features")
 	is_caps_features :: proc(obj: rawptr) -> b32 ---
@@ -7554,7 +7626,7 @@ foreign lib {
 	buffer_copy_region :: proc(parent: ^Buffer, flags: BufferCopyFlags, offset: c.size_t, size: c.size_t) -> ^Buffer ---
 	// Copies @size bytes starting from @offset in @buffer to @dest.
 	@(link_name="gst_buffer_extract")
-	buffer_extract :: proc(buffer: ^Buffer, offset: c.size_t, dest: [^]u8, size: c.size_t) -> c.size_t ---
+	buffer_extract :: proc(buffer: ^Buffer, offset: c.size_t, dest: ^[^]u8, size: c.size_t) -> c.size_t ---
 	// Extracts a copy of at most @size bytes the data at @offset into
 	// newly-allocated memory. @dest must be freed using g_free() when done.
 	@(link_name="gst_buffer_extract_dup")

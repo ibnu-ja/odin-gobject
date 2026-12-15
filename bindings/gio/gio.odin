@@ -968,6 +968,7 @@ AppInfoCreateFlags_Flag :: enum c.int {
 	SUPPORTS_STARTUP_NOTIFICATION = 2,
 }
 AppInfoCreateFlags :: bit_set[AppInfoCreateFlags_Flag; c.uint]
+AppInfoCreateFlags_NONE :: AppInfoCreateFlags{}
 
 // Flags used to define the behaviour of a #GApplication.
 ApplicationFlags_Flag :: enum c.int {
@@ -1018,6 +1019,8 @@ ApplicationFlags_Flag :: enum c.int {
 	REPLACE = 8,
 }
 ApplicationFlags :: bit_set[ApplicationFlags_Flag; c.uint]
+ApplicationFlags_FLAGS_NONE :: ApplicationFlags{}
+ApplicationFlags_DEFAULT_FLAGS :: ApplicationFlags{}
 
 // #GAskPasswordFlags are used to request specific information from the
 // user, or to notify the user of their choices in an authentication
@@ -1051,6 +1054,7 @@ BusNameOwnerFlags_Flag :: enum c.int {
 	DO_NOT_QUEUE = 2,
 }
 BusNameOwnerFlags :: bit_set[BusNameOwnerFlags_Flag; c.uint]
+BusNameOwnerFlags_NONE :: BusNameOwnerFlags{}
 
 // Flags used in g_bus_watch_name().
 BusNameWatcherFlags_Flag :: enum c.int {
@@ -1060,6 +1064,7 @@ BusNameWatcherFlags_Flag :: enum c.int {
 	AUTO_START = 0,
 }
 BusNameWatcherFlags :: bit_set[BusNameWatcherFlags_Flag; c.uint]
+BusNameWatcherFlags_NONE :: BusNameWatcherFlags{}
 
 // Flags used when calling a g_converter_convert().
 ConverterFlags_Flag :: enum c.int {
@@ -1069,6 +1074,7 @@ ConverterFlags_Flag :: enum c.int {
 	FLUSH = 1,
 }
 ConverterFlags :: bit_set[ConverterFlags_Flag; c.uint]
+ConverterFlags_NONE :: ConverterFlags{}
 
 // Flags used in g_dbus_connection_call() and similar APIs.
 DBusCallFlags_Flag :: enum c.int {
@@ -1081,6 +1087,7 @@ DBusCallFlags_Flag :: enum c.int {
 	ALLOW_INTERACTIVE_AUTHORIZATION = 1,
 }
 DBusCallFlags :: bit_set[DBusCallFlags_Flag; c.uint]
+DBusCallFlags_NONE :: DBusCallFlags{}
 
 // Capabilities negotiated with the remote peer.
 DBusCapabilityFlags_Flag :: enum c.int {
@@ -1089,6 +1096,7 @@ DBusCapabilityFlags_Flag :: enum c.int {
 	UNIX_FD_PASSING = 0,
 }
 DBusCapabilityFlags :: bit_set[DBusCapabilityFlags_Flag; c.uint]
+DBusCapabilityFlags_NONE :: DBusCapabilityFlags{}
 
 // Flags used when creating a new #GDBusConnection.
 DBusConnectionFlags_Flag :: enum c.int {
@@ -1118,6 +1126,7 @@ DBusConnectionFlags_Flag :: enum c.int {
 	CROSS_NAMESPACE = 6,
 }
 DBusConnectionFlags :: bit_set[DBusConnectionFlags_Flag; c.uint]
+DBusConnectionFlags_NONE :: DBusConnectionFlags{}
 
 // Flags describing the behavior of a #GDBusInterfaceSkeleton instance.
 DBusInterfaceSkeletonFlags_Flag :: enum c.int {
@@ -1128,6 +1137,7 @@ DBusInterfaceSkeletonFlags_Flag :: enum c.int {
 	HANDLE_METHOD_INVOCATIONS_IN_THREAD = 0,
 }
 DBusInterfaceSkeletonFlags :: bit_set[DBusInterfaceSkeletonFlags_Flag; c.uint]
+DBusInterfaceSkeletonFlags_NONE :: DBusInterfaceSkeletonFlags{}
 
 // Message flags used in #GDBusMessage.
 DBusMessageFlags_Flag :: enum c.int {
@@ -1142,6 +1152,7 @@ DBusMessageFlags_Flag :: enum c.int {
 	ALLOW_INTERACTIVE_AUTHORIZATION = 2,
 }
 DBusMessageFlags :: bit_set[DBusMessageFlags_Flag; c.uint]
+DBusMessageFlags_NONE :: DBusMessageFlags{}
 
 // Flags used when constructing a #GDBusObjectManagerClient.
 DBusObjectManagerClientFlags_Flag :: enum c.int {
@@ -1152,6 +1163,7 @@ DBusObjectManagerClientFlags_Flag :: enum c.int {
 	DO_NOT_AUTO_START = 0,
 }
 DBusObjectManagerClientFlags :: bit_set[DBusObjectManagerClientFlags_Flag; c.uint]
+DBusObjectManagerClientFlags_NONE :: DBusObjectManagerClientFlags{}
 
 // Flags describing the access control of a D-Bus property.
 DBusPropertyInfoFlags_Flag :: enum c.int {
@@ -1161,6 +1173,7 @@ DBusPropertyInfoFlags_Flag :: enum c.int {
 	WRITABLE = 1,
 }
 DBusPropertyInfoFlags :: bit_set[DBusPropertyInfoFlags_Flag; c.uint]
+DBusPropertyInfoFlags_NONE :: DBusPropertyInfoFlags{}
 
 // Flags used when constructing an instance of a #GDBusProxy derived class.
 DBusProxyFlags_Flag :: enum c.int {
@@ -1185,6 +1198,7 @@ DBusProxyFlags_Flag :: enum c.int {
 	NO_MATCH_RULE = 5,
 }
 DBusProxyFlags :: bit_set[DBusProxyFlags_Flag; c.uint]
+DBusProxyFlags_NONE :: DBusProxyFlags{}
 
 // Flags used when sending #GDBusMessages on a #GDBusConnection.
 DBusSendMessageFlags_Flag :: enum c.int {
@@ -1194,6 +1208,7 @@ DBusSendMessageFlags_Flag :: enum c.int {
 	PRESERVE_SERIAL = 0,
 }
 DBusSendMessageFlags :: bit_set[DBusSendMessageFlags_Flag; c.uint]
+DBusSendMessageFlags_NONE :: DBusSendMessageFlags{}
 
 // Flags used when creating a #GDBusServer.
 DBusServerFlags_Flag :: enum c.int {
@@ -1209,6 +1224,7 @@ DBusServerFlags_Flag :: enum c.int {
 	AUTHENTICATION_REQUIRE_SAME_USER = 2,
 }
 DBusServerFlags :: bit_set[DBusServerFlags_Flag; c.uint]
+DBusServerFlags_NONE :: DBusServerFlags{}
 
 // Flags used when subscribing to signals via g_dbus_connection_signal_subscribe().
 DBusSignalFlags_Flag :: enum c.int {
@@ -1225,6 +1241,7 @@ DBusSignalFlags_Flag :: enum c.int {
 	MATCH_ARG0_PATH = 2,
 }
 DBusSignalFlags :: bit_set[DBusSignalFlags_Flag; c.uint]
+DBusSignalFlags_NONE :: DBusSignalFlags{}
 
 // Flags passed to g_dbus_connection_register_subtree().
 DBusSubtreeFlags_Flag :: enum c.int {
@@ -1234,6 +1251,7 @@ DBusSubtreeFlags_Flag :: enum c.int {
 	DISPATCH_TO_UNENUMERATED_NODES = 0,
 }
 DBusSubtreeFlags :: bit_set[DBusSubtreeFlags_Flag; c.uint]
+DBusSubtreeFlags_NONE :: DBusSubtreeFlags{}
 
 // Flags used when starting a drive.
 DriveStartFlags :: distinct c.uint
@@ -1246,6 +1264,7 @@ FileAttributeInfoFlags_Flag :: enum c.int {
 	COPY_WHEN_MOVED = 1,
 }
 FileAttributeInfoFlags :: bit_set[FileAttributeInfoFlags_Flag; c.uint]
+FileAttributeInfoFlags_NONE :: FileAttributeInfoFlags{}
 
 // Flags used when copying or moving files.
 FileCopyFlags_Flag :: enum c.int {
@@ -1266,6 +1285,7 @@ FileCopyFlags_Flag :: enum c.int {
 	TARGET_DEFAULT_MODIFIED_TIME = 6,
 }
 FileCopyFlags :: bit_set[FileCopyFlags_Flag; c.uint]
+FileCopyFlags_NONE :: FileCopyFlags{}
 
 // Flags used when an operation may create a file.
 FileCreateFlags_Flag :: enum c.int {
@@ -1285,6 +1305,7 @@ FileCreateFlags_Flag :: enum c.int {
 	REPLACE_DESTINATION = 1,
 }
 FileCreateFlags :: bit_set[FileCreateFlags_Flag; c.uint]
+FileCreateFlags_NONE :: FileCreateFlags{}
 
 // Flags that can be used with g_file_measure_disk_usage().
 FileMeasureFlags_Flag :: enum c.int {
@@ -1305,6 +1326,7 @@ FileMeasureFlags_Flag :: enum c.int {
 	NO_XDEV = 3,
 }
 FileMeasureFlags :: bit_set[FileMeasureFlags_Flag; c.uint]
+FileMeasureFlags_NONE :: FileMeasureFlags{}
 
 // Flags used to set what a #GFileMonitor will watch for.
 FileMonitorFlags_Flag :: enum c.int {
@@ -1327,6 +1349,7 @@ FileMonitorFlags_Flag :: enum c.int {
 	WATCH_MOVES = 3,
 }
 FileMonitorFlags :: bit_set[FileMonitorFlags_Flag; c.uint]
+FileMonitorFlags_NONE :: FileMonitorFlags{}
 
 // Flags used when querying a #GFileInfo.
 FileQueryInfoFlags_Flag :: enum c.int {
@@ -1334,6 +1357,7 @@ FileQueryInfoFlags_Flag :: enum c.int {
 	NOFOLLOW_SYMLINKS = 0,
 }
 FileQueryInfoFlags :: bit_set[FileQueryInfoFlags_Flag; c.uint]
+FileQueryInfoFlags_NONE :: FileQueryInfoFlags{}
 
 // Flags for use with g_io_module_scope_new().
 IOModuleScopeFlags_Flag :: enum c.int {
@@ -1343,6 +1367,7 @@ IOModuleScopeFlags_Flag :: enum c.int {
 	BLOCK_DUPLICATES = 0,
 }
 IOModuleScopeFlags :: bit_set[IOModuleScopeFlags_Flag; c.uint]
+IOModuleScopeFlags_NONE :: IOModuleScopeFlags{}
 
 // GIOStreamSpliceFlags determine how streams should be spliced.
 IOStreamSpliceFlags_Flag :: enum c.int {
@@ -1357,6 +1382,7 @@ IOStreamSpliceFlags_Flag :: enum c.int {
 	WAIT_FOR_BOTH = 2,
 }
 IOStreamSpliceFlags :: bit_set[IOStreamSpliceFlags_Flag; c.uint]
+IOStreamSpliceFlags_NONE :: IOStreamSpliceFlags{}
 
 // Flags used when mounting a mount.
 MountMountFlags :: distinct c.uint
@@ -1368,6 +1394,7 @@ MountUnmountFlags_Flag :: enum c.int {
 	FORCE = 0,
 }
 MountUnmountFlags :: bit_set[MountUnmountFlags_Flag; c.uint]
+MountUnmountFlags_NONE :: MountUnmountFlags{}
 
 // GOutputStreamSpliceFlags determine how streams should be spliced.
 OutputStreamSpliceFlags_Flag :: enum c.int {
@@ -1379,6 +1406,7 @@ OutputStreamSpliceFlags_Flag :: enum c.int {
 	CLOSE_TARGET = 1,
 }
 OutputStreamSpliceFlags :: bit_set[OutputStreamSpliceFlags_Flag; c.uint]
+OutputStreamSpliceFlags_NONE :: OutputStreamSpliceFlags{}
 
 // Flags to modify lookup behavior.
 ResolverNameLookupFlags_Flag :: enum c.int {
@@ -1388,6 +1416,7 @@ ResolverNameLookupFlags_Flag :: enum c.int {
 	IPV6_ONLY = 1,
 }
 ResolverNameLookupFlags :: bit_set[ResolverNameLookupFlags_Flag; c.uint]
+ResolverNameLookupFlags_DEFAULT :: ResolverNameLookupFlags{}
 
 // GResourceFlags give information about a particular file inside a resource
 // bundle.
@@ -1396,6 +1425,7 @@ ResourceFlags_Flag :: enum c.int {
 	COMPRESSED = 0,
 }
 ResourceFlags :: bit_set[ResourceFlags_Flag; c.uint]
+ResourceFlags_NONE :: ResourceFlags{}
 
 // GResourceLookupFlags determine how resource path lookups are handled.
 ResourceLookupFlags :: distinct c.uint
@@ -1424,6 +1454,7 @@ SettingsBindFlags_Flag :: enum c.int {
 	INVERT_BOOLEAN = 4,
 }
 SettingsBindFlags :: bit_set[SettingsBindFlags_Flag; c.uint]
+SettingsBindFlags_DEFAULT :: SettingsBindFlags{}
 
 // Flags used in g_socket_receive_message() and g_socket_send_message().
 // The flags listed in the enum are some commonly available flags, but the
@@ -1441,6 +1472,7 @@ SocketMsgFlags_Flag :: enum c.int {
 	DONTROUTE = 2,
 }
 SocketMsgFlags :: bit_set[SocketMsgFlags_Flag; c.uint]
+SocketMsgFlags_NONE :: SocketMsgFlags{}
 
 // Flags to define the behaviour of a #GSubprocess.
 //
@@ -1488,6 +1520,7 @@ SubprocessFlags_Flag :: enum c.int {
 	SEARCH_PATH_FROM_ENVP = 8,
 }
 SubprocessFlags :: bit_set[SubprocessFlags_Flag; c.uint]
+SubprocessFlags_NONE :: SubprocessFlags{}
 
 // Flags to define future #GTestDBus behaviour.
 TestDBusFlags :: distinct c.uint
@@ -1526,6 +1559,8 @@ TlsCertificateFlags_Flag :: enum c.int {
 	GENERIC_ERROR = 6,
 }
 TlsCertificateFlags :: bit_set[TlsCertificateFlags_Flag; c.uint]
+TlsCertificateFlags_NO_FLAGS :: TlsCertificateFlags{}
+TlsCertificateFlags_VALIDATE_ALL :: TlsCertificateFlags{.UNKNOWN_CA, .BAD_IDENTITY, .NOT_ACTIVATED, .EXPIRED, .REVOKED, .INSECURE, .GENERIC_ERROR}
 
 // Flags for g_tls_interaction_request_certificate(),
 // g_tls_interaction_request_certificate_async(), and
@@ -1541,6 +1576,7 @@ TlsDatabaseLookupFlags_Flag :: enum c.int {
 	KEYPAIR = 0,
 }
 TlsDatabaseLookupFlags :: bit_set[TlsDatabaseLookupFlags_Flag; c.uint]
+TlsDatabaseLookupFlags_NONE :: TlsDatabaseLookupFlags{}
 
 // Flags for g_tls_database_verify_chain().
 TlsDatabaseVerifyFlags :: distinct c.uint
@@ -1566,6 +1602,7 @@ TlsPasswordFlags_Flag :: enum c.int {
 	PKCS11_CONTEXT_SPECIFIC = 6,
 }
 TlsPasswordFlags :: bit_set[TlsPasswordFlags_Flag; c.uint]
+TlsPasswordFlags_NONE :: TlsPasswordFlags{}
 
 // Type definition for a function that will be called back when an asynchronous
 // operation within GIO has been completed. #GAsyncReadyCallback
@@ -2056,7 +2093,7 @@ ApplicationClass :: struct {
 	//     g_application_run() for more information. Also see the
 	//     #GApplication::handle-local-options signal, which is a simpler
 	//     alternative to handling some commandline options locally
-	local_command_line: #type proc "c" (application: ^Application, arguments: [^]^cstring, exit_status: ^c.int) -> b32,
+	local_command_line: #type proc "c" (application: ^Application, arguments: ^[^]^cstring, exit_status: ^c.int) -> b32,
 	// invoked on the primary instance before 'activate', 'open',
 	//     'command-line' or any action invocation, gets the 'platform data' from
 	//     the calling instance. Must chain up
@@ -12094,7 +12131,7 @@ foreign lib {
 	// Do not call this function from normal programs.  This is designed for
 	// use by database editors, commandline tools, etc.
 	@(link_name="g_settings_schema_source_list_schemas")
-	settings_schema_source_list_schemas :: proc(source: ^SettingsSchemaSource, recursive: b32, non_relocatable: [^]^cstring, relocatable: [^]^cstring) ---
+	settings_schema_source_list_schemas :: proc(source: ^SettingsSchemaSource, recursive: b32, non_relocatable: ^[^]^cstring, relocatable: ^[^]^cstring) ---
 	// Looks up a schema with the identifier @schema_id in @source.
 	//
 	// This function is not required for normal uses of #GSettings but it
@@ -18931,7 +18968,7 @@ foreign lib {
 	// g_free().  You should not attempt to free or unref the contents of
 	// @keys or @values.
 	@(link_name="g_settings_backend_flatten_tree")
-	settings_backend_flatten_tree :: proc(tree: ^glib.Tree, path: ^cstring, keys: [^]^cstring, values: [^]^^glib.Variant) ---
+	settings_backend_flatten_tree :: proc(tree: ^glib.Tree, path: ^cstring, keys: ^[^]^cstring, values: [^]^^glib.Variant) ---
 	// Returns the default #GSettingsBackend. It is possible to override
 	// the default by setting the `GSETTINGS_BACKEND` environment variable
 	// to the name of a settings backend.
@@ -24709,7 +24746,7 @@ foreign lib {
 	// triggering the cancellable object from another thread. If the operation
 	// was cancelled, the error %G_IO_ERROR_CANCELLED will be returned.
 	@(link_name="g_file_load_contents")
-	file_load_contents :: proc(file: ^File, cancellable: ^Cancellable, contents: [^]u8, length: ^c.size_t, etag_out: ^cstring, error_: ^^glib.Error) -> b32 ---
+	file_load_contents :: proc(file: ^File, cancellable: ^Cancellable, contents: ^[^]u8, length: ^c.size_t, etag_out: ^cstring, error_: ^^glib.Error) -> b32 ---
 	// Starts an asynchronous load of the @file's contents.
 	//
 	// For more details, see g_file_load_contents() which is
@@ -24731,14 +24768,14 @@ foreign lib {
 	// g_free() when no longer needed. If @etag_out is present, it will be
 	// set to the new entity tag for the @file.
 	@(link_name="g_file_load_contents_finish")
-	file_load_contents_finish :: proc(file: ^File, res: ^AsyncResult, contents: [^]u8, length: ^c.size_t, etag_out: ^cstring, error_: ^^glib.Error) -> b32 ---
+	file_load_contents_finish :: proc(file: ^File, res: ^AsyncResult, contents: ^[^]u8, length: ^c.size_t, etag_out: ^cstring, error_: ^^glib.Error) -> b32 ---
 	// Finishes an asynchronous partial load operation that was started
 	// with g_file_load_partial_contents_async(). The data is always
 	// zero-terminated, but this is not included in the resultant @length.
 	// The returned @contents should be freed with g_free() when no longer
 	// needed.
 	@(link_name="g_file_load_partial_contents_finish")
-	file_load_partial_contents_finish :: proc(file: ^File, res: ^AsyncResult, contents: [^]u8, length: ^c.size_t, etag_out: ^cstring, error_: ^^glib.Error) -> b32 ---
+	file_load_partial_contents_finish :: proc(file: ^File, res: ^AsyncResult, contents: ^[^]u8, length: ^c.size_t, etag_out: ^cstring, error_: ^^glib.Error) -> b32 ---
 	// Creates a directory.
 	//
 	// Note that this will only create a child directory

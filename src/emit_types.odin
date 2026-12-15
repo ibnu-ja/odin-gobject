@@ -180,6 +180,7 @@ emit_bitfield :: proc(w: ^Writer, r: ^Resolver, e: Gir_Enum, used: ^map[string]b
 	writer_indent(w)
 	seen_flags := make(map[string]bool, len(e.members), r.allocator)
 	seen_bits := make(map[int]bool, len(e.members), r.allocator)
+	bit_names: [32]string
 	for m in e.members {
 		v, ok := strconv.parse_u64(m.value)
 		if !ok {
@@ -195,12 +196,54 @@ emit_bitfield :: proc(w: ^Writer, r: ^Resolver, e: Gir_Enum, used: ^map[string]b
 		}
 		seen_flags[mn] = true
 		seen_bits[pos] = true
+		bit_names[pos] = mn
 		writer_doc(w, m.doc)
 		writer_linef(w, "%s = %d,", mn, pos)
 	}
 	writer_dedent(w)
 	writer_line(w, "}")
 	writer_linef(w, "%s :: bit_set[%s; c.uint]", name, flag_name)
+	// Emit zero and composite/multi-bit mask constants as compile-time bit_set literals.
+	for m in e.members {
+		uval: u64
+		if v, ok := strconv.parse_u64(m.value); ok {
+			uval = v
+		} else if sv, ok := strconv.parse_i64(m.value); ok {
+			uval = u64(u32(i32(sv)))
+		} else {
+			continue
+		}
+		if _, is_pow2 := bit_position(uval); is_pow2 {
+			continue
+		}
+		mn := member_ident(m.name, r.allocator)
+		cname := fmt.aprintf("%s_%s", name, mn, allocator = r.allocator)
+		if used[cname] {
+			continue
+		}
+		used[cname] = true
+		mask := u32(uval)
+		if mask == 0 {
+			writer_linef(w, "%s :: %s{{}}", cname, name)
+			continue
+		}
+		all_named := true
+		parts := make([dynamic]string, 0, 8, r.allocator)
+		for bit in 0 ..< 32 {
+			if (mask & (u32(1) << u32(bit))) != 0 {
+				if len(bit_names[bit]) == 0 {
+					all_named = false
+					break
+				}
+				append(&parts, fmt.aprintf(".%s", bit_names[bit], allocator = r.allocator))
+			}
+		}
+		if all_named && len(parts) > 0 {
+			writer_linef(w, "%s :: %s{{%s}}", cname, name, strings.join(parts[:], ", ", r.allocator))
+		} else {
+			writer_linef(w, "%s :: c.uint(0x%x)", cname, mask)
+		}
+	}
 	writer_blank(w)
 }
 
@@ -271,6 +314,33 @@ emit_struct_fields :: proc(w: ^Writer, r: ^Resolver, ns_name: string, fields: []
 			fname = fmt.aprintf("%s_%d", fname, idx, allocator = r.allocator)
 		}
 		seen[fname] = true
+
+		if f.nested_union != nil {
+			writer_doc(w, f.doc)
+			if len(f.nested_union.fields) == 0 {
+				writer_linef(w, "%s: struct #raw_union {{}},", fname)
+			} else {
+				writer_linef(w, "%s: struct #raw_union {{", fname)
+				writer_indent(w)
+				emit_struct_fields(w, r, ns_name, f.nested_union.fields)
+				writer_dedent(w)
+				writer_line(w, "},")
+			}
+			continue
+		}
+		if f.nested_record != nil {
+			writer_doc(w, f.doc)
+			if len(f.nested_record.fields) == 0 {
+				writer_linef(w, "%s: struct {{}},", fname)
+			} else {
+				writer_linef(w, "%s: struct {{", fname)
+				writer_indent(w)
+				emit_struct_fields(w, r, ns_name, f.nested_record.fields)
+				writer_dedent(w)
+				writer_line(w, "},")
+			}
+			continue
+		}
 
 		ftype: string
 		if f.callback != nil {

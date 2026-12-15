@@ -515,6 +515,8 @@ TabViewShortcuts_Flag :: enum c.int {
 	ALT_ZERO = 11,
 }
 TabViewShortcuts :: bit_set[TabViewShortcuts_Flag; c.uint]
+TabViewShortcuts_NONE :: TabViewShortcuts{}
+TabViewShortcuts_ALL_SHORTCUTS :: TabViewShortcuts{.CONTROL_TAB, .CONTROL_SHIFT_TAB, .CONTROL_PAGE_UP, .CONTROL_PAGE_DOWN, .CONTROL_HOME, .CONTROL_END, .CONTROL_SHIFT_PAGE_UP, .CONTROL_SHIFT_PAGE_DOWN, .CONTROL_SHIFT_HOME, .CONTROL_SHIFT_END, .ALT_DIGITS, .ALT_ZERO}
 
 // Prototype for animation targets based on user callbacks.
 AnimationTargetFunc :: #type proc "c" (value: c.double, user_data: rawptr)

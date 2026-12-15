@@ -42,6 +42,7 @@ BindingFlags_Flag :: enum c.int {
 	INVERT_BOOLEAN = 2,
 }
 BindingFlags :: bit_set[BindingFlags_Flag; c.uint]
+BindingFlags_DEFAULT :: BindingFlags{}
 
 // The connection flags are used to specify the behaviour of a signal's
 // connection.
@@ -55,6 +56,7 @@ ConnectFlags_Flag :: enum c.int {
 	SWAPPED = 1,
 }
 ConnectFlags :: bit_set[ConnectFlags_Flag; c.uint]
+ConnectFlags_DEFAULT :: ConnectFlags{}
 
 IOCondition_Flag :: enum c.int {
 	IN = 0,
@@ -111,6 +113,7 @@ ParamFlags_Flag :: enum c.int {
 	DEPRECATED = 31,
 }
 ParamFlags :: bit_set[ParamFlags_Flag; c.uint]
+ParamFlags_READWRITE :: ParamFlags{.READABLE, .WRITABLE}
 
 // The signal flags are used to specify a signal's behaviour.
 SignalFlags_Flag :: enum c.int {
@@ -186,6 +189,8 @@ TypeDebugFlags_Flag :: enum c.int {
 	INSTANCE_COUNT = 2,
 }
 TypeDebugFlags :: bit_set[TypeDebugFlags_Flag; c.uint]
+TypeDebugFlags_NONE :: TypeDebugFlags{}
+TypeDebugFlags_MASK :: TypeDebugFlags{.OBJECTS, .SIGNALS, .INSTANCE_COUNT}
 
 // Bit masks used to check or determine characteristics of a type.
 TypeFlags_Flag :: enum c.int {
@@ -205,6 +210,7 @@ TypeFlags_Flag :: enum c.int {
 	DEPRECATED = 7,
 }
 TypeFlags :: bit_set[TypeFlags_Flag; c.uint]
+TypeFlags_NONE :: TypeFlags{}
 
 // Bit masks used to check or determine specific characteristics of a
 // fundamental type.
@@ -1293,7 +1299,11 @@ ValueArray :: struct {
 //
 // It is invalid to take a #GWeakRef on an object during #GObjectClass.dispose
 // without first having or creating a strong reference to the object.
-WeakRef :: struct {}
+WeakRef :: struct {
+	priv: struct #raw_union {
+		p: rawptr,
+	},
+}
 
 // A union holding one collected value.
 TypeCValue :: struct #raw_union {

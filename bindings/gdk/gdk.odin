@@ -1054,6 +1054,9 @@ AnchorHints_Flag :: enum c.int {
 	RESIZE_Y = 5,
 }
 AnchorHints :: bit_set[AnchorHints_Flag; c.uint]
+AnchorHints_FLIP :: AnchorHints{.FLIP_X, .FLIP_Y}
+AnchorHints_SLIDE :: AnchorHints{.SLIDE_X, .SLIDE_Y}
+AnchorHints_RESIZE :: AnchorHints{.RESIZE_X, .RESIZE_Y}
 
 // Flags describing the current capabilities of a device/tool.
 AxisFlags_Flag :: enum c.int {
@@ -1098,6 +1101,7 @@ DragAction_Flag :: enum c.int {
 	ASK = 3,
 }
 DragAction :: bit_set[DragAction_Flag; c.uint]
+DragAction_NONE :: DragAction{}
 
 // Used to represent the different paint clock phases that can be requested.
 //
@@ -1119,6 +1123,7 @@ FrameClockPhase_Flag :: enum c.int {
 	AFTER_PAINT = 6,
 }
 FrameClockPhase :: bit_set[FrameClockPhase_Flag; c.uint]
+FrameClockPhase_NONE :: FrameClockPhase{}
 
 // The list of the different APIs that GdkGLContext can potentially support.
 GLAPI_Flag :: enum c.int {
@@ -1168,6 +1173,7 @@ ModifierType_Flag :: enum c.int {
 	META_MASK = 28,
 }
 ModifierType :: bit_set[ModifierType_Flag; c.uint]
+ModifierType_NO_MODIFIER_MASK :: ModifierType{}
 
 // Flags about a paintable object.
 //
@@ -1198,6 +1204,9 @@ SeatCapabilities_Flag :: enum c.int {
 	TABLET_PAD = 4,
 }
 SeatCapabilities :: bit_set[SeatCapabilities_Flag; c.uint]
+SeatCapabilities_NONE :: SeatCapabilities{}
+SeatCapabilities_ALL_POINTING :: SeatCapabilities{.POINTER, .TOUCH, .TABLET_STYLUS}
+SeatCapabilities_ALL :: SeatCapabilities{.POINTER, .TOUCH, .TABLET_STYLUS, .KEYBOARD, .TABLET_PAD}
 
 // Reflects what features a `GdkToplevel` supports.
 ToplevelCapabilities_Flag :: enum c.int {
@@ -5735,7 +5744,7 @@ foreign lib {
 	// set to `0`.
 	// return transfer: full, nullable: false
 	@(link_name="gdk_texture_downloader_download_bytes_with_planes")
-	texture_downloader_download_bytes_with_planes :: proc(self: ^TextureDownloader, out_offsets: [4]c.size_t, out_strides: [4]c.size_t) -> ^glib.Bytes ---
+	texture_downloader_download_bytes_with_planes :: proc(self: ^TextureDownloader, out_offsets: ^[4]c.size_t, out_strides: ^[4]c.size_t) -> ^glib.Bytes ---
 	// Downloads the @texture into local memory.
 	//
 	// This function cannot be used with a multiplanar format.

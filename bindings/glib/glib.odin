@@ -1696,6 +1696,7 @@ FileSetContentsFlags_Flag :: enum c.int {
 	ONLY_EXISTING = 2,
 }
 FileSetContentsFlags :: bit_set[FileSetContentsFlags_Flag; c.uint]
+FileSetContentsFlags_NONE :: FileSetContentsFlags{}
 
 // A test to perform on a file using g_file_test().
 FileTest_Flag :: enum c.int {
@@ -1738,6 +1739,7 @@ FormatSizeFlags_Flag :: enum c.int {
 	ONLY_UNIT = 4,
 }
 FormatSizeFlags :: bit_set[FormatSizeFlags_Flag; c.uint]
+FormatSizeFlags_DEFAULT :: FormatSizeFlags{}
 
 // Flags used internally in the #GHook implementation.
 HookFlagMask_Flag :: enum c.int {
@@ -1791,6 +1793,10 @@ IOFlags_Flag :: enum c.int {
 	IS_SEEKABLE = 4,
 }
 IOFlags :: bit_set[IOFlags_Flag; c.uint]
+IOFlags_NONE :: IOFlags{}
+IOFlags_MASK :: IOFlags{.APPEND, .NONBLOCK, .IS_READABLE, .IS_WRITABLE, .IS_SEEKABLE}
+IOFlags_GET_MASK :: IOFlags{.APPEND, .NONBLOCK, .IS_READABLE, .IS_WRITABLE, .IS_SEEKABLE}
+IOFlags_SET_MASK :: IOFlags{.APPEND, .NONBLOCK}
 
 // Flags which influence the parsing.
 KeyFileFlags_Flag :: enum c.int {
@@ -1806,6 +1812,7 @@ KeyFileFlags_Flag :: enum c.int {
 	KEEP_TRANSLATIONS = 1,
 }
 KeyFileFlags :: bit_set[KeyFileFlags_Flag; c.uint]
+KeyFileFlags_NONE :: KeyFileFlags{}
 
 // Flags specifying the level of log messages.
 //
@@ -1833,6 +1840,7 @@ LogLevelFlags_Flag :: enum c.int {
 	LEVEL_DEBUG = 7,
 }
 LogLevelFlags :: bit_set[LogLevelFlags_Flag; c.uint]
+LogLevelFlags_LEVEL_MASK :: c.uint(0xfffffffc)
 
 // Flags to pass to [ctor@GLib.MainContext.new_with_flags] which affect the
 // behaviour of a [struct@GLib.MainContext].
@@ -1844,6 +1852,7 @@ MainContextFlags_Flag :: enum c.int {
 	OWNERLESS_POLLING = 0,
 }
 MainContextFlags :: bit_set[MainContextFlags_Flag; c.uint]
+MainContextFlags_NONE :: MainContextFlags{}
 
 // A mixed enumerated type and flags field. You must specify one type
 // (string, strdup, boolean, tristate).  Additionally, you may  optionally
@@ -1872,6 +1881,8 @@ MarkupCollectType_Flag :: enum c.int {
 	OPTIONAL = 16,
 }
 MarkupCollectType :: bit_set[MarkupCollectType_Flag; c.uint]
+MarkupCollectType_INVALID :: MarkupCollectType{}
+MarkupCollectType_BOOLEAN :: MarkupCollectType{.STRING, .STRDUP}
 
 // Flags that affect the behaviour of the parser.
 MarkupParseFlags_Flag :: enum c.int {
@@ -1896,6 +1907,7 @@ MarkupParseFlags_Flag :: enum c.int {
 	IGNORE_QUALIFIED = 3,
 }
 MarkupParseFlags :: bit_set[MarkupParseFlags_Flag; c.uint]
+MarkupParseFlags_DEFAULT_FLAGS :: MarkupParseFlags{}
 
 // Flags which modify individual options.
 OptionFlags_Flag :: enum c.int {
@@ -1936,6 +1948,7 @@ OptionFlags_Flag :: enum c.int {
 	DEPRECATED = 7,
 }
 OptionFlags :: bit_set[OptionFlags_Flag; c.uint]
+OptionFlags_NONE :: OptionFlags{}
 
 // Flags specifying compile-time options.
 RegexCompileFlags_Flag :: enum c.int {
@@ -2018,6 +2031,7 @@ RegexCompileFlags_Flag :: enum c.int {
 	NEWLINE_RESERVED1 = 22,
 }
 RegexCompileFlags :: bit_set[RegexCompileFlags_Flag; c.uint]
+RegexCompileFlags_DEFAULT :: RegexCompileFlags{}
 
 // Flags specifying match-time options.
 RegexMatchFlags_Flag :: enum c.int {
@@ -2088,6 +2102,9 @@ RegexMatchFlags_Flag :: enum c.int {
 	NOTEMPTY_ATSTART = 28,
 }
 RegexMatchFlags :: bit_set[RegexMatchFlags_Flag; c.uint]
+RegexMatchFlags_DEFAULT :: RegexMatchFlags{}
+RegexMatchFlags_NEWLINE_CRLF :: RegexMatchFlags{.NEWLINE_CR, .NEWLINE_LF}
+RegexMatchFlags_NEWLINE_ANYCRLF :: RegexMatchFlags{.NEWLINE_CR, .NEWLINE_ANY}
 
 // Flags passed to g_spawn_sync(), g_spawn_async() and g_spawn_async_with_pipes().
 SpawnFlags_Flag :: enum c.int {
@@ -2130,6 +2147,7 @@ SpawnFlags_Flag :: enum c.int {
 	STDIN_FROM_DEV_NULL = 11,
 }
 SpawnFlags :: bit_set[SpawnFlags_Flag; c.uint]
+SpawnFlags_DEFAULT :: SpawnFlags{}
 
 // Flags to pass to [func@GLib.test_trap_subprocess] to control input and output.
 //
@@ -2156,6 +2174,7 @@ TestSubprocessFlags_Flag :: enum c.int {
 	INHERIT_DESCRIPTORS = 3,
 }
 TestSubprocessFlags :: bit_set[TestSubprocessFlags_Flag; c.uint]
+TestSubprocessFlags_DEFAULT :: TestSubprocessFlags{}
 
 // Flags to pass to [func@GLib.test_trap_fork] to control input and output.
 //
@@ -2177,6 +2196,7 @@ TestTrapFlags_Flag :: enum c.int {
 	INHERIT_STDIN = 9,
 }
 TestTrapFlags :: bit_set[TestTrapFlags_Flag; c.uint]
+TestTrapFlags_DEFAULT :: TestTrapFlags{}
 
 // Specifies which nodes are visited during several of the tree
 // functions, including g_node_traverse() and g_node_find().
@@ -2191,6 +2211,8 @@ TraverseFlags_Flag :: enum c.int {
 	NON_LEAVES = 1,
 }
 TraverseFlags :: bit_set[TraverseFlags_Flag; c.uint]
+TraverseFlags_ALL :: TraverseFlags{.LEAVES, .NON_LEAVES}
+TraverseFlags_MASK :: TraverseFlags{.LEAVES, .NON_LEAVES}
 
 // Flags that describe a URI.
 //
@@ -2238,6 +2260,7 @@ UriFlags_Flag :: enum c.int {
 	SCHEME_NORMALIZE = 8,
 }
 UriFlags :: bit_set[UriFlags_Flag; c.uint]
+UriFlags_NONE :: UriFlags{}
 
 // Flags describing what parts of the URI to hide in
 // g_uri_to_string_partial(). Note that %G_URI_HIDE_PASSWORD and
@@ -2256,6 +2279,7 @@ UriHideFlags_Flag :: enum c.int {
 	FRAGMENT = 4,
 }
 UriHideFlags :: bit_set[UriHideFlags_Flag; c.uint]
+UriHideFlags_NONE :: UriHideFlags{}
 
 // Flags modifying the way parameters are handled by g_uri_parse_params() and
 // #GUriParamsIter.
@@ -2269,6 +2293,7 @@ UriParamsFlags_Flag :: enum c.int {
 	PARSE_RELAXED = 2,
 }
 UriParamsFlags :: bit_set[UriParamsFlags_Flag; c.uint]
+UriParamsFlags_NONE :: UriParamsFlags{}
 
 // Specifies the type of the @value_destroy_func and @key_destroy_func
 // functions passed to g_cache_new(). The functions are passed a
@@ -5050,7 +5075,16 @@ Variant :: struct {}
 //
 // #GVariantBuilder is not threadsafe in any way.  Do not attempt to
 // access it from more than one thread.
-VariantBuilder :: struct {}
+VariantBuilder :: struct {
+	u: struct #raw_union {
+		s: struct {
+			partial_magic: c.size_t,
+			type_: ^VariantType,
+			y: [14]rawptr,
+		},
+		x: [16]rawptr,
+	},
+}
 
 // #GVariantDict is a mutable interface to #GVariant dictionaries.
 //
@@ -5141,7 +5175,16 @@ VariantBuilder :: struct {}
 //     return result;
 //   }
 // ]|
-VariantDict :: struct {}
+VariantDict :: struct {
+	u: struct #raw_union {
+		s: struct {
+			asv: ^Variant,
+			partial_magic: c.size_t,
+			y: [14]rawptr,
+		},
+		x: [16]rawptr,
+	},
+}
 
 // #GVariantIter is an opaque data structure and can only be accessed
 // using the following functions.
@@ -5322,6 +5365,16 @@ VariantType :: struct {}
 DoubleIEEE754 :: struct #raw_union {
 	// the double value
 	v_double: c.double,
+	mpn: struct {
+		_bits_0: bit_field u32 {
+			mantissa_low: u32 | 32,
+		},
+		_bits_1: bit_field u32 {
+			mantissa_high: u32 | 20,
+			biased_exponent: u32 | 11,
+			sign: u32 | 1,
+		},
+	},
 }
 
 // The #GFloatIEEE754 and #GDoubleIEEE754 unions are used to access the sign,
@@ -5331,6 +5384,13 @@ DoubleIEEE754 :: struct #raw_union {
 FloatIEEE754 :: struct #raw_union {
 	// the double value
 	v_float: c.float,
+	mpn: struct {
+		_bits_0: bit_field u32 {
+			mantissa: u32 | 23,
+			biased_exponent: u32 | 8,
+			sign: u32 | 1,
+		},
+	},
 }
 
 // The #GMutex struct is an opaque data structure to represent a mutex
@@ -7371,7 +7431,7 @@ foreign lib {
 	// codes are those in the #GFileError enumeration. In the error case,
 	// @contents is set to %NULL and @length is set to zero.
 	@(link_name="g_file_get_contents")
-	file_get_contents :: proc(filename: cstring, contents: [^]u8, length: ^c.size_t, error_: ^^Error) -> b32 ---
+	file_get_contents :: proc(filename: cstring, contents: ^[^]u8, length: ^c.size_t, error_: ^^Error) -> b32 ---
 	// Opens a file for writing in the preferred directory for temporary
 	// files (as returned by g_get_tmp_dir()).
 	//
@@ -7863,7 +7923,7 @@ foreign lib {
 	// `G_FILENAME_ENCODING` value, the actual file names present
 	// on a system might be in any random encoding or just gibberish.
 	@(link_name="g_get_filename_charsets")
-	get_filename_charsets :: proc(filename_charsets: [^]^cstring) -> b32 ---
+	get_filename_charsets :: proc(filename_charsets: ^[^]^cstring) -> b32 ---
 	// Gets the current user's home directory.
 	//
 	// As with most UNIX tools, this function will return the value of the
@@ -10000,7 +10060,7 @@ foreign lib {
 	//
 	// Free the returned vector with g_strfreev().
 	@(link_name="g_shell_parse_argv")
-	shell_parse_argv :: proc(command_line: cstring, argcp: ^c.int, argvp: [^]cstring, error_: ^^Error) -> b32 ---
+	shell_parse_argv :: proc(command_line: cstring, argcp: ^c.int, argvp: ^[^]cstring, error_: ^^Error) -> b32 ---
 	// Quotes a string so that the shell (/bin/sh) will interpret the
 	// quoted string to mean @unquoted_string.
 	//
@@ -10498,7 +10558,7 @@ foreign lib {
 	// separator. You need to enclose such paths with single quotes, like
 	// "'c:\\program files\\app\\app.exe' 'e:\\folder\\argument.txt'".
 	@(link_name="g_spawn_command_line_sync")
-	spawn_command_line_sync :: proc(command_line: cstring, standard_output: [^]u8, standard_error: [^]u8, wait_status: ^c.int, error_: ^^Error) -> b32 ---
+	spawn_command_line_sync :: proc(command_line: cstring, standard_output: ^[^]u8, standard_error: ^[^]u8, wait_status: ^c.int, error_: ^^Error) -> b32 ---
 	@(link_name="g_spawn_error_quark")
 	spawn_error_quark :: proc() -> Quark ---
 	@(link_name="g_spawn_exit_error_quark")
@@ -10527,7 +10587,7 @@ foreign lib {
 	// function for full details on the other parameters and details on
 	// how these functions work on Windows.
 	@(link_name="g_spawn_sync")
-	spawn_sync :: proc(working_directory: cstring, argv: [^]cstring, envp: [^]cstring, flags: SpawnFlags, child_setup: SpawnChildSetupFunc, user_data: rawptr, standard_output: [^]u8, standard_error: [^]u8, wait_status: ^c.int, error_: ^^Error) -> b32 ---
+	spawn_sync :: proc(working_directory: cstring, argv: [^]cstring, envp: [^]cstring, flags: SpawnFlags, child_setup: SpawnChildSetupFunc, user_data: rawptr, standard_output: ^[^]u8, standard_error: ^[^]u8, wait_status: ^c.int, error_: ^^Error) -> b32 ---
 	// A wrapper for the POSIX stat() function. The stat() function
 	// returns information about a file. On Windows the stat() function in
 	// the C library checks only the FAT-style READONLY attribute and does
@@ -10655,7 +10715,7 @@ foreign lib {
 	// known.
 	// return transfer: full, nullable: false
 	@(link_name="g_str_tokenize_and_fold")
-	str_tokenize_and_fold :: proc(string_: cstring, translit_locale: cstring, ascii_alternates: [^]^cstring) -> [^]cstring ---
+	str_tokenize_and_fold :: proc(string_: cstring, translit_locale: cstring, ascii_alternates: ^[^]^cstring) -> [^]cstring ---
 	// For each character in @string, if the character is not in @valid_chars,
 	// replaces the character with @substitutor.
 	//
@@ -12575,13 +12635,13 @@ foreign lib {
 	// or the network should be checked with `g_utf8_validate()` before
 	// doing anything else with it.
 	@(link_name="g_utf8_validate")
-	utf8_validate :: proc(str: [^]u8, max_len: c.ssize_t, end: [^]u8) -> b32 ---
+	utf8_validate :: proc(str: [^]u8, max_len: c.ssize_t, end: ^[^]u8) -> b32 ---
 	// Validates UTF-8 encoded text.
 	//
 	// As with [func@GLib.utf8_validate], but @max_len must be set, and hence this
 	// function will always return `FALSE` if any of the bytes of @str are nul.
 	@(link_name="g_utf8_validate_len")
-	utf8_validate_len :: proc(str: [^]u8, max_len: c.size_t, end: [^]u8) -> b32 ---
+	utf8_validate_len :: proc(str: [^]u8, max_len: c.size_t, end: ^[^]u8) -> b32 ---
 	// A wrapper for the POSIX utime() function. The utime() function
 	// sets the access and modification timestamps of a file.
 	//
@@ -15316,7 +15376,7 @@ foreign lib {
 	io_channel_read_line_string :: proc(channel: ^IOChannel, buffer: ^String, terminator_pos: ^c.size_t, error_: ^^Error) -> IOStatus ---
 	// Reads all the remaining data from the file.
 	@(link_name="g_io_channel_read_to_end")
-	io_channel_read_to_end :: proc(channel: ^IOChannel, str_return: [^]u8, length: ^c.size_t, error_: ^^Error) -> IOStatus ---
+	io_channel_read_to_end :: proc(channel: ^IOChannel, str_return: ^[^]u8, length: ^c.size_t, error_: ^^Error) -> IOStatus ---
 	// Reads a Unicode character from @channel.
 	// This function cannot be called on a channel with %NULL encoding.
 	@(link_name="g_io_channel_read_unichar")
@@ -17029,7 +17089,7 @@ foreign lib {
 	// [current locale](running.html#locale) for automatic
 	// character set conversion of string and filename arguments.
 	@(link_name="g_option_context_parse")
-	option_context_parse :: proc(context_: ^OptionContext, argc: ^c.int, argv: [^]^cstring, error_: ^^Error) -> b32 ---
+	option_context_parse :: proc(context_: ^OptionContext, argc: ^c.int, argv: ^[^]^cstring, error_: ^^Error) -> b32 ---
 	// Parses the command line arguments.
 	//
 	// This function is similar to g_option_context_parse() except that it
@@ -17047,7 +17107,7 @@ foreign lib {
 	// This function is useful if you are trying to use #GOptionContext with
 	// #GApplication.
 	@(link_name="g_option_context_parse_strv")
-	option_context_parse_strv :: proc(context_: ^OptionContext, arguments: [^]^cstring, error_: ^^Error) -> b32 ---
+	option_context_parse_strv :: proc(context_: ^OptionContext, arguments: ^[^]^cstring, error_: ^^Error) -> b32 ---
 	// Adds a string to be displayed in `--help` output after the list
 	// of options. This text often includes a bug reporting address.
 	//

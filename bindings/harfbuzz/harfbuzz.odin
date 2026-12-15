@@ -1851,6 +1851,7 @@ buffer_diff_flags_t_Flag :: enum c.int {
 	POSITION_MISMATCH = 7,
 }
 buffer_diff_flags_t :: bit_set[buffer_diff_flags_t_Flag; c.uint]
+buffer_diff_flags_t_EQUAL :: buffer_diff_flags_t{}
 
 // Flags for #hb_buffer_t.
 buffer_flags_t_Flag :: enum c.int {
@@ -1899,6 +1900,8 @@ buffer_flags_t_Flag :: enum c.int {
 	PRODUCE_SAFE_TO_INSERT_TATWEEL = 7,
 }
 buffer_flags_t :: bit_set[buffer_flags_t_Flag; c.uint]
+buffer_flags_t_DEFAULT :: buffer_flags_t{}
+buffer_flags_t_DEFINED :: buffer_flags_t{.BOT, .EOT, .PRESERVE_DEFAULT_IGNORABLES, .REMOVE_DEFAULT_IGNORABLES, .DO_NOT_INSERT_DOTTED_CIRCLE, .VERIFY, .PRODUCE_UNSAFE_TO_CONCAT, .PRODUCE_SAFE_TO_INSERT_TATWEEL}
 
 // Flags that control what glyph information are serialized in hb_buffer_serialize_glyphs().
 buffer_serialize_flags_t_Flag :: enum c.int {
@@ -1917,6 +1920,8 @@ buffer_serialize_flags_t_Flag :: enum c.int {
 	NO_ADVANCES = 5,
 }
 buffer_serialize_flags_t :: bit_set[buffer_serialize_flags_t_Flag; c.uint]
+buffer_serialize_flags_t_DEFAULT :: buffer_serialize_flags_t{}
+buffer_serialize_flags_t_DEFINED :: buffer_serialize_flags_t{.NO_CLUSTERS, .NO_POSITIONS, .NO_GLYPH_NAMES, .GLYPH_EXTENTS, .GLYPH_FLAGS, .NO_ADVANCES}
 
 // Flags for #hb_glyph_info_t.
 glyph_flags_t_Flag :: enum c.int {
@@ -2003,6 +2008,7 @@ glyph_flags_t_Flag :: enum c.int {
 	SAFE_TO_INSERT_TATWEEL = 2,
 }
 glyph_flags_t :: bit_set[glyph_flags_t_Flag; c.uint]
+glyph_flags_t_DEFINED :: glyph_flags_t{.UNSAFE_TO_BREAK, .UNSAFE_TO_CONCAT, .SAFE_TO_INSERT_TATWEEL}
 
 // Flags that describe the properties of color palette.
 ot_color_palette_flags_t_Flag :: enum c.int {
@@ -2014,6 +2020,7 @@ ot_color_palette_flags_t_Flag :: enum c.int {
 	USABLE_WITH_DARK_BACKGROUND = 1,
 }
 ot_color_palette_flags_t :: bit_set[ot_color_palette_flags_t_Flag; c.uint]
+ot_color_palette_flags_t_DEFAULT :: ot_color_palette_flags_t{}
 
 // Flags for math glyph parts.
 ot_math_glyph_part_flags_t_Flag :: enum c.int {
@@ -5225,7 +5232,7 @@ foreign lib {
 	// Converts an #hb_tag_t to a string and returns it in @buf.
 	// Strings will be four characters long.
 	@(link_name="hb_tag_to_string")
-	tag_to_string :: proc(tag: tag_t, buf: [4]u8) ---
+	tag_to_string :: proc(tag: tag_t, buf: ^[4]u8) ---
 	// Retrieves the Canonical Combining Class (ccc) property
 	// of code point @unicode.
 	@(link_name="hb_unicode_combining_class")

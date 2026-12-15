@@ -841,6 +841,7 @@ LayoutDeserializeFlags_Flag :: enum c.int {
 	CONTEXT = 0,
 }
 LayoutDeserializeFlags :: bit_set[LayoutDeserializeFlags_Flag; c.uint]
+LayoutDeserializeFlags_DEFAULT :: LayoutDeserializeFlags{}
 
 // Flags that influence the behavior of [method@Pango.Layout.serialize].
 //
@@ -852,6 +853,7 @@ LayoutSerializeFlags_Flag :: enum c.int {
 	OUTPUT = 1,
 }
 LayoutSerializeFlags :: bit_set[LayoutSerializeFlags_Flag; c.uint]
+LayoutSerializeFlags_DEFAULT :: LayoutSerializeFlags{}
 
 // Flags influencing the shaping process.
 //
@@ -862,6 +864,7 @@ ShapeFlags_Flag :: enum c.int {
 	ROUND_POSITIONS = 0,
 }
 ShapeFlags :: bit_set[ShapeFlags_Flag; c.uint]
+ShapeFlags_NONE :: ShapeFlags{}
 
 // These flags affect how Pango treats characters that are normally
 // not visible in the output.
@@ -875,6 +878,7 @@ ShowFlags_Flag :: enum c.int {
 	IGNORABLES = 2,
 }
 ShowFlags :: bit_set[ShowFlags_Flag; c.uint]
+ShowFlags_NONE :: ShowFlags{}
 
 // Type of a function that can duplicate user data for an attribute.
 AttrDataCopyFunc :: #type proc "c" (user_data: rawptr) -> rawptr
@@ -4533,7 +4537,7 @@ foreign lib {
 	coverage_set :: proc(coverage: ^Coverage, index_: c.int, level: CoverageLevel) ---
 	// Convert a `PangoCoverage` structure into a flat binary format.
 	@(link_name="pango_coverage_to_bytes")
-	coverage_to_bytes :: proc(coverage: ^Coverage, bytes: [^]u8, n_bytes: ^c.int) ---
+	coverage_to_bytes :: proc(coverage: ^Coverage, bytes: ^[^]u8, n_bytes: ^c.int) ---
 	// Decrease the reference count on the `PangoCoverage` by one.
 	//
 	// If the result is zero, free the coverage and all associated memory.
@@ -4617,7 +4621,7 @@ foreign lib {
 	// and its fontmap are valid.
 	// return transfer: none, nullable: true
 	@(link_name="pango_font_get_languages")
-	font_get_languages :: proc(font: ^Font) -> [^]Language ---
+	font_get_languages :: proc(font: ^Font) -> ^[^]Language ---
 	// Gets overall metric information for a font.
 	//
 	// Since the metrics may be substantially different for different scripts,

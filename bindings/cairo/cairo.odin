@@ -248,8 +248,6 @@ Device :: struct {}
 
 Surface :: struct {}
 
-Matrix :: struct {}
-
 Pattern :: struct {}
 
 Region :: struct {}
@@ -259,8 +257,6 @@ FontOptions :: struct {}
 FontFace :: struct {}
 
 ScaledFont :: struct {}
-
-Path :: struct {}
 
 Rectangle :: struct {
 	x: c.double,
@@ -290,8 +286,6 @@ TextCluster :: struct {
 foreign import lib "system:cairo-gobject"
 
 foreign lib {
-	@(link_name="cairo_image_surface_create")
-	image_surface_create :: proc() ---
 	@(link_name="cairo_gobject_status_get_type")
 	gobject_status_get_type :: proc() -> c.size_t ---
 	@(link_name="cairo_gobject_content_get_type")

@@ -4,6 +4,8 @@ import "core:fmt"
 import glib "../../bindings/glib"
 import gobject "../../bindings/gobject"
 import gdk "../../bindings/gdk"
+import gst "../../bindings/gst"
+import cairo "../../bindings/cairo"
 
 main :: proc() {
 	fmt.printf("GError size=%d align=%d domain=%d code=%d message=%d\n",
@@ -25,4 +27,15 @@ main :: proc() {
 	fmt.printf("GHook size=%d align=%d data=%d next=%d prev=%d\n",
 		size_of(glib.Hook), align_of(glib.Hook),
 		offset_of(glib.Hook, data), offset_of(glib.Hook, next), offset_of(glib.Hook, prev))
+	fmt.printf("GVariantBuilder size=%d align=%d\n", size_of(glib.VariantBuilder), align_of(glib.VariantBuilder))
+	fmt.printf("GVariantDict size=%d align=%d\n", size_of(glib.VariantDict), align_of(glib.VariantDict))
+	fmt.printf("GWeakRef size=%d align=%d\n", size_of(gobject.WeakRef), align_of(gobject.WeakRef))
+	fmt.printf("GDoubleIEEE754 size=%d align=%d\n", size_of(glib.DoubleIEEE754), align_of(glib.DoubleIEEE754))
+	fmt.printf("GFloatIEEE754 size=%d align=%d\n", size_of(glib.FloatIEEE754), align_of(glib.FloatIEEE754))
+	fmt.printf("GstPadProbeInfo size=%d align=%d\n", size_of(gst.PadProbeInfo), align_of(gst.PadProbeInfo))
+	fmt.printf("cairo_matrix_t size=%d align=%d\n", size_of(cairo.Matrix), align_of(cairo.Matrix))
+	fmt.printf("cairo_text_extents_t size=%d align=%d\n", size_of(cairo.TextExtents), align_of(cairo.TextExtents))
+	fmt.printf("cairo_font_extents_t size=%d align=%d\n", size_of(cairo.FontExtents), align_of(cairo.FontExtents))
+	fmt.printf("cairo_path_t size=%d align=%d\n", size_of(cairo.Path), align_of(cairo.Path))
+	fmt.printf("cairo_path_data_t size=%d align=%d\n", size_of(cairo.PathData), align_of(cairo.PathData))
 }

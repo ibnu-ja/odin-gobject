@@ -71,4 +71,21 @@ apply_overrides :: proc(r: ^Resolver) {
 			}
 		}
 	}
+
+	if cairo, ok := &r.repos["cairo"]; ok {
+		// Stub entries replaced by overrides/cairo_core.odin linking system:cairo
+		for &f in cairo.namespace.functions {
+			if f.c_identifier == "cairo_image_surface_create" {
+				f.introspectable = false
+			}
+		}
+		kept_records := make([dynamic]Gir_Record, 0, len(cairo.namespace.records), r.allocator)
+		for rec in cairo.namespace.records {
+			if rec.name == "Matrix" || rec.name == "Path" {
+				continue
+			}
+			append(&kept_records, rec)
+		}
+		cairo.namespace.records = kept_records[:]
+	}
 }

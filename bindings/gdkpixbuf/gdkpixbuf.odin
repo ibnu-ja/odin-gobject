@@ -1172,7 +1172,7 @@ foreign lib {
 	//
 	// See [method@GdkPixbuf.Pixbuf.save_to_buffer] for more details.
 	@(link_name="gdk_pixbuf_save_to_bufferv")
-	pixbuf_save_to_bufferv :: proc(pixbuf: ^Pixbuf, buffer: [^]u8, buffer_size: ^c.size_t, type_: cstring, option_keys: [^]cstring, option_values: [^]cstring, error_: ^^glib.Error) -> b32 ---
+	pixbuf_save_to_bufferv :: proc(pixbuf: ^Pixbuf, buffer: ^[^]u8, buffer_size: ^c.size_t, type_: cstring, option_keys: [^]cstring, option_values: [^]cstring, error_: ^^glib.Error) -> b32 ---
 	// Vector version of `gdk_pixbuf_save_to_callback()`.
 	//
 	// Saves pixbuf to a callback in format @type, which is currently "jpeg",

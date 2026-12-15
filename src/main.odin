@@ -93,6 +93,15 @@ main :: proc() {
 		}
 		generated += 1
 		fmt.printf("generated %s (%d bytes)\n", out_path, len(code))
+
+		// Copy hand-maintained cairo core override alongside generated cairo-gobject types.
+		if ns_name == "cairo" && os.exists("overrides/cairo_core.odin") {
+			override_bytes, rerr := os.read_entire_file("overrides/cairo_core.odin", alloc)
+			if rerr == nil {
+				dst := fmt.aprintf("%s/cairo_core.odin", pkg_dir, allocator = alloc)
+				_ = os.write_entire_file(dst, override_bytes)
+			}
+		}
 	}
 	fmt.printf("done: %d packages generated\n", generated)
 }

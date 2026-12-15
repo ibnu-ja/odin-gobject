@@ -2530,6 +2530,8 @@ EventControllerScrollFlags_Flag :: enum c.int {
 	PHYSICAL_DIRECTION = 4,
 }
 EventControllerScrollFlags :: bit_set[EventControllerScrollFlags_Flag; c.uint]
+EventControllerScrollFlags_NONE :: EventControllerScrollFlags{}
+EventControllerScrollFlags_BOTH_AXES :: EventControllerScrollFlags{.VERTICAL, .HORIZONTAL}
 
 // Specifies the granularity of font selection
 // that is desired in a `GtkFontChooser`.
@@ -2547,6 +2549,7 @@ FontChooserLevel_Flag :: enum c.int {
 	FEATURES = 3,
 }
 FontChooserLevel :: bit_set[FontChooserLevel_Flag; c.uint]
+FontChooserLevel_FAMILY :: FontChooserLevel{}
 
 // Used to specify options for gtk_icon_theme_lookup_icon().
 IconLookupFlags_Flag :: enum c.int {
@@ -2561,6 +2564,7 @@ IconLookupFlags_Flag :: enum c.int {
 	PRELOAD = 2,
 }
 IconLookupFlags :: bit_set[IconLookupFlags_Flag; c.uint]
+IconLookupFlags_NONE :: IconLookupFlags{}
 
 // Describes hints that might be taken into account by input methods
 // or applications.
@@ -2604,6 +2608,7 @@ InputHints_Flag :: enum c.int {
 	PRIVATE = 11,
 }
 InputHints :: bit_set[InputHints_Flag; c.uint]
+InputHints_NONE :: InputHints{}
 
 // List of actions to perform when scrolling to items in
 // a list widget.
@@ -2615,6 +2620,7 @@ ListScrollFlags_Flag :: enum c.int {
 	SELECT = 1,
 }
 ListScrollFlags :: bit_set[ListScrollFlags_Flag; c.uint]
+ListScrollFlags_NONE :: ListScrollFlags{}
 
 // Flags that influence the behavior of [method@Widget.pick].
 PickFlags_Flag :: enum c.int {
@@ -2624,6 +2630,7 @@ PickFlags_Flag :: enum c.int {
 	NON_TARGETABLE = 1,
 }
 PickFlags :: bit_set[PickFlags_Flag; c.uint]
+PickFlags_DEFAULT :: PickFlags{}
 
 // Flags that affect how [class@Gtk.PopoverMenu] widgets built from
 // a [class@Gio.MenuModel] are created and displayed.
@@ -2633,6 +2640,7 @@ PopoverMenuFlags_Flag :: enum c.int {
 	NESTED = 0,
 }
 PopoverMenuFlags :: bit_set[PopoverMenuFlags_Flag; c.uint]
+PopoverMenuFlags_SLIDING :: PopoverMenuFlags{}
 
 // Specifies which features the print dialog should offer.
 //
@@ -2716,6 +2724,7 @@ StateFlags_Flag :: enum c.int {
 	FOCUS_WITHIN = 14,
 }
 StateFlags :: bit_set[StateFlags_Flag; c.uint]
+StateFlags_NORMAL :: StateFlags{}
 
 // Flags that modify the behavior of gtk_style_context_to_string().
 //
@@ -2732,6 +2741,7 @@ StyleContextPrintFlags_Flag :: enum c.int {
 	SHOW_CHANGE = 2,
 }
 StyleContextPrintFlags :: bit_set[StyleContextPrintFlags_Flag; c.uint]
+StyleContextPrintFlags_NONE :: StyleContextPrintFlags{}
 
 // Features of the SVG renderer that can be enabled or disabled.
 //
@@ -3154,8 +3164,8 @@ AccessibleTextInterface :: struct {
 	get_contents_at: #type proc "c" (self: ^AccessibleText, offset: c.uint, granularity: AccessibleTextGranularity, start: ^c.uint, end: ^c.uint) -> ^glib.Bytes,
 	get_caret_position: #type proc "c" (self: ^AccessibleText) -> c.uint,
 	get_selection: #type proc "c" (self: ^AccessibleText, n_ranges: ^c.size_t, ranges: [^]^AccessibleTextRange) -> b32,
-	get_attributes: #type proc "c" (self: ^AccessibleText, offset: c.uint, n_ranges: ^c.size_t, ranges: [^]^AccessibleTextRange, attribute_names: [^]^cstring, attribute_values: [^]^cstring) -> b32,
-	get_default_attributes: #type proc "c" (self: ^AccessibleText, attribute_names: [^]^cstring, attribute_values: [^]^cstring),
+	get_attributes: #type proc "c" (self: ^AccessibleText, offset: c.uint, n_ranges: ^c.size_t, ranges: [^]^AccessibleTextRange, attribute_names: ^[^]^cstring, attribute_values: ^[^]^cstring) -> b32,
+	get_default_attributes: #type proc "c" (self: ^AccessibleText, attribute_names: ^[^]^cstring, attribute_values: ^[^]^cstring),
 	get_extents: #type proc "c" (self: ^AccessibleText, start: c.uint, end: c.uint, extents: ^graphene.Rect) -> b32,
 	get_offset: #type proc "c" (self: ^AccessibleText, point: ^graphene.Point, offset: ^c.uint) -> b32,
 	set_caret_position: #type proc "c" (self: ^AccessibleText, offset: c.uint) -> b32,
@@ -32925,7 +32935,7 @@ foreign lib {
 	//
 	// The four sides of the border can have different widths and colors.
 	@(link_name="gtk_snapshot_append_border")
-	snapshot_append_border :: proc(snapshot: ^Snapshot, outline: ^gsk.RoundedRect, border_width: [4]c.float, border_color: [4]gdk.RGBA) ---
+	snapshot_append_border :: proc(snapshot: ^Snapshot, outline: ^gsk.RoundedRect, border_width: ^[4]c.float, border_color: ^[4]gdk.RGBA) ---
 	// Creates a new [class@Gsk.CairoNode] and appends it to the current
 	// render node of @snapshot, without changing the current node.
 	// return transfer: full, nullable: false

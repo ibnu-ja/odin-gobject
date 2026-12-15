@@ -25,6 +25,7 @@ ModuleFlags_Flag :: enum c.int {
 	LOCAL = 1,
 }
 ModuleFlags :: bit_set[ModuleFlags_Flag; c.uint]
+ModuleFlags_MASK :: ModuleFlags{.LAZY, .LOCAL}
 
 // Specifies the type of the module initialization function.
 // If a module contains a function named g_module_check_init() it is called

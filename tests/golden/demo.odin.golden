@@ -16,6 +16,7 @@ Flags_Flag :: enum c.int {
 	WRITE = 1,
 }
 Flags :: bit_set[Flags_Flag; c.uint]
+Flags_NONE :: Flags{}
 
 Notify :: #type proc "c" (data: rawptr)
 
