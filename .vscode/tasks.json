@@ -1,0 +1,101 @@
+{
+    "version": "2.0.0",
+    "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+    },
+    "problemMatcher": {
+        "owner": "odin",
+        "source": "Odin",
+        "fileLocation": "absolute",
+        "pattern": {
+            "regexp": "^(.*?)(\\((\\d+):(\\d+)\\))\\s+(Syntax\\s+)?(Error|Warning):\\s+(.+)$",
+            "file": 1,
+            "line": 3,
+            "column": 4,
+            "severity": 6,
+            "message": 7
+        }
+    },
+    "tasks": [
+        {
+            "label": "Build - Debug",
+            "group": "build",
+            "type": "shell",
+            "command": "odin",
+            "args": ["build", "src/", "-debug", "-out:odin-gir"]
+        },
+        {
+            "label": "Build - Release",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "type": "shell",
+            "command": "odin",
+            "args": ["build", "src/", "-o:speed", "-out:odin-gir"]
+        },
+        {
+            "label": "Generate Bindings",
+            "group": "build",
+            "dependsOn": "Build - Release",
+            "type": "shell",
+            "command": "./odin-gir",
+            "args": ["--out", "bindings"]
+        },
+        {
+            "label": "Check - src",
+            "group": "build",
+            "type": "shell",
+            "command": "odin",
+            "args": ["check", "src/"]
+        },
+        {
+            "label": "Check - bindings",
+            "group": "build",
+            "type": "shell",
+            "command": "VERIFY_OUT=1 VERIFY_ABI=0 ./scripts/verify.sh"
+        },
+        {
+            "label": "Verify - All",
+            "group": "test",
+            "type": "shell",
+            "command": "VERIFY_OUT=1 VERIFY_ABI=1 ./scripts/verify.sh && odin test helper/ && odin test tests/runtime/"
+        },
+        {
+            "label": "Test - src",
+            "group": "test",
+            "type": "shell",
+            "command": "odin",
+            "args": ["test", "src/"]
+        },
+        {
+            "label": "Test - helper",
+            "group": "test",
+            "type": "shell",
+            "command": "odin",
+            "args": ["test", "helper/"]
+        },
+        {
+            "label": "Test - runtime",
+            "group": "test",
+            "type": "shell",
+            "command": "odin",
+            "args": ["test", "tests/runtime/"]
+        },
+        {
+            "label": "Test - ABI Probe",
+            "group": "test",
+            "type": "shell",
+            "command": "bash",
+            "args": ["tests/abi_probe/run.sh"]
+        },
+        {
+            "label": "Clean",
+            "group": "build",
+            "type": "shell",
+            "command": "rm",
+            "args": ["-f", "odin-gir", "tests/abi_probe/probe_c", "tests/abi_probe/probe_odin"]
+        }
+    ]
+}
