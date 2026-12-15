@@ -163,6 +163,7 @@ Gir_Record :: struct {
 	glib_is_gtype_struct_for: string,
 	disguised:                bool,
 	opaque:                   bool,
+	pointer:                  bool,
 	foreign_:                 bool,
 	deprecated:               bool,
 	fields:                   []Gir_Field,

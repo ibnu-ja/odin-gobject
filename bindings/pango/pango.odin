@@ -4621,7 +4621,7 @@ foreign lib {
 	// and its fontmap are valid.
 	// return transfer: none, nullable: true
 	@(link_name = "pango_font_get_languages")
-	font_get_languages :: proc(font: ^Font) -> ^[^]Language ---
+	font_get_languages :: proc(font: ^Font) -> [^]^Language ---
 	// Gets overall metric information for a font.
 	//
 	// Since the metrics may be substantially different for different scripts,

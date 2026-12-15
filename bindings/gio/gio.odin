@@ -4468,7 +4468,7 @@ VfsClass :: struct {
 	get_file_for_uri: #type proc "c" (vfs: ^Vfs, uri: cstring) -> ^File,
 	get_supported_uri_schemes: #type proc "c" (vfs: ^Vfs) -> [^]cstring,
 	parse_name: #type proc "c" (vfs: ^Vfs, parse_name: cstring) -> ^File,
-	local_file_add_info: #type proc "c" (vfs: ^Vfs, filename: cstring, device: u64, attribute_matcher: ^FileAttributeMatcher, info: ^FileInfo, cancellable: ^Cancellable, extra_data: ^rawptr, free_extra_data: glib.DestroyNotify),
+	local_file_add_info: #type proc "c" (vfs: ^Vfs, filename: cstring, device: u64, attribute_matcher: ^FileAttributeMatcher, info: ^FileInfo, cancellable: ^Cancellable, extra_data: ^rawptr, free_extra_data: ^glib.DestroyNotify),
 	add_writable_namespaces: #type proc "c" (vfs: ^Vfs, list: ^FileAttributeInfoList),
 	local_file_set_attributes: #type proc "c" (vfs: ^Vfs, filename: cstring, info: ^FileInfo, flags: FileQueryInfoFlags, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32,
 	local_file_removed: #type proc "c" (vfs: ^Vfs, filename: cstring),

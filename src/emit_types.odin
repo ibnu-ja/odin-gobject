@@ -424,6 +424,12 @@ emit_record :: proc(
 	used[name] = true
 	writer_doc(w, rec.doc)
 
+	if rec.pointer {
+		writer_linef(w, "%s :: distinct rawptr", name)
+		writer_blank(w)
+		return
+	}
+
 	if rec.opaque || rec.disguised || len(rec.fields) == 0 {
 		writer_linef(w, "%s :: struct {{}}", name)
 		writer_blank(w)

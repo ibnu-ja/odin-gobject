@@ -2567,7 +2567,7 @@ glyph_position_t :: struct {
 
 // Data type for languages. Each #hb_language_t corresponds to a BCP 47
 // language tag.
-language_t :: struct {}
+language_t :: distinct rawptr
 
 // Data type for holding integer-to-integer hash maps.
 map_t :: struct {}

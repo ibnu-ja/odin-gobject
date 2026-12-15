@@ -6,7 +6,7 @@ Int32 :: i32
 
 Bitmap :: struct {}
 
-Face :: struct {}
+Face :: distinct rawptr
 
-Library :: struct {}
+Library :: distinct rawptr
 

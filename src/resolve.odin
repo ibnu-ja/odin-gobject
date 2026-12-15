@@ -368,6 +368,30 @@ resolve_type_expr :: proc(
 		total_stars := count_c_ptr_depth(tr.c_type)
 		extra_stars := 0
 		if total_stars > elem_stars + 1 {
+			// For non-out arrays (e.g. return values like PangoLanguage** where elem c:type is omitted),
+			// double pointer to a struct/class/interface means [^]^T rather than ^[^]T.
+			if !is_out_param &&
+			   total_stars == elem_stars + 2 &&
+			   tr.elem_type != nil &&
+			   len(tr.elem_type.c_type) == 0 {
+				et_ns := current_ns
+				et_name := tr.elem_type.name
+				if dot := strings.index_byte(et_name, '.'); dot >= 0 {
+					et_ns = et_name[:dot]
+					et_name = et_name[dot + 1:]
+				}
+				if rt, ok :=
+					   r.type_table[fmt.aprintf("%s.%s", et_ns, et_name, allocator = r.allocator)];
+				   ok {
+					if rt.kind == .Record ||
+					   rt.kind == .Class ||
+					   rt.kind == .Interface ||
+					   rt.kind == .Union {
+						elem_str = strings.concatenate({"^", elem_str}, r.allocator)
+						elem_stars += 1
+					}
+				}
+			}
 			extra_stars = total_stars - elem_stars - 1
 		} else if is_out_param && total_stars == 0 {
 			extra_stars = 1
@@ -474,8 +498,17 @@ resolve_type_expr :: proc(
 		base = fmt.aprintf("%s.%s", pkg, base, allocator = r.allocator)
 	}
 
-	// Callbacks are already function pointer types (#type proc "c")
+	// Callbacks are already function pointer types (#type proc "c"); still respect pointer-to-callback (e.g. GSourceFunc*).
 	if rt.kind == .Callback {
+		if ptr_depth > 0 {
+			return strings.concatenate(
+				{strings.repeat("^", ptr_depth, r.allocator), base},
+				r.allocator,
+			)
+		}
+		if is_out_param {
+			return strings.concatenate({"^", base}, r.allocator)
+		}
 		return base
 	}
 

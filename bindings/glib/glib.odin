@@ -4103,7 +4103,7 @@ SourceCallbackFuncs :: struct {
 	unref: #type proc "c" (cb_data: rawptr),
 	// Called to extract the callback function and data from the
 	//     callback object.
-	get: #type proc "c" (cb_data: rawptr, source: ^Source, func: SourceFunc, data: ^rawptr),
+	get: #type proc "c" (cb_data: rawptr, source: ^Source, func: ^SourceFunc, data: ^rawptr),
 }
 
 // The `GSourceFuncs` struct contains a table of

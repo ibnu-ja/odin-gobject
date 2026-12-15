@@ -115,4 +115,20 @@ apply_overrides :: proc(r: ^Resolver) {
 		}
 		cairo.namespace.records = kept_records[:]
 	}
+
+	// Pointer typedef records (C typedef struct Foo* Name).
+	if ft, ok := &r.repos["freetype2"]; ok {
+		for &rec in ft.namespace.records {
+			if rec.name == "Face" || rec.name == "Library" {
+				rec.pointer = true
+			}
+		}
+	}
+	if hb, ok := &r.repos["HarfBuzz"]; ok {
+		for &rec in hb.namespace.records {
+			if rec.name == "language_t" {
+				rec.pointer = true
+			}
+		}
+	}
 }
