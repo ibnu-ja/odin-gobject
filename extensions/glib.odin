@@ -176,6 +176,10 @@ glib_logger_proc :: proc(
 
 	// Structured backend sends CODE_FILE/CODE_LINE/CODE_FUNC directly as GLib fields.
 	if data.backend == .Structured {
+		domain := data.domain
+		if domain == nil {
+			domain = ""
+		}
 		c_msg := strings.clone_to_cstring(text, context.temp_allocator)
 		c_file := strings.clone_to_cstring(location.file_path, context.temp_allocator)
 		c_func := strings.clone_to_cstring(location.procedure, context.temp_allocator)
@@ -183,7 +187,7 @@ glib_logger_proc :: proc(
 		c_line := strings.clone_to_cstring(line_str, context.temp_allocator)
 
 		fields := [5]LogField {
-			{key = "GLIB_DOMAIN", value = rawptr(data.domain), length = -1},
+			{key = "GLIB_DOMAIN", value = rawptr(domain), length = -1},
 			{key = "MESSAGE", value = rawptr(c_msg), length = -1},
 			{key = "CODE_FILE", value = rawptr(c_file), length = -1},
 			{key = "CODE_LINE", value = rawptr(c_line), length = -1},
@@ -194,8 +198,7 @@ glib_logger_proc :: proc(
 	}
 
 	// Default handler formats optional Odin location prefix into the message string.
-	backing: [2048]byte
-	b := strings.builder_from_bytes(backing[:])
+	b := strings.builder_make(context.temp_allocator)
 	log.do_location_header(options, &b, location)
 	strings.write_string(&b, text)
 	c_msg := strings.clone_to_cstring(strings.to_string(b), context.temp_allocator)

@@ -159,14 +159,18 @@ main :: proc() {
 		fmt.printf("generated %s (%d bytes)\n", out_path, len(code))
 
 		// Copy hand-maintained cairo core override alongside generated cairo-gobject types.
-		if ns_name == "cairo" && os.exists("overrides/cairo_core.odin") {
-			override_bytes, rerr := os.read_entire_file("overrides/cairo_core.odin", alloc)
-			if rerr == nil {
-				dst := fmt.aprintf("%s/cairo_core.odin", pkg_dir, allocator = alloc)
-				_ = os.write_entire_file(dst, override_bytes)
-				if run_fmt {
-					format_file(dst, alloc)
+		if ns_name == "cairo" {
+			if os.exists("overrides/cairo_core.odin") {
+				override_bytes, rerr := os.read_entire_file("overrides/cairo_core.odin", alloc)
+				if rerr == nil {
+					dst := fmt.aprintf("%s/cairo_core.odin", pkg_dir, allocator = alloc)
+					_ = os.write_entire_file(dst, override_bytes)
+					if run_fmt {
+						format_file(dst, alloc)
+					}
 				}
+			} else {
+				fmt.eprintln("warning: overrides/cairo_core.odin not found; run from repo root")
 			}
 		}
 
@@ -181,6 +185,8 @@ main :: proc() {
 					format_file(dst, alloc)
 				}
 			}
+		} else if !os.exists("extensions") && (pkg == "glib" || pkg == "gobject" || pkg == "gio") {
+			fmt.eprintf("warning: extensions/ directory not found; skipped %s\n", ext_src)
 		}
 	}
 	fmt.printf("done: %d packages generated\n", generated)

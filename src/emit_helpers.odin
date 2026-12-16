@@ -181,7 +181,7 @@ emit_cast_helpers :: proc(
 	}
 }
 
-// Emit minimal opt-in signal name constants and callback types for classes and interfaces.
+// Emit signal name constants, callback types, and connect wrappers for classes and interfaces.
 emit_signal_constants :: proc(
 	w: ^Writer,
 	r: ^Resolver,

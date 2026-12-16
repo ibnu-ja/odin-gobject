@@ -109,7 +109,7 @@ object_prop :: proc "contextless" (gtype: c.size_t, value: rawptr) -> Prop_Value
 	return Prop_Object{gtype = gtype, value = cast(^Object)value}
 }
 
-object_new_with_properties_typed :: proc "c" (
+object_new_with_properties_typed :: proc(
 	$T: typeid,
 	object_type: c.size_t,
 	n_properties: c.uint,

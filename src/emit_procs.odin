@@ -479,7 +479,14 @@ build_slice_wrapper :: proc(
 		if ns_name == "GLib" {
 			strings.write_string(&pb, "error_: ^^Error")
 		} else {
-			strings.write_string(&pb, "error_: ^^glib.Error")
+			if _, ok := r.repos["GLib"]; ok {
+				if r.active_deps != nil {
+					r.active_deps["GLib"] = true
+				}
+				strings.write_string(&pb, "error_: ^^glib.Error")
+			} else {
+				strings.write_string(&pb, "error_: ^rawptr")
+			}
 		}
 		strings.write_string(&ab, "error_")
 	}

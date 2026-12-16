@@ -200,7 +200,13 @@ A few hand-written helpers live in `extensions/` and get copied into `bindings/<
 **`glib`**
 - Errors: `error_message`, `error_clear` (nil-safe).
 - Collections: `list_next`, `slist_next`, `ptr_array_len`, `ptr_array_get`.
+- Strings: `cstrv` (converts `[]string` to a `nil`-terminated `[^]cstring`).
 - Logging: `create_glib_logger`, `destroy_glib_logger` (routes `core:log` to GLib).
+
+**Generated conveniences**
+- `as_<type>(ptr)` — debug-checked cast helpers (plain cast in `-o:speed`).
+- `<owner>_on_<signal>(instance, handler, user_data = nil)` — typed signal connect wrappers.
+- `*_strings` / `*_slice` — `proc` group overloads for `[]string` (`[^]cstring`) and `[]T` (`ptr` + `len`) parameters.
 
 ## Generating & Testing
 

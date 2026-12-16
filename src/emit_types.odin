@@ -5,20 +5,6 @@ import "core:mem"
 import "core:strconv"
 import "core:strings"
 
-emit_package_header :: proc(w: ^Writer, r: ^Resolver, ns: Gir_Namespace) {
-	pkg := pkg_name_for_ns(ns.name, r.allocator)
-	writer_linef(w, "package %s", pkg)
-	writer_blank(w)
-	writer_line(w, `import "core:c"`)
-
-	imports := resolver_imports_for_ns(r, ns.name)
-	for dep in imports {
-		dep_pkg := pkg_name_for_ns(dep, r.allocator)
-		writer_linef(w, `import %s "../%s"`, dep_pkg, dep_pkg)
-	}
-	writer_blank(w)
-}
-
 emit_alias :: proc(
 	w: ^Writer,
 	r: ^Resolver,
