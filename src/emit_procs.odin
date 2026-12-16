@@ -231,6 +231,8 @@ build_cstrv_wrapper :: proc(
 	ns_name: string,
 	cb: Gir_Callable,
 	odin_name: string,
+	ret: string,
+	raw_name: string,
 	used: ^map[string]bool,
 ) -> (
 	wrap: Proc_Overload_Wrapper,
@@ -259,14 +261,17 @@ build_cstrv_wrapper :: proc(
 	used[wrap_name] = true
 
 	cstrv_fn := "glib.cstrv"
+	cstrv_free_fn := "glib.cstrv_free"
 	if ns_name == "GLib" {
 		cstrv_fn = "cstrv"
+		cstrv_free_fn = "cstrv_free"
 	} else if r.active_deps != nil {
 		r.active_deps["GLib"] = true
 	}
 
 	pb := strings.builder_make(r.allocator)
 	ab := strings.builder_make(r.allocator)
+	bb := strings.builder_make(r.allocator)
 	first := true
 	used_names := make(map[string]bool, len(cb.params) + 2, r.allocator)
 
@@ -310,8 +315,18 @@ build_cstrv_wrapper :: proc(
 		}
 		write_sep(&pb, &ab, &first)
 		if !is_out && ptype == "[^]cstring" {
+			cv_var := fmt.aprintf("_cv_%d", idx, allocator = r.allocator)
 			fmt.sbprintf(&pb, "%s: []string", pname)
-			fmt.sbprintf(&ab, "%s(%s, allocator)", cstrv_fn, pname)
+			fmt.sbprintf(
+				&bb,
+				"\t%s := %s(%s, allocator)\n\tdefer %s(%s, allocator)\n",
+				cv_var,
+				cstrv_fn,
+				pname,
+				cstrv_free_fn,
+				cv_var,
+			)
+			strings.write_string(&ab, cv_var)
 		} else {
 			fmt.sbprintf(&pb, "%s: %s", pname, ptype)
 			strings.write_string(&ab, pname)
@@ -331,12 +346,18 @@ build_cstrv_wrapper :: proc(
 	if !first {
 		strings.write_string(&pb, ", ")
 	}
-	strings.write_string(&pb, "allocator := context.temp_allocator")
+	strings.write_string(&pb, "allocator := context.allocator")
+
+	if len(ret) > 0 {
+		fmt.sbprintf(&bb, "\treturn %s(%s)", raw_name, strings.to_string(ab))
+	} else {
+		fmt.sbprintf(&bb, "\t%s(%s)", raw_name, strings.to_string(ab))
+	}
 
 	return Proc_Overload_Wrapper {
 			name = wrap_name,
 			params = strings.to_string(pb),
-			args = strings.to_string(ab),
+			body = strings.to_string(bb),
 		},
 		true
 }
@@ -875,7 +896,12 @@ build_out_params_wrapper :: proc(
 			ret_str = fmt.aprintf("(%s)", strings.to_string(ret_types), allocator = r.allocator)
 		} else {
 			fmt.sbprintf(&bb, "\tres := %s(%s)\n", raw_name, strings.to_string(ab))
-			ret_str = fmt.aprintf("(%s, %s)", ret, strings.to_string(ret_types), allocator = r.allocator)
+			ret_str = fmt.aprintf(
+				"(%s, %s)",
+				ret,
+				strings.to_string(ret_types),
+				allocator = r.allocator,
+			)
 			fmt.sbprintf(&bb, "\treturn res, %s", strings.to_string(ret_vals))
 			return Proc_Overload_Wrapper {
 					name = wrap_name,
@@ -927,7 +953,7 @@ build_proc_overload_group :: proc(
 	}
 
 	wrappers := make([dynamic]Proc_Overload_Wrapper, 0, 5, r.allocator)
-	if sw, sok := build_cstrv_wrapper(r, ns_name, cb, odin_name, used); sok {
+	if sw, sok := build_cstrv_wrapper(r, ns_name, cb, odin_name, ret, raw_name, used); sok {
 		append(&wrappers, sw)
 	}
 	if lv, lok := build_slice_wrapper(r, ns_name, cb, odin_name, used); lok {

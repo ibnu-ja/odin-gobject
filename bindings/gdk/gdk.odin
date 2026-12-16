@@ -9024,9 +9024,11 @@ keyval_get_aliases :: proc {
 content_formats_new_strings :: proc(
 	mime_types: []string,
 	n_mime_types: c.uint,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) -> ^ContentFormats {
-	return content_formats_new_c(glib.cstrv(mime_types, allocator), n_mime_types)
+	_cv_0 := glib.cstrv(mime_types, allocator)
+	defer glib.cstrv_free(_cv_0, allocator)
+	return content_formats_new_c(_cv_0, n_mime_types)
 }
 content_formats_new_slice :: proc(mime_types: []cstring) -> ^ContentFormats {
 	return content_formats_new_c(raw_data(mime_types), c.uint(len(mime_types)))
@@ -9175,16 +9177,11 @@ clipboard_read_async_strings :: proc(
 	cancellable: ^gio.Cancellable,
 	callback: gio.AsyncReadyCallback,
 	user_data: rawptr,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) {
-	clipboard_read_async_c(
-		clipboard,
-		glib.cstrv(mime_types, allocator),
-		io_priority,
-		cancellable,
-		callback,
-		user_data,
-	)
+	_cv_0 := glib.cstrv(mime_types, allocator)
+	defer glib.cstrv_free(_cv_0, allocator)
+	clipboard_read_async_c(clipboard, _cv_0, io_priority, cancellable, callback, user_data)
 }
 clipboard_read_async :: proc {
 	clipboard_read_async_c,
@@ -9386,16 +9383,11 @@ drop_read_async_strings :: proc(
 	cancellable: ^gio.Cancellable,
 	callback: gio.AsyncReadyCallback,
 	user_data: rawptr,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) {
-	drop_read_async_c(
-		self,
-		glib.cstrv(mime_types, allocator),
-		io_priority,
-		cancellable,
-		callback,
-		user_data,
-	)
+	_cv_0 := glib.cstrv(mime_types, allocator)
+	defer glib.cstrv_free(_cv_0, allocator)
+	drop_read_async_c(self, _cv_0, io_priority, cancellable, callback, user_data)
 }
 drop_read_async :: proc {
 	drop_read_async_c,

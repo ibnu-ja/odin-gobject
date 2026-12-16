@@ -28373,8 +28373,10 @@ content_type_guess :: proc {
 	content_type_guess_slice,
 	content_type_guess_vals,
 }
-content_type_set_mime_dirs_strings :: proc(dirs: []string, allocator := context.temp_allocator) {
-	content_type_set_mime_dirs_c(glib.cstrv(dirs, allocator))
+content_type_set_mime_dirs_strings :: proc(dirs: []string, allocator := context.allocator) {
+	_cv_0 := glib.cstrv(dirs, allocator)
+	defer glib.cstrv_free(_cv_0, allocator)
+	content_type_set_mime_dirs_c(_cv_0)
 }
 content_type_set_mime_dirs :: proc {
 	content_type_set_mime_dirs_c,
@@ -28505,11 +28507,10 @@ dtls_server_connection_new :: proc {
 	dtls_server_connection_new_c,
 	dtls_server_connection_new_err,
 }
-file_new_build_filenamev_strings :: proc(
-	args: []string,
-	allocator := context.temp_allocator,
-) -> ^File {
-	return file_new_build_filenamev_c(glib.cstrv(args, allocator))
+file_new_build_filenamev_strings :: proc(args: []string, allocator := context.allocator) -> ^File {
+	_cv_0 := glib.cstrv(args, allocator)
+	defer glib.cstrv_free(_cv_0, allocator)
+	return file_new_build_filenamev_c(_cv_0)
 }
 file_new_build_filenamev :: proc {
 	file_new_build_filenamev_c,
@@ -28941,9 +28942,11 @@ application_run_strings :: proc(
 	application: ^Application,
 	argc: c.int,
 	argv: []string,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) -> c.int {
-	return application_run_c(application, argc, glib.cstrv(argv, allocator))
+	_cv_1 := glib.cstrv(argv, allocator)
+	defer glib.cstrv_free(_cv_1, allocator)
+	return application_run_c(application, argc, _cv_1)
 }
 application_run_slice :: proc(application: ^Application, argv: []cstring) -> c.int {
 	return application_run_c(application, c.int(len(argv)), raw_data(argv))
@@ -30469,9 +30472,11 @@ file_info_set_attribute_stringv_strings :: proc(
 	info: ^FileInfo,
 	attribute: cstring,
 	attr_value: []string,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) {
-	file_info_set_attribute_stringv_c(info, attribute, glib.cstrv(attr_value, allocator))
+	_cv_1 := glib.cstrv(attr_value, allocator)
+	defer glib.cstrv_free(_cv_1, allocator)
+	file_info_set_attribute_stringv_c(info, attribute, _cv_1)
 }
 file_info_set_attribute_stringv :: proc {
 	file_info_set_attribute_stringv_c,
@@ -31551,9 +31556,11 @@ settings_set_strv_strings :: proc(
 	settings: ^Settings,
 	key: cstring,
 	value: []string,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) -> b32 {
-	return settings_set_strv_c(settings, key, glib.cstrv(value, allocator))
+	_cv_1 := glib.cstrv(value, allocator)
+	defer glib.cstrv_free(_cv_1, allocator)
+	return settings_set_strv_c(settings, key, _cv_1)
 }
 settings_set_strv :: proc {
 	settings_set_strv_c,
@@ -31564,9 +31571,11 @@ settings_backend_keys_changed_strings :: proc(
 	path: cstring,
 	items: []string,
 	origin_tag: rawptr,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) {
-	settings_backend_keys_changed_c(backend, path, glib.cstrv(items, allocator), origin_tag)
+	_cv_1 := glib.cstrv(items, allocator)
+	defer glib.cstrv_free(_cv_1, allocator)
+	settings_backend_keys_changed_c(backend, path, _cv_1, origin_tag)
 }
 settings_backend_keys_changed :: proc {
 	settings_backend_keys_changed_c,
@@ -31595,9 +31604,11 @@ simple_async_result_propagate_error :: proc {
 simple_proxy_resolver_set_ignore_hosts_strings :: proc(
 	resolver: ^SimpleProxyResolver,
 	ignore_hosts: []string,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) {
-	simple_proxy_resolver_set_ignore_hosts_c(resolver, glib.cstrv(ignore_hosts, allocator))
+	_cv_0 := glib.cstrv(ignore_hosts, allocator)
+	defer glib.cstrv_free(_cv_0, allocator)
+	simple_proxy_resolver_set_ignore_hosts_c(resolver, _cv_0)
 }
 simple_proxy_resolver_set_ignore_hosts :: proc {
 	simple_proxy_resolver_set_ignore_hosts_c,
@@ -31606,9 +31617,11 @@ simple_proxy_resolver_set_ignore_hosts :: proc {
 simple_proxy_resolver_new_strings :: proc(
 	default_proxy: cstring,
 	ignore_hosts: []string,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) -> ^ProxyResolver {
-	return simple_proxy_resolver_new_c(default_proxy, glib.cstrv(ignore_hosts, allocator))
+	_cv_1 := glib.cstrv(ignore_hosts, allocator)
+	defer glib.cstrv_free(_cv_1, allocator)
+	return simple_proxy_resolver_new_c(default_proxy, _cv_1)
 }
 simple_proxy_resolver_new :: proc {
 	simple_proxy_resolver_new_c,
@@ -32692,9 +32705,11 @@ subprocess_newv_strings :: proc(
 	argv: []string,
 	flags: SubprocessFlags,
 	error_: ^^glib.Error,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) -> ^Subprocess {
-	return subprocess_newv_c(glib.cstrv(argv, allocator), flags, error_)
+	_cv_0 := glib.cstrv(argv, allocator)
+	defer glib.cstrv_free(_cv_0, allocator)
+	return subprocess_newv_c(_cv_0, flags, error_)
 }
 subprocess_newv_err :: proc(
 	argv: [^]cstring,
@@ -32859,9 +32874,11 @@ subprocess_wait_finish :: proc {
 subprocess_launcher_set_environ_strings :: proc(
 	self: ^SubprocessLauncher,
 	env: []string,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) {
-	subprocess_launcher_set_environ_c(self, glib.cstrv(env, allocator))
+	_cv_0 := glib.cstrv(env, allocator)
+	defer glib.cstrv_free(_cv_0, allocator)
+	subprocess_launcher_set_environ_c(self, _cv_0)
 }
 subprocess_launcher_set_environ :: proc {
 	subprocess_launcher_set_environ_c,
@@ -32871,9 +32888,11 @@ subprocess_launcher_spawnv_strings :: proc(
 	self: ^SubprocessLauncher,
 	argv: []string,
 	error_: ^^glib.Error,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) -> ^Subprocess {
-	return subprocess_launcher_spawnv_c(self, glib.cstrv(argv, allocator), error_)
+	_cv_0 := glib.cstrv(argv, allocator)
+	defer glib.cstrv_free(_cv_0, allocator)
+	return subprocess_launcher_spawnv_c(self, _cv_0, error_)
 }
 subprocess_launcher_spawnv_err :: proc(
 	self: ^SubprocessLauncher,
@@ -32930,9 +32949,11 @@ task_propagate_value :: proc {
 themed_icon_new_from_names_strings :: proc(
 	iconnames: []string,
 	len_: c.int,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) -> ^ThemedIcon {
-	return themed_icon_new_from_names_c(glib.cstrv(iconnames, allocator), len_)
+	_cv_0 := glib.cstrv(iconnames, allocator)
+	defer glib.cstrv_free(_cv_0, allocator)
+	return themed_icon_new_from_names_c(_cv_0, len_)
 }
 themed_icon_new_from_names_slice :: proc(iconnames: []cstring) -> ^ThemedIcon {
 	return themed_icon_new_from_names_c(raw_data(iconnames), c.int(len(iconnames)))
@@ -33093,9 +33114,11 @@ tls_connection_handshake_finish :: proc {
 tls_connection_set_advertised_protocols_strings :: proc(
 	conn: ^TlsConnection,
 	protocols: []string,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) {
-	tls_connection_set_advertised_protocols_c(conn, glib.cstrv(protocols, allocator))
+	_cv_0 := glib.cstrv(protocols, allocator)
+	defer glib.cstrv_free(_cv_0, allocator)
+	tls_connection_set_advertised_protocols_c(conn, _cv_0)
 }
 tls_connection_set_advertised_protocols :: proc {
 	tls_connection_set_advertised_protocols_c,
@@ -34077,9 +34100,11 @@ dtls_connection_handshake_finish :: proc {
 dtls_connection_set_advertised_protocols_strings :: proc(
 	conn: ^DtlsConnection,
 	protocols: []string,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) {
-	dtls_connection_set_advertised_protocols_c(conn, glib.cstrv(protocols, allocator))
+	_cv_0 := glib.cstrv(protocols, allocator)
+	defer glib.cstrv_free(_cv_0, allocator)
+	dtls_connection_set_advertised_protocols_c(conn, _cv_0)
 }
 dtls_connection_set_advertised_protocols :: proc {
 	dtls_connection_set_advertised_protocols_c,

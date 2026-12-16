@@ -4619,9 +4619,11 @@ object_getv_strings :: proc(
 	n_properties: c.uint,
 	names: []string,
 	values: [^]Value,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) {
-	object_getv_c(object, n_properties, glib.cstrv(names, allocator), values)
+	_cv_1 := glib.cstrv(names, allocator)
+	defer glib.cstrv_free(_cv_1, allocator)
+	object_getv_c(object, n_properties, _cv_1, values)
 }
 object_getv :: proc {
 	object_getv_c,

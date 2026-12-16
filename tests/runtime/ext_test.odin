@@ -4,6 +4,8 @@ import gio "../../bindings/gio"
 import glib "../../bindings/glib"
 import gobject "../../bindings/gobject"
 import "core:c"
+import "core:log"
+import "core:mem"
 import "core:testing"
 
 Test_Obj :: struct {
@@ -186,4 +188,44 @@ test_generated_return_overloads :: proc(t: ^testing.T) {
 	composed, ok := glib.unichar_compose('e', '\u0301')
 	testing.expect(t, ok, "expected unichar_compose to succeed")
 	testing.expect_value(t, composed, rune('\u00e9'))
+}
+
+@(test)
+test_zero_leaks :: proc(t: ^testing.T) {
+	track: mem.Tracking_Allocator
+	mem.tracking_allocator_init(&track, context.allocator)
+	defer mem.tracking_allocator_destroy(&track)
+
+	context.allocator = mem.tracking_allocator(&track)
+
+	// 1. *_strings wrapper (cstrv + cstrv_free)
+	joined := glib.strjoinv(",", []string{"a", "b", "c"})
+	testing.expect_value(t, joined, cstring("a,b,c"))
+	glib.free(rawptr(joined))
+
+	// 2. object_new_props + signal_emit
+	@(static) type_id: c.size_t
+	gt := gobject.register_type_once(
+		&type_id,
+		gobject.object_get_type(),
+		"OdinExtTestZeroLeakObj",
+		Sig_Obj,
+		Sig_Obj_Class,
+		sig_obj_class_init,
+		nil,
+		{.FINAL},
+	)
+	obj := gobject.object_new_props(Sig_Obj, gt)
+	gobject.signal_emit(obj, sig_reached_id, c.int(7))
+	gobject.object_unref(gobject.as_object(obj))
+
+	// 3. glib_logger_proc
+	logger := glib.create_glib_logger("LeakCheck")
+	context.logger = logger
+	log.info("leak check message")
+	glib.destroy_glib_logger(logger)
+
+	testing.expect(t, track.total_memory_allocated > 0, "expected allocations to be tracked")
+	testing.expect_value(t, len(track.allocation_map), 0)
+	testing.expect_value(t, len(track.bad_free_array), 0)
 }

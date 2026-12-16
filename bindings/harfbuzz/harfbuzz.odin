@@ -6243,16 +6243,11 @@ buffer_deserialize_glyphs_strings :: proc(
 	end_ptr: ^cstring,
 	font: ^font_t,
 	format: buffer_serialize_format_t,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) -> bool_t {
-	return buffer_deserialize_glyphs_c(
-		buffer,
-		glib.cstrv(buf, allocator),
-		buf_len,
-		end_ptr,
-		font,
-		format,
-	)
+	_cv_1 := glib.cstrv(buf, allocator)
+	defer glib.cstrv_free(_cv_1, allocator)
+	return buffer_deserialize_glyphs_c(buffer, _cv_1, buf_len, end_ptr, font, format)
 }
 buffer_deserialize_glyphs_slice :: proc(
 	buffer: ^buffer_t,
@@ -6296,15 +6291,11 @@ buffer_deserialize_unicode_strings :: proc(
 	buf_len: c.int,
 	end_ptr: ^cstring,
 	format: buffer_serialize_format_t,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) -> bool_t {
-	return buffer_deserialize_unicode_c(
-		buffer,
-		glib.cstrv(buf, allocator),
-		buf_len,
-		end_ptr,
-		format,
-	)
+	_cv_1 := glib.cstrv(buf, allocator)
+	defer glib.cstrv_free(_cv_1, allocator)
+	return buffer_deserialize_unicode_c(buffer, _cv_1, buf_len, end_ptr, format)
 }
 buffer_deserialize_unicode_slice :: proc(
 	buffer: ^buffer_t,
@@ -6585,9 +6576,11 @@ font_get_glyph_from_name_strings :: proc(
 	name: []string,
 	len_: c.int,
 	glyph: ^codepoint_t,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) -> bool_t {
-	return font_get_glyph_from_name_c(font, glib.cstrv(name, allocator), len_, glyph)
+	_cv_1 := glib.cstrv(name, allocator)
+	defer glib.cstrv_free(_cv_1, allocator)
+	return font_get_glyph_from_name_c(font, _cv_1, len_, glyph)
 }
 font_get_glyph_from_name_slice :: proc(
 	font: ^font_t,
@@ -7754,9 +7747,11 @@ shape_full_strings :: proc(
 	features: [^]feature_t,
 	num_features: c.uint,
 	shaper_list: []string,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) -> bool_t {
-	return shape_full_c(font, buffer, features, num_features, glib.cstrv(shaper_list, allocator))
+	_cv_4 := glib.cstrv(shaper_list, allocator)
+	defer glib.cstrv_free(_cv_4, allocator)
+	return shape_full_c(font, buffer, features, num_features, _cv_4)
 }
 shape_full_slice :: proc(
 	font: ^font_t,
@@ -7777,15 +7772,11 @@ shape_plan_create_strings :: proc(
 	user_features: [^]feature_t,
 	num_user_features: c.uint,
 	shaper_list: []string,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) -> ^shape_plan_t {
-	return shape_plan_create_c(
-		face,
-		props,
-		user_features,
-		num_user_features,
-		glib.cstrv(shaper_list, allocator),
-	)
+	_cv_4 := glib.cstrv(shaper_list, allocator)
+	defer glib.cstrv_free(_cv_4, allocator)
+	return shape_plan_create_c(face, props, user_features, num_user_features, _cv_4)
 }
 shape_plan_create_slice :: proc(
 	face: ^face_t,
@@ -7814,8 +7805,10 @@ shape_plan_create2_strings :: proc(
 	coords: [^]c.int,
 	num_coords: c.uint,
 	shaper_list: []string,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) -> ^shape_plan_t {
+	_cv_6 := glib.cstrv(shaper_list, allocator)
+	defer glib.cstrv_free(_cv_6, allocator)
 	return shape_plan_create2_c(
 		face,
 		props,
@@ -7823,7 +7816,7 @@ shape_plan_create2_strings :: proc(
 		num_user_features,
 		coords,
 		num_coords,
-		glib.cstrv(shaper_list, allocator),
+		_cv_6,
 	)
 }
 shape_plan_create2_slice :: proc(
@@ -7854,15 +7847,11 @@ shape_plan_create_cached_strings :: proc(
 	user_features: [^]feature_t,
 	num_user_features: c.uint,
 	shaper_list: []string,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) -> ^shape_plan_t {
-	return shape_plan_create_cached_c(
-		face,
-		props,
-		user_features,
-		num_user_features,
-		glib.cstrv(shaper_list, allocator),
-	)
+	_cv_4 := glib.cstrv(shaper_list, allocator)
+	defer glib.cstrv_free(_cv_4, allocator)
+	return shape_plan_create_cached_c(face, props, user_features, num_user_features, _cv_4)
 }
 shape_plan_create_cached_slice :: proc(
 	face: ^face_t,
@@ -7891,8 +7880,10 @@ shape_plan_create_cached2_strings :: proc(
 	coords: [^]c.int,
 	num_coords: c.uint,
 	shaper_list: []string,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) -> ^shape_plan_t {
+	_cv_6 := glib.cstrv(shaper_list, allocator)
+	defer glib.cstrv_free(_cv_6, allocator)
 	return shape_plan_create_cached2_c(
 		face,
 		props,
@@ -7900,7 +7891,7 @@ shape_plan_create_cached2_strings :: proc(
 		num_user_features,
 		coords,
 		num_coords,
-		glib.cstrv(shaper_list, allocator),
+		_cv_6,
 	)
 }
 shape_plan_create_cached2_slice :: proc(

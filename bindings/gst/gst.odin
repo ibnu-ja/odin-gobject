@@ -16208,9 +16208,11 @@ init_check :: proc {
 meta_api_type_register_strings :: proc(
 	api: cstring,
 	tags: []string,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) -> c.size_t {
-	return meta_api_type_register_c(api, glib.cstrv(tags, allocator))
+	_cv_1 := glib.cstrv(tags, allocator)
+	defer glib.cstrv_free(_cv_1, allocator)
+	return meta_api_type_register_c(api, _cv_1)
 }
 meta_api_type_register :: proc {
 	meta_api_type_register_c,
@@ -16219,9 +16221,11 @@ meta_api_type_register :: proc {
 meta_api_type_tags_contain_only_strings :: proc(
 	api: c.size_t,
 	valid_tags: []string,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) -> b32 {
-	return meta_api_type_tags_contain_only_c(api, glib.cstrv(valid_tags, allocator))
+	_cv_1 := glib.cstrv(valid_tags, allocator)
+	defer glib.cstrv_free(_cv_1, allocator)
+	return meta_api_type_tags_contain_only_c(api, _cv_1)
 }
 meta_api_type_tags_contain_only :: proc {
 	meta_api_type_tags_contain_only_c,
@@ -16246,15 +16250,11 @@ meta_register_custom_strings :: proc(
 	transform_func: CustomMetaTransformFunction,
 	user_data: rawptr,
 	destroy_data: glib.DestroyNotify,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) -> ^MetaInfo {
-	return meta_register_custom_c(
-		name,
-		glib.cstrv(tags, allocator),
-		transform_func,
-		user_data,
-		destroy_data,
-	)
+	_cv_1 := glib.cstrv(tags, allocator)
+	defer glib.cstrv_free(_cv_1, allocator)
+	return meta_register_custom_c(name, _cv_1, transform_func, user_data, destroy_data)
 }
 meta_register_custom :: proc {
 	meta_register_custom_c,
@@ -16326,9 +16326,11 @@ parse_launch_full :: proc {
 parse_launchv_strings :: proc(
 	argv: []string,
 	error_: ^^glib.Error,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) -> ^Element {
-	return parse_launchv_c(glib.cstrv(argv, allocator), error_)
+	_cv_0 := glib.cstrv(argv, allocator)
+	defer glib.cstrv_free(_cv_0, allocator)
+	return parse_launchv_c(_cv_0, error_)
 }
 parse_launchv_err :: proc(argv: [^]cstring) -> (^Element, ^glib.Error) {
 	err: ^glib.Error
@@ -16345,9 +16347,11 @@ parse_launchv_full_strings :: proc(
 	context_: ^ParseContext,
 	flags: ParseFlags,
 	error_: ^^glib.Error,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) -> ^Element {
-	return parse_launchv_full_c(glib.cstrv(argv, allocator), context_, flags, error_)
+	_cv_0 := glib.cstrv(argv, allocator)
+	defer glib.cstrv_free(_cv_0, allocator)
+	return parse_launchv_full_c(_cv_0, context_, flags, error_)
 }
 parse_launchv_full_err :: proc(
 	argv: [^]cstring,
@@ -16368,11 +16372,11 @@ parse_launchv_full :: proc {
 }
 protection_filter_systems_by_available_decryptors_strings :: proc(
 	system_identifiers: []string,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) -> [^]cstring {
-	return protection_filter_systems_by_available_decryptors_c(
-		glib.cstrv(system_identifiers, allocator),
-	)
+	_cv_0 := glib.cstrv(system_identifiers, allocator)
+	defer glib.cstrv_free(_cv_0, allocator)
+	return protection_filter_systems_by_available_decryptors_c(_cv_0)
 }
 protection_filter_systems_by_available_decryptors :: proc {
 	protection_filter_systems_by_available_decryptors_c,
@@ -16380,9 +16384,11 @@ protection_filter_systems_by_available_decryptors :: proc {
 }
 protection_select_system_strings :: proc(
 	system_identifiers: []string,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) -> cstring {
-	return protection_select_system_c(glib.cstrv(system_identifiers, allocator))
+	_cv_0 := glib.cstrv(system_identifiers, allocator)
+	defer glib.cstrv_free(_cv_0, allocator)
+	return protection_select_system_c(_cv_0)
 }
 protection_select_system :: proc {
 	protection_select_system_c,
@@ -18801,9 +18807,11 @@ control_source_get_value_array :: proc {
 device_has_classesv_strings :: proc(
 	device: ^Device,
 	classes: []string,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) -> b32 {
-	return device_has_classesv_c(device, glib.cstrv(classes, allocator))
+	_cv_0 := glib.cstrv(classes, allocator)
+	defer glib.cstrv_free(_cv_0, allocator)
+	return device_has_classesv_c(device, _cv_0)
 }
 device_has_classesv :: proc {
 	device_has_classesv_c,
@@ -18812,9 +18820,11 @@ device_has_classesv :: proc {
 device_provider_factory_has_classesv_strings :: proc(
 	factory: ^DeviceProviderFactory,
 	classes: []string,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) -> b32 {
-	return device_provider_factory_has_classesv_c(factory, glib.cstrv(classes, allocator))
+	_cv_0 := glib.cstrv(classes, allocator)
+	defer glib.cstrv_free(_cv_0, allocator)
+	return device_provider_factory_has_classesv_c(factory, _cv_0)
 }
 device_provider_factory_has_classesv :: proc {
 	device_provider_factory_has_classesv_c,
@@ -18893,14 +18903,11 @@ element_factory_create_with_properties_strings :: proc(
 	n: c.uint,
 	names: []string,
 	values: [^]gobject.Value,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) -> ^Element {
-	return element_factory_create_with_properties_c(
-		factory,
-		n,
-		glib.cstrv(names, allocator),
-		values,
-	)
+	_cv_1 := glib.cstrv(names, allocator)
+	defer glib.cstrv_free(_cv_1, allocator)
+	return element_factory_create_with_properties_c(factory, n, _cv_1, values)
 }
 element_factory_create_with_properties :: proc {
 	element_factory_create_with_properties_c,
@@ -18911,14 +18918,11 @@ element_factory_make_with_properties_strings :: proc(
 	n: c.uint,
 	names: []string,
 	values: [^]gobject.Value,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) -> ^Element {
-	return element_factory_make_with_properties_c(
-		factoryname,
-		n,
-		glib.cstrv(names, allocator),
-		values,
-	)
+	_cv_2 := glib.cstrv(names, allocator)
+	defer glib.cstrv_free(_cv_2, allocator)
+	return element_factory_make_with_properties_c(factoryname, n, _cv_2, values)
 }
 element_factory_make_with_properties :: proc {
 	element_factory_make_with_properties_c,
@@ -18949,9 +18953,11 @@ object_default_deep_notify_strings :: proc(
 	orig: ^Object,
 	pspec: ^gobject.ParamSpec,
 	excluded_props: []string,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) {
-	object_default_deep_notify_c(object, orig, pspec, glib.cstrv(excluded_props, allocator))
+	_cv_3 := glib.cstrv(excluded_props, allocator)
+	defer glib.cstrv_free(_cv_3, allocator)
+	object_default_deep_notify_c(object, orig, pspec, _cv_3)
 }
 object_default_deep_notify :: proc {
 	object_default_deep_notify_c,
@@ -19051,15 +19057,15 @@ plugin_add_dependency_strings :: proc(
 	paths: []string,
 	names: []string,
 	flags: PluginDependencyFlags,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) {
-	plugin_add_dependency_c(
-		plugin,
-		glib.cstrv(env_vars, allocator),
-		glib.cstrv(paths, allocator),
-		glib.cstrv(names, allocator),
-		flags,
-	)
+	_cv_0 := glib.cstrv(env_vars, allocator)
+	defer glib.cstrv_free(_cv_0, allocator)
+	_cv_1 := glib.cstrv(paths, allocator)
+	defer glib.cstrv_free(_cv_1, allocator)
+	_cv_2 := glib.cstrv(names, allocator)
+	defer glib.cstrv_free(_cv_2, allocator)
+	plugin_add_dependency_c(plugin, _cv_0, _cv_1, _cv_2, flags)
 }
 plugin_add_dependency :: proc {
 	plugin_add_dependency_c,

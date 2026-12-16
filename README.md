@@ -471,7 +471,7 @@ btn := gtk.as_button(child)
 _ = gtk.button_on_clicked(btn, on_clicked, &state)
 ```
 
-`*_strings` overloads accept `[]string` instead of `[^]cstring` (calling `glib.cstrv` for you):
+`*_strings` overloads accept `[]string` instead of `[^]cstring` (calling `glib.cstrv` and freeing the temporary array on return):
 
 ```odin
 adw.about_dialog_set_developers(dlg, []string{"John Doe"})
@@ -543,7 +543,7 @@ if err != nil {
 
 ### Callbacks and Odin's `context`
 
-C does not have Odin's `context`, so every signal callback or virtual method override starts without one. If the callback only calls C or GTK functions, you can skip this. If it logs, allocates, or calls a `[]string` overload (which uses `context.temp_allocator`), set `context` at the top of the callback:
+C does not have Odin's `context`, so every signal callback or virtual method override starts without one. If the callback only calls C or GTK functions, you can skip this. If it logs, allocates, or calls `glib.cstrv` (which uses `context.temp_allocator`), set `context` at the top of the callback:
 
 ```odin
 on_clicked :: proc "c" (_: ^gtk.Button, user_data: rawptr) {
@@ -555,17 +555,7 @@ on_clicked :: proc "c" (_: ^gtk.Button, user_data: rawptr) {
 
 If you do not have a saved `App_State`, `context = runtime.default_context()` works too. Keep in mind it uses Odin's default logger unless you reassign `context.logger`.
 
-In a recurring callback (such as a timer or button handler) that calls `glib.cstrv` or `*_strings` overloads repeatedly, add `defer free_all(context.temp_allocator)` after restoring `context` so temporary strings do not accumulate while the app runs:
-
-```odin
-on_clicked :: proc "c" (_: ^gtk.Button, user_data: rawptr) {
-	state := (^App_State)(user_data)
-	context = state.ctx
-	defer free_all(context.temp_allocator)
-
-	adw.about_dialog_set_developers(dlg, []string{"John Doe"})
-}
-```
+If a recurring callback allocates directly on `context.temp_allocator` (for example via `glib.cstrv`), add `defer free_all(context.temp_allocator)` after restoring `context`.
 
 ## Generating & Testing
 

@@ -21003,8 +21003,10 @@ bit_lock_and_get :: proc {
 	bit_lock_and_get_c,
 	bit_lock_and_get_vals,
 }
-build_filenamev_strings :: proc(args: []string, allocator := context.temp_allocator) -> cstring {
-	return build_filenamev_c(cstrv(args, allocator))
+build_filenamev_strings :: proc(args: []string, allocator := context.allocator) -> cstring {
+	_cv_0 := cstrv(args, allocator)
+	defer cstrv_free(_cv_0, allocator)
+	return build_filenamev_c(_cv_0)
 }
 build_filenamev :: proc {
 	build_filenamev_c,
@@ -21013,9 +21015,11 @@ build_filenamev :: proc {
 build_pathv_strings :: proc(
 	separator: cstring,
 	args: []string,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) -> cstring {
-	return build_pathv_c(separator, cstrv(args, allocator))
+	_cv_1 := cstrv(args, allocator)
+	defer cstrv_free(_cv_1, allocator)
+	return build_pathv_c(separator, _cv_1)
 }
 build_pathv :: proc {
 	build_pathv_c,
@@ -21253,9 +21257,11 @@ dir_make_tmp :: proc {
 environ_getenv_strings :: proc(
 	envp: []string,
 	variable: cstring,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) -> cstring {
-	return environ_getenv_c(cstrv(envp, allocator), variable)
+	_cv_0 := cstrv(envp, allocator)
+	defer cstrv_free(_cv_0, allocator)
+	return environ_getenv_c(_cv_0, variable)
 }
 environ_getenv :: proc {
 	environ_getenv_c,
@@ -21266,9 +21272,11 @@ environ_setenv_strings :: proc(
 	variable: cstring,
 	value: cstring,
 	overwrite: b32,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) -> [^]cstring {
-	return environ_setenv_c(cstrv(envp, allocator), variable, value, overwrite)
+	_cv_0 := cstrv(envp, allocator)
+	defer cstrv_free(_cv_0, allocator)
+	return environ_setenv_c(_cv_0, variable, value, overwrite)
 }
 environ_setenv :: proc {
 	environ_setenv_c,
@@ -21277,9 +21285,11 @@ environ_setenv :: proc {
 environ_unsetenv_strings :: proc(
 	envp: []string,
 	variable: cstring,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) -> [^]cstring {
-	return environ_unsetenv_c(cstrv(envp, allocator), variable)
+	_cv_0 := cstrv(envp, allocator)
+	defer cstrv_free(_cv_0, allocator)
+	return environ_unsetenv_c(_cv_0, variable)
 }
 environ_unsetenv :: proc {
 	environ_unsetenv_c,
@@ -21656,12 +21666,16 @@ spawn_async_strings :: proc(
 	user_data: rawptr,
 	child_pid: ^Pid,
 	error_: ^^Error,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) -> b32 {
+	_cv_1 := cstrv(argv, allocator)
+	defer cstrv_free(_cv_1, allocator)
+	_cv_2 := cstrv(envp, allocator)
+	defer cstrv_free(_cv_2, allocator)
 	return spawn_async_c(
 		working_directory,
-		cstrv(argv, allocator),
-		cstrv(envp, allocator),
+		_cv_1,
+		_cv_2,
 		flags,
 		child_setup,
 		user_data,
@@ -21711,12 +21725,16 @@ spawn_async_with_fds_strings :: proc(
 	stdout_fd: c.int,
 	stderr_fd: c.int,
 	error_: ^^Error,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) -> b32 {
+	_cv_1 := cstrv(argv, allocator)
+	defer cstrv_free(_cv_1, allocator)
+	_cv_2 := cstrv(envp, allocator)
+	defer cstrv_free(_cv_2, allocator)
 	return spawn_async_with_fds_c(
 		working_directory,
-		cstrv(argv, allocator),
-		cstrv(envp, allocator),
+		_cv_1,
+		_cv_2,
 		flags,
 		child_setup,
 		user_data,
@@ -21775,12 +21793,16 @@ spawn_async_with_pipes_strings :: proc(
 	standard_output: ^c.int,
 	standard_error: ^c.int,
 	error_: ^^Error,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) -> b32 {
+	_cv_1 := cstrv(argv, allocator)
+	defer cstrv_free(_cv_1, allocator)
+	_cv_2 := cstrv(envp, allocator)
+	defer cstrv_free(_cv_2, allocator)
 	return spawn_async_with_pipes_c(
 		working_directory,
-		cstrv(argv, allocator),
-		cstrv(envp, allocator),
+		_cv_1,
+		_cv_2,
 		flags,
 		child_setup,
 		user_data,
@@ -21845,12 +21867,16 @@ spawn_async_with_pipes_and_fds_strings :: proc(
 	stdout_pipe_out: ^c.int,
 	stderr_pipe_out: ^c.int,
 	error_: ^^Error,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) -> b32 {
+	_cv_1 := cstrv(argv, allocator)
+	defer cstrv_free(_cv_1, allocator)
+	_cv_2 := cstrv(envp, allocator)
+	defer cstrv_free(_cv_2, allocator)
 	return spawn_async_with_pipes_and_fds_c(
 		working_directory,
-		cstrv(argv, allocator),
-		cstrv(envp, allocator),
+		_cv_1,
+		_cv_2,
 		flags,
 		child_setup,
 		user_data,
@@ -21976,12 +22002,16 @@ spawn_sync_strings :: proc(
 	standard_error: ^[^]u8,
 	wait_status: ^c.int,
 	error_: ^^Error,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) -> b32 {
+	_cv_1 := cstrv(argv, allocator)
+	defer cstrv_free(_cv_1, allocator)
+	_cv_2 := cstrv(envp, allocator)
+	defer cstrv_free(_cv_2, allocator)
 	return spawn_sync_c(
 		working_directory,
-		cstrv(argv, allocator),
-		cstrv(envp, allocator),
+		_cv_1,
+		_cv_2,
 		flags,
 		child_setup,
 		user_data,
@@ -22025,15 +22055,19 @@ spawn_sync :: proc {
 	spawn_sync_strings,
 	spawn_sync_err,
 }
-strdupv_strings :: proc(str_array: []string, allocator := context.temp_allocator) -> [^]cstring {
-	return strdupv_c(cstrv(str_array, allocator))
+strdupv_strings :: proc(str_array: []string, allocator := context.allocator) -> [^]cstring {
+	_cv_0 := cstrv(str_array, allocator)
+	defer cstrv_free(_cv_0, allocator)
+	return strdupv_c(_cv_0)
 }
 strdupv :: proc {
 	strdupv_c,
 	strdupv_strings,
 }
-strfreev_strings :: proc(str_array: []string, allocator := context.temp_allocator) {
-	strfreev_c(cstrv(str_array, allocator))
+strfreev_strings :: proc(str_array: []string, allocator := context.allocator) {
+	_cv_0 := cstrv(str_array, allocator)
+	defer cstrv_free(_cv_0, allocator)
+	strfreev_c(_cv_0)
 }
 strfreev :: proc {
 	strfreev_c,
@@ -22042,9 +22076,11 @@ strfreev :: proc {
 strjoinv_strings :: proc(
 	separator: cstring,
 	str_array: []string,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) -> cstring {
-	return strjoinv_c(separator, cstrv(str_array, allocator))
+	_cv_1 := cstrv(str_array, allocator)
+	defer cstrv_free(_cv_1, allocator)
+	return strjoinv_c(separator, _cv_1)
 }
 strjoinv :: proc {
 	strjoinv_c,
@@ -22062,9 +22098,11 @@ strtod :: proc {
 strv_contains_strings :: proc(
 	strv: []string,
 	str: cstring,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) -> b32 {
-	return strv_contains_c(cstrv(strv, allocator), str)
+	_cv_0 := cstrv(strv, allocator)
+	defer cstrv_free(_cv_0, allocator)
+	return strv_contains_c(_cv_0, str)
 }
 strv_contains :: proc {
 	strv_contains_c,
@@ -22073,16 +22111,22 @@ strv_contains :: proc {
 strv_equal_strings :: proc(
 	strv1: []string,
 	strv2: []string,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) -> b32 {
-	return strv_equal_c(cstrv(strv1, allocator), cstrv(strv2, allocator))
+	_cv_0 := cstrv(strv1, allocator)
+	defer cstrv_free(_cv_0, allocator)
+	_cv_1 := cstrv(strv2, allocator)
+	defer cstrv_free(_cv_1, allocator)
+	return strv_equal_c(_cv_0, _cv_1)
 }
 strv_equal :: proc {
 	strv_equal_c,
 	strv_equal_strings,
 }
-strv_length_strings :: proc(str_array: []string, allocator := context.temp_allocator) -> c.uint {
-	return strv_length_c(cstrv(str_array, allocator))
+strv_length_strings :: proc(str_array: []string, allocator := context.allocator) -> c.uint {
+	_cv_0 := cstrv(str_array, allocator)
+	defer cstrv_free(_cv_0, allocator)
+	return strv_length_c(_cv_0)
 }
 strv_length :: proc {
 	strv_length_c,
@@ -22093,9 +22137,11 @@ test_trap_subprocess_with_envp_strings :: proc(
 	envp: []string,
 	usec_timeout: u64,
 	test_flags: TestSubprocessFlags,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) {
-	test_trap_subprocess_with_envp_c(test_path, cstrv(envp, allocator), usec_timeout, test_flags)
+	_cv_1 := cstrv(envp, allocator)
+	defer cstrv_free(_cv_1, allocator)
+	test_trap_subprocess_with_envp_c(test_path, _cv_1, usec_timeout, test_flags)
 }
 test_trap_subprocess_with_envp :: proc {
 	test_trap_subprocess_with_envp_c,
@@ -22947,9 +22993,11 @@ bookmark_file_set_groups_strings :: proc(
 	uri: cstring,
 	groups: []string,
 	length: c.size_t,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) {
-	bookmark_file_set_groups_c(bookmark, uri, cstrv(groups, allocator), length)
+	_cv_1 := cstrv(groups, allocator)
+	defer cstrv_free(_cv_1, allocator)
+	bookmark_file_set_groups_c(bookmark, uri, _cv_1, length)
 }
 bookmark_file_set_groups_slice :: proc(bookmark: ^BookmarkFile, uri: cstring, groups: []cstring) {
 	bookmark_file_set_groups_c(bookmark, uri, raw_data(groups), c.size_t(len(groups)))
@@ -23620,16 +23668,11 @@ key_file_load_from_dirs_strings :: proc(
 	full_path: ^cstring,
 	flags: KeyFileFlags,
 	error_: ^^Error,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) -> b32 {
-	return key_file_load_from_dirs_c(
-		key_file,
-		file,
-		cstrv(search_dirs, allocator),
-		full_path,
-		flags,
-		error_,
-	)
+	_cv_1 := cstrv(search_dirs, allocator)
+	defer cstrv_free(_cv_1, allocator)
+	return key_file_load_from_dirs_c(key_file, file, _cv_1, full_path, flags, error_)
 }
 key_file_load_from_dirs_err :: proc(
 	key_file: ^KeyFile,
@@ -23807,16 +23850,11 @@ key_file_set_locale_string_list_strings :: proc(
 	locale: cstring,
 	list: []string,
 	length: c.size_t,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) {
-	key_file_set_locale_string_list_c(
-		key_file,
-		group_name,
-		key,
-		locale,
-		cstrv(list, allocator),
-		length,
-	)
+	_cv_3 := cstrv(list, allocator)
+	defer cstrv_free(_cv_3, allocator)
+	key_file_set_locale_string_list_c(key_file, group_name, key, locale, _cv_3, length)
 }
 key_file_set_locale_string_list_slice :: proc(
 	key_file: ^KeyFile,
@@ -23845,9 +23883,11 @@ key_file_set_string_list_strings :: proc(
 	key: cstring,
 	list: []string,
 	length: c.size_t,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) {
-	key_file_set_string_list_c(key_file, group_name, key, cstrv(list, allocator), length)
+	_cv_2 := cstrv(list, allocator)
+	defer cstrv_free(_cv_2, allocator)
+	key_file_set_string_list_c(key_file, group_name, key, _cv_2, length)
 }
 key_file_set_string_list_slice :: proc(
 	key_file: ^KeyFile,
@@ -24312,9 +24352,11 @@ source_get_ready_time_ns :: proc {
 strv_builder_addv_strings :: proc(
 	builder: ^StrvBuilder,
 	value: []string,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) {
-	strv_builder_addv_c(builder, cstrv(value, allocator))
+	_cv_0 := cstrv(value, allocator)
+	defer cstrv_free(_cv_0, allocator)
+	strv_builder_addv_c(builder, _cv_0)
 }
 strv_builder_addv :: proc {
 	strv_builder_addv_c,
@@ -24389,9 +24431,11 @@ variant_new_array :: proc {
 variant_new_bytestring_array_strings :: proc(
 	strv: []string,
 	length: c.ssize_t,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) -> ^Variant {
-	return variant_new_bytestring_array_c(cstrv(strv, allocator), length)
+	_cv_0 := cstrv(strv, allocator)
+	defer cstrv_free(_cv_0, allocator)
+	return variant_new_bytestring_array_c(_cv_0, length)
 }
 variant_new_bytestring_array_slice :: proc(strv: []cstring) -> ^Variant {
 	return variant_new_bytestring_array_c(raw_data(strv), c.ssize_t(len(strv)))
@@ -24424,9 +24468,11 @@ variant_new_from_data :: proc {
 variant_new_objv_strings :: proc(
 	strv: []string,
 	length: c.ssize_t,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) -> ^Variant {
-	return variant_new_objv_c(cstrv(strv, allocator), length)
+	_cv_0 := cstrv(strv, allocator)
+	defer cstrv_free(_cv_0, allocator)
+	return variant_new_objv_c(_cv_0, length)
 }
 variant_new_objv_slice :: proc(strv: []cstring) -> ^Variant {
 	return variant_new_objv_c(raw_data(strv), c.ssize_t(len(strv)))
@@ -24439,9 +24485,11 @@ variant_new_objv :: proc {
 variant_new_strv_strings :: proc(
 	strv: []string,
 	length: c.ssize_t,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) -> ^Variant {
-	return variant_new_strv_c(cstrv(strv, allocator), length)
+	_cv_0 := cstrv(strv, allocator)
+	defer cstrv_free(_cv_0, allocator)
+	return variant_new_strv_c(_cv_0, length)
 }
 variant_new_strv_slice :: proc(strv: []cstring) -> ^Variant {
 	return variant_new_strv_c(raw_data(strv), c.ssize_t(len(strv)))

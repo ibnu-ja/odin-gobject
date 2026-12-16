@@ -42207,9 +42207,11 @@ bitset_iter_init_last :: proc {
 }
 disable_portal_interfaces_strings :: proc(
 	portal_interfaces: []string,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) {
-	disable_portal_interfaces_c(glib.cstrv(portal_interfaces, allocator))
+	_cv_0 := glib.cstrv(portal_interfaces, allocator)
+	defer glib.cstrv_free(_cv_0, allocator)
+	disable_portal_interfaces_c(_cv_0)
 }
 disable_portal_interfaces :: proc {
 	disable_portal_interfaces_c,
@@ -42497,9 +42499,11 @@ about_dialog_add_credit_section_strings :: proc(
 	about: ^AboutDialog,
 	section_name: cstring,
 	people: []string,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) {
-	about_dialog_add_credit_section_c(about, section_name, glib.cstrv(people, allocator))
+	_cv_1 := glib.cstrv(people, allocator)
+	defer glib.cstrv_free(_cv_1, allocator)
+	about_dialog_add_credit_section_c(about, section_name, _cv_1)
 }
 about_dialog_add_credit_section :: proc {
 	about_dialog_add_credit_section_c,
@@ -42508,9 +42512,11 @@ about_dialog_add_credit_section :: proc {
 about_dialog_set_artists_strings :: proc(
 	about: ^AboutDialog,
 	artists: []string,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) {
-	about_dialog_set_artists_c(about, glib.cstrv(artists, allocator))
+	_cv_0 := glib.cstrv(artists, allocator)
+	defer glib.cstrv_free(_cv_0, allocator)
+	about_dialog_set_artists_c(about, _cv_0)
 }
 about_dialog_set_artists :: proc {
 	about_dialog_set_artists_c,
@@ -42519,9 +42525,11 @@ about_dialog_set_artists :: proc {
 about_dialog_set_authors_strings :: proc(
 	about: ^AboutDialog,
 	authors: []string,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) {
-	about_dialog_set_authors_c(about, glib.cstrv(authors, allocator))
+	_cv_0 := glib.cstrv(authors, allocator)
+	defer glib.cstrv_free(_cv_0, allocator)
+	about_dialog_set_authors_c(about, _cv_0)
 }
 about_dialog_set_authors :: proc {
 	about_dialog_set_authors_c,
@@ -42530,9 +42538,11 @@ about_dialog_set_authors :: proc {
 about_dialog_set_documenters_strings :: proc(
 	about: ^AboutDialog,
 	documenters: []string,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) {
-	about_dialog_set_documenters_c(about, glib.cstrv(documenters, allocator))
+	_cv_0 := glib.cstrv(documenters, allocator)
+	defer glib.cstrv_free(_cv_0, allocator)
+	about_dialog_set_documenters_c(about, _cv_0)
 }
 about_dialog_set_documenters :: proc {
 	about_dialog_set_documenters_c,
@@ -42556,9 +42566,11 @@ alert_dialog_choose_finish :: proc {
 alert_dialog_set_buttons_strings :: proc(
 	self: ^AlertDialog,
 	labels: []string,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) {
-	alert_dialog_set_buttons_c(self, glib.cstrv(labels, allocator))
+	_cv_0 := glib.cstrv(labels, allocator)
+	defer glib.cstrv_free(_cv_0, allocator)
+	alert_dialog_set_buttons_c(self, _cv_0)
 }
 alert_dialog_set_buttons :: proc {
 	alert_dialog_set_buttons_c,
@@ -42575,13 +42587,11 @@ application_set_accels_for_action_strings :: proc(
 	application: ^Application,
 	detailed_action_name: cstring,
 	accels: []string,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) {
-	application_set_accels_for_action_c(
-		application,
-		detailed_action_name,
-		glib.cstrv(accels, allocator),
-	)
+	_cv_1 := glib.cstrv(accels, allocator)
+	defer glib.cstrv_free(_cv_1, allocator)
+	application_set_accels_for_action_c(application, detailed_action_name, _cv_1)
 }
 application_set_accels_for_action :: proc {
 	application_set_accels_for_action_c,
@@ -42632,14 +42642,11 @@ builder_add_objects_from_file_strings :: proc(
 	filename: cstring,
 	object_ids: []string,
 	error_: ^^glib.Error,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) -> b32 {
-	return builder_add_objects_from_file_c(
-		builder,
-		filename,
-		glib.cstrv(object_ids, allocator),
-		error_,
-	)
+	_cv_1 := glib.cstrv(object_ids, allocator)
+	defer glib.cstrv_free(_cv_1, allocator)
+	return builder_add_objects_from_file_c(builder, filename, _cv_1, error_)
 }
 builder_add_objects_from_file_err :: proc(
 	builder: ^Builder,
@@ -42663,14 +42670,11 @@ builder_add_objects_from_resource_strings :: proc(
 	resource_path: cstring,
 	object_ids: []string,
 	error_: ^^glib.Error,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) -> b32 {
-	return builder_add_objects_from_resource_c(
-		builder,
-		resource_path,
-		glib.cstrv(object_ids, allocator),
-		error_,
-	)
+	_cv_1 := glib.cstrv(object_ids, allocator)
+	defer glib.cstrv_free(_cv_1, allocator)
+	return builder_add_objects_from_resource_c(builder, resource_path, _cv_1, error_)
 }
 builder_add_objects_from_resource_err :: proc(
 	builder: ^Builder,
@@ -42695,15 +42699,11 @@ builder_add_objects_from_string_strings :: proc(
 	length: c.ssize_t,
 	object_ids: []string,
 	error_: ^^glib.Error,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) -> b32 {
-	return builder_add_objects_from_string_c(
-		builder,
-		buffer,
-		length,
-		glib.cstrv(object_ids, allocator),
-		error_,
-	)
+	_cv_2 := glib.cstrv(object_ids, allocator)
+	defer glib.cstrv_free(_cv_2, allocator)
+	return builder_add_objects_from_string_c(builder, buffer, length, _cv_2, error_)
 }
 builder_add_objects_from_string_err :: proc(
 	builder: ^Builder,
@@ -43284,11 +43284,13 @@ constraint_layout_add_constraints_from_descriptionv_strings :: proc(
 	vspacing: c.int,
 	views: ^glib.HashTable,
 	error_: ^^glib.Error,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) -> ^glib.List {
+	_cv_0 := glib.cstrv(lines, allocator)
+	defer glib.cstrv_free(_cv_0, allocator)
 	return constraint_layout_add_constraints_from_descriptionv_c(
 		layout,
-		glib.cstrv(lines, allocator),
+		_cv_0,
 		n_lines,
 		hspacing,
 		vspacing,
@@ -43345,9 +43347,11 @@ constraint_layout_add_constraints_from_descriptionv :: proc {
 }
 drop_down_new_from_strings_strings :: proc(
 	strings: []string,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) -> ^DropDown {
-	return drop_down_new_from_strings_c(glib.cstrv(strings, allocator))
+	_cv_0 := glib.cstrv(strings, allocator)
+	defer glib.cstrv_free(_cv_0, allocator)
+	return drop_down_new_from_strings_c(_cv_0)
 }
 drop_down_new_from_strings :: proc {
 	drop_down_new_from_strings_c,
@@ -43508,9 +43512,11 @@ file_dialog_select_multiple_folders_finish :: proc {
 file_filter_add_mime_types_strings :: proc(
 	filter: ^FileFilter,
 	mime_types: []string,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) {
-	file_filter_add_mime_types_c(filter, glib.cstrv(mime_types, allocator))
+	_cv_0 := glib.cstrv(mime_types, allocator)
+	defer glib.cstrv_free(_cv_0, allocator)
+	file_filter_add_mime_types_c(filter, _cv_0)
 }
 file_filter_add_mime_types :: proc {
 	file_filter_add_mime_types_c,
@@ -43787,17 +43793,11 @@ icon_theme_lookup_icon_strings :: proc(
 	scale: c.int,
 	direction: TextDirection,
 	flags: IconLookupFlags,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) -> ^IconPaintable {
-	return icon_theme_lookup_icon_c(
-		self,
-		icon_name,
-		glib.cstrv(fallbacks, allocator),
-		size,
-		scale,
-		direction,
-		flags,
-	)
+	_cv_1 := glib.cstrv(fallbacks, allocator)
+	defer glib.cstrv_free(_cv_1, allocator)
+	return icon_theme_lookup_icon_c(self, icon_name, _cv_1, size, scale, direction, flags)
 }
 icon_theme_lookup_icon :: proc {
 	icon_theme_lookup_icon_c,
@@ -43806,9 +43806,11 @@ icon_theme_lookup_icon :: proc {
 icon_theme_set_resource_path_strings :: proc(
 	self: ^IconTheme,
 	path: []string,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) {
-	icon_theme_set_resource_path_c(self, glib.cstrv(path, allocator))
+	_cv_0 := glib.cstrv(path, allocator)
+	defer glib.cstrv_free(_cv_0, allocator)
+	icon_theme_set_resource_path_c(self, _cv_0)
 }
 icon_theme_set_resource_path :: proc {
 	icon_theme_set_resource_path_c,
@@ -43817,9 +43819,11 @@ icon_theme_set_resource_path :: proc {
 icon_theme_set_search_path_strings :: proc(
 	self: ^IconTheme,
 	path: []string,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) {
-	icon_theme_set_search_path_c(self, glib.cstrv(path, allocator))
+	_cv_0 := glib.cstrv(path, allocator)
+	defer glib.cstrv_free(_cv_0, allocator)
+	icon_theme_set_search_path_c(self, _cv_0)
 }
 icon_theme_set_search_path :: proc {
 	icon_theme_set_search_path_c,
@@ -44524,9 +44528,11 @@ scale_button_new_strings :: proc(
 	max_: c.double,
 	step: c.double,
 	icons: []string,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) -> ^ScaleButton {
-	return scale_button_new_c(min_, max_, step, glib.cstrv(icons, allocator))
+	_cv_3 := glib.cstrv(icons, allocator)
+	defer glib.cstrv_free(_cv_3, allocator)
+	return scale_button_new_c(min_, max_, step, _cv_3)
 }
 scale_button_new :: proc {
 	scale_button_new_c,
@@ -44535,9 +44541,11 @@ scale_button_new :: proc {
 scale_button_set_icons_strings :: proc(
 	button: ^ScaleButton,
 	icons: []string,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) {
-	scale_button_set_icons_c(button, glib.cstrv(icons, allocator))
+	_cv_0 := glib.cstrv(icons, allocator)
+	defer glib.cstrv_free(_cv_0, allocator)
+	scale_button_set_icons_c(button, _cv_0)
 }
 scale_button_set_icons :: proc {
 	scale_button_set_icons_c,
@@ -44697,11 +44705,10 @@ spin_button_get_range :: proc {
 	spin_button_get_range_c,
 	spin_button_get_range_vals,
 }
-string_list_new_strings :: proc(
-	strings: []string,
-	allocator := context.temp_allocator,
-) -> ^StringList {
-	return string_list_new_c(glib.cstrv(strings, allocator))
+string_list_new_strings :: proc(strings: []string, allocator := context.allocator) -> ^StringList {
+	_cv_0 := glib.cstrv(strings, allocator)
+	defer glib.cstrv_free(_cv_0, allocator)
+	return string_list_new_c(_cv_0)
 }
 string_list_new :: proc {
 	string_list_new_c,
@@ -44712,9 +44719,11 @@ string_list_splice_strings :: proc(
 	position: c.uint,
 	n_removals: c.uint,
 	additions: []string,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) {
-	string_list_splice_c(self, position, n_removals, glib.cstrv(additions, allocator))
+	_cv_2 := glib.cstrv(additions, allocator)
+	defer glib.cstrv_free(_cv_2, allocator)
+	string_list_splice_c(self, position, n_removals, _cv_2)
 }
 string_list_splice :: proc {
 	string_list_splice_c,
@@ -45741,9 +45750,11 @@ widget_measure :: proc {
 widget_set_css_classes_strings :: proc(
 	widget: ^Widget,
 	classes: []string,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) {
-	widget_set_css_classes_c(widget, glib.cstrv(classes, allocator))
+	_cv_0 := glib.cstrv(classes, allocator)
+	defer glib.cstrv_free(_cv_0, allocator)
+	widget_set_css_classes_c(widget, _cv_0)
 }
 widget_set_css_classes :: proc {
 	widget_set_css_classes_c,
@@ -45840,15 +45851,13 @@ file_chooser_add_choice_strings :: proc(
 	label: cstring,
 	options: []string,
 	option_labels: []string,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) {
-	file_chooser_add_choice_c(
-		chooser,
-		id,
-		label,
-		glib.cstrv(options, allocator),
-		glib.cstrv(option_labels, allocator),
-	)
+	_cv_2 := glib.cstrv(options, allocator)
+	defer glib.cstrv_free(_cv_2, allocator)
+	_cv_3 := glib.cstrv(option_labels, allocator)
+	defer glib.cstrv_free(_cv_3, allocator)
+	file_chooser_add_choice_c(chooser, id, label, _cv_2, _cv_3)
 }
 file_chooser_add_choice :: proc {
 	file_chooser_add_choice_c,

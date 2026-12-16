@@ -67,6 +67,16 @@ cstrv :: proc(items: []string, allocator := context.temp_allocator) -> [^]cstrin
 	return raw_data(out)
 }
 
+cstrv_free :: proc(cv: [^]cstring, allocator := context.allocator) {
+	if cv == nil {
+		return
+	}
+	for i := 0; cv[i] != nil; i += 1 {
+		delete(cv[i], allocator)
+	}
+	runtime.mem_free(cv, allocator)
+}
+
 Glib_Log_Backend :: enum {
 	Default_Handler, // log_default_handler (simple, respects G_MESSAGES_DEBUG)
 	Structured, // log_structured_array (forwards CODE_FILE/CODE_LINE/CODE_FUNC to journald)

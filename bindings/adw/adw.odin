@@ -13179,9 +13179,11 @@ about_dialog_add_acknowledgement_section_strings :: proc(
 	self: ^AboutDialog,
 	name: cstring,
 	people: []string,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) {
-	about_dialog_add_acknowledgement_section_c(self, name, glib.cstrv(people, allocator))
+	_cv_1 := glib.cstrv(people, allocator)
+	defer glib.cstrv_free(_cv_1, allocator)
+	about_dialog_add_acknowledgement_section_c(self, name, _cv_1)
 }
 about_dialog_add_acknowledgement_section :: proc {
 	about_dialog_add_acknowledgement_section_c,
@@ -13191,9 +13193,11 @@ about_dialog_add_credit_section_strings :: proc(
 	self: ^AboutDialog,
 	name: cstring,
 	people: []string,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) {
-	about_dialog_add_credit_section_c(self, name, glib.cstrv(people, allocator))
+	_cv_1 := glib.cstrv(people, allocator)
+	defer glib.cstrv_free(_cv_1, allocator)
+	about_dialog_add_credit_section_c(self, name, _cv_1)
 }
 about_dialog_add_credit_section :: proc {
 	about_dialog_add_credit_section_c,
@@ -13202,9 +13206,11 @@ about_dialog_add_credit_section :: proc {
 about_dialog_set_artists_strings :: proc(
 	self: ^AboutDialog,
 	artists: []string,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) {
-	about_dialog_set_artists_c(self, glib.cstrv(artists, allocator))
+	_cv_0 := glib.cstrv(artists, allocator)
+	defer glib.cstrv_free(_cv_0, allocator)
+	about_dialog_set_artists_c(self, _cv_0)
 }
 about_dialog_set_artists :: proc {
 	about_dialog_set_artists_c,
@@ -13213,9 +13219,11 @@ about_dialog_set_artists :: proc {
 about_dialog_set_designers_strings :: proc(
 	self: ^AboutDialog,
 	designers: []string,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) {
-	about_dialog_set_designers_c(self, glib.cstrv(designers, allocator))
+	_cv_0 := glib.cstrv(designers, allocator)
+	defer glib.cstrv_free(_cv_0, allocator)
+	about_dialog_set_designers_c(self, _cv_0)
 }
 about_dialog_set_designers :: proc {
 	about_dialog_set_designers_c,
@@ -13224,9 +13232,11 @@ about_dialog_set_designers :: proc {
 about_dialog_set_developers_strings :: proc(
 	self: ^AboutDialog,
 	developers: []string,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) {
-	about_dialog_set_developers_c(self, glib.cstrv(developers, allocator))
+	_cv_0 := glib.cstrv(developers, allocator)
+	defer glib.cstrv_free(_cv_0, allocator)
+	about_dialog_set_developers_c(self, _cv_0)
 }
 about_dialog_set_developers :: proc {
 	about_dialog_set_developers_c,
@@ -13235,9 +13245,11 @@ about_dialog_set_developers :: proc {
 about_dialog_set_documenters_strings :: proc(
 	self: ^AboutDialog,
 	documenters: []string,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) {
-	about_dialog_set_documenters_c(self, glib.cstrv(documenters, allocator))
+	_cv_0 := glib.cstrv(documenters, allocator)
+	defer glib.cstrv_free(_cv_0, allocator)
+	about_dialog_set_documenters_c(self, _cv_0)
 }
 about_dialog_set_documenters :: proc {
 	about_dialog_set_documenters_c,
@@ -13247,9 +13259,11 @@ about_window_add_acknowledgement_section_strings :: proc(
 	self: ^AboutWindow,
 	name: cstring,
 	people: []string,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) {
-	about_window_add_acknowledgement_section_c(self, name, glib.cstrv(people, allocator))
+	_cv_1 := glib.cstrv(people, allocator)
+	defer glib.cstrv_free(_cv_1, allocator)
+	about_window_add_acknowledgement_section_c(self, name, _cv_1)
 }
 about_window_add_acknowledgement_section :: proc {
 	about_window_add_acknowledgement_section_c,
@@ -13259,9 +13273,11 @@ about_window_add_credit_section_strings :: proc(
 	self: ^AboutWindow,
 	name: cstring,
 	people: []string,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) {
-	about_window_add_credit_section_c(self, name, glib.cstrv(people, allocator))
+	_cv_1 := glib.cstrv(people, allocator)
+	defer glib.cstrv_free(_cv_1, allocator)
+	about_window_add_credit_section_c(self, name, _cv_1)
 }
 about_window_add_credit_section :: proc {
 	about_window_add_credit_section_c,
@@ -13270,9 +13286,11 @@ about_window_add_credit_section :: proc {
 about_window_set_artists_strings :: proc(
 	self: ^AboutWindow,
 	artists: []string,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) {
-	about_window_set_artists_c(self, glib.cstrv(artists, allocator))
+	_cv_0 := glib.cstrv(artists, allocator)
+	defer glib.cstrv_free(_cv_0, allocator)
+	about_window_set_artists_c(self, _cv_0)
 }
 about_window_set_artists :: proc {
 	about_window_set_artists_c,
@@ -13281,9 +13299,11 @@ about_window_set_artists :: proc {
 about_window_set_designers_strings :: proc(
 	self: ^AboutWindow,
 	designers: []string,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) {
-	about_window_set_designers_c(self, glib.cstrv(designers, allocator))
+	_cv_0 := glib.cstrv(designers, allocator)
+	defer glib.cstrv_free(_cv_0, allocator)
+	about_window_set_designers_c(self, _cv_0)
 }
 about_window_set_designers :: proc {
 	about_window_set_designers_c,
@@ -13292,9 +13312,11 @@ about_window_set_designers :: proc {
 about_window_set_developers_strings :: proc(
 	self: ^AboutWindow,
 	developers: []string,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) {
-	about_window_set_developers_c(self, glib.cstrv(developers, allocator))
+	_cv_0 := glib.cstrv(developers, allocator)
+	defer glib.cstrv_free(_cv_0, allocator)
+	about_window_set_developers_c(self, _cv_0)
 }
 about_window_set_developers :: proc {
 	about_window_set_developers_c,
@@ -13303,9 +13325,11 @@ about_window_set_developers :: proc {
 about_window_set_documenters_strings :: proc(
 	self: ^AboutWindow,
 	documenters: []string,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) {
-	about_window_set_documenters_c(self, glib.cstrv(documenters, allocator))
+	_cv_0 := glib.cstrv(documenters, allocator)
+	defer glib.cstrv_free(_cv_0, allocator)
+	about_window_set_documenters_c(self, _cv_0)
 }
 about_window_set_documenters :: proc {
 	about_window_set_documenters_c,
@@ -13317,9 +13341,11 @@ breakpoint_add_settersv_strings :: proc(
 	objects: [^]^gobject.Object,
 	names: []string,
 	values: [^]^gobject.Value,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) {
-	breakpoint_add_settersv_c(self, n_setters, objects, glib.cstrv(names, allocator), values)
+	_cv_2 := glib.cstrv(names, allocator)
+	defer glib.cstrv_free(_cv_2, allocator)
+	breakpoint_add_settersv_c(self, n_setters, objects, _cv_2, values)
 }
 breakpoint_add_settersv :: proc {
 	breakpoint_add_settersv_c,
@@ -13336,9 +13362,11 @@ navigation_view_replace_with_tags_strings :: proc(
 	self: ^NavigationView,
 	tags: []string,
 	n_tags: c.int,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) {
-	navigation_view_replace_with_tags_c(self, glib.cstrv(tags, allocator), n_tags)
+	_cv_0 := glib.cstrv(tags, allocator)
+	defer glib.cstrv_free(_cv_0, allocator)
+	navigation_view_replace_with_tags_c(self, _cv_0, n_tags)
 }
 navigation_view_replace_with_tags_slice :: proc(self: ^NavigationView, tags: []cstring) {
 	navigation_view_replace_with_tags_c(self, raw_data(tags), c.int(len(tags)))

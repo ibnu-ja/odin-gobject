@@ -1847,9 +1847,11 @@ pixbuf_new_from_stream_finish :: proc {
 }
 pixbuf_new_from_xpm_data_strings :: proc(
 	data: []string,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) -> ^Pixbuf {
-	return pixbuf_new_from_xpm_data_c(glib.cstrv(data, allocator))
+	_cv_0 := glib.cstrv(data, allocator)
+	defer glib.cstrv_free(_cv_0, allocator)
+	return pixbuf_new_from_xpm_data_c(_cv_0)
 }
 pixbuf_new_from_xpm_data :: proc {
 	pixbuf_new_from_xpm_data_c,
@@ -1875,17 +1877,13 @@ pixbuf_save_to_bufferv_strings :: proc(
 	option_keys: []string,
 	option_values: []string,
 	error_: ^^glib.Error,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) -> b32 {
-	return pixbuf_save_to_bufferv_c(
-		pixbuf,
-		buffer,
-		buffer_size,
-		type_,
-		glib.cstrv(option_keys, allocator),
-		glib.cstrv(option_values, allocator),
-		error_,
-	)
+	_cv_3 := glib.cstrv(option_keys, allocator)
+	defer glib.cstrv_free(_cv_3, allocator)
+	_cv_4 := glib.cstrv(option_values, allocator)
+	defer glib.cstrv_free(_cv_4, allocator)
+	return pixbuf_save_to_bufferv_c(pixbuf, buffer, buffer_size, type_, _cv_3, _cv_4, error_)
 }
 pixbuf_save_to_bufferv_err :: proc(
 	pixbuf: ^Pixbuf,
@@ -1923,17 +1921,13 @@ pixbuf_save_to_callbackv_strings :: proc(
 	option_keys: []string,
 	option_values: []string,
 	error_: ^^glib.Error,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) -> b32 {
-	return pixbuf_save_to_callbackv_c(
-		pixbuf,
-		save_func,
-		user_data,
-		type_,
-		glib.cstrv(option_keys, allocator),
-		glib.cstrv(option_values, allocator),
-		error_,
-	)
+	_cv_3 := glib.cstrv(option_keys, allocator)
+	defer glib.cstrv_free(_cv_3, allocator)
+	_cv_4 := glib.cstrv(option_values, allocator)
+	defer glib.cstrv_free(_cv_4, allocator)
+	return pixbuf_save_to_callbackv_c(pixbuf, save_func, user_data, type_, _cv_3, _cv_4, error_)
 }
 pixbuf_save_to_callbackv_err :: proc(
 	pixbuf: ^Pixbuf,
@@ -1971,17 +1965,13 @@ pixbuf_save_to_streamv_strings :: proc(
 	option_values: []string,
 	cancellable: ^gio.Cancellable,
 	error_: ^^glib.Error,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) -> b32 {
-	return pixbuf_save_to_streamv_c(
-		pixbuf,
-		stream,
-		type_,
-		glib.cstrv(option_keys, allocator),
-		glib.cstrv(option_values, allocator),
-		cancellable,
-		error_,
-	)
+	_cv_2 := glib.cstrv(option_keys, allocator)
+	defer glib.cstrv_free(_cv_2, allocator)
+	_cv_3 := glib.cstrv(option_values, allocator)
+	defer glib.cstrv_free(_cv_3, allocator)
+	return pixbuf_save_to_streamv_c(pixbuf, stream, type_, _cv_2, _cv_3, cancellable, error_)
 }
 pixbuf_save_to_streamv_err :: proc(
 	pixbuf: ^Pixbuf,
@@ -2020,14 +2010,18 @@ pixbuf_save_to_streamv_async_strings :: proc(
 	cancellable: ^gio.Cancellable,
 	callback: gio.AsyncReadyCallback,
 	user_data: rawptr,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) {
+	_cv_2 := glib.cstrv(option_keys, allocator)
+	defer glib.cstrv_free(_cv_2, allocator)
+	_cv_3 := glib.cstrv(option_values, allocator)
+	defer glib.cstrv_free(_cv_3, allocator)
 	pixbuf_save_to_streamv_async_c(
 		pixbuf,
 		stream,
 		type_,
-		glib.cstrv(option_keys, allocator),
-		glib.cstrv(option_values, allocator),
+		_cv_2,
+		_cv_3,
 		cancellable,
 		callback,
 		user_data,
@@ -2044,16 +2038,13 @@ pixbuf_savev_strings :: proc(
 	option_keys: []string,
 	option_values: []string,
 	error_: ^^glib.Error,
-	allocator := context.temp_allocator,
+	allocator := context.allocator,
 ) -> b32 {
-	return pixbuf_savev_c(
-		pixbuf,
-		filename,
-		type_,
-		glib.cstrv(option_keys, allocator),
-		glib.cstrv(option_values, allocator),
-		error_,
-	)
+	_cv_2 := glib.cstrv(option_keys, allocator)
+	defer glib.cstrv_free(_cv_2, allocator)
+	_cv_3 := glib.cstrv(option_values, allocator)
+	defer glib.cstrv_free(_cv_3, allocator)
+	return pixbuf_savev_c(pixbuf, filename, type_, _cv_2, _cv_3, error_)
 }
 pixbuf_savev_err :: proc(
 	pixbuf: ^Pixbuf,
