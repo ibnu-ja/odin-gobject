@@ -25,7 +25,8 @@ pkg_config_for() {
         pango) echo "pango" ;;
         pangocairo) echo "pangocairo" ;;
         graphene) echo "graphene-1.0" ;;
-        gdk|gsk|gtk) echo "gtk4" ;;
+        gtk) echo "gtk4 gtk4-unix-print" ;;
+        gdk|gsk) echo "gtk4" ;;
         adw) echo "libadwaita-1" ;;
         gst) echo "gstreamer-1.0" ;;
         *) echo "" ;;

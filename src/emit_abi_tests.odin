@@ -5,7 +5,7 @@ import "core:os"
 import "core:strconv"
 import "core:strings"
 
-// Types that are not exposed as complete types in the library's umbrella C headers.
+// Types that are not exposed as complete types in the library's public C headers.
 abi_skip_type :: proc(ns_name, c_type: string) -> bool {
 	if len(c_type) == 0 {
 		return true
@@ -21,29 +21,18 @@ abi_skip_type :: proc(ns_name, c_type: string) -> bool {
 		     "GdkPixbufAnimationClass",
 		     "GdkPixbufAnimationIter",
 		     "GdkPixbufAnimationIterClass",
-		     "GdkPixbufFormat",
-		     "GdkPixbufModule",
-		     "GdkPixbufModulePattern":
+		     "GdkPixbufFormat":
 			return true
 		}
 	case "Gio":
-		switch c_type {
-		case "GSettingsBackend", "GSettingsBackendClass", "GThreadedResolverClass":
-			return true
-		}
-	case "GObject":
-		if c_type == "GTypeCValue" {
-			return true
-		}
-	case "HarfBuzz":
-		if strings.has_prefix(c_type, "hb_aat_") || strings.has_prefix(c_type, "hb_ot_") {
+		if c_type == "GThreadedResolverClass" {
 			return true
 		}
 	}
 	return false
 }
 
-// Constants/enum identifiers not exposed as integer expressions in the umbrella C headers.
+// Constants/enum identifiers not exposed as integer expressions in the public C headers.
 abi_skip_const :: proc(ns_name, c_id: string) -> bool {
 	if len(c_id) == 0 {
 		return true
@@ -53,9 +42,13 @@ abi_skip_const :: proc(ns_name, c_id: string) -> bool {
 	}
 	switch ns_name {
 	case "GLib":
+		when ODIN_OS != .Windows {
+			if c_id == "G_WIN32_MSG_HANDLE" {
+				return true
+			}
+		}
 		// Platform/compiler-dependent macro constants that vary by build flags/C standard.
-		if c_id == "G_WIN32_MSG_HANDLE" ||
-		   c_id == "G_ANALYZER_ANALYZING" ||
+		if c_id == "G_ANALYZER_ANALYZING" ||
 		   c_id == "G_C_STD_VERSION" ||
 		   c_id == "GLIB_VERSION_MIN_REQUIRED" ||
 		   strings.has_prefix(c_id, "g_macro__has_attribute") {
@@ -65,10 +58,6 @@ abi_skip_const :: proc(ns_name, c_id: string) -> bool {
 		if strings.has_prefix(c_id, "G_MODULE_IMPL_") {
 			return true
 		}
-	case "GObject":
-		if c_id == "G_VALUE_COLLECT_FORMAT_MAX_LENGTH" {
-			return true
-		}
 	case "Gst":
 		// Patch version differs between distro libgstreamer and vendored gir-files.
 		if c_id == "GST_VERSION_MICRO" {
@@ -76,13 +65,39 @@ abi_skip_const :: proc(ns_name, c_id: string) -> bool {
 		}
 	case "HarfBuzz":
 		// Version macros drift between distro libharfbuzz and vendored gir-files.
-		if strings.has_prefix(c_id, "HB_AAT_") ||
-		   strings.has_prefix(c_id, "HB_OT_") ||
-		   strings.has_prefix(c_id, "HB_VERSION_") {
+		if strings.has_prefix(c_id, "HB_VERSION_") {
 			return true
 		}
 	}
 	return false
+}
+
+// Extra preprocessor defines and #includes not listed in the GIR <c:include> tag.
+emit_abi_extra_headers :: proc(w: ^Writer, ns_name: string) {
+	switch ns_name {
+	case "GdkPixbuf":
+		writer_line(w, "#define GDK_PIXBUF_ENABLE_BACKEND")
+	case "Gio":
+		writer_line(w, "#define G_SETTINGS_ENABLE_BACKEND 1")
+	}
+}
+
+emit_abi_post_headers :: proc(w: ^Writer, ns_name: string) {
+	switch ns_name {
+	case "GdkPixbuf":
+		writer_line(w, "#include <gdk-pixbuf/gdk-pixdata.h>")
+	case "Gio":
+		writer_line(w, "#include <gio/gsettingsbackend.h>")
+	case "GObject":
+		writer_line(w, "#include <gobject/gvaluecollector.h>")
+	case "Gtk":
+		when ODIN_OS == .Linux {
+			writer_line(w, "#include <gtk/gtkunixprint.h>")
+		}
+	case "HarfBuzz":
+		writer_line(w, "#include <hb-ot.h>")
+		writer_line(w, "#include <hb-aat.h>")
+	}
 }
 
 is_abi_int_const :: proc(k: Gir_Constant) -> bool {
@@ -138,6 +153,7 @@ emit_abi_tests_for_ns :: proc(
 	_ = os.make_directory(pkg_dir)
 
 	used_types := make(map[string]bool, 256, r.allocator)
+	used_enums := make(map[string]bool, 128, r.allocator)
 	used_consts := make(map[string]bool, 512, r.allocator)
 
 	lc := writer_init(r.allocator)
@@ -147,13 +163,18 @@ emit_abi_tests_for_ns :: proc(
 
 	writer_line(&lc, "#include <stdio.h>")
 	writer_line(&lc, "#include <stdalign.h>")
+	emit_abi_extra_headers(&lc, ns_name)
 	writer_line(&cc, "#include <stdio.h>")
 	writer_line(&cc, "#include <stdint.h>")
 	writer_line(&cc, "#include <inttypes.h>")
+	emit_abi_extra_headers(&cc, ns_name)
 	for inc in repo.c_includes {
 		writer_linef(&lc, "#include <%s>", inc)
 		writer_linef(&cc, "#include <%s>", inc)
 	}
+	emit_abi_post_headers(&lc, ns_name)
+	emit_abi_post_headers(&cc, ns_name)
+
 	writer_blank(&lc)
 	writer_line(&lc, "int main(void) {")
 	writer_indent(&lc)
@@ -210,19 +231,29 @@ emit_abi_tests_for_ns :: proc(
 		count^ += 1
 	}
 
-	// Track top-level names already claimed by aliases/enums/bitfields/constants so
-	// we match emit_namespace's `used` set and never reference a skipped duplicate.
+	// Track top-level names already claimed by aliases/constants so we match
+	// emit_namespace's `used` set and never reference a skipped duplicate.
 	for a in ns.aliases {
 		used_types[escape_ident(a.name, r.allocator)] = true
+		used_enums[escape_ident(a.name, r.allocator)] = true
 	}
 	for k in ns.constants {
 		used_types[escape_ident(k.name, r.allocator)] = true
+		used_enums[escape_ident(k.name, r.allocator)] = true
 	}
+
+	// Enum layout checks (sizeof / alignof)
 	for e in ns.enums {
-		used_types[escape_ident(e.name, r.allocator)] = true
+		if e.is_bitfield {
+			continue
+		}
+		ename := escape_ident(e.name, r.allocator)
+		emit_layout_pair(&lc, &lo, e.c_type, ename, &used_enums, &layout_count, r, ns_name)
+		used_types[ename] = true
 	}
 	for b in ns.bitfields {
-		used_types[escape_ident(b.name, r.allocator)] = true
+		bname := escape_ident(b.name, r.allocator)
+		used_types[bname] = true
 	}
 
 	for rec in ns.records {
@@ -284,6 +315,62 @@ emit_abi_tests_for_ns :: proc(
 				mn,
 			)
 			const_count += 1
+		}
+	}
+
+	// Bitfield flag value checks (single-bit enum flags + zero/composite masks)
+	for b in ns.bitfields {
+		bname := escape_ident(b.name, r.allocator)
+		has_single_bit := false
+		for m in b.members {
+			if v, ok := strconv.parse_u64(m.value); ok {
+				if _, is_pow2 := bit_position(v); is_pow2 {
+					has_single_bit = true
+					break
+				}
+			}
+		}
+		if !has_single_bit {
+			continue
+		}
+		flag_name := fmt.aprintf("%s_Flag", bname, allocator = r.allocator)
+		seen_flags := make(map[string]bool, len(b.members), r.allocator)
+		seen_bits := make(map[int]bool, len(b.members), r.allocator)
+		for m in b.members {
+			if abi_skip_const(ns_name, m.c_identifier) || used_consts[m.c_identifier] {
+				continue
+			}
+			uval: u64
+			if v, ok := strconv.parse_u64(m.value); ok {
+				uval = v
+			} else if sv, ok := strconv.parse_i64(m.value); ok {
+				uval = u64(u32(i32(sv)))
+			} else {
+				continue
+			}
+			mn := member_ident(m.name, r.allocator)
+			if pos, is_pow2 := bit_position(uval); is_pow2 {
+				if seen_bits[pos] || seen_flags[mn] {
+					continue
+				}
+				seen_bits[pos] = true
+				seen_flags[mn] = true
+				used_consts[m.c_identifier] = true
+				writer_linef(
+					&cc,
+					`printf("%s = %%" PRIu64 "\n", (uint64_t)(uint32_t)(%s));`,
+					m.c_identifier,
+					m.c_identifier,
+				)
+				writer_linef(
+					&co,
+					`fmt.printf("%s = %%d\n", u64(1) << uint(pkg.%s.%s))`,
+					m.c_identifier,
+					flag_name,
+					mn,
+				)
+				const_count += 1
+			}
 		}
 	}
 
