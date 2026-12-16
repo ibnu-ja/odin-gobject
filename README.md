@@ -189,7 +189,7 @@ For a full Meson + Flatpak + Blueprint template, see [odin-adw-app-template](htt
 
 ### `gio`
 
-`g_application_run` expects C `argc` and `argv` arguments, while Odin uses `os.args` (`[]string`). `gio.application_run_args` converts `os.args` (or any `[]string` you pass) using `context.temp_allocator`:
+`g_application_run` expects C `argc` and `argv` arguments, while Odin uses `os.args` (`[]string`). `gio.application_run_args` converts `os.args` (or any `[]string` you pass) and cleans up the temporary C strings when it returns:
 
 ```odin
 app := gtk.application_new("com.example.HelloOdin", gio.ApplicationFlags_DEFAULT_FLAGS)
@@ -554,6 +554,18 @@ on_clicked :: proc "c" (_: ^gtk.Button, user_data: rawptr) {
 ```
 
 If you do not have a saved `App_State`, `context = runtime.default_context()` works too. Keep in mind it uses Odin's default logger unless you reassign `context.logger`.
+
+In a recurring callback (such as a timer or button handler) that calls `glib.cstrv` or `*_strings` overloads repeatedly, add `defer free_all(context.temp_allocator)` after restoring `context` so temporary strings do not accumulate while the app runs:
+
+```odin
+on_clicked :: proc "c" (_: ^gtk.Button, user_data: rawptr) {
+	state := (^App_State)(user_data)
+	context = state.ctx
+	defer free_all(context.temp_allocator)
+
+	adw.about_dialog_set_developers(dlg, []string{"John Doe"})
+}
+```
 
 ## Generating & Testing
 

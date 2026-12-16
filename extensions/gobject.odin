@@ -149,8 +149,10 @@ object_new_props_raw :: proc(object_type: c.size_t, props: ..Prop) -> rawptr {
 	if len(props) == 0 {
 		return object_new_with_properties_raw(object_type, 0, nil, nil)
 	}
-	names := make([]cstring, len(props), context.temp_allocator)
-	values := make([]Value, len(props), context.temp_allocator)
+	names := make([]cstring, len(props))
+	values := make([]Value, len(props))
+	defer delete(names)
+	defer delete(values)
 	for p, i in props {
 		names[i] = p.name
 		init_prop_value(&values[i], p.value)
@@ -332,7 +334,8 @@ signal_emit :: proc(instance: rawptr, signal_id: c.uint, args: ..Prop_Value) {
 		return
 	}
 	inst := cast(^TypeInstance)instance
-	params := make([]Value, 1 + len(args), context.temp_allocator)
+	params := make([]Value, 1 + len(args))
+	defer delete(params)
 	_ = value_init(&params[0], inst.g_class.g_type)
 	value_set_instance(&params[0], instance)
 	for arg, i in args {

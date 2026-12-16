@@ -180,11 +180,16 @@ glib_logger_proc :: proc(
 		if domain == nil {
 			domain = ""
 		}
-		c_msg := strings.clone_to_cstring(text, context.temp_allocator)
-		c_file := strings.clone_to_cstring(location.file_path, context.temp_allocator)
-		c_func := strings.clone_to_cstring(location.procedure, context.temp_allocator)
-		line_str := fmt.tprintf("%d", location.line)
-		c_line := strings.clone_to_cstring(line_str, context.temp_allocator)
+		c_msg := strings.clone_to_cstring(text)
+		defer delete(c_msg)
+		c_file := strings.clone_to_cstring(location.file_path)
+		defer delete(c_file)
+		c_func := strings.clone_to_cstring(location.procedure)
+		defer delete(c_func)
+		line_buf: [32]u8
+		line_str := fmt.bprintf(line_buf[:], "%d", location.line)
+		c_line := strings.clone_to_cstring(line_str)
+		defer delete(c_line)
 
 		fields := [5]LogField {
 			{key = "GLIB_DOMAIN", value = rawptr(domain), length = -1},
@@ -198,9 +203,11 @@ glib_logger_proc :: proc(
 	}
 
 	// Default handler formats optional Odin location prefix into the message string.
-	b := strings.builder_make(context.temp_allocator)
+	b := strings.builder_make()
+	defer strings.builder_destroy(&b)
 	log.do_location_header(options, &b, location)
 	strings.write_string(&b, text)
-	c_msg := strings.clone_to_cstring(strings.to_string(b), context.temp_allocator)
+	c_msg := strings.clone_to_cstring(strings.to_string(b))
+	defer delete(c_msg)
 	log_default_handler(data.domain, flags, c_msg, nil)
 }
