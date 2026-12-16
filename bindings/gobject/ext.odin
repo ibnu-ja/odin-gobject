@@ -11,7 +11,7 @@ foreign gobject_lib {
 	@(link_name = "g_type_register_static_simple")
 	type_register_static_simple :: proc(parent_type: c.size_t, type_name: cstring, class_size: c.uint, class_init: ClassInitFunc, instance_size: c.uint, instance_init: InstanceInitFunc, flags: TypeFlags) -> c.size_t ---
 	@(link_name = "g_object_new_with_properties")
-	object_new_with_properties :: proc(object_type: c.size_t, n_properties: c.uint, names: [^]cstring, values: [^]Value) -> rawptr ---
+	object_new_with_properties_raw :: proc(object_type: c.size_t, n_properties: c.uint, names: [^]cstring, values: [^]Value) -> rawptr ---
 	@(link_name = "g_signal_connect_data")
 	signal_connect_data :: proc(instance: rawptr, detailed_signal: cstring, c_handler: Callback, data: rawptr, destroy_data: ClosureNotify, connect_flags: ConnectFlags) -> c.ulong ---
 }
@@ -109,9 +109,24 @@ object_prop :: proc "contextless" (gtype: c.size_t, value: rawptr) -> Prop_Value
 	return Prop_Object{gtype = gtype, value = cast(^Object)value}
 }
 
-object_new_props :: proc(object_type: c.size_t, props: ..Prop) -> rawptr {
+object_new_with_properties_typed :: proc "c" (
+	$T: typeid,
+	object_type: c.size_t,
+	n_properties: c.uint,
+	names: [^]cstring,
+	values: [^]Value,
+) -> ^T {
+	return cast(^T)object_new_with_properties_raw(object_type, n_properties, names, values)
+}
+
+object_new_with_properties :: proc {
+	object_new_with_properties_raw,
+	object_new_with_properties_typed,
+}
+
+object_new_props_raw :: proc(object_type: c.size_t, props: ..Prop) -> rawptr {
 	if len(props) == 0 {
-		return object_new_with_properties(object_type, 0, nil, nil)
+		return object_new_with_properties_raw(object_type, 0, nil, nil)
 	}
 	names := make([]cstring, len(props), context.temp_allocator)
 	values := make([]Value, len(props), context.temp_allocator)
@@ -135,12 +150,21 @@ object_new_props :: proc(object_type: c.size_t, props: ..Prop) -> rawptr {
 	defer for i in 0 ..< len(values) {
 		value_unset(&values[i])
 	}
-	return object_new_with_properties(
+	return object_new_with_properties_raw(
 		object_type,
 		c.uint(len(props)),
 		raw_data(names),
 		raw_data(values),
 	)
+}
+
+object_new_props_typed :: proc($T: typeid, object_type: c.size_t, props: ..Prop) -> ^T {
+	return cast(^T)object_new_props_raw(object_type, ..props)
+}
+
+object_new_props :: proc {
+	object_new_props_raw,
+	object_new_props_typed,
 }
 
 value_init_int :: proc(val: ^Value, v: c.int) {

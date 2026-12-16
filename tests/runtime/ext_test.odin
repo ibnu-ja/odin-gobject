@@ -75,6 +75,11 @@ test_register_type_once_and_object_new_props :: proc(t: ^testing.T) {
 	testing.expect(t, obj != nil, "object_new_props returned nil")
 	testing.expect_value(t, obj.value, c.int(42))
 	gobject.object_unref(gobject.as_object(obj))
+
+	typed_obj := gobject.object_new_props(Test_Obj, t1)
+	testing.expect(t, typed_obj != nil, "typed object_new_props returned nil")
+	testing.expect_value(t, typed_obj.value, c.int(42))
+	gobject.object_unref(gobject.as_object(typed_obj))
 }
 
 @(test)
@@ -93,6 +98,7 @@ test_error_and_list_helpers :: proc(t: ^testing.T) {
 	testing.expect(t, glib.slist_next(nil) == nil)
 	testing.expect_value(t, glib.ptr_array_len(nil), 0)
 	testing.expect(t, glib.ptr_array_get(nil, 0) == nil)
+	testing.expect(t, glib.ptr_array_get(int, nil, 0) == nil)
 
 	cv := glib.cstrv([]string{"alpha", "beta"})
 	testing.expect_value(t, cv[0], cstring("alpha"))

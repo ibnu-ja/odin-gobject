@@ -42,11 +42,20 @@ ptr_array_len :: proc "contextless" (a: ^PtrArray) -> int {
 	return int(a.len_)
 }
 
-ptr_array_get :: proc "contextless" (a: ^PtrArray, i: int) -> rawptr {
+ptr_array_get_raw :: proc "contextless" (a: ^PtrArray, i: int) -> rawptr {
 	if a == nil || i < 0 || i >= int(a.len_) || a.pdata == nil {
 		return nil
 	}
 	return ([^]rawptr)(a.pdata)[i]
+}
+
+ptr_array_get_typed :: proc "contextless" ($T: typeid, a: ^PtrArray, i: int) -> ^T {
+	return cast(^T)ptr_array_get_raw(a, i)
+}
+
+ptr_array_get :: proc {
+	ptr_array_get_raw,
+	ptr_array_get_typed,
 }
 
 cstrv :: proc(items: []string, allocator := context.temp_allocator) -> [^]cstring {
