@@ -14,8 +14,11 @@ foreign gobject_lib {
 	object_new_with_properties_raw :: proc(object_type: c.size_t, n_properties: c.uint, names: [^]cstring, values: [^]Value) -> rawptr ---
 	@(link_name = "g_signal_connect_data")
 	signal_connect_data :: proc(instance: rawptr, detailed_signal: cstring, c_handler: Callback, data: rawptr, destroy_data: ClosureNotify, connect_flags: ConnectFlags) -> c.ulong ---
+	@(link_name = "g_signal_newv")
+	signal_newv :: proc(signal_name: cstring, itype: c.size_t, signal_flags: SignalFlags, class_closure: ^Closure, accumulator: SignalAccumulator, accu_data: rawptr, c_marshaller: SignalCMarshaller, return_type: c.size_t, n_params: c.uint, param_types: [^]c.size_t) -> c.uint ---
 }
 
+G_TYPE_NONE :: c.size_t(1 << 2)
 G_TYPE_BOOLEAN :: c.size_t(5 << 2)
 G_TYPE_INT :: c.size_t(6 << 2)
 G_TYPE_STRING :: c.size_t(16 << 2)
@@ -124,6 +127,24 @@ object_new_with_properties :: proc {
 	object_new_with_properties_typed,
 }
 
+@(private)
+init_prop_value :: proc(val: ^Value, pv: Prop_Value) {
+	switch v in pv {
+	case cstring:
+		value_init_string(val, v)
+	case c.int:
+		value_init_int(val, v)
+	case bool:
+		value_init_bool(val, v)
+	case Prop_Flags:
+		_ = value_init(val, v.gtype)
+		value_set_flags(val, v.value)
+	case Prop_Object:
+		_ = value_init(val, v.gtype)
+		value_set_object(val, v.value)
+	}
+}
+
 object_new_props_raw :: proc(object_type: c.size_t, props: ..Prop) -> rawptr {
 	if len(props) == 0 {
 		return object_new_with_properties_raw(object_type, 0, nil, nil)
@@ -132,20 +153,7 @@ object_new_props_raw :: proc(object_type: c.size_t, props: ..Prop) -> rawptr {
 	values := make([]Value, len(props), context.temp_allocator)
 	for p, i in props {
 		names[i] = p.name
-		switch v in p.value {
-		case cstring:
-			value_init_string(&values[i], v)
-		case c.int:
-			value_init_int(&values[i], v)
-		case bool:
-			value_init_bool(&values[i], v)
-		case Prop_Flags:
-			_ = value_init(&values[i], v.gtype)
-			value_set_flags(&values[i], v.value)
-		case Prop_Object:
-			_ = value_init(&values[i], v.gtype)
-			value_set_object(&values[i], v.value)
-		}
+		init_prop_value(&values[i], p.value)
 	}
 	defer for i in 0 ..< len(values) {
 		value_unset(&values[i])
@@ -167,19 +175,49 @@ object_new_props :: proc {
 	object_new_props_typed,
 }
 
-value_init_int :: proc(val: ^Value, v: c.int) {
+value_init_int_ptr :: proc(val: ^Value, v: c.int) {
 	_ = value_init(val, G_TYPE_INT)
 	value_set_int(val, v)
 }
 
-value_init_bool :: proc(val: ^Value, v: bool) {
+value_init_int_val :: proc(v: c.int) -> (val: Value) {
+	value_init_int_ptr(&val, v)
+	return
+}
+
+value_init_int :: proc {
+	value_init_int_ptr,
+	value_init_int_val,
+}
+
+value_init_bool_ptr :: proc(val: ^Value, v: bool) {
 	_ = value_init(val, G_TYPE_BOOLEAN)
 	value_set_boolean(val, b32(v))
 }
 
-value_init_string :: proc(val: ^Value, v: cstring) {
+value_init_bool_val :: proc(v: bool) -> (val: Value) {
+	value_init_bool_ptr(&val, v)
+	return
+}
+
+value_init_bool :: proc {
+	value_init_bool_ptr,
+	value_init_bool_val,
+}
+
+value_init_string_ptr :: proc(val: ^Value, v: cstring) {
 	_ = value_init(val, G_TYPE_STRING)
 	value_set_string(val, v)
+}
+
+value_init_string_val :: proc(v: cstring) -> (val: Value) {
+	value_init_string_ptr(&val, v)
+	return
+}
+
+value_init_string :: proc {
+	value_init_string_ptr,
+	value_init_string_val,
 }
 
 SAFE_CAST :: #config(GOBJECT_SAFE_CAST, ODIN_OPTIMIZATION_MODE < .Speed)
@@ -266,4 +304,42 @@ signal_connect_swapped :: #force_inline proc "c" (
 
 signal_disconnect :: #force_inline proc "c" (instance: rawptr, handler_id: c.ulong) {
 	signal_handler_disconnect(cast(^Object)instance, handler_id)
+}
+
+signal_new :: proc "contextless" (
+	signal_name: cstring,
+	itype: c.size_t,
+	signal_flags: SignalFlags = {.RUN_LAST},
+	param_types: []c.size_t = nil,
+	return_type: c.size_t = G_TYPE_NONE,
+) -> c.uint {
+	return signal_newv(
+		signal_name,
+		itype,
+		signal_flags,
+		nil,
+		nil,
+		nil,
+		nil,
+		return_type,
+		c.uint(len(param_types)),
+		raw_data(param_types),
+	)
+}
+
+signal_emit :: proc(instance: rawptr, signal_id: c.uint, args: ..Prop_Value) {
+	if instance == nil {
+		return
+	}
+	inst := cast(^TypeInstance)instance
+	params := make([]Value, 1 + len(args), context.temp_allocator)
+	_ = value_init(&params[0], inst.g_class.g_type)
+	value_set_instance(&params[0], instance)
+	for arg, i in args {
+		init_prop_value(&params[1 + i], arg)
+	}
+	defer for i in 0 ..< len(params) {
+		value_unset(&params[i])
+	}
+	signal_emitv(raw_data(params), signal_id, 0, nil)
 }

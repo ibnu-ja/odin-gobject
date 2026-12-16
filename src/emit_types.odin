@@ -321,8 +321,71 @@ bitfield_unit_bits :: proc(type_ref: ^Gir_Type_Ref) -> (bits: int, backing: stri
 	}
 }
 
-emit_struct_fields :: proc(w: ^Writer, r: ^Resolver, ns_name: string, fields: []Gir_Field) {
+collect_ancestor_fields :: proc(
+	r: ^Resolver,
+	ns_name: string,
+	parent_ref: string,
+	out: ^map[string]bool,
+) {
+	cur_ns := ns_name
+	cur_ref := parent_ref
+	for _ in 0 ..< 32 {
+		if len(cur_ref) == 0 {
+			return
+		}
+		p_ns := cur_ns
+		p_name := cur_ref
+		if dot := strings.index_byte(p_name, '.'); dot >= 0 {
+			p_ns = p_name[:dot]
+			p_name = p_name[dot + 1:]
+		}
+		repo, ok := r.repos[p_ns]
+		if !ok {
+			return
+		}
+		found := false
+		for cl in repo.namespace.classes {
+			if cl.name == p_name {
+				found = true
+				for f, idx in cl.fields {
+					if idx == 0 && len(cl.parent) > 0 {
+						continue
+					}
+					if f.bits > 0 {
+						continue
+					}
+					fname := escape_ident(f.name, r.allocator)
+					if len(f.name) == 0 {
+						fname = fmt.aprintf("_field_%d", idx, allocator = r.allocator)
+					}
+					out[fname] = true
+				}
+				cur_ns = p_ns
+				cur_ref = cl.parent
+				break
+			}
+		}
+		if !found {
+			return
+		}
+	}
+}
+
+emit_struct_fields :: proc(
+	w: ^Writer,
+	r: ^Resolver,
+	ns_name: string,
+	fields: []Gir_Field,
+	anonymous_first := false,
+	ancestor_fields: ^map[string]bool = nil,
+	owner_name := "",
+) {
 	seen := make(map[string]bool, len(fields), r.allocator)
+	if ancestor_fields != nil {
+		for k, v in ancestor_fields {
+			seen[k] = v
+		}
+	}
 	bf_idx := 0
 	for i := 0; i < len(fields); {
 		f := fields[i]
@@ -368,7 +431,11 @@ emit_struct_fields :: proc(w: ^Writer, r: ^Resolver, ns_name: string, fields: []
 			fname = fmt.aprintf("_field_%d", idx, allocator = r.allocator)
 		}
 		if seen[fname] {
-			fname = fmt.aprintf("%s_%d", fname, idx, allocator = r.allocator)
+			if len(owner_name) > 0 {
+				fname = fmt.aprintf("%s_%s", fname, owner_name, allocator = r.allocator)
+			} else {
+				fname = fmt.aprintf("%s_%d", fname, idx, allocator = r.allocator)
+			}
 		}
 		seen[fname] = true
 
@@ -409,7 +476,11 @@ emit_struct_fields :: proc(w: ^Writer, r: ^Resolver, ns_name: string, fields: []
 			ftype = "rawptr"
 		}
 		writer_doc(w, f.doc)
-		writer_linef(w, "%s: %s,", fname, ftype)
+		if idx == 0 && anonymous_first {
+			writer_linef(w, "using _: %s,", ftype)
+		} else {
+			writer_linef(w, "%s: %s,", fname, ftype)
+		}
 	}
 }
 
@@ -496,6 +567,19 @@ emit_class :: proc(
 		writer_linef(w, "// parent: %s", cl.parent)
 	}
 	if len(cl.fields) == 0 {
+		if len(cl.parent) > 0 {
+			parent_ref := Gir_Type_Ref{name = cl.parent}
+			parent_type := resolve_type_expr(r, ns_name, &parent_ref)
+			if len(parent_type) > 0 && parent_type != "rawptr" {
+				writer_linef(w, "%s :: struct {{", name)
+				writer_indent(w)
+				writer_linef(w, "using _: %s,", parent_type)
+				writer_dedent(w)
+				writer_line(w, "}")
+				writer_blank(w)
+				return
+			}
+		}
 		writer_linef(w, "%s :: struct {{}}", name)
 		writer_blank(w)
 		return
@@ -503,7 +587,20 @@ emit_class :: proc(
 
 	writer_linef(w, "%s :: struct {{", name)
 	writer_indent(w)
-	emit_struct_fields(w, r, ns_name, cl.fields)
+	ancestor_fields: map[string]bool
+	if len(cl.parent) > 0 {
+		ancestor_fields = make(map[string]bool, 16, r.allocator)
+		collect_ancestor_fields(r, ns_name, cl.parent, &ancestor_fields)
+	}
+	emit_struct_fields(
+		w,
+		r,
+		ns_name,
+		cl.fields,
+		len(cl.parent) > 0,
+		&ancestor_fields if len(cl.parent) > 0 else nil,
+		name,
+	)
 	writer_dedent(w)
 	writer_line(w, "}")
 	writer_blank(w)

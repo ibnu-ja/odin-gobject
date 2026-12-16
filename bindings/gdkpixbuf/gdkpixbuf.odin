@@ -611,7 +611,9 @@ PixbufSimpleAnimClass :: struct {}
 // callback on the data, which allows to e.g. write the image
 // to a socket or store it in a database.
 // parent: GObject.Object
-Pixbuf :: struct {}
+Pixbuf :: struct {
+	using _: gobject.Object,
+}
 
 // An opaque object representing an animation.
 //
@@ -628,14 +630,14 @@ Pixbuf :: struct {}
 // be displayed at a given point in time.
 // parent: GObject.Object
 PixbufAnimation :: struct {
-	parent_instance: gobject.Object,
+	using _: gobject.Object,
 }
 
 // An opaque object representing an iterator which points to a
 // certain position in an animation.
 // parent: GObject.Object
 PixbufAnimationIter :: struct {
-	parent_instance: gobject.Object,
+	using _: gobject.Object,
 }
 
 // Incremental image loader.
@@ -685,19 +687,25 @@ PixbufAnimationIter :: struct {
 // desired time stamp.
 // parent: GObject.Object
 PixbufLoader :: struct {
-	parent_instance: gobject.Object,
-	priv:            rawptr,
+	using _: gobject.Object,
+	priv:    rawptr,
 }
 
 // parent: PixbufAnimation
-PixbufNonAnim :: struct {}
+PixbufNonAnim :: struct {
+	using _: PixbufAnimation,
+}
 
 // An opaque struct representing a simple animation.
 // parent: PixbufAnimation
-PixbufSimpleAnim :: struct {}
+PixbufSimpleAnim :: struct {
+	using _: PixbufAnimation,
+}
 
 // parent: PixbufAnimationIter
-PixbufSimpleAnimIter :: struct {}
+PixbufSimpleAnimIter :: struct {
+	using _: PixbufAnimationIter,
+}
 
 // Major version of gdk-pixbuf library, that is the "0" in
 // "0.8.2" for example.
@@ -841,7 +849,7 @@ foreign lib {
 	// The error domains are `GDK_PIXBUF_ERROR` and `G_FILE_ERROR`.
 	// return transfer: full, nullable: true
 	@(link_name = "gdk_pixbuf_new_from_file")
-	pixbuf_new_from_file :: proc(filename: cstring, error_: ^^glib.Error) -> ^Pixbuf ---
+	pixbuf_new_from_file_c :: proc(filename: cstring, error_: ^^glib.Error) -> ^Pixbuf ---
 	// Creates a new pixbuf by loading an image from a file.
 	//
 	// The file format is detected automatically.
@@ -866,7 +874,7 @@ foreign lib {
 	// allowed since 2.8.
 	// return transfer: full, nullable: true
 	@(link_name = "gdk_pixbuf_new_from_file_at_scale")
-	pixbuf_new_from_file_at_scale :: proc(filename: cstring, width: c.int, height: c.int, preserve_aspect_ratio: b32, error_: ^^glib.Error) -> ^Pixbuf ---
+	pixbuf_new_from_file_at_scale_c :: proc(filename: cstring, width: c.int, height: c.int, preserve_aspect_ratio: b32, error_: ^^glib.Error) -> ^Pixbuf ---
 	// Creates a new pixbuf by loading an image from a file.
 	//
 	// The file format is detected automatically.
@@ -887,7 +895,7 @@ foreign lib {
 	// [ctor@GdkPixbuf.Pixbuf.new_from_file_at_scale].
 	// return transfer: full, nullable: true
 	@(link_name = "gdk_pixbuf_new_from_file_at_size")
-	pixbuf_new_from_file_at_size :: proc(filename: cstring, width: c.int, height: c.int, error_: ^^glib.Error) -> ^Pixbuf ---
+	pixbuf_new_from_file_at_size_c :: proc(filename: cstring, width: c.int, height: c.int, error_: ^^glib.Error) -> ^Pixbuf ---
 	// Creates a `GdkPixbuf` from a flat representation that is suitable for
 	// storing as inline data in a program.
 	//
@@ -930,7 +938,7 @@ foreign lib {
 	// @error will be set.
 	// return transfer: full, nullable: true
 	@(link_name = "gdk_pixbuf_new_from_resource")
-	pixbuf_new_from_resource :: proc(resource_path: cstring, error_: ^^glib.Error) -> ^Pixbuf ---
+	pixbuf_new_from_resource_c :: proc(resource_path: cstring, error_: ^^glib.Error) -> ^Pixbuf ---
 	// Creates a new pixbuf by loading an image from an resource.
 	//
 	// The file format is detected automatically. If `NULL` is returned, then
@@ -946,7 +954,7 @@ foreign lib {
 	// The stream is not closed.
 	// return transfer: full, nullable: true
 	@(link_name = "gdk_pixbuf_new_from_resource_at_scale")
-	pixbuf_new_from_resource_at_scale :: proc(resource_path: cstring, width: c.int, height: c.int, preserve_aspect_ratio: b32, error_: ^^glib.Error) -> ^Pixbuf ---
+	pixbuf_new_from_resource_at_scale_c :: proc(resource_path: cstring, width: c.int, height: c.int, preserve_aspect_ratio: b32, error_: ^^glib.Error) -> ^Pixbuf ---
 	// Creates a new pixbuf by loading an image from an input stream.
 	//
 	// The file format is detected automatically.
@@ -961,7 +969,7 @@ foreign lib {
 	// The stream is not closed.
 	// return transfer: full, nullable: true
 	@(link_name = "gdk_pixbuf_new_from_stream")
-	pixbuf_new_from_stream :: proc(stream: ^gio.InputStream, cancellable: ^gio.Cancellable, error_: ^^glib.Error) -> ^Pixbuf ---
+	pixbuf_new_from_stream_c :: proc(stream: ^gio.InputStream, cancellable: ^gio.Cancellable, error_: ^^glib.Error) -> ^Pixbuf ---
 	// Creates a new pixbuf by loading an image from an input stream.
 	//
 	// The file format is detected automatically. If `NULL` is returned, then
@@ -985,12 +993,12 @@ foreign lib {
 	// The stream is not closed.
 	// return transfer: full, nullable: true
 	@(link_name = "gdk_pixbuf_new_from_stream_at_scale")
-	pixbuf_new_from_stream_at_scale :: proc(stream: ^gio.InputStream, width: c.int, height: c.int, preserve_aspect_ratio: b32, cancellable: ^gio.Cancellable, error_: ^^glib.Error) -> ^Pixbuf ---
+	pixbuf_new_from_stream_at_scale_c :: proc(stream: ^gio.InputStream, width: c.int, height: c.int, preserve_aspect_ratio: b32, cancellable: ^gio.Cancellable, error_: ^^glib.Error) -> ^Pixbuf ---
 	// Finishes an asynchronous pixbuf creation operation started with
 	// gdk_pixbuf_new_from_stream_async().
 	// return transfer: full, nullable: true
 	@(link_name = "gdk_pixbuf_new_from_stream_finish")
-	pixbuf_new_from_stream_finish :: proc(async_result: ^gio.AsyncResult, error_: ^^glib.Error) -> ^Pixbuf ---
+	pixbuf_new_from_stream_finish_c :: proc(async_result: ^gio.AsyncResult, error_: ^^glib.Error) -> ^Pixbuf ---
 	// Creates a new pixbuf by parsing XPM data in memory.
 	//
 	// This data is commonly the result of including an XPM file into a
@@ -1158,7 +1166,7 @@ foreign lib {
 	// Please see the section on [image data](class.Pixbuf.html#image-data) for information
 	// about how the pixel data is stored in memory.
 	@(link_name = "gdk_pixbuf_get_pixels_with_length")
-	pixbuf_get_pixels_with_length :: proc(pixbuf: ^Pixbuf, length: ^c.uint) -> [^]u8 ---
+	pixbuf_get_pixels_with_length_c :: proc(pixbuf: ^Pixbuf, length: ^c.uint) -> [^]u8 ---
 	// Queries the rowstride of a pixbuf, which is the number of bytes between
 	// the start of a row and the start of the next row.
 	@(link_name = "gdk_pixbuf_get_rowstride")
@@ -1316,7 +1324,7 @@ foreign lib {
 	// Parses an image file far enough to determine its format and size.
 	// return transfer: none, nullable: true
 	@(link_name = "gdk_pixbuf_get_file_info")
-	pixbuf_get_file_info :: proc(filename: cstring, width: ^c.int, height: ^c.int) -> ^PixbufFormat ---
+	pixbuf_get_file_info_c :: proc(filename: cstring, width: ^c.int, height: ^c.int) -> ^PixbufFormat ---
 	// Asynchronously parses an image file far enough to determine its
 	// format and size.
 	//
@@ -1332,7 +1340,7 @@ foreign lib {
 	// gdk_pixbuf_get_file_info_async().
 	// return transfer: none, nullable: true
 	@(link_name = "gdk_pixbuf_get_file_info_finish")
-	pixbuf_get_file_info_finish :: proc(async_result: ^gio.AsyncResult, width: ^c.int, height: ^c.int, error_: ^^glib.Error) -> ^PixbufFormat ---
+	pixbuf_get_file_info_finish_c :: proc(async_result: ^gio.AsyncResult, width: ^c.int, height: ^c.int, error_: ^^glib.Error) -> ^PixbufFormat ---
 	// Obtains the available information about the image formats supported
 	// by GdkPixbuf.
 	// return transfer: container, nullable: false
@@ -1352,7 +1360,7 @@ foreign lib {
 	// with the application in a separate directory from the OS or runtime-
 	// provided modules.
 	@(link_name = "gdk_pixbuf_init_modules")
-	pixbuf_init_modules :: proc(path: cstring, error_: ^^glib.Error) -> b32 ---
+	pixbuf_init_modules_c :: proc(path: cstring, error_: ^^glib.Error) -> b32 ---
 	// Creates a new pixbuf by asynchronously loading an image from an input stream.
 	//
 	// For more details see gdk_pixbuf_new_from_stream(), which is the synchronous
@@ -1375,7 +1383,7 @@ foreign lib {
 	// Finishes an asynchronous pixbuf save operation started with
 	// gdk_pixbuf_save_to_stream_async().
 	@(link_name = "gdk_pixbuf_save_to_stream_finish")
-	pixbuf_save_to_stream_finish :: proc(async_result: ^gio.AsyncResult, error_: ^^glib.Error) -> b32 ---
+	pixbuf_save_to_stream_finish_c :: proc(async_result: ^gio.AsyncResult, error_: ^^glib.Error) -> b32 ---
 	@(link_name = "gdk_pixbuf_animation_get_type")
 	pixbuf_animation_get_type :: proc() -> c.size_t ---
 	// Creates a new animation by loading it from a file.
@@ -1388,14 +1396,14 @@ foreign lib {
 	// Possible errors are in the `GDK_PIXBUF_ERROR` and `G_FILE_ERROR` domains.
 	// return transfer: full, nullable: true
 	@(link_name = "gdk_pixbuf_animation_new_from_file")
-	pixbuf_animation_new_from_file :: proc(filename: cstring, error_: ^^glib.Error) -> ^PixbufAnimation ---
+	pixbuf_animation_new_from_file_c :: proc(filename: cstring, error_: ^^glib.Error) -> ^PixbufAnimation ---
 	// Creates a new pixbuf animation by loading an image from an resource.
 	//
 	// The file format is detected automatically. If `NULL` is returned, then
 	// @error will be set.
 	// return transfer: full, nullable: true
 	@(link_name = "gdk_pixbuf_animation_new_from_resource")
-	pixbuf_animation_new_from_resource :: proc(resource_path: cstring, error_: ^^glib.Error) -> ^PixbufAnimation ---
+	pixbuf_animation_new_from_resource_c :: proc(resource_path: cstring, error_: ^^glib.Error) -> ^PixbufAnimation ---
 	// Creates a new animation by loading it from an input stream.
 	//
 	// The file format is detected automatically.
@@ -1410,12 +1418,12 @@ foreign lib {
 	// The stream is not closed.
 	// return transfer: full, nullable: true
 	@(link_name = "gdk_pixbuf_animation_new_from_stream")
-	pixbuf_animation_new_from_stream :: proc(stream: ^gio.InputStream, cancellable: ^gio.Cancellable, error_: ^^glib.Error) -> ^PixbufAnimation ---
+	pixbuf_animation_new_from_stream_c :: proc(stream: ^gio.InputStream, cancellable: ^gio.Cancellable, error_: ^^glib.Error) -> ^PixbufAnimation ---
 	// Finishes an asynchronous pixbuf animation creation operation started with
 	// [func@GdkPixbuf.PixbufAnimation.new_from_stream_async].
 	// return transfer: full, nullable: true
 	@(link_name = "gdk_pixbuf_animation_new_from_stream_finish")
-	pixbuf_animation_new_from_stream_finish :: proc(async_result: ^gio.AsyncResult, error_: ^^glib.Error) -> ^PixbufAnimation ---
+	pixbuf_animation_new_from_stream_finish_c :: proc(async_result: ^gio.AsyncResult, error_: ^^glib.Error) -> ^PixbufAnimation ---
 	// Queries the height of the bounding box of a pixbuf animation.
 	@(link_name = "gdk_pixbuf_animation_get_height")
 	pixbuf_animation_get_height :: proc(animation: ^PixbufAnimation) -> c.int ---
@@ -1574,7 +1582,7 @@ foreign lib {
 	// structs returned by gdk_pixbuf_get_formats().
 	// return transfer: full, nullable: false
 	@(link_name = "gdk_pixbuf_loader_new_with_mime_type")
-	pixbuf_loader_new_with_mime_type :: proc(mime_type: cstring, error_: ^^glib.Error) -> ^PixbufLoader ---
+	pixbuf_loader_new_with_mime_type_c :: proc(mime_type: cstring, error_: ^^glib.Error) -> ^PixbufLoader ---
 	// Creates a new pixbuf loader object that always attempts to parse
 	// image data as if it were an image of type @image_type, instead of
 	// identifying the type automatically.
@@ -1591,7 +1599,7 @@ foreign lib {
 	// of the #GdkPixbufFormat structs returned by gdk_pixbuf_get_formats().
 	// return transfer: full, nullable: false
 	@(link_name = "gdk_pixbuf_loader_new_with_type")
-	pixbuf_loader_new_with_type :: proc(image_type: cstring, error_: ^^glib.Error) -> ^PixbufLoader ---
+	pixbuf_loader_new_with_type_c :: proc(image_type: cstring, error_: ^^glib.Error) -> ^PixbufLoader ---
 	// Informs a pixbuf loader that no further writes with
 	// gdk_pixbuf_loader_write() will occur, so that it can free its
 	// internal loading structures.
@@ -1608,7 +1616,7 @@ foreign lib {
 	// Remember that this function does not release a reference on the loader, so
 	// you will need to explicitly release any reference you hold.
 	@(link_name = "gdk_pixbuf_loader_close")
-	pixbuf_loader_close :: proc(loader: ^PixbufLoader, error_: ^^glib.Error) -> b32 ---
+	pixbuf_loader_close_c :: proc(loader: ^PixbufLoader, error_: ^^glib.Error) -> b32 ---
 	// Queries the #GdkPixbufAnimation that a pixbuf loader is currently creating.
 	//
 	// In general it only makes sense to call this function after the
@@ -1658,12 +1666,12 @@ foreign lib {
 	pixbuf_loader_write_c :: proc(loader: ^PixbufLoader, buf: [^]u8, count: c.size_t, error_: ^^glib.Error) -> b32 ---
 	// Parses the next contents of the given image buffer.
 	@(link_name = "gdk_pixbuf_loader_write_bytes")
-	pixbuf_loader_write_bytes :: proc(loader: ^PixbufLoader, buffer: ^glib.Bytes, error_: ^^glib.Error) -> b32 ---
+	pixbuf_loader_write_bytes_c :: proc(loader: ^PixbufLoader, buffer: ^glib.Bytes, error_: ^^glib.Error) -> b32 ---
 	@(link_name = "gdk_pixbuf_non_anim_get_type")
 	pixbuf_non_anim_get_type :: proc() -> c.size_t ---
 	// return transfer: full, nullable: false
 	@(link_name = "gdk_pixbuf_non_anim_new")
-	pixbuf_non_anim_new :: proc(pixbuf: ^Pixbuf) -> ^PixbufAnimation ---
+	pixbuf_non_anim_new :: proc(pixbuf: ^Pixbuf) -> ^PixbufNonAnim ---
 	@(link_name = "gdk_pixbuf_simple_anim_get_type")
 	pixbuf_simple_anim_get_type :: proc() -> c.size_t ---
 	// Creates a new, empty animation.
@@ -1685,6 +1693,48 @@ foreign lib {
 	pixbuf_simple_anim_iter_get_type :: proc() -> c.size_t ---
 }
 
+pixbuf_new_from_file_err :: proc(filename: cstring) -> (^Pixbuf, ^glib.Error) {
+	err: ^glib.Error
+	res := pixbuf_new_from_file_c(filename, &err)
+	return res, err
+}
+pixbuf_new_from_file :: proc {
+	pixbuf_new_from_file_c,
+	pixbuf_new_from_file_err,
+}
+pixbuf_new_from_file_at_scale_err :: proc(
+	filename: cstring,
+	width: c.int,
+	height: c.int,
+	preserve_aspect_ratio: b32,
+) -> (
+	^Pixbuf,
+	^glib.Error,
+) {
+	err: ^glib.Error
+	res := pixbuf_new_from_file_at_scale_c(filename, width, height, preserve_aspect_ratio, &err)
+	return res, err
+}
+pixbuf_new_from_file_at_scale :: proc {
+	pixbuf_new_from_file_at_scale_c,
+	pixbuf_new_from_file_at_scale_err,
+}
+pixbuf_new_from_file_at_size_err :: proc(
+	filename: cstring,
+	width: c.int,
+	height: c.int,
+) -> (
+	^Pixbuf,
+	^glib.Error,
+) {
+	err: ^glib.Error
+	res := pixbuf_new_from_file_at_size_c(filename, width, height, &err)
+	return res, err
+}
+pixbuf_new_from_file_at_size :: proc {
+	pixbuf_new_from_file_at_size_c,
+	pixbuf_new_from_file_at_size_err,
+}
 pixbuf_new_from_inline_slice :: proc(
 	data: []u8,
 	copy_pixels: b32,
@@ -1692,9 +1742,108 @@ pixbuf_new_from_inline_slice :: proc(
 ) -> ^Pixbuf {
 	return pixbuf_new_from_inline_c(c.int(len(data)), raw_data(data), copy_pixels, error_)
 }
+pixbuf_new_from_inline_err :: proc(
+	data_length: c.int,
+	data: [^]u8,
+	copy_pixels: b32,
+) -> (
+	^Pixbuf,
+	^glib.Error,
+) {
+	err: ^glib.Error
+	res := pixbuf_new_from_inline_c(data_length, data, copy_pixels, &err)
+	return res, err
+}
 pixbuf_new_from_inline :: proc {
 	pixbuf_new_from_inline_c,
 	pixbuf_new_from_inline_slice,
+	pixbuf_new_from_inline_err,
+}
+pixbuf_new_from_resource_err :: proc(resource_path: cstring) -> (^Pixbuf, ^glib.Error) {
+	err: ^glib.Error
+	res := pixbuf_new_from_resource_c(resource_path, &err)
+	return res, err
+}
+pixbuf_new_from_resource :: proc {
+	pixbuf_new_from_resource_c,
+	pixbuf_new_from_resource_err,
+}
+pixbuf_new_from_resource_at_scale_err :: proc(
+	resource_path: cstring,
+	width: c.int,
+	height: c.int,
+	preserve_aspect_ratio: b32,
+) -> (
+	^Pixbuf,
+	^glib.Error,
+) {
+	err: ^glib.Error
+	res := pixbuf_new_from_resource_at_scale_c(
+		resource_path,
+		width,
+		height,
+		preserve_aspect_ratio,
+		&err,
+	)
+	return res, err
+}
+pixbuf_new_from_resource_at_scale :: proc {
+	pixbuf_new_from_resource_at_scale_c,
+	pixbuf_new_from_resource_at_scale_err,
+}
+pixbuf_new_from_stream_err :: proc(
+	stream: ^gio.InputStream,
+	cancellable: ^gio.Cancellable,
+) -> (
+	^Pixbuf,
+	^glib.Error,
+) {
+	err: ^glib.Error
+	res := pixbuf_new_from_stream_c(stream, cancellable, &err)
+	return res, err
+}
+pixbuf_new_from_stream :: proc {
+	pixbuf_new_from_stream_c,
+	pixbuf_new_from_stream_err,
+}
+pixbuf_new_from_stream_at_scale_err :: proc(
+	stream: ^gio.InputStream,
+	width: c.int,
+	height: c.int,
+	preserve_aspect_ratio: b32,
+	cancellable: ^gio.Cancellable,
+) -> (
+	^Pixbuf,
+	^glib.Error,
+) {
+	err: ^glib.Error
+	res := pixbuf_new_from_stream_at_scale_c(
+		stream,
+		width,
+		height,
+		preserve_aspect_ratio,
+		cancellable,
+		&err,
+	)
+	return res, err
+}
+pixbuf_new_from_stream_at_scale :: proc {
+	pixbuf_new_from_stream_at_scale_c,
+	pixbuf_new_from_stream_at_scale_err,
+}
+pixbuf_new_from_stream_finish_err :: proc(
+	async_result: ^gio.AsyncResult,
+) -> (
+	^Pixbuf,
+	^glib.Error,
+) {
+	err: ^glib.Error
+	res := pixbuf_new_from_stream_finish_c(async_result, &err)
+	return res, err
+}
+pixbuf_new_from_stream_finish :: proc {
+	pixbuf_new_from_stream_finish_c,
+	pixbuf_new_from_stream_finish_err,
 }
 pixbuf_new_from_xpm_data_strings :: proc(
 	data: []string,
@@ -1705,6 +1854,18 @@ pixbuf_new_from_xpm_data_strings :: proc(
 pixbuf_new_from_xpm_data :: proc {
 	pixbuf_new_from_xpm_data_c,
 	pixbuf_new_from_xpm_data_strings,
+}
+pixbuf_get_pixels_with_length_out_slice :: proc(pixbuf: ^Pixbuf) -> []u8 {
+	out_len: c.uint
+	ptr := pixbuf_get_pixels_with_length_c(pixbuf, &out_len)
+	if ptr == nil || out_len <= 0 {
+		return nil
+	}
+	return ptr[:int(out_len)]
+}
+pixbuf_get_pixels_with_length :: proc {
+	pixbuf_get_pixels_with_length_c,
+	pixbuf_get_pixels_with_length_out_slice,
 }
 pixbuf_save_to_bufferv_strings :: proc(
 	pixbuf: ^Pixbuf,
@@ -1726,9 +1887,33 @@ pixbuf_save_to_bufferv_strings :: proc(
 		error_,
 	)
 }
+pixbuf_save_to_bufferv_err :: proc(
+	pixbuf: ^Pixbuf,
+	buffer: ^[^]u8,
+	buffer_size: ^c.size_t,
+	type_: cstring,
+	option_keys: [^]cstring,
+	option_values: [^]cstring,
+) -> (
+	b32,
+	^glib.Error,
+) {
+	err: ^glib.Error
+	res := pixbuf_save_to_bufferv_c(
+		pixbuf,
+		buffer,
+		buffer_size,
+		type_,
+		option_keys,
+		option_values,
+		&err,
+	)
+	return res, err
+}
 pixbuf_save_to_bufferv :: proc {
 	pixbuf_save_to_bufferv_c,
 	pixbuf_save_to_bufferv_strings,
+	pixbuf_save_to_bufferv_err,
 }
 pixbuf_save_to_callbackv_strings :: proc(
 	pixbuf: ^Pixbuf,
@@ -1750,9 +1935,33 @@ pixbuf_save_to_callbackv_strings :: proc(
 		error_,
 	)
 }
+pixbuf_save_to_callbackv_err :: proc(
+	pixbuf: ^Pixbuf,
+	save_func: PixbufSaveFunc,
+	user_data: rawptr,
+	type_: cstring,
+	option_keys: [^]cstring,
+	option_values: [^]cstring,
+) -> (
+	b32,
+	^glib.Error,
+) {
+	err: ^glib.Error
+	res := pixbuf_save_to_callbackv_c(
+		pixbuf,
+		save_func,
+		user_data,
+		type_,
+		option_keys,
+		option_values,
+		&err,
+	)
+	return res, err
+}
 pixbuf_save_to_callbackv :: proc {
 	pixbuf_save_to_callbackv_c,
 	pixbuf_save_to_callbackv_strings,
+	pixbuf_save_to_callbackv_err,
 }
 pixbuf_save_to_streamv_strings :: proc(
 	pixbuf: ^Pixbuf,
@@ -1774,9 +1983,33 @@ pixbuf_save_to_streamv_strings :: proc(
 		error_,
 	)
 }
+pixbuf_save_to_streamv_err :: proc(
+	pixbuf: ^Pixbuf,
+	stream: ^gio.OutputStream,
+	type_: cstring,
+	option_keys: [^]cstring,
+	option_values: [^]cstring,
+	cancellable: ^gio.Cancellable,
+) -> (
+	b32,
+	^glib.Error,
+) {
+	err: ^glib.Error
+	res := pixbuf_save_to_streamv_c(
+		pixbuf,
+		stream,
+		type_,
+		option_keys,
+		option_values,
+		cancellable,
+		&err,
+	)
+	return res, err
+}
 pixbuf_save_to_streamv :: proc {
 	pixbuf_save_to_streamv_c,
 	pixbuf_save_to_streamv_strings,
+	pixbuf_save_to_streamv_err,
 }
 pixbuf_save_to_streamv_async_strings :: proc(
 	pixbuf: ^Pixbuf,
@@ -1822,16 +2055,182 @@ pixbuf_savev_strings :: proc(
 		error_,
 	)
 }
+pixbuf_savev_err :: proc(
+	pixbuf: ^Pixbuf,
+	filename: cstring,
+	type_: cstring,
+	option_keys: [^]cstring,
+	option_values: [^]cstring,
+) -> (
+	b32,
+	^glib.Error,
+) {
+	err: ^glib.Error
+	res := pixbuf_savev_c(pixbuf, filename, type_, option_keys, option_values, &err)
+	return res, err
+}
 pixbuf_savev :: proc {
 	pixbuf_savev_c,
 	pixbuf_savev_strings,
+	pixbuf_savev_err,
+}
+pixbuf_get_file_info_vals :: proc(filename: cstring) -> (^PixbufFormat, c.int, c.int) {
+	out_width: c.int
+	out_height: c.int
+	res := pixbuf_get_file_info_c(filename, &out_width, &out_height)
+	return res, out_width, out_height
+}
+pixbuf_get_file_info :: proc {
+	pixbuf_get_file_info_c,
+	pixbuf_get_file_info_vals,
+}
+pixbuf_get_file_info_finish_err :: proc(
+	async_result: ^gio.AsyncResult,
+	width: ^c.int,
+	height: ^c.int,
+) -> (
+	^PixbufFormat,
+	^glib.Error,
+) {
+	err: ^glib.Error
+	res := pixbuf_get_file_info_finish_c(async_result, width, height, &err)
+	return res, err
+}
+pixbuf_get_file_info_finish :: proc {
+	pixbuf_get_file_info_finish_c,
+	pixbuf_get_file_info_finish_err,
+}
+pixbuf_init_modules_err :: proc(path: cstring) -> (b32, ^glib.Error) {
+	err: ^glib.Error
+	res := pixbuf_init_modules_c(path, &err)
+	return res, err
+}
+pixbuf_init_modules :: proc {
+	pixbuf_init_modules_c,
+	pixbuf_init_modules_err,
+}
+pixbuf_save_to_stream_finish_err :: proc(async_result: ^gio.AsyncResult) -> (b32, ^glib.Error) {
+	err: ^glib.Error
+	res := pixbuf_save_to_stream_finish_c(async_result, &err)
+	return res, err
+}
+pixbuf_save_to_stream_finish :: proc {
+	pixbuf_save_to_stream_finish_c,
+	pixbuf_save_to_stream_finish_err,
+}
+pixbuf_animation_new_from_file_err :: proc(filename: cstring) -> (^PixbufAnimation, ^glib.Error) {
+	err: ^glib.Error
+	res := pixbuf_animation_new_from_file_c(filename, &err)
+	return res, err
+}
+pixbuf_animation_new_from_file :: proc {
+	pixbuf_animation_new_from_file_c,
+	pixbuf_animation_new_from_file_err,
+}
+pixbuf_animation_new_from_resource_err :: proc(
+	resource_path: cstring,
+) -> (
+	^PixbufAnimation,
+	^glib.Error,
+) {
+	err: ^glib.Error
+	res := pixbuf_animation_new_from_resource_c(resource_path, &err)
+	return res, err
+}
+pixbuf_animation_new_from_resource :: proc {
+	pixbuf_animation_new_from_resource_c,
+	pixbuf_animation_new_from_resource_err,
+}
+pixbuf_animation_new_from_stream_err :: proc(
+	stream: ^gio.InputStream,
+	cancellable: ^gio.Cancellable,
+) -> (
+	^PixbufAnimation,
+	^glib.Error,
+) {
+	err: ^glib.Error
+	res := pixbuf_animation_new_from_stream_c(stream, cancellable, &err)
+	return res, err
+}
+pixbuf_animation_new_from_stream :: proc {
+	pixbuf_animation_new_from_stream_c,
+	pixbuf_animation_new_from_stream_err,
+}
+pixbuf_animation_new_from_stream_finish_err :: proc(
+	async_result: ^gio.AsyncResult,
+) -> (
+	^PixbufAnimation,
+	^glib.Error,
+) {
+	err: ^glib.Error
+	res := pixbuf_animation_new_from_stream_finish_c(async_result, &err)
+	return res, err
+}
+pixbuf_animation_new_from_stream_finish :: proc {
+	pixbuf_animation_new_from_stream_finish_c,
+	pixbuf_animation_new_from_stream_finish_err,
+}
+pixbuf_loader_new_with_mime_type_err :: proc(mime_type: cstring) -> (^PixbufLoader, ^glib.Error) {
+	err: ^glib.Error
+	res := pixbuf_loader_new_with_mime_type_c(mime_type, &err)
+	return res, err
+}
+pixbuf_loader_new_with_mime_type :: proc {
+	pixbuf_loader_new_with_mime_type_c,
+	pixbuf_loader_new_with_mime_type_err,
+}
+pixbuf_loader_new_with_type_err :: proc(image_type: cstring) -> (^PixbufLoader, ^glib.Error) {
+	err: ^glib.Error
+	res := pixbuf_loader_new_with_type_c(image_type, &err)
+	return res, err
+}
+pixbuf_loader_new_with_type :: proc {
+	pixbuf_loader_new_with_type_c,
+	pixbuf_loader_new_with_type_err,
+}
+pixbuf_loader_close_err :: proc(loader: ^PixbufLoader) -> (b32, ^glib.Error) {
+	err: ^glib.Error
+	res := pixbuf_loader_close_c(loader, &err)
+	return res, err
+}
+pixbuf_loader_close :: proc {
+	pixbuf_loader_close_c,
+	pixbuf_loader_close_err,
 }
 pixbuf_loader_write_slice :: proc(loader: ^PixbufLoader, buf: []u8, error_: ^^glib.Error) -> b32 {
 	return pixbuf_loader_write_c(loader, raw_data(buf), c.size_t(len(buf)), error_)
 }
+pixbuf_loader_write_err :: proc(
+	loader: ^PixbufLoader,
+	buf: [^]u8,
+	count: c.size_t,
+) -> (
+	b32,
+	^glib.Error,
+) {
+	err: ^glib.Error
+	res := pixbuf_loader_write_c(loader, buf, count, &err)
+	return res, err
+}
 pixbuf_loader_write :: proc {
 	pixbuf_loader_write_c,
 	pixbuf_loader_write_slice,
+	pixbuf_loader_write_err,
+}
+pixbuf_loader_write_bytes_err :: proc(
+	loader: ^PixbufLoader,
+	buffer: ^glib.Bytes,
+) -> (
+	b32,
+	^glib.Error,
+) {
+	err: ^glib.Error
+	res := pixbuf_loader_write_bytes_c(loader, buffer, &err)
+	return res, err
+}
+pixbuf_loader_write_bytes :: proc {
+	pixbuf_loader_write_bytes_c,
+	pixbuf_loader_write_bytes_err,
 }
 
 SIGNAL_PIXBUFLOADER_AREA_PREPARED :: "area-prepared"

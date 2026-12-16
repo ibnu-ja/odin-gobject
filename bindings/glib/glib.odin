@@ -6194,7 +6194,7 @@ foreign lib {
 	// parsing a string which starts with a number, but then has other
 	// characters.
 	@(link_name = "g_ascii_string_to_signed")
-	ascii_string_to_signed :: proc(str: cstring, base: c.uint, min_: i64, max_: i64, out_num: ^i64, error_: ^^Error) -> b32 ---
+	ascii_string_to_signed_c :: proc(str: cstring, base: c.uint, min_: i64, max_: i64, out_num: ^i64, error_: ^^Error) -> b32 ---
 	// A convenience function for converting a string to an unsigned number.
 	//
 	// This function assumes that @str contains only a number of the given
@@ -6218,7 +6218,7 @@ foreign lib {
 	// parsing a string which starts with a number, but then has other
 	// characters.
 	@(link_name = "g_ascii_string_to_unsigned")
-	ascii_string_to_unsigned :: proc(str: cstring, base: c.uint, min_: u64, max_: u64, out_num: ^u64, error_: ^^Error) -> b32 ---
+	ascii_string_to_unsigned_c :: proc(str: cstring, base: c.uint, min_: u64, max_: u64, out_num: ^u64, error_: ^^Error) -> b32 ---
 	// Compare @s1 and @s2, ignoring the case of ASCII characters and any
 	// characters after the first @n in each string. If either string is
 	// less than @n bytes long, comparison will stop at the first nul byte
@@ -6259,7 +6259,7 @@ foreign lib {
 	// This function resets `errno` before calling `strtod()` so that
 	// you can reliably detect overflow and underflow.
 	@(link_name = "g_ascii_strtod")
-	ascii_strtod :: proc(nptr: cstring, endptr: ^cstring) -> c.double ---
+	ascii_strtod_c :: proc(nptr: cstring, endptr: ^cstring) -> c.double ---
 	// Converts a string to a `gint64` value.
 	//
 	// This function behaves like the standard `strtoll()` function
@@ -6279,7 +6279,7 @@ foreign lib {
 	// string conversion fails, zero is returned, and @endptr returns @nptr
 	// (if @endptr is non-`NULL`).
 	@(link_name = "g_ascii_strtoll")
-	ascii_strtoll :: proc(nptr: cstring, endptr: ^cstring, base: c.uint) -> i64 ---
+	ascii_strtoll_c :: proc(nptr: cstring, endptr: ^cstring, base: c.uint) -> i64 ---
 	// Converts a string to a `guint64` value.
 	//
 	// This function behaves like the standard `strtoull()` function
@@ -6304,7 +6304,7 @@ foreign lib {
 	// If the string conversion fails, zero is returned, and @endptr returns
 	// @nptr (if @endptr is non-`NULL`).
 	@(link_name = "g_ascii_strtoull")
-	ascii_strtoull :: proc(nptr: cstring, endptr: ^cstring, base: c.uint) -> u64 ---
+	ascii_strtoull_c :: proc(nptr: cstring, endptr: ^cstring, base: c.uint) -> u64 ---
 	// Converts all lower case ASCII letters to upper case ASCII letters, with
 	// semantics that exactly match [func@GLib.ascii_toupper].
 	// return transfer: full, nullable: false
@@ -6452,7 +6452,7 @@ foreign lib {
 	//
 	// See also g_atomic_int_compare_and_exchange()
 	@(link_name = "g_atomic_int_compare_and_exchange_full")
-	atomic_int_compare_and_exchange_full :: proc(atomic: ^rawptr, oldval: c.int, newval: c.int, preval: ^c.int) -> b32 ---
+	atomic_int_compare_and_exchange_full_c :: proc(atomic: ^rawptr, oldval: c.int, newval: c.int, preval: ^c.int) -> b32 ---
 	// Decrements the value of @atomic by 1.
 	//
 	// Think of this operation as an atomic version of
@@ -6722,13 +6722,13 @@ foreign lib {
 	atomic_ref_count_inc :: proc(arc: ^c.int) ---
 	// Initializes a reference count variable to 1.
 	@(link_name = "g_atomic_ref_count_init")
-	atomic_ref_count_init :: proc(arc: ^c.int) ---
+	atomic_ref_count_init_c :: proc(arc: ^c.int) ---
 	// Decode a sequence of Base-64 encoded text into binary data.  Note
 	// that the returned binary data is not necessarily zero-terminated,
 	// so it should not be used as a character string.
 	// return transfer: full, nullable: false
 	@(link_name = "g_base64_decode")
-	base64_decode :: proc(text: cstring, out_len: ^c.size_t) -> [^]u8 ---
+	base64_decode_c :: proc(text: cstring, out_len: ^c.size_t) -> [^]u8 ---
 	// Decode a sequence of Base-64 encoded text into binary data
 	// by overwriting the input data.
 	@(link_name = "g_base64_decode_inplace")
@@ -6795,7 +6795,7 @@ foreign lib {
 	// @address (right after obtaining the lock). Thus the value returned in @out_val
 	// always has the @lock_bit set.
 	@(link_name = "g_bit_lock_and_get")
-	bit_lock_and_get :: proc(address: ^rawptr, lock_bit: c.uint, out_val: ^c.int) ---
+	bit_lock_and_get_c :: proc(address: ^rawptr, lock_bit: c.uint, out_val: ^c.int) ---
 	// Find the position of the first bit set in @mask, searching
 	// from (but not including) @nth_bit upwards. Bits are numbered
 	// from 0 (least significant) to sizeof(#gulong) * 8 - 1 (31 or 63,
@@ -6963,7 +6963,7 @@ foreign lib {
 	// to the caller.
 	// return transfer: full, nullable: false
 	@(link_name = "g_byte_array_steal")
-	byte_array_steal :: proc(array: [^]u8, len_: ^c.size_t) -> [^]u8 ---
+	byte_array_steal_c :: proc(array: [^]u8, len_: ^c.size_t) -> [^]u8 ---
 	// Atomically decrements the reference count of @array by one. If the
 	// reference count drops to 0, all memory allocated by the array is
 	// released. This function is thread-safe and may be called from any
@@ -7099,7 +7099,7 @@ foreign lib {
 	// If @err or `*err` is %NULL, does nothing. Otherwise,
 	// calls g_error_free() on `*err` and sets `*err` to %NULL.
 	@(link_name = "g_clear_error")
-	clear_error :: proc(error_: ^^Error) ---
+	clear_error_c :: proc(error_: ^^Error) ---
 	// This wraps the close() call. In case of error, %errno will be
 	// preserved, but the error will also be stored as a #GError in @error.
 	// In case of success, %errno is undefined.
@@ -7118,7 +7118,7 @@ foreign lib {
 	// See [`signal(7)`](man:signal(7)) and
 	// [`signal-safety(7)`](man:signal-safety(7)) for more details.
 	@(link_name = "g_close")
-	close :: proc(fd: c.int, error_: ^^Error) -> b32 ---
+	close_c :: proc(fd: c.int, error_: ^^Error) -> b32 ---
 	// Computes the checksum for a binary @data. This is a
 	// convenience wrapper for g_checksum_new(), g_checksum_get_string()
 	// and g_checksum_free().
@@ -7420,7 +7420,7 @@ foreign lib {
 	// modified, and might thus be a read-only literal string.
 	// return transfer: full, nullable: false
 	@(link_name = "g_dir_make_tmp")
-	dir_make_tmp :: proc(tmpl: cstring, error_: ^^Error) -> cstring ---
+	dir_make_tmp_c :: proc(tmpl: cstring, error_: ^^Error) -> cstring ---
 	// Compares two #gpointer arguments and returns %TRUE if they are equal.
 	// It can be passed to g_hash_table_new() as the @key_equal_func
 	// parameter, when using opaque pointers compared by pointer value as
@@ -7550,7 +7550,7 @@ foreign lib {
 	// codes are those in the #GFileError enumeration. In the error case,
 	// @contents is set to %NULL and @length is set to zero.
 	@(link_name = "g_file_get_contents")
-	file_get_contents :: proc(filename: cstring, contents: ^[^]u8, length: ^c.size_t, error_: ^^Error) -> b32 ---
+	file_get_contents_c :: proc(filename: cstring, contents: ^[^]u8, length: ^c.size_t, error_: ^^Error) -> b32 ---
 	// Opens a file for writing in the preferred directory for temporary
 	// files (as returned by g_get_tmp_dir()).
 	//
@@ -7568,7 +7568,7 @@ foreign lib {
 	// when not needed any longer. The returned name is in the GLib file
 	// name encoding.
 	@(link_name = "g_file_open_tmp")
-	file_open_tmp :: proc(tmpl: cstring, name_used: ^cstring, error_: ^^Error) -> c.int ---
+	file_open_tmp_c :: proc(tmpl: cstring, name_used: ^cstring, error_: ^^Error) -> c.int ---
 	// Reads the contents of the symbolic link @filename like the POSIX
 	// `readlink()` function.
 	//
@@ -7594,7 +7594,7 @@ foreign lib {
 	// ]|
 	// return transfer: full, nullable: false
 	@(link_name = "g_file_read_link")
-	file_read_link :: proc(filename: cstring, error_: ^^Error) -> cstring ---
+	file_read_link_c :: proc(filename: cstring, error_: ^^Error) -> cstring ---
 	// Writes all of @contents to a file named @filename. This is a convenience
 	// wrapper around calling g_file_set_contents_full() with `flags` set to
 	// `G_FILE_SET_CONTENTS_CONSISTENT | G_FILE_SET_CONTENTS_ONLY_EXISTING` and
@@ -7764,7 +7764,7 @@ foreign lib {
 	// but we don't support the entire standard.
 	// return transfer: full, nullable: false
 	@(link_name = "g_filename_from_uri")
-	filename_from_uri :: proc(uri: cstring, hostname: ^cstring, error_: ^^Error) -> cstring ---
+	filename_from_uri_c :: proc(uri: cstring, hostname: ^cstring, error_: ^^Error) -> cstring ---
 	// Converts a string from UTF-8 to the encoding GLib uses for
 	// filenames. Note that on Windows GLib uses UTF-8 for filenames;
 	// on other platforms, this function indirectly depends on the
@@ -7777,12 +7777,12 @@ foreign lib {
 	// %G_CONVERT_ERROR_EMBEDDED_NUL is set and the function returns %NULL.
 	// return transfer: full, nullable: false
 	@(link_name = "g_filename_from_utf8")
-	filename_from_utf8 :: proc(utf8string: cstring, len_: c.ssize_t, bytes_read: ^c.size_t, bytes_written: ^c.size_t, error_: ^^Error) -> cstring ---
+	filename_from_utf8_c :: proc(utf8string: cstring, len_: c.ssize_t, bytes_read: ^c.size_t, bytes_written: ^c.size_t, error_: ^^Error) -> cstring ---
 	// Converts an absolute filename to an escaped ASCII-encoded URI, with the path
 	// component following Section 3.3. of RFC 2396.
 	// return transfer: full, nullable: false
 	@(link_name = "g_filename_to_uri")
-	filename_to_uri :: proc(filename: cstring, hostname: cstring, error_: ^^Error) -> cstring ---
+	filename_to_uri_c :: proc(filename: cstring, hostname: cstring, error_: ^^Error) -> cstring ---
 	// Converts a string which is in the encoding used by GLib for
 	// filenames into a UTF-8 string. Note that on Windows GLib uses UTF-8
 	// for filenames; on other platforms, this function indirectly depends on
@@ -7797,7 +7797,7 @@ foreign lib {
 	// may contain embedded nul characters.
 	// return transfer: full, nullable: false
 	@(link_name = "g_filename_to_utf8")
-	filename_to_utf8 :: proc(opsysstring: cstring, len_: c.ssize_t, bytes_read: ^c.size_t, bytes_written: ^c.size_t, error_: ^^Error) -> cstring ---
+	filename_to_utf8_c :: proc(opsysstring: cstring, len_: c.ssize_t, bytes_read: ^c.size_t, bytes_written: ^c.size_t, error_: ^^Error) -> cstring ---
 	// Locates the first executable named @program in the user's path, in the
 	// same way that execvp() would locate it. Returns an allocated string
 	// with the absolute path name, or %NULL if the program is not found in
@@ -7959,7 +7959,7 @@ foreign lib {
 	// The string returned in @charset is not allocated, and should not be
 	// freed.
 	@(link_name = "g_get_charset")
-	get_charset :: proc(charset: ^cstring) -> b32 ---
+	get_charset_c :: proc(charset: ^cstring) -> b32 ---
 	// Gets the character set for the current locale.
 	// return transfer: full, nullable: false
 	@(link_name = "g_get_codeset")
@@ -7982,7 +7982,7 @@ foreign lib {
 	// The string returned in @charset is not allocated, and should not be
 	// freed.
 	@(link_name = "g_get_console_charset")
-	get_console_charset :: proc(charset: ^cstring) -> b32 ---
+	get_console_charset_c :: proc(charset: ^cstring) -> b32 ---
 	// Gets the current directory.
 	//
 	// The returned string should be freed when no longer needed.
@@ -8795,7 +8795,7 @@ foreign lib {
 	// input that may contain embedded nul characters.
 	// return transfer: full, nullable: false
 	@(link_name = "g_locale_from_utf8")
-	locale_from_utf8 :: proc(utf8string: cstring, len_: c.ssize_t, bytes_read: ^c.size_t, bytes_written: ^c.size_t, error_: ^^Error) -> [^]u8 ---
+	locale_from_utf8_c :: proc(utf8string: cstring, len_: c.ssize_t, bytes_read: ^c.size_t, bytes_written: ^c.size_t, error_: ^^Error) -> [^]u8 ---
 	// Converts a string which is in the encoding used for strings by
 	// the C runtime (usually the same as that used by the operating
 	// system) in the [current locale](running.html#locale) into a UTF-8 string.
@@ -9714,7 +9714,7 @@ foreign lib {
 	// to keep using the same GError*, you need to set it to %NULL
 	// after calling this function on it.
 	@(link_name = "g_propagate_error")
-	propagate_error :: proc(dest: ^^Error, src: ^Error) ---
+	propagate_error_c :: proc(dest: ^^Error, src: ^Error) ---
 	// This is just like the standard C [`qsort()`](man:qsort(3)) function, but
 	// the comparison routine accepts a user data argument
 	// (like [`qsort_r()`](man:qsort_r(3))).
@@ -9865,7 +9865,7 @@ foreign lib {
 	ref_count_inc :: proc(rc: ^c.int) ---
 	// Initializes a reference count variable to 1.
 	@(link_name = "g_ref_count_init")
-	ref_count_init :: proc(rc: ^c.int) ---
+	ref_count_init_c :: proc(rc: ^c.int) ---
 	// Acquires a reference on a string.
 	// return transfer: full, nullable: false
 	@(link_name = "g_ref_string_acquire")
@@ -9917,7 +9917,7 @@ foreign lib {
 	// about actual match, but '\0\1' (whole match followed by first
 	// subpattern) requires valid #GMatchInfo object.
 	@(link_name = "g_regex_check_replacement")
-	regex_check_replacement :: proc(replacement: cstring, has_references: ^b32, error_: ^^Error) -> b32 ---
+	regex_check_replacement_c :: proc(replacement: cstring, has_references: ^b32, error_: ^^Error) -> b32 ---
 	@(link_name = "g_regex_error_quark")
 	regex_error_quark :: proc() -> Quark ---
 	// Escapes the nul characters in @string to "\x00".  It can be used
@@ -10123,7 +10123,7 @@ foreign lib {
 	// Use this function if @message contains text you don't have control over,
 	// that could include printf() escape sequences.
 	@(link_name = "g_set_error_literal")
-	set_error_literal :: proc(err: ^^Error, domain: Quark, code: c.int, message: cstring) ---
+	set_error_literal_c :: proc(err: ^^Error, domain: Quark, code: c.int, message: cstring) ---
 	// Sets the name of the program. This name should not be localized,
 	// in contrast to g_set_application_name().
 	//
@@ -10186,7 +10186,7 @@ foreign lib {
 	//
 	// Free the returned vector with g_strfreev().
 	@(link_name = "g_shell_parse_argv")
-	shell_parse_argv :: proc(command_line: cstring, argcp: ^c.int, argvp: ^[^]cstring, error_: ^^Error) -> b32 ---
+	shell_parse_argv_c :: proc(command_line: cstring, argcp: ^c.int, argvp: ^[^]cstring, error_: ^^Error) -> b32 ---
 	// Quotes a string so that the shell (/bin/sh) will interpret the
 	// quoted string to mean @unquoted_string.
 	//
@@ -10232,7 +10232,7 @@ foreign lib {
 	// preserve things literally.
 	// return transfer: full, nullable: false
 	@(link_name = "g_shell_unquote")
-	shell_unquote :: proc(quoted_string: cstring, error_: ^^Error) -> cstring ---
+	shell_unquote_c :: proc(quoted_string: cstring, error_: ^^Error) -> cstring ---
 	// Allocates a block of memory from the libc allocator.
 	//
 	// The block address handed out can be expected to be aligned
@@ -10597,7 +10597,7 @@ foreign lib {
 	// as passed to `exit()` or returned by g_subprocess_get_exit_status() or
 	// `WEXITSTATUS()`.
 	@(link_name = "g_spawn_check_exit_status")
-	spawn_check_exit_status :: proc(wait_status: c.int, error_: ^^Error) -> b32 ---
+	spawn_check_exit_status_c :: proc(wait_status: c.int, error_: ^^Error) -> b32 ---
 	// Set @error if @wait_status indicates the child exited abnormally
 	// (e.g. with a nonzero exit code, or via a fatal signal).
 	//
@@ -10638,7 +10638,7 @@ foreign lib {
 	// Prior to version 2.70, g_spawn_check_exit_status() provides the same
 	// functionality, although under a misleading name.
 	@(link_name = "g_spawn_check_wait_status")
-	spawn_check_wait_status :: proc(wait_status: c.int, error_: ^^Error) -> b32 ---
+	spawn_check_wait_status_c :: proc(wait_status: c.int, error_: ^^Error) -> b32 ---
 	// On some platforms, notably Windows, the #GPid type represents a resource
 	// which must be closed to prevent resource leaking. g_spawn_close_pid()
 	// is provided for this purpose. It should be used on all platforms, even
@@ -10659,7 +10659,7 @@ foreign lib {
 	//
 	// The same concerns on Windows apply as for g_spawn_command_line_sync().
 	@(link_name = "g_spawn_command_line_async")
-	spawn_command_line_async :: proc(command_line: cstring, error_: ^^Error) -> b32 ---
+	spawn_command_line_async_c :: proc(command_line: cstring, error_: ^^Error) -> b32 ---
 	// A simple version of g_spawn_sync() with little-used parameters
 	// removed, taking a command line instead of an argument vector.
 	//
@@ -10692,7 +10692,7 @@ foreign lib {
 	// separator. You need to enclose such paths with single quotes, like
 	// "'c:\\program files\\app\\app.exe' 'e:\\folder\\argument.txt'".
 	@(link_name = "g_spawn_command_line_sync")
-	spawn_command_line_sync :: proc(command_line: cstring, standard_output: ^[^]u8, standard_error: ^[^]u8, wait_status: ^c.int, error_: ^^Error) -> b32 ---
+	spawn_command_line_sync_c :: proc(command_line: cstring, standard_output: ^[^]u8, standard_error: ^[^]u8, wait_status: ^c.int, error_: ^^Error) -> b32 ---
 	@(link_name = "g_spawn_error_quark")
 	spawn_error_quark :: proc() -> Quark ---
 	@(link_name = "g_spawn_exit_error_quark")
@@ -11169,7 +11169,7 @@ foreign lib {
 	// separated lists of values, since the commas may be interpreted as a decimal
 	// point in some locales, causing unexpected results.
 	@(link_name = "g_strtod")
-	strtod :: proc(nptr: cstring, endptr: ^cstring) -> c.double ---
+	strtod_c :: proc(nptr: cstring, endptr: ^cstring) -> c.double ---
 	// Converts a string to upper case.
 	// return transfer: full, nullable: false
 	@(link_name = "g_strup")
@@ -11762,7 +11762,7 @@ foreign lib {
 	// g_date_time_unref (dt);
 	// ]|
 	@(link_name = "g_time_val_from_iso8601")
-	time_val_from_iso8601 :: proc(iso_date: cstring, time_: ^TimeVal) -> b32 ---
+	time_val_from_iso8601_c :: proc(iso_date: cstring, time_: ^TimeVal) -> b32 ---
 	// Sets a function to be called at regular intervals, with the given
 	// priority.
 	//
@@ -11963,7 +11963,7 @@ foreign lib {
 	// [UAX#15](http://unicode.org/reports/tr15/)
 	// for details.
 	@(link_name = "g_unichar_compose")
-	unichar_compose :: proc(a: rune, b: rune, ch: ^rune) -> b32 ---
+	unichar_compose_c :: proc(a: rune, b: rune, ch: ^rune) -> b32 ---
 	// Performs a single decomposition step of the
 	// Unicode canonical decomposition algorithm.
 	//
@@ -11988,7 +11988,7 @@ foreign lib {
 	// [UAX#15](http://unicode.org/reports/tr15/)
 	// for details.
 	@(link_name = "g_unichar_decompose")
-	unichar_decompose :: proc(ch: rune, a: ^rune, b: ^rune) -> b32 ---
+	unichar_decompose_c :: proc(ch: rune, a: ^rune, b: ^rune) -> b32 ---
 	// Determines the numeric value of a character as a decimal
 	// digit.
 	@(link_name = "g_unichar_digit_value")
@@ -12013,7 +12013,7 @@ foreign lib {
 	// [UAX#15](http://unicode.org/reports/tr15/)
 	// for details.
 	@(link_name = "g_unichar_fully_decompose")
-	unichar_fully_decompose :: proc(ch: rune, compat: b32, result: ^rune, result_len: c.size_t) -> c.size_t ---
+	unichar_fully_decompose_c :: proc(ch: rune, compat: b32, result: ^rune, result_len: c.size_t) -> c.size_t ---
 	// In Unicode, some characters are "mirrored". This means that their
 	// images are mirrored horizontally in text that is laid out from right
 	// to left. For instance, "(" would become its mirror image, ")", in
@@ -12024,7 +12024,7 @@ foreign lib {
 	// glyph and @mirrored_ch is set, it puts that character in the address
 	// pointed to by @mirrored_ch.  Otherwise the original character is put.
 	@(link_name = "g_unichar_get_mirror_char")
-	unichar_get_mirror_char :: proc(ch: rune, mirrored_ch: ^rune) -> b32 ---
+	unichar_get_mirror_char_c :: proc(ch: rune, mirrored_ch: ^rune) -> b32 ---
 	// Looks up the #GUnicodeScript for a particular character (as defined
 	// by Unicode Standard Annex \#24). No check is made for @ch being a
 	// valid Unicode character; if you pass in invalid character, the
@@ -12281,7 +12281,7 @@ foreign lib {
 	// See g_uri_split(), and the definition of #GUriFlags, for more
 	// information on the effect of @flags.
 	@(link_name = "g_uri_is_valid")
-	uri_is_valid :: proc(uri_string: cstring, flags: UriFlags, error_: ^^Error) -> b32 ---
+	uri_is_valid_c :: proc(uri_string: cstring, flags: UriFlags, error_: ^^Error) -> b32 ---
 	// Joins the given components together according to @flags to create
 	// an absolute URI string. @path may not be %NULL (though it may be the empty
 	// string).
@@ -12322,7 +12322,7 @@ foreign lib {
 	// error returned.
 	// return transfer: full, nullable: false
 	@(link_name = "g_uri_parse")
-	uri_parse :: proc(uri_string: cstring, flags: UriFlags, error_: ^^Error) -> ^Uri ---
+	uri_parse_c :: proc(uri_string: cstring, flags: UriFlags, error_: ^^Error) -> ^Uri ---
 	// Many URI schemes include one or more attribute/value pairs as part of the URI
 	// value. This method can be used to parse them into a hash table. When an
 	// attribute has multiple occurrences, the last value is the final returned
@@ -12349,7 +12349,7 @@ foreign lib {
 	// characters in a row), then @error is set and %NULL is returned.
 	// return transfer: full, nullable: false
 	@(link_name = "g_uri_parse_params")
-	uri_parse_params :: proc(params: cstring, length: c.ssize_t, separators: cstring, flags: UriParamsFlags, error_: ^^Error) -> ^HashTable ---
+	uri_parse_params_c :: proc(params: cstring, length: c.ssize_t, separators: cstring, flags: UriParamsFlags, error_: ^^Error) -> ^HashTable ---
 	// Gets the scheme portion of a URI string.
 	// [RFC 3986](https://tools.ietf.org/html/rfc3986#section-3) decodes the scheme
 	// as:
@@ -12382,7 +12382,7 @@ foreign lib {
 	// %NULL if @uri_ref is invalid or not absolute.)
 	// return transfer: full, nullable: false
 	@(link_name = "g_uri_resolve_relative")
-	uri_resolve_relative :: proc(base_uri_string: cstring, uri_ref: cstring, flags: UriFlags, error_: ^^Error) -> cstring ---
+	uri_resolve_relative_c :: proc(base_uri_string: cstring, uri_ref: cstring, flags: UriFlags, error_: ^^Error) -> cstring ---
 	// Parses @uri_ref (which can be an
 	// [absolute or relative URI](#relative-and-absolute-uris)) according to @flags, and
 	// returns the pieces. Any component that doesn't appear in @uri_ref will be
@@ -12400,7 +12400,7 @@ foreign lib {
 	// since it always returns only the full userinfo; use
 	// g_uri_split_with_user() if you want it split up.
 	@(link_name = "g_uri_split")
-	uri_split :: proc(uri_ref: cstring, flags: UriFlags, scheme: ^cstring, userinfo: ^cstring, host: ^cstring, port: ^c.int, path: ^cstring, query: ^cstring, fragment: ^cstring, error_: ^^Error) -> b32 ---
+	uri_split_c :: proc(uri_ref: cstring, flags: UriFlags, scheme: ^cstring, userinfo: ^cstring, host: ^cstring, port: ^c.int, path: ^cstring, query: ^cstring, fragment: ^cstring, error_: ^^Error) -> b32 ---
 	// Parses @uri_string (which must be an [absolute URI](#relative-and-absolute-uris))
 	// according to @flags, and returns the pieces relevant to connecting to a host.
 	// See the documentation for g_uri_split() for more details; this is
@@ -12408,7 +12408,7 @@ foreign lib {
 	// However, it will return an error if @uri_string is a relative URI,
 	// or does not contain a hostname component.
 	@(link_name = "g_uri_split_network")
-	uri_split_network :: proc(uri_string: cstring, flags: UriFlags, scheme: ^cstring, host: ^cstring, port: ^c.int, error_: ^^Error) -> b32 ---
+	uri_split_network_c :: proc(uri_string: cstring, flags: UriFlags, scheme: ^cstring, host: ^cstring, port: ^c.int, error_: ^^Error) -> b32 ---
 	// Parses @uri_ref (which can be an
 	// [absolute or relative URI](#relative-and-absolute-uris)) according to @flags, and
 	// returns the pieces. Any component that doesn't appear in @uri_ref will be
@@ -12421,7 +12421,7 @@ foreign lib {
 	// @auth_params will only be parsed out if @flags contains
 	// %G_URI_FLAGS_HAS_AUTH_PARAMS.
 	@(link_name = "g_uri_split_with_user")
-	uri_split_with_user :: proc(uri_ref: cstring, flags: UriFlags, scheme: ^cstring, user: ^cstring, password: ^cstring, auth_params: ^cstring, host: ^cstring, port: ^c.int, path: ^cstring, query: ^cstring, fragment: ^cstring, error_: ^^Error) -> b32 ---
+	uri_split_with_user_c :: proc(uri_ref: cstring, flags: UriFlags, scheme: ^cstring, user: ^cstring, password: ^cstring, auth_params: ^cstring, host: ^cstring, port: ^c.int, path: ^cstring, query: ^cstring, fragment: ^cstring, error_: ^^Error) -> b32 ---
 	// Unescapes a segment of an escaped string as binary data.
 	//
 	// Note that in contrast to g_uri_unescape_string(), this does allow
@@ -12434,7 +12434,7 @@ foreign lib {
 	// handling.
 	// return transfer: full, nullable: false
 	@(link_name = "g_uri_unescape_bytes")
-	uri_unescape_bytes :: proc(escaped_string: cstring, length: c.ssize_t, illegal_characters: cstring, error_: ^^Error) -> ^Bytes ---
+	uri_unescape_bytes_c :: proc(escaped_string: cstring, length: c.ssize_t, illegal_characters: cstring, error_: ^^Error) -> ^Bytes ---
 	// Unescapes a segment of an escaped string.
 	//
 	// If any of the characters in @illegal_characters or the NUL
@@ -12738,7 +12738,7 @@ foreign lib {
 	// converted text.
 	// return transfer: full, nullable: false
 	@(link_name = "g_utf8_to_ucs4")
-	utf8_to_ucs4 :: proc(str: cstring, len_: c.long, items_read: ^c.long, items_written: ^c.long, error_: ^^Error) -> ^rune ---
+	utf8_to_ucs4_c :: proc(str: cstring, len_: c.long, items_read: ^c.long, items_written: ^c.long, error_: ^^Error) -> ^rune ---
 	// Convert a string from UTF-8 to a 32-bit fixed width
 	// representation as UCS-4, assuming valid UTF-8 input.
 	//
@@ -12747,13 +12747,13 @@ foreign lib {
 	// will be added to the string after the converted text.
 	// return transfer: full, nullable: false
 	@(link_name = "g_utf8_to_ucs4_fast")
-	utf8_to_ucs4_fast :: proc(str: cstring, len_: c.long, items_written: ^c.long) -> ^rune ---
+	utf8_to_ucs4_fast_c :: proc(str: cstring, len_: c.long, items_written: ^c.long) -> ^rune ---
 	// Convert a string from UTF-8 to UTF-16.
 	//
 	// A nul character (U+0000) will be added to the result after the converted text.
 	// return transfer: full, nullable: false
 	@(link_name = "g_utf8_to_utf16")
-	utf8_to_utf16 :: proc(str: cstring, len_: c.long, items_read: ^c.long, items_written: ^c.long, error_: ^^Error) -> ^u16 ---
+	utf8_to_utf16_c :: proc(str: cstring, len_: c.long, items_read: ^c.long, items_written: ^c.long, error_: ^^Error) -> ^u16 ---
 	// Cuts off the middle of the string, preserving half of @truncate_length
 	// characters at the beginning and half at the end.
 	//
@@ -12868,7 +12868,7 @@ foreign lib {
 	// guaranteed to handle nesting up to at least 64 levels.
 	// return transfer: full, nullable: false
 	@(link_name = "g_variant_parse")
-	variant_parse :: proc(type_: ^VariantType, text: cstring, limit: cstring, endptr: ^cstring, error_: ^^Error) -> ^Variant ---
+	variant_parse_c :: proc(type_: ^VariantType, text: cstring, limit: cstring, endptr: ^cstring, error_: ^^Error) -> ^Variant ---
 	// Pretty-prints a message showing the context of a #GVariant parse
 	// error within the string for which parsing was attempted.
 	//
@@ -12932,7 +12932,7 @@ foreign lib {
 	// For the simple case of checking if a string is a valid type string,
 	// see [func@GLib.VariantType.string_is_valid].
 	@(link_name = "g_variant_type_string_scan")
-	variant_type_string_scan :: proc(string_: cstring, limit: cstring, endptr: ^cstring) -> b32 ---
+	variant_type_string_scan_c :: proc(string_: cstring, limit: cstring, endptr: ^cstring) -> b32 ---
 	@(link_name = "g_normalize_mode_get_type")
 	normalize_mode_get_type :: proc() -> c.size_t ---
 	@(link_name = "g_unicode_break_type_get_type")
@@ -13221,13 +13221,13 @@ foreign lib {
 	// In the event the URI cannot be found, -1 is returned and
 	// @error is set to %G_BOOKMARK_FILE_ERROR_URI_NOT_FOUND.
 	@(link_name = "g_bookmark_file_get_added")
-	bookmark_file_get_added :: proc(bookmark: ^BookmarkFile, uri: cstring, error_: ^^Error) -> c.int64_t ---
+	bookmark_file_get_added_c :: proc(bookmark: ^BookmarkFile, uri: cstring, error_: ^^Error) -> c.int64_t ---
 	// Gets the time the bookmark for @uri was added to @bookmark
 	//
 	// In the event the URI cannot be found, %NULL is returned and
 	// @error is set to %G_BOOKMARK_FILE_ERROR_URI_NOT_FOUND.
 	@(link_name = "g_bookmark_file_get_added_date_time")
-	bookmark_file_get_added_date_time :: proc(bookmark: ^BookmarkFile, uri: cstring, error_: ^^Error) -> ^DateTime ---
+	bookmark_file_get_added_date_time_c :: proc(bookmark: ^BookmarkFile, uri: cstring, error_: ^^Error) -> ^DateTime ---
 	// Gets the registration information of @app_name for the bookmark for
 	// @uri.  See g_bookmark_file_set_application_info() for more information about
 	// the returned data.
@@ -13242,7 +13242,7 @@ foreign lib {
 	// the command line fails, an error of the %G_SHELL_ERROR domain is
 	// set and %FALSE is returned.
 	@(link_name = "g_bookmark_file_get_app_info")
-	bookmark_file_get_app_info :: proc(bookmark: ^BookmarkFile, uri: cstring, name: cstring, exec: ^cstring, count: ^c.uint, stamp: ^c.int64_t, error_: ^^Error) -> b32 ---
+	bookmark_file_get_app_info_c :: proc(bookmark: ^BookmarkFile, uri: cstring, name: cstring, exec: ^cstring, count: ^c.uint, stamp: ^c.int64_t, error_: ^^Error) -> b32 ---
 	// Gets the registration information of @app_name for the bookmark for
 	// @uri.  See g_bookmark_file_set_application_info() for more information about
 	// the returned data.
@@ -13257,7 +13257,7 @@ foreign lib {
 	// the command line fails, an error of the %G_SHELL_ERROR domain is
 	// set and %FALSE is returned.
 	@(link_name = "g_bookmark_file_get_application_info")
-	bookmark_file_get_application_info :: proc(bookmark: ^BookmarkFile, uri: cstring, name: cstring, exec: ^cstring, count: ^c.uint, stamp: ^^DateTime, error_: ^^Error) -> b32 ---
+	bookmark_file_get_application_info_c :: proc(bookmark: ^BookmarkFile, uri: cstring, name: cstring, exec: ^cstring, count: ^c.uint, stamp: ^^DateTime, error_: ^^Error) -> b32 ---
 	// Retrieves the names of the applications that have registered the
 	// bookmark for @uri.
 	//
@@ -13265,14 +13265,14 @@ foreign lib {
 	// @error is set to %G_BOOKMARK_FILE_ERROR_URI_NOT_FOUND.
 	// return transfer: full, nullable: false
 	@(link_name = "g_bookmark_file_get_applications")
-	bookmark_file_get_applications :: proc(bookmark: ^BookmarkFile, uri: cstring, length: ^c.size_t, error_: ^^Error) -> [^]cstring ---
+	bookmark_file_get_applications_c :: proc(bookmark: ^BookmarkFile, uri: cstring, length: ^c.size_t, error_: ^^Error) -> [^]cstring ---
 	// Retrieves the description of the bookmark for @uri.
 	//
 	// In the event the URI cannot be found, %NULL is returned and
 	// @error is set to %G_BOOKMARK_FILE_ERROR_URI_NOT_FOUND.
 	// return transfer: full, nullable: false
 	@(link_name = "g_bookmark_file_get_description")
-	bookmark_file_get_description :: proc(bookmark: ^BookmarkFile, uri: cstring, error_: ^^Error) -> cstring ---
+	bookmark_file_get_description_c :: proc(bookmark: ^BookmarkFile, uri: cstring, error_: ^^Error) -> cstring ---
 	// Retrieves the list of group names of the bookmark for @uri.
 	//
 	// In the event the URI cannot be found, %NULL is returned and
@@ -13282,13 +13282,13 @@ foreign lib {
 	// be %NULL.
 	// return transfer: full, nullable: false
 	@(link_name = "g_bookmark_file_get_groups")
-	bookmark_file_get_groups :: proc(bookmark: ^BookmarkFile, uri: cstring, length: ^c.size_t, error_: ^^Error) -> [^]cstring ---
+	bookmark_file_get_groups_c :: proc(bookmark: ^BookmarkFile, uri: cstring, length: ^c.size_t, error_: ^^Error) -> [^]cstring ---
 	// Gets the icon of the bookmark for @uri.
 	//
 	// In the event the URI cannot be found, %FALSE is returned and
 	// @error is set to %G_BOOKMARK_FILE_ERROR_URI_NOT_FOUND.
 	@(link_name = "g_bookmark_file_get_icon")
-	bookmark_file_get_icon :: proc(bookmark: ^BookmarkFile, uri: cstring, href: ^cstring, mime_type: ^cstring, error_: ^^Error) -> b32 ---
+	bookmark_file_get_icon_c :: proc(bookmark: ^BookmarkFile, uri: cstring, href: ^cstring, mime_type: ^cstring, error_: ^^Error) -> b32 ---
 	// Gets whether the private flag of the bookmark for @uri is set.
 	//
 	// In the event the URI cannot be found, %FALSE is returned and
@@ -13296,7 +13296,7 @@ foreign lib {
 	// event that the private flag cannot be found, %FALSE is returned and
 	// @error is set to %G_BOOKMARK_FILE_ERROR_INVALID_VALUE.
 	@(link_name = "g_bookmark_file_get_is_private")
-	bookmark_file_get_is_private :: proc(bookmark: ^BookmarkFile, uri: cstring, error_: ^^Error) -> b32 ---
+	bookmark_file_get_is_private_c :: proc(bookmark: ^BookmarkFile, uri: cstring, error_: ^^Error) -> b32 ---
 	// Retrieves the MIME type of the resource pointed by @uri.
 	//
 	// In the event the URI cannot be found, %NULL is returned and
@@ -13305,19 +13305,19 @@ foreign lib {
 	// @error is set to %G_BOOKMARK_FILE_ERROR_INVALID_VALUE.
 	// return transfer: full, nullable: false
 	@(link_name = "g_bookmark_file_get_mime_type")
-	bookmark_file_get_mime_type :: proc(bookmark: ^BookmarkFile, uri: cstring, error_: ^^Error) -> cstring ---
+	bookmark_file_get_mime_type_c :: proc(bookmark: ^BookmarkFile, uri: cstring, error_: ^^Error) -> cstring ---
 	// Gets the time when the bookmark for @uri was last modified.
 	//
 	// In the event the URI cannot be found, -1 is returned and
 	// @error is set to %G_BOOKMARK_FILE_ERROR_URI_NOT_FOUND.
 	@(link_name = "g_bookmark_file_get_modified")
-	bookmark_file_get_modified :: proc(bookmark: ^BookmarkFile, uri: cstring, error_: ^^Error) -> c.int64_t ---
+	bookmark_file_get_modified_c :: proc(bookmark: ^BookmarkFile, uri: cstring, error_: ^^Error) -> c.int64_t ---
 	// Gets the time when the bookmark for @uri was last modified.
 	//
 	// In the event the URI cannot be found, %NULL is returned and
 	// @error is set to %G_BOOKMARK_FILE_ERROR_URI_NOT_FOUND.
 	@(link_name = "g_bookmark_file_get_modified_date_time")
-	bookmark_file_get_modified_date_time :: proc(bookmark: ^BookmarkFile, uri: cstring, error_: ^^Error) -> ^DateTime ---
+	bookmark_file_get_modified_date_time_c :: proc(bookmark: ^BookmarkFile, uri: cstring, error_: ^^Error) -> ^DateTime ---
 	// Gets the number of bookmarks inside @bookmark.
 	@(link_name = "g_bookmark_file_get_size")
 	bookmark_file_get_size :: proc(bookmark: ^BookmarkFile) -> c.int ---
@@ -13329,39 +13329,39 @@ foreign lib {
 	// @error is set to %G_BOOKMARK_FILE_ERROR_URI_NOT_FOUND.
 	// return transfer: full, nullable: false
 	@(link_name = "g_bookmark_file_get_title")
-	bookmark_file_get_title :: proc(bookmark: ^BookmarkFile, uri: cstring, error_: ^^Error) -> cstring ---
+	bookmark_file_get_title_c :: proc(bookmark: ^BookmarkFile, uri: cstring, error_: ^^Error) -> cstring ---
 	// Returns all URIs of the bookmarks in the bookmark file @bookmark.
 	// The array of returned URIs will be %NULL-terminated, so @length may
 	// optionally be %NULL.
 	// return transfer: full, nullable: false
 	@(link_name = "g_bookmark_file_get_uris")
-	bookmark_file_get_uris :: proc(bookmark: ^BookmarkFile, length: ^c.size_t) -> [^]cstring ---
+	bookmark_file_get_uris_c :: proc(bookmark: ^BookmarkFile, length: ^c.size_t) -> [^]cstring ---
 	// Gets the time the bookmark for @uri was last visited.
 	//
 	// In the event the URI cannot be found, -1 is returned and
 	// @error is set to %G_BOOKMARK_FILE_ERROR_URI_NOT_FOUND.
 	@(link_name = "g_bookmark_file_get_visited")
-	bookmark_file_get_visited :: proc(bookmark: ^BookmarkFile, uri: cstring, error_: ^^Error) -> c.int64_t ---
+	bookmark_file_get_visited_c :: proc(bookmark: ^BookmarkFile, uri: cstring, error_: ^^Error) -> c.int64_t ---
 	// Gets the time the bookmark for @uri was last visited.
 	//
 	// In the event the URI cannot be found, %NULL is returned and
 	// @error is set to %G_BOOKMARK_FILE_ERROR_URI_NOT_FOUND.
 	@(link_name = "g_bookmark_file_get_visited_date_time")
-	bookmark_file_get_visited_date_time :: proc(bookmark: ^BookmarkFile, uri: cstring, error_: ^^Error) -> ^DateTime ---
+	bookmark_file_get_visited_date_time_c :: proc(bookmark: ^BookmarkFile, uri: cstring, error_: ^^Error) -> ^DateTime ---
 	// Checks whether the bookmark for @uri inside @bookmark has been
 	// registered by application @name.
 	//
 	// In the event the URI cannot be found, %FALSE is returned and
 	// @error is set to %G_BOOKMARK_FILE_ERROR_URI_NOT_FOUND.
 	@(link_name = "g_bookmark_file_has_application")
-	bookmark_file_has_application :: proc(bookmark: ^BookmarkFile, uri: cstring, name: cstring, error_: ^^Error) -> b32 ---
+	bookmark_file_has_application_c :: proc(bookmark: ^BookmarkFile, uri: cstring, name: cstring, error_: ^^Error) -> b32 ---
 	// Checks whether @group appears in the list of groups to which
 	// the bookmark for @uri belongs to.
 	//
 	// In the event the URI cannot be found, %FALSE is returned and
 	// @error is set to %G_BOOKMARK_FILE_ERROR_URI_NOT_FOUND.
 	@(link_name = "g_bookmark_file_has_group")
-	bookmark_file_has_group :: proc(bookmark: ^BookmarkFile, uri: cstring, group: cstring, error_: ^^Error) -> b32 ---
+	bookmark_file_has_group_c :: proc(bookmark: ^BookmarkFile, uri: cstring, group: cstring, error_: ^^Error) -> b32 ---
 	// Looks whether the desktop bookmark has an item with its URI set to @uri.
 	@(link_name = "g_bookmark_file_has_item")
 	bookmark_file_has_item :: proc(bookmark: ^BookmarkFile, uri: cstring) -> b32 ---
@@ -13376,12 +13376,12 @@ foreign lib {
 	// @full_path.  If the file could not be loaded then @error is
 	// set to either a #GFileError or #GBookmarkFileError.
 	@(link_name = "g_bookmark_file_load_from_data_dirs")
-	bookmark_file_load_from_data_dirs :: proc(bookmark: ^BookmarkFile, file: cstring, full_path: ^cstring, error_: ^^Error) -> b32 ---
+	bookmark_file_load_from_data_dirs_c :: proc(bookmark: ^BookmarkFile, file: cstring, full_path: ^cstring, error_: ^^Error) -> b32 ---
 	// Loads a desktop bookmark file into an empty #GBookmarkFile structure.
 	// If the file could not be loaded then @error is set to either a #GFileError
 	// or #GBookmarkFileError.
 	@(link_name = "g_bookmark_file_load_from_file")
-	bookmark_file_load_from_file :: proc(bookmark: ^BookmarkFile, filename: cstring, error_: ^^Error) -> b32 ---
+	bookmark_file_load_from_file_c :: proc(bookmark: ^BookmarkFile, filename: cstring, error_: ^^Error) -> b32 ---
 	// Changes the URI of a bookmark item from @old_uri to @new_uri.  Any
 	// existing bookmark for @new_uri will be overwritten.  If @new_uri is
 	// %NULL, then the bookmark is removed.
@@ -13389,7 +13389,7 @@ foreign lib {
 	// In the event the URI cannot be found, %FALSE is returned and
 	// @error is set to %G_BOOKMARK_FILE_ERROR_URI_NOT_FOUND.
 	@(link_name = "g_bookmark_file_move_item")
-	bookmark_file_move_item :: proc(bookmark: ^BookmarkFile, old_uri: cstring, new_uri: cstring, error_: ^^Error) -> b32 ---
+	bookmark_file_move_item_c :: proc(bookmark: ^BookmarkFile, old_uri: cstring, new_uri: cstring, error_: ^^Error) -> b32 ---
 	// Removes application registered with @name from the list of applications
 	// that have registered a bookmark for @uri inside @bookmark.
 	//
@@ -13399,7 +13399,7 @@ foreign lib {
 	// a bookmark for @uri,  %FALSE is returned and error is set to
 	// %G_BOOKMARK_FILE_ERROR_APP_NOT_REGISTERED.
 	@(link_name = "g_bookmark_file_remove_application")
-	bookmark_file_remove_application :: proc(bookmark: ^BookmarkFile, uri: cstring, name: cstring, error_: ^^Error) -> b32 ---
+	bookmark_file_remove_application_c :: proc(bookmark: ^BookmarkFile, uri: cstring, name: cstring, error_: ^^Error) -> b32 ---
 	// Removes @group from the list of groups to which the bookmark
 	// for @uri belongs to.
 	//
@@ -13408,10 +13408,10 @@ foreign lib {
 	// In the event no group was defined, %FALSE is returned and
 	// @error is set to %G_BOOKMARK_FILE_ERROR_INVALID_VALUE.
 	@(link_name = "g_bookmark_file_remove_group")
-	bookmark_file_remove_group :: proc(bookmark: ^BookmarkFile, uri: cstring, group: cstring, error_: ^^Error) -> b32 ---
+	bookmark_file_remove_group_c :: proc(bookmark: ^BookmarkFile, uri: cstring, group: cstring, error_: ^^Error) -> b32 ---
 	// Removes the bookmark for @uri from the bookmark file @bookmark.
 	@(link_name = "g_bookmark_file_remove_item")
-	bookmark_file_remove_item :: proc(bookmark: ^BookmarkFile, uri: cstring, error_: ^^Error) -> b32 ---
+	bookmark_file_remove_item_c :: proc(bookmark: ^BookmarkFile, uri: cstring, error_: ^^Error) -> b32 ---
 	// Sets the time the bookmark for @uri was added into @bookmark.
 	//
 	// If no bookmark for @uri is found then it is created.
@@ -13451,7 +13451,7 @@ foreign lib {
 	// %G_BOOKMARK_FILE_ERROR_APP_NOT_REGISTERED.  Otherwise, if no bookmark
 	// for @uri is found, one is created.
 	@(link_name = "g_bookmark_file_set_app_info")
-	bookmark_file_set_app_info :: proc(bookmark: ^BookmarkFile, uri: cstring, name: cstring, exec: cstring, count: c.int, stamp: c.int64_t, error_: ^^Error) -> b32 ---
+	bookmark_file_set_app_info_c :: proc(bookmark: ^BookmarkFile, uri: cstring, name: cstring, exec: cstring, count: c.int, stamp: c.int64_t, error_: ^^Error) -> b32 ---
 	// Sets the meta-data of application @name inside the list of
 	// applications that have registered a bookmark for @uri inside
 	// @bookmark.
@@ -13480,7 +13480,7 @@ foreign lib {
 	// %G_BOOKMARK_FILE_ERROR_APP_NOT_REGISTERED.  Otherwise, if no bookmark
 	// for @uri is found, one is created.
 	@(link_name = "g_bookmark_file_set_application_info")
-	bookmark_file_set_application_info :: proc(bookmark: ^BookmarkFile, uri: cstring, name: cstring, exec: cstring, count: c.int, stamp: ^DateTime, error_: ^^Error) -> b32 ---
+	bookmark_file_set_application_info_c :: proc(bookmark: ^BookmarkFile, uri: cstring, name: cstring, exec: cstring, count: c.int, stamp: ^DateTime, error_: ^^Error) -> b32 ---
 	// Sets @description as the description of the bookmark for @uri.
 	//
 	// If @uri is %NULL, the description of @bookmark is set.
@@ -13564,11 +13564,11 @@ foreign lib {
 	// This function outputs @bookmark as a string.
 	// return transfer: full, nullable: false
 	@(link_name = "g_bookmark_file_to_data")
-	bookmark_file_to_data :: proc(bookmark: ^BookmarkFile, length: ^c.size_t, error_: ^^Error) -> [^]u8 ---
+	bookmark_file_to_data_c :: proc(bookmark: ^BookmarkFile, length: ^c.size_t, error_: ^^Error) -> [^]u8 ---
 	// This function outputs @bookmark into a file.  The write process is
 	// guaranteed to be atomic by using g_file_set_contents() internally.
 	@(link_name = "g_bookmark_file_to_file")
-	bookmark_file_to_file :: proc(bookmark: ^BookmarkFile, filename: cstring, error_: ^^Error) -> b32 ---
+	bookmark_file_to_file_c :: proc(bookmark: ^BookmarkFile, filename: cstring, error_: ^^Error) -> b32 ---
 	@(link_name = "g_byte_array_get_type")
 	byte_array_get_type :: proc() -> c.size_t ---
 	@(link_name = "g_bytes_get_type")
@@ -13642,7 +13642,7 @@ foreign lib {
 	// will not be returned if @size is non-zero.
 	// return transfer: none, nullable: true
 	@(link_name = "g_bytes_get_data")
-	bytes_get_data :: proc(bytes: ^Bytes, size: ^c.size_t) -> [^]u8 ---
+	bytes_get_data_c :: proc(bytes: ^Bytes, size: ^c.size_t) -> [^]u8 ---
 	// Gets a pointer to a region in @bytes.
 	//
 	// The region starts at @offset many bytes from the start of the data
@@ -13715,7 +13715,7 @@ foreign lib {
 	// the data is copied.
 	// return transfer: full, nullable: false
 	@(link_name = "g_bytes_unref_to_data")
-	bytes_unref_to_data :: proc(bytes: ^Bytes, size: ^c.size_t) -> [^]u8 ---
+	bytes_unref_to_data_c :: proc(bytes: ^Bytes, size: ^c.size_t) -> [^]u8 ---
 	// Frees the memory allocated for the #GCache.
 	//
 	// Note that it does not destroy the keys and values which were
@@ -14657,7 +14657,7 @@ foreign lib {
 	date_time_get_year :: proc(datetime: ^DateTime) -> c.int ---
 	// Retrieves the Gregorian day, month, and year of a given #GDateTime.
 	@(link_name = "g_date_time_get_ymd")
-	date_time_get_ymd :: proc(datetime: ^DateTime, year: ^c.int, month: ^c.int, day: ^c.int) ---
+	date_time_get_ymd_c :: proc(datetime: ^DateTime, year: ^c.int, month: ^c.int, day: ^c.int) ---
 	// Hashes @datetime into a #guint, suitable for use within #GHashTable.
 	@(link_name = "g_date_time_hash")
 	date_time_hash :: proc(datetime: ^DateTime) -> c.uint ---
@@ -14735,7 +14735,7 @@ foreign lib {
 	// that the ordering is not defined.
 	// return transfer: full, nullable: false
 	@(link_name = "g_dir_open")
-	dir_open :: proc(path: cstring, flags: c.uint, error_: ^^Error) -> ^Dir ---
+	dir_open_c :: proc(path: cstring, flags: c.uint, error_: ^^Error) -> ^Dir ---
 	// Closes the directory immediately and decrements the reference count.
 	//
 	// Once the reference count reaches zero, the `GDir` structure itself will be
@@ -14970,7 +14970,7 @@ foreign lib {
 	// access the channel after it is closed).
 	// return transfer: full, nullable: false
 	@(link_name = "g_io_channel_new_file")
-	io_channel_new_file :: proc(filename: cstring, mode: cstring, error_: ^^Error) -> ^IOChannel ---
+	io_channel_new_file_c :: proc(filename: cstring, mode: cstring, error_: ^^Error) -> ^IOChannel ---
 	// Creates a new #GIOChannel given a file descriptor. On UNIX systems
 	// this works for plain files, pipes, and sockets.
 	//
@@ -15003,7 +15003,7 @@ foreign lib {
 	io_channel_close :: proc(channel: ^IOChannel) ---
 	// Flushes the write buffer for the GIOChannel.
 	@(link_name = "g_io_channel_flush")
-	io_channel_flush :: proc(channel: ^IOChannel, error_: ^^Error) -> IOStatus ---
+	io_channel_flush_c :: proc(channel: ^IOChannel, error_: ^^Error) -> IOStatus ---
 	// This function returns a #GIOCondition depending on whether there
 	// is data to be read/space to write data in the internal buffers in
 	// the #GIOChannel. Only the flags %G_IO_IN and %G_IO_OUT may be set.
@@ -15042,7 +15042,7 @@ foreign lib {
 	// indicates autodetection. Since 2.84, the return value is always
 	// nul-terminated.
 	@(link_name = "g_io_channel_get_line_term")
-	io_channel_get_line_term :: proc(channel: ^IOChannel, length: ^c.int) -> cstring ---
+	io_channel_get_line_term_c :: proc(channel: ^IOChannel, length: ^c.int) -> cstring ---
 	// Initializes a #GIOChannel struct.
 	//
 	// This is called by each of the above functions when creating a
@@ -15055,23 +15055,23 @@ foreign lib {
 	io_channel_read :: proc(channel: ^IOChannel, buf: cstring, count: c.size_t, bytes_read: ^c.size_t) -> IOError ---
 	// Replacement for g_io_channel_read() with the new API.
 	@(link_name = "g_io_channel_read_chars")
-	io_channel_read_chars :: proc(channel: ^IOChannel, buf: [^]u8, count: c.size_t, bytes_read: ^c.size_t, error_: ^^Error) -> IOStatus ---
+	io_channel_read_chars_c :: proc(channel: ^IOChannel, buf: [^]u8, count: c.size_t, bytes_read: ^c.size_t, error_: ^^Error) -> IOStatus ---
 	// Reads a line, including the terminating character(s),
 	// from a #GIOChannel into a newly-allocated string.
 	// @str_return will contain allocated memory if the return
 	// is %G_IO_STATUS_NORMAL.
 	@(link_name = "g_io_channel_read_line")
-	io_channel_read_line :: proc(channel: ^IOChannel, str_return: ^cstring, length: ^c.size_t, terminator_pos: ^c.size_t, error_: ^^Error) -> IOStatus ---
+	io_channel_read_line_c :: proc(channel: ^IOChannel, str_return: ^cstring, length: ^c.size_t, terminator_pos: ^c.size_t, error_: ^^Error) -> IOStatus ---
 	// Reads a line from a #GIOChannel, using a #GString as a buffer.
 	@(link_name = "g_io_channel_read_line_string")
-	io_channel_read_line_string :: proc(channel: ^IOChannel, buffer: ^String, terminator_pos: ^c.size_t, error_: ^^Error) -> IOStatus ---
+	io_channel_read_line_string_c :: proc(channel: ^IOChannel, buffer: ^String, terminator_pos: ^c.size_t, error_: ^^Error) -> IOStatus ---
 	// Reads all the remaining data from the file.
 	@(link_name = "g_io_channel_read_to_end")
-	io_channel_read_to_end :: proc(channel: ^IOChannel, str_return: ^[^]u8, length: ^c.size_t, error_: ^^Error) -> IOStatus ---
+	io_channel_read_to_end_c :: proc(channel: ^IOChannel, str_return: ^[^]u8, length: ^c.size_t, error_: ^^Error) -> IOStatus ---
 	// Reads a Unicode character from @channel.
 	// This function cannot be called on a channel with %NULL encoding.
 	@(link_name = "g_io_channel_read_unichar")
-	io_channel_read_unichar :: proc(channel: ^IOChannel, thechar: ^rune, error_: ^^Error) -> IOStatus ---
+	io_channel_read_unichar_c :: proc(channel: ^IOChannel, thechar: ^rune, error_: ^^Error) -> IOStatus ---
 	// Increments the reference count of a #GIOChannel.
 	// return transfer: full, nullable: false
 	@(link_name = "g_io_channel_ref")
@@ -15082,7 +15082,7 @@ foreign lib {
 	io_channel_seek :: proc(channel: ^IOChannel, offset: i64, type_: SeekType) -> IOError ---
 	// Replacement for g_io_channel_seek() with the new API.
 	@(link_name = "g_io_channel_seek_position")
-	io_channel_seek_position :: proc(channel: ^IOChannel, offset: i64, type_: SeekType, error_: ^^Error) -> IOStatus ---
+	io_channel_seek_position_c :: proc(channel: ^IOChannel, offset: i64, type_: SeekType, error_: ^^Error) -> IOStatus ---
 	// Sets the buffer size.
 	@(link_name = "g_io_channel_set_buffer_size")
 	io_channel_set_buffer_size :: proc(channel: ^IOChannel, size: c.size_t) ---
@@ -15150,10 +15150,10 @@ foreign lib {
 	// they are "seekable", cannot call g_io_channel_write_chars() after
 	// calling one of the API "read" functions.
 	@(link_name = "g_io_channel_set_encoding")
-	io_channel_set_encoding :: proc(channel: ^IOChannel, encoding: cstring, error_: ^^Error) -> IOStatus ---
+	io_channel_set_encoding_c :: proc(channel: ^IOChannel, encoding: cstring, error_: ^^Error) -> IOStatus ---
 	// Sets the (writeable) flags in @channel to (@flags & %G_IO_FLAG_SET_MASK).
 	@(link_name = "g_io_channel_set_flags")
-	io_channel_set_flags :: proc(channel: ^IOChannel, flags: IOFlags, error_: ^^Error) -> IOStatus ---
+	io_channel_set_flags_c :: proc(channel: ^IOChannel, flags: IOFlags, error_: ^^Error) -> IOStatus ---
 	// This sets the string that #GIOChannel uses to determine
 	// where in the file a line break occurs.
 	@(link_name = "g_io_channel_set_line_term")
@@ -15162,7 +15162,7 @@ foreign lib {
 	// flushed if @flush is %TRUE. The channel will not be freed until the
 	// last reference is dropped using g_io_channel_unref().
 	@(link_name = "g_io_channel_shutdown")
-	io_channel_shutdown :: proc(channel: ^IOChannel, flush: b32, error_: ^^Error) -> IOStatus ---
+	io_channel_shutdown_c :: proc(channel: ^IOChannel, flush: b32, error_: ^^Error) -> IOStatus ---
 	// Returns the file descriptor of the #GIOChannel.
 	//
 	// On Windows this function returns the file descriptor or socket of
@@ -15182,11 +15182,11 @@ foreign lib {
 	// may only be made on a channel from which data has been read in the
 	// cases described in the documentation for g_io_channel_set_encoding ().
 	@(link_name = "g_io_channel_write_chars")
-	io_channel_write_chars :: proc(channel: ^IOChannel, buf: [^]u8, count: c.ssize_t, bytes_written: ^c.size_t, error_: ^^Error) -> IOStatus ---
+	io_channel_write_chars_c :: proc(channel: ^IOChannel, buf: [^]u8, count: c.ssize_t, bytes_written: ^c.size_t, error_: ^^Error) -> IOStatus ---
 	// Writes a Unicode character to @channel.
 	// This function cannot be called on a channel with %NULL encoding.
 	@(link_name = "g_io_channel_write_unichar")
-	io_channel_write_unichar :: proc(channel: ^IOChannel, thechar: rune, error_: ^^Error) -> IOStatus ---
+	io_channel_write_unichar_c :: proc(channel: ^IOChannel, thechar: rune, error_: ^^Error) -> IOStatus ---
 	@(link_name = "g_key_file_get_type")
 	key_file_get_type :: proc() -> c.size_t ---
 	// Creates a new empty [struct@GLib.KeyFile] object.
@@ -15205,7 +15205,7 @@ foreign lib {
 	// returned. Likewise, if the value associated with @key cannot be interpreted
 	// as a boolean then [error@GLib.KeyFileError.INVALID_VALUE] is returned.
 	@(link_name = "g_key_file_get_boolean")
-	key_file_get_boolean :: proc(key_file: ^KeyFile, group_name: cstring, key: cstring, error_: ^^Error) -> b32 ---
+	key_file_get_boolean_c :: proc(key_file: ^KeyFile, group_name: cstring, key: cstring, error_: ^^Error) -> b32 ---
 	// Returns the values associated with @key under @group_name as
 	// booleans.
 	//
@@ -15214,7 +15214,7 @@ foreign lib {
 	// as booleans then [error@GLib.KeyFileError.INVALID_VALUE] is returned.
 	// return transfer: container, nullable: false
 	@(link_name = "g_key_file_get_boolean_list")
-	key_file_get_boolean_list :: proc(key_file: ^KeyFile, group_name: cstring, key: cstring, length: ^c.size_t, error_: ^^Error) -> [^]b32 ---
+	key_file_get_boolean_list_c :: proc(key_file: ^KeyFile, group_name: cstring, key: cstring, length: ^c.size_t, error_: ^^Error) -> [^]b32 ---
 	// Retrieves a comment above @key from @group_name.
 	//
 	// If @key is `NULL` then @comment will be read from above
@@ -15226,14 +15226,14 @@ foreign lib {
 	// the line breaks between lines, but does not include the final line break.
 	// return transfer: full, nullable: false
 	@(link_name = "g_key_file_get_comment")
-	key_file_get_comment :: proc(key_file: ^KeyFile, group_name: cstring, key: cstring, error_: ^^Error) -> cstring ---
+	key_file_get_comment_c :: proc(key_file: ^KeyFile, group_name: cstring, key: cstring, error_: ^^Error) -> cstring ---
 	// Returns the value associated with @key under @group_name as a double.
 	//
 	// If @key cannot be found then [error@GLib.KeyFileError.KEY_NOT_FOUND] is
 	// returned. Likewise, if the value associated with @key cannot be interpreted
 	// as a double then [error@GLib.KeyFileError.INVALID_VALUE] is returned.
 	@(link_name = "g_key_file_get_double")
-	key_file_get_double :: proc(key_file: ^KeyFile, group_name: cstring, key: cstring, error_: ^^Error) -> c.double ---
+	key_file_get_double_c :: proc(key_file: ^KeyFile, group_name: cstring, key: cstring, error_: ^^Error) -> c.double ---
 	// Returns the values associated with @key under @group_name as
 	// doubles.
 	//
@@ -15242,21 +15242,21 @@ foreign lib {
 	// as doubles then [error@GLib.KeyFileError.INVALID_VALUE] is returned.
 	// return transfer: container, nullable: false
 	@(link_name = "g_key_file_get_double_list")
-	key_file_get_double_list :: proc(key_file: ^KeyFile, group_name: cstring, key: cstring, length: ^c.size_t, error_: ^^Error) -> [^]c.double ---
+	key_file_get_double_list_c :: proc(key_file: ^KeyFile, group_name: cstring, key: cstring, length: ^c.size_t, error_: ^^Error) -> [^]c.double ---
 	// Returns all groups in the key file loaded with @key_file.
 	//
 	// The array of returned groups will be `NULL`-terminated, so
 	// @length may optionally be `NULL`.
 	// return transfer: full, nullable: false
 	@(link_name = "g_key_file_get_groups")
-	key_file_get_groups :: proc(key_file: ^KeyFile, length: ^c.size_t) -> [^]cstring ---
+	key_file_get_groups_c :: proc(key_file: ^KeyFile, length: ^c.size_t) -> [^]cstring ---
 	// Returns the value associated with @key under @group_name as a signed
 	// 64-bit integer.
 	//
 	// This is similar to [method@GLib.KeyFile.get_integer] but can return
 	// 64-bit results without truncation.
 	@(link_name = "g_key_file_get_int64")
-	key_file_get_int64 :: proc(key_file: ^KeyFile, group_name: cstring, key: cstring, error_: ^^Error) -> i64 ---
+	key_file_get_int64_c :: proc(key_file: ^KeyFile, group_name: cstring, key: cstring, error_: ^^Error) -> i64 ---
 	// Returns the value associated with @key under @group_name as an
 	// integer.
 	//
@@ -15265,7 +15265,7 @@ foreign lib {
 	// as an integer, or is out of range for a `gint`, then
 	// [error@GLib.KeyFileError.INVALID_VALUE] is returned.
 	@(link_name = "g_key_file_get_integer")
-	key_file_get_integer :: proc(key_file: ^KeyFile, group_name: cstring, key: cstring, error_: ^^Error) -> c.int ---
+	key_file_get_integer_c :: proc(key_file: ^KeyFile, group_name: cstring, key: cstring, error_: ^^Error) -> c.int ---
 	// Returns the values associated with @key under @group_name as
 	// integers.
 	//
@@ -15275,7 +15275,7 @@ foreign lib {
 	// [error@GLib.KeyFileError.INVALID_VALUE] is returned.
 	// return transfer: container, nullable: false
 	@(link_name = "g_key_file_get_integer_list")
-	key_file_get_integer_list :: proc(key_file: ^KeyFile, group_name: cstring, key: cstring, length: ^c.size_t, error_: ^^Error) -> [^]c.int ---
+	key_file_get_integer_list_c :: proc(key_file: ^KeyFile, group_name: cstring, key: cstring, length: ^c.size_t, error_: ^^Error) -> [^]c.int ---
 	// Returns all keys for the group name @group_name.
 	//
 	// The array of returned keys will be `NULL`-terminated, so @length may
@@ -15283,7 +15283,7 @@ foreign lib {
 	// [error@GLib.KeyFileError.GROUP_NOT_FOUND] is returned.
 	// return transfer: full, nullable: false
 	@(link_name = "g_key_file_get_keys")
-	key_file_get_keys :: proc(key_file: ^KeyFile, group_name: cstring, length: ^c.size_t, error_: ^^Error) -> [^]cstring ---
+	key_file_get_keys_c :: proc(key_file: ^KeyFile, group_name: cstring, length: ^c.size_t, error_: ^^Error) -> [^]cstring ---
 	// Returns the actual locale which the result of
 	// [method@GLib.KeyFile.get_locale_string] or
 	// [method@GLib.KeyFile.get_locale_string_list] came from.
@@ -15314,7 +15314,7 @@ foreign lib {
 	// be found then the untranslated value is returned.
 	// return transfer: full, nullable: false
 	@(link_name = "g_key_file_get_locale_string")
-	key_file_get_locale_string :: proc(key_file: ^KeyFile, group_name: cstring, key: cstring, locale: cstring, error_: ^^Error) -> cstring ---
+	key_file_get_locale_string_c :: proc(key_file: ^KeyFile, group_name: cstring, key: cstring, locale: cstring, error_: ^^Error) -> cstring ---
 	// Returns the values associated with @key under @group_name
 	// translated in the given @locale if available.
 	//
@@ -15335,7 +15335,7 @@ foreign lib {
 	// be `NULL`.
 	// return transfer: full, nullable: false
 	@(link_name = "g_key_file_get_locale_string_list")
-	key_file_get_locale_string_list :: proc(key_file: ^KeyFile, group_name: cstring, key: cstring, locale: cstring, length: ^c.size_t, error_: ^^Error) -> [^]cstring ---
+	key_file_get_locale_string_list_c :: proc(key_file: ^KeyFile, group_name: cstring, key: cstring, locale: cstring, length: ^c.size_t, error_: ^^Error) -> [^]cstring ---
 	// Returns the name of the start group of the file.
 	// return transfer: full, nullable: true
 	@(link_name = "g_key_file_get_start_group")
@@ -15350,7 +15350,7 @@ foreign lib {
 	// [error@GLib.KeyFileError.GROUP_NOT_FOUND] is returned.
 	// return transfer: full, nullable: false
 	@(link_name = "g_key_file_get_string")
-	key_file_get_string :: proc(key_file: ^KeyFile, group_name: cstring, key: cstring, error_: ^^Error) -> cstring ---
+	key_file_get_string_c :: proc(key_file: ^KeyFile, group_name: cstring, key: cstring, error_: ^^Error) -> cstring ---
 	// Returns the values associated with @key under @group_name.
 	//
 	// If the key cannot be found, [error@GLib.KeyFileError.KEY_NOT_FOUND] is
@@ -15358,14 +15358,14 @@ foreign lib {
 	// [error@GLib.KeyFileError.GROUP_NOT_FOUND] is returned.
 	// return transfer: full, nullable: false
 	@(link_name = "g_key_file_get_string_list")
-	key_file_get_string_list :: proc(key_file: ^KeyFile, group_name: cstring, key: cstring, length: ^c.size_t, error_: ^^Error) -> [^]cstring ---
+	key_file_get_string_list_c :: proc(key_file: ^KeyFile, group_name: cstring, key: cstring, length: ^c.size_t, error_: ^^Error) -> [^]cstring ---
 	// Returns the value associated with @key under @group_name as an unsigned
 	// 64-bit integer.
 	//
 	// This is similar to [method@GLib.KeyFile.get_integer] but can return
 	// large positive results without truncation.
 	@(link_name = "g_key_file_get_uint64")
-	key_file_get_uint64 :: proc(key_file: ^KeyFile, group_name: cstring, key: cstring, error_: ^^Error) -> u64 ---
+	key_file_get_uint64_c :: proc(key_file: ^KeyFile, group_name: cstring, key: cstring, error_: ^^Error) -> u64 ---
 	// Returns the raw value associated with @key under @group_name.
 	//
 	// Use [method@GLib.KeyFile.get_string] to retrieve an unescaped UTF-8 string.
@@ -15375,7 +15375,7 @@ foreign lib {
 	// [error@GLib.KeyFileError.GROUP_NOT_FOUND] is returned.
 	// return transfer: full, nullable: false
 	@(link_name = "g_key_file_get_value")
-	key_file_get_value :: proc(key_file: ^KeyFile, group_name: cstring, key: cstring, error_: ^^Error) -> cstring ---
+	key_file_get_value_c :: proc(key_file: ^KeyFile, group_name: cstring, key: cstring, error_: ^^Error) -> cstring ---
 	// Looks whether the key file has the group @group_name.
 	@(link_name = "g_key_file_has_group")
 	key_file_has_group :: proc(key_file: ^KeyFile, group_name: cstring) -> b32 ---
@@ -15384,12 +15384,12 @@ foreign lib {
 	//
 	// If the object cannot be created then a [error@GLib.KeyFileError] is returned.
 	@(link_name = "g_key_file_load_from_bytes")
-	key_file_load_from_bytes :: proc(key_file: ^KeyFile, bytes: ^Bytes, flags: KeyFileFlags, error_: ^^Error) -> b32 ---
+	key_file_load_from_bytes_c :: proc(key_file: ^KeyFile, bytes: ^Bytes, flags: KeyFileFlags, error_: ^^Error) -> b32 ---
 	// Loads a key file from memory into an empty [struct@GLib.KeyFile] structure.
 	//
 	// If the object cannot be created then a [error@GLib.KeyFileError is returned.
 	@(link_name = "g_key_file_load_from_data")
-	key_file_load_from_data :: proc(key_file: ^KeyFile, data: cstring, length: c.size_t, flags: KeyFileFlags, error_: ^^Error) -> b32 ---
+	key_file_load_from_data_c :: proc(key_file: ^KeyFile, data: cstring, length: c.size_t, flags: KeyFileFlags, error_: ^^Error) -> b32 ---
 	// Looks for a key file named @file in the paths returned from
 	// [func@GLib.get_user_data_dir] and [func@GLib.get_system_data_dirs].
 	//
@@ -15400,7 +15400,7 @@ foreign lib {
 	// If the file could not be loaded then either a [error@GLib.FileError] or
 	// [error@GLib.KeyFileError] is returned.
 	@(link_name = "g_key_file_load_from_data_dirs")
-	key_file_load_from_data_dirs :: proc(key_file: ^KeyFile, file: cstring, full_path: ^cstring, flags: KeyFileFlags, error_: ^^Error) -> b32 ---
+	key_file_load_from_data_dirs_c :: proc(key_file: ^KeyFile, file: cstring, full_path: ^cstring, flags: KeyFileFlags, error_: ^^Error) -> b32 ---
 	// Looks for a key file named @file in the paths specified in @search_dirs,
 	// loads the file into @key_file and returns the file’s full path in @full_path.
 	//
@@ -15427,7 +15427,7 @@ foreign lib {
 	// This function will never return a [error@GLib.KeyFileError.NOT_FOUND]
 	// error. If the @file is not found, [error@GLib.FileError.NOENT] is returned.
 	@(link_name = "g_key_file_load_from_file")
-	key_file_load_from_file :: proc(key_file: ^KeyFile, file: cstring, flags: KeyFileFlags, error_: ^^Error) -> b32 ---
+	key_file_load_from_file_c :: proc(key_file: ^KeyFile, file: cstring, flags: KeyFileFlags, error_: ^^Error) -> b32 ---
 	// Evaluates and merges configuration key/values from multiple Unix directories into a single key file.
 	//
 	// This function reads and merges all available configuration files based on the rules defined by
@@ -15494,21 +15494,21 @@ foreign lib {
 	// g_autofree char *val = g_key_file_get_string (kf, "Management", "Setting", NULL);
 	// ```
 	@(link_name = "g_key_file_load_unix_configurations")
-	key_file_load_unix_configurations :: proc(key_file: ^KeyFile, project: cstring, etc_subdir: cstring, run_subdir: cstring, usr_subdir: cstring, config_name: cstring, config_suffix: cstring, flags: KeyFileFlags, error_: ^^Error) -> b32 ---
+	key_file_load_unix_configurations_c :: proc(key_file: ^KeyFile, project: cstring, etc_subdir: cstring, run_subdir: cstring, usr_subdir: cstring, config_name: cstring, config_suffix: cstring, flags: KeyFileFlags, error_: ^^Error) -> b32 ---
 	// Removes a comment above @key from @group_name.
 	//
 	// If @key is `NULL` then @comment will be removed above @group_name.
 	// If both @key and @group_name are `NULL`, then @comment will
 	// be removed above the first group in the file.
 	@(link_name = "g_key_file_remove_comment")
-	key_file_remove_comment :: proc(key_file: ^KeyFile, group_name: cstring, key: cstring, error_: ^^Error) -> b32 ---
+	key_file_remove_comment_c :: proc(key_file: ^KeyFile, group_name: cstring, key: cstring, error_: ^^Error) -> b32 ---
 	// Removes the specified group, @group_name,
 	// from the key file.
 	@(link_name = "g_key_file_remove_group")
-	key_file_remove_group :: proc(key_file: ^KeyFile, group_name: cstring, error_: ^^Error) -> b32 ---
+	key_file_remove_group_c :: proc(key_file: ^KeyFile, group_name: cstring, error_: ^^Error) -> b32 ---
 	// Removes @key in @group_name from the key file.
 	@(link_name = "g_key_file_remove_key")
-	key_file_remove_key :: proc(key_file: ^KeyFile, group_name: cstring, key: cstring, error_: ^^Error) -> b32 ---
+	key_file_remove_key_c :: proc(key_file: ^KeyFile, group_name: cstring, key: cstring, error_: ^^Error) -> b32 ---
 	// Writes the contents of @key_file to @filename using
 	// [func@GLib.file_set_contents].
 	//
@@ -15520,7 +15520,7 @@ foreign lib {
 	// This function can fail for any of the reasons that
 	// [func@GLib.file_set_contents] may fail.
 	@(link_name = "g_key_file_save_to_file")
-	key_file_save_to_file :: proc(key_file: ^KeyFile, filename: cstring, error_: ^^Error) -> b32 ---
+	key_file_save_to_file_c :: proc(key_file: ^KeyFile, filename: cstring, error_: ^^Error) -> b32 ---
 	// Associates a new boolean value with @key under @group_name.
 	//
 	// If @key cannot be found then it is created.
@@ -15545,7 +15545,7 @@ foreign lib {
 	// Note that this function prepends a `#` comment marker to
 	// each line of @comment.
 	@(link_name = "g_key_file_set_comment")
-	key_file_set_comment :: proc(key_file: ^KeyFile, group_name: cstring, key: cstring, comment: cstring, error_: ^^Error) -> b32 ---
+	key_file_set_comment_c :: proc(key_file: ^KeyFile, group_name: cstring, key: cstring, comment: cstring, error_: ^^Error) -> b32 ---
 	// Associates a new double value with @key under @group_name.
 	//
 	// If @key cannot be found then it is created.
@@ -15624,7 +15624,7 @@ foreign lib {
 	// Note that this function never reports an error.
 	// return transfer: full, nullable: false
 	@(link_name = "g_key_file_to_data")
-	key_file_to_data :: proc(key_file: ^KeyFile, length: ^c.size_t, error_: ^^Error) -> cstring ---
+	key_file_to_data_c :: proc(key_file: ^KeyFile, length: ^c.size_t, error_: ^^Error) -> cstring ---
 	// Decreases the reference count of @key_file by 1.
 	//
 	// If the reference count reaches zero, frees the key file and all its allocated
@@ -15766,7 +15766,7 @@ foreign lib {
 	// You must have successfully acquired the context with
 	// [method@GLib.MainContext.acquire] before you may call this function.
 	@(link_name = "g_main_context_prepare")
-	main_context_prepare :: proc(context_: ^MainContext, priority: ^c.int) -> b32 ---
+	main_context_prepare_c :: proc(context_: ^MainContext, priority: ^c.int) -> b32 ---
 	// Acquires @context and sets it as the thread-default context for the
 	// current thread. This will cause certain asynchronous operations
 	// (such as most [Gio](../gio/index.html)-based I/O) which are
@@ -15941,7 +15941,7 @@ foreign lib {
 	// to the #GFileError value %G_FILE_ERROR_INVAL.
 	// return transfer: full, nullable: false
 	@(link_name = "g_mapped_file_new")
-	mapped_file_new :: proc(filename: cstring, writable: b32, error_: ^^Error) -> ^MappedFile ---
+	mapped_file_new_c :: proc(filename: cstring, writable: b32, error_: ^^Error) -> ^MappedFile ---
 	// Maps a file into memory. On UNIX, this is using the mmap() function.
 	//
 	// If @writable is %TRUE, the mapped buffer may be modified, otherwise
@@ -15955,7 +15955,7 @@ foreign lib {
 	// atomically (e.g. using g_file_set_contents()).
 	// return transfer: full, nullable: false
 	@(link_name = "g_mapped_file_new_from_fd")
-	mapped_file_new_from_fd :: proc(fd: c.int, writable: b32, error_: ^^Error) -> ^MappedFile ---
+	mapped_file_new_from_fd_c :: proc(fd: c.int, writable: b32, error_: ^^Error) -> ^MappedFile ---
 	// This call existed before #GMappedFile had refcounting and is currently
 	// exactly the same as g_mapped_file_unref().
 	@(link_name = "g_mapped_file_free")
@@ -16007,7 +16007,7 @@ foreign lib {
 	// This function reports an error if the document isn't complete,
 	// for example if elements are still open.
 	@(link_name = "g_markup_parse_context_end_parse")
-	markup_parse_context_end_parse :: proc(context_: ^MarkupParseContext, error_: ^^Error) -> b32 ---
+	markup_parse_context_end_parse_c :: proc(context_: ^MarkupParseContext, error_: ^^Error) -> b32 ---
 	// Frees a #GMarkupParseContext.
 	//
 	// This function can't be called from inside one of the
@@ -16032,7 +16032,7 @@ foreign lib {
 	// [method@GLib.MarkupParseContext.get_position], and comes with the
 	// same accuracy guarantees.
 	@(link_name = "g_markup_parse_context_get_attribute_position")
-	markup_parse_context_get_attribute_position :: proc(context_: ^MarkupParseContext, attr: c.uint, start_lines: ^c.size_t, start_chars: ^c.size_t, start_offset: ^c.size_t, end_lines: ^c.size_t, end_chars: ^c.size_t, end_offset: ^c.size_t) ---
+	markup_parse_context_get_attribute_position_c :: proc(context_: ^MarkupParseContext, attr: c.uint, start_lines: ^c.size_t, start_chars: ^c.size_t, start_offset: ^c.size_t, end_lines: ^c.size_t, end_chars: ^c.size_t, end_offset: ^c.size_t) ---
 	// Retrieves the name of the currently open element.
 	//
 	// If called from the start_element or end_element handlers this will
@@ -16066,7 +16066,7 @@ foreign lib {
 	// semantics for what constitutes the "current" line number other than
 	// "the best number we could come up with for error messages."
 	@(link_name = "g_markup_parse_context_get_position")
-	markup_parse_context_get_position :: proc(context_: ^MarkupParseContext, line_number: ^c.int, char_number: ^c.int) ---
+	markup_parse_context_get_position_c :: proc(context_: ^MarkupParseContext, line_number: ^c.int, char_number: ^c.int) ---
 	// Retrieves the start position of the current start or end tag.
 	//
 	// This function can be used in the `start_element` or `end_element`
@@ -16083,7 +16083,7 @@ foreign lib {
 	// [method@GLib.MarkupParseContext.get_position], and comes with the
 	// same accuracy guarantees.
 	@(link_name = "g_markup_parse_context_get_tag_start")
-	markup_parse_context_get_tag_start :: proc(context_: ^MarkupParseContext, line_number: ^c.size_t, char_number: ^c.size_t, offset: ^c.size_t) ---
+	markup_parse_context_get_tag_start_c :: proc(context_: ^MarkupParseContext, line_number: ^c.size_t, char_number: ^c.size_t, offset: ^c.size_t) ---
 	// Returns the user_data associated with @context.
 	//
 	// This will either be the user_data that was provided to
@@ -16103,7 +16103,7 @@ foreign lib {
 	// is reported, no further data may be fed to the #GMarkupParseContext;
 	// all errors are fatal.
 	@(link_name = "g_markup_parse_context_parse")
-	markup_parse_context_parse :: proc(context_: ^MarkupParseContext, text: cstring, text_len: c.ssize_t, error_: ^^Error) -> b32 ---
+	markup_parse_context_parse_c :: proc(context_: ^MarkupParseContext, text: cstring, text_len: c.ssize_t, error_: ^^Error) -> b32 ---
 	// Completes the process of a temporary sub-parser redirection.
 	//
 	// This function exists to collect the user_data allocated by a
@@ -16265,7 +16265,7 @@ foreign lib {
 	// contains references.
 	// return transfer: full, nullable: true
 	@(link_name = "g_match_info_expand_references")
-	match_info_expand_references :: proc(match_info: ^MatchInfo, string_to_expand: cstring, error_: ^^Error) -> cstring ---
+	match_info_expand_references_c :: proc(match_info: ^MatchInfo, string_to_expand: cstring, error_: ^^Error) -> cstring ---
 	// Retrieves the text matching the @match_num'th capturing
 	// parentheses. 0 is the full text of the match, 1 is the first paren
 	// set, 2 the second, and so on.
@@ -16329,7 +16329,7 @@ foreign lib {
 	// As @end_pos is set to the byte after the final byte of the match (on success),
 	// the length of the match can be calculated as `end_pos - start_pos`.
 	@(link_name = "g_match_info_fetch_named_pos")
-	match_info_fetch_named_pos :: proc(match_info: ^MatchInfo, name: cstring, start_pos: ^c.int, end_pos: ^c.int) -> b32 ---
+	match_info_fetch_named_pos_c :: proc(match_info: ^MatchInfo, name: cstring, start_pos: ^c.int, end_pos: ^c.int) -> b32 ---
 	// Returns the start and end positions (in bytes) of a successfully matching
 	// capture parenthesis.
 	//
@@ -16536,7 +16536,7 @@ foreign lib {
 	// 3         N/A                       0            2147483647         2147483647
 	// ```
 	@(link_name = "g_match_info_fetch_pos")
-	match_info_fetch_pos :: proc(match_info: ^MatchInfo, match_num: c.int, start_pos: ^c.int, end_pos: ^c.int) -> b32 ---
+	match_info_fetch_pos_c :: proc(match_info: ^MatchInfo, match_num: c.int, start_pos: ^c.int, end_pos: ^c.int) -> b32 ---
 	// If @match_info is not %NULL, calls g_match_info_unref(); otherwise does
 	// nothing.
 	@(link_name = "g_match_info_free")
@@ -16610,7 +16610,7 @@ foreign lib {
 	// The match is done on the string passed to the match function, so you
 	// cannot free it before calling this function.
 	@(link_name = "g_match_info_next")
-	match_info_next :: proc(match_info: ^MatchInfo, error_: ^^Error) -> b32 ---
+	match_info_next_c :: proc(match_info: ^MatchInfo, error_: ^^Error) -> b32 ---
 	// Increases reference count of @match_info by 1.
 	// return transfer: full, nullable: false
 	@(link_name = "g_match_info_ref")
@@ -16760,7 +16760,7 @@ foreign lib {
 	// [current locale](running.html#locale) for automatic
 	// character set conversion of string and filename arguments.
 	@(link_name = "g_option_context_parse")
-	option_context_parse :: proc(context_: ^OptionContext, argc: ^c.int, argv: ^[^]^cstring, error_: ^^Error) -> b32 ---
+	option_context_parse_c :: proc(context_: ^OptionContext, argc: ^c.int, argv: ^[^]^cstring, error_: ^^Error) -> b32 ---
 	// Parses the command line arguments.
 	//
 	// This function is similar to g_option_context_parse() except that it
@@ -16778,7 +16778,7 @@ foreign lib {
 	// This function is useful if you are trying to use #GOptionContext with
 	// #GApplication.
 	@(link_name = "g_option_context_parse_strv")
-	option_context_parse_strv :: proc(context_: ^OptionContext, arguments: ^[^]^cstring, error_: ^^Error) -> b32 ---
+	option_context_parse_strv_c :: proc(context_: ^OptionContext, arguments: ^[^]^cstring, error_: ^^Error) -> b32 ---
 	// Adds a string to be displayed in `--help` output after the list
 	// of options. This text often includes a bug reporting address.
 	//
@@ -17399,7 +17399,7 @@ foreign lib {
 	// the initial setup of the #GRegex structure.
 	// return transfer: full, nullable: true
 	@(link_name = "g_regex_new")
-	regex_new :: proc(pattern: cstring, compile_options: RegexCompileFlags, match_options: RegexMatchFlags, error_: ^^Error) -> ^Regex ---
+	regex_new_c :: proc(pattern: cstring, compile_options: RegexCompileFlags, match_options: RegexMatchFlags, error_: ^^Error) -> ^Regex ---
 	// Returns the number of capturing subpatterns in the pattern.
 	@(link_name = "g_regex_get_capture_count")
 	regex_get_capture_count :: proc(regex: ^Regex) -> c.int ---
@@ -17474,7 +17474,7 @@ foreign lib {
 	// you use any #GMatchInfo method (except g_match_info_free()) after
 	// freeing or modifying @string then the behaviour is undefined.
 	@(link_name = "g_regex_match")
-	regex_match :: proc(regex: ^Regex, string_: cstring, match_options: RegexMatchFlags, match_info: ^^MatchInfo) -> b32 ---
+	regex_match_c :: proc(regex: ^Regex, string_: cstring, match_options: RegexMatchFlags, match_info: ^^MatchInfo) -> b32 ---
 	// Using the standard algorithm for regular expression matching only
 	// the longest match in the string is retrieved. This function uses
 	// a different algorithm so it can retrieve all the possible matches.
@@ -17490,7 +17490,7 @@ foreign lib {
 	// you use any #GMatchInfo method (except g_match_info_free()) after
 	// freeing or modifying @string then the behaviour is undefined.
 	@(link_name = "g_regex_match_all")
-	regex_match_all :: proc(regex: ^Regex, string_: cstring, match_options: RegexMatchFlags, match_info: ^^MatchInfo) -> b32 ---
+	regex_match_all_c :: proc(regex: ^Regex, string_: cstring, match_options: RegexMatchFlags, match_info: ^^MatchInfo) -> b32 ---
 	// Using the standard algorithm for regular expression matching only
 	// the longest match in the @string is retrieved, it is not possible
 	// to obtain all the available matches. For instance matching
@@ -17530,7 +17530,7 @@ foreign lib {
 	// you use any #GMatchInfo method (except g_match_info_free()) after
 	// freeing or modifying @string then the behaviour is undefined.
 	@(link_name = "g_regex_match_all_full")
-	regex_match_all_full :: proc(regex: ^Regex, string_: cstring, string_len: c.ssize_t, start_position: c.int, match_options: RegexMatchFlags, match_info: ^^MatchInfo, error_: ^^Error) -> b32 ---
+	regex_match_all_full_c :: proc(regex: ^Regex, string_: cstring, string_len: c.ssize_t, start_position: c.int, match_options: RegexMatchFlags, match_info: ^^MatchInfo, error_: ^^Error) -> b32 ---
 	// Scans for a match in @string for the pattern in @regex.
 	// The @match_options are combined with the match options specified
 	// when the @regex structure was created, letting you have more
@@ -17583,7 +17583,7 @@ foreign lib {
 	// }
 	// ]|
 	@(link_name = "g_regex_match_full")
-	regex_match_full :: proc(regex: ^Regex, string_: cstring, string_len: c.ssize_t, start_position: c.int, match_options: RegexMatchFlags, match_info: ^^MatchInfo, error_: ^^Error) -> b32 ---
+	regex_match_full_c :: proc(regex: ^Regex, string_: cstring, string_len: c.ssize_t, start_position: c.int, match_options: RegexMatchFlags, match_info: ^^MatchInfo, error_: ^^Error) -> b32 ---
 	// Increases reference count of @regex by 1.
 	// return transfer: full, nullable: false
 	@(link_name = "g_regex_ref")
@@ -17616,7 +17616,7 @@ foreign lib {
 	// begins with any kind of lookbehind assertion, such as `"\b"`.
 	// return transfer: full, nullable: false
 	@(link_name = "g_regex_replace")
-	regex_replace :: proc(regex: ^Regex, string_: cstring, string_len: c.ssize_t, start_position: c.int, replacement: cstring, match_options: RegexMatchFlags, error_: ^^Error) -> cstring ---
+	regex_replace_c :: proc(regex: ^Regex, string_: cstring, string_len: c.ssize_t, start_position: c.int, replacement: cstring, match_options: RegexMatchFlags, error_: ^^Error) -> cstring ---
 	// Replaces occurrences of the pattern in regex with the output of
 	// @eval for that occurrence.
 	//
@@ -17664,7 +17664,7 @@ foreign lib {
 	// ]|
 	// return transfer: full, nullable: false
 	@(link_name = "g_regex_replace_eval")
-	regex_replace_eval :: proc(regex: ^Regex, string_: cstring, string_len: c.ssize_t, start_position: c.int, match_options: RegexMatchFlags, eval: RegexEvalCallback, user_data: rawptr, error_: ^^Error) -> cstring ---
+	regex_replace_eval_c :: proc(regex: ^Regex, string_: cstring, string_len: c.ssize_t, start_position: c.int, match_options: RegexMatchFlags, eval: RegexEvalCallback, user_data: rawptr, error_: ^^Error) -> cstring ---
 	// Replaces all occurrences of the pattern in @regex with the
 	// replacement text. @replacement is replaced literally, to
 	// include backreferences use g_regex_replace().
@@ -17675,7 +17675,7 @@ foreign lib {
 	// assertion, such as "\b".
 	// return transfer: full, nullable: false
 	@(link_name = "g_regex_replace_literal")
-	regex_replace_literal :: proc(regex: ^Regex, string_: cstring, string_len: c.ssize_t, start_position: c.int, replacement: cstring, match_options: RegexMatchFlags, error_: ^^Error) -> cstring ---
+	regex_replace_literal_c :: proc(regex: ^Regex, string_: cstring, string_len: c.ssize_t, start_position: c.int, replacement: cstring, match_options: RegexMatchFlags, error_: ^^Error) -> cstring ---
 	// Breaks the string on the pattern, and returns an array of the tokens.
 	// If the pattern contains capturing parentheses, then the text for each
 	// of the substrings will also be returned. If the pattern does not match
@@ -17719,7 +17719,7 @@ foreign lib {
 	// that begins with any kind of lookbehind assertion, such as "\b".
 	// return transfer: full, nullable: false
 	@(link_name = "g_regex_split_full")
-	regex_split_full :: proc(regex: ^Regex, string_: cstring, string_len: c.ssize_t, start_position: c.int, match_options: RegexMatchFlags, max_tokens: c.int, error_: ^^Error) -> [^]cstring ---
+	regex_split_full_c :: proc(regex: ^Regex, string_: cstring, string_len: c.ssize_t, start_position: c.int, match_options: RegexMatchFlags, max_tokens: c.int, error_: ^^Error) -> [^]cstring ---
 	// Decreases reference count of @regex by 1. When reference count drops
 	// to zero, it frees all the memory associated with the regex structure.
 	@(link_name = "g_regex_unref")
@@ -18174,7 +18174,7 @@ foreign lib {
 	// Any time before or equal to the current monotonic time (including zero)
 	// is an indication that the source will fire immediately.
 	@(link_name = "g_source_get_ready_time_ns")
-	source_get_ready_time_ns :: proc(source: ^Source, ready_time: ^u64) -> b32 ---
+	source_get_ready_time_ns_c :: proc(source: ^Source, ready_time: ^u64) -> b32 ---
 	// Gets the time to be used when checking this source.
 	//
 	// The advantage of
@@ -18868,7 +18868,7 @@ foreign lib {
 	// @error is set and %NULL is returned.
 	// return transfer: full, nullable: false
 	@(link_name = "g_thread_try_new")
-	thread_try_new :: proc(name: cstring, func: ThreadFunc, data: rawptr, error_: ^^Error) -> ^Thread ---
+	thread_try_new_c :: proc(name: cstring, func: ThreadFunc, data: rawptr, error_: ^^Error) -> ^Thread ---
 	// Gets the name of the thread.
 	//
 	// This function is intended for debugging purposes.
@@ -18946,7 +18946,7 @@ foreign lib {
 	//
 	// Before version 2.32, this function did not return a success status.
 	@(link_name = "g_thread_pool_push")
-	thread_pool_push :: proc(pool: ^ThreadPool, data: rawptr, error_: ^^Error) -> b32 ---
+	thread_pool_push_c :: proc(pool: ^ThreadPool, data: rawptr, error_: ^^Error) -> b32 ---
 	// Sets the maximal allowed number of threads for @pool.
 	// A value of -1 means that the maximal number of threads
 	// is unlimited. If @pool is an exclusive thread pool, setting
@@ -18968,7 +18968,7 @@ foreign lib {
 	//
 	// Before version 2.32, this function did not return a success status.
 	@(link_name = "g_thread_pool_set_max_threads")
-	thread_pool_set_max_threads :: proc(pool: ^ThreadPool, max_threads: c.int, error_: ^^Error) -> b32 ---
+	thread_pool_set_max_threads_c :: proc(pool: ^ThreadPool, max_threads: c.int, error_: ^^Error) -> b32 ---
 	// Returns the number of tasks still unprocessed in @pool.
 	@(link_name = "g_thread_pool_unprocessed")
 	thread_pool_unprocessed :: proc(pool: ^ThreadPool) -> c.uint ---
@@ -19533,7 +19533,7 @@ foreign lib {
 	// returned.
 	// return transfer: full, nullable: false
 	@(link_name = "g_uri_parse_relative")
-	uri_parse_relative :: proc(base_uri: ^Uri, uri_ref: cstring, flags: UriFlags, error_: ^^Error) -> ^Uri ---
+	uri_parse_relative_c :: proc(base_uri: ^Uri, uri_ref: cstring, flags: UriFlags, error_: ^^Error) -> ^Uri ---
 	// Returns a string representing @uri.
 	//
 	// This is not guaranteed to return a string which is identical to the
@@ -19599,7 +19599,7 @@ foreign lib {
 	// Note that the same @attribute may be returned multiple times, since URIs
 	// allow repeated attributes.
 	@(link_name = "g_uri_params_iter_next")
-	uri_params_iter_next :: proc(iter: ^UriParamsIter, attribute: ^cstring, value: ^cstring, error_: ^^Error) -> b32 ---
+	uri_params_iter_next_c :: proc(iter: ^UriParamsIter, attribute: ^cstring, value: ^cstring, error_: ^^Error) -> b32 ---
 	// Creates a new #GVariant array from @children.
 	//
 	// @child_type must be non-%NULL if @n_children is zero.  Otherwise, the
@@ -19856,7 +19856,7 @@ foreign lib {
 	// The return value must be freed using g_free().
 	// return transfer: full, nullable: false
 	@(link_name = "g_variant_dup_bytestring")
-	variant_dup_bytestring :: proc(value: ^Variant, length: ^c.size_t) -> [^]u8 ---
+	variant_dup_bytestring_c :: proc(value: ^Variant, length: ^c.size_t) -> [^]u8 ---
 	// Gets the contents of an array of array of bytes #GVariant.  This call
 	// makes a deep copy; the return result should be released with
 	// g_strfreev().
@@ -19869,7 +19869,7 @@ foreign lib {
 	// %NULL pointer will be returned.
 	// return transfer: full, nullable: false
 	@(link_name = "g_variant_dup_bytestring_array")
-	variant_dup_bytestring_array :: proc(value: ^Variant, length: ^c.size_t) -> [^]cstring ---
+	variant_dup_bytestring_array_c :: proc(value: ^Variant, length: ^c.size_t) -> [^]cstring ---
 	// Gets the contents of an array of object paths #GVariant.  This call
 	// makes a deep copy; the return result should be released with
 	// g_strfreev().
@@ -19882,7 +19882,7 @@ foreign lib {
 	// %NULL pointer will be returned.
 	// return transfer: full, nullable: false
 	@(link_name = "g_variant_dup_objv")
-	variant_dup_objv :: proc(value: ^Variant, length: ^c.size_t) -> [^]cstring ---
+	variant_dup_objv_c :: proc(value: ^Variant, length: ^c.size_t) -> [^]cstring ---
 	// Similar to g_variant_get_string() except that instead of returning
 	// a constant string, the string is duplicated.
 	//
@@ -19891,7 +19891,7 @@ foreign lib {
 	// The return value must be freed using g_free().
 	// return transfer: full, nullable: false
 	@(link_name = "g_variant_dup_string")
-	variant_dup_string :: proc(value: ^Variant, length: ^c.size_t) -> cstring ---
+	variant_dup_string_c :: proc(value: ^Variant, length: ^c.size_t) -> cstring ---
 	// Gets the contents of an array of strings #GVariant.  This call
 	// makes a deep copy; the return result should be released with
 	// g_strfreev().
@@ -19904,7 +19904,7 @@ foreign lib {
 	// %NULL pointer will be returned.
 	// return transfer: full, nullable: false
 	@(link_name = "g_variant_dup_strv")
-	variant_dup_strv :: proc(value: ^Variant, length: ^c.size_t) -> [^]cstring ---
+	variant_dup_strv_c :: proc(value: ^Variant, length: ^c.size_t) -> [^]cstring ---
 	// Checks if @one and @two have the same type and value.
 	//
 	// The types of @one and @two are #gconstpointer only to allow use of
@@ -19955,7 +19955,7 @@ foreign lib {
 	// %NULL pointer will be returned.
 	// return transfer: container, nullable: false
 	@(link_name = "g_variant_get_bytestring_array")
-	variant_get_bytestring_array :: proc(value: ^Variant, length: ^c.size_t) -> [^]cstring ---
+	variant_get_bytestring_array_c :: proc(value: ^Variant, length: ^c.size_t) -> [^]cstring ---
 	// Reads a child item out of a container #GVariant instance.  This
 	// includes variants, maybes, arrays, tuples and dictionary
 	// entries.  It is an error to call this function on any other type of
@@ -20099,7 +20099,7 @@ foreign lib {
 	// %NULL pointer will be returned.
 	// return transfer: container, nullable: false
 	@(link_name = "g_variant_get_objv")
-	variant_get_objv :: proc(value: ^Variant, length: ^c.size_t) -> [^]cstring ---
+	variant_get_objv_c :: proc(value: ^Variant, length: ^c.size_t) -> [^]cstring ---
 	// Determines the number of bytes that would be required to store @value
 	// with g_variant_store().
 	//
@@ -20132,7 +20132,7 @@ foreign lib {
 	//
 	// The return value remains valid as long as @value exists.
 	@(link_name = "g_variant_get_string")
-	variant_get_string :: proc(value: ^Variant, length: ^c.size_t) -> cstring ---
+	variant_get_string_c :: proc(value: ^Variant, length: ^c.size_t) -> cstring ---
 	// Gets the contents of an array of strings #GVariant.  This call
 	// makes a shallow copy; the return result should be released with
 	// g_free(), but the individual strings must not be modified.
@@ -20145,7 +20145,7 @@ foreign lib {
 	// %NULL pointer will be returned.
 	// return transfer: container, nullable: false
 	@(link_name = "g_variant_get_strv")
-	variant_get_strv :: proc(value: ^Variant, length: ^c.size_t) -> [^]cstring ---
+	variant_get_strv_c :: proc(value: ^Variant, length: ^c.size_t) -> [^]cstring ---
 	// Determines the type of @value.
 	//
 	// The return value is valid for the lifetime of @value and must not
@@ -20874,6 +20874,106 @@ foreign lib {
 	mutex_unlock :: proc(mutex: ^Mutex) ---
 }
 
+ascii_string_to_signed_err :: proc(
+	str: cstring,
+	base: c.uint,
+	min_: i64,
+	max_: i64,
+	out_num: ^i64,
+) -> (
+	b32,
+	^Error,
+) {
+	err: ^Error
+	res := ascii_string_to_signed_c(str, base, min_, max_, out_num, &err)
+	return res, err
+}
+ascii_string_to_signed :: proc {
+	ascii_string_to_signed_c,
+	ascii_string_to_signed_err,
+}
+ascii_string_to_unsigned_err :: proc(
+	str: cstring,
+	base: c.uint,
+	min_: u64,
+	max_: u64,
+	out_num: ^u64,
+) -> (
+	b32,
+	^Error,
+) {
+	err: ^Error
+	res := ascii_string_to_unsigned_c(str, base, min_, max_, out_num, &err)
+	return res, err
+}
+ascii_string_to_unsigned :: proc {
+	ascii_string_to_unsigned_c,
+	ascii_string_to_unsigned_err,
+}
+ascii_strtod_vals :: proc(nptr: cstring) -> (c.double, cstring) {
+	out_endptr: cstring
+	res := ascii_strtod_c(nptr, &out_endptr)
+	return res, out_endptr
+}
+ascii_strtod :: proc {
+	ascii_strtod_c,
+	ascii_strtod_vals,
+}
+ascii_strtoll_vals :: proc(nptr: cstring, base: c.uint) -> (i64, cstring) {
+	out_endptr: cstring
+	res := ascii_strtoll_c(nptr, &out_endptr, base)
+	return res, out_endptr
+}
+ascii_strtoll :: proc {
+	ascii_strtoll_c,
+	ascii_strtoll_vals,
+}
+ascii_strtoull_vals :: proc(nptr: cstring, base: c.uint) -> (u64, cstring) {
+	out_endptr: cstring
+	res := ascii_strtoull_c(nptr, &out_endptr, base)
+	return res, out_endptr
+}
+ascii_strtoull :: proc {
+	ascii_strtoull_c,
+	ascii_strtoull_vals,
+}
+atomic_int_compare_and_exchange_full_vals :: proc(
+	atomic: ^rawptr,
+	oldval: c.int,
+	newval: c.int,
+) -> (
+	c.int,
+	bool,
+) {
+	out_preval: c.int
+	res := atomic_int_compare_and_exchange_full_c(atomic, oldval, newval, &out_preval)
+	return out_preval, bool(res)
+}
+atomic_int_compare_and_exchange_full :: proc {
+	atomic_int_compare_and_exchange_full_c,
+	atomic_int_compare_and_exchange_full_vals,
+}
+atomic_ref_count_init_vals :: proc() -> c.int {
+	out_arc: c.int
+	atomic_ref_count_init_c(&out_arc)
+	return out_arc
+}
+atomic_ref_count_init :: proc {
+	atomic_ref_count_init_c,
+	atomic_ref_count_init_vals,
+}
+base64_decode_out_slice :: proc(text: cstring) -> []u8 {
+	out_len: c.size_t
+	ptr := base64_decode_c(text, &out_len)
+	if ptr == nil || out_len <= 0 {
+		return nil
+	}
+	return ptr[:int(out_len)]
+}
+base64_decode :: proc {
+	base64_decode_c,
+	base64_decode_out_slice,
+}
 base64_encode_slice :: proc(data: []u8) -> cstring {
 	return base64_encode_c(raw_data(data), c.size_t(len(data)))
 }
@@ -20893,6 +20993,15 @@ base64_encode_step_slice :: proc(
 base64_encode_step :: proc {
 	base64_encode_step_c,
 	base64_encode_step_slice,
+}
+bit_lock_and_get_vals :: proc(address: ^rawptr, lock_bit: c.uint) -> c.int {
+	out_out_val: c.int
+	bit_lock_and_get_c(address, lock_bit, &out_out_val)
+	return out_out_val
+}
+bit_lock_and_get :: proc {
+	bit_lock_and_get_c,
+	bit_lock_and_get_vals,
 }
 build_filenamev_strings :: proc(args: []string, allocator := context.temp_allocator) -> cstring {
 	return build_filenamev_c(cstrv(args, allocator))
@@ -20932,6 +21041,36 @@ byte_array_prepend_slice :: proc(array: [^]u8, data: []u8) -> [^]u8 {
 byte_array_prepend :: proc {
 	byte_array_prepend_c,
 	byte_array_prepend_slice,
+}
+byte_array_steal_out_slice :: proc(array: [^]u8) -> []u8 {
+	out_len: c.size_t
+	ptr := byte_array_steal_c(array, &out_len)
+	if ptr == nil || out_len <= 0 {
+		return nil
+	}
+	return ptr[:int(out_len)]
+}
+byte_array_steal :: proc {
+	byte_array_steal_c,
+	byte_array_steal_out_slice,
+}
+clear_error_err :: proc() -> ^Error {
+	err: ^Error
+	clear_error_c(&err)
+	return err
+}
+clear_error :: proc {
+	clear_error_c,
+	clear_error_err,
+}
+close_err :: proc(fd: c.int) -> (b32, ^Error) {
+	err: ^Error
+	res := close_c(fd, &err)
+	return res, err
+}
+close :: proc {
+	close_c,
+	close_err,
 }
 compute_checksum_for_data_slice :: proc(checksum_type: ChecksumType, data: []u8) -> cstring {
 	return compute_checksum_for_data_c(checksum_type, raw_data(data), c.size_t(len(data)))
@@ -20983,9 +21122,41 @@ convert_slice :: proc(
 		error_,
 	)
 }
+convert_err :: proc(
+	str: [^]u8,
+	len_: c.ssize_t,
+	to_codeset: cstring,
+	from_codeset: cstring,
+	bytes_read: ^c.size_t,
+	bytes_written: ^c.size_t,
+) -> (
+	[^]u8,
+	^Error,
+) {
+	err: ^Error
+	res := convert_c(str, len_, to_codeset, from_codeset, bytes_read, bytes_written, &err)
+	return res, err
+}
+convert_out_slice :: proc(
+	str: [^]u8,
+	len_: c.ssize_t,
+	to_codeset: cstring,
+	from_codeset: cstring,
+	bytes_read: ^c.size_t,
+	error_: ^^Error,
+) -> []u8 {
+	out_len: c.size_t
+	ptr := convert_c(str, len_, to_codeset, from_codeset, bytes_read, &out_len, error_)
+	if ptr == nil || out_len <= 0 {
+		return nil
+	}
+	return ptr[:int(out_len)]
+}
 convert :: proc {
 	convert_c,
 	convert_slice,
+	convert_err,
+	convert_out_slice,
 }
 convert_with_fallback_slice :: proc(
 	str: []u8,
@@ -21007,9 +21178,61 @@ convert_with_fallback_slice :: proc(
 		error_,
 	)
 }
+convert_with_fallback_err :: proc(
+	str: [^]u8,
+	len_: c.ssize_t,
+	to_codeset: cstring,
+	from_codeset: cstring,
+	fallback: cstring,
+	bytes_read: ^c.size_t,
+	bytes_written: ^c.size_t,
+) -> (
+	[^]u8,
+	^Error,
+) {
+	err: ^Error
+	res := convert_with_fallback_c(
+		str,
+		len_,
+		to_codeset,
+		from_codeset,
+		fallback,
+		bytes_read,
+		bytes_written,
+		&err,
+	)
+	return res, err
+}
+convert_with_fallback_out_slice :: proc(
+	str: [^]u8,
+	len_: c.ssize_t,
+	to_codeset: cstring,
+	from_codeset: cstring,
+	fallback: cstring,
+	bytes_read: ^c.size_t,
+	error_: ^^Error,
+) -> []u8 {
+	out_len: c.size_t
+	ptr := convert_with_fallback_c(
+		str,
+		len_,
+		to_codeset,
+		from_codeset,
+		fallback,
+		bytes_read,
+		&out_len,
+		error_,
+	)
+	if ptr == nil || out_len <= 0 {
+		return nil
+	}
+	return ptr[:int(out_len)]
+}
 convert_with_fallback :: proc {
 	convert_with_fallback_c,
 	convert_with_fallback_slice,
+	convert_with_fallback_err,
+	convert_with_fallback_out_slice,
 }
 datalist_id_remove_multiple_slice :: proc(datalist: ^^Data, keys: []Quark) {
 	datalist_id_remove_multiple_c(datalist, raw_data(keys), c.size_t(len(keys)))
@@ -21017,6 +21240,15 @@ datalist_id_remove_multiple_slice :: proc(datalist: ^^Data, keys: []Quark) {
 datalist_id_remove_multiple :: proc {
 	datalist_id_remove_multiple_c,
 	datalist_id_remove_multiple_slice,
+}
+dir_make_tmp_err :: proc(tmpl: cstring) -> (cstring, ^Error) {
+	err: ^Error
+	res := dir_make_tmp_c(tmpl, &err)
+	return res, err
+}
+dir_make_tmp :: proc {
+	dir_make_tmp_c,
+	dir_make_tmp_err,
 }
 environ_getenv_strings :: proc(
 	envp: []string,
@@ -21053,12 +21285,59 @@ environ_unsetenv :: proc {
 	environ_unsetenv_c,
 	environ_unsetenv_strings,
 }
+file_get_contents_err :: proc(
+	filename: cstring,
+	contents: ^[^]u8,
+	length: ^c.size_t,
+) -> (
+	b32,
+	^Error,
+) {
+	err: ^Error
+	res := file_get_contents_c(filename, contents, length, &err)
+	return res, err
+}
+file_get_contents :: proc {
+	file_get_contents_c,
+	file_get_contents_err,
+}
+file_open_tmp_err :: proc(tmpl: cstring, name_used: ^cstring) -> (c.int, ^Error) {
+	err: ^Error
+	res := file_open_tmp_c(tmpl, name_used, &err)
+	return res, err
+}
+file_open_tmp :: proc {
+	file_open_tmp_c,
+	file_open_tmp_err,
+}
+file_read_link_err :: proc(filename: cstring) -> (cstring, ^Error) {
+	err: ^Error
+	res := file_read_link_c(filename, &err)
+	return res, err
+}
+file_read_link :: proc {
+	file_read_link_c,
+	file_read_link_err,
+}
 file_set_contents_slice :: proc(filename: cstring, contents: []u8, error_: ^^Error) -> b32 {
 	return file_set_contents_c(filename, raw_data(contents), c.ssize_t(len(contents)), error_)
+}
+file_set_contents_err :: proc(
+	filename: cstring,
+	contents: [^]u8,
+	length: c.ssize_t,
+) -> (
+	b32,
+	^Error,
+) {
+	err: ^Error
+	res := file_set_contents_c(filename, contents, length, &err)
+	return res, err
 }
 file_set_contents :: proc {
 	file_set_contents_c,
 	file_set_contents_slice,
+	file_set_contents_err,
 }
 file_set_contents_full_slice :: proc(
 	filename: cstring,
@@ -21076,9 +21355,125 @@ file_set_contents_full_slice :: proc(
 		error_,
 	)
 }
+file_set_contents_full_err :: proc(
+	filename: cstring,
+	contents: [^]u8,
+	length: c.ssize_t,
+	flags: FileSetContentsFlags,
+	mode: c.int,
+) -> (
+	b32,
+	^Error,
+) {
+	err: ^Error
+	res := file_set_contents_full_c(filename, contents, length, flags, mode, &err)
+	return res, err
+}
 file_set_contents_full :: proc {
 	file_set_contents_full_c,
 	file_set_contents_full_slice,
+	file_set_contents_full_err,
+}
+filename_from_uri_err :: proc(uri: cstring, hostname: ^cstring) -> (cstring, ^Error) {
+	err: ^Error
+	res := filename_from_uri_c(uri, hostname, &err)
+	return res, err
+}
+filename_from_uri :: proc {
+	filename_from_uri_c,
+	filename_from_uri_err,
+}
+filename_from_utf8_err :: proc(
+	utf8string: cstring,
+	len_: c.ssize_t,
+	bytes_read: ^c.size_t,
+	bytes_written: ^c.size_t,
+) -> (
+	cstring,
+	^Error,
+) {
+	err: ^Error
+	res := filename_from_utf8_c(utf8string, len_, bytes_read, bytes_written, &err)
+	return res, err
+}
+filename_from_utf8 :: proc {
+	filename_from_utf8_c,
+	filename_from_utf8_err,
+}
+filename_to_uri_err :: proc(filename: cstring, hostname: cstring) -> (cstring, ^Error) {
+	err: ^Error
+	res := filename_to_uri_c(filename, hostname, &err)
+	return res, err
+}
+filename_to_uri :: proc {
+	filename_to_uri_c,
+	filename_to_uri_err,
+}
+filename_to_utf8_err :: proc(
+	opsysstring: cstring,
+	len_: c.ssize_t,
+	bytes_read: ^c.size_t,
+	bytes_written: ^c.size_t,
+) -> (
+	cstring,
+	^Error,
+) {
+	err: ^Error
+	res := filename_to_utf8_c(opsysstring, len_, bytes_read, bytes_written, &err)
+	return res, err
+}
+filename_to_utf8 :: proc {
+	filename_to_utf8_c,
+	filename_to_utf8_err,
+}
+get_charset_vals :: proc() -> (cstring, bool) {
+	out_charset: cstring
+	res := get_charset_c(&out_charset)
+	return out_charset, bool(res)
+}
+get_charset :: proc {
+	get_charset_c,
+	get_charset_vals,
+}
+get_console_charset_vals :: proc() -> (cstring, bool) {
+	out_charset: cstring
+	res := get_console_charset_c(&out_charset)
+	return out_charset, bool(res)
+}
+get_console_charset :: proc {
+	get_console_charset_c,
+	get_console_charset_vals,
+}
+locale_from_utf8_err :: proc(
+	utf8string: cstring,
+	len_: c.ssize_t,
+	bytes_read: ^c.size_t,
+	bytes_written: ^c.size_t,
+) -> (
+	[^]u8,
+	^Error,
+) {
+	err: ^Error
+	res := locale_from_utf8_c(utf8string, len_, bytes_read, bytes_written, &err)
+	return res, err
+}
+locale_from_utf8_out_slice :: proc(
+	utf8string: cstring,
+	len_: c.ssize_t,
+	bytes_read: ^c.size_t,
+	error_: ^^Error,
+) -> []u8 {
+	out_len: c.size_t
+	ptr := locale_from_utf8_c(utf8string, len_, bytes_read, &out_len, error_)
+	if ptr == nil || out_len <= 0 {
+		return nil
+	}
+	return ptr[:int(out_len)]
+}
+locale_from_utf8 :: proc {
+	locale_from_utf8_c,
+	locale_from_utf8_err,
+	locale_from_utf8_out_slice,
 }
 locale_to_utf8_slice :: proc(
 	opsysstring: []u8,
@@ -21094,9 +21489,23 @@ locale_to_utf8_slice :: proc(
 		error_,
 	)
 }
+locale_to_utf8_err :: proc(
+	opsysstring: [^]u8,
+	len_: c.ssize_t,
+	bytes_read: ^c.size_t,
+	bytes_written: ^c.size_t,
+) -> (
+	cstring,
+	^Error,
+) {
+	err: ^Error
+	res := locale_to_utf8_c(opsysstring, len_, bytes_read, bytes_written, &err)
+	return res, err
+}
 locale_to_utf8 :: proc {
 	locale_to_utf8_c,
 	locale_to_utf8_slice,
+	locale_to_utf8_err,
 }
 log_structured_array_slice :: proc(log_level: LogLevelFlags, fields: []LogField) {
 	log_structured_array_c(log_level, raw_data(fields), c.size_t(len(fields)))
@@ -21177,6 +21586,67 @@ parse_debug_string :: proc {
 	parse_debug_string_c,
 	parse_debug_string_slice,
 }
+propagate_error_vals :: proc(src: ^Error) -> ^Error {
+	out_dest: ^Error
+	propagate_error_c(&out_dest, src)
+	return out_dest
+}
+propagate_error :: proc {
+	propagate_error_c,
+	propagate_error_vals,
+}
+ref_count_init_vals :: proc() -> c.int {
+	out_rc: c.int
+	ref_count_init_c(&out_rc)
+	return out_rc
+}
+ref_count_init :: proc {
+	ref_count_init_c,
+	ref_count_init_vals,
+}
+regex_check_replacement_err :: proc(replacement: cstring, has_references: ^b32) -> (b32, ^Error) {
+	err: ^Error
+	res := regex_check_replacement_c(replacement, has_references, &err)
+	return res, err
+}
+regex_check_replacement :: proc {
+	regex_check_replacement_c,
+	regex_check_replacement_err,
+}
+set_error_literal_vals :: proc(domain: Quark, code: c.int, message: cstring) -> ^Error {
+	out_err: ^Error
+	set_error_literal_c(&out_err, domain, code, message)
+	return out_err
+}
+set_error_literal :: proc {
+	set_error_literal_c,
+	set_error_literal_vals,
+}
+shell_parse_argv_err :: proc(
+	command_line: cstring,
+	argcp: ^c.int,
+	argvp: ^[^]cstring,
+) -> (
+	b32,
+	^Error,
+) {
+	err: ^Error
+	res := shell_parse_argv_c(command_line, argcp, argvp, &err)
+	return res, err
+}
+shell_parse_argv :: proc {
+	shell_parse_argv_c,
+	shell_parse_argv_err,
+}
+shell_unquote_err :: proc(quoted_string: cstring) -> (cstring, ^Error) {
+	err: ^Error
+	res := shell_unquote_c(quoted_string, &err)
+	return res, err
+}
+shell_unquote :: proc {
+	shell_unquote_c,
+	shell_unquote_err,
+}
 spawn_async_strings :: proc(
 	working_directory: cstring,
 	argv: []string,
@@ -21199,9 +21669,35 @@ spawn_async_strings :: proc(
 		error_,
 	)
 }
+spawn_async_err :: proc(
+	working_directory: cstring,
+	argv: [^]cstring,
+	envp: [^]cstring,
+	flags: SpawnFlags,
+	child_setup: SpawnChildSetupFunc,
+	user_data: rawptr,
+	child_pid: ^Pid,
+) -> (
+	b32,
+	^Error,
+) {
+	err: ^Error
+	res := spawn_async_c(
+		working_directory,
+		argv,
+		envp,
+		flags,
+		child_setup,
+		user_data,
+		child_pid,
+		&err,
+	)
+	return res, err
+}
 spawn_async :: proc {
 	spawn_async_c,
 	spawn_async_strings,
+	spawn_async_err,
 }
 spawn_async_with_fds_strings :: proc(
 	working_directory: cstring,
@@ -21231,9 +21727,41 @@ spawn_async_with_fds_strings :: proc(
 		error_,
 	)
 }
+spawn_async_with_fds_err :: proc(
+	working_directory: cstring,
+	argv: [^]cstring,
+	envp: [^]cstring,
+	flags: SpawnFlags,
+	child_setup: SpawnChildSetupFunc,
+	user_data: rawptr,
+	child_pid: ^Pid,
+	stdin_fd: c.int,
+	stdout_fd: c.int,
+	stderr_fd: c.int,
+) -> (
+	b32,
+	^Error,
+) {
+	err: ^Error
+	res := spawn_async_with_fds_c(
+		working_directory,
+		argv,
+		envp,
+		flags,
+		child_setup,
+		user_data,
+		child_pid,
+		stdin_fd,
+		stdout_fd,
+		stderr_fd,
+		&err,
+	)
+	return res, err
+}
 spawn_async_with_fds :: proc {
 	spawn_async_with_fds_c,
 	spawn_async_with_fds_strings,
+	spawn_async_with_fds_err,
 }
 spawn_async_with_pipes_strings :: proc(
 	working_directory: cstring,
@@ -21263,9 +21791,41 @@ spawn_async_with_pipes_strings :: proc(
 		error_,
 	)
 }
+spawn_async_with_pipes_err :: proc(
+	working_directory: cstring,
+	argv: [^]cstring,
+	envp: [^]cstring,
+	flags: SpawnFlags,
+	child_setup: SpawnChildSetupFunc,
+	user_data: rawptr,
+	child_pid: ^Pid,
+	standard_input: ^c.int,
+	standard_output: ^c.int,
+	standard_error: ^c.int,
+) -> (
+	b32,
+	^Error,
+) {
+	err: ^Error
+	res := spawn_async_with_pipes_c(
+		working_directory,
+		argv,
+		envp,
+		flags,
+		child_setup,
+		user_data,
+		child_pid,
+		standard_input,
+		standard_output,
+		standard_error,
+		&err,
+	)
+	return res, err
+}
 spawn_async_with_pipes :: proc {
 	spawn_async_with_pipes_c,
 	spawn_async_with_pipes_strings,
+	spawn_async_with_pipes_err,
 }
 spawn_async_with_pipes_and_fds_strings :: proc(
 	working_directory: cstring,
@@ -21307,9 +21867,103 @@ spawn_async_with_pipes_and_fds_strings :: proc(
 		error_,
 	)
 }
+spawn_async_with_pipes_and_fds_err :: proc(
+	working_directory: cstring,
+	argv: [^]cstring,
+	envp: [^]cstring,
+	flags: SpawnFlags,
+	child_setup: SpawnChildSetupFunc,
+	user_data: rawptr,
+	stdin_fd: c.int,
+	stdout_fd: c.int,
+	stderr_fd: c.int,
+	source_fds: [^]c.int,
+	target_fds: [^]c.int,
+	n_fds: c.size_t,
+	child_pid_out: ^Pid,
+	stdin_pipe_out: ^c.int,
+	stdout_pipe_out: ^c.int,
+	stderr_pipe_out: ^c.int,
+) -> (
+	b32,
+	^Error,
+) {
+	err: ^Error
+	res := spawn_async_with_pipes_and_fds_c(
+		working_directory,
+		argv,
+		envp,
+		flags,
+		child_setup,
+		user_data,
+		stdin_fd,
+		stdout_fd,
+		stderr_fd,
+		source_fds,
+		target_fds,
+		n_fds,
+		child_pid_out,
+		stdin_pipe_out,
+		stdout_pipe_out,
+		stderr_pipe_out,
+		&err,
+	)
+	return res, err
+}
 spawn_async_with_pipes_and_fds :: proc {
 	spawn_async_with_pipes_and_fds_c,
 	spawn_async_with_pipes_and_fds_strings,
+	spawn_async_with_pipes_and_fds_err,
+}
+spawn_check_exit_status_err :: proc(wait_status: c.int) -> (b32, ^Error) {
+	err: ^Error
+	res := spawn_check_exit_status_c(wait_status, &err)
+	return res, err
+}
+spawn_check_exit_status :: proc {
+	spawn_check_exit_status_c,
+	spawn_check_exit_status_err,
+}
+spawn_check_wait_status_err :: proc(wait_status: c.int) -> (b32, ^Error) {
+	err: ^Error
+	res := spawn_check_wait_status_c(wait_status, &err)
+	return res, err
+}
+spawn_check_wait_status :: proc {
+	spawn_check_wait_status_c,
+	spawn_check_wait_status_err,
+}
+spawn_command_line_async_err :: proc(command_line: cstring) -> (b32, ^Error) {
+	err: ^Error
+	res := spawn_command_line_async_c(command_line, &err)
+	return res, err
+}
+spawn_command_line_async :: proc {
+	spawn_command_line_async_c,
+	spawn_command_line_async_err,
+}
+spawn_command_line_sync_err :: proc(
+	command_line: cstring,
+	standard_output: ^[^]u8,
+	standard_error: ^[^]u8,
+	wait_status: ^c.int,
+) -> (
+	b32,
+	^Error,
+) {
+	err: ^Error
+	res := spawn_command_line_sync_c(
+		command_line,
+		standard_output,
+		standard_error,
+		wait_status,
+		&err,
+	)
+	return res, err
+}
+spawn_command_line_sync :: proc {
+	spawn_command_line_sync_c,
+	spawn_command_line_sync_err,
 }
 spawn_sync_strings :: proc(
 	working_directory: cstring,
@@ -21337,9 +21991,39 @@ spawn_sync_strings :: proc(
 		error_,
 	)
 }
+spawn_sync_err :: proc(
+	working_directory: cstring,
+	argv: [^]cstring,
+	envp: [^]cstring,
+	flags: SpawnFlags,
+	child_setup: SpawnChildSetupFunc,
+	user_data: rawptr,
+	standard_output: ^[^]u8,
+	standard_error: ^[^]u8,
+	wait_status: ^c.int,
+) -> (
+	b32,
+	^Error,
+) {
+	err: ^Error
+	res := spawn_sync_c(
+		working_directory,
+		argv,
+		envp,
+		flags,
+		child_setup,
+		user_data,
+		standard_output,
+		standard_error,
+		wait_status,
+		&err,
+	)
+	return res, err
+}
 spawn_sync :: proc {
 	spawn_sync_c,
 	spawn_sync_strings,
+	spawn_sync_err,
 }
 strdupv_strings :: proc(str_array: []string, allocator := context.temp_allocator) -> [^]cstring {
 	return strdupv_c(cstrv(str_array, allocator))
@@ -21365,6 +22049,15 @@ strjoinv_strings :: proc(
 strjoinv :: proc {
 	strjoinv_c,
 	strjoinv_strings,
+}
+strtod_vals :: proc(nptr: cstring) -> (c.double, cstring) {
+	out_endptr: cstring
+	res := strtod_c(nptr, &out_endptr)
+	return res, out_endptr
+}
+strtod :: proc {
+	strtod_c,
+	strtod_vals,
 }
 strv_contains_strings :: proc(
 	strv: []string,
@@ -21408,6 +22101,15 @@ test_trap_subprocess_with_envp :: proc {
 	test_trap_subprocess_with_envp_c,
 	test_trap_subprocess_with_envp_strings,
 }
+time_val_from_iso8601_vals :: proc(iso_date: cstring) -> (TimeVal, bool) {
+	out_time_: TimeVal
+	res := time_val_from_iso8601_c(iso_date, &out_time_)
+	return out_time_, bool(res)
+}
+time_val_from_iso8601 :: proc {
+	time_val_from_iso8601_c,
+	time_val_from_iso8601_vals,
+}
 ucs4_to_utf16_slice :: proc(
 	str: []rune,
 	items_read: ^c.long,
@@ -21416,9 +22118,23 @@ ucs4_to_utf16_slice :: proc(
 ) -> ^u16 {
 	return ucs4_to_utf16_c(raw_data(str), c.long(len(str)), items_read, items_written, error_)
 }
+ucs4_to_utf16_err :: proc(
+	str: [^]rune,
+	len_: c.long,
+	items_read: ^c.long,
+	items_written: ^c.long,
+) -> (
+	^u16,
+	^Error,
+) {
+	err: ^Error
+	res := ucs4_to_utf16_c(str, len_, items_read, items_written, &err)
+	return res, err
+}
 ucs4_to_utf16 :: proc {
 	ucs4_to_utf16_c,
 	ucs4_to_utf16_slice,
+	ucs4_to_utf16_err,
 }
 ucs4_to_utf8_slice :: proc(
 	str: []rune,
@@ -21428,9 +22144,67 @@ ucs4_to_utf8_slice :: proc(
 ) -> cstring {
 	return ucs4_to_utf8_c(raw_data(str), c.long(len(str)), items_read, items_written, error_)
 }
+ucs4_to_utf8_err :: proc(
+	str: [^]rune,
+	len_: c.long,
+	items_read: ^c.long,
+	items_written: ^c.long,
+) -> (
+	cstring,
+	^Error,
+) {
+	err: ^Error
+	res := ucs4_to_utf8_c(str, len_, items_read, items_written, &err)
+	return res, err
+}
 ucs4_to_utf8 :: proc {
 	ucs4_to_utf8_c,
 	ucs4_to_utf8_slice,
+	ucs4_to_utf8_err,
+}
+unichar_compose_vals :: proc(a: rune, b: rune) -> (rune, bool) {
+	out_ch: rune
+	res := unichar_compose_c(a, b, &out_ch)
+	return out_ch, bool(res)
+}
+unichar_compose :: proc {
+	unichar_compose_c,
+	unichar_compose_vals,
+}
+unichar_decompose_vals :: proc(ch: rune) -> (rune, rune, bool) {
+	out_a: rune
+	out_b: rune
+	res := unichar_decompose_c(ch, &out_a, &out_b)
+	return out_a, out_b, bool(res)
+}
+unichar_decompose :: proc {
+	unichar_decompose_c,
+	unichar_decompose_vals,
+}
+unichar_fully_decompose_vals :: proc(
+	ch: rune,
+	compat: b32,
+	result_len: c.size_t,
+) -> (
+	c.size_t,
+	rune,
+) {
+	out_result: rune
+	res := unichar_fully_decompose_c(ch, compat, &out_result, result_len)
+	return res, out_result
+}
+unichar_fully_decompose :: proc {
+	unichar_fully_decompose_c,
+	unichar_fully_decompose_vals,
+}
+unichar_get_mirror_char_vals :: proc(ch: rune) -> (rune, bool) {
+	out_mirrored_ch: rune
+	res := unichar_get_mirror_char_c(ch, &out_mirrored_ch)
+	return out_mirrored_ch, bool(res)
+}
+unichar_get_mirror_char :: proc {
+	unichar_get_mirror_char_c,
+	unichar_get_mirror_char_vals,
 }
 unicode_canonical_ordering_slice :: proc(string_: []rune) {
 	unicode_canonical_ordering_c(raw_data(string_), c.size_t(len(string_)))
@@ -21450,6 +22224,150 @@ uri_escape_bytes :: proc {
 	uri_escape_bytes_c,
 	uri_escape_bytes_slice,
 }
+uri_is_valid_err :: proc(uri_string: cstring, flags: UriFlags) -> (b32, ^Error) {
+	err: ^Error
+	res := uri_is_valid_c(uri_string, flags, &err)
+	return res, err
+}
+uri_is_valid :: proc {
+	uri_is_valid_c,
+	uri_is_valid_err,
+}
+uri_parse_err :: proc(uri_string: cstring, flags: UriFlags) -> (^Uri, ^Error) {
+	err: ^Error
+	res := uri_parse_c(uri_string, flags, &err)
+	return res, err
+}
+uri_parse :: proc {
+	uri_parse_c,
+	uri_parse_err,
+}
+uri_parse_params_err :: proc(
+	params: cstring,
+	length: c.ssize_t,
+	separators: cstring,
+	flags: UriParamsFlags,
+) -> (
+	^HashTable,
+	^Error,
+) {
+	err: ^Error
+	res := uri_parse_params_c(params, length, separators, flags, &err)
+	return res, err
+}
+uri_parse_params :: proc {
+	uri_parse_params_c,
+	uri_parse_params_err,
+}
+uri_resolve_relative_err :: proc(
+	base_uri_string: cstring,
+	uri_ref: cstring,
+	flags: UriFlags,
+) -> (
+	cstring,
+	^Error,
+) {
+	err: ^Error
+	res := uri_resolve_relative_c(base_uri_string, uri_ref, flags, &err)
+	return res, err
+}
+uri_resolve_relative :: proc {
+	uri_resolve_relative_c,
+	uri_resolve_relative_err,
+}
+uri_split_err :: proc(
+	uri_ref: cstring,
+	flags: UriFlags,
+	scheme: ^cstring,
+	userinfo: ^cstring,
+	host: ^cstring,
+	port: ^c.int,
+	path: ^cstring,
+	query: ^cstring,
+	fragment: ^cstring,
+) -> (
+	b32,
+	^Error,
+) {
+	err: ^Error
+	res := uri_split_c(uri_ref, flags, scheme, userinfo, host, port, path, query, fragment, &err)
+	return res, err
+}
+uri_split :: proc {
+	uri_split_c,
+	uri_split_err,
+}
+uri_split_network_err :: proc(
+	uri_string: cstring,
+	flags: UriFlags,
+	scheme: ^cstring,
+	host: ^cstring,
+	port: ^c.int,
+) -> (
+	b32,
+	^Error,
+) {
+	err: ^Error
+	res := uri_split_network_c(uri_string, flags, scheme, host, port, &err)
+	return res, err
+}
+uri_split_network :: proc {
+	uri_split_network_c,
+	uri_split_network_err,
+}
+uri_split_with_user_err :: proc(
+	uri_ref: cstring,
+	flags: UriFlags,
+	scheme: ^cstring,
+	user: ^cstring,
+	password: ^cstring,
+	auth_params: ^cstring,
+	host: ^cstring,
+	port: ^c.int,
+	path: ^cstring,
+	query: ^cstring,
+	fragment: ^cstring,
+) -> (
+	b32,
+	^Error,
+) {
+	err: ^Error
+	res := uri_split_with_user_c(
+		uri_ref,
+		flags,
+		scheme,
+		user,
+		password,
+		auth_params,
+		host,
+		port,
+		path,
+		query,
+		fragment,
+		&err,
+	)
+	return res, err
+}
+uri_split_with_user :: proc {
+	uri_split_with_user_c,
+	uri_split_with_user_err,
+}
+uri_unescape_bytes_err :: proc(
+	escaped_string: cstring,
+	length: c.ssize_t,
+	illegal_characters: cstring,
+) -> (
+	^Bytes,
+	^Error,
+) {
+	err: ^Error
+	res := uri_unescape_bytes_c(escaped_string, length, illegal_characters, &err)
+	return res, err
+}
+uri_unescape_bytes :: proc {
+	uri_unescape_bytes_c,
+	uri_unescape_bytes_err,
+}
 utf16_to_ucs4_slice :: proc(
 	str: []u16,
 	items_read: ^c.long,
@@ -21458,9 +22376,23 @@ utf16_to_ucs4_slice :: proc(
 ) -> ^rune {
 	return utf16_to_ucs4_c(raw_data(str), c.long(len(str)), items_read, items_written, error_)
 }
+utf16_to_ucs4_err :: proc(
+	str: [^]u16,
+	len_: c.long,
+	items_read: ^c.long,
+	items_written: ^c.long,
+) -> (
+	^rune,
+	^Error,
+) {
+	err: ^Error
+	res := utf16_to_ucs4_c(str, len_, items_read, items_written, &err)
+	return res, err
+}
 utf16_to_ucs4 :: proc {
 	utf16_to_ucs4_c,
 	utf16_to_ucs4_slice,
+	utf16_to_ucs4_err,
 }
 utf16_to_utf8_slice :: proc(
 	str: []u16,
@@ -21470,9 +22402,66 @@ utf16_to_utf8_slice :: proc(
 ) -> cstring {
 	return utf16_to_utf8_c(raw_data(str), c.long(len(str)), items_read, items_written, error_)
 }
+utf16_to_utf8_err :: proc(
+	str: [^]u16,
+	len_: c.long,
+	items_read: ^c.long,
+	items_written: ^c.long,
+) -> (
+	cstring,
+	^Error,
+) {
+	err: ^Error
+	res := utf16_to_utf8_c(str, len_, items_read, items_written, &err)
+	return res, err
+}
 utf16_to_utf8 :: proc {
 	utf16_to_utf8_c,
 	utf16_to_utf8_slice,
+	utf16_to_utf8_err,
+}
+utf8_to_ucs4_err :: proc(
+	str: cstring,
+	len_: c.long,
+	items_read: ^c.long,
+	items_written: ^c.long,
+) -> (
+	^rune,
+	^Error,
+) {
+	err: ^Error
+	res := utf8_to_ucs4_c(str, len_, items_read, items_written, &err)
+	return res, err
+}
+utf8_to_ucs4 :: proc {
+	utf8_to_ucs4_c,
+	utf8_to_ucs4_err,
+}
+utf8_to_ucs4_fast_vals :: proc(str: cstring, len_: c.long) -> (^rune, c.long) {
+	out_items_written: c.long
+	res := utf8_to_ucs4_fast_c(str, len_, &out_items_written)
+	return res, out_items_written
+}
+utf8_to_ucs4_fast :: proc {
+	utf8_to_ucs4_fast_c,
+	utf8_to_ucs4_fast_vals,
+}
+utf8_to_utf16_err :: proc(
+	str: cstring,
+	len_: c.long,
+	items_read: ^c.long,
+	items_written: ^c.long,
+) -> (
+	^u16,
+	^Error,
+) {
+	err: ^Error
+	res := utf8_to_utf16_c(str, len_, items_read, items_written, &err)
+	return res, err
+}
+utf8_to_utf16 :: proc {
+	utf8_to_utf16_c,
+	utf8_to_utf16_err,
 }
 utf8_validate_slice :: proc(str: []u8, end: ^[^]u8) -> b32 {
 	return utf8_validate_c(raw_data(str), c.ssize_t(len(str)), end)
@@ -21488,6 +22477,321 @@ utf8_validate_len :: proc {
 	utf8_validate_len_c,
 	utf8_validate_len_slice,
 }
+variant_parse_err :: proc(
+	type_: ^VariantType,
+	text: cstring,
+	limit: cstring,
+	endptr: ^cstring,
+) -> (
+	^Variant,
+	^Error,
+) {
+	err: ^Error
+	res := variant_parse_c(type_, text, limit, endptr, &err)
+	return res, err
+}
+variant_parse :: proc {
+	variant_parse_c,
+	variant_parse_err,
+}
+variant_type_string_scan_vals :: proc(string_: cstring, limit: cstring) -> (cstring, bool) {
+	out_endptr: cstring
+	res := variant_type_string_scan_c(string_, limit, &out_endptr)
+	return out_endptr, bool(res)
+}
+variant_type_string_scan :: proc {
+	variant_type_string_scan_c,
+	variant_type_string_scan_vals,
+}
+bookmark_file_get_added_err :: proc(bookmark: ^BookmarkFile, uri: cstring) -> (c.int64_t, ^Error) {
+	err: ^Error
+	res := bookmark_file_get_added_c(bookmark, uri, &err)
+	return res, err
+}
+bookmark_file_get_added :: proc {
+	bookmark_file_get_added_c,
+	bookmark_file_get_added_err,
+}
+bookmark_file_get_added_date_time_err :: proc(
+	bookmark: ^BookmarkFile,
+	uri: cstring,
+) -> (
+	^DateTime,
+	^Error,
+) {
+	err: ^Error
+	res := bookmark_file_get_added_date_time_c(bookmark, uri, &err)
+	return res, err
+}
+bookmark_file_get_added_date_time :: proc {
+	bookmark_file_get_added_date_time_c,
+	bookmark_file_get_added_date_time_err,
+}
+bookmark_file_get_app_info_err :: proc(
+	bookmark: ^BookmarkFile,
+	uri: cstring,
+	name: cstring,
+	exec: ^cstring,
+	count: ^c.uint,
+	stamp: ^c.int64_t,
+) -> (
+	b32,
+	^Error,
+) {
+	err: ^Error
+	res := bookmark_file_get_app_info_c(bookmark, uri, name, exec, count, stamp, &err)
+	return res, err
+}
+bookmark_file_get_app_info :: proc {
+	bookmark_file_get_app_info_c,
+	bookmark_file_get_app_info_err,
+}
+bookmark_file_get_application_info_err :: proc(
+	bookmark: ^BookmarkFile,
+	uri: cstring,
+	name: cstring,
+	exec: ^cstring,
+	count: ^c.uint,
+	stamp: ^^DateTime,
+) -> (
+	b32,
+	^Error,
+) {
+	err: ^Error
+	res := bookmark_file_get_application_info_c(bookmark, uri, name, exec, count, stamp, &err)
+	return res, err
+}
+bookmark_file_get_application_info :: proc {
+	bookmark_file_get_application_info_c,
+	bookmark_file_get_application_info_err,
+}
+bookmark_file_get_applications_err :: proc(
+	bookmark: ^BookmarkFile,
+	uri: cstring,
+	length: ^c.size_t,
+) -> (
+	[^]cstring,
+	^Error,
+) {
+	err: ^Error
+	res := bookmark_file_get_applications_c(bookmark, uri, length, &err)
+	return res, err
+}
+bookmark_file_get_applications_out_slice :: proc(
+	bookmark: ^BookmarkFile,
+	uri: cstring,
+	error_: ^^Error,
+) -> []cstring {
+	out_len: c.size_t
+	ptr := bookmark_file_get_applications_c(bookmark, uri, &out_len, error_)
+	if ptr == nil || out_len <= 0 {
+		return nil
+	}
+	return ptr[:int(out_len)]
+}
+bookmark_file_get_applications :: proc {
+	bookmark_file_get_applications_c,
+	bookmark_file_get_applications_err,
+	bookmark_file_get_applications_out_slice,
+}
+bookmark_file_get_description_err :: proc(
+	bookmark: ^BookmarkFile,
+	uri: cstring,
+) -> (
+	cstring,
+	^Error,
+) {
+	err: ^Error
+	res := bookmark_file_get_description_c(bookmark, uri, &err)
+	return res, err
+}
+bookmark_file_get_description :: proc {
+	bookmark_file_get_description_c,
+	bookmark_file_get_description_err,
+}
+bookmark_file_get_groups_err :: proc(
+	bookmark: ^BookmarkFile,
+	uri: cstring,
+	length: ^c.size_t,
+) -> (
+	[^]cstring,
+	^Error,
+) {
+	err: ^Error
+	res := bookmark_file_get_groups_c(bookmark, uri, length, &err)
+	return res, err
+}
+bookmark_file_get_groups_out_slice :: proc(
+	bookmark: ^BookmarkFile,
+	uri: cstring,
+	error_: ^^Error,
+) -> []cstring {
+	out_len: c.size_t
+	ptr := bookmark_file_get_groups_c(bookmark, uri, &out_len, error_)
+	if ptr == nil || out_len <= 0 {
+		return nil
+	}
+	return ptr[:int(out_len)]
+}
+bookmark_file_get_groups :: proc {
+	bookmark_file_get_groups_c,
+	bookmark_file_get_groups_err,
+	bookmark_file_get_groups_out_slice,
+}
+bookmark_file_get_icon_err :: proc(
+	bookmark: ^BookmarkFile,
+	uri: cstring,
+	href: ^cstring,
+	mime_type: ^cstring,
+) -> (
+	b32,
+	^Error,
+) {
+	err: ^Error
+	res := bookmark_file_get_icon_c(bookmark, uri, href, mime_type, &err)
+	return res, err
+}
+bookmark_file_get_icon :: proc {
+	bookmark_file_get_icon_c,
+	bookmark_file_get_icon_err,
+}
+bookmark_file_get_is_private_err :: proc(bookmark: ^BookmarkFile, uri: cstring) -> (b32, ^Error) {
+	err: ^Error
+	res := bookmark_file_get_is_private_c(bookmark, uri, &err)
+	return res, err
+}
+bookmark_file_get_is_private :: proc {
+	bookmark_file_get_is_private_c,
+	bookmark_file_get_is_private_err,
+}
+bookmark_file_get_mime_type_err :: proc(
+	bookmark: ^BookmarkFile,
+	uri: cstring,
+) -> (
+	cstring,
+	^Error,
+) {
+	err: ^Error
+	res := bookmark_file_get_mime_type_c(bookmark, uri, &err)
+	return res, err
+}
+bookmark_file_get_mime_type :: proc {
+	bookmark_file_get_mime_type_c,
+	bookmark_file_get_mime_type_err,
+}
+bookmark_file_get_modified_err :: proc(
+	bookmark: ^BookmarkFile,
+	uri: cstring,
+) -> (
+	c.int64_t,
+	^Error,
+) {
+	err: ^Error
+	res := bookmark_file_get_modified_c(bookmark, uri, &err)
+	return res, err
+}
+bookmark_file_get_modified :: proc {
+	bookmark_file_get_modified_c,
+	bookmark_file_get_modified_err,
+}
+bookmark_file_get_modified_date_time_err :: proc(
+	bookmark: ^BookmarkFile,
+	uri: cstring,
+) -> (
+	^DateTime,
+	^Error,
+) {
+	err: ^Error
+	res := bookmark_file_get_modified_date_time_c(bookmark, uri, &err)
+	return res, err
+}
+bookmark_file_get_modified_date_time :: proc {
+	bookmark_file_get_modified_date_time_c,
+	bookmark_file_get_modified_date_time_err,
+}
+bookmark_file_get_title_err :: proc(bookmark: ^BookmarkFile, uri: cstring) -> (cstring, ^Error) {
+	err: ^Error
+	res := bookmark_file_get_title_c(bookmark, uri, &err)
+	return res, err
+}
+bookmark_file_get_title :: proc {
+	bookmark_file_get_title_c,
+	bookmark_file_get_title_err,
+}
+bookmark_file_get_uris_out_slice :: proc(bookmark: ^BookmarkFile) -> []cstring {
+	out_len: c.size_t
+	ptr := bookmark_file_get_uris_c(bookmark, &out_len)
+	if ptr == nil || out_len <= 0 {
+		return nil
+	}
+	return ptr[:int(out_len)]
+}
+bookmark_file_get_uris :: proc {
+	bookmark_file_get_uris_c,
+	bookmark_file_get_uris_out_slice,
+}
+bookmark_file_get_visited_err :: proc(
+	bookmark: ^BookmarkFile,
+	uri: cstring,
+) -> (
+	c.int64_t,
+	^Error,
+) {
+	err: ^Error
+	res := bookmark_file_get_visited_c(bookmark, uri, &err)
+	return res, err
+}
+bookmark_file_get_visited :: proc {
+	bookmark_file_get_visited_c,
+	bookmark_file_get_visited_err,
+}
+bookmark_file_get_visited_date_time_err :: proc(
+	bookmark: ^BookmarkFile,
+	uri: cstring,
+) -> (
+	^DateTime,
+	^Error,
+) {
+	err: ^Error
+	res := bookmark_file_get_visited_date_time_c(bookmark, uri, &err)
+	return res, err
+}
+bookmark_file_get_visited_date_time :: proc {
+	bookmark_file_get_visited_date_time_c,
+	bookmark_file_get_visited_date_time_err,
+}
+bookmark_file_has_application_err :: proc(
+	bookmark: ^BookmarkFile,
+	uri: cstring,
+	name: cstring,
+) -> (
+	b32,
+	^Error,
+) {
+	err: ^Error
+	res := bookmark_file_has_application_c(bookmark, uri, name, &err)
+	return res, err
+}
+bookmark_file_has_application :: proc {
+	bookmark_file_has_application_c,
+	bookmark_file_has_application_err,
+}
+bookmark_file_has_group_err :: proc(
+	bookmark: ^BookmarkFile,
+	uri: cstring,
+	group: cstring,
+) -> (
+	b32,
+	^Error,
+) {
+	err: ^Error
+	res := bookmark_file_has_group_c(bookmark, uri, group, &err)
+	return res, err
+}
+bookmark_file_has_group :: proc {
+	bookmark_file_has_group_c,
+	bookmark_file_has_group_err,
+}
 bookmark_file_load_from_data_slice :: proc(
 	bookmark: ^BookmarkFile,
 	data: []u8,
@@ -21495,9 +22799,148 @@ bookmark_file_load_from_data_slice :: proc(
 ) -> b32 {
 	return bookmark_file_load_from_data_c(bookmark, raw_data(data), c.size_t(len(data)), error_)
 }
+bookmark_file_load_from_data_err :: proc(
+	bookmark: ^BookmarkFile,
+	data: [^]u8,
+	length: c.size_t,
+) -> (
+	b32,
+	^Error,
+) {
+	err: ^Error
+	res := bookmark_file_load_from_data_c(bookmark, data, length, &err)
+	return res, err
+}
 bookmark_file_load_from_data :: proc {
 	bookmark_file_load_from_data_c,
 	bookmark_file_load_from_data_slice,
+	bookmark_file_load_from_data_err,
+}
+bookmark_file_load_from_data_dirs_err :: proc(
+	bookmark: ^BookmarkFile,
+	file: cstring,
+	full_path: ^cstring,
+) -> (
+	b32,
+	^Error,
+) {
+	err: ^Error
+	res := bookmark_file_load_from_data_dirs_c(bookmark, file, full_path, &err)
+	return res, err
+}
+bookmark_file_load_from_data_dirs :: proc {
+	bookmark_file_load_from_data_dirs_c,
+	bookmark_file_load_from_data_dirs_err,
+}
+bookmark_file_load_from_file_err :: proc(
+	bookmark: ^BookmarkFile,
+	filename: cstring,
+) -> (
+	b32,
+	^Error,
+) {
+	err: ^Error
+	res := bookmark_file_load_from_file_c(bookmark, filename, &err)
+	return res, err
+}
+bookmark_file_load_from_file :: proc {
+	bookmark_file_load_from_file_c,
+	bookmark_file_load_from_file_err,
+}
+bookmark_file_move_item_err :: proc(
+	bookmark: ^BookmarkFile,
+	old_uri: cstring,
+	new_uri: cstring,
+) -> (
+	b32,
+	^Error,
+) {
+	err: ^Error
+	res := bookmark_file_move_item_c(bookmark, old_uri, new_uri, &err)
+	return res, err
+}
+bookmark_file_move_item :: proc {
+	bookmark_file_move_item_c,
+	bookmark_file_move_item_err,
+}
+bookmark_file_remove_application_err :: proc(
+	bookmark: ^BookmarkFile,
+	uri: cstring,
+	name: cstring,
+) -> (
+	b32,
+	^Error,
+) {
+	err: ^Error
+	res := bookmark_file_remove_application_c(bookmark, uri, name, &err)
+	return res, err
+}
+bookmark_file_remove_application :: proc {
+	bookmark_file_remove_application_c,
+	bookmark_file_remove_application_err,
+}
+bookmark_file_remove_group_err :: proc(
+	bookmark: ^BookmarkFile,
+	uri: cstring,
+	group: cstring,
+) -> (
+	b32,
+	^Error,
+) {
+	err: ^Error
+	res := bookmark_file_remove_group_c(bookmark, uri, group, &err)
+	return res, err
+}
+bookmark_file_remove_group :: proc {
+	bookmark_file_remove_group_c,
+	bookmark_file_remove_group_err,
+}
+bookmark_file_remove_item_err :: proc(bookmark: ^BookmarkFile, uri: cstring) -> (b32, ^Error) {
+	err: ^Error
+	res := bookmark_file_remove_item_c(bookmark, uri, &err)
+	return res, err
+}
+bookmark_file_remove_item :: proc {
+	bookmark_file_remove_item_c,
+	bookmark_file_remove_item_err,
+}
+bookmark_file_set_app_info_err :: proc(
+	bookmark: ^BookmarkFile,
+	uri: cstring,
+	name: cstring,
+	exec: cstring,
+	count: c.int,
+	stamp: c.int64_t,
+) -> (
+	b32,
+	^Error,
+) {
+	err: ^Error
+	res := bookmark_file_set_app_info_c(bookmark, uri, name, exec, count, stamp, &err)
+	return res, err
+}
+bookmark_file_set_app_info :: proc {
+	bookmark_file_set_app_info_c,
+	bookmark_file_set_app_info_err,
+}
+bookmark_file_set_application_info_err :: proc(
+	bookmark: ^BookmarkFile,
+	uri: cstring,
+	name: cstring,
+	exec: cstring,
+	count: c.int,
+	stamp: ^DateTime,
+) -> (
+	b32,
+	^Error,
+) {
+	err: ^Error
+	res := bookmark_file_set_application_info_c(bookmark, uri, name, exec, count, stamp, &err)
+	return res, err
+}
+bookmark_file_set_application_info :: proc {
+	bookmark_file_set_application_info_c,
+	bookmark_file_set_application_info_err,
 }
 bookmark_file_set_groups_strings :: proc(
 	bookmark: ^BookmarkFile,
@@ -21516,6 +22959,33 @@ bookmark_file_set_groups :: proc {
 	bookmark_file_set_groups_strings,
 	bookmark_file_set_groups_slice,
 }
+bookmark_file_to_data_err :: proc(bookmark: ^BookmarkFile, length: ^c.size_t) -> ([^]u8, ^Error) {
+	err: ^Error
+	res := bookmark_file_to_data_c(bookmark, length, &err)
+	return res, err
+}
+bookmark_file_to_data_out_slice :: proc(bookmark: ^BookmarkFile, error_: ^^Error) -> []u8 {
+	out_len: c.size_t
+	ptr := bookmark_file_to_data_c(bookmark, &out_len, error_)
+	if ptr == nil || out_len <= 0 {
+		return nil
+	}
+	return ptr[:int(out_len)]
+}
+bookmark_file_to_data :: proc {
+	bookmark_file_to_data_c,
+	bookmark_file_to_data_err,
+	bookmark_file_to_data_out_slice,
+}
+bookmark_file_to_file_err :: proc(bookmark: ^BookmarkFile, filename: cstring) -> (b32, ^Error) {
+	err: ^Error
+	res := bookmark_file_to_file_c(bookmark, filename, &err)
+	return res, err
+}
+bookmark_file_to_file :: proc {
+	bookmark_file_to_file_c,
+	bookmark_file_to_file_err,
+}
 bytes_new_slice :: proc(data: []u8) -> ^Bytes {
 	return bytes_new_c(raw_data(data), c.size_t(len(data)))
 }
@@ -21530,12 +23000,56 @@ bytes_new_take :: proc {
 	bytes_new_take_c,
 	bytes_new_take_slice,
 }
+bytes_get_data_out_slice :: proc(bytes: ^Bytes) -> []u8 {
+	out_len: c.size_t
+	ptr := bytes_get_data_c(bytes, &out_len)
+	if ptr == nil || out_len <= 0 {
+		return nil
+	}
+	return ptr[:int(out_len)]
+}
+bytes_get_data :: proc {
+	bytes_get_data_c,
+	bytes_get_data_out_slice,
+}
+bytes_unref_to_data_out_slice :: proc(bytes: ^Bytes) -> []u8 {
+	out_len: c.size_t
+	ptr := bytes_unref_to_data_c(bytes, &out_len)
+	if ptr == nil || out_len <= 0 {
+		return nil
+	}
+	return ptr[:int(out_len)]
+}
+bytes_unref_to_data :: proc {
+	bytes_unref_to_data_c,
+	bytes_unref_to_data_out_slice,
+}
 checksum_update_slice :: proc(checksum: ^Checksum, data: []u8) {
 	checksum_update_c(checksum, raw_data(data), c.ssize_t(len(data)))
 }
 checksum_update :: proc {
 	checksum_update_c,
 	checksum_update_slice,
+}
+date_time_get_ymd_vals :: proc(datetime: ^DateTime) -> (c.int, c.int, c.int) {
+	out_year: c.int
+	out_month: c.int
+	out_day: c.int
+	date_time_get_ymd_c(datetime, &out_year, &out_month, &out_day)
+	return out_year, out_month, out_day
+}
+date_time_get_ymd :: proc {
+	date_time_get_ymd_c,
+	date_time_get_ymd_vals,
+}
+dir_open_err :: proc(path: cstring, flags: c.uint) -> (^Dir, ^Error) {
+	err: ^Error
+	res := dir_open_c(path, flags, &err)
+	return res, err
+}
+dir_open :: proc {
+	dir_open_c,
+	dir_open_err,
 }
 hmac_new_slice :: proc(digest_type: ChecksumType, key: []u8) -> ^Hmac {
 	return hmac_new_c(digest_type, raw_data(key), c.size_t(len(key)))
@@ -21550,6 +23064,554 @@ hmac_update_slice :: proc(hmac: ^Hmac, data: []u8) {
 hmac_update :: proc {
 	hmac_update_c,
 	hmac_update_slice,
+}
+io_channel_new_file_err :: proc(filename: cstring, mode: cstring) -> (^IOChannel, ^Error) {
+	err: ^Error
+	res := io_channel_new_file_c(filename, mode, &err)
+	return res, err
+}
+io_channel_new_file :: proc {
+	io_channel_new_file_c,
+	io_channel_new_file_err,
+}
+io_channel_flush_err :: proc(channel: ^IOChannel) -> (IOStatus, ^Error) {
+	err: ^Error
+	res := io_channel_flush_c(channel, &err)
+	return res, err
+}
+io_channel_flush :: proc {
+	io_channel_flush_c,
+	io_channel_flush_err,
+}
+io_channel_get_line_term_vals :: proc(channel: ^IOChannel) -> (cstring, c.int) {
+	out_length: c.int
+	res := io_channel_get_line_term_c(channel, &out_length)
+	return res, out_length
+}
+io_channel_get_line_term :: proc {
+	io_channel_get_line_term_c,
+	io_channel_get_line_term_vals,
+}
+io_channel_read_chars_err :: proc(
+	channel: ^IOChannel,
+	buf: [^]u8,
+	count: c.size_t,
+	bytes_read: ^c.size_t,
+) -> (
+	IOStatus,
+	^Error,
+) {
+	err: ^Error
+	res := io_channel_read_chars_c(channel, buf, count, bytes_read, &err)
+	return res, err
+}
+io_channel_read_chars :: proc {
+	io_channel_read_chars_c,
+	io_channel_read_chars_err,
+}
+io_channel_read_line_err :: proc(
+	channel: ^IOChannel,
+	str_return: ^cstring,
+	length: ^c.size_t,
+	terminator_pos: ^c.size_t,
+) -> (
+	IOStatus,
+	^Error,
+) {
+	err: ^Error
+	res := io_channel_read_line_c(channel, str_return, length, terminator_pos, &err)
+	return res, err
+}
+io_channel_read_line :: proc {
+	io_channel_read_line_c,
+	io_channel_read_line_err,
+}
+io_channel_read_line_string_err :: proc(
+	channel: ^IOChannel,
+	buffer: ^String,
+	terminator_pos: ^c.size_t,
+) -> (
+	IOStatus,
+	^Error,
+) {
+	err: ^Error
+	res := io_channel_read_line_string_c(channel, buffer, terminator_pos, &err)
+	return res, err
+}
+io_channel_read_line_string :: proc {
+	io_channel_read_line_string_c,
+	io_channel_read_line_string_err,
+}
+io_channel_read_to_end_err :: proc(
+	channel: ^IOChannel,
+	str_return: ^[^]u8,
+	length: ^c.size_t,
+) -> (
+	IOStatus,
+	^Error,
+) {
+	err: ^Error
+	res := io_channel_read_to_end_c(channel, str_return, length, &err)
+	return res, err
+}
+io_channel_read_to_end :: proc {
+	io_channel_read_to_end_c,
+	io_channel_read_to_end_err,
+}
+io_channel_read_unichar_err :: proc(channel: ^IOChannel, thechar: ^rune) -> (IOStatus, ^Error) {
+	err: ^Error
+	res := io_channel_read_unichar_c(channel, thechar, &err)
+	return res, err
+}
+io_channel_read_unichar :: proc {
+	io_channel_read_unichar_c,
+	io_channel_read_unichar_err,
+}
+io_channel_seek_position_err :: proc(
+	channel: ^IOChannel,
+	offset: i64,
+	type_: SeekType,
+) -> (
+	IOStatus,
+	^Error,
+) {
+	err: ^Error
+	res := io_channel_seek_position_c(channel, offset, type_, &err)
+	return res, err
+}
+io_channel_seek_position :: proc {
+	io_channel_seek_position_c,
+	io_channel_seek_position_err,
+}
+io_channel_set_encoding_err :: proc(channel: ^IOChannel, encoding: cstring) -> (IOStatus, ^Error) {
+	err: ^Error
+	res := io_channel_set_encoding_c(channel, encoding, &err)
+	return res, err
+}
+io_channel_set_encoding :: proc {
+	io_channel_set_encoding_c,
+	io_channel_set_encoding_err,
+}
+io_channel_set_flags_err :: proc(channel: ^IOChannel, flags: IOFlags) -> (IOStatus, ^Error) {
+	err: ^Error
+	res := io_channel_set_flags_c(channel, flags, &err)
+	return res, err
+}
+io_channel_set_flags :: proc {
+	io_channel_set_flags_c,
+	io_channel_set_flags_err,
+}
+io_channel_shutdown_err :: proc(channel: ^IOChannel, flush: b32) -> (IOStatus, ^Error) {
+	err: ^Error
+	res := io_channel_shutdown_c(channel, flush, &err)
+	return res, err
+}
+io_channel_shutdown :: proc {
+	io_channel_shutdown_c,
+	io_channel_shutdown_err,
+}
+io_channel_write_chars_err :: proc(
+	channel: ^IOChannel,
+	buf: [^]u8,
+	count: c.ssize_t,
+	bytes_written: ^c.size_t,
+) -> (
+	IOStatus,
+	^Error,
+) {
+	err: ^Error
+	res := io_channel_write_chars_c(channel, buf, count, bytes_written, &err)
+	return res, err
+}
+io_channel_write_chars :: proc {
+	io_channel_write_chars_c,
+	io_channel_write_chars_err,
+}
+io_channel_write_unichar_err :: proc(channel: ^IOChannel, thechar: rune) -> (IOStatus, ^Error) {
+	err: ^Error
+	res := io_channel_write_unichar_c(channel, thechar, &err)
+	return res, err
+}
+io_channel_write_unichar :: proc {
+	io_channel_write_unichar_c,
+	io_channel_write_unichar_err,
+}
+key_file_get_boolean_err :: proc(
+	key_file: ^KeyFile,
+	group_name: cstring,
+	key: cstring,
+) -> (
+	b32,
+	^Error,
+) {
+	err: ^Error
+	res := key_file_get_boolean_c(key_file, group_name, key, &err)
+	return res, err
+}
+key_file_get_boolean :: proc {
+	key_file_get_boolean_c,
+	key_file_get_boolean_err,
+}
+key_file_get_boolean_list_err :: proc(
+	key_file: ^KeyFile,
+	group_name: cstring,
+	key: cstring,
+	length: ^c.size_t,
+) -> (
+	[^]b32,
+	^Error,
+) {
+	err: ^Error
+	res := key_file_get_boolean_list_c(key_file, group_name, key, length, &err)
+	return res, err
+}
+key_file_get_boolean_list_out_slice :: proc(
+	key_file: ^KeyFile,
+	group_name: cstring,
+	key: cstring,
+	error_: ^^Error,
+) -> []b32 {
+	out_len: c.size_t
+	ptr := key_file_get_boolean_list_c(key_file, group_name, key, &out_len, error_)
+	if ptr == nil || out_len <= 0 {
+		return nil
+	}
+	return ptr[:int(out_len)]
+}
+key_file_get_boolean_list :: proc {
+	key_file_get_boolean_list_c,
+	key_file_get_boolean_list_err,
+	key_file_get_boolean_list_out_slice,
+}
+key_file_get_comment_err :: proc(
+	key_file: ^KeyFile,
+	group_name: cstring,
+	key: cstring,
+) -> (
+	cstring,
+	^Error,
+) {
+	err: ^Error
+	res := key_file_get_comment_c(key_file, group_name, key, &err)
+	return res, err
+}
+key_file_get_comment :: proc {
+	key_file_get_comment_c,
+	key_file_get_comment_err,
+}
+key_file_get_double_err :: proc(
+	key_file: ^KeyFile,
+	group_name: cstring,
+	key: cstring,
+) -> (
+	c.double,
+	^Error,
+) {
+	err: ^Error
+	res := key_file_get_double_c(key_file, group_name, key, &err)
+	return res, err
+}
+key_file_get_double :: proc {
+	key_file_get_double_c,
+	key_file_get_double_err,
+}
+key_file_get_double_list_err :: proc(
+	key_file: ^KeyFile,
+	group_name: cstring,
+	key: cstring,
+	length: ^c.size_t,
+) -> (
+	[^]c.double,
+	^Error,
+) {
+	err: ^Error
+	res := key_file_get_double_list_c(key_file, group_name, key, length, &err)
+	return res, err
+}
+key_file_get_double_list_out_slice :: proc(
+	key_file: ^KeyFile,
+	group_name: cstring,
+	key: cstring,
+	error_: ^^Error,
+) -> []c.double {
+	out_len: c.size_t
+	ptr := key_file_get_double_list_c(key_file, group_name, key, &out_len, error_)
+	if ptr == nil || out_len <= 0 {
+		return nil
+	}
+	return ptr[:int(out_len)]
+}
+key_file_get_double_list :: proc {
+	key_file_get_double_list_c,
+	key_file_get_double_list_err,
+	key_file_get_double_list_out_slice,
+}
+key_file_get_groups_vals :: proc(key_file: ^KeyFile) -> ([^]cstring, c.size_t) {
+	out_length: c.size_t
+	res := key_file_get_groups_c(key_file, &out_length)
+	return res, out_length
+}
+key_file_get_groups :: proc {
+	key_file_get_groups_c,
+	key_file_get_groups_vals,
+}
+key_file_get_int64_err :: proc(
+	key_file: ^KeyFile,
+	group_name: cstring,
+	key: cstring,
+) -> (
+	i64,
+	^Error,
+) {
+	err: ^Error
+	res := key_file_get_int64_c(key_file, group_name, key, &err)
+	return res, err
+}
+key_file_get_int64 :: proc {
+	key_file_get_int64_c,
+	key_file_get_int64_err,
+}
+key_file_get_integer_err :: proc(
+	key_file: ^KeyFile,
+	group_name: cstring,
+	key: cstring,
+) -> (
+	c.int,
+	^Error,
+) {
+	err: ^Error
+	res := key_file_get_integer_c(key_file, group_name, key, &err)
+	return res, err
+}
+key_file_get_integer :: proc {
+	key_file_get_integer_c,
+	key_file_get_integer_err,
+}
+key_file_get_integer_list_err :: proc(
+	key_file: ^KeyFile,
+	group_name: cstring,
+	key: cstring,
+	length: ^c.size_t,
+) -> (
+	[^]c.int,
+	^Error,
+) {
+	err: ^Error
+	res := key_file_get_integer_list_c(key_file, group_name, key, length, &err)
+	return res, err
+}
+key_file_get_integer_list_out_slice :: proc(
+	key_file: ^KeyFile,
+	group_name: cstring,
+	key: cstring,
+	error_: ^^Error,
+) -> []c.int {
+	out_len: c.size_t
+	ptr := key_file_get_integer_list_c(key_file, group_name, key, &out_len, error_)
+	if ptr == nil || out_len <= 0 {
+		return nil
+	}
+	return ptr[:int(out_len)]
+}
+key_file_get_integer_list :: proc {
+	key_file_get_integer_list_c,
+	key_file_get_integer_list_err,
+	key_file_get_integer_list_out_slice,
+}
+key_file_get_keys_err :: proc(
+	key_file: ^KeyFile,
+	group_name: cstring,
+	length: ^c.size_t,
+) -> (
+	[^]cstring,
+	^Error,
+) {
+	err: ^Error
+	res := key_file_get_keys_c(key_file, group_name, length, &err)
+	return res, err
+}
+key_file_get_keys :: proc {
+	key_file_get_keys_c,
+	key_file_get_keys_err,
+}
+key_file_get_locale_string_err :: proc(
+	key_file: ^KeyFile,
+	group_name: cstring,
+	key: cstring,
+	locale: cstring,
+) -> (
+	cstring,
+	^Error,
+) {
+	err: ^Error
+	res := key_file_get_locale_string_c(key_file, group_name, key, locale, &err)
+	return res, err
+}
+key_file_get_locale_string :: proc {
+	key_file_get_locale_string_c,
+	key_file_get_locale_string_err,
+}
+key_file_get_locale_string_list_err :: proc(
+	key_file: ^KeyFile,
+	group_name: cstring,
+	key: cstring,
+	locale: cstring,
+	length: ^c.size_t,
+) -> (
+	[^]cstring,
+	^Error,
+) {
+	err: ^Error
+	res := key_file_get_locale_string_list_c(key_file, group_name, key, locale, length, &err)
+	return res, err
+}
+key_file_get_locale_string_list_out_slice :: proc(
+	key_file: ^KeyFile,
+	group_name: cstring,
+	key: cstring,
+	locale: cstring,
+	error_: ^^Error,
+) -> []cstring {
+	out_len: c.size_t
+	ptr := key_file_get_locale_string_list_c(key_file, group_name, key, locale, &out_len, error_)
+	if ptr == nil || out_len <= 0 {
+		return nil
+	}
+	return ptr[:int(out_len)]
+}
+key_file_get_locale_string_list :: proc {
+	key_file_get_locale_string_list_c,
+	key_file_get_locale_string_list_err,
+	key_file_get_locale_string_list_out_slice,
+}
+key_file_get_string_err :: proc(
+	key_file: ^KeyFile,
+	group_name: cstring,
+	key: cstring,
+) -> (
+	cstring,
+	^Error,
+) {
+	err: ^Error
+	res := key_file_get_string_c(key_file, group_name, key, &err)
+	return res, err
+}
+key_file_get_string :: proc {
+	key_file_get_string_c,
+	key_file_get_string_err,
+}
+key_file_get_string_list_err :: proc(
+	key_file: ^KeyFile,
+	group_name: cstring,
+	key: cstring,
+	length: ^c.size_t,
+) -> (
+	[^]cstring,
+	^Error,
+) {
+	err: ^Error
+	res := key_file_get_string_list_c(key_file, group_name, key, length, &err)
+	return res, err
+}
+key_file_get_string_list_out_slice :: proc(
+	key_file: ^KeyFile,
+	group_name: cstring,
+	key: cstring,
+	error_: ^^Error,
+) -> []cstring {
+	out_len: c.size_t
+	ptr := key_file_get_string_list_c(key_file, group_name, key, &out_len, error_)
+	if ptr == nil || out_len <= 0 {
+		return nil
+	}
+	return ptr[:int(out_len)]
+}
+key_file_get_string_list :: proc {
+	key_file_get_string_list_c,
+	key_file_get_string_list_err,
+	key_file_get_string_list_out_slice,
+}
+key_file_get_uint64_err :: proc(
+	key_file: ^KeyFile,
+	group_name: cstring,
+	key: cstring,
+) -> (
+	u64,
+	^Error,
+) {
+	err: ^Error
+	res := key_file_get_uint64_c(key_file, group_name, key, &err)
+	return res, err
+}
+key_file_get_uint64 :: proc {
+	key_file_get_uint64_c,
+	key_file_get_uint64_err,
+}
+key_file_get_value_err :: proc(
+	key_file: ^KeyFile,
+	group_name: cstring,
+	key: cstring,
+) -> (
+	cstring,
+	^Error,
+) {
+	err: ^Error
+	res := key_file_get_value_c(key_file, group_name, key, &err)
+	return res, err
+}
+key_file_get_value :: proc {
+	key_file_get_value_c,
+	key_file_get_value_err,
+}
+key_file_load_from_bytes_err :: proc(
+	key_file: ^KeyFile,
+	bytes: ^Bytes,
+	flags: KeyFileFlags,
+) -> (
+	b32,
+	^Error,
+) {
+	err: ^Error
+	res := key_file_load_from_bytes_c(key_file, bytes, flags, &err)
+	return res, err
+}
+key_file_load_from_bytes :: proc {
+	key_file_load_from_bytes_c,
+	key_file_load_from_bytes_err,
+}
+key_file_load_from_data_err :: proc(
+	key_file: ^KeyFile,
+	data: cstring,
+	length: c.size_t,
+	flags: KeyFileFlags,
+) -> (
+	b32,
+	^Error,
+) {
+	err: ^Error
+	res := key_file_load_from_data_c(key_file, data, length, flags, &err)
+	return res, err
+}
+key_file_load_from_data :: proc {
+	key_file_load_from_data_c,
+	key_file_load_from_data_err,
+}
+key_file_load_from_data_dirs_err :: proc(
+	key_file: ^KeyFile,
+	file: cstring,
+	full_path: ^cstring,
+	flags: KeyFileFlags,
+) -> (
+	b32,
+	^Error,
+) {
+	err: ^Error
+	res := key_file_load_from_data_dirs_c(key_file, file, full_path, flags, &err)
+	return res, err
+}
+key_file_load_from_data_dirs :: proc {
+	key_file_load_from_data_dirs_c,
+	key_file_load_from_data_dirs_err,
 }
 key_file_load_from_dirs_strings :: proc(
 	key_file: ^KeyFile,
@@ -21569,9 +23631,121 @@ key_file_load_from_dirs_strings :: proc(
 		error_,
 	)
 }
+key_file_load_from_dirs_err :: proc(
+	key_file: ^KeyFile,
+	file: cstring,
+	search_dirs: [^]cstring,
+	full_path: ^cstring,
+	flags: KeyFileFlags,
+) -> (
+	b32,
+	^Error,
+) {
+	err: ^Error
+	res := key_file_load_from_dirs_c(key_file, file, search_dirs, full_path, flags, &err)
+	return res, err
+}
 key_file_load_from_dirs :: proc {
 	key_file_load_from_dirs_c,
 	key_file_load_from_dirs_strings,
+	key_file_load_from_dirs_err,
+}
+key_file_load_from_file_err :: proc(
+	key_file: ^KeyFile,
+	file: cstring,
+	flags: KeyFileFlags,
+) -> (
+	b32,
+	^Error,
+) {
+	err: ^Error
+	res := key_file_load_from_file_c(key_file, file, flags, &err)
+	return res, err
+}
+key_file_load_from_file :: proc {
+	key_file_load_from_file_c,
+	key_file_load_from_file_err,
+}
+key_file_load_unix_configurations_err :: proc(
+	key_file: ^KeyFile,
+	project: cstring,
+	etc_subdir: cstring,
+	run_subdir: cstring,
+	usr_subdir: cstring,
+	config_name: cstring,
+	config_suffix: cstring,
+	flags: KeyFileFlags,
+) -> (
+	b32,
+	^Error,
+) {
+	err: ^Error
+	res := key_file_load_unix_configurations_c(
+		key_file,
+		project,
+		etc_subdir,
+		run_subdir,
+		usr_subdir,
+		config_name,
+		config_suffix,
+		flags,
+		&err,
+	)
+	return res, err
+}
+key_file_load_unix_configurations :: proc {
+	key_file_load_unix_configurations_c,
+	key_file_load_unix_configurations_err,
+}
+key_file_remove_comment_err :: proc(
+	key_file: ^KeyFile,
+	group_name: cstring,
+	key: cstring,
+) -> (
+	b32,
+	^Error,
+) {
+	err: ^Error
+	res := key_file_remove_comment_c(key_file, group_name, key, &err)
+	return res, err
+}
+key_file_remove_comment :: proc {
+	key_file_remove_comment_c,
+	key_file_remove_comment_err,
+}
+key_file_remove_group_err :: proc(key_file: ^KeyFile, group_name: cstring) -> (b32, ^Error) {
+	err: ^Error
+	res := key_file_remove_group_c(key_file, group_name, &err)
+	return res, err
+}
+key_file_remove_group :: proc {
+	key_file_remove_group_c,
+	key_file_remove_group_err,
+}
+key_file_remove_key_err :: proc(
+	key_file: ^KeyFile,
+	group_name: cstring,
+	key: cstring,
+) -> (
+	b32,
+	^Error,
+) {
+	err: ^Error
+	res := key_file_remove_key_c(key_file, group_name, key, &err)
+	return res, err
+}
+key_file_remove_key :: proc {
+	key_file_remove_key_c,
+	key_file_remove_key_err,
+}
+key_file_save_to_file_err :: proc(key_file: ^KeyFile, filename: cstring) -> (b32, ^Error) {
+	err: ^Error
+	res := key_file_save_to_file_c(key_file, filename, &err)
+	return res, err
+}
+key_file_save_to_file :: proc {
+	key_file_save_to_file_c,
+	key_file_save_to_file_err,
 }
 key_file_set_boolean_list_slice :: proc(
 	key_file: ^KeyFile,
@@ -21584,6 +23758,23 @@ key_file_set_boolean_list_slice :: proc(
 key_file_set_boolean_list :: proc {
 	key_file_set_boolean_list_c,
 	key_file_set_boolean_list_slice,
+}
+key_file_set_comment_err :: proc(
+	key_file: ^KeyFile,
+	group_name: cstring,
+	key: cstring,
+	comment: cstring,
+) -> (
+	b32,
+	^Error,
+) {
+	err: ^Error
+	res := key_file_set_comment_c(key_file, group_name, key, comment, &err)
+	return res, err
+}
+key_file_set_comment :: proc {
+	key_file_set_comment_c,
+	key_file_set_comment_err,
 }
 key_file_set_double_list_slice :: proc(
 	key_file: ^KeyFile,
@@ -21671,6 +23862,15 @@ key_file_set_string_list :: proc {
 	key_file_set_string_list_strings,
 	key_file_set_string_list_slice,
 }
+key_file_to_data_err :: proc(key_file: ^KeyFile, length: ^c.size_t) -> (cstring, ^Error) {
+	err: ^Error
+	res := key_file_to_data_c(key_file, length, &err)
+	return res, err
+}
+key_file_to_data :: proc {
+	key_file_to_data_c,
+	key_file_to_data_err,
+}
 main_context_check_slice :: proc(
 	context_: ^MainContext,
 	max_priority: c.int,
@@ -21682,6 +23882,433 @@ main_context_check :: proc {
 	main_context_check_c,
 	main_context_check_slice,
 }
+main_context_prepare_vals :: proc(context_: ^MainContext) -> (c.int, bool) {
+	out_priority: c.int
+	res := main_context_prepare_c(context_, &out_priority)
+	return out_priority, bool(res)
+}
+main_context_prepare :: proc {
+	main_context_prepare_c,
+	main_context_prepare_vals,
+}
+mapped_file_new_err :: proc(filename: cstring, writable: b32) -> (^MappedFile, ^Error) {
+	err: ^Error
+	res := mapped_file_new_c(filename, writable, &err)
+	return res, err
+}
+mapped_file_new :: proc {
+	mapped_file_new_c,
+	mapped_file_new_err,
+}
+mapped_file_new_from_fd_err :: proc(fd: c.int, writable: b32) -> (^MappedFile, ^Error) {
+	err: ^Error
+	res := mapped_file_new_from_fd_c(fd, writable, &err)
+	return res, err
+}
+mapped_file_new_from_fd :: proc {
+	mapped_file_new_from_fd_c,
+	mapped_file_new_from_fd_err,
+}
+markup_parse_context_end_parse_err :: proc(context_: ^MarkupParseContext) -> (b32, ^Error) {
+	err: ^Error
+	res := markup_parse_context_end_parse_c(context_, &err)
+	return res, err
+}
+markup_parse_context_end_parse :: proc {
+	markup_parse_context_end_parse_c,
+	markup_parse_context_end_parse_err,
+}
+markup_parse_context_get_attribute_position_vals :: proc(
+	context_: ^MarkupParseContext,
+	attr: c.uint,
+) -> (
+	c.size_t,
+	c.size_t,
+	c.size_t,
+	c.size_t,
+	c.size_t,
+	c.size_t,
+) {
+	out_start_lines: c.size_t
+	out_start_chars: c.size_t
+	out_start_offset: c.size_t
+	out_end_lines: c.size_t
+	out_end_chars: c.size_t
+	out_end_offset: c.size_t
+	markup_parse_context_get_attribute_position_c(
+		context_,
+		attr,
+		&out_start_lines,
+		&out_start_chars,
+		&out_start_offset,
+		&out_end_lines,
+		&out_end_chars,
+		&out_end_offset,
+	)
+	return out_start_lines,
+		out_start_chars,
+		out_start_offset,
+		out_end_lines,
+		out_end_chars,
+		out_end_offset
+}
+markup_parse_context_get_attribute_position :: proc {
+	markup_parse_context_get_attribute_position_c,
+	markup_parse_context_get_attribute_position_vals,
+}
+markup_parse_context_get_position_vals :: proc(context_: ^MarkupParseContext) -> (c.int, c.int) {
+	out_line_number: c.int
+	out_char_number: c.int
+	markup_parse_context_get_position_c(context_, &out_line_number, &out_char_number)
+	return out_line_number, out_char_number
+}
+markup_parse_context_get_position :: proc {
+	markup_parse_context_get_position_c,
+	markup_parse_context_get_position_vals,
+}
+markup_parse_context_get_tag_start_vals :: proc(
+	context_: ^MarkupParseContext,
+) -> (
+	c.size_t,
+	c.size_t,
+	c.size_t,
+) {
+	out_line_number: c.size_t
+	out_char_number: c.size_t
+	out_offset: c.size_t
+	markup_parse_context_get_tag_start_c(context_, &out_line_number, &out_char_number, &out_offset)
+	return out_line_number, out_char_number, out_offset
+}
+markup_parse_context_get_tag_start :: proc {
+	markup_parse_context_get_tag_start_c,
+	markup_parse_context_get_tag_start_vals,
+}
+markup_parse_context_parse_err :: proc(
+	context_: ^MarkupParseContext,
+	text: cstring,
+	text_len: c.ssize_t,
+) -> (
+	b32,
+	^Error,
+) {
+	err: ^Error
+	res := markup_parse_context_parse_c(context_, text, text_len, &err)
+	return res, err
+}
+markup_parse_context_parse :: proc {
+	markup_parse_context_parse_c,
+	markup_parse_context_parse_err,
+}
+match_info_expand_references_err :: proc(
+	match_info: ^MatchInfo,
+	string_to_expand: cstring,
+) -> (
+	cstring,
+	^Error,
+) {
+	err: ^Error
+	res := match_info_expand_references_c(match_info, string_to_expand, &err)
+	return res, err
+}
+match_info_expand_references :: proc {
+	match_info_expand_references_c,
+	match_info_expand_references_err,
+}
+match_info_fetch_named_pos_vals :: proc(
+	match_info: ^MatchInfo,
+	name: cstring,
+) -> (
+	c.int,
+	c.int,
+	bool,
+) {
+	out_start_pos: c.int
+	out_end_pos: c.int
+	res := match_info_fetch_named_pos_c(match_info, name, &out_start_pos, &out_end_pos)
+	return out_start_pos, out_end_pos, bool(res)
+}
+match_info_fetch_named_pos :: proc {
+	match_info_fetch_named_pos_c,
+	match_info_fetch_named_pos_vals,
+}
+match_info_fetch_pos_vals :: proc(
+	match_info: ^MatchInfo,
+	match_num: c.int,
+) -> (
+	c.int,
+	c.int,
+	bool,
+) {
+	out_start_pos: c.int
+	out_end_pos: c.int
+	res := match_info_fetch_pos_c(match_info, match_num, &out_start_pos, &out_end_pos)
+	return out_start_pos, out_end_pos, bool(res)
+}
+match_info_fetch_pos :: proc {
+	match_info_fetch_pos_c,
+	match_info_fetch_pos_vals,
+}
+match_info_next_err :: proc(match_info: ^MatchInfo) -> (b32, ^Error) {
+	err: ^Error
+	res := match_info_next_c(match_info, &err)
+	return res, err
+}
+match_info_next :: proc {
+	match_info_next_c,
+	match_info_next_err,
+}
+option_context_parse_err :: proc(
+	context_: ^OptionContext,
+	argc: ^c.int,
+	argv: ^[^]^cstring,
+) -> (
+	b32,
+	^Error,
+) {
+	err: ^Error
+	res := option_context_parse_c(context_, argc, argv, &err)
+	return res, err
+}
+option_context_parse :: proc {
+	option_context_parse_c,
+	option_context_parse_err,
+}
+option_context_parse_strv_err :: proc(
+	context_: ^OptionContext,
+	arguments: ^[^]^cstring,
+) -> (
+	b32,
+	^Error,
+) {
+	err: ^Error
+	res := option_context_parse_strv_c(context_, arguments, &err)
+	return res, err
+}
+option_context_parse_strv :: proc {
+	option_context_parse_strv_c,
+	option_context_parse_strv_err,
+}
+regex_new_err :: proc(
+	pattern: cstring,
+	compile_options: RegexCompileFlags,
+	match_options: RegexMatchFlags,
+) -> (
+	^Regex,
+	^Error,
+) {
+	err: ^Error
+	res := regex_new_c(pattern, compile_options, match_options, &err)
+	return res, err
+}
+regex_new :: proc {
+	regex_new_c,
+	regex_new_err,
+}
+regex_match_vals :: proc(
+	regex: ^Regex,
+	string_: cstring,
+	match_options: RegexMatchFlags,
+) -> (
+	^MatchInfo,
+	bool,
+) {
+	out_match_info: ^MatchInfo
+	res := regex_match_c(regex, string_, match_options, &out_match_info)
+	return out_match_info, bool(res)
+}
+regex_match :: proc {
+	regex_match_c,
+	regex_match_vals,
+}
+regex_match_all_vals :: proc(
+	regex: ^Regex,
+	string_: cstring,
+	match_options: RegexMatchFlags,
+) -> (
+	^MatchInfo,
+	bool,
+) {
+	out_match_info: ^MatchInfo
+	res := regex_match_all_c(regex, string_, match_options, &out_match_info)
+	return out_match_info, bool(res)
+}
+regex_match_all :: proc {
+	regex_match_all_c,
+	regex_match_all_vals,
+}
+regex_match_all_full_err :: proc(
+	regex: ^Regex,
+	string_: cstring,
+	string_len: c.ssize_t,
+	start_position: c.int,
+	match_options: RegexMatchFlags,
+	match_info: ^^MatchInfo,
+) -> (
+	b32,
+	^Error,
+) {
+	err: ^Error
+	res := regex_match_all_full_c(
+		regex,
+		string_,
+		string_len,
+		start_position,
+		match_options,
+		match_info,
+		&err,
+	)
+	return res, err
+}
+regex_match_all_full :: proc {
+	regex_match_all_full_c,
+	regex_match_all_full_err,
+}
+regex_match_full_err :: proc(
+	regex: ^Regex,
+	string_: cstring,
+	string_len: c.ssize_t,
+	start_position: c.int,
+	match_options: RegexMatchFlags,
+	match_info: ^^MatchInfo,
+) -> (
+	b32,
+	^Error,
+) {
+	err: ^Error
+	res := regex_match_full_c(
+		regex,
+		string_,
+		string_len,
+		start_position,
+		match_options,
+		match_info,
+		&err,
+	)
+	return res, err
+}
+regex_match_full :: proc {
+	regex_match_full_c,
+	regex_match_full_err,
+}
+regex_replace_err :: proc(
+	regex: ^Regex,
+	string_: cstring,
+	string_len: c.ssize_t,
+	start_position: c.int,
+	replacement: cstring,
+	match_options: RegexMatchFlags,
+) -> (
+	cstring,
+	^Error,
+) {
+	err: ^Error
+	res := regex_replace_c(
+		regex,
+		string_,
+		string_len,
+		start_position,
+		replacement,
+		match_options,
+		&err,
+	)
+	return res, err
+}
+regex_replace :: proc {
+	regex_replace_c,
+	regex_replace_err,
+}
+regex_replace_eval_err :: proc(
+	regex: ^Regex,
+	string_: cstring,
+	string_len: c.ssize_t,
+	start_position: c.int,
+	match_options: RegexMatchFlags,
+	eval: RegexEvalCallback,
+	user_data: rawptr,
+) -> (
+	cstring,
+	^Error,
+) {
+	err: ^Error
+	res := regex_replace_eval_c(
+		regex,
+		string_,
+		string_len,
+		start_position,
+		match_options,
+		eval,
+		user_data,
+		&err,
+	)
+	return res, err
+}
+regex_replace_eval :: proc {
+	regex_replace_eval_c,
+	regex_replace_eval_err,
+}
+regex_replace_literal_err :: proc(
+	regex: ^Regex,
+	string_: cstring,
+	string_len: c.ssize_t,
+	start_position: c.int,
+	replacement: cstring,
+	match_options: RegexMatchFlags,
+) -> (
+	cstring,
+	^Error,
+) {
+	err: ^Error
+	res := regex_replace_literal_c(
+		regex,
+		string_,
+		string_len,
+		start_position,
+		replacement,
+		match_options,
+		&err,
+	)
+	return res, err
+}
+regex_replace_literal :: proc {
+	regex_replace_literal_c,
+	regex_replace_literal_err,
+}
+regex_split_full_err :: proc(
+	regex: ^Regex,
+	string_: cstring,
+	string_len: c.ssize_t,
+	start_position: c.int,
+	match_options: RegexMatchFlags,
+	max_tokens: c.int,
+) -> (
+	[^]cstring,
+	^Error,
+) {
+	err: ^Error
+	res := regex_split_full_c(
+		regex,
+		string_,
+		string_len,
+		start_position,
+		match_options,
+		max_tokens,
+		&err,
+	)
+	return res, err
+}
+regex_split_full :: proc {
+	regex_split_full_c,
+	regex_split_full_err,
+}
+source_get_ready_time_ns_vals :: proc(source: ^Source) -> (u64, bool) {
+	out_ready_time: u64
+	res := source_get_ready_time_ns_c(source, &out_ready_time)
+	return out_ready_time, bool(res)
+}
+source_get_ready_time_ns :: proc {
+	source_get_ready_time_ns_c,
+	source_get_ready_time_ns_vals,
+}
 strv_builder_addv_strings :: proc(
 	builder: ^StrvBuilder,
 	value: []string,
@@ -21692,6 +24319,65 @@ strv_builder_addv_strings :: proc(
 strv_builder_addv :: proc {
 	strv_builder_addv_c,
 	strv_builder_addv_strings,
+}
+thread_try_new_err :: proc(name: cstring, func: ThreadFunc, data: rawptr) -> (^Thread, ^Error) {
+	err: ^Error
+	res := thread_try_new_c(name, func, data, &err)
+	return res, err
+}
+thread_try_new :: proc {
+	thread_try_new_c,
+	thread_try_new_err,
+}
+thread_pool_push_err :: proc(pool: ^ThreadPool, data: rawptr) -> (b32, ^Error) {
+	err: ^Error
+	res := thread_pool_push_c(pool, data, &err)
+	return res, err
+}
+thread_pool_push :: proc {
+	thread_pool_push_c,
+	thread_pool_push_err,
+}
+thread_pool_set_max_threads_err :: proc(pool: ^ThreadPool, max_threads: c.int) -> (b32, ^Error) {
+	err: ^Error
+	res := thread_pool_set_max_threads_c(pool, max_threads, &err)
+	return res, err
+}
+thread_pool_set_max_threads :: proc {
+	thread_pool_set_max_threads_c,
+	thread_pool_set_max_threads_err,
+}
+uri_parse_relative_err :: proc(
+	base_uri: ^Uri,
+	uri_ref: cstring,
+	flags: UriFlags,
+) -> (
+	^Uri,
+	^Error,
+) {
+	err: ^Error
+	res := uri_parse_relative_c(base_uri, uri_ref, flags, &err)
+	return res, err
+}
+uri_parse_relative :: proc {
+	uri_parse_relative_c,
+	uri_parse_relative_err,
+}
+uri_params_iter_next_err :: proc(
+	iter: ^UriParamsIter,
+	attribute: ^cstring,
+	value: ^cstring,
+) -> (
+	b32,
+	^Error,
+) {
+	err: ^Error
+	res := uri_params_iter_next_c(iter, attribute, value, &err)
+	return res, err
+}
+uri_params_iter_next :: proc {
+	uri_params_iter_next_c,
+	uri_params_iter_next_err,
 }
 variant_new_array_slice :: proc(child_type: ^VariantType, children: []^Variant) -> ^Variant {
 	return variant_new_array_c(child_type, raw_data(children), c.size_t(len(children)))
@@ -21771,6 +24457,108 @@ variant_new_tuple_slice :: proc(children: []^Variant) -> ^Variant {
 variant_new_tuple :: proc {
 	variant_new_tuple_c,
 	variant_new_tuple_slice,
+}
+variant_dup_bytestring_out_slice :: proc(value: ^Variant) -> []u8 {
+	out_len: c.size_t
+	ptr := variant_dup_bytestring_c(value, &out_len)
+	if ptr == nil || out_len <= 0 {
+		return nil
+	}
+	return ptr[:int(out_len)]
+}
+variant_dup_bytestring :: proc {
+	variant_dup_bytestring_c,
+	variant_dup_bytestring_out_slice,
+}
+variant_dup_bytestring_array_out_slice :: proc(value: ^Variant) -> []cstring {
+	out_len: c.size_t
+	ptr := variant_dup_bytestring_array_c(value, &out_len)
+	if ptr == nil || out_len <= 0 {
+		return nil
+	}
+	return ptr[:int(out_len)]
+}
+variant_dup_bytestring_array :: proc {
+	variant_dup_bytestring_array_c,
+	variant_dup_bytestring_array_out_slice,
+}
+variant_dup_objv_out_slice :: proc(value: ^Variant) -> []cstring {
+	out_len: c.size_t
+	ptr := variant_dup_objv_c(value, &out_len)
+	if ptr == nil || out_len <= 0 {
+		return nil
+	}
+	return ptr[:int(out_len)]
+}
+variant_dup_objv :: proc {
+	variant_dup_objv_c,
+	variant_dup_objv_out_slice,
+}
+variant_dup_string_vals :: proc(value: ^Variant) -> (cstring, c.size_t) {
+	out_length: c.size_t
+	res := variant_dup_string_c(value, &out_length)
+	return res, out_length
+}
+variant_dup_string :: proc {
+	variant_dup_string_c,
+	variant_dup_string_vals,
+}
+variant_dup_strv_out_slice :: proc(value: ^Variant) -> []cstring {
+	out_len: c.size_t
+	ptr := variant_dup_strv_c(value, &out_len)
+	if ptr == nil || out_len <= 0 {
+		return nil
+	}
+	return ptr[:int(out_len)]
+}
+variant_dup_strv :: proc {
+	variant_dup_strv_c,
+	variant_dup_strv_out_slice,
+}
+variant_get_bytestring_array_out_slice :: proc(value: ^Variant) -> []cstring {
+	out_len: c.size_t
+	ptr := variant_get_bytestring_array_c(value, &out_len)
+	if ptr == nil || out_len <= 0 {
+		return nil
+	}
+	return ptr[:int(out_len)]
+}
+variant_get_bytestring_array :: proc {
+	variant_get_bytestring_array_c,
+	variant_get_bytestring_array_out_slice,
+}
+variant_get_objv_out_slice :: proc(value: ^Variant) -> []cstring {
+	out_len: c.size_t
+	ptr := variant_get_objv_c(value, &out_len)
+	if ptr == nil || out_len <= 0 {
+		return nil
+	}
+	return ptr[:int(out_len)]
+}
+variant_get_objv :: proc {
+	variant_get_objv_c,
+	variant_get_objv_out_slice,
+}
+variant_get_string_vals :: proc(value: ^Variant) -> (cstring, c.size_t) {
+	out_length: c.size_t
+	res := variant_get_string_c(value, &out_length)
+	return res, out_length
+}
+variant_get_string :: proc {
+	variant_get_string_c,
+	variant_get_string_vals,
+}
+variant_get_strv_out_slice :: proc(value: ^Variant) -> []cstring {
+	out_len: c.size_t
+	ptr := variant_get_strv_c(value, &out_len)
+	if ptr == nil || out_len <= 0 {
+		return nil
+	}
+	return ptr[:int(out_len)]
+}
+variant_get_strv :: proc {
+	variant_get_strv_c,
+	variant_get_strv_out_slice,
 }
 variant_type_new_tuple_slice :: proc(items: []^VariantType) -> ^VariantType {
 	return variant_type_new_tuple_c(raw_data(items), c.int(len(items)))

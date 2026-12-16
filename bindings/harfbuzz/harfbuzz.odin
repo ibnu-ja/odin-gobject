@@ -3380,14 +3380,14 @@ foreign lib {
 	// Fetches the data from a blob.
 	// return transfer: none, nullable: true
 	@(link_name = "hb_blob_get_data")
-	blob_get_data :: proc(blob: ^blob_t, length: ^c.uint) -> [^]cstring ---
+	blob_get_data_c :: proc(blob: ^blob_t, length: ^c.uint) -> [^]cstring ---
 	// Tries to make blob data writable (possibly copying it) and
 	// return pointer to data.
 	//
 	// Fails if blob has been made immutable, or if memory allocation
 	// fails.
 	@(link_name = "hb_blob_get_data_writable")
-	blob_get_data_writable :: proc(blob: ^blob_t, length: ^c.uint) -> [^]cstring ---
+	blob_get_data_writable_c :: proc(blob: ^blob_t, length: ^c.uint) -> [^]cstring ---
 	// Returns the singleton empty blob.
 	//
 	// See TODO:link object types for more information.
@@ -3513,7 +3513,7 @@ foreign lib {
 	// Returns @buffer glyph information array.  Returned pointer
 	// is valid as long as @buffer contents are not modified.
 	@(link_name = "hb_buffer_get_glyph_infos")
-	buffer_get_glyph_infos :: proc(buffer: ^buffer_t, length: ^c.uint) -> [^]glyph_info_t ---
+	buffer_get_glyph_infos_c :: proc(buffer: ^buffer_t, length: ^c.uint) -> [^]glyph_info_t ---
 	// Returns @buffer glyph position array.  Returned pointer
 	// is valid as long as @buffer contents are not modified.
 	//
@@ -3522,7 +3522,7 @@ foreign lib {
 	// within a buffer message callback (see hb_buffer_set_message_func()),
 	// in which case `NULL` is returned.
 	@(link_name = "hb_buffer_get_glyph_positions")
-	buffer_get_glyph_positions :: proc(buffer: ^buffer_t, length: ^c.uint) -> [^]glyph_position_t ---
+	buffer_get_glyph_positions_c :: proc(buffer: ^buffer_t, length: ^c.uint) -> [^]glyph_position_t ---
 	// See hb_buffer_set_invisible_glyph().
 	@(link_name = "hb_buffer_get_invisible_glyph")
 	buffer_get_invisible_glyph :: proc(buffer: ^buffer_t) -> codepoint_t ---
@@ -3550,7 +3550,7 @@ foreign lib {
 	buffer_get_script :: proc(buffer: ^buffer_t) -> script_t ---
 	// Sets @props to the #hb_segment_properties_t of @buffer.
 	@(link_name = "hb_buffer_get_segment_properties")
-	buffer_get_segment_properties :: proc(buffer: ^buffer_t, props: ^segment_properties_t) ---
+	buffer_get_segment_properties_c :: proc(buffer: ^buffer_t, props: ^segment_properties_t) ---
 	// Fetches the Unicode-functions structure of a buffer.
 	// return transfer: full, nullable: false
 	@(link_name = "hb_buffer_get_unicode_funcs")
@@ -3962,19 +3962,19 @@ foreign lib {
 	// Collects the mapping from Unicode characters to nominal glyphs of the @face,
 	// and optionally all of the Unicode characters covered by @face.
 	@(link_name = "hb_face_collect_nominal_glyph_mapping")
-	face_collect_nominal_glyph_mapping :: proc(face: ^face_t, mapping: ^map_t, unicodes: ^set_t) ---
+	face_collect_nominal_glyph_mapping_c :: proc(face: ^face_t, mapping: ^map_t, unicodes: ^set_t) ---
 	// Collects all of the Unicode characters covered by @face and adds
 	// them to the #hb_set_t set @out.
 	@(link_name = "hb_face_collect_unicodes")
-	face_collect_unicodes :: proc(face: ^face_t, out: ^set_t) ---
+	face_collect_unicodes_c :: proc(face: ^face_t, out: ^set_t) ---
 	// Collects all Unicode "Variation Selector" characters covered by @face and adds
 	// them to the #hb_set_t set @out.
 	@(link_name = "hb_face_collect_variation_selectors")
-	face_collect_variation_selectors :: proc(face: ^face_t, out: ^set_t) ---
+	face_collect_variation_selectors_c :: proc(face: ^face_t, out: ^set_t) ---
 	// Collects all Unicode characters for @variation_selector covered by @face and adds
 	// them to the #hb_set_t set @out.
 	@(link_name = "hb_face_collect_variation_unicodes")
-	face_collect_variation_unicodes :: proc(face: ^face_t, variation_selector: codepoint_t, out: ^set_t) ---
+	face_collect_variation_unicodes_c :: proc(face: ^face_t, variation_selector: codepoint_t, out: ^set_t) ---
 	// Fetches the number of faces in a blob.
 	@(link_name = "hb_face_count")
 	face_count :: proc(blob: ^blob_t) -> c.uint ---
@@ -4294,7 +4294,7 @@ foreign lib {
 	// Calls the appropriate direction-specific variant (horizontal
 	// or vertical) depending on the value of @direction.
 	@(link_name = "hb_font_get_extents_for_direction")
-	font_get_extents_for_direction :: proc(font: ^font_t, direction: direction_t, extents: ^font_extents_t) ---
+	font_get_extents_for_direction_c :: proc(font: ^font_t, direction: direction_t, extents: ^font_extents_t) ---
 	// Fetches the face associated with the specified font object.
 	@(link_name = "hb_font_get_face")
 	font_get_face :: proc(font: ^font_t) -> ^face_t ---
@@ -4304,25 +4304,25 @@ foreign lib {
 	// If @variation_selector is 0, calls hb_font_get_nominal_glyph();
 	// otherwise calls hb_font_get_variation_glyph().
 	@(link_name = "hb_font_get_glyph")
-	font_get_glyph :: proc(font: ^font_t, unicode: codepoint_t, variation_selector: codepoint_t, glyph: ^codepoint_t) -> bool_t ---
+	font_get_glyph_c :: proc(font: ^font_t, unicode: codepoint_t, variation_selector: codepoint_t, glyph: ^codepoint_t) -> bool_t ---
 	// Fetches the advance for a glyph ID from the specified font,
 	// in a text segment of the specified direction.
 	//
 	// Calls the appropriate direction-specific variant (horizontal
 	// or vertical) depending on the value of @direction.
 	@(link_name = "hb_font_get_glyph_advance_for_direction")
-	font_get_glyph_advance_for_direction :: proc(font: ^font_t, glyph: codepoint_t, direction: direction_t, x: ^position_t, y: ^position_t) ---
+	font_get_glyph_advance_for_direction_c :: proc(font: ^font_t, glyph: codepoint_t, direction: direction_t, x: ^position_t, y: ^position_t) ---
 	// Fetches the advances for a sequence of glyph IDs in the specified
 	// font, in a text segment of the specified direction.
 	//
 	// Calls the appropriate direction-specific variant (horizontal
 	// or vertical) depending on the value of @direction.
 	@(link_name = "hb_font_get_glyph_advances_for_direction")
-	font_get_glyph_advances_for_direction :: proc(font: ^font_t, direction: direction_t, count: c.uint, first_glyph: ^codepoint_t, glyph_stride: c.uint, first_advance: ^position_t, advance_stride: ^c.uint) ---
+	font_get_glyph_advances_for_direction_c :: proc(font: ^font_t, direction: direction_t, count: c.uint, first_glyph: ^codepoint_t, glyph_stride: c.uint, first_advance: ^position_t, advance_stride: ^c.uint) ---
 	// Fetches the (x,y) coordinates of a specified contour-point index
 	// in the specified glyph, within the specified font.
 	@(link_name = "hb_font_get_glyph_contour_point")
-	font_get_glyph_contour_point :: proc(font: ^font_t, glyph: codepoint_t, point_index: c.uint, x: ^position_t, y: ^position_t) -> bool_t ---
+	font_get_glyph_contour_point_c :: proc(font: ^font_t, glyph: codepoint_t, point_index: c.uint, x: ^position_t, y: ^position_t) -> bool_t ---
 	// Fetches the (X,Y) coordinates of a specified contour-point index
 	// in the specified glyph ID in the specified font, with respect
 	// to the origin in a text segment in the specified direction.
@@ -4330,11 +4330,11 @@ foreign lib {
 	// Calls the appropriate direction-specific variant (horizontal
 	// or vertical) depending on the value of @direction.
 	@(link_name = "hb_font_get_glyph_contour_point_for_origin")
-	font_get_glyph_contour_point_for_origin :: proc(font: ^font_t, glyph: codepoint_t, point_index: c.uint, direction: direction_t, x: ^position_t, y: ^position_t) -> bool_t ---
+	font_get_glyph_contour_point_for_origin_c :: proc(font: ^font_t, glyph: codepoint_t, point_index: c.uint, direction: direction_t, x: ^position_t, y: ^position_t) -> bool_t ---
 	// Fetches the #hb_glyph_extents_t data for a glyph ID
 	// in the specified font.
 	@(link_name = "hb_font_get_glyph_extents")
-	font_get_glyph_extents :: proc(font: ^font_t, glyph: codepoint_t, extents: ^glyph_extents_t) -> bool_t ---
+	font_get_glyph_extents_c :: proc(font: ^font_t, glyph: codepoint_t, extents: ^glyph_extents_t) -> bool_t ---
 	// Fetches the #hb_glyph_extents_t data for a glyph ID
 	// in the specified font, with respect to the origin in
 	// a text segment in the specified direction.
@@ -4342,7 +4342,7 @@ foreign lib {
 	// Calls the appropriate direction-specific variant (horizontal
 	// or vertical) depending on the value of @direction.
 	@(link_name = "hb_font_get_glyph_extents_for_origin")
-	font_get_glyph_extents_for_origin :: proc(font: ^font_t, glyph: codepoint_t, direction: direction_t, extents: ^glyph_extents_t) -> bool_t ---
+	font_get_glyph_extents_for_origin_c :: proc(font: ^font_t, glyph: codepoint_t, direction: direction_t, extents: ^glyph_extents_t) -> bool_t ---
 	// Fetches the glyph ID that corresponds to a name string in the specified @font.
 	//
 	// <note>Note: @len == -1 means the name string is null-terminated.</note>
@@ -4355,7 +4355,7 @@ foreign lib {
 	// Fetches the advances for a sequence of glyph IDs in the specified
 	// font, for horizontal text segments.
 	@(link_name = "hb_font_get_glyph_h_advances")
-	font_get_glyph_h_advances :: proc(font: ^font_t, count: c.uint, first_glyph: ^codepoint_t, glyph_stride: c.uint, first_advance: ^position_t, advance_stride: c.uint) ---
+	font_get_glyph_h_advances_c :: proc(font: ^font_t, count: c.uint, first_glyph: ^codepoint_t, glyph_stride: c.uint, first_advance: ^position_t, advance_stride: c.uint) ---
 	// Fetches the kerning-adjustment value for a glyph-pair in
 	// the specified font, for horizontal text segments.
 	//
@@ -4366,17 +4366,17 @@ foreign lib {
 	// Fetches the (X,Y) coordinates of the origin for a glyph ID
 	// in the specified font, for horizontal text segments.
 	@(link_name = "hb_font_get_glyph_h_origin")
-	font_get_glyph_h_origin :: proc(font: ^font_t, glyph: codepoint_t, x: ^position_t, y: ^position_t) -> bool_t ---
+	font_get_glyph_h_origin_c :: proc(font: ^font_t, glyph: codepoint_t, x: ^position_t, y: ^position_t) -> bool_t ---
 	// Fetches the (X,Y) coordinates of the origin for requested glyph IDs
 	// in the specified font, for horizontal text segments.
 	@(link_name = "hb_font_get_glyph_h_origins")
-	font_get_glyph_h_origins :: proc(font: ^font_t, count: c.uint, first_glyph: ^codepoint_t, glyph_stride: c.uint, first_x: ^position_t, x_stride: c.uint, first_y: ^position_t, y_stride: c.uint) -> bool_t ---
+	font_get_glyph_h_origins_c :: proc(font: ^font_t, count: c.uint, first_glyph: ^codepoint_t, glyph_stride: c.uint, first_x: ^position_t, x_stride: c.uint, first_y: ^position_t, y_stride: c.uint) -> bool_t ---
 	// Fetches the kerning-adjustment value for a glyph-pair in the specified font.
 	//
 	// Calls the appropriate direction-specific variant (horizontal
 	// or vertical) depending on the value of @direction.
 	@(link_name = "hb_font_get_glyph_kerning_for_direction")
-	font_get_glyph_kerning_for_direction :: proc(font: ^font_t, first_glyph: codepoint_t, second_glyph: codepoint_t, direction: direction_t, x: ^position_t, y: ^position_t) ---
+	font_get_glyph_kerning_for_direction_c :: proc(font: ^font_t, first_glyph: codepoint_t, second_glyph: codepoint_t, direction: direction_t, x: ^position_t, y: ^position_t) ---
 	// Fetches the glyph-name string for a glyph ID in the specified @font.
 	//
 	// According to the OpenType specification, glyph names are limited to 63
@@ -4389,7 +4389,7 @@ foreign lib {
 	// Calls the appropriate direction-specific variant (horizontal
 	// or vertical) depending on the value of @direction.
 	@(link_name = "hb_font_get_glyph_origin_for_direction")
-	font_get_glyph_origin_for_direction :: proc(font: ^font_t, glyph: codepoint_t, direction: direction_t, x: ^position_t, y: ^position_t) ---
+	font_get_glyph_origin_for_direction_c :: proc(font: ^font_t, glyph: codepoint_t, direction: direction_t, x: ^position_t, y: ^position_t) ---
 	// Fetches the glyph shape that corresponds to a glyph in the specified @font.
 	// The shape is returned by way of calls to the callbacks of the @dfuncs
 	// objects, with @draw_data passed to them.
@@ -4402,7 +4402,7 @@ foreign lib {
 	// Fetches the advances for a sequence of glyph IDs in the specified
 	// font, for vertical text segments.
 	@(link_name = "hb_font_get_glyph_v_advances")
-	font_get_glyph_v_advances :: proc(font: ^font_t, count: c.uint, first_glyph: ^codepoint_t, glyph_stride: c.uint, first_advance: ^position_t, advance_stride: ^c.uint) ---
+	font_get_glyph_v_advances_c :: proc(font: ^font_t, count: c.uint, first_glyph: ^codepoint_t, glyph_stride: c.uint, first_advance: ^position_t, advance_stride: ^c.uint) ---
 	// Fetches the kerning-adjustment value for a glyph-pair in
 	// the specified font, for vertical text segments.
 	//
@@ -4413,15 +4413,15 @@ foreign lib {
 	// Fetches the (X,Y) coordinates of the origin for a glyph ID
 	// in the specified font, for vertical text segments.
 	@(link_name = "hb_font_get_glyph_v_origin")
-	font_get_glyph_v_origin :: proc(font: ^font_t, glyph: codepoint_t, x: ^position_t, y: ^position_t) -> bool_t ---
+	font_get_glyph_v_origin_c :: proc(font: ^font_t, glyph: codepoint_t, x: ^position_t, y: ^position_t) -> bool_t ---
 	// Fetches the (X,Y) coordinates of the origin for requested glyph IDs
 	// in the specified font, for vertical text segments.
 	@(link_name = "hb_font_get_glyph_v_origins")
-	font_get_glyph_v_origins :: proc(font: ^font_t, count: c.uint, first_glyph: ^codepoint_t, glyph_stride: c.uint, first_x: ^position_t, x_stride: c.uint, first_y: ^position_t, y_stride: c.uint) -> bool_t ---
+	font_get_glyph_v_origins_c :: proc(font: ^font_t, count: c.uint, first_glyph: ^codepoint_t, glyph_stride: c.uint, first_x: ^position_t, x_stride: c.uint, first_y: ^position_t, y_stride: c.uint) -> bool_t ---
 	// Fetches the extents for a specified font, for horizontal
 	// text segments.
 	@(link_name = "hb_font_get_h_extents")
-	font_get_h_extents :: proc(font: ^font_t, extents: ^font_extents_t) -> bool_t ---
+	font_get_h_extents_c :: proc(font: ^font_t, extents: ^font_extents_t) -> bool_t ---
 	// Fetches the nominal glyph ID for a Unicode code point in the
 	// specified font.
 	//
@@ -4429,25 +4429,25 @@ foreign lib {
 	// for code points modified by variation selectors. For variation-selector
 	// support, user hb_font_get_variation_glyph() or use hb_font_get_glyph().
 	@(link_name = "hb_font_get_nominal_glyph")
-	font_get_nominal_glyph :: proc(font: ^font_t, unicode: codepoint_t, glyph: ^codepoint_t) -> bool_t ---
+	font_get_nominal_glyph_c :: proc(font: ^font_t, unicode: codepoint_t, glyph: ^codepoint_t) -> bool_t ---
 	// Fetches the nominal glyph IDs for a sequence of Unicode code points. Glyph
 	// IDs must be returned in a #hb_codepoint_t output parameter. Stops at the
 	// first unsupported glyph ID.
 	@(link_name = "hb_font_get_nominal_glyphs")
-	font_get_nominal_glyphs :: proc(font: ^font_t, count: c.uint, first_unicode: ^codepoint_t, unicode_stride: c.uint, first_glyph: ^codepoint_t, glyph_stride: c.uint) -> c.uint ---
+	font_get_nominal_glyphs_c :: proc(font: ^font_t, count: c.uint, first_unicode: ^codepoint_t, unicode_stride: c.uint, first_glyph: ^codepoint_t, glyph_stride: c.uint) -> c.uint ---
 	// Fetches the parent font of @font.
 	@(link_name = "hb_font_get_parent")
 	font_get_parent :: proc(font: ^font_t) -> ^font_t ---
 	// Fetches the horizontal and vertical points-per-em (ppem) of a font.
 	@(link_name = "hb_font_get_ppem")
-	font_get_ppem :: proc(font: ^font_t, x_ppem: ^c.uint, y_ppem: ^c.uint) ---
+	font_get_ppem_c :: proc(font: ^font_t, x_ppem: ^c.uint, y_ppem: ^c.uint) ---
 	// Fetches the "point size" of a font. Used in CoreText to
 	// implement optical sizing.
 	@(link_name = "hb_font_get_ptem")
 	font_get_ptem :: proc(font: ^font_t) -> c.float ---
 	// Fetches the horizontal and vertical scale of a font.
 	@(link_name = "hb_font_get_scale")
-	font_get_scale :: proc(font: ^font_t, x_scale: ^c.int, y_scale: ^c.int) ---
+	font_get_scale_c :: proc(font: ^font_t, x_scale: ^c.int, y_scale: ^c.int) ---
 	// Returns the internal serial number of the font. The serial
 	// number is increased every time a setting on the font is
 	// changed, using a setter function.
@@ -4455,14 +4455,14 @@ foreign lib {
 	font_get_serial :: proc(font: ^font_t) -> c.uint ---
 	// Fetches the "synthetic boldness" parameters of a font.
 	@(link_name = "hb_font_get_synthetic_bold")
-	font_get_synthetic_bold :: proc(font: ^font_t, x_embolden: ^c.float, y_embolden: ^c.float, in_place: ^bool_t) ---
+	font_get_synthetic_bold_c :: proc(font: ^font_t, x_embolden: ^c.float, y_embolden: ^c.float, in_place: ^bool_t) ---
 	// Fetches the "synthetic slant" of a font.
 	@(link_name = "hb_font_get_synthetic_slant")
 	font_get_synthetic_slant :: proc(font: ^font_t) -> c.float ---
 	// Fetches the extents for a specified font, for vertical
 	// text segments.
 	@(link_name = "hb_font_get_v_extents")
-	font_get_v_extents :: proc(font: ^font_t, extents: ^font_extents_t) -> bool_t ---
+	font_get_v_extents_c :: proc(font: ^font_t, extents: ^font_extents_t) -> bool_t ---
 	// Fetches the list of variation coordinates (in design-space units) currently
 	// set on a font.
 	//
@@ -4476,7 +4476,7 @@ foreign lib {
 	// Return value is valid as long as variation coordinates of the font
 	// are not modified.
 	@(link_name = "hb_font_get_var_coords_design")
-	font_get_var_coords_design :: proc(font: ^font_t, length: ^c.uint) -> ^c.float ---
+	font_get_var_coords_design_c :: proc(font: ^font_t, length: ^c.uint) -> ^c.float ---
 	// Fetches the list of normalized variation coordinates currently
 	// set on a font.
 	//
@@ -4486,7 +4486,7 @@ foreign lib {
 	// Return value is valid as long as variation coordinates of the font
 	// are not modified.
 	@(link_name = "hb_font_get_var_coords_normalized")
-	font_get_var_coords_normalized :: proc(font: ^font_t, length: ^c.uint) -> ^c.int ---
+	font_get_var_coords_normalized_c :: proc(font: ^font_t, length: ^c.uint) -> ^c.int ---
 	// Returns the currently-set named-instance index of the font.
 	@(link_name = "hb_font_get_var_named_instance")
 	font_get_var_named_instance :: proc(font: ^font_t) -> c.uint ---
@@ -4494,7 +4494,7 @@ foreign lib {
 	// by the specified variation-selector code point, in the specified
 	// font.
 	@(link_name = "hb_font_get_variation_glyph")
-	font_get_variation_glyph :: proc(font: ^font_t, unicode: codepoint_t, variation_selector: codepoint_t, glyph: ^codepoint_t) -> bool_t ---
+	font_get_variation_glyph_c :: proc(font: ^font_t, unicode: codepoint_t, variation_selector: codepoint_t, glyph: ^codepoint_t) -> bool_t ---
 	// Fetches the glyph ID from @font that matches the specified string.
 	// Strings of the format `gidDDD` or `uniUUUU` are parsed automatically.
 	//
@@ -4970,14 +4970,14 @@ foreign lib {
 	ot_color_get_svg_document_count :: proc(face: ^face_t) -> c.uint ---
 	// Gets the glyph range covered by an `SVG`-table document index.
 	@(link_name = "hb_ot_color_get_svg_document_glyph_range")
-	ot_color_get_svg_document_glyph_range :: proc(face: ^face_t, svg_document_index: c.uint, start_glyph_id: ^codepoint_t, end_glyph_id: ^codepoint_t) -> bool_t ---
+	ot_color_get_svg_document_glyph_range_c :: proc(face: ^face_t, svg_document_index: c.uint, start_glyph_id: ^codepoint_t, end_glyph_id: ^codepoint_t) -> bool_t ---
 	// Fetches a list of all color layers for the specified glyph index in the specified
 	// face. The list returned will begin at the offset provided.
 	@(link_name = "hb_ot_color_glyph_get_layers")
 	ot_color_glyph_get_layers :: proc(face: ^face_t, glyph: codepoint_t, start_offset: c.uint, layer_count: ^c.uint, layers: [^]ot_color_layer_t) -> c.uint ---
 	// Gets the `SVG`-table document index associated with a glyph.
 	@(link_name = "hb_ot_color_glyph_get_svg_document_index")
-	ot_color_glyph_get_svg_document_index :: proc(face: ^face_t, glyph: codepoint_t, svg_document_index: ^c.uint) -> bool_t ---
+	ot_color_glyph_get_svg_document_index_c :: proc(face: ^face_t, glyph: codepoint_t, svg_document_index: ^c.uint) -> bool_t ---
 	// Tests where a face includes COLRv1 paint
 	// data for @glyph.
 	@(link_name = "hb_ot_color_glyph_has_paint")
@@ -5063,18 +5063,18 @@ foreign lib {
 	// of languages is provided, all languages will be queried. If no list of
 	// features is provided, all features will be queried.
 	@(link_name = "hb_ot_layout_collect_features")
-	ot_layout_collect_features :: proc(face: ^face_t, table_tag: tag_t, scripts: [^]tag_t, languages: [^]tag_t, features: [^]tag_t, feature_indexes: ^set_t) ---
+	ot_layout_collect_features_c :: proc(face: ^face_t, table_tag: tag_t, scripts: [^]tag_t, languages: [^]tag_t, features: [^]tag_t, feature_indexes: ^set_t) ---
 	// Fetches the mapping from feature tags to feature indexes for
 	// the specified script and language.
 	@(link_name = "hb_ot_layout_collect_features_map")
-	ot_layout_collect_features_map :: proc(face: ^face_t, table_tag: tag_t, script_index: c.uint, language_index: c.uint, feature_map: ^map_t) ---
+	ot_layout_collect_features_map_c :: proc(face: ^face_t, table_tag: tag_t, script_index: c.uint, language_index: c.uint, feature_map: ^map_t) ---
 	// Fetches a list of all feature-lookup indexes in the specified face's GSUB
 	// table or GPOS table, underneath the specified scripts, languages, and
 	// features. If no list of scripts is provided, all scripts will be queried.
 	// If no list of languages is provided, all languages will be queried. If no
 	// list of features is provided, all features will be queried.
 	@(link_name = "hb_ot_layout_collect_lookups")
-	ot_layout_collect_lookups :: proc(face: ^face_t, table_tag: tag_t, scripts: [^]tag_t, languages: [^]tag_t, features: [^]tag_t, lookup_indexes: ^set_t) ---
+	ot_layout_collect_lookups_c :: proc(face: ^face_t, table_tag: tag_t, scripts: [^]tag_t, languages: [^]tag_t, features: [^]tag_t, lookup_indexes: ^set_t) ---
 	// Fetches a list of the characters defined as having a variant under the specified
 	// "Character Variant" ("cvXX") feature tag.
 	@(link_name = "hb_ot_layout_feature_get_characters")
@@ -5087,7 +5087,7 @@ foreign lib {
 	// Fetches name indices from feature parameters for "Stylistic Set" ('ssXX') or
 	// "Character Variant" ('cvXX') features.
 	@(link_name = "hb_ot_layout_feature_get_name_ids")
-	ot_layout_feature_get_name_ids :: proc(face: ^face_t, table_tag: tag_t, feature_index: c.uint, label_id: ^ot_name_id_t, tooltip_id: ^ot_name_id_t, sample_id: ^ot_name_id_t, num_named_parameters: ^c.uint, first_param_id: ^ot_name_id_t) -> bool_t ---
+	ot_layout_feature_get_name_ids_c :: proc(face: ^face_t, table_tag: tag_t, feature_index: c.uint, label_id: ^ot_name_id_t, tooltip_id: ^ot_name_id_t, sample_id: ^ot_name_id_t, num_named_parameters: ^c.uint, first_param_id: ^ot_name_id_t) -> bool_t ---
 	// Fetches a list of all lookups enumerated for the specified feature, in
 	// the specified face's GSUB table or GPOS table, enabled at the specified
 	// variations index. The list returned will begin at the offset provided.
@@ -5101,24 +5101,24 @@ foreign lib {
 	ot_layout_get_attach_points :: proc(face: ^face_t, glyph: codepoint_t, start_offset: c.uint, point_count: ^c.uint, point_array: [^]c.uint) -> c.uint ---
 	// Fetches a baseline value from the font.
 	@(link_name = "hb_ot_layout_get_baseline")
-	ot_layout_get_baseline :: proc(font: ^font_t, baseline_tag: ot_layout_baseline_tag_t, direction: direction_t, script_tag: tag_t, language_tag: tag_t, coord: ^position_t) -> bool_t ---
+	ot_layout_get_baseline_c :: proc(font: ^font_t, baseline_tag: ot_layout_baseline_tag_t, direction: direction_t, script_tag: tag_t, language_tag: tag_t, coord: ^position_t) -> bool_t ---
 	// Fetches a baseline value from the font.
 	//
 	// This function is like hb_ot_layout_get_baseline() but takes
 	// #hb_script_t and #hb_language_t instead of OpenType #hb_tag_t.
 	@(link_name = "hb_ot_layout_get_baseline2")
-	ot_layout_get_baseline2 :: proc(font: ^font_t, baseline_tag: ot_layout_baseline_tag_t, direction: direction_t, script: script_t, language: language_t, coord: ^position_t) -> bool_t ---
+	ot_layout_get_baseline2_c :: proc(font: ^font_t, baseline_tag: ot_layout_baseline_tag_t, direction: direction_t, script: script_t, language: language_t, coord: ^position_t) -> bool_t ---
 	// Fetches a baseline value from the font, and synthesizes
 	// it if the font does not have it.
 	@(link_name = "hb_ot_layout_get_baseline_with_fallback")
-	ot_layout_get_baseline_with_fallback :: proc(font: ^font_t, baseline_tag: ot_layout_baseline_tag_t, direction: direction_t, script_tag: tag_t, language_tag: tag_t, coord: ^position_t) ---
+	ot_layout_get_baseline_with_fallback_c :: proc(font: ^font_t, baseline_tag: ot_layout_baseline_tag_t, direction: direction_t, script_tag: tag_t, language_tag: tag_t, coord: ^position_t) ---
 	// Fetches a baseline value from the font, and synthesizes
 	// it if the font does not have it.
 	//
 	// This function is like hb_ot_layout_get_baseline_with_fallback() but takes
 	// #hb_script_t and #hb_language_t instead of OpenType #hb_tag_t.
 	@(link_name = "hb_ot_layout_get_baseline_with_fallback2")
-	ot_layout_get_baseline_with_fallback2 :: proc(font: ^font_t, baseline_tag: ot_layout_baseline_tag_t, direction: direction_t, script: script_t, language: language_t, coord: ^position_t) ---
+	ot_layout_get_baseline_with_fallback2_c :: proc(font: ^font_t, baseline_tag: ot_layout_baseline_tag_t, direction: direction_t, script: script_t, language: language_t, coord: ^position_t) ---
 	// Fetches script/language-specific font extents.  These values are
 	// looked up in the `BASE` table's `MinMax` records.
 	//
@@ -5128,7 +5128,7 @@ foreign lib {
 	// do not have a line-gap value, and the line-gap is set to zero in
 	// that case.
 	@(link_name = "hb_ot_layout_get_font_extents")
-	ot_layout_get_font_extents :: proc(font: ^font_t, direction: direction_t, script_tag: tag_t, language_tag: tag_t, extents: ^font_extents_t) -> bool_t ---
+	ot_layout_get_font_extents_c :: proc(font: ^font_t, direction: direction_t, script_tag: tag_t, language_tag: tag_t, extents: ^font_extents_t) -> bool_t ---
 	// Fetches script/language-specific font extents.  These values are
 	// looked up in the `BASE` table's `MinMax` records.
 	//
@@ -5141,14 +5141,14 @@ foreign lib {
 	// This function is like hb_ot_layout_get_font_extents() but takes
 	// #hb_script_t and #hb_language_t instead of OpenType #hb_tag_t.
 	@(link_name = "hb_ot_layout_get_font_extents2")
-	ot_layout_get_font_extents2 :: proc(font: ^font_t, direction: direction_t, script: script_t, language: language_t, extents: ^font_extents_t) -> bool_t ---
+	ot_layout_get_font_extents2_c :: proc(font: ^font_t, direction: direction_t, script: script_t, language: language_t, extents: ^font_extents_t) -> bool_t ---
 	// Fetches the GDEF class of the requested glyph in the specified face.
 	@(link_name = "hb_ot_layout_get_glyph_class")
 	ot_layout_get_glyph_class :: proc(face: ^face_t, glyph: codepoint_t) -> ot_layout_glyph_class_t ---
 	// Retrieves the set of all glyphs from the face that belong to the requested
 	// glyph class in the face's GDEF table.
 	@(link_name = "hb_ot_layout_get_glyphs_in_class")
-	ot_layout_get_glyphs_in_class :: proc(face: ^face_t, klass: ot_layout_glyph_class_t, glyphs: ^set_t) ---
+	ot_layout_get_glyphs_in_class_c :: proc(face: ^face_t, klass: ot_layout_glyph_class_t, glyphs: ^set_t) ---
 	// Fetches the dominant horizontal baseline tag used by @script.
 	@(link_name = "hb_ot_layout_get_horizontal_baseline_tag_for_script")
 	ot_layout_get_horizontal_baseline_tag_for_script :: proc(script: script_t) -> ot_layout_baseline_tag_t ---
@@ -5172,7 +5172,7 @@ foreign lib {
 	// For more information on this distinction, see the [`size` feature documentation](
 	// https://docs.microsoft.com/en-us/typography/opentype/spec/features_pt#tag-size).
 	@(link_name = "hb_ot_layout_get_size_params")
-	ot_layout_get_size_params :: proc(face: ^face_t, design_size: ^c.uint, subfamily_id: ^c.uint, subfamily_name_id: ^ot_name_id_t, range_start: ^c.uint, range_end: ^c.uint) -> bool_t ---
+	ot_layout_get_size_params_c :: proc(face: ^face_t, design_size: ^c.uint, subfamily_id: ^c.uint, subfamily_name_id: ^ot_name_id_t, range_start: ^c.uint, range_end: ^c.uint) -> bool_t ---
 	// Tests whether a face has any glyph classes defined in its GDEF table.
 	@(link_name = "hb_ot_layout_has_glyph_classes")
 	ot_layout_has_glyph_classes :: proc(face: ^face_t) -> bool_t ---
@@ -5185,7 +5185,7 @@ foreign lib {
 	// Fetches the index of a given feature tag in the specified face's GSUB table
 	// or GPOS table, underneath the specified script and language.
 	@(link_name = "hb_ot_layout_language_find_feature")
-	ot_layout_language_find_feature :: proc(face: ^face_t, table_tag: tag_t, script_index: c.uint, language_index: c.uint, feature_tag: tag_t, feature_index: ^c.uint) -> bool_t ---
+	ot_layout_language_find_feature_c :: proc(face: ^face_t, table_tag: tag_t, script_index: c.uint, language_index: c.uint, feature_tag: tag_t, feature_index: ^c.uint) -> bool_t ---
 	// Fetches a list of all features in the specified face's GSUB table
 	// or GPOS table, underneath the specified script and language. The list
 	// returned will begin at the offset provided.
@@ -5199,11 +5199,11 @@ foreign lib {
 	// Fetches the tag of a requested feature index in the given face's GSUB or GPOS table,
 	// underneath the specified script and language.
 	@(link_name = "hb_ot_layout_language_get_required_feature")
-	ot_layout_language_get_required_feature :: proc(face: ^face_t, table_tag: tag_t, script_index: c.uint, language_index: c.uint, feature_index: ^c.uint, feature_tag: ^tag_t) -> bool_t ---
+	ot_layout_language_get_required_feature_c :: proc(face: ^face_t, table_tag: tag_t, script_index: c.uint, language_index: c.uint, feature_index: ^c.uint, feature_tag: ^tag_t) -> bool_t ---
 	// Fetches the index of a requested feature in the given face's GSUB or GPOS table,
 	// underneath the specified script and language.
 	@(link_name = "hb_ot_layout_language_get_required_feature_index")
-	ot_layout_language_get_required_feature_index :: proc(face: ^face_t, table_tag: tag_t, script_index: c.uint, language_index: c.uint, feature_index: ^c.uint) -> bool_t ---
+	ot_layout_language_get_required_feature_index_c :: proc(face: ^face_t, table_tag: tag_t, script_index: c.uint, language_index: c.uint, feature_index: ^c.uint) -> bool_t ---
 	// Collects alternates of glyphs from a given GSUB lookup index.
 	//
 	// For one-to-one GSUB glyph substitutions, this function collects the
@@ -5227,7 +5227,7 @@ foreign lib {
 	// Fetches a list of all glyphs affected by the specified lookup in the
 	// specified face's GSUB table or GPOS table.
 	@(link_name = "hb_ot_layout_lookup_collect_glyphs")
-	ot_layout_lookup_collect_glyphs :: proc(face: ^face_t, table_tag: tag_t, lookup_index: c.uint, glyphs_before: ^set_t, glyphs_input: ^set_t, glyphs_after: ^set_t, glyphs_output: ^set_t) ---
+	ot_layout_lookup_collect_glyphs_c :: proc(face: ^face_t, table_tag: tag_t, lookup_index: c.uint, glyphs_before: ^set_t, glyphs_input: ^set_t, glyphs_after: ^set_t, glyphs_output: ^set_t) ---
 	// Fetches alternates of a glyph from a given GSUB lookup index. Note that for one-to-one GSUB
 	// glyph substitutions, this function fetches the substituted glyph.
 	@(link_name = "hb_ot_layout_lookup_get_glyph_alternates")
@@ -5239,7 +5239,7 @@ foreign lib {
 	// Compute the transitive closure of glyphs needed for a
 	// specified lookup.
 	@(link_name = "hb_ot_layout_lookup_substitute_closure")
-	ot_layout_lookup_substitute_closure :: proc(face: ^face_t, lookup_index: c.uint, glyphs: ^set_t) ---
+	ot_layout_lookup_substitute_closure_c :: proc(face: ^face_t, lookup_index: c.uint, glyphs: ^set_t) ---
 	// Tests whether a specified lookup in the specified face would
 	// trigger a substitution on the given glyph sequence.
 	@(link_name = "hb_ot_layout_lookup_would_substitute")
@@ -5247,7 +5247,7 @@ foreign lib {
 	// Compute the transitive closure of glyphs needed for all of the
 	// provided lookups.
 	@(link_name = "hb_ot_layout_lookups_substitute_closure")
-	ot_layout_lookups_substitute_closure :: proc(face: ^face_t, lookups: ^set_t, glyphs: ^set_t) ---
+	ot_layout_lookups_substitute_closure_c :: proc(face: ^face_t, lookups: ^set_t, glyphs: ^set_t) ---
 	// Fetches the index of a given language tag in the specified face's GSUB table
 	// or GPOS table, underneath the specified script tag.
 	@(link_name = "hb_ot_layout_script_find_language")
@@ -5263,7 +5263,7 @@ foreign lib {
 	// If none of the given language tags is found, `false` is returned and
 	// @language_index is set to the default language index.
 	@(link_name = "hb_ot_layout_script_select_language")
-	ot_layout_script_select_language :: proc(face: ^face_t, table_tag: tag_t, script_index: c.uint, language_count: c.uint, language_tags: ^tag_t, language_index: ^c.uint) -> bool_t ---
+	ot_layout_script_select_language_c :: proc(face: ^face_t, table_tag: tag_t, script_index: c.uint, language_count: c.uint, language_tags: ^tag_t, language_index: ^c.uint) -> bool_t ---
 	// Fetches the index of the first language tag fom @language_tags that is present
 	// in the specified face's GSUB or GPOS table, underneath the specified script
 	// index.
@@ -5272,18 +5272,18 @@ foreign lib {
 	// @language_index is set to #HB_OT_LAYOUT_DEFAULT_LANGUAGE_INDEX and
 	// @chosen_language is set to #HB_TAG_NONE.
 	@(link_name = "hb_ot_layout_script_select_language2")
-	ot_layout_script_select_language2 :: proc(face: ^face_t, table_tag: tag_t, script_index: c.uint, language_count: c.uint, language_tags: ^tag_t, language_index: ^c.uint, chosen_language: ^tag_t) -> bool_t ---
+	ot_layout_script_select_language2_c :: proc(face: ^face_t, table_tag: tag_t, script_index: c.uint, language_count: c.uint, language_tags: ^tag_t, language_index: ^c.uint, chosen_language: ^tag_t) -> bool_t ---
 	// Deprecated since 2.0.0
 	@(link_name = "hb_ot_layout_table_choose_script")
-	ot_layout_table_choose_script :: proc(face: ^face_t, table_tag: tag_t, script_tags: ^tag_t, script_index: ^c.uint, chosen_script: ^tag_t) -> bool_t ---
+	ot_layout_table_choose_script_c :: proc(face: ^face_t, table_tag: tag_t, script_tags: ^tag_t, script_index: ^c.uint, chosen_script: ^tag_t) -> bool_t ---
 	// Fetches a list of feature variations in the specified face's GSUB table
 	// or GPOS table, at the specified variation coordinates.
 	@(link_name = "hb_ot_layout_table_find_feature_variations")
-	ot_layout_table_find_feature_variations :: proc(face: ^face_t, table_tag: tag_t, coords: ^c.int, num_coords: c.uint, variations_index: ^c.uint) -> bool_t ---
+	ot_layout_table_find_feature_variations_c :: proc(face: ^face_t, table_tag: tag_t, coords: ^c.int, num_coords: c.uint, variations_index: ^c.uint) -> bool_t ---
 	// Fetches the index if a given script tag in the specified face's GSUB table
 	// or GPOS table.
 	@(link_name = "hb_ot_layout_table_find_script")
-	ot_layout_table_find_script :: proc(face: ^face_t, table_tag: tag_t, script_tag: tag_t, script_index: ^c.uint) -> bool_t ---
+	ot_layout_table_find_script_c :: proc(face: ^face_t, table_tag: tag_t, script_tag: tag_t, script_index: ^c.uint) -> bool_t ---
 	// Fetches a list of all feature tags in the given face's GSUB or GPOS table.
 	// Note that there might be duplicate feature tags, belonging to different
 	// script/language-system pairs of the table.
@@ -5304,7 +5304,7 @@ foreign lib {
 	// have any of these scripts, @script_index is set to
 	// #HB_OT_LAYOUT_NO_SCRIPT_INDEX and @chosen_script is set to #HB_TAG_NONE.
 	@(link_name = "hb_ot_layout_table_select_script")
-	ot_layout_table_select_script :: proc(face: ^face_t, table_tag: tag_t, script_count: c.uint, script_tags: ^tag_t, script_index: ^c.uint, chosen_script: ^tag_t) -> bool_t ---
+	ot_layout_table_select_script_c :: proc(face: ^face_t, table_tag: tag_t, script_count: c.uint, script_tags: ^tag_t, script_index: ^c.uint, chosen_script: ^tag_t) -> bool_t ---
 	// Fetches the specified math constant. For most constants, the value returned
 	// is an #hb_position_t.
 	//
@@ -5399,11 +5399,11 @@ foreign lib {
 	ot_meta_reference_entry :: proc(face: ^face_t, meta_tag: ot_meta_tag_t) -> ^blob_t ---
 	// Fetches metrics value corresponding to @metrics_tag from @font.
 	@(link_name = "hb_ot_metrics_get_position")
-	ot_metrics_get_position :: proc(font: ^font_t, metrics_tag: ot_metrics_tag_t, position: ^position_t) -> bool_t ---
+	ot_metrics_get_position_c :: proc(font: ^font_t, metrics_tag: ot_metrics_tag_t, position: ^position_t) -> bool_t ---
 	// Fetches metrics value corresponding to @metrics_tag from @font,
 	// and synthesizes a value if it the value is missing in the font.
 	@(link_name = "hb_ot_metrics_get_position_with_fallback")
-	ot_metrics_get_position_with_fallback :: proc(font: ^font_t, metrics_tag: ot_metrics_tag_t, position: ^position_t) ---
+	ot_metrics_get_position_with_fallback_c :: proc(font: ^font_t, metrics_tag: ot_metrics_tag_t, position: ^position_t) ---
 	// Fetches metrics value corresponding to @metrics_tag from @font with the
 	// current font variation settings applied.
 	@(link_name = "hb_ot_metrics_get_variation")
@@ -5438,7 +5438,7 @@ foreign lib {
 	// array is owned by the @face and should not be modified.  It can be
 	// used as long as @face is alive.
 	@(link_name = "hb_ot_name_list_names")
-	ot_name_list_names :: proc(face: ^face_t, num_entries: ^c.uint) -> [^]ot_name_entry_t ---
+	ot_name_list_names_c :: proc(face: ^face_t, num_entries: ^c.uint) -> [^]ot_name_entry_t ---
 	// Returns the serial number of the current internal buffer format.
 	// See #HB_OT_SHAPE_BUFFER_FORMAT_SERIAL for more information.
 	@(link_name = "hb_ot_shape_get_buffer_format_serial")
@@ -5451,7 +5451,7 @@ foreign lib {
 	// Computes the complete set of GSUB or GPOS lookups that are applicable
 	// under a given @shape_plan.
 	@(link_name = "hb_ot_shape_plan_collect_lookups")
-	ot_shape_plan_collect_lookups :: proc(shape_plan: ^shape_plan_t, table_tag: tag_t, lookup_indexes: ^set_t) ---
+	ot_shape_plan_collect_lookups_c :: proc(shape_plan: ^shape_plan_t, table_tag: tag_t, lookup_indexes: ^set_t) ---
 	// Fetches the list of OpenType feature tags enabled for a shaping plan, if possible.
 	@(link_name = "hb_ot_shape_plan_get_feature_tags")
 	ot_shape_plan_get_feature_tags :: proc(shape_plan: ^shape_plan_t, start_offset: c.uint, tag_count: ^c.uint, tags: [^]tag_t) -> c.uint ---
@@ -5467,22 +5467,22 @@ foreign lib {
 	ot_tag_to_script :: proc(tag: tag_t) -> script_t ---
 	// Converts an #hb_script_t to script tags.
 	@(link_name = "hb_ot_tags_from_script")
-	ot_tags_from_script :: proc(script: script_t, script_tag_1: ^tag_t, script_tag_2: ^tag_t) ---
+	ot_tags_from_script_c :: proc(script: script_t, script_tag_1: ^tag_t, script_tag_2: ^tag_t) ---
 	// Converts an #hb_script_t and an #hb_language_t to script and language tags.
 	@(link_name = "hb_ot_tags_from_script_and_language")
 	ot_tags_from_script_and_language :: proc(script: script_t, language: language_t, script_count: ^c.uint, script_tags: ^tag_t, language_count: ^c.uint, language_tags: ^tag_t) ---
 	// Converts a script tag and a language tag to an #hb_script_t and an
 	// #hb_language_t.
 	@(link_name = "hb_ot_tags_to_script_and_language")
-	ot_tags_to_script_and_language :: proc(script_tag: tag_t, language_tag: tag_t, script: ^script_t, language: ^language_t) ---
+	ot_tags_to_script_and_language_c :: proc(script_tag: tag_t, language_tag: tag_t, script: ^script_t, language: ^language_t) ---
 	// Fetches the variation-axis information corresponding to the specified axis tag
 	// in the specified face.
 	@(link_name = "hb_ot_var_find_axis")
-	ot_var_find_axis :: proc(face: ^face_t, axis_tag: tag_t, axis_index: ^c.uint, axis_info: ^ot_var_axis_t) -> bool_t ---
+	ot_var_find_axis_c :: proc(face: ^face_t, axis_tag: tag_t, axis_index: ^c.uint, axis_info: ^ot_var_axis_t) -> bool_t ---
 	// Fetches the variation-axis information corresponding to the specified axis tag
 	// in the specified face.
 	@(link_name = "hb_ot_var_find_axis_info")
-	ot_var_find_axis_info :: proc(face: ^face_t, axis_tag: tag_t, axis_info: ^ot_var_axis_info_t) -> bool_t ---
+	ot_var_find_axis_info_c :: proc(face: ^face_t, axis_tag: tag_t, axis_info: ^ot_var_axis_info_t) -> bool_t ---
 	// Fetches a list of all variation axes in the specified face. The list returned will begin
 	// at the offset provided.
 	@(link_name = "hb_ot_var_get_axes")
@@ -5526,7 +5526,7 @@ foreign lib {
 	// for example returned by hb_ot_var_get_axis_count().
 	// Otherwise, the behavior is undefined.
 	@(link_name = "hb_ot_var_normalize_coords")
-	ot_var_normalize_coords :: proc(face: ^face_t, coords_length: c.uint, design_coords: ^c.float, normalized_coords: ^c.int) ---
+	ot_var_normalize_coords_c :: proc(face: ^face_t, coords_length: c.uint, design_coords: ^c.float, normalized_coords: ^c.int) ---
 	// Normalizes all of the coordinates in the given list of variation axes.
 	@(link_name = "hb_ot_var_normalize_variations")
 	ot_var_normalize_variations :: proc(face: ^face_t, variations: ^variation_t, variations_length: c.uint, coords: [^]c.int, coords_length: ^c.uint) ---
@@ -5538,7 +5538,7 @@ foreign lib {
 	paint_color_glyph :: proc(funcs: ^paint_funcs_t, paint_data: ^rawptr, glyph: codepoint_t, font: ^font_t) -> bool_t ---
 	// Gets the custom palette override color for @color_index.
 	@(link_name = "hb_paint_custom_palette_color")
-	paint_custom_palette_color :: proc(funcs: ^paint_funcs_t, paint_data: ^rawptr, color_index: c.uint, color: ^color_t) -> bool_t ---
+	paint_custom_palette_color_c :: proc(funcs: ^paint_funcs_t, paint_data: ^rawptr, color_index: c.uint, color: ^color_t) -> bool_t ---
 	// Perform a "fill-glyph" paint operation: fill the glyph's shape
 	// with a solid color.
 	@(link_name = "hb_paint_fill_glyph")
@@ -5675,7 +5675,7 @@ foreign lib {
 	// hb_paint_pop_clip (pf, pd);
 	// ]|
 	@(link_name = "hb_paint_push_clip_path_start")
-	paint_push_clip_path_start :: proc(funcs: ^paint_funcs_t, paint_data: ^rawptr, draw_data: ^^rawptr) -> ^draw_funcs_t ---
+	paint_push_clip_path_start_c :: proc(funcs: ^paint_funcs_t, paint_data: ^rawptr, draw_data: ^^rawptr) -> ^draw_funcs_t ---
 	// Perform a "push-clip-rect" paint operation.
 	@(link_name = "hb_paint_push_clip_rectangle")
 	paint_push_clip_rectangle :: proc(funcs: ^paint_funcs_t, paint_data: ^rawptr, xmin: c.float, ymin: c.float, xmax: c.float, ymax: c.float) ---
@@ -5709,7 +5709,7 @@ foreign lib {
 	// gradient's actual direction (perpendicular to the rotation
 	// line).  Degenerate (P0 == P2) passes through unchanged.
 	@(link_name = "hb_paint_reduce_linear_anchors")
-	paint_reduce_linear_anchors :: proc(x0: c.float, y0: c.float, x1: c.float, y1: c.float, x2: c.float, y2: c.float, xx0: ^c.float, yy0: ^c.float, xx1: ^c.float, yy1: ^c.float) ---
+	paint_reduce_linear_anchors_c :: proc(x0: c.float, y0: c.float, x1: c.float, y1: c.float, x2: c.float, y2: c.float, xx0: ^c.float, yy0: ^c.float, xx1: ^c.float, yy1: ^c.float) ---
 	// Perform a "sweep-gradient" paint operation.
 	@(link_name = "hb_paint_sweep_gradient")
 	paint_sweep_gradient :: proc(funcs: ^paint_funcs_t, paint_data: ^rawptr, color_line: ^color_line_t, x0: c.float, y0: c.float, start_angle: c.float, end_angle: c.float) ---
@@ -5954,17 +5954,17 @@ foreign lib {
 	// Calls the composition function of the specified
 	// Unicode-functions structure @ufuncs.
 	@(link_name = "hb_unicode_compose")
-	unicode_compose :: proc(ufuncs: ^unicode_funcs_t, a: codepoint_t, b: codepoint_t, ab: ^codepoint_t) -> bool_t ---
+	unicode_compose_c :: proc(ufuncs: ^unicode_funcs_t, a: codepoint_t, b: codepoint_t, ab: ^codepoint_t) -> bool_t ---
 	// Fetches the decomposition of a Unicode code point.
 	//
 	// Calls the decomposition function of the specified
 	// Unicode-functions structure @ufuncs.
 	@(link_name = "hb_unicode_decompose")
-	unicode_decompose :: proc(ufuncs: ^unicode_funcs_t, ab: codepoint_t, a: ^codepoint_t, b: ^codepoint_t) -> bool_t ---
+	unicode_decompose_c :: proc(ufuncs: ^unicode_funcs_t, ab: codepoint_t, a: ^codepoint_t, b: ^codepoint_t) -> bool_t ---
 	// Fetches the compatibility decomposition of a Unicode
 	// code point. Deprecated.
 	@(link_name = "hb_unicode_decompose_compatibility")
-	unicode_decompose_compatibility :: proc(ufuncs: ^unicode_funcs_t, u: codepoint_t, decomposed: ^codepoint_t) -> c.uint ---
+	unicode_decompose_compatibility_c :: proc(ufuncs: ^unicode_funcs_t, u: codepoint_t, decomposed: ^codepoint_t) -> c.uint ---
 	// Don't use. Not used by HarfBuzz.
 	@(link_name = "hb_unicode_eastasian_width")
 	unicode_eastasian_width :: proc(ufuncs: ^unicode_funcs_t, unicode: codepoint_t) -> c.uint ---
@@ -6152,6 +6152,30 @@ foreign lib {
 	gobject_user_data_key_get_type :: proc() -> c.size_t ---
 }
 
+blob_get_data_out_slice :: proc(blob: ^blob_t) -> []cstring {
+	out_len: c.uint
+	ptr := blob_get_data_c(blob, &out_len)
+	if ptr == nil || out_len <= 0 {
+		return nil
+	}
+	return ptr[:int(out_len)]
+}
+blob_get_data :: proc {
+	blob_get_data_c,
+	blob_get_data_out_slice,
+}
+blob_get_data_writable_out_slice :: proc(blob: ^blob_t) -> []cstring {
+	out_len: c.uint
+	ptr := blob_get_data_writable_c(blob, &out_len)
+	if ptr == nil || out_len <= 0 {
+		return nil
+	}
+	return ptr[:int(out_len)]
+}
+blob_get_data_writable :: proc {
+	blob_get_data_writable_c,
+	blob_get_data_writable_out_slice,
+}
 buffer_add_codepoints_slice :: proc(
 	buffer: ^buffer_t,
 	text: []codepoint_t,
@@ -6246,10 +6270,25 @@ buffer_deserialize_glyphs_slice :: proc(
 		format,
 	)
 }
+buffer_deserialize_glyphs_vals :: proc(
+	buffer: ^buffer_t,
+	buf: [^]cstring,
+	buf_len: c.int,
+	font: ^font_t,
+	format: buffer_serialize_format_t,
+) -> (
+	bool_t,
+	cstring,
+) {
+	out_end_ptr: cstring
+	res := buffer_deserialize_glyphs_c(buffer, buf, buf_len, &out_end_ptr, font, format)
+	return res, out_end_ptr
+}
 buffer_deserialize_glyphs :: proc {
 	buffer_deserialize_glyphs_c,
 	buffer_deserialize_glyphs_strings,
 	buffer_deserialize_glyphs_slice,
+	buffer_deserialize_glyphs_vals,
 }
 buffer_deserialize_unicode_strings :: proc(
 	buffer: ^buffer_t,
@@ -6275,10 +6314,57 @@ buffer_deserialize_unicode_slice :: proc(
 ) -> bool_t {
 	return buffer_deserialize_unicode_c(buffer, raw_data(buf), c.int(len(buf)), end_ptr, format)
 }
+buffer_deserialize_unicode_vals :: proc(
+	buffer: ^buffer_t,
+	buf: [^]cstring,
+	buf_len: c.int,
+	format: buffer_serialize_format_t,
+) -> (
+	bool_t,
+	cstring,
+) {
+	out_end_ptr: cstring
+	res := buffer_deserialize_unicode_c(buffer, buf, buf_len, &out_end_ptr, format)
+	return res, out_end_ptr
+}
 buffer_deserialize_unicode :: proc {
 	buffer_deserialize_unicode_c,
 	buffer_deserialize_unicode_strings,
 	buffer_deserialize_unicode_slice,
+	buffer_deserialize_unicode_vals,
+}
+buffer_get_glyph_infos_out_slice :: proc(buffer: ^buffer_t) -> []glyph_info_t {
+	out_len: c.uint
+	ptr := buffer_get_glyph_infos_c(buffer, &out_len)
+	if ptr == nil || out_len <= 0 {
+		return nil
+	}
+	return ptr[:int(out_len)]
+}
+buffer_get_glyph_infos :: proc {
+	buffer_get_glyph_infos_c,
+	buffer_get_glyph_infos_out_slice,
+}
+buffer_get_glyph_positions_out_slice :: proc(buffer: ^buffer_t) -> []glyph_position_t {
+	out_len: c.uint
+	ptr := buffer_get_glyph_positions_c(buffer, &out_len)
+	if ptr == nil || out_len <= 0 {
+		return nil
+	}
+	return ptr[:int(out_len)]
+}
+buffer_get_glyph_positions :: proc {
+	buffer_get_glyph_positions_c,
+	buffer_get_glyph_positions_out_slice,
+}
+buffer_get_segment_properties_vals :: proc(buffer: ^buffer_t) -> segment_properties_t {
+	out_props: segment_properties_t
+	buffer_get_segment_properties_c(buffer, &out_props)
+	return out_props
+}
+buffer_get_segment_properties :: proc {
+	buffer_get_segment_properties_c,
+	buffer_get_segment_properties_vals,
 }
 buffer_serialize_format_from_string_slice :: proc(str: []u8) -> buffer_serialize_format_t {
 	return buffer_serialize_format_from_string_c(raw_data(str), c.int(len(str)))
@@ -6294,12 +6380,205 @@ direction_from_string :: proc {
 	direction_from_string_c,
 	direction_from_string_slice,
 }
+face_collect_nominal_glyph_mapping_vals :: proc(face: ^face_t) -> (map_t, set_t) {
+	out_mapping: map_t
+	out_unicodes: set_t
+	face_collect_nominal_glyph_mapping_c(face, &out_mapping, &out_unicodes)
+	return out_mapping, out_unicodes
+}
+face_collect_nominal_glyph_mapping :: proc {
+	face_collect_nominal_glyph_mapping_c,
+	face_collect_nominal_glyph_mapping_vals,
+}
+face_collect_unicodes_vals :: proc(face: ^face_t) -> set_t {
+	out_out: set_t
+	face_collect_unicodes_c(face, &out_out)
+	return out_out
+}
+face_collect_unicodes :: proc {
+	face_collect_unicodes_c,
+	face_collect_unicodes_vals,
+}
+face_collect_variation_selectors_vals :: proc(face: ^face_t) -> set_t {
+	out_out: set_t
+	face_collect_variation_selectors_c(face, &out_out)
+	return out_out
+}
+face_collect_variation_selectors :: proc {
+	face_collect_variation_selectors_c,
+	face_collect_variation_selectors_vals,
+}
+face_collect_variation_unicodes_vals :: proc(
+	face: ^face_t,
+	variation_selector: codepoint_t,
+) -> set_t {
+	out_out: set_t
+	face_collect_variation_unicodes_c(face, variation_selector, &out_out)
+	return out_out
+}
+face_collect_variation_unicodes :: proc {
+	face_collect_variation_unicodes_c,
+	face_collect_variation_unicodes_vals,
+}
 feature_from_string_slice :: proc(str: []u8, feature: ^feature_t) -> bool_t {
 	return feature_from_string_c(raw_data(str), c.int(len(str)), feature)
+}
+feature_from_string_vals :: proc(str: [^]u8, len_: c.int) -> (bool_t, feature_t) {
+	out_feature: feature_t
+	res := feature_from_string_c(str, len_, &out_feature)
+	return res, out_feature
 }
 feature_from_string :: proc {
 	feature_from_string_c,
 	feature_from_string_slice,
+	feature_from_string_vals,
+}
+font_get_extents_for_direction_vals :: proc(
+	font: ^font_t,
+	direction: direction_t,
+) -> font_extents_t {
+	out_extents: font_extents_t
+	font_get_extents_for_direction_c(font, direction, &out_extents)
+	return out_extents
+}
+font_get_extents_for_direction :: proc {
+	font_get_extents_for_direction_c,
+	font_get_extents_for_direction_vals,
+}
+font_get_glyph_vals :: proc(
+	font: ^font_t,
+	unicode: codepoint_t,
+	variation_selector: codepoint_t,
+) -> (
+	bool_t,
+	codepoint_t,
+) {
+	out_glyph: codepoint_t
+	res := font_get_glyph_c(font, unicode, variation_selector, &out_glyph)
+	return res, out_glyph
+}
+font_get_glyph :: proc {
+	font_get_glyph_c,
+	font_get_glyph_vals,
+}
+font_get_glyph_advance_for_direction_vals :: proc(
+	font: ^font_t,
+	glyph: codepoint_t,
+	direction: direction_t,
+) -> (
+	position_t,
+	position_t,
+) {
+	out_x: position_t
+	out_y: position_t
+	font_get_glyph_advance_for_direction_c(font, glyph, direction, &out_x, &out_y)
+	return out_x, out_y
+}
+font_get_glyph_advance_for_direction :: proc {
+	font_get_glyph_advance_for_direction_c,
+	font_get_glyph_advance_for_direction_vals,
+}
+font_get_glyph_advances_for_direction_vals :: proc(
+	font: ^font_t,
+	direction: direction_t,
+	count: c.uint,
+	first_glyph: ^codepoint_t,
+	glyph_stride: c.uint,
+) -> (
+	position_t,
+	c.uint,
+) {
+	out_first_advance: position_t
+	out_advance_stride: c.uint
+	font_get_glyph_advances_for_direction_c(
+		font,
+		direction,
+		count,
+		first_glyph,
+		glyph_stride,
+		&out_first_advance,
+		&out_advance_stride,
+	)
+	return out_first_advance, out_advance_stride
+}
+font_get_glyph_advances_for_direction :: proc {
+	font_get_glyph_advances_for_direction_c,
+	font_get_glyph_advances_for_direction_vals,
+}
+font_get_glyph_contour_point_vals :: proc(
+	font: ^font_t,
+	glyph: codepoint_t,
+	point_index: c.uint,
+) -> (
+	bool_t,
+	position_t,
+	position_t,
+) {
+	out_x: position_t
+	out_y: position_t
+	res := font_get_glyph_contour_point_c(font, glyph, point_index, &out_x, &out_y)
+	return res, out_x, out_y
+}
+font_get_glyph_contour_point :: proc {
+	font_get_glyph_contour_point_c,
+	font_get_glyph_contour_point_vals,
+}
+font_get_glyph_contour_point_for_origin_vals :: proc(
+	font: ^font_t,
+	glyph: codepoint_t,
+	point_index: c.uint,
+	direction: direction_t,
+) -> (
+	bool_t,
+	position_t,
+	position_t,
+) {
+	out_x: position_t
+	out_y: position_t
+	res := font_get_glyph_contour_point_for_origin_c(
+		font,
+		glyph,
+		point_index,
+		direction,
+		&out_x,
+		&out_y,
+	)
+	return res, out_x, out_y
+}
+font_get_glyph_contour_point_for_origin :: proc {
+	font_get_glyph_contour_point_for_origin_c,
+	font_get_glyph_contour_point_for_origin_vals,
+}
+font_get_glyph_extents_vals :: proc(
+	font: ^font_t,
+	glyph: codepoint_t,
+) -> (
+	bool_t,
+	glyph_extents_t,
+) {
+	out_extents: glyph_extents_t
+	res := font_get_glyph_extents_c(font, glyph, &out_extents)
+	return res, out_extents
+}
+font_get_glyph_extents :: proc {
+	font_get_glyph_extents_c,
+	font_get_glyph_extents_vals,
+}
+font_get_glyph_extents_for_origin_vals :: proc(
+	font: ^font_t,
+	glyph: codepoint_t,
+	direction: direction_t,
+) -> (
+	bool_t,
+	glyph_extents_t,
+) {
+	out_extents: glyph_extents_t
+	res := font_get_glyph_extents_for_origin_c(font, glyph, direction, &out_extents)
+	return res, out_extents
+}
+font_get_glyph_extents_for_origin :: proc {
+	font_get_glyph_extents_for_origin_c,
+	font_get_glyph_extents_for_origin_vals,
 }
 font_get_glyph_from_name_strings :: proc(
 	font: ^font_t,
@@ -6317,17 +6596,343 @@ font_get_glyph_from_name_slice :: proc(
 ) -> bool_t {
 	return font_get_glyph_from_name_c(font, raw_data(name), c.int(len(name)), glyph)
 }
+font_get_glyph_from_name_vals :: proc(
+	font: ^font_t,
+	name: [^]cstring,
+	len_: c.int,
+) -> (
+	bool_t,
+	codepoint_t,
+) {
+	out_glyph: codepoint_t
+	res := font_get_glyph_from_name_c(font, name, len_, &out_glyph)
+	return res, out_glyph
+}
 font_get_glyph_from_name :: proc {
 	font_get_glyph_from_name_c,
 	font_get_glyph_from_name_strings,
 	font_get_glyph_from_name_slice,
+	font_get_glyph_from_name_vals,
+}
+font_get_glyph_h_advances_vals :: proc(
+	font: ^font_t,
+	count: c.uint,
+	first_glyph: ^codepoint_t,
+	glyph_stride: c.uint,
+	advance_stride: c.uint,
+) -> position_t {
+	out_first_advance: position_t
+	font_get_glyph_h_advances_c(
+		font,
+		count,
+		first_glyph,
+		glyph_stride,
+		&out_first_advance,
+		advance_stride,
+	)
+	return out_first_advance
+}
+font_get_glyph_h_advances :: proc {
+	font_get_glyph_h_advances_c,
+	font_get_glyph_h_advances_vals,
+}
+font_get_glyph_h_origin_vals :: proc(
+	font: ^font_t,
+	glyph: codepoint_t,
+) -> (
+	bool_t,
+	position_t,
+	position_t,
+) {
+	out_x: position_t
+	out_y: position_t
+	res := font_get_glyph_h_origin_c(font, glyph, &out_x, &out_y)
+	return res, out_x, out_y
+}
+font_get_glyph_h_origin :: proc {
+	font_get_glyph_h_origin_c,
+	font_get_glyph_h_origin_vals,
+}
+font_get_glyph_h_origins_vals :: proc(
+	font: ^font_t,
+	count: c.uint,
+	first_glyph: ^codepoint_t,
+	glyph_stride: c.uint,
+	x_stride: c.uint,
+	y_stride: c.uint,
+) -> (
+	bool_t,
+	position_t,
+	position_t,
+) {
+	out_first_x: position_t
+	out_first_y: position_t
+	res := font_get_glyph_h_origins_c(
+		font,
+		count,
+		first_glyph,
+		glyph_stride,
+		&out_first_x,
+		x_stride,
+		&out_first_y,
+		y_stride,
+	)
+	return res, out_first_x, out_first_y
+}
+font_get_glyph_h_origins :: proc {
+	font_get_glyph_h_origins_c,
+	font_get_glyph_h_origins_vals,
+}
+font_get_glyph_kerning_for_direction_vals :: proc(
+	font: ^font_t,
+	first_glyph: codepoint_t,
+	second_glyph: codepoint_t,
+	direction: direction_t,
+) -> (
+	position_t,
+	position_t,
+) {
+	out_x: position_t
+	out_y: position_t
+	font_get_glyph_kerning_for_direction_c(
+		font,
+		first_glyph,
+		second_glyph,
+		direction,
+		&out_x,
+		&out_y,
+	)
+	return out_x, out_y
+}
+font_get_glyph_kerning_for_direction :: proc {
+	font_get_glyph_kerning_for_direction_c,
+	font_get_glyph_kerning_for_direction_vals,
+}
+font_get_glyph_origin_for_direction_vals :: proc(
+	font: ^font_t,
+	glyph: codepoint_t,
+	direction: direction_t,
+) -> (
+	position_t,
+	position_t,
+) {
+	out_x: position_t
+	out_y: position_t
+	font_get_glyph_origin_for_direction_c(font, glyph, direction, &out_x, &out_y)
+	return out_x, out_y
+}
+font_get_glyph_origin_for_direction :: proc {
+	font_get_glyph_origin_for_direction_c,
+	font_get_glyph_origin_for_direction_vals,
+}
+font_get_glyph_v_advances_vals :: proc(
+	font: ^font_t,
+	count: c.uint,
+	first_glyph: ^codepoint_t,
+	glyph_stride: c.uint,
+) -> (
+	position_t,
+	c.uint,
+) {
+	out_first_advance: position_t
+	out_advance_stride: c.uint
+	font_get_glyph_v_advances_c(
+		font,
+		count,
+		first_glyph,
+		glyph_stride,
+		&out_first_advance,
+		&out_advance_stride,
+	)
+	return out_first_advance, out_advance_stride
+}
+font_get_glyph_v_advances :: proc {
+	font_get_glyph_v_advances_c,
+	font_get_glyph_v_advances_vals,
+}
+font_get_glyph_v_origin_vals :: proc(
+	font: ^font_t,
+	glyph: codepoint_t,
+) -> (
+	bool_t,
+	position_t,
+	position_t,
+) {
+	out_x: position_t
+	out_y: position_t
+	res := font_get_glyph_v_origin_c(font, glyph, &out_x, &out_y)
+	return res, out_x, out_y
+}
+font_get_glyph_v_origin :: proc {
+	font_get_glyph_v_origin_c,
+	font_get_glyph_v_origin_vals,
+}
+font_get_glyph_v_origins_vals :: proc(
+	font: ^font_t,
+	count: c.uint,
+	first_glyph: ^codepoint_t,
+	glyph_stride: c.uint,
+	x_stride: c.uint,
+	y_stride: c.uint,
+) -> (
+	bool_t,
+	position_t,
+	position_t,
+) {
+	out_first_x: position_t
+	out_first_y: position_t
+	res := font_get_glyph_v_origins_c(
+		font,
+		count,
+		first_glyph,
+		glyph_stride,
+		&out_first_x,
+		x_stride,
+		&out_first_y,
+		y_stride,
+	)
+	return res, out_first_x, out_first_y
+}
+font_get_glyph_v_origins :: proc {
+	font_get_glyph_v_origins_c,
+	font_get_glyph_v_origins_vals,
+}
+font_get_h_extents_vals :: proc(font: ^font_t) -> (bool_t, font_extents_t) {
+	out_extents: font_extents_t
+	res := font_get_h_extents_c(font, &out_extents)
+	return res, out_extents
+}
+font_get_h_extents :: proc {
+	font_get_h_extents_c,
+	font_get_h_extents_vals,
+}
+font_get_nominal_glyph_vals :: proc(font: ^font_t, unicode: codepoint_t) -> (bool_t, codepoint_t) {
+	out_glyph: codepoint_t
+	res := font_get_nominal_glyph_c(font, unicode, &out_glyph)
+	return res, out_glyph
+}
+font_get_nominal_glyph :: proc {
+	font_get_nominal_glyph_c,
+	font_get_nominal_glyph_vals,
+}
+font_get_nominal_glyphs_vals :: proc(
+	font: ^font_t,
+	count: c.uint,
+	first_unicode: ^codepoint_t,
+	unicode_stride: c.uint,
+	glyph_stride: c.uint,
+) -> (
+	c.uint,
+	codepoint_t,
+) {
+	out_first_glyph: codepoint_t
+	res := font_get_nominal_glyphs_c(
+		font,
+		count,
+		first_unicode,
+		unicode_stride,
+		&out_first_glyph,
+		glyph_stride,
+	)
+	return res, out_first_glyph
+}
+font_get_nominal_glyphs :: proc {
+	font_get_nominal_glyphs_c,
+	font_get_nominal_glyphs_vals,
+}
+font_get_ppem_vals :: proc(font: ^font_t) -> (c.uint, c.uint) {
+	out_x_ppem: c.uint
+	out_y_ppem: c.uint
+	font_get_ppem_c(font, &out_x_ppem, &out_y_ppem)
+	return out_x_ppem, out_y_ppem
+}
+font_get_ppem :: proc {
+	font_get_ppem_c,
+	font_get_ppem_vals,
+}
+font_get_scale_vals :: proc(font: ^font_t) -> (c.int, c.int) {
+	out_x_scale: c.int
+	out_y_scale: c.int
+	font_get_scale_c(font, &out_x_scale, &out_y_scale)
+	return out_x_scale, out_y_scale
+}
+font_get_scale :: proc {
+	font_get_scale_c,
+	font_get_scale_vals,
+}
+font_get_synthetic_bold_vals :: proc(font: ^font_t) -> (c.float, c.float, bool_t) {
+	out_x_embolden: c.float
+	out_y_embolden: c.float
+	out_in_place: bool_t
+	font_get_synthetic_bold_c(font, &out_x_embolden, &out_y_embolden, &out_in_place)
+	return out_x_embolden, out_y_embolden, out_in_place
+}
+font_get_synthetic_bold :: proc {
+	font_get_synthetic_bold_c,
+	font_get_synthetic_bold_vals,
+}
+font_get_v_extents_vals :: proc(font: ^font_t) -> (bool_t, font_extents_t) {
+	out_extents: font_extents_t
+	res := font_get_v_extents_c(font, &out_extents)
+	return res, out_extents
+}
+font_get_v_extents :: proc {
+	font_get_v_extents_c,
+	font_get_v_extents_vals,
+}
+font_get_var_coords_design_vals :: proc(font: ^font_t) -> (^c.float, c.uint) {
+	out_length: c.uint
+	res := font_get_var_coords_design_c(font, &out_length)
+	return res, out_length
+}
+font_get_var_coords_design :: proc {
+	font_get_var_coords_design_c,
+	font_get_var_coords_design_vals,
+}
+font_get_var_coords_normalized_vals :: proc(font: ^font_t) -> (^c.int, c.uint) {
+	out_length: c.uint
+	res := font_get_var_coords_normalized_c(font, &out_length)
+	return res, out_length
+}
+font_get_var_coords_normalized :: proc {
+	font_get_var_coords_normalized_c,
+	font_get_var_coords_normalized_vals,
+}
+font_get_variation_glyph_vals :: proc(
+	font: ^font_t,
+	unicode: codepoint_t,
+	variation_selector: codepoint_t,
+) -> (
+	bool_t,
+	codepoint_t,
+) {
+	out_glyph: codepoint_t
+	res := font_get_variation_glyph_c(font, unicode, variation_selector, &out_glyph)
+	return res, out_glyph
+}
+font_get_variation_glyph :: proc {
+	font_get_variation_glyph_c,
+	font_get_variation_glyph_vals,
 }
 font_glyph_from_string_slice :: proc(font: ^font_t, s: []u8, glyph: ^codepoint_t) -> bool_t {
 	return font_glyph_from_string_c(font, raw_data(s), c.int(len(s)), glyph)
 }
+font_glyph_from_string_vals :: proc(
+	font: ^font_t,
+	s: [^]u8,
+	len_: c.int,
+) -> (
+	bool_t,
+	codepoint_t,
+) {
+	out_glyph: codepoint_t
+	res := font_glyph_from_string_c(font, s, len_, &out_glyph)
+	return res, out_glyph
+}
 font_glyph_from_string :: proc {
 	font_glyph_from_string_c,
 	font_glyph_from_string_slice,
+	font_glyph_from_string_vals,
 }
 font_set_var_coords_design_slice :: proc(font: ^font_t, coords: []c.float) {
 	font_set_var_coords_design_c(font, raw_data(coords), c.uint(len(coords)))
@@ -6357,6 +6962,607 @@ language_from_string :: proc {
 	language_from_string_c,
 	language_from_string_slice,
 }
+ot_color_get_svg_document_glyph_range_vals :: proc(
+	face: ^face_t,
+	svg_document_index: c.uint,
+) -> (
+	bool_t,
+	codepoint_t,
+	codepoint_t,
+) {
+	out_start_glyph_id: codepoint_t
+	out_end_glyph_id: codepoint_t
+	res := ot_color_get_svg_document_glyph_range_c(
+		face,
+		svg_document_index,
+		&out_start_glyph_id,
+		&out_end_glyph_id,
+	)
+	return res, out_start_glyph_id, out_end_glyph_id
+}
+ot_color_get_svg_document_glyph_range :: proc {
+	ot_color_get_svg_document_glyph_range_c,
+	ot_color_get_svg_document_glyph_range_vals,
+}
+ot_color_glyph_get_svg_document_index_vals :: proc(
+	face: ^face_t,
+	glyph: codepoint_t,
+) -> (
+	bool_t,
+	c.uint,
+) {
+	out_svg_document_index: c.uint
+	res := ot_color_glyph_get_svg_document_index_c(face, glyph, &out_svg_document_index)
+	return res, out_svg_document_index
+}
+ot_color_glyph_get_svg_document_index :: proc {
+	ot_color_glyph_get_svg_document_index_c,
+	ot_color_glyph_get_svg_document_index_vals,
+}
+ot_layout_collect_features_vals :: proc(
+	face: ^face_t,
+	table_tag: tag_t,
+	scripts: [^]tag_t,
+	languages: [^]tag_t,
+	features: [^]tag_t,
+) -> set_t {
+	out_feature_indexes: set_t
+	ot_layout_collect_features_c(
+		face,
+		table_tag,
+		scripts,
+		languages,
+		features,
+		&out_feature_indexes,
+	)
+	return out_feature_indexes
+}
+ot_layout_collect_features :: proc {
+	ot_layout_collect_features_c,
+	ot_layout_collect_features_vals,
+}
+ot_layout_collect_features_map_vals :: proc(
+	face: ^face_t,
+	table_tag: tag_t,
+	script_index: c.uint,
+	language_index: c.uint,
+) -> map_t {
+	out_feature_map: map_t
+	ot_layout_collect_features_map_c(
+		face,
+		table_tag,
+		script_index,
+		language_index,
+		&out_feature_map,
+	)
+	return out_feature_map
+}
+ot_layout_collect_features_map :: proc {
+	ot_layout_collect_features_map_c,
+	ot_layout_collect_features_map_vals,
+}
+ot_layout_collect_lookups_vals :: proc(
+	face: ^face_t,
+	table_tag: tag_t,
+	scripts: [^]tag_t,
+	languages: [^]tag_t,
+	features: [^]tag_t,
+) -> set_t {
+	out_lookup_indexes: set_t
+	ot_layout_collect_lookups_c(face, table_tag, scripts, languages, features, &out_lookup_indexes)
+	return out_lookup_indexes
+}
+ot_layout_collect_lookups :: proc {
+	ot_layout_collect_lookups_c,
+	ot_layout_collect_lookups_vals,
+}
+ot_layout_feature_get_name_ids_vals :: proc(
+	face: ^face_t,
+	table_tag: tag_t,
+	feature_index: c.uint,
+) -> (
+	bool_t,
+	ot_name_id_t,
+	ot_name_id_t,
+	ot_name_id_t,
+	c.uint,
+	ot_name_id_t,
+) {
+	out_label_id: ot_name_id_t
+	out_tooltip_id: ot_name_id_t
+	out_sample_id: ot_name_id_t
+	out_num_named_parameters: c.uint
+	out_first_param_id: ot_name_id_t
+	res := ot_layout_feature_get_name_ids_c(
+		face,
+		table_tag,
+		feature_index,
+		&out_label_id,
+		&out_tooltip_id,
+		&out_sample_id,
+		&out_num_named_parameters,
+		&out_first_param_id,
+	)
+	return res,
+		out_label_id,
+		out_tooltip_id,
+		out_sample_id,
+		out_num_named_parameters,
+		out_first_param_id
+}
+ot_layout_feature_get_name_ids :: proc {
+	ot_layout_feature_get_name_ids_c,
+	ot_layout_feature_get_name_ids_vals,
+}
+ot_layout_get_baseline_vals :: proc(
+	font: ^font_t,
+	baseline_tag: ot_layout_baseline_tag_t,
+	direction: direction_t,
+	script_tag: tag_t,
+	language_tag: tag_t,
+) -> (
+	bool_t,
+	position_t,
+) {
+	out_coord: position_t
+	res := ot_layout_get_baseline_c(
+		font,
+		baseline_tag,
+		direction,
+		script_tag,
+		language_tag,
+		&out_coord,
+	)
+	return res, out_coord
+}
+ot_layout_get_baseline :: proc {
+	ot_layout_get_baseline_c,
+	ot_layout_get_baseline_vals,
+}
+ot_layout_get_baseline2_vals :: proc(
+	font: ^font_t,
+	baseline_tag: ot_layout_baseline_tag_t,
+	direction: direction_t,
+	script: script_t,
+	language: language_t,
+) -> (
+	bool_t,
+	position_t,
+) {
+	out_coord: position_t
+	res := ot_layout_get_baseline2_c(font, baseline_tag, direction, script, language, &out_coord)
+	return res, out_coord
+}
+ot_layout_get_baseline2 :: proc {
+	ot_layout_get_baseline2_c,
+	ot_layout_get_baseline2_vals,
+}
+ot_layout_get_baseline_with_fallback_vals :: proc(
+	font: ^font_t,
+	baseline_tag: ot_layout_baseline_tag_t,
+	direction: direction_t,
+	script_tag: tag_t,
+	language_tag: tag_t,
+) -> position_t {
+	out_coord: position_t
+	ot_layout_get_baseline_with_fallback_c(
+		font,
+		baseline_tag,
+		direction,
+		script_tag,
+		language_tag,
+		&out_coord,
+	)
+	return out_coord
+}
+ot_layout_get_baseline_with_fallback :: proc {
+	ot_layout_get_baseline_with_fallback_c,
+	ot_layout_get_baseline_with_fallback_vals,
+}
+ot_layout_get_baseline_with_fallback2_vals :: proc(
+	font: ^font_t,
+	baseline_tag: ot_layout_baseline_tag_t,
+	direction: direction_t,
+	script: script_t,
+	language: language_t,
+) -> position_t {
+	out_coord: position_t
+	ot_layout_get_baseline_with_fallback2_c(
+		font,
+		baseline_tag,
+		direction,
+		script,
+		language,
+		&out_coord,
+	)
+	return out_coord
+}
+ot_layout_get_baseline_with_fallback2 :: proc {
+	ot_layout_get_baseline_with_fallback2_c,
+	ot_layout_get_baseline_with_fallback2_vals,
+}
+ot_layout_get_font_extents_vals :: proc(
+	font: ^font_t,
+	direction: direction_t,
+	script_tag: tag_t,
+	language_tag: tag_t,
+) -> (
+	bool_t,
+	font_extents_t,
+) {
+	out_extents: font_extents_t
+	res := ot_layout_get_font_extents_c(font, direction, script_tag, language_tag, &out_extents)
+	return res, out_extents
+}
+ot_layout_get_font_extents :: proc {
+	ot_layout_get_font_extents_c,
+	ot_layout_get_font_extents_vals,
+}
+ot_layout_get_font_extents2_vals :: proc(
+	font: ^font_t,
+	direction: direction_t,
+	script: script_t,
+	language: language_t,
+) -> (
+	bool_t,
+	font_extents_t,
+) {
+	out_extents: font_extents_t
+	res := ot_layout_get_font_extents2_c(font, direction, script, language, &out_extents)
+	return res, out_extents
+}
+ot_layout_get_font_extents2 :: proc {
+	ot_layout_get_font_extents2_c,
+	ot_layout_get_font_extents2_vals,
+}
+ot_layout_get_glyphs_in_class_vals :: proc(
+	face: ^face_t,
+	klass: ot_layout_glyph_class_t,
+) -> set_t {
+	out_glyphs: set_t
+	ot_layout_get_glyphs_in_class_c(face, klass, &out_glyphs)
+	return out_glyphs
+}
+ot_layout_get_glyphs_in_class :: proc {
+	ot_layout_get_glyphs_in_class_c,
+	ot_layout_get_glyphs_in_class_vals,
+}
+ot_layout_get_size_params_vals :: proc(
+	face: ^face_t,
+) -> (
+	bool_t,
+	c.uint,
+	c.uint,
+	ot_name_id_t,
+	c.uint,
+	c.uint,
+) {
+	out_design_size: c.uint
+	out_subfamily_id: c.uint
+	out_subfamily_name_id: ot_name_id_t
+	out_range_start: c.uint
+	out_range_end: c.uint
+	res := ot_layout_get_size_params_c(
+		face,
+		&out_design_size,
+		&out_subfamily_id,
+		&out_subfamily_name_id,
+		&out_range_start,
+		&out_range_end,
+	)
+	return res,
+		out_design_size,
+		out_subfamily_id,
+		out_subfamily_name_id,
+		out_range_start,
+		out_range_end
+}
+ot_layout_get_size_params :: proc {
+	ot_layout_get_size_params_c,
+	ot_layout_get_size_params_vals,
+}
+ot_layout_language_find_feature_vals :: proc(
+	face: ^face_t,
+	table_tag: tag_t,
+	script_index: c.uint,
+	language_index: c.uint,
+	feature_tag: tag_t,
+) -> (
+	bool_t,
+	c.uint,
+) {
+	out_feature_index: c.uint
+	res := ot_layout_language_find_feature_c(
+		face,
+		table_tag,
+		script_index,
+		language_index,
+		feature_tag,
+		&out_feature_index,
+	)
+	return res, out_feature_index
+}
+ot_layout_language_find_feature :: proc {
+	ot_layout_language_find_feature_c,
+	ot_layout_language_find_feature_vals,
+}
+ot_layout_language_get_required_feature_vals :: proc(
+	face: ^face_t,
+	table_tag: tag_t,
+	script_index: c.uint,
+	language_index: c.uint,
+) -> (
+	bool_t,
+	c.uint,
+	tag_t,
+) {
+	out_feature_index: c.uint
+	out_feature_tag: tag_t
+	res := ot_layout_language_get_required_feature_c(
+		face,
+		table_tag,
+		script_index,
+		language_index,
+		&out_feature_index,
+		&out_feature_tag,
+	)
+	return res, out_feature_index, out_feature_tag
+}
+ot_layout_language_get_required_feature :: proc {
+	ot_layout_language_get_required_feature_c,
+	ot_layout_language_get_required_feature_vals,
+}
+ot_layout_language_get_required_feature_index_vals :: proc(
+	face: ^face_t,
+	table_tag: tag_t,
+	script_index: c.uint,
+	language_index: c.uint,
+) -> (
+	bool_t,
+	c.uint,
+) {
+	out_feature_index: c.uint
+	res := ot_layout_language_get_required_feature_index_c(
+		face,
+		table_tag,
+		script_index,
+		language_index,
+		&out_feature_index,
+	)
+	return res, out_feature_index
+}
+ot_layout_language_get_required_feature_index :: proc {
+	ot_layout_language_get_required_feature_index_c,
+	ot_layout_language_get_required_feature_index_vals,
+}
+ot_layout_lookup_collect_glyphs_vals :: proc(
+	face: ^face_t,
+	table_tag: tag_t,
+	lookup_index: c.uint,
+) -> (
+	set_t,
+	set_t,
+	set_t,
+	set_t,
+) {
+	out_glyphs_before: set_t
+	out_glyphs_input: set_t
+	out_glyphs_after: set_t
+	out_glyphs_output: set_t
+	ot_layout_lookup_collect_glyphs_c(
+		face,
+		table_tag,
+		lookup_index,
+		&out_glyphs_before,
+		&out_glyphs_input,
+		&out_glyphs_after,
+		&out_glyphs_output,
+	)
+	return out_glyphs_before, out_glyphs_input, out_glyphs_after, out_glyphs_output
+}
+ot_layout_lookup_collect_glyphs :: proc {
+	ot_layout_lookup_collect_glyphs_c,
+	ot_layout_lookup_collect_glyphs_vals,
+}
+ot_layout_lookup_substitute_closure_vals :: proc(face: ^face_t, lookup_index: c.uint) -> set_t {
+	out_glyphs: set_t
+	ot_layout_lookup_substitute_closure_c(face, lookup_index, &out_glyphs)
+	return out_glyphs
+}
+ot_layout_lookup_substitute_closure :: proc {
+	ot_layout_lookup_substitute_closure_c,
+	ot_layout_lookup_substitute_closure_vals,
+}
+ot_layout_lookups_substitute_closure_vals :: proc(face: ^face_t, lookups: ^set_t) -> set_t {
+	out_glyphs: set_t
+	ot_layout_lookups_substitute_closure_c(face, lookups, &out_glyphs)
+	return out_glyphs
+}
+ot_layout_lookups_substitute_closure :: proc {
+	ot_layout_lookups_substitute_closure_c,
+	ot_layout_lookups_substitute_closure_vals,
+}
+ot_layout_script_select_language_vals :: proc(
+	face: ^face_t,
+	table_tag: tag_t,
+	script_index: c.uint,
+	language_count: c.uint,
+	language_tags: ^tag_t,
+) -> (
+	bool_t,
+	c.uint,
+) {
+	out_language_index: c.uint
+	res := ot_layout_script_select_language_c(
+		face,
+		table_tag,
+		script_index,
+		language_count,
+		language_tags,
+		&out_language_index,
+	)
+	return res, out_language_index
+}
+ot_layout_script_select_language :: proc {
+	ot_layout_script_select_language_c,
+	ot_layout_script_select_language_vals,
+}
+ot_layout_script_select_language2_vals :: proc(
+	face: ^face_t,
+	table_tag: tag_t,
+	script_index: c.uint,
+	language_count: c.uint,
+	language_tags: ^tag_t,
+) -> (
+	bool_t,
+	c.uint,
+	tag_t,
+) {
+	out_language_index: c.uint
+	out_chosen_language: tag_t
+	res := ot_layout_script_select_language2_c(
+		face,
+		table_tag,
+		script_index,
+		language_count,
+		language_tags,
+		&out_language_index,
+		&out_chosen_language,
+	)
+	return res, out_language_index, out_chosen_language
+}
+ot_layout_script_select_language2 :: proc {
+	ot_layout_script_select_language2_c,
+	ot_layout_script_select_language2_vals,
+}
+ot_layout_table_choose_script_vals :: proc(
+	face: ^face_t,
+	table_tag: tag_t,
+	script_tags: ^tag_t,
+) -> (
+	bool_t,
+	c.uint,
+	tag_t,
+) {
+	out_script_index: c.uint
+	out_chosen_script: tag_t
+	res := ot_layout_table_choose_script_c(
+		face,
+		table_tag,
+		script_tags,
+		&out_script_index,
+		&out_chosen_script,
+	)
+	return res, out_script_index, out_chosen_script
+}
+ot_layout_table_choose_script :: proc {
+	ot_layout_table_choose_script_c,
+	ot_layout_table_choose_script_vals,
+}
+ot_layout_table_find_feature_variations_vals :: proc(
+	face: ^face_t,
+	table_tag: tag_t,
+	coords: ^c.int,
+	num_coords: c.uint,
+) -> (
+	bool_t,
+	c.uint,
+) {
+	out_variations_index: c.uint
+	res := ot_layout_table_find_feature_variations_c(
+		face,
+		table_tag,
+		coords,
+		num_coords,
+		&out_variations_index,
+	)
+	return res, out_variations_index
+}
+ot_layout_table_find_feature_variations :: proc {
+	ot_layout_table_find_feature_variations_c,
+	ot_layout_table_find_feature_variations_vals,
+}
+ot_layout_table_find_script_vals :: proc(
+	face: ^face_t,
+	table_tag: tag_t,
+	script_tag: tag_t,
+) -> (
+	bool_t,
+	c.uint,
+) {
+	out_script_index: c.uint
+	res := ot_layout_table_find_script_c(face, table_tag, script_tag, &out_script_index)
+	return res, out_script_index
+}
+ot_layout_table_find_script :: proc {
+	ot_layout_table_find_script_c,
+	ot_layout_table_find_script_vals,
+}
+ot_layout_table_select_script_vals :: proc(
+	face: ^face_t,
+	table_tag: tag_t,
+	script_count: c.uint,
+	script_tags: ^tag_t,
+) -> (
+	bool_t,
+	c.uint,
+	tag_t,
+) {
+	out_script_index: c.uint
+	out_chosen_script: tag_t
+	res := ot_layout_table_select_script_c(
+		face,
+		table_tag,
+		script_count,
+		script_tags,
+		&out_script_index,
+		&out_chosen_script,
+	)
+	return res, out_script_index, out_chosen_script
+}
+ot_layout_table_select_script :: proc {
+	ot_layout_table_select_script_c,
+	ot_layout_table_select_script_vals,
+}
+ot_metrics_get_position_vals :: proc(
+	font: ^font_t,
+	metrics_tag: ot_metrics_tag_t,
+) -> (
+	bool_t,
+	position_t,
+) {
+	out_position: position_t
+	res := ot_metrics_get_position_c(font, metrics_tag, &out_position)
+	return res, out_position
+}
+ot_metrics_get_position :: proc {
+	ot_metrics_get_position_c,
+	ot_metrics_get_position_vals,
+}
+ot_metrics_get_position_with_fallback_vals :: proc(
+	font: ^font_t,
+	metrics_tag: ot_metrics_tag_t,
+) -> position_t {
+	out_position: position_t
+	ot_metrics_get_position_with_fallback_c(font, metrics_tag, &out_position)
+	return out_position
+}
+ot_metrics_get_position_with_fallback :: proc {
+	ot_metrics_get_position_with_fallback_c,
+	ot_metrics_get_position_with_fallback_vals,
+}
+ot_name_list_names_out_slice :: proc(face: ^face_t) -> []ot_name_entry_t {
+	out_len: c.uint
+	ptr := ot_name_list_names_c(face, &out_len)
+	if ptr == nil || out_len <= 0 {
+		return nil
+	}
+	return ptr[:int(out_len)]
+}
+ot_name_list_names :: proc {
+	ot_name_list_names_c,
+	ot_name_list_names_out_slice,
+}
 ot_shape_glyphs_closure_slice :: proc(
 	font: ^font_t,
 	buffer: ^buffer_t,
@@ -6365,9 +7571,154 @@ ot_shape_glyphs_closure_slice :: proc(
 ) {
 	ot_shape_glyphs_closure_c(font, buffer, raw_data(features), c.uint(len(features)), glyphs)
 }
+ot_shape_glyphs_closure_vals :: proc(
+	font: ^font_t,
+	buffer: ^buffer_t,
+	features: [^]feature_t,
+	num_features: c.uint,
+) -> set_t {
+	out_glyphs: set_t
+	ot_shape_glyphs_closure_c(font, buffer, features, num_features, &out_glyphs)
+	return out_glyphs
+}
 ot_shape_glyphs_closure :: proc {
 	ot_shape_glyphs_closure_c,
 	ot_shape_glyphs_closure_slice,
+	ot_shape_glyphs_closure_vals,
+}
+ot_shape_plan_collect_lookups_vals :: proc(shape_plan: ^shape_plan_t, table_tag: tag_t) -> set_t {
+	out_lookup_indexes: set_t
+	ot_shape_plan_collect_lookups_c(shape_plan, table_tag, &out_lookup_indexes)
+	return out_lookup_indexes
+}
+ot_shape_plan_collect_lookups :: proc {
+	ot_shape_plan_collect_lookups_c,
+	ot_shape_plan_collect_lookups_vals,
+}
+ot_tags_from_script_vals :: proc(script: script_t) -> (tag_t, tag_t) {
+	out_script_tag_1: tag_t
+	out_script_tag_2: tag_t
+	ot_tags_from_script_c(script, &out_script_tag_1, &out_script_tag_2)
+	return out_script_tag_1, out_script_tag_2
+}
+ot_tags_from_script :: proc {
+	ot_tags_from_script_c,
+	ot_tags_from_script_vals,
+}
+ot_tags_to_script_and_language_vals :: proc(
+	script_tag: tag_t,
+	language_tag: tag_t,
+) -> (
+	script_t,
+	language_t,
+) {
+	out_script: script_t
+	out_language: language_t
+	ot_tags_to_script_and_language_c(script_tag, language_tag, &out_script, &out_language)
+	return out_script, out_language
+}
+ot_tags_to_script_and_language :: proc {
+	ot_tags_to_script_and_language_c,
+	ot_tags_to_script_and_language_vals,
+}
+ot_var_find_axis_vals :: proc(
+	face: ^face_t,
+	axis_tag: tag_t,
+	axis_index: ^c.uint,
+) -> (
+	bool_t,
+	ot_var_axis_t,
+) {
+	out_axis_info: ot_var_axis_t
+	res := ot_var_find_axis_c(face, axis_tag, axis_index, &out_axis_info)
+	return res, out_axis_info
+}
+ot_var_find_axis :: proc {
+	ot_var_find_axis_c,
+	ot_var_find_axis_vals,
+}
+ot_var_find_axis_info_vals :: proc(
+	face: ^face_t,
+	axis_tag: tag_t,
+) -> (
+	bool_t,
+	ot_var_axis_info_t,
+) {
+	out_axis_info: ot_var_axis_info_t
+	res := ot_var_find_axis_info_c(face, axis_tag, &out_axis_info)
+	return res, out_axis_info
+}
+ot_var_find_axis_info :: proc {
+	ot_var_find_axis_info_c,
+	ot_var_find_axis_info_vals,
+}
+ot_var_normalize_coords_vals :: proc(
+	face: ^face_t,
+	coords_length: c.uint,
+	design_coords: ^c.float,
+) -> c.int {
+	out_normalized_coords: c.int
+	ot_var_normalize_coords_c(face, coords_length, design_coords, &out_normalized_coords)
+	return out_normalized_coords
+}
+ot_var_normalize_coords :: proc {
+	ot_var_normalize_coords_c,
+	ot_var_normalize_coords_vals,
+}
+paint_custom_palette_color_vals :: proc(
+	funcs: ^paint_funcs_t,
+	paint_data: ^rawptr,
+	color_index: c.uint,
+) -> (
+	bool_t,
+	color_t,
+) {
+	out_color: color_t
+	res := paint_custom_palette_color_c(funcs, paint_data, color_index, &out_color)
+	return res, out_color
+}
+paint_custom_palette_color :: proc {
+	paint_custom_palette_color_c,
+	paint_custom_palette_color_vals,
+}
+paint_push_clip_path_start_vals :: proc(
+	funcs: ^paint_funcs_t,
+	paint_data: ^rawptr,
+) -> (
+	^draw_funcs_t,
+	^rawptr,
+) {
+	out_draw_data: ^rawptr
+	res := paint_push_clip_path_start_c(funcs, paint_data, &out_draw_data)
+	return res, out_draw_data
+}
+paint_push_clip_path_start :: proc {
+	paint_push_clip_path_start_c,
+	paint_push_clip_path_start_vals,
+}
+paint_reduce_linear_anchors_vals :: proc(
+	x0: c.float,
+	y0: c.float,
+	x1: c.float,
+	y1: c.float,
+	x2: c.float,
+	y2: c.float,
+) -> (
+	c.float,
+	c.float,
+	c.float,
+	c.float,
+) {
+	out_xx0: c.float
+	out_yy0: c.float
+	out_xx1: c.float
+	out_yy1: c.float
+	paint_reduce_linear_anchors_c(x0, y0, x1, y1, x2, y2, &out_xx0, &out_yy0, &out_xx1, &out_yy1)
+	return out_xx0, out_yy0, out_xx1, out_yy1
+}
+paint_reduce_linear_anchors :: proc {
+	paint_reduce_linear_anchors_c,
+	paint_reduce_linear_anchors_vals,
 }
 script_from_string_slice :: proc(str: []u8) -> script_t {
 	return script_from_string_c(raw_data(str), c.int(len(str)))
@@ -6599,10 +7950,64 @@ tag_from_string :: proc {
 	tag_from_string_c,
 	tag_from_string_slice,
 }
+unicode_compose_vals :: proc(
+	ufuncs: ^unicode_funcs_t,
+	a: codepoint_t,
+	b: codepoint_t,
+) -> (
+	bool_t,
+	codepoint_t,
+) {
+	out_ab: codepoint_t
+	res := unicode_compose_c(ufuncs, a, b, &out_ab)
+	return res, out_ab
+}
+unicode_compose :: proc {
+	unicode_compose_c,
+	unicode_compose_vals,
+}
+unicode_decompose_vals :: proc(
+	ufuncs: ^unicode_funcs_t,
+	ab: codepoint_t,
+) -> (
+	bool_t,
+	codepoint_t,
+	codepoint_t,
+) {
+	out_a: codepoint_t
+	out_b: codepoint_t
+	res := unicode_decompose_c(ufuncs, ab, &out_a, &out_b)
+	return res, out_a, out_b
+}
+unicode_decompose :: proc {
+	unicode_decompose_c,
+	unicode_decompose_vals,
+}
+unicode_decompose_compatibility_vals :: proc(
+	ufuncs: ^unicode_funcs_t,
+	u: codepoint_t,
+) -> (
+	c.uint,
+	codepoint_t,
+) {
+	out_decomposed: codepoint_t
+	res := unicode_decompose_compatibility_c(ufuncs, u, &out_decomposed)
+	return res, out_decomposed
+}
+unicode_decompose_compatibility :: proc {
+	unicode_decompose_compatibility_c,
+	unicode_decompose_compatibility_vals,
+}
 variation_from_string_slice :: proc(str: []u8, variation: ^variation_t) -> bool_t {
 	return variation_from_string_c(raw_data(str), c.int(len(str)), variation)
+}
+variation_from_string_vals :: proc(str: [^]u8, len_: c.int) -> (bool_t, variation_t) {
+	out_variation: variation_t
+	res := variation_from_string_c(str, len_, &out_variation)
+	return res, out_variation
 }
 variation_from_string :: proc {
 	variation_from_string_c,
 	variation_from_string_slice,
+	variation_from_string_vals,
 }

@@ -1657,7 +1657,9 @@ TabArray :: struct {}
 //
 // To obtain a `PangoContext`, use [method@Pango.FontMap.create_context].
 // parent: GObject.Object
-Context :: struct {}
+Context :: struct {
+	using _: gobject.Object,
+}
 
 // A `PangoCoverage` structure is a map from Unicode characters
 // to [enum@Pango.CoverageLevel] values.
@@ -1668,20 +1670,22 @@ Context :: struct {}
 // structure that is used to represent that information. It is an
 // opaque structure with no public fields.
 // parent: GObject.Object
-Coverage :: struct {}
+Coverage :: struct {
+	using _: gobject.Object,
+}
 
 // A `PangoFont` is used to represent a font in a
 // rendering-system-independent manner.
 // parent: GObject.Object
 Font :: struct {
-	parent_instance: gobject.Object,
+	using _: gobject.Object,
 }
 
 // A `PangoFontFace` is used to represent a group of fonts with
 // the same family, slant, weight, and width, but varying sizes.
 // parent: GObject.Object
 FontFace :: struct {
-	parent_instance: gobject.Object,
+	using _: gobject.Object,
 }
 
 // A `PangoFontFamily` is used to represent a family of related
@@ -1691,7 +1695,7 @@ FontFace :: struct {
 // slant, weight, width or other aspects.
 // parent: GObject.Object
 FontFamily :: struct {
-	parent_instance: gobject.Object,
+	using _: gobject.Object,
 }
 
 // A `PangoFontMap` represents the set of fonts available for a
@@ -1701,7 +1705,7 @@ FontFamily :: struct {
 // particular rendering systems.
 // parent: GObject.Object
 FontMap :: struct {
-	parent_instance: gobject.Object,
+	using _: gobject.Object,
 }
 
 // A `PangoFontset` represents a set of `PangoFont` to use when rendering text.
@@ -1712,7 +1716,7 @@ FontMap :: struct {
 // composite set of metrics for the entire fontset.
 // parent: GObject.Object
 Fontset :: struct {
-	parent_instance: gobject.Object,
+	using _: gobject.Object,
 }
 
 // `PangoFontsetSimple` is a implementation of the abstract
@@ -1721,7 +1725,9 @@ Fontset :: struct {
 // When creating a `PangoFontsetSimple`, you have to provide
 // the array of fonts that make up the fontset.
 // parent: Fontset
-FontsetSimple :: struct {}
+FontsetSimple :: struct {
+	using _: Fontset,
+}
 
 // A `PangoLayout` structure represents an entire paragraph of text.
 //
@@ -1762,7 +1768,9 @@ FontsetSimple :: struct {}
 // It is possible, as well, to ignore the 2-D setup,
 // and simply treat the results of a `PangoLayout` as a list of lines.
 // parent: GObject.Object
-Layout :: struct {}
+Layout :: struct {
+	using _: gobject.Object,
+}
 
 // `PangoRenderer` is a base class for objects that can render text
 // provided as `PangoGlyphString` or `PangoLayout`.
@@ -1772,15 +1780,15 @@ Layout :: struct {}
 // backends and destinations can be created.
 // parent: GObject.Object
 Renderer :: struct {
-	parent_instance: gobject.Object,
-	underline:       Underline,
-	strikethrough:   b32,
-	active_count:    c.int,
+	using _:       gobject.Object,
+	underline:     Underline,
+	strikethrough: b32,
+	active_count:  c.int,
 	// the current transformation matrix for
 	//   the Renderer; may be %NULL, which should be treated the
 	//   same as the identity matrix.
-	matrix_:         ^Matrix,
-	priv:            ^RendererPrivate,
+	matrix_:       ^Matrix,
+	priv:          ^RendererPrivate,
 }
 
 // Whether the segment should be shifted to center around the baseline.
@@ -2154,7 +2162,7 @@ foreign lib {
 	// and @next_paragraph_start are filled with the length of @text
 	// (an index one off the end).
 	@(link_name = "pango_find_paragraph_boundary")
-	find_paragraph_boundary :: proc(text: cstring, length: c.int, paragraph_delimiter_index: ^c.int, next_paragraph_start: ^c.int) ---
+	find_paragraph_boundary_c :: proc(text: cstring, length: c.int, paragraph_delimiter_index: ^c.int, next_paragraph_start: ^c.int) ---
 	// Creates a new font description from a string representation.
 	//
 	// The string must have the form
@@ -2225,7 +2233,7 @@ foreign lib {
 	//
 	// Mirror characters are determined by the Unicode mirrored property.
 	@(link_name = "pango_get_mirror_char")
-	get_mirror_char :: proc(ch: rune, mirrored_ch: ^rune) -> b32 ---
+	get_mirror_char_c :: proc(ch: rune, mirrored_ch: ^rune) -> b32 ---
 	// Finds the gravity that best matches the rotation component
 	// in a `PangoMatrix`.
 	@(link_name = "pango_gravity_get_for_matrix")
@@ -2375,7 +2383,7 @@ foreign lib {
 	// markup. This function will not free @context, use [method@GLib.MarkupParseContext.free]
 	// to do so.
 	@(link_name = "pango_markup_parser_finish")
-	markup_parser_finish :: proc(context_: ^glib.MarkupParseContext, attr_list: ^^AttrList, text: ^cstring, accel_char: ^rune, error_: ^^glib.Error) -> b32 ---
+	markup_parser_finish_c :: proc(context_: ^glib.MarkupParseContext, attr_list: ^^AttrList, text: ^cstring, accel_char: ^rune, error_: ^^glib.Error) -> b32 ---
 	// Incrementally parses marked-up text to create a plain-text string
 	// and an attribute list.
 	//
@@ -2411,7 +2419,7 @@ foreign lib {
 	// If failed and @possible_values is not %NULL, returned string should
 	// be freed using g_free().
 	@(link_name = "pango_parse_enum")
-	parse_enum :: proc(type_: c.size_t, str: cstring, value: ^c.int, warn: b32, possible_values: ^cstring) -> b32 ---
+	parse_enum_c :: proc(type_: c.size_t, str: cstring, value: ^c.int, warn: b32, possible_values: ^cstring) -> b32 ---
 	// Parses marked-up text to create a plain-text string and an attribute list.
 	//
 	// See the [Pango Markup](pango_markup.html) docs for details about the
@@ -2430,7 +2438,7 @@ foreign lib {
 	// If any error happens, none of the output arguments are touched except
 	// for @error.
 	@(link_name = "pango_parse_markup")
-	parse_markup :: proc(markup_text: cstring, length: c.int, accel_marker: rune, attr_list: ^^AttrList, text: ^cstring, accel_char: ^rune, error_: ^^glib.Error) -> b32 ---
+	parse_markup_c :: proc(markup_text: cstring, length: c.int, accel_marker: rune, attr_list: ^^AttrList, text: ^cstring, accel_char: ^rune, error_: ^^glib.Error) -> b32 ---
 	// Parses a font stretch.
 	//
 	// The allowed values are
@@ -2439,28 +2447,28 @@ foreign lib {
 	// "extra_expanded" and "ultra_expanded". Case variations are
 	// ignored and the '_' characters may be omitted.
 	@(link_name = "pango_parse_stretch")
-	parse_stretch :: proc(str: cstring, stretch: ^Stretch, warn: b32) -> b32 ---
+	parse_stretch_c :: proc(str: cstring, stretch: ^Stretch, warn: b32) -> b32 ---
 	// Parses a font style.
 	//
 	// The allowed values are "normal", "italic" and "oblique", case
 	// variations being
 	// ignored.
 	@(link_name = "pango_parse_style")
-	parse_style :: proc(str: cstring, style: ^Style, warn: b32) -> b32 ---
+	parse_style_c :: proc(str: cstring, style: ^Style, warn: b32) -> b32 ---
 	// Parses a font variant.
 	//
 	// The allowed values are "normal", "small-caps", "all-small-caps",
 	// "petite-caps", "all-petite-caps", "unicase" and "title-caps",
 	// case variations being ignored.
 	@(link_name = "pango_parse_variant")
-	parse_variant :: proc(str: cstring, variant: ^Variant, warn: b32) -> b32 ---
+	parse_variant_c :: proc(str: cstring, variant: ^Variant, warn: b32) -> b32 ---
 	// Parses a font weight.
 	//
 	// The allowed values are "heavy",
 	// "ultrabold", "bold", "normal", "light", "ultraleight"
 	// and integers. Case variations are ignored.
 	@(link_name = "pango_parse_weight")
-	parse_weight :: proc(str: cstring, weight: ^Weight, warn: b32) -> b32 ---
+	parse_weight_c :: proc(str: cstring, weight: ^Weight, warn: b32) -> b32 ---
 	// Quantizes the thickness and position of a line to whole device pixels.
 	//
 	// This is typically used for underline or strikethrough. The purpose of
@@ -2575,7 +2583,7 @@ foreign lib {
 	// so you need to subtract the item offset from their indices before
 	// calling [func@Pango.shape].
 	@(link_name = "pango_shape")
-	shape :: proc(text: cstring, length: c.int, analysis: ^Analysis, glyphs: ^GlyphString) ---
+	shape_c :: proc(text: cstring, length: c.int, analysis: ^Analysis, glyphs: ^GlyphString) ---
 	// Convert the characters in @text into glyphs.
 	//
 	// Given a segment of text and the corresponding `PangoAnalysis` structure
@@ -2598,7 +2606,7 @@ foreign lib {
 	// to subtract the item offset from their indices before calling
 	// [func@Pango.shape_full].
 	@(link_name = "pango_shape_full")
-	shape_full :: proc(item_text: cstring, item_length: c.int, paragraph_text: cstring, paragraph_length: c.int, analysis: ^Analysis, glyphs: ^GlyphString) ---
+	shape_full_c :: proc(item_text: cstring, item_length: c.int, paragraph_text: cstring, paragraph_length: c.int, analysis: ^Analysis, glyphs: ^GlyphString) ---
 	// Convert the characters in @item into glyphs.
 	//
 	// This is similar to [func@Pango.shape_with_flags], except it takes a
@@ -2613,7 +2621,7 @@ foreign lib {
 	// to subtract the item offset from their indices before calling
 	// [func@Pango.shape_with_flags].
 	@(link_name = "pango_shape_item")
-	shape_item :: proc(item: ^Item, paragraph_text: cstring, paragraph_length: c.int, log_attrs: ^LogAttr, glyphs: ^GlyphString, flags: ShapeFlags) ---
+	shape_item_c :: proc(item: ^Item, paragraph_text: cstring, paragraph_length: c.int, log_attrs: ^LogAttr, glyphs: ^GlyphString, flags: ShapeFlags) ---
 	// Convert the characters in @text into glyphs.
 	//
 	// Given a segment of text and the corresponding `PangoAnalysis` structure
@@ -2633,7 +2641,7 @@ foreign lib {
 	// to subtract the item offset from their indices before calling
 	// [func@Pango.shape_with_flags].
 	@(link_name = "pango_shape_with_flags")
-	shape_with_flags :: proc(item_text: cstring, item_length: c.int, paragraph_text: cstring, paragraph_length: c.int, analysis: ^Analysis, glyphs: ^GlyphString, flags: ShapeFlags) ---
+	shape_with_flags_c :: proc(item_text: cstring, item_length: c.int, paragraph_text: cstring, paragraph_length: c.int, analysis: ^Analysis, glyphs: ^GlyphString, flags: ShapeFlags) ---
 	// Skips 0 or more characters of white space.
 	@(link_name = "pango_skip_space")
 	skip_space :: proc(pos: ^cstring) -> b32 ---
@@ -2805,7 +2813,7 @@ foreign lib {
 	// Get the font and other attributes at the current
 	// iterator position.
 	@(link_name = "pango_attr_iterator_get_font")
-	attr_iterator_get_font :: proc(iterator: ^AttrIterator, desc: ^FontDescription, language: ^^Language, extra_attrs: ^^glib.SList) ---
+	attr_iterator_get_font_c :: proc(iterator: ^AttrIterator, desc: ^FontDescription, language: ^^Language, extra_attrs: ^^glib.SList) ---
 	// Advance the iterator until the next change of style.
 	@(link_name = "pango_attr_iterator_next")
 	attr_iterator_next :: proc(iterator: ^AttrIterator) -> b32 ---
@@ -2816,7 +2824,7 @@ foreign lib {
 	// oversight, stored return values that wouldn't fit into
 	// a signed integer are clamped to %G_MAXINT.
 	@(link_name = "pango_attr_iterator_range")
-	attr_iterator_range :: proc(iterator: ^AttrIterator, start: ^c.int, end: ^c.int) ---
+	attr_iterator_range_c :: proc(iterator: ^AttrIterator, start: ^c.int, end: ^c.int) ---
 	@(link_name = "pango_attr_list_get_type")
 	attr_list_get_type :: proc() -> c.size_t ---
 	// Create a new empty attribute list with a reference
@@ -3080,7 +3088,7 @@ foreign lib {
 	// component is found in @spec, @alpha is set to 0xffff (for a
 	// solid color).
 	@(link_name = "pango_color_parse_with_alpha")
-	color_parse_with_alpha :: proc(color: ^Color, alpha: ^u16, spec: cstring) -> b32 ---
+	color_parse_with_alpha_c :: proc(color: ^Color, alpha: ^u16, spec: cstring) -> b32 ---
 	// Returns a textual specification of @color.
 	//
 	// The string is in the hexadecimal form `#rrrrggggbbbb`,
@@ -3576,14 +3584,14 @@ foreign lib {
 	//
 	// ![](rects1.png) ![](rects2.png)
 	@(link_name = "pango_glyph_string_extents")
-	glyph_string_extents :: proc(glyphs: ^GlyphString, font: ^Font, ink_rect: ^Rectangle, logical_rect: ^Rectangle) ---
+	glyph_string_extents_c :: proc(glyphs: ^GlyphString, font: ^Font, ink_rect: ^Rectangle, logical_rect: ^Rectangle) ---
 	// Computes the extents of a sub-portion of a glyph string.
 	//
 	// The extents are relative to the start of the glyph string range
 	// (the origin of their coordinate system is at the start of the range,
 	// not at the start of the entire glyph string).
 	@(link_name = "pango_glyph_string_extents_range")
-	glyph_string_extents_range :: proc(glyphs: ^GlyphString, start: c.int, end: c.int, font: ^Font, ink_rect: ^Rectangle, logical_rect: ^Rectangle) ---
+	glyph_string_extents_range_c :: proc(glyphs: ^GlyphString, start: c.int, end: c.int, font: ^Font, ink_rect: ^Rectangle, logical_rect: ^Rectangle) ---
 	// Free a glyph string and associated storage.
 	@(link_name = "pango_glyph_string_free")
 	glyph_string_free :: proc(string_: ^GlyphString) ---
@@ -3616,7 +3624,7 @@ foreign lib {
 	//   <img alt="Glyph positions" src="glyphstring-positions-light.png">
 	// </picture>
 	@(link_name = "pango_glyph_string_index_to_x")
-	glyph_string_index_to_x :: proc(glyphs: ^GlyphString, text: cstring, length: c.int, analysis: ^Analysis, index_: c.int, trailing: b32, x_pos: ^c.int) ---
+	glyph_string_index_to_x_c :: proc(glyphs: ^GlyphString, text: cstring, length: c.int, analysis: ^Analysis, index_: c.int, trailing: b32, x_pos: ^c.int) ---
 	// Converts from character position to x position.
 	//
 	// This variant of [method@Pango.GlyphString.index_to_x] additionally
@@ -3624,7 +3632,7 @@ foreign lib {
 	// in it can be used to disambiguate positioning inside some complex
 	// clusters.
 	@(link_name = "pango_glyph_string_index_to_x_full")
-	glyph_string_index_to_x_full :: proc(glyphs: ^GlyphString, text: cstring, length: c.int, analysis: ^Analysis, attrs: ^LogAttr, index_: c.int, trailing: b32, x_pos: ^c.int) ---
+	glyph_string_index_to_x_full_c :: proc(glyphs: ^GlyphString, text: cstring, length: c.int, analysis: ^Analysis, attrs: ^LogAttr, index_: c.int, trailing: b32, x_pos: ^c.int) ---
 	// Resize a glyph string to the given length.
 	@(link_name = "pango_glyph_string_set_size")
 	glyph_string_set_size :: proc(string_: ^GlyphString, new_len: c.int) ---
@@ -3636,7 +3644,7 @@ foreign lib {
 	// cursor position; the caller must combine the result with the logical
 	// attributes for the text to compute the valid cursor position.
 	@(link_name = "pango_glyph_string_x_to_index")
-	glyph_string_x_to_index :: proc(glyphs: ^GlyphString, text: cstring, length: c.int, analysis: ^Analysis, x_pos: c.int, index_: ^c.int, trailing: ^c.int) ---
+	glyph_string_x_to_index_c :: proc(glyphs: ^GlyphString, text: cstring, length: c.int, analysis: ^Analysis, x_pos: c.int, index_: ^c.int, trailing: ^c.int) ---
 	@(link_name = "pango_item_get_type")
 	item_get_type :: proc() -> c.size_t ---
 	// Creates a new `PangoItem` structure initialized to default values.
@@ -3734,7 +3742,7 @@ foreign lib {
 	// may have more values. Callers need to handle unknown values.
 	// return transfer: none, nullable: true
 	@(link_name = "pango_language_get_scripts")
-	language_get_scripts :: proc(language: ^Language, num_scripts: ^c.int) -> [^]Script ---
+	language_get_scripts_c :: proc(language: ^Language, num_scripts: ^c.int) -> [^]Script ---
 	// Determines if @script is one of the scripts used to
 	// write @language.
 	//
@@ -3788,12 +3796,12 @@ foreign lib {
 	// Only logical extents can sensibly be obtained for characters;
 	// ink extents make sense only down to the level of clusters.
 	@(link_name = "pango_layout_iter_get_char_extents")
-	layout_iter_get_char_extents :: proc(iter: ^LayoutIter, logical_rect: ^Rectangle) ---
+	layout_iter_get_char_extents_c :: proc(iter: ^LayoutIter, logical_rect: ^Rectangle) ---
 	// Gets the extents of the current cluster, in layout coordinates.
 	//
 	// Layout coordinates have the origin at the top left of the entire layout.
 	@(link_name = "pango_layout_iter_get_cluster_extents")
-	layout_iter_get_cluster_extents :: proc(iter: ^LayoutIter, ink_rect: ^Rectangle, logical_rect: ^Rectangle) ---
+	layout_iter_get_cluster_extents_c :: proc(iter: ^LayoutIter, ink_rect: ^Rectangle, logical_rect: ^Rectangle) ---
 	// Gets the current byte index.
 	//
 	// Note that iterating forward by char moves in visual order,
@@ -3808,7 +3816,7 @@ foreign lib {
 	layout_iter_get_layout :: proc(iter: ^LayoutIter) -> ^Layout ---
 	// Obtains the extents of the `PangoLayout` being iterated over.
 	@(link_name = "pango_layout_iter_get_layout_extents")
-	layout_iter_get_layout_extents :: proc(iter: ^LayoutIter, ink_rect: ^Rectangle, logical_rect: ^Rectangle) ---
+	layout_iter_get_layout_extents_c :: proc(iter: ^LayoutIter, ink_rect: ^Rectangle, logical_rect: ^Rectangle) ---
 	// Gets the current line.
 	//
 	// Use the faster [method@Pango.LayoutIter.get_line_readonly] if
@@ -3824,7 +3832,7 @@ foreign lib {
 	// function will be the same width/height but not at the same x/y
 	// as the extents returned from [method@Pango.LayoutLine.get_extents].
 	@(link_name = "pango_layout_iter_get_line_extents")
-	layout_iter_get_line_extents :: proc(iter: ^LayoutIter, ink_rect: ^Rectangle, logical_rect: ^Rectangle) ---
+	layout_iter_get_line_extents_c :: proc(iter: ^LayoutIter, ink_rect: ^Rectangle, logical_rect: ^Rectangle) ---
 	// Gets the current line for read-only access.
 	//
 	// This is a faster alternative to [method@Pango.LayoutIter.get_line],
@@ -3845,7 +3853,7 @@ foreign lib {
 	// Note: Since 1.44, Pango uses line heights for placing lines, and there
 	// may be gaps between the ranges returned by this function.
 	@(link_name = "pango_layout_iter_get_line_yrange")
-	layout_iter_get_line_yrange :: proc(iter: ^LayoutIter, y0_: ^c.int, y1_: ^c.int) ---
+	layout_iter_get_line_yrange_c :: proc(iter: ^LayoutIter, y0_: ^c.int, y1_: ^c.int) ---
 	// Gets the current run.
 	//
 	// When iterating by run, at the end of each line, there's a position
@@ -3871,7 +3879,7 @@ foreign lib {
 	//
 	// Layout coordinates have the origin at the top left of the entire layout.
 	@(link_name = "pango_layout_iter_get_run_extents")
-	layout_iter_get_run_extents :: proc(iter: ^LayoutIter, ink_rect: ^Rectangle, logical_rect: ^Rectangle) ---
+	layout_iter_get_run_extents_c :: proc(iter: ^LayoutIter, ink_rect: ^Rectangle, logical_rect: ^Rectangle) ---
 	// Gets the current run for read-only access.
 	//
 	// When iterating by run, at the end of each line, there's a position
@@ -3912,7 +3920,7 @@ foreign lib {
 	// See [method@Pango.Font.get_glyph_extents] for details
 	// about the interpretation of the rectangles.
 	@(link_name = "pango_layout_line_get_extents")
-	layout_line_get_extents :: proc(line: ^LayoutLine, ink_rect: ^Rectangle, logical_rect: ^Rectangle) ---
+	layout_line_get_extents_c :: proc(line: ^LayoutLine, ink_rect: ^Rectangle, logical_rect: ^Rectangle) ---
 	// Computes the height of the line, as the maximum of the heights
 	// of fonts used in this line.
 	//
@@ -3921,7 +3929,7 @@ foreign lib {
 	// [method@Pango.Layout.set_spacing] and
 	// [method@Pango.Layout.set_line_spacing].
 	@(link_name = "pango_layout_line_get_height")
-	layout_line_get_height :: proc(line: ^LayoutLine, height: ^c.int) ---
+	layout_line_get_height_c :: proc(line: ^LayoutLine, height: ^c.int) ---
 	// Returns the length of the line, in bytes.
 	@(link_name = "pango_layout_line_get_length")
 	layout_line_get_length :: proc(line: ^LayoutLine) -> c.int ---
@@ -3932,7 +3940,7 @@ foreign lib {
 	// such that the rounded rectangles fully contain the unrounded one (that is,
 	// passes them as first argument to [func@extents_to_pixels]).
 	@(link_name = "pango_layout_line_get_pixel_extents")
-	layout_line_get_pixel_extents :: proc(layout_line: ^LayoutLine, ink_rect: ^Rectangle, logical_rect: ^Rectangle) ---
+	layout_line_get_pixel_extents_c :: proc(layout_line: ^LayoutLine, ink_rect: ^Rectangle, logical_rect: ^Rectangle) ---
 	// Returns the resolved direction of the line.
 	@(link_name = "pango_layout_line_get_resolved_direction")
 	layout_line_get_resolved_direction :: proc(line: ^LayoutLine) -> Direction ---
@@ -3950,7 +3958,7 @@ foreign lib {
 	layout_line_get_x_ranges :: proc(line: ^LayoutLine, start_index: c.int, end_index: c.int, ranges: [^]^c.int, n_ranges: ^c.int) ---
 	// Converts an index within a line to a X position.
 	@(link_name = "pango_layout_line_index_to_x")
-	layout_line_index_to_x :: proc(line: ^LayoutLine, index_: c.int, trailing: b32, x_pos: ^c.int) ---
+	layout_line_index_to_x_c :: proc(line: ^LayoutLine, index_: c.int, trailing: b32, x_pos: ^c.int) ---
 	// Returns whether this is the first line of the paragraph.
 	@(link_name = "pango_layout_line_is_paragraph_start")
 	layout_line_is_paragraph_start :: proc(line: ^LayoutLine) -> b32 ---
@@ -3976,7 +3984,7 @@ foreign lib {
 	// in the line and @trailing being set to the number of characters in that
 	// grapheme. The reverse is true for a left-to-right line.
 	@(link_name = "pango_layout_line_x_to_index")
-	layout_line_x_to_index :: proc(line: ^LayoutLine, x_pos: c.int, index_: ^c.int, trailing: ^c.int) -> b32 ---
+	layout_line_x_to_index_c :: proc(line: ^LayoutLine, x_pos: c.int, index_: ^c.int, trailing: ^c.int) -> b32 ---
 	@(link_name = "pango_matrix_get_type")
 	matrix_get_type :: proc() -> c.size_t ---
 	// Changes the transformation represented by @matrix to be the
@@ -4006,7 +4014,7 @@ foreign lib {
 	//
 	// Note that output numbers will always be non-negative.
 	@(link_name = "pango_matrix_get_font_scale_factors")
-	matrix_get_font_scale_factors :: proc(matrix_: ^Matrix, xscale: ^c.double, yscale: ^c.double) ---
+	matrix_get_font_scale_factors_c :: proc(matrix_: ^Matrix, xscale: ^c.double, yscale: ^c.double) ---
 	// Gets the slant ratio of a matrix.
 	//
 	// For a simple shear matrix in the form:
@@ -4109,7 +4117,7 @@ foreign lib {
 	// `GUnicodeScript` values. Callers must be prepared to handle unknown
 	// values.
 	@(link_name = "pango_script_iter_get_range")
-	script_iter_get_range :: proc(iter: ^ScriptIter, start: ^cstring, end: ^cstring, script: ^Script) ---
+	script_iter_get_range_c :: proc(iter: ^ScriptIter, start: ^cstring, end: ^cstring, script: ^Script) ---
 	// Advances a `PangoScriptIter` to the next range.
 	//
 	// If @iter is already at the end, it is left unchanged
@@ -4151,7 +4159,7 @@ foreign lib {
 	tab_array_get_size :: proc(tab_array: ^TabArray) -> c.int ---
 	// Gets the alignment and position of a tab stop.
 	@(link_name = "pango_tab_array_get_tab")
-	tab_array_get_tab :: proc(tab_array: ^TabArray, tab_index: c.int, alignment: ^TabAlign, location: ^c.int) ---
+	tab_array_get_tab_c :: proc(tab_array: ^TabArray, tab_index: c.int, alignment: ^TabAlign, location: ^c.int) ---
 	// If non-%NULL, @alignments and @locations are filled with allocated
 	// arrays.
 	//
@@ -4478,7 +4486,7 @@ foreign lib {
 	// If @font is %NULL, this function gracefully sets some sane values in the
 	// output variables and returns.
 	@(link_name = "pango_font_get_glyph_extents")
-	font_get_glyph_extents :: proc(font: ^Font, glyph: Glyph, ink_rect: ^Rectangle, logical_rect: ^Rectangle) ---
+	font_get_glyph_extents_c :: proc(font: ^Font, glyph: Glyph, ink_rect: ^Rectangle, logical_rect: ^Rectangle) ---
 	// Returns the languages that are supported by @font.
 	//
 	// If the font backend does not provide this information,
@@ -4528,7 +4536,7 @@ foreign lib {
 	// result of serializing the font again.
 	// return transfer: full, nullable: true
 	@(link_name = "pango_font_deserialize")
-	font_deserialize :: proc(context_: ^Context, bytes: ^glib.Bytes, error_: ^^glib.Error) -> ^Font ---
+	font_deserialize_c :: proc(context_: ^Context, bytes: ^glib.Bytes, error_: ^^glib.Error) -> ^Font ---
 	@(link_name = "pango_font_face_get_type")
 	font_face_get_type :: proc() -> c.size_t ---
 	// Returns a font description that matches the face.
@@ -4619,7 +4627,7 @@ foreign lib {
 	// The added fonts will take precedence over preexisting
 	// fonts with the same name.
 	@(link_name = "pango_font_map_add_font_file")
-	font_map_add_font_file :: proc(fontmap: ^FontMap, filename: cstring, error_: ^^glib.Error) -> b32 ---
+	font_map_add_font_file_c :: proc(fontmap: ^FontMap, filename: cstring, error_: ^^glib.Error) -> b32 ---
 	// Forces a change in the fontmap, which will cause any `PangoContext`
 	// using this fontmap to change.
 	//
@@ -4768,7 +4776,7 @@ foreign lib {
 	//   <img alt="Caret metrics" src="caret-metrics-light.png">
 	// </picture>
 	@(link_name = "pango_layout_get_caret_pos")
-	layout_get_caret_pos :: proc(layout: ^Layout, index_: c.int, strong_pos: ^Rectangle, weak_pos: ^Rectangle) ---
+	layout_get_caret_pos_c :: proc(layout: ^Layout, index_: c.int, strong_pos: ^Rectangle, weak_pos: ^Rectangle) ---
 	// Returns the number of Unicode characters in the
 	// the text of @layout.
 	@(link_name = "pango_layout_get_character_count")
@@ -4804,7 +4812,7 @@ foreign lib {
 	// character after the 'b', and typing another Hebrew character, like 'ג',
 	// will insert it at the end.
 	@(link_name = "pango_layout_get_cursor_pos")
-	layout_get_cursor_pos :: proc(layout: ^Layout, index_: c.int, strong_pos: ^Rectangle, weak_pos: ^Rectangle) ---
+	layout_get_cursor_pos_c :: proc(layout: ^Layout, index_: c.int, strong_pos: ^Rectangle, weak_pos: ^Rectangle) ---
 	// Gets the text direction at the given character position in @layout.
 	@(link_name = "pango_layout_get_direction")
 	layout_get_direction :: proc(layout: ^Layout, index: c.int) -> Direction ---
@@ -4827,7 +4835,7 @@ foreign lib {
 	// The extents are given in layout coordinates and in Pango units; layout
 	// coordinates begin at the top left corner of the layout.
 	@(link_name = "pango_layout_get_extents")
-	layout_get_extents :: proc(layout: ^Layout, ink_rect: ^Rectangle, logical_rect: ^Rectangle) ---
+	layout_get_extents_c :: proc(layout: ^Layout, ink_rect: ^Rectangle, logical_rect: ^Rectangle) ---
 	// Gets the font description for the layout, if any.
 	// return transfer: none, nullable: true
 	@(link_name = "pango_layout_get_font_description")
@@ -4906,7 +4914,7 @@ foreign lib {
 	// need to be attributes corresponding to both the position before
 	// the first character and the position after the last character.
 	@(link_name = "pango_layout_get_log_attrs_readonly")
-	layout_get_log_attrs_readonly :: proc(layout: ^Layout, n_attrs: ^c.int) -> [^]LogAttr ---
+	layout_get_log_attrs_readonly_c :: proc(layout: ^Layout, n_attrs: ^c.int) -> [^]LogAttr ---
 	// Computes the logical and ink extents of @layout in device units.
 	//
 	// This function just calls [method@Pango.Layout.get_extents] followed by
@@ -4914,7 +4922,7 @@ foreign lib {
 	// such that the rounded rectangles fully contain the unrounded one (that is,
 	// passes them as first argument to [func@Pango.extents_to_pixels]).
 	@(link_name = "pango_layout_get_pixel_extents")
-	layout_get_pixel_extents :: proc(layout: ^Layout, ink_rect: ^Rectangle, logical_rect: ^Rectangle) ---
+	layout_get_pixel_extents_c :: proc(layout: ^Layout, ink_rect: ^Rectangle, logical_rect: ^Rectangle) ---
 	// Determines the logical width and height of a `PangoLayout` in device
 	// units.
 	//
@@ -4922,7 +4930,7 @@ foreign lib {
 	// scaled by %PANGO_SCALE. This is simply a convenience function
 	// around [method@Pango.Layout.get_pixel_extents].
 	@(link_name = "pango_layout_get_pixel_size")
-	layout_get_pixel_size :: proc(layout: ^Layout, width: ^c.int, height: ^c.int) ---
+	layout_get_pixel_size_c :: proc(layout: ^Layout, width: ^c.int, height: ^c.int) ---
 	// Returns the current serial number of @layout.
 	//
 	// The serial number is initialized to an small number larger than zero
@@ -4947,7 +4955,7 @@ foreign lib {
 	//
 	// This is simply a convenience function around [method@Pango.Layout.get_extents].
 	@(link_name = "pango_layout_get_size")
-	layout_get_size :: proc(layout: ^Layout, width: ^c.int, height: ^c.int) ---
+	layout_get_size_c :: proc(layout: ^Layout, width: ^c.int, height: ^c.int) ---
 	// Gets the amount of spacing between the lines of the layout.
 	@(link_name = "pango_layout_get_spacing")
 	layout_get_spacing :: proc(layout: ^Layout) -> c.int ---
@@ -4986,7 +4994,7 @@ foreign lib {
 	//
 	// The X position is measured from the left edge of the line.
 	@(link_name = "pango_layout_index_to_line_x")
-	layout_index_to_line_x :: proc(layout: ^Layout, index_: c.int, trailing: b32, line: ^c.int, x_pos: ^c.int) ---
+	layout_index_to_line_x_c :: proc(layout: ^Layout, index_: c.int, trailing: b32, line: ^c.int, x_pos: ^c.int) ---
 	// Converts from an index within a `PangoLayout` to the onscreen position
 	// corresponding to the grapheme at that index.
 	//
@@ -4995,7 +5003,7 @@ foreign lib {
 	// trailing edge of the grapheme. If the directionality of the grapheme
 	// is right-to-left, then `pos->width` will be negative.
 	@(link_name = "pango_layout_index_to_pos")
-	layout_index_to_pos :: proc(layout: ^Layout, index_: c.int, pos: ^Rectangle) ---
+	layout_index_to_pos_c :: proc(layout: ^Layout, index_: c.int, pos: ^Rectangle) ---
 	// Queries whether the layout had to ellipsize any paragraphs.
 	//
 	// This returns %TRUE if the ellipsization mode for @layout
@@ -5027,7 +5035,7 @@ foreign lib {
 	// call to this function may move the cursor over multiple characters
 	// when multiple characters combine to form a single grapheme.
 	@(link_name = "pango_layout_move_cursor_visually")
-	layout_move_cursor_visually :: proc(layout: ^Layout, strong: b32, old_index: c.int, old_trailing: c.int, direction: c.int, new_index: ^c.int, new_trailing: ^c.int) ---
+	layout_move_cursor_visually_c :: proc(layout: ^Layout, strong: b32, old_index: c.int, old_trailing: c.int, direction: c.int, new_index: ^c.int, new_trailing: ^c.int) ---
 	// Serializes the @layout for later deserialization via [func@Pango.Layout.deserialize].
 	//
 	// There are no guarantees about the format of the output across different
@@ -5200,7 +5208,7 @@ foreign lib {
 	// Two @accel_marker characters following each other produce a single
 	// literal @accel_marker character.
 	@(link_name = "pango_layout_set_markup_with_accel")
-	layout_set_markup_with_accel :: proc(layout: ^Layout, markup: cstring, length: c.int, accel_marker: rune, accel_char: ^rune) ---
+	layout_set_markup_with_accel_c :: proc(layout: ^Layout, markup: cstring, length: c.int, accel_marker: rune, accel_char: ^rune) ---
 	// Sets the single paragraph mode of @layout.
 	//
 	// If @setting is %TRUE, do not treat newlines and similar characters
@@ -5281,7 +5289,7 @@ foreign lib {
 	// It is mostly intended for use inside a debugger to quickly dump
 	// a layout to a file for later inspection.
 	@(link_name = "pango_layout_write_to_file")
-	layout_write_to_file :: proc(layout: ^Layout, flags: LayoutSerializeFlags, filename: cstring, error_: ^^glib.Error) -> b32 ---
+	layout_write_to_file_c :: proc(layout: ^Layout, flags: LayoutSerializeFlags, filename: cstring, error_: ^^glib.Error) -> b32 ---
 	// Converts from X and Y position within a layout to the byte index to the
 	// character at that logical position.
 	//
@@ -5292,7 +5300,7 @@ foreign lib {
 	// the X or Y positions were not inside the layout, then the function returns
 	// %FALSE; on an exact hit, it returns %TRUE.
 	@(link_name = "pango_layout_xy_to_index")
-	layout_xy_to_index :: proc(layout: ^Layout, x: c.int, y: c.int, index_: ^c.int, trailing: ^c.int) -> b32 ---
+	layout_xy_to_index_c :: proc(layout: ^Layout, x: c.int, y: c.int, index_: ^c.int, trailing: ^c.int) -> b32 ---
 	// Loads data previously created via [method@Pango.Layout.serialize].
 	//
 	// For a discussion of the supported format, see that function.
@@ -5302,7 +5310,7 @@ foreign lib {
 	// result of serializing the layout again.
 	// return transfer: full, nullable: true
 	@(link_name = "pango_layout_deserialize")
-	layout_deserialize :: proc(context_: ^Context, bytes: ^glib.Bytes, flags: LayoutDeserializeFlags, error_: ^^glib.Error) -> ^Layout ---
+	layout_deserialize_c :: proc(context_: ^Context, bytes: ^glib.Bytes, flags: LayoutDeserializeFlags, error_: ^^glib.Error) -> ^Layout ---
 	@(link_name = "pango_renderer_get_type")
 	renderer_get_type :: proc() -> c.size_t ---
 	// Does initial setup before rendering operations on @renderer.
@@ -5455,6 +5463,449 @@ foreign lib {
 	renderer_set_matrix :: proc(renderer: ^Renderer, matrix_: ^Matrix) ---
 }
 
+find_paragraph_boundary_vals :: proc(text: cstring, length: c.int) -> (c.int, c.int) {
+	out_paragraph_delimiter_index: c.int
+	out_next_paragraph_start: c.int
+	find_paragraph_boundary_c(
+		text,
+		length,
+		&out_paragraph_delimiter_index,
+		&out_next_paragraph_start,
+	)
+	return out_paragraph_delimiter_index, out_next_paragraph_start
+}
+find_paragraph_boundary :: proc {
+	find_paragraph_boundary_c,
+	find_paragraph_boundary_vals,
+}
+get_mirror_char_vals :: proc(ch: rune) -> (rune, bool) {
+	out_mirrored_ch: rune
+	res := get_mirror_char_c(ch, &out_mirrored_ch)
+	return out_mirrored_ch, bool(res)
+}
+get_mirror_char :: proc {
+	get_mirror_char_c,
+	get_mirror_char_vals,
+}
+markup_parser_finish_err :: proc(
+	context_: ^glib.MarkupParseContext,
+	attr_list: ^^AttrList,
+	text: ^cstring,
+	accel_char: ^rune,
+) -> (
+	b32,
+	^glib.Error,
+) {
+	err: ^glib.Error
+	res := markup_parser_finish_c(context_, attr_list, text, accel_char, &err)
+	return res, err
+}
+markup_parser_finish :: proc {
+	markup_parser_finish_c,
+	markup_parser_finish_err,
+}
+parse_enum_vals :: proc(type_: c.size_t, str: cstring, warn: b32) -> (c.int, cstring, bool) {
+	out_value: c.int
+	out_possible_values: cstring
+	res := parse_enum_c(type_, str, &out_value, warn, &out_possible_values)
+	return out_value, out_possible_values, bool(res)
+}
+parse_enum :: proc {
+	parse_enum_c,
+	parse_enum_vals,
+}
+parse_markup_err :: proc(
+	markup_text: cstring,
+	length: c.int,
+	accel_marker: rune,
+	attr_list: ^^AttrList,
+	text: ^cstring,
+	accel_char: ^rune,
+) -> (
+	b32,
+	^glib.Error,
+) {
+	err: ^glib.Error
+	res := parse_markup_c(markup_text, length, accel_marker, attr_list, text, accel_char, &err)
+	return res, err
+}
+parse_markup :: proc {
+	parse_markup_c,
+	parse_markup_err,
+}
+parse_stretch_vals :: proc(str: cstring, warn: b32) -> (Stretch, bool) {
+	out_stretch: Stretch
+	res := parse_stretch_c(str, &out_stretch, warn)
+	return out_stretch, bool(res)
+}
+parse_stretch :: proc {
+	parse_stretch_c,
+	parse_stretch_vals,
+}
+parse_style_vals :: proc(str: cstring, warn: b32) -> (Style, bool) {
+	out_style: Style
+	res := parse_style_c(str, &out_style, warn)
+	return out_style, bool(res)
+}
+parse_style :: proc {
+	parse_style_c,
+	parse_style_vals,
+}
+parse_variant_vals :: proc(str: cstring, warn: b32) -> (Variant, bool) {
+	out_variant: Variant
+	res := parse_variant_c(str, &out_variant, warn)
+	return out_variant, bool(res)
+}
+parse_variant :: proc {
+	parse_variant_c,
+	parse_variant_vals,
+}
+parse_weight_vals :: proc(str: cstring, warn: b32) -> (Weight, bool) {
+	out_weight: Weight
+	res := parse_weight_c(str, &out_weight, warn)
+	return out_weight, bool(res)
+}
+parse_weight :: proc {
+	parse_weight_c,
+	parse_weight_vals,
+}
+shape_vals :: proc(text: cstring, length: c.int, analysis: ^Analysis) -> GlyphString {
+	out_glyphs: GlyphString
+	shape_c(text, length, analysis, &out_glyphs)
+	return out_glyphs
+}
+shape :: proc {
+	shape_c,
+	shape_vals,
+}
+shape_full_vals :: proc(
+	item_text: cstring,
+	item_length: c.int,
+	paragraph_text: cstring,
+	paragraph_length: c.int,
+	analysis: ^Analysis,
+) -> GlyphString {
+	out_glyphs: GlyphString
+	shape_full_c(item_text, item_length, paragraph_text, paragraph_length, analysis, &out_glyphs)
+	return out_glyphs
+}
+shape_full :: proc {
+	shape_full_c,
+	shape_full_vals,
+}
+shape_item_vals :: proc(
+	item: ^Item,
+	paragraph_text: cstring,
+	paragraph_length: c.int,
+	log_attrs: ^LogAttr,
+	flags: ShapeFlags,
+) -> GlyphString {
+	out_glyphs: GlyphString
+	shape_item_c(item, paragraph_text, paragraph_length, log_attrs, &out_glyphs, flags)
+	return out_glyphs
+}
+shape_item :: proc {
+	shape_item_c,
+	shape_item_vals,
+}
+shape_with_flags_vals :: proc(
+	item_text: cstring,
+	item_length: c.int,
+	paragraph_text: cstring,
+	paragraph_length: c.int,
+	analysis: ^Analysis,
+	flags: ShapeFlags,
+) -> GlyphString {
+	out_glyphs: GlyphString
+	shape_with_flags_c(
+		item_text,
+		item_length,
+		paragraph_text,
+		paragraph_length,
+		analysis,
+		&out_glyphs,
+		flags,
+	)
+	return out_glyphs
+}
+shape_with_flags :: proc {
+	shape_with_flags_c,
+	shape_with_flags_vals,
+}
+attr_iterator_get_font_vals :: proc(
+	iterator: ^AttrIterator,
+	desc: ^FontDescription,
+) -> (
+	^Language,
+	^glib.SList,
+) {
+	out_language: ^Language
+	out_extra_attrs: ^glib.SList
+	attr_iterator_get_font_c(iterator, desc, &out_language, &out_extra_attrs)
+	return out_language, out_extra_attrs
+}
+attr_iterator_get_font :: proc {
+	attr_iterator_get_font_c,
+	attr_iterator_get_font_vals,
+}
+attr_iterator_range_vals :: proc(iterator: ^AttrIterator) -> (c.int, c.int) {
+	out_start: c.int
+	out_end: c.int
+	attr_iterator_range_c(iterator, &out_start, &out_end)
+	return out_start, out_end
+}
+attr_iterator_range :: proc {
+	attr_iterator_range_c,
+	attr_iterator_range_vals,
+}
+color_parse_with_alpha_vals :: proc(color: ^Color, spec: cstring) -> (u16, bool) {
+	out_alpha: u16
+	res := color_parse_with_alpha_c(color, &out_alpha, spec)
+	return out_alpha, bool(res)
+}
+color_parse_with_alpha :: proc {
+	color_parse_with_alpha_c,
+	color_parse_with_alpha_vals,
+}
+glyph_string_extents_vals :: proc(glyphs: ^GlyphString, font: ^Font) -> (Rectangle, Rectangle) {
+	out_ink_rect: Rectangle
+	out_logical_rect: Rectangle
+	glyph_string_extents_c(glyphs, font, &out_ink_rect, &out_logical_rect)
+	return out_ink_rect, out_logical_rect
+}
+glyph_string_extents :: proc {
+	glyph_string_extents_c,
+	glyph_string_extents_vals,
+}
+glyph_string_extents_range_vals :: proc(
+	glyphs: ^GlyphString,
+	start: c.int,
+	end: c.int,
+	font: ^Font,
+) -> (
+	Rectangle,
+	Rectangle,
+) {
+	out_ink_rect: Rectangle
+	out_logical_rect: Rectangle
+	glyph_string_extents_range_c(glyphs, start, end, font, &out_ink_rect, &out_logical_rect)
+	return out_ink_rect, out_logical_rect
+}
+glyph_string_extents_range :: proc {
+	glyph_string_extents_range_c,
+	glyph_string_extents_range_vals,
+}
+glyph_string_index_to_x_vals :: proc(
+	glyphs: ^GlyphString,
+	text: cstring,
+	length: c.int,
+	analysis: ^Analysis,
+	index_: c.int,
+	trailing: b32,
+) -> c.int {
+	out_x_pos: c.int
+	glyph_string_index_to_x_c(glyphs, text, length, analysis, index_, trailing, &out_x_pos)
+	return out_x_pos
+}
+glyph_string_index_to_x :: proc {
+	glyph_string_index_to_x_c,
+	glyph_string_index_to_x_vals,
+}
+glyph_string_index_to_x_full_vals :: proc(
+	glyphs: ^GlyphString,
+	text: cstring,
+	length: c.int,
+	analysis: ^Analysis,
+	attrs: ^LogAttr,
+	index_: c.int,
+	trailing: b32,
+) -> c.int {
+	out_x_pos: c.int
+	glyph_string_index_to_x_full_c(
+		glyphs,
+		text,
+		length,
+		analysis,
+		attrs,
+		index_,
+		trailing,
+		&out_x_pos,
+	)
+	return out_x_pos
+}
+glyph_string_index_to_x_full :: proc {
+	glyph_string_index_to_x_full_c,
+	glyph_string_index_to_x_full_vals,
+}
+glyph_string_x_to_index_vals :: proc(
+	glyphs: ^GlyphString,
+	text: cstring,
+	length: c.int,
+	analysis: ^Analysis,
+	x_pos: c.int,
+) -> (
+	c.int,
+	c.int,
+) {
+	out_index_: c.int
+	out_trailing: c.int
+	glyph_string_x_to_index_c(glyphs, text, length, analysis, x_pos, &out_index_, &out_trailing)
+	return out_index_, out_trailing
+}
+glyph_string_x_to_index :: proc {
+	glyph_string_x_to_index_c,
+	glyph_string_x_to_index_vals,
+}
+language_get_scripts_out_slice :: proc(language: ^Language) -> []Script {
+	out_len: c.int
+	ptr := language_get_scripts_c(language, &out_len)
+	if ptr == nil || out_len <= 0 {
+		return nil
+	}
+	return ptr[:int(out_len)]
+}
+language_get_scripts :: proc {
+	language_get_scripts_c,
+	language_get_scripts_out_slice,
+}
+layout_iter_get_char_extents_vals :: proc(iter: ^LayoutIter) -> Rectangle {
+	out_logical_rect: Rectangle
+	layout_iter_get_char_extents_c(iter, &out_logical_rect)
+	return out_logical_rect
+}
+layout_iter_get_char_extents :: proc {
+	layout_iter_get_char_extents_c,
+	layout_iter_get_char_extents_vals,
+}
+layout_iter_get_cluster_extents_vals :: proc(iter: ^LayoutIter) -> (Rectangle, Rectangle) {
+	out_ink_rect: Rectangle
+	out_logical_rect: Rectangle
+	layout_iter_get_cluster_extents_c(iter, &out_ink_rect, &out_logical_rect)
+	return out_ink_rect, out_logical_rect
+}
+layout_iter_get_cluster_extents :: proc {
+	layout_iter_get_cluster_extents_c,
+	layout_iter_get_cluster_extents_vals,
+}
+layout_iter_get_layout_extents_vals :: proc(iter: ^LayoutIter) -> (Rectangle, Rectangle) {
+	out_ink_rect: Rectangle
+	out_logical_rect: Rectangle
+	layout_iter_get_layout_extents_c(iter, &out_ink_rect, &out_logical_rect)
+	return out_ink_rect, out_logical_rect
+}
+layout_iter_get_layout_extents :: proc {
+	layout_iter_get_layout_extents_c,
+	layout_iter_get_layout_extents_vals,
+}
+layout_iter_get_line_extents_vals :: proc(iter: ^LayoutIter) -> (Rectangle, Rectangle) {
+	out_ink_rect: Rectangle
+	out_logical_rect: Rectangle
+	layout_iter_get_line_extents_c(iter, &out_ink_rect, &out_logical_rect)
+	return out_ink_rect, out_logical_rect
+}
+layout_iter_get_line_extents :: proc {
+	layout_iter_get_line_extents_c,
+	layout_iter_get_line_extents_vals,
+}
+layout_iter_get_line_yrange_vals :: proc(iter: ^LayoutIter) -> (c.int, c.int) {
+	out_y0_: c.int
+	out_y1_: c.int
+	layout_iter_get_line_yrange_c(iter, &out_y0_, &out_y1_)
+	return out_y0_, out_y1_
+}
+layout_iter_get_line_yrange :: proc {
+	layout_iter_get_line_yrange_c,
+	layout_iter_get_line_yrange_vals,
+}
+layout_iter_get_run_extents_vals :: proc(iter: ^LayoutIter) -> (Rectangle, Rectangle) {
+	out_ink_rect: Rectangle
+	out_logical_rect: Rectangle
+	layout_iter_get_run_extents_c(iter, &out_ink_rect, &out_logical_rect)
+	return out_ink_rect, out_logical_rect
+}
+layout_iter_get_run_extents :: proc {
+	layout_iter_get_run_extents_c,
+	layout_iter_get_run_extents_vals,
+}
+layout_line_get_extents_vals :: proc(line: ^LayoutLine) -> (Rectangle, Rectangle) {
+	out_ink_rect: Rectangle
+	out_logical_rect: Rectangle
+	layout_line_get_extents_c(line, &out_ink_rect, &out_logical_rect)
+	return out_ink_rect, out_logical_rect
+}
+layout_line_get_extents :: proc {
+	layout_line_get_extents_c,
+	layout_line_get_extents_vals,
+}
+layout_line_get_height_vals :: proc(line: ^LayoutLine) -> c.int {
+	out_height: c.int
+	layout_line_get_height_c(line, &out_height)
+	return out_height
+}
+layout_line_get_height :: proc {
+	layout_line_get_height_c,
+	layout_line_get_height_vals,
+}
+layout_line_get_pixel_extents_vals :: proc(layout_line: ^LayoutLine) -> (Rectangle, Rectangle) {
+	out_ink_rect: Rectangle
+	out_logical_rect: Rectangle
+	layout_line_get_pixel_extents_c(layout_line, &out_ink_rect, &out_logical_rect)
+	return out_ink_rect, out_logical_rect
+}
+layout_line_get_pixel_extents :: proc {
+	layout_line_get_pixel_extents_c,
+	layout_line_get_pixel_extents_vals,
+}
+layout_line_index_to_x_vals :: proc(line: ^LayoutLine, index_: c.int, trailing: b32) -> c.int {
+	out_x_pos: c.int
+	layout_line_index_to_x_c(line, index_, trailing, &out_x_pos)
+	return out_x_pos
+}
+layout_line_index_to_x :: proc {
+	layout_line_index_to_x_c,
+	layout_line_index_to_x_vals,
+}
+layout_line_x_to_index_vals :: proc(line: ^LayoutLine, x_pos: c.int) -> (c.int, c.int, bool) {
+	out_index_: c.int
+	out_trailing: c.int
+	res := layout_line_x_to_index_c(line, x_pos, &out_index_, &out_trailing)
+	return out_index_, out_trailing, bool(res)
+}
+layout_line_x_to_index :: proc {
+	layout_line_x_to_index_c,
+	layout_line_x_to_index_vals,
+}
+matrix_get_font_scale_factors_vals :: proc(matrix_: ^Matrix) -> (c.double, c.double) {
+	out_xscale: c.double
+	out_yscale: c.double
+	matrix_get_font_scale_factors_c(matrix_, &out_xscale, &out_yscale)
+	return out_xscale, out_yscale
+}
+matrix_get_font_scale_factors :: proc {
+	matrix_get_font_scale_factors_c,
+	matrix_get_font_scale_factors_vals,
+}
+script_iter_get_range_vals :: proc(iter: ^ScriptIter) -> (cstring, cstring, Script) {
+	out_start: cstring
+	out_end: cstring
+	out_script: Script
+	script_iter_get_range_c(iter, &out_start, &out_end, &out_script)
+	return out_start, out_end, out_script
+}
+script_iter_get_range :: proc {
+	script_iter_get_range_c,
+	script_iter_get_range_vals,
+}
+tab_array_get_tab_vals :: proc(tab_array: ^TabArray, tab_index: c.int) -> (TabAlign, c.int) {
+	out_alignment: TabAlign
+	out_location: c.int
+	tab_array_get_tab_c(tab_array, tab_index, &out_alignment, &out_location)
+	return out_alignment, out_location
+}
+tab_array_get_tab :: proc {
+	tab_array_get_tab_c,
+	tab_array_get_tab_vals,
+}
 coverage_from_bytes_slice :: proc(bytes: []u8) -> ^Coverage {
 	return coverage_from_bytes_c(raw_data(bytes), c.int(len(bytes)))
 }
@@ -5462,12 +5913,221 @@ coverage_from_bytes :: proc {
 	coverage_from_bytes_c,
 	coverage_from_bytes_slice,
 }
+font_get_glyph_extents_vals :: proc(font: ^Font, glyph: Glyph) -> (Rectangle, Rectangle) {
+	out_ink_rect: Rectangle
+	out_logical_rect: Rectangle
+	font_get_glyph_extents_c(font, glyph, &out_ink_rect, &out_logical_rect)
+	return out_ink_rect, out_logical_rect
+}
+font_get_glyph_extents :: proc {
+	font_get_glyph_extents_c,
+	font_get_glyph_extents_vals,
+}
 font_descriptions_free_slice :: proc(descs: []^FontDescription) {
 	font_descriptions_free_c(raw_data(descs), c.int(len(descs)))
 }
 font_descriptions_free :: proc {
 	font_descriptions_free_c,
 	font_descriptions_free_slice,
+}
+font_deserialize_err :: proc(context_: ^Context, bytes: ^glib.Bytes) -> (^Font, ^glib.Error) {
+	err: ^glib.Error
+	res := font_deserialize_c(context_, bytes, &err)
+	return res, err
+}
+font_deserialize :: proc {
+	font_deserialize_c,
+	font_deserialize_err,
+}
+font_map_add_font_file_err :: proc(fontmap: ^FontMap, filename: cstring) -> (b32, ^glib.Error) {
+	err: ^glib.Error
+	res := font_map_add_font_file_c(fontmap, filename, &err)
+	return res, err
+}
+font_map_add_font_file :: proc {
+	font_map_add_font_file_c,
+	font_map_add_font_file_err,
+}
+layout_get_caret_pos_vals :: proc(layout: ^Layout, index_: c.int) -> (Rectangle, Rectangle) {
+	out_strong_pos: Rectangle
+	out_weak_pos: Rectangle
+	layout_get_caret_pos_c(layout, index_, &out_strong_pos, &out_weak_pos)
+	return out_strong_pos, out_weak_pos
+}
+layout_get_caret_pos :: proc {
+	layout_get_caret_pos_c,
+	layout_get_caret_pos_vals,
+}
+layout_get_cursor_pos_vals :: proc(layout: ^Layout, index_: c.int) -> (Rectangle, Rectangle) {
+	out_strong_pos: Rectangle
+	out_weak_pos: Rectangle
+	layout_get_cursor_pos_c(layout, index_, &out_strong_pos, &out_weak_pos)
+	return out_strong_pos, out_weak_pos
+}
+layout_get_cursor_pos :: proc {
+	layout_get_cursor_pos_c,
+	layout_get_cursor_pos_vals,
+}
+layout_get_extents_vals :: proc(layout: ^Layout) -> (Rectangle, Rectangle) {
+	out_ink_rect: Rectangle
+	out_logical_rect: Rectangle
+	layout_get_extents_c(layout, &out_ink_rect, &out_logical_rect)
+	return out_ink_rect, out_logical_rect
+}
+layout_get_extents :: proc {
+	layout_get_extents_c,
+	layout_get_extents_vals,
+}
+layout_get_log_attrs_readonly_out_slice :: proc(layout: ^Layout) -> []LogAttr {
+	out_len: c.int
+	ptr := layout_get_log_attrs_readonly_c(layout, &out_len)
+	if ptr == nil || out_len <= 0 {
+		return nil
+	}
+	return ptr[:int(out_len)]
+}
+layout_get_log_attrs_readonly :: proc {
+	layout_get_log_attrs_readonly_c,
+	layout_get_log_attrs_readonly_out_slice,
+}
+layout_get_pixel_extents_vals :: proc(layout: ^Layout) -> (Rectangle, Rectangle) {
+	out_ink_rect: Rectangle
+	out_logical_rect: Rectangle
+	layout_get_pixel_extents_c(layout, &out_ink_rect, &out_logical_rect)
+	return out_ink_rect, out_logical_rect
+}
+layout_get_pixel_extents :: proc {
+	layout_get_pixel_extents_c,
+	layout_get_pixel_extents_vals,
+}
+layout_get_pixel_size_vals :: proc(layout: ^Layout) -> (c.int, c.int) {
+	out_width: c.int
+	out_height: c.int
+	layout_get_pixel_size_c(layout, &out_width, &out_height)
+	return out_width, out_height
+}
+layout_get_pixel_size :: proc {
+	layout_get_pixel_size_c,
+	layout_get_pixel_size_vals,
+}
+layout_get_size_vals :: proc(layout: ^Layout) -> (c.int, c.int) {
+	out_width: c.int
+	out_height: c.int
+	layout_get_size_c(layout, &out_width, &out_height)
+	return out_width, out_height
+}
+layout_get_size :: proc {
+	layout_get_size_c,
+	layout_get_size_vals,
+}
+layout_index_to_line_x_vals :: proc(
+	layout: ^Layout,
+	index_: c.int,
+	trailing: b32,
+) -> (
+	c.int,
+	c.int,
+) {
+	out_line: c.int
+	out_x_pos: c.int
+	layout_index_to_line_x_c(layout, index_, trailing, &out_line, &out_x_pos)
+	return out_line, out_x_pos
+}
+layout_index_to_line_x :: proc {
+	layout_index_to_line_x_c,
+	layout_index_to_line_x_vals,
+}
+layout_index_to_pos_vals :: proc(layout: ^Layout, index_: c.int) -> Rectangle {
+	out_pos: Rectangle
+	layout_index_to_pos_c(layout, index_, &out_pos)
+	return out_pos
+}
+layout_index_to_pos :: proc {
+	layout_index_to_pos_c,
+	layout_index_to_pos_vals,
+}
+layout_move_cursor_visually_vals :: proc(
+	layout: ^Layout,
+	strong: b32,
+	old_index: c.int,
+	old_trailing: c.int,
+	direction: c.int,
+) -> (
+	c.int,
+	c.int,
+) {
+	out_new_index: c.int
+	out_new_trailing: c.int
+	layout_move_cursor_visually_c(
+		layout,
+		strong,
+		old_index,
+		old_trailing,
+		direction,
+		&out_new_index,
+		&out_new_trailing,
+	)
+	return out_new_index, out_new_trailing
+}
+layout_move_cursor_visually :: proc {
+	layout_move_cursor_visually_c,
+	layout_move_cursor_visually_vals,
+}
+layout_set_markup_with_accel_vals :: proc(
+	layout: ^Layout,
+	markup: cstring,
+	length: c.int,
+	accel_marker: rune,
+) -> rune {
+	out_accel_char: rune
+	layout_set_markup_with_accel_c(layout, markup, length, accel_marker, &out_accel_char)
+	return out_accel_char
+}
+layout_set_markup_with_accel :: proc {
+	layout_set_markup_with_accel_c,
+	layout_set_markup_with_accel_vals,
+}
+layout_write_to_file_err :: proc(
+	layout: ^Layout,
+	flags: LayoutSerializeFlags,
+	filename: cstring,
+) -> (
+	b32,
+	^glib.Error,
+) {
+	err: ^glib.Error
+	res := layout_write_to_file_c(layout, flags, filename, &err)
+	return res, err
+}
+layout_write_to_file :: proc {
+	layout_write_to_file_c,
+	layout_write_to_file_err,
+}
+layout_xy_to_index_vals :: proc(layout: ^Layout, x: c.int, y: c.int) -> (c.int, c.int, bool) {
+	out_index_: c.int
+	out_trailing: c.int
+	res := layout_xy_to_index_c(layout, x, y, &out_index_, &out_trailing)
+	return out_index_, out_trailing, bool(res)
+}
+layout_xy_to_index :: proc {
+	layout_xy_to_index_c,
+	layout_xy_to_index_vals,
+}
+layout_deserialize_err :: proc(
+	context_: ^Context,
+	bytes: ^glib.Bytes,
+	flags: LayoutDeserializeFlags,
+) -> (
+	^Layout,
+	^glib.Error,
+) {
+	err: ^glib.Error
+	res := layout_deserialize_c(context_, bytes, flags, &err)
+	return res, err
+}
+layout_deserialize :: proc {
+	layout_deserialize_c,
+	layout_deserialize_err,
 }
 
 PROP_FONTFAMILY_IS_MONOSPACE :: "is-monospace"

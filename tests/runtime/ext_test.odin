@@ -1,5 +1,6 @@
 package runtime_tests
 
+import gio "../../bindings/gio"
 import glib "../../bindings/glib"
 import gobject "../../bindings/gobject"
 import "core:c"
@@ -104,4 +105,85 @@ test_error_and_list_helpers :: proc(t: ^testing.T) {
 	testing.expect_value(t, cv[0], cstring("alpha"))
 	testing.expect_value(t, cv[1], cstring("beta"))
 	testing.expect(t, cv[2] == nil, "cstrv must be nil-terminated")
+}
+
+Sig_Obj :: struct {
+	parent_instance: gobject.Object,
+}
+
+Sig_Obj_Class :: struct {
+	parent_class: gobject.ObjectClass,
+}
+
+@(private)
+sig_reached_id: c.uint
+
+sig_obj_class_init :: proc "c" (g_class: ^gobject.TypeClass, class_data: rawptr) {
+	sig_reached_id = gobject.signal_new(
+		"reached",
+		g_class.g_type,
+		{.RUN_LAST},
+		{gobject.G_TYPE_INT},
+	)
+}
+
+@(test)
+test_custom_signal :: proc(t: ^testing.T) {
+	@(static) type_id: c.size_t
+	gt := gobject.register_type_once(
+		&type_id,
+		gobject.object_get_type(),
+		"OdinExtTestSigObj",
+		Sig_Obj,
+		Sig_Obj_Class,
+		sig_obj_class_init,
+		nil,
+		{.FINAL},
+	)
+	obj := gobject.object_new_props(Sig_Obj, gt)
+	defer gobject.object_unref(gobject.as_object(obj))
+
+	received: c.int
+	on_reached :: proc "c" (_: ^Sig_Obj, val: c.int, user_data: rawptr) {
+		(^c.int)(user_data)^ = val
+	}
+	hid := gobject.signal_connect(obj, "reached", on_reached, &received)
+	defer gobject.signal_disconnect(obj, hid)
+
+	gobject.signal_emit(obj, sig_reached_id, c.int(99))
+	testing.expect_value(t, received, c.int(99))
+}
+
+@(test)
+test_value_init_overloads :: proc(t: ^testing.T) {
+	vi := gobject.value_init_int(42)
+	defer gobject.value_unset(&vi)
+	testing.expect_value(t, gobject.value_get_int(&vi), c.int(42))
+
+	vb := gobject.value_init_bool(true)
+	defer gobject.value_unset(&vb)
+	testing.expect_value(t, gobject.value_get_boolean(&vb), b32(true))
+
+	vs := gobject.value_init_string("hello")
+	defer gobject.value_unset(&vs)
+	testing.expect_value(t, gobject.value_get_string(&vs), cstring("hello"))
+}
+
+@(test)
+test_generated_return_overloads :: proc(t: ^testing.T) {
+	// *_err (throws -> (res, err))
+	res, err := gio.resource_load("/nonexistent-odin-gir-test.gresource")
+	defer glib.error_clear(&err)
+	testing.expect(t, res == nil, "expected nil resource for missing path")
+	testing.expect(t, err != nil, "expected non-nil glib.Error for missing path")
+
+	// *_out_slice ((ptr, out_len) -> []T)
+	decoded := glib.base64_decode("aGVsbG8=")
+	defer glib.free(raw_data(decoded))
+	testing.expect_value(t, string(decoded), "hello")
+
+	// *_vals (direction="out" -> multi-return)
+	composed, ok := glib.unichar_compose('e', '\u0301')
+	testing.expect(t, ok, "expected unichar_compose to succeed")
+	testing.expect_value(t, composed, rune('\u00e9'))
 }

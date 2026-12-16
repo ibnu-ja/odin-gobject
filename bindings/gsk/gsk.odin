@@ -844,87 +844,123 @@ VulkanRendererClass :: struct {}
 
 // A render node applying a blending function between its two child nodes.
 // parent: RenderNode
-BlendNode :: struct {}
+BlendNode :: struct {
+	using _: RenderNode,
+}
 
 // A render node applying a blur effect to its single child.
 // parent: RenderNode
-BlurNode :: struct {}
+BlurNode :: struct {
+	using _: RenderNode,
+}
 
 // A render node for a border.
 // parent: RenderNode
-BorderNode :: struct {}
+BorderNode :: struct {
+	using _: RenderNode,
+}
 
 // A Broadway based renderer.
 //
 // See [class@Gsk.Renderer].
 // parent: Renderer
-BroadwayRenderer :: struct {}
+BroadwayRenderer :: struct {
+	using _: Renderer,
+}
 
 // A render node for a Cairo surface.
 // parent: RenderNode
-CairoNode :: struct {}
+CairoNode :: struct {
+	using _: RenderNode,
+}
 
 // Renders a GSK rendernode tree with cairo.
 //
 // Since it is using cairo, this renderer cannot support
 // 3D transformations.
 // parent: Renderer
-CairoRenderer :: struct {}
+CairoRenderer :: struct {
+	using _: Renderer,
+}
 
 // A render node applying a rectangular clip to its single child node.
 // parent: RenderNode
-ClipNode :: struct {}
+ClipNode :: struct {
+	using _: RenderNode,
+}
 
 // A render node controlling the color matrix of its single child node.
 // parent: RenderNode
-ColorMatrixNode :: struct {}
+ColorMatrixNode :: struct {
+	using _: RenderNode,
+}
 
 // A render node for a solid color.
 // parent: RenderNode
-ColorNode :: struct {}
+ColorNode :: struct {
+	using _: RenderNode,
+}
 
 // A render node for applying a `GskComponentTransfer` for each color
 // component of the child node.
 // parent: RenderNode
-ComponentTransferNode :: struct {}
+ComponentTransferNode :: struct {
+	using _: RenderNode,
+}
 
 // A render node that uses Porter/Duff compositing operators to combine
 // its child with the background.
 // parent: RenderNode
-CompositeNode :: struct {}
+CompositeNode :: struct {
+	using _: RenderNode,
+}
 
 // A render node for a conic gradient.
 // parent: RenderNode
-ConicGradientNode :: struct {}
+ConicGradientNode :: struct {
+	using _: RenderNode,
+}
 
 // A render node that can contain other render nodes.
 // parent: RenderNode
-ContainerNode :: struct {}
+ContainerNode :: struct {
+	using _: RenderNode,
+}
 
 // A render node that copies the current state of the rendering canvas
 // so a [class@Gsk.PasteNode] can draw it.
 // parent: RenderNode
-CopyNode :: struct {}
+CopyNode :: struct {
+	using _: RenderNode,
+}
 
 // A render node cross fading between two child nodes.
 // parent: RenderNode
-CrossFadeNode :: struct {}
+CrossFadeNode :: struct {
+	using _: RenderNode,
+}
 
 // A render node that emits a debugging message when drawing its
 // child node.
 // parent: RenderNode
-DebugNode :: struct {}
+DebugNode :: struct {
+	using _: RenderNode,
+}
 
 // A render node filling the area given by [struct@Gsk.Path]
 // and [enum@Gsk.FillRule] with the child node.
 // parent: RenderNode
-FillNode :: struct {}
+FillNode :: struct {
+	using _: RenderNode,
+}
 
 // Renders a GSK rendernode tree with OpenGL.
 //
 // See [class@Gsk.Renderer].
 // parent: Renderer
-GLRenderer :: struct {}
+GLRenderer :: struct {
+	using _: Renderer,
+}
 
 // Implements a fragment shader using GLSL.
 //
@@ -1039,49 +1075,71 @@ GLRenderer :: struct {}
 // }
 // ```
 // parent: GObject.Object
-GLShader :: struct {}
+GLShader :: struct {
+	using _: gobject.Object,
+}
 
 // A render node using a GL shader when drawing its children nodes.
 // parent: RenderNode
-GLShaderNode :: struct {}
+GLShaderNode :: struct {
+	using _: RenderNode,
+}
 
 // A render node for an inset shadow.
 // parent: RenderNode
-InsetShadowNode :: struct {}
+InsetShadowNode :: struct {
+	using _: RenderNode,
+}
 
 // A render node that isolates its child from surrounding rendernodes.
 // parent: RenderNode
-IsolationNode :: struct {}
+IsolationNode :: struct {
+	using _: RenderNode,
+}
 
 // A render node for a linear gradient.
 // parent: RenderNode
-LinearGradientNode :: struct {}
+LinearGradientNode :: struct {
+	using _: RenderNode,
+}
 
 // A render node masking one child node with another.
 // parent: RenderNode
-MaskNode :: struct {}
+MaskNode :: struct {
+	using _: RenderNode,
+}
 
 // A GL based renderer.
 //
 // See [class@Gsk.Renderer].
 // parent: Renderer
-NglRenderer :: struct {}
+NglRenderer :: struct {
+	using _: Renderer,
+}
 
 // A render node controlling the opacity of its single child node.
 // parent: RenderNode
-OpacityNode :: struct {}
+OpacityNode :: struct {
+	using _: RenderNode,
+}
 
 // A render node for an outset shadow.
 // parent: RenderNode
-OutsetShadowNode :: struct {}
+OutsetShadowNode :: struct {
+	using _: RenderNode,
+}
 
 // A render node for a paste.
 // parent: RenderNode
-PasteNode :: struct {}
+PasteNode :: struct {
+	using _: RenderNode,
+}
 
 // A render node for a radial gradient.
 // parent: RenderNode
-RadialGradientNode :: struct {}
+RadialGradientNode :: struct {
+	using _: RenderNode,
+}
 
 // The basic block in a scene graph to be rendered using [class@Gsk.Renderer].
 //
@@ -1108,58 +1166,84 @@ RenderNode :: struct {}
 // in order to create the appropriate windowing system resources needed
 // to render the scene.
 // parent: GObject.Object
-Renderer :: struct {}
+Renderer :: struct {
+	using _: gobject.Object,
+}
 
 // A render node repeating its single child node.
 // parent: RenderNode
-RepeatNode :: struct {}
+RepeatNode :: struct {
+	using _: RenderNode,
+}
 
 // A render node for a repeating linear gradient.
 // parent: RenderNode
-RepeatingLinearGradientNode :: struct {}
+RepeatingLinearGradientNode :: struct {
+	using _: RenderNode,
+}
 
 // A render node for a repeating radial gradient.
 // parent: RenderNode
-RepeatingRadialGradientNode :: struct {}
+RepeatingRadialGradientNode :: struct {
+	using _: RenderNode,
+}
 
 // A render node applying a rounded rectangle clip to its single child.
 // parent: RenderNode
-RoundedClipNode :: struct {}
+RoundedClipNode :: struct {
+	using _: RenderNode,
+}
 
 // A render node drawing one or more shadows behind its single child node.
 // parent: RenderNode
-ShadowNode :: struct {}
+ShadowNode :: struct {
+	using _: RenderNode,
+}
 
 // A render node that will fill the area determined by stroking the the given
 // [struct@Gsk.Path] using the [struct@Gsk.Stroke] attributes.
 // parent: RenderNode
-StrokeNode :: struct {}
+StrokeNode :: struct {
+	using _: RenderNode,
+}
 
 // A render node that potentially diverts a part of the scene graph to a subsurface.
 // parent: RenderNode
-SubsurfaceNode :: struct {}
+SubsurfaceNode :: struct {
+	using _: RenderNode,
+}
 
 // A render node drawing a set of glyphs.
 // parent: RenderNode
-TextNode :: struct {}
+TextNode :: struct {
+	using _: RenderNode,
+}
 
 // A render node for a `GdkTexture`.
 // parent: RenderNode
-TextureNode :: struct {}
+TextureNode :: struct {
+	using _: RenderNode,
+}
 
 // A render node for a `GdkTexture`, with control over scaling.
 // parent: RenderNode
-TextureScaleNode :: struct {}
+TextureScaleNode :: struct {
+	using _: RenderNode,
+}
 
 // A render node applying a `GskTransform` to its single child node.
 // parent: RenderNode
-TransformNode :: struct {}
+TransformNode :: struct {
+	using _: RenderNode,
+}
 
 // Renders a GSK rendernode tree with Vulkan.
 //
 // This renderer will fail to realize if Vulkan is not supported.
 // parent: Renderer
-VulkanRenderer :: struct {}
+VulkanRenderer :: struct {
+	using _: Renderer,
+}
 
 // Makes the rectangle grow in every direction.
 //
@@ -1239,7 +1323,7 @@ foreign lib {
 	// If @string does not describe a valid transform, false
 	// is returned and `NULL` is put in @out_transform.
 	@(link_name = "gsk_transform_parse")
-	transform_parse :: proc(string_: cstring, out_transform: ^^Transform) -> b32 ---
+	transform_parse_c :: proc(string_: cstring, out_transform: ^^Transform) -> b32 ---
 	// Retrieves the render node stored inside a `GValue`,
 	// and acquires a reference to it.
 	// return transfer: full, nullable: true
@@ -1464,19 +1548,19 @@ foreign lib {
 	// is a single point at the origin, where the @bounds will also be set to
 	// the zero rectangle but true will be returned.
 	@(link_name = "gsk_path_get_bounds")
-	path_get_bounds :: proc(self: ^Path, bounds: ^graphene.Rect) -> b32 ---
+	path_get_bounds_c :: proc(self: ^Path, bounds: ^graphene.Rect) -> b32 ---
 	// Computes the closest point on the path to the given point.
 	//
 	// If there is no point closer than the given threshold,
 	// false is returned.
 	@(link_name = "gsk_path_get_closest_point")
-	path_get_closest_point :: proc(self: ^Path, point: ^graphene.Point, threshold: c.float, result: ^PathPoint, distance: ^c.float) -> b32 ---
+	path_get_closest_point_c :: proc(self: ^Path, point: ^graphene.Point, threshold: c.float, result: ^PathPoint, distance: ^c.float) -> b32 ---
 	// Gets the end point of the path.
 	//
 	// An empty path has no points, so false
 	// is returned in this case.
 	@(link_name = "gsk_path_get_end_point")
-	path_get_end_point :: proc(self: ^Path, result: ^PathPoint) -> b32 ---
+	path_get_end_point_c :: proc(self: ^Path, result: ^PathPoint) -> b32 ---
 	// Moves @point to the next vertex.
 	//
 	// An empty path has no points, so false
@@ -1494,7 +1578,7 @@ foreign lib {
 	// An empty path has no points, so false
 	// is returned in this case.
 	@(link_name = "gsk_path_get_start_point")
-	path_get_start_point :: proc(self: ^Path, result: ^PathPoint) -> b32 ---
+	path_get_start_point_c :: proc(self: ^Path, result: ^PathPoint) -> b32 ---
 	// Computes the bounds for stroking the given path with the
 	// given parameters.
 	//
@@ -1503,13 +1587,13 @@ foreign lib {
 	// to contain the area affected by the stroke, including protrusions
 	// like miters.
 	@(link_name = "gsk_path_get_stroke_bounds")
-	path_get_stroke_bounds :: proc(self: ^Path, stroke: ^Stroke, bounds: ^graphene.Rect) -> b32 ---
+	path_get_stroke_bounds_c :: proc(self: ^Path, stroke: ^Stroke, bounds: ^graphene.Rect) -> b32 ---
 	// Computes the tight bounds of the given path.
 	//
 	// This function works harder than [method@Gsk.Path.get_bounds] to
 	// produce the smallest possible bounds.
 	@(link_name = "gsk_path_get_tight_bounds")
-	path_get_tight_bounds :: proc(self: ^Path, bounds: ^graphene.Rect) -> b32 ---
+	path_get_tight_bounds_c :: proc(self: ^Path, bounds: ^graphene.Rect) -> b32 ---
 	// Returns whether a point is inside the fill area of a path.
 	//
 	// Note that this function assumes that filling a contour
@@ -1830,7 +1914,7 @@ foreign lib {
 	//
 	// An empty path has no points, so false is returned in that case.
 	@(link_name = "gsk_path_measure_get_point")
-	path_measure_get_point :: proc(self: ^PathMeasure, distance: c.float, result: ^PathPoint) -> b32 ---
+	path_measure_get_point_c :: proc(self: ^PathMeasure, distance: c.float, result: ^PathPoint) -> b32 ---
 	// Returns the tolerance that the measure was created with.
 	@(link_name = "gsk_path_measure_get_tolerance")
 	path_measure_get_tolerance :: proc(self: ^PathMeasure) -> c.float ---
@@ -1886,14 +1970,14 @@ foreign lib {
 	//   <img alt="Osculating circle" src="curvature-light.png">
 	// </picture>
 	@(link_name = "gsk_path_point_get_curvature")
-	path_point_get_curvature :: proc(point: ^PathPoint, path: ^Path, direction: PathDirection, center: ^graphene.Point) -> c.float ---
+	path_point_get_curvature_c :: proc(point: ^PathPoint, path: ^Path, direction: PathDirection, center: ^graphene.Point) -> c.float ---
 	// Returns the distance from the beginning of the path
 	// to the point.
 	@(link_name = "gsk_path_point_get_distance")
 	path_point_get_distance :: proc(point: ^PathPoint, measure: ^PathMeasure) -> c.float ---
 	// Gets the position of the point.
 	@(link_name = "gsk_path_point_get_position")
-	path_point_get_position :: proc(point: ^PathPoint, path: ^Path, position: ^graphene.Point) ---
+	path_point_get_position_c :: proc(point: ^PathPoint, path: ^Path, position: ^graphene.Point) ---
 	// Gets the direction of the tangent at a given point.
 	//
 	// This is a convenience variant of [method@Gsk.PathPoint.get_tangent]
@@ -1917,7 +2001,7 @@ foreign lib {
 	// path, [method@Gsk.PathPoint.get_rotation] may be more
 	// convenient to use.
 	@(link_name = "gsk_path_point_get_tangent")
-	path_point_get_tangent :: proc(point: ^PathPoint, path: ^Path, direction: PathDirection, tangent: ^graphene.Vec2) ---
+	path_point_get_tangent_c :: proc(point: ^PathPoint, path: ^Path, direction: PathDirection, tangent: ^graphene.Vec2) ---
 	@(link_name = "gsk_render_replay_get_type")
 	render_replay_get_type :: proc() -> c.size_t ---
 	// Creates a new replay object to replay nodes.
@@ -2124,7 +2208,7 @@ foreign lib {
 	// Gets the dash array in use.
 	// return transfer: none, nullable: true
 	@(link_name = "gsk_stroke_get_dash")
-	stroke_get_dash :: proc(self: ^Stroke, n_dash: ^c.size_t) -> [^]c.float ---
+	stroke_get_dash_c :: proc(self: ^Stroke, n_dash: ^c.size_t) -> [^]c.float ---
 	// Gets the dash offset.
 	@(link_name = "gsk_stroke_get_dash_offset")
 	stroke_get_dash_offset :: proc(self: ^Stroke) -> c.float ---
@@ -2339,7 +2423,7 @@ foreign lib {
 	// and a matrix type from other 2D drawing libraries, in particular
 	// Cairo.
 	@(link_name = "gsk_transform_to_2d")
-	transform_to_2d :: proc(self: ^Transform, out_xx: ^c.float, out_yx: ^c.float, out_xy: ^c.float, out_yy: ^c.float, out_dx: ^c.float, out_dy: ^c.float) ---
+	transform_to_2d_c :: proc(self: ^Transform, out_xx: ^c.float, out_yx: ^c.float, out_xy: ^c.float, out_yy: ^c.float, out_dx: ^c.float, out_dy: ^c.float) ---
 	// Converts a transform to 2D transformation factors.
 	//
 	// To recreate an equivalent transform from the factors returned
@@ -2359,7 +2443,7 @@ foreign lib {
 	//
 	// to check.
 	@(link_name = "gsk_transform_to_2d_components")
-	transform_to_2d_components :: proc(self: ^Transform, out_skew_x: ^c.float, out_skew_y: ^c.float, out_scale_x: ^c.float, out_scale_y: ^c.float, out_angle: ^c.float, out_dx: ^c.float, out_dy: ^c.float) ---
+	transform_to_2d_components_c :: proc(self: ^Transform, out_skew_x: ^c.float, out_skew_y: ^c.float, out_scale_x: ^c.float, out_scale_y: ^c.float, out_angle: ^c.float, out_dx: ^c.float, out_dy: ^c.float) ---
 	// Converts a transform to 2D affine transformation factors.
 	//
 	// To recreate an equivalent transform from the factors returned
@@ -2378,12 +2462,12 @@ foreign lib {
 	//
 	// to check.
 	@(link_name = "gsk_transform_to_affine")
-	transform_to_affine :: proc(self: ^Transform, out_scale_x: ^c.float, out_scale_y: ^c.float, out_dx: ^c.float, out_dy: ^c.float) ---
+	transform_to_affine_c :: proc(self: ^Transform, out_scale_x: ^c.float, out_scale_y: ^c.float, out_dx: ^c.float, out_dy: ^c.float) ---
 	// Computes the 4x4 matrix for the transform.
 	//
 	// The previous value of @out_matrix will be ignored.
 	@(link_name = "gsk_transform_to_matrix")
-	transform_to_matrix :: proc(self: ^Transform, out_matrix: ^graphene.Matrix) ---
+	transform_to_matrix_c :: proc(self: ^Transform, out_matrix: ^graphene.Matrix) ---
 	// Converts the transform into a human-readable string.
 	//
 	// The resulting string can be parsed with [func@Gsk.Transform.parse].
@@ -2401,7 +2485,7 @@ foreign lib {
 	//
 	// to check.
 	@(link_name = "gsk_transform_to_translate")
-	transform_to_translate :: proc(self: ^Transform, out_dx: ^c.float, out_dy: ^c.float) ---
+	transform_to_translate_c :: proc(self: ^Transform, out_dx: ^c.float, out_dy: ^c.float) ---
 	// Applies all the operations from @other to @next.
 	//
 	// This function consumes @next. Use [method@Gsk.Transform.ref] first
@@ -2415,10 +2499,10 @@ foreign lib {
 	//
 	// The input and output rect may point to the same rectangle.
 	@(link_name = "gsk_transform_transform_bounds")
-	transform_transform_bounds :: proc(self: ^Transform, rect: ^graphene.Rect, out_rect: ^graphene.Rect) ---
+	transform_transform_bounds_c :: proc(self: ^Transform, rect: ^graphene.Rect, out_rect: ^graphene.Rect) ---
 	// Transforms a point using the given transform.
 	@(link_name = "gsk_transform_transform_point")
-	transform_transform_point :: proc(self: ^Transform, point: ^graphene.Point, out_point: ^graphene.Point) ---
+	transform_transform_point_c :: proc(self: ^Transform, point: ^graphene.Point, out_point: ^graphene.Point) ---
 	// Translates @next in 2-dimensional space by @point.
 	//
 	// This function consumes @next. Use [method@Gsk.Transform.ref] first
@@ -2503,7 +2587,7 @@ foreign lib {
 	// support.
 	// return transfer: full, nullable: false
 	@(link_name = "gsk_broadway_renderer_new")
-	broadway_renderer_new :: proc() -> ^Renderer ---
+	broadway_renderer_new :: proc() -> ^BroadwayRenderer ---
 	@(link_name = "gsk_cairo_node_get_type")
 	cairo_node_get_type :: proc() -> c.size_t ---
 	// Creates a `GskRenderNode` that will render a cairo surface
@@ -2536,7 +2620,7 @@ foreign lib {
 	// avoided.
 	// return transfer: full, nullable: false
 	@(link_name = "gsk_cairo_renderer_new")
-	cairo_renderer_new :: proc() -> ^Renderer ---
+	cairo_renderer_new :: proc() -> ^CairoRenderer ---
 	@(link_name = "gsk_clip_node_get_type")
 	clip_node_get_type :: proc() -> c.size_t ---
 	// Creates a `GskRenderNode` that will clip the @child to the area
@@ -2652,7 +2736,7 @@ foreign lib {
 	conic_gradient_node_get_center :: proc(node: ^ConicGradientNode) -> ^graphene.Point ---
 	// Retrieves the color stops in the gradient.
 	@(link_name = "gsk_conic_gradient_node_get_color_stops")
-	conic_gradient_node_get_color_stops :: proc(node: ^ConicGradientNode, n_stops: ^c.size_t) -> [^]ColorStop ---
+	conic_gradient_node_get_color_stops_c :: proc(node: ^ConicGradientNode, n_stops: ^c.size_t) -> [^]ColorStop ---
 	// Retrieves the number of color stops in the gradient.
 	@(link_name = "gsk_conic_gradient_node_get_n_color_stops")
 	conic_gradient_node_get_n_color_stops :: proc(node: ^ConicGradientNode) -> c.size_t ---
@@ -2737,7 +2821,7 @@ foreign lib {
 	// Creates an instance of the GL renderer.
 	// return transfer: full, nullable: false
 	@(link_name = "gsk_gl_renderer_new")
-	gl_renderer_new :: proc() -> ^Renderer ---
+	gl_renderer_new :: proc() -> ^GLRenderer ---
 	@(link_name = "gsk_gl_shader_get_type")
 	gl_shader_get_type :: proc() -> c.size_t ---
 	// Creates a `GskGLShader` that will render pixels using the specified code.
@@ -2761,7 +2845,7 @@ foreign lib {
 	// want to call this from the realize signal of a widget, or during
 	// widget snapshot.
 	@(link_name = "gsk_gl_shader_compile")
-	gl_shader_compile :: proc(shader: ^GLShader, renderer: ^Renderer, error_: ^^glib.Error) -> b32 ---
+	gl_shader_compile_c :: proc(shader: ^GLShader, renderer: ^Renderer, error_: ^^glib.Error) -> b32 ---
 	// Looks for a uniform by the name @name, and returns the index
 	// of the uniform, or -1 if it was not found.
 	@(link_name = "gsk_gl_shader_find_uniform_by_name")
@@ -2925,7 +3009,7 @@ foreign lib {
 	linear_gradient_node_new_c :: proc(bounds: ^graphene.Rect, start: ^graphene.Point, end: ^graphene.Point, color_stops: [^]ColorStop, n_color_stops: c.size_t) -> ^LinearGradientNode ---
 	// Retrieves the color stops in the gradient.
 	@(link_name = "gsk_linear_gradient_node_get_color_stops")
-	linear_gradient_node_get_color_stops :: proc(node: ^LinearGradientNode, n_stops: ^c.size_t) -> [^]ColorStop ---
+	linear_gradient_node_get_color_stops_c :: proc(node: ^LinearGradientNode, n_stops: ^c.size_t) -> [^]ColorStop ---
 	// Retrieves the final point of the linear gradient.
 	@(link_name = "gsk_linear_gradient_node_get_end")
 	linear_gradient_node_get_end :: proc(node: ^LinearGradientNode) -> ^graphene.Point ---
@@ -2962,7 +3046,7 @@ foreign lib {
 	// Same as gsk_gl_renderer_new().
 	// return transfer: full, nullable: false
 	@(link_name = "gsk_ngl_renderer_new")
-	ngl_renderer_new :: proc() -> ^Renderer ---
+	ngl_renderer_new :: proc() -> ^NglRenderer ---
 	@(link_name = "gsk_opacity_node_get_type")
 	opacity_node_get_type :: proc() -> c.size_t ---
 	// Creates a `GskRenderNode` that will drawn the @child with reduced
@@ -3034,7 +3118,7 @@ foreign lib {
 	radial_gradient_node_get_center :: proc(node: ^RadialGradientNode) -> ^graphene.Point ---
 	// Retrieves the color stops in the gradient.
 	@(link_name = "gsk_radial_gradient_node_get_color_stops")
-	radial_gradient_node_get_color_stops :: proc(node: ^RadialGradientNode, n_stops: ^c.size_t) -> [^]ColorStop ---
+	radial_gradient_node_get_color_stops_c :: proc(node: ^RadialGradientNode, n_stops: ^c.size_t) -> [^]ColorStop ---
 	// Retrieves the end value for the gradient.
 	@(link_name = "gsk_radial_gradient_node_get_end")
 	radial_gradient_node_get_end :: proc(node: ^RadialGradientNode) -> c.float ---
@@ -3069,7 +3153,7 @@ foreign lib {
 	//
 	// The node will not draw outside of its boundaries.
 	@(link_name = "gsk_render_node_get_bounds")
-	render_node_get_bounds :: proc(node: ^RenderNode, bounds: ^graphene.Rect) ---
+	render_node_get_bounds_c :: proc(node: ^RenderNode, bounds: ^graphene.Rect) ---
 	// Gets a list of all children nodes of the rendernode.
 	//
 	// Keep in mind that for various rendernodes, their children have different
@@ -3077,7 +3161,7 @@ foreign lib {
 	// thse semantics, don't use this function, use the specific getters instead.
 	// return transfer: none, nullable: true
 	@(link_name = "gsk_render_node_get_children")
-	render_node_get_children :: proc(self: ^RenderNode, n_children: ^c.size_t) -> [^]^RenderNode ---
+	render_node_get_children_c :: proc(self: ^RenderNode, n_children: ^c.size_t) -> [^]^RenderNode ---
 	// Returns the type of the render node.
 	@(link_name = "gsk_render_node_get_node_type")
 	render_node_get_node_type :: proc(node: ^RenderNode) -> RenderNodeType ---
@@ -3090,7 +3174,7 @@ foreign lib {
 	//
 	// The rectangle will be fully contained in the bounds of the node.
 	@(link_name = "gsk_render_node_get_opaque_rect")
-	render_node_get_opaque_rect :: proc(self: ^RenderNode, out_opaque: ^graphene.Rect) -> b32 ---
+	render_node_get_opaque_rect_c :: proc(self: ^RenderNode, out_opaque: ^graphene.Rect) -> b32 ---
 	// Acquires a reference on the given `GskRenderNode`.
 	// return transfer: full, nullable: false
 	@(link_name = "gsk_render_node_ref")
@@ -3121,7 +3205,7 @@ foreign lib {
 	// It is mostly intended for use inside a debugger to quickly dump a render
 	// node to a file for later inspection.
 	@(link_name = "gsk_render_node_write_to_file")
-	render_node_write_to_file :: proc(node: ^RenderNode, filename: cstring, error_: ^^glib.Error) -> b32 ---
+	render_node_write_to_file_c :: proc(node: ^RenderNode, filename: cstring, error_: ^^glib.Error) -> b32 ---
 	// Loads data previously created via [method@Gsk.RenderNode.serialize].
 	//
 	// For a discussion of the supported format, see that function.
@@ -3159,13 +3243,13 @@ foreign lib {
 	// Note that it is mandatory to call [method@Gsk.Renderer.unrealize]
 	// before destroying the renderer.
 	@(link_name = "gsk_renderer_realize")
-	renderer_realize :: proc(renderer: ^Renderer, surface: ^gdk.Surface, error_: ^^glib.Error) -> b32 ---
+	renderer_realize_c :: proc(renderer: ^Renderer, surface: ^gdk.Surface, error_: ^^glib.Error) -> b32 ---
 	// Creates the resources needed by the renderer.
 	//
 	// Note that it is mandatory to call [method@Gsk.Renderer.unrealize]
 	// before destroying the renderer.
 	@(link_name = "gsk_renderer_realize_for_display")
-	renderer_realize_for_display :: proc(renderer: ^Renderer, display: ^gdk.Display, error_: ^^glib.Error) -> b32 ---
+	renderer_realize_for_display_c :: proc(renderer: ^Renderer, display: ^gdk.Display, error_: ^^glib.Error) -> b32 ---
 	// Renders the scene graph, described by a tree of `GskRenderNode` instances
 	// to the renderer's surface, ensuring that the given region gets redrawn.
 	//
@@ -3311,7 +3395,7 @@ foreign lib {
 	text_node_get_font :: proc(node: ^TextNode) -> ^pango.Font ---
 	// Retrieves the glyph information in the @node.
 	@(link_name = "gsk_text_node_get_glyphs")
-	text_node_get_glyphs :: proc(node: ^TextNode, n_glyphs: ^c.uint) -> [^]pango.GlyphInfo ---
+	text_node_get_glyphs_c :: proc(node: ^TextNode, n_glyphs: ^c.uint) -> [^]pango.GlyphInfo ---
 	// Retrieves the number of glyphs in the text node.
 	@(link_name = "gsk_text_node_get_num_glyphs")
 	text_node_get_num_glyphs :: proc(node: ^TextNode) -> c.uint ---
@@ -3388,9 +3472,18 @@ foreign lib {
 	// Vulkan support.
 	// return transfer: full, nullable: false
 	@(link_name = "gsk_vulkan_renderer_new")
-	vulkan_renderer_new :: proc() -> ^Renderer ---
+	vulkan_renderer_new :: proc() -> ^VulkanRenderer ---
 }
 
+transform_parse_vals :: proc(string_: cstring) -> (^Transform, bool) {
+	out_out_transform: ^Transform
+	res := transform_parse_c(string_, &out_out_transform)
+	return out_out_transform, bool(res)
+}
+transform_parse :: proc {
+	transform_parse_c,
+	transform_parse_vals,
+}
 component_transfer_new_discrete_slice :: proc(values: []c.float) -> ^ComponentTransfer {
 	return component_transfer_new_discrete_c(c.uint(len(values)), raw_data(values))
 }
@@ -3405,12 +3498,257 @@ component_transfer_new_table :: proc {
 	component_transfer_new_table_c,
 	component_transfer_new_table_slice,
 }
+path_get_bounds_vals :: proc(self: ^Path) -> (graphene.Rect, bool) {
+	out_bounds: graphene.Rect
+	res := path_get_bounds_c(self, &out_bounds)
+	return out_bounds, bool(res)
+}
+path_get_bounds :: proc {
+	path_get_bounds_c,
+	path_get_bounds_vals,
+}
+path_get_closest_point_vals :: proc(
+	self: ^Path,
+	point: ^graphene.Point,
+	threshold: c.float,
+) -> (
+	PathPoint,
+	c.float,
+	bool,
+) {
+	out_result: PathPoint
+	out_distance: c.float
+	res := path_get_closest_point_c(self, point, threshold, &out_result, &out_distance)
+	return out_result, out_distance, bool(res)
+}
+path_get_closest_point :: proc {
+	path_get_closest_point_c,
+	path_get_closest_point_vals,
+}
+path_get_end_point_vals :: proc(self: ^Path) -> (PathPoint, bool) {
+	out_result: PathPoint
+	res := path_get_end_point_c(self, &out_result)
+	return out_result, bool(res)
+}
+path_get_end_point :: proc {
+	path_get_end_point_c,
+	path_get_end_point_vals,
+}
+path_get_start_point_vals :: proc(self: ^Path) -> (PathPoint, bool) {
+	out_result: PathPoint
+	res := path_get_start_point_c(self, &out_result)
+	return out_result, bool(res)
+}
+path_get_start_point :: proc {
+	path_get_start_point_c,
+	path_get_start_point_vals,
+}
+path_get_stroke_bounds_vals :: proc(self: ^Path, stroke: ^Stroke) -> (graphene.Rect, bool) {
+	out_bounds: graphene.Rect
+	res := path_get_stroke_bounds_c(self, stroke, &out_bounds)
+	return out_bounds, bool(res)
+}
+path_get_stroke_bounds :: proc {
+	path_get_stroke_bounds_c,
+	path_get_stroke_bounds_vals,
+}
+path_get_tight_bounds_vals :: proc(self: ^Path) -> (graphene.Rect, bool) {
+	out_bounds: graphene.Rect
+	res := path_get_tight_bounds_c(self, &out_bounds)
+	return out_bounds, bool(res)
+}
+path_get_tight_bounds :: proc {
+	path_get_tight_bounds_c,
+	path_get_tight_bounds_vals,
+}
+path_measure_get_point_vals :: proc(self: ^PathMeasure, distance: c.float) -> (PathPoint, bool) {
+	out_result: PathPoint
+	res := path_measure_get_point_c(self, distance, &out_result)
+	return out_result, bool(res)
+}
+path_measure_get_point :: proc {
+	path_measure_get_point_c,
+	path_measure_get_point_vals,
+}
+path_point_get_curvature_vals :: proc(
+	point: ^PathPoint,
+	path: ^Path,
+	direction: PathDirection,
+) -> (
+	c.float,
+	graphene.Point,
+) {
+	out_center: graphene.Point
+	res := path_point_get_curvature_c(point, path, direction, &out_center)
+	return res, out_center
+}
+path_point_get_curvature :: proc {
+	path_point_get_curvature_c,
+	path_point_get_curvature_vals,
+}
+path_point_get_position_vals :: proc(point: ^PathPoint, path: ^Path) -> graphene.Point {
+	out_position: graphene.Point
+	path_point_get_position_c(point, path, &out_position)
+	return out_position
+}
+path_point_get_position :: proc {
+	path_point_get_position_c,
+	path_point_get_position_vals,
+}
+path_point_get_tangent_vals :: proc(
+	point: ^PathPoint,
+	path: ^Path,
+	direction: PathDirection,
+) -> graphene.Vec2 {
+	out_tangent: graphene.Vec2
+	path_point_get_tangent_c(point, path, direction, &out_tangent)
+	return out_tangent
+}
+path_point_get_tangent :: proc {
+	path_point_get_tangent_c,
+	path_point_get_tangent_vals,
+}
+stroke_get_dash_out_slice :: proc(self: ^Stroke) -> []c.float {
+	out_len: c.size_t
+	ptr := stroke_get_dash_c(self, &out_len)
+	if ptr == nil || out_len <= 0 {
+		return nil
+	}
+	return ptr[:int(out_len)]
+}
+stroke_get_dash :: proc {
+	stroke_get_dash_c,
+	stroke_get_dash_out_slice,
+}
 stroke_set_dash_slice :: proc(self: ^Stroke, dash: []c.float) {
 	stroke_set_dash_c(self, raw_data(dash), c.size_t(len(dash)))
 }
 stroke_set_dash :: proc {
 	stroke_set_dash_c,
 	stroke_set_dash_slice,
+}
+transform_to_2d_vals :: proc(
+	self: ^Transform,
+) -> (
+	c.float,
+	c.float,
+	c.float,
+	c.float,
+	c.float,
+	c.float,
+) {
+	out_out_xx: c.float
+	out_out_yx: c.float
+	out_out_xy: c.float
+	out_out_yy: c.float
+	out_out_dx: c.float
+	out_out_dy: c.float
+	transform_to_2d_c(
+		self,
+		&out_out_xx,
+		&out_out_yx,
+		&out_out_xy,
+		&out_out_yy,
+		&out_out_dx,
+		&out_out_dy,
+	)
+	return out_out_xx, out_out_yx, out_out_xy, out_out_yy, out_out_dx, out_out_dy
+}
+transform_to_2d :: proc {
+	transform_to_2d_c,
+	transform_to_2d_vals,
+}
+transform_to_2d_components_vals :: proc(
+	self: ^Transform,
+) -> (
+	c.float,
+	c.float,
+	c.float,
+	c.float,
+	c.float,
+	c.float,
+	c.float,
+) {
+	out_out_skew_x: c.float
+	out_out_skew_y: c.float
+	out_out_scale_x: c.float
+	out_out_scale_y: c.float
+	out_out_angle: c.float
+	out_out_dx: c.float
+	out_out_dy: c.float
+	transform_to_2d_components_c(
+		self,
+		&out_out_skew_x,
+		&out_out_skew_y,
+		&out_out_scale_x,
+		&out_out_scale_y,
+		&out_out_angle,
+		&out_out_dx,
+		&out_out_dy,
+	)
+	return out_out_skew_x,
+		out_out_skew_y,
+		out_out_scale_x,
+		out_out_scale_y,
+		out_out_angle,
+		out_out_dx,
+		out_out_dy
+}
+transform_to_2d_components :: proc {
+	transform_to_2d_components_c,
+	transform_to_2d_components_vals,
+}
+transform_to_affine_vals :: proc(self: ^Transform) -> (c.float, c.float, c.float, c.float) {
+	out_out_scale_x: c.float
+	out_out_scale_y: c.float
+	out_out_dx: c.float
+	out_out_dy: c.float
+	transform_to_affine_c(self, &out_out_scale_x, &out_out_scale_y, &out_out_dx, &out_out_dy)
+	return out_out_scale_x, out_out_scale_y, out_out_dx, out_out_dy
+}
+transform_to_affine :: proc {
+	transform_to_affine_c,
+	transform_to_affine_vals,
+}
+transform_to_matrix_vals :: proc(self: ^Transform) -> graphene.Matrix {
+	out_out_matrix: graphene.Matrix
+	transform_to_matrix_c(self, &out_out_matrix)
+	return out_out_matrix
+}
+transform_to_matrix :: proc {
+	transform_to_matrix_c,
+	transform_to_matrix_vals,
+}
+transform_to_translate_vals :: proc(self: ^Transform) -> (c.float, c.float) {
+	out_out_dx: c.float
+	out_out_dy: c.float
+	transform_to_translate_c(self, &out_out_dx, &out_out_dy)
+	return out_out_dx, out_out_dy
+}
+transform_to_translate :: proc {
+	transform_to_translate_c,
+	transform_to_translate_vals,
+}
+transform_transform_bounds_vals :: proc(self: ^Transform, rect: ^graphene.Rect) -> graphene.Rect {
+	out_out_rect: graphene.Rect
+	transform_transform_bounds_c(self, rect, &out_out_rect)
+	return out_out_rect
+}
+transform_transform_bounds :: proc {
+	transform_transform_bounds_c,
+	transform_transform_bounds_vals,
+}
+transform_transform_point_vals :: proc(
+	self: ^Transform,
+	point: ^graphene.Point,
+) -> graphene.Point {
+	out_out_point: graphene.Point
+	transform_transform_point_c(self, point, &out_out_point)
+	return out_out_point
+}
+transform_transform_point :: proc {
+	transform_transform_point_c,
+	transform_transform_point_vals,
 }
 conic_gradient_node_new_slice :: proc(
 	bounds: ^graphene.Rect,
@@ -3430,12 +3768,33 @@ conic_gradient_node_new :: proc {
 	conic_gradient_node_new_c,
 	conic_gradient_node_new_slice,
 }
+conic_gradient_node_get_color_stops_out_slice :: proc(node: ^ConicGradientNode) -> []ColorStop {
+	out_len: c.size_t
+	ptr := conic_gradient_node_get_color_stops_c(node, &out_len)
+	if ptr == nil || out_len <= 0 {
+		return nil
+	}
+	return ptr[:int(out_len)]
+}
+conic_gradient_node_get_color_stops :: proc {
+	conic_gradient_node_get_color_stops_c,
+	conic_gradient_node_get_color_stops_out_slice,
+}
 container_node_new_slice :: proc(children: []^RenderNode) -> ^ContainerNode {
 	return container_node_new_c(raw_data(children), c.uint(len(children)))
 }
 container_node_new :: proc {
 	container_node_new_c,
 	container_node_new_slice,
+}
+gl_shader_compile_err :: proc(shader: ^GLShader, renderer: ^Renderer) -> (b32, ^glib.Error) {
+	err: ^glib.Error
+	res := gl_shader_compile_c(shader, renderer, &err)
+	return res, err
+}
+gl_shader_compile :: proc {
+	gl_shader_compile_c,
+	gl_shader_compile_err,
 }
 gl_shader_node_new_slice :: proc(
 	shader: ^GLShader,
@@ -3467,6 +3826,18 @@ linear_gradient_node_new :: proc {
 	linear_gradient_node_new_c,
 	linear_gradient_node_new_slice,
 }
+linear_gradient_node_get_color_stops_out_slice :: proc(node: ^LinearGradientNode) -> []ColorStop {
+	out_len: c.size_t
+	ptr := linear_gradient_node_get_color_stops_c(node, &out_len)
+	if ptr == nil || out_len <= 0 {
+		return nil
+	}
+	return ptr[:int(out_len)]
+}
+linear_gradient_node_get_color_stops :: proc {
+	linear_gradient_node_get_color_stops_c,
+	linear_gradient_node_get_color_stops_out_slice,
+}
 radial_gradient_node_new_slice :: proc(
 	bounds: ^graphene.Rect,
 	center: ^graphene.Point,
@@ -3490,6 +3861,81 @@ radial_gradient_node_new_slice :: proc(
 radial_gradient_node_new :: proc {
 	radial_gradient_node_new_c,
 	radial_gradient_node_new_slice,
+}
+radial_gradient_node_get_color_stops_out_slice :: proc(node: ^RadialGradientNode) -> []ColorStop {
+	out_len: c.size_t
+	ptr := radial_gradient_node_get_color_stops_c(node, &out_len)
+	if ptr == nil || out_len <= 0 {
+		return nil
+	}
+	return ptr[:int(out_len)]
+}
+radial_gradient_node_get_color_stops :: proc {
+	radial_gradient_node_get_color_stops_c,
+	radial_gradient_node_get_color_stops_out_slice,
+}
+render_node_get_bounds_vals :: proc(node: ^RenderNode) -> graphene.Rect {
+	out_bounds: graphene.Rect
+	render_node_get_bounds_c(node, &out_bounds)
+	return out_bounds
+}
+render_node_get_bounds :: proc {
+	render_node_get_bounds_c,
+	render_node_get_bounds_vals,
+}
+render_node_get_children_out_slice :: proc(self: ^RenderNode) -> []^RenderNode {
+	out_len: c.size_t
+	ptr := render_node_get_children_c(self, &out_len)
+	if ptr == nil || out_len <= 0 {
+		return nil
+	}
+	return ptr[:int(out_len)]
+}
+render_node_get_children :: proc {
+	render_node_get_children_c,
+	render_node_get_children_out_slice,
+}
+render_node_get_opaque_rect_vals :: proc(self: ^RenderNode) -> (graphene.Rect, bool) {
+	out_out_opaque: graphene.Rect
+	res := render_node_get_opaque_rect_c(self, &out_out_opaque)
+	return out_out_opaque, bool(res)
+}
+render_node_get_opaque_rect :: proc {
+	render_node_get_opaque_rect_c,
+	render_node_get_opaque_rect_vals,
+}
+render_node_write_to_file_err :: proc(node: ^RenderNode, filename: cstring) -> (b32, ^glib.Error) {
+	err: ^glib.Error
+	res := render_node_write_to_file_c(node, filename, &err)
+	return res, err
+}
+render_node_write_to_file :: proc {
+	render_node_write_to_file_c,
+	render_node_write_to_file_err,
+}
+renderer_realize_err :: proc(renderer: ^Renderer, surface: ^gdk.Surface) -> (b32, ^glib.Error) {
+	err: ^glib.Error
+	res := renderer_realize_c(renderer, surface, &err)
+	return res, err
+}
+renderer_realize :: proc {
+	renderer_realize_c,
+	renderer_realize_err,
+}
+renderer_realize_for_display_err :: proc(
+	renderer: ^Renderer,
+	display: ^gdk.Display,
+) -> (
+	b32,
+	^glib.Error,
+) {
+	err: ^glib.Error
+	res := renderer_realize_for_display_c(renderer, display, &err)
+	return res, err
+}
+renderer_realize_for_display :: proc {
+	renderer_realize_for_display_c,
+	renderer_realize_for_display_err,
 }
 repeating_linear_gradient_node_new_slice :: proc(
 	bounds: ^graphene.Rect,
@@ -3539,6 +3985,18 @@ shadow_node_new_slice :: proc(child: ^RenderNode, shadows: []Shadow) -> ^ShadowN
 shadow_node_new :: proc {
 	shadow_node_new_c,
 	shadow_node_new_slice,
+}
+text_node_get_glyphs_out_slice :: proc(node: ^TextNode) -> []pango.GlyphInfo {
+	out_len: c.uint
+	ptr := text_node_get_glyphs_c(node, &out_len)
+	if ptr == nil || out_len <= 0 {
+		return nil
+	}
+	return ptr[:int(out_len)]
+}
+text_node_get_glyphs :: proc {
+	text_node_get_glyphs_c,
+	text_node_get_glyphs_out_slice,
 }
 
 PROP_GLSHADER_RESOURCE :: "resource"

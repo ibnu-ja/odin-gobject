@@ -1177,7 +1177,9 @@ WrapLayoutClass :: struct {
 // `AdwAboutDialog` has a main CSS node with the name `dialog` and the
 // style class `.about`.
 // parent: Dialog
-AboutDialog :: struct {}
+AboutDialog :: struct {
+	using _: Dialog,
+}
 
 // A window showing information about the application.
 //
@@ -1345,7 +1347,9 @@ AboutDialog :: struct {}
 // `AdwAboutWindow` has a main CSS node with the name `window` and the
 // style class `.about`.
 // parent: Window
-AboutWindow :: struct {}
+AboutWindow :: struct {
+	using _: Window,
+}
 
 // A [class@Gtk.ListBoxRow] used to present actions.
 //
@@ -1397,7 +1401,7 @@ AboutWindow :: struct {}
 // becomes monospace, not the title or any extra widgets.
 // parent: PreferencesRow
 ActionRow :: struct {
-	parent_instance: PreferencesRow,
+	using _: PreferencesRow,
 }
 
 // A dialog presenting a message or a question.
@@ -1532,7 +1536,7 @@ ActionRow :: struct {
 // ```
 // parent: Dialog
 AlertDialog :: struct {
-	parent_instance: Dialog,
+	using _: Dialog,
 }
 
 // A base class for animations.
@@ -1582,12 +1586,14 @@ AlertDialog :: struct {
 // `AdwAnimation` object can be reused.
 // parent: GObject.Object
 Animation :: struct {
-	parent_instance: gobject.Object,
+	using _: gobject.Object,
 }
 
 // Represents a value [class@Animation] can animate.
 // parent: GObject.Object
-AnimationTarget :: struct {}
+AnimationTarget :: struct {
+	using _: gobject.Object,
+}
 
 // A base class for Adwaita applications.
 //
@@ -1636,7 +1642,7 @@ AnimationTarget :: struct {}
 //       contrast preference is enabled.
 // parent: Gtk.Application
 Application :: struct {
-	parent_instance: gtk.Application,
+	using _: gtk.Application,
 }
 
 // A freeform application window.
@@ -1672,7 +1678,7 @@ Application :: struct {
 // visual glitches.
 // parent: Gtk.ApplicationWindow
 ApplicationWindow :: struct {
-	parent_instance: gtk.ApplicationWindow,
+	using _: gtk.ApplicationWindow,
 }
 
 // A widget displaying an image, with a generated fallback.
@@ -1703,7 +1709,9 @@ ApplicationWindow :: struct {
 //
 // `AdwAvatar` uses the [enum@Gtk.AccessibleRole.img] role.
 // parent: Gtk.Widget
-Avatar :: struct {}
+Avatar :: struct {
+	using _: gtk.Widget,
+}
 
 // A bar with contextual information.
 //
@@ -1734,7 +1742,9 @@ Avatar :: struct {}
 //
 // `AdwBanner` has a main CSS node with the name `banner`.
 // parent: Gtk.Widget
-Banner :: struct {}
+Banner :: struct {
+	using _: gtk.Widget,
+}
 
 // A widget with one child.
 //
@@ -1750,7 +1760,7 @@ Banner :: struct {}
 // for handling a single child widget.
 // parent: Gtk.Widget
 Bin :: struct {
-	parent_instance: gtk.Widget,
+	using _: gtk.Widget,
 }
 
 // A bottom sheet with an optional bottom bar.
@@ -1826,7 +1836,9 @@ Bin :: struct {
 // “bottom-bar”. Specifying “content” or omitting the child type results in
 // setting the content child.
 // parent: Gtk.Widget
-BottomSheet :: struct {}
+BottomSheet :: struct {
+	using _: gtk.Widget,
+}
 
 // Describes a breakpoint for [class@Window] or [class@Dialog].
 //
@@ -1875,7 +1887,9 @@ BottomSheet :: struct {}
 // </object>
 // ```
 // parent: GObject.Object
-Breakpoint :: struct {}
+Breakpoint :: struct {
+	using _: gobject.Object,
+}
 
 // A widget that changes layout based on available size.
 //
@@ -1990,7 +2004,7 @@ Breakpoint :: struct {}
 // See [class@Breakpoint] documentation for details.
 // parent: Gtk.Widget
 BreakpointBin :: struct {
-	parent_instance: gtk.Widget,
+	using _: gtk.Widget,
 }
 
 // A helper widget for creating buttons.
@@ -2041,7 +2055,9 @@ BreakpointBin :: struct {
 //
 // `AdwButtonContent` uses the [enum@Gtk.AccessibleRole.group] role.
 // parent: Gtk.Widget
-ButtonContent :: struct {}
+ButtonContent :: struct {
+	using _: gtk.Widget,
+}
 
 // A [class@Gtk.ListBoxRow] that looks like a button.
 //
@@ -2088,12 +2104,16 @@ ButtonContent :: struct {}
 //   <img src="button-row-destructive-action.png" alt="button-row-destructive-action">
 // </picture>
 // parent: PreferencesRow
-ButtonRow :: struct {}
+ButtonRow :: struct {
+	using _: PreferencesRow,
+}
 
 // An [class@AnimationTarget] that calls a given callback during the
 // animation.
 // parent: AnimationTarget
-CallbackAnimationTarget :: struct {}
+CallbackAnimationTarget :: struct {
+	using _: AnimationTarget,
+}
 
 // A paginated scrolling widget.
 //
@@ -2112,7 +2132,9 @@ CallbackAnimationTarget :: struct {}
 //
 // `AdwCarousel` has a single CSS node with name `carousel`.
 // parent: Gtk.Widget
-Carousel :: struct {}
+Carousel :: struct {
+	using _: gtk.Widget,
+}
 
 // A dots indicator for [class@Carousel].
 //
@@ -2133,7 +2155,9 @@ Carousel :: struct {}
 // `AdwCarouselIndicatorDots` has a single CSS node with name
 // `carouselindicatordots`.
 // parent: Gtk.Widget
-CarouselIndicatorDots :: struct {}
+CarouselIndicatorDots :: struct {
+	using _: gtk.Widget,
+}
 
 // A lines indicator for [class@Carousel].
 //
@@ -2153,7 +2177,9 @@ CarouselIndicatorDots :: struct {}
 // `AdwCarouselIndicatorLines` has a single CSS node with name
 // `carouselindicatorlines`.
 // parent: Gtk.Widget
-CarouselIndicatorLines :: struct {}
+CarouselIndicatorLines :: struct {
+	using _: gtk.Widget,
+}
 
 // A widget constraining its child to a given size.
 //
@@ -2183,7 +2209,9 @@ CarouselIndicatorLines :: struct {}
 //
 // `AdwClamp` has a single CSS node with name `clamp`.
 // parent: Gtk.Widget
-Clamp :: struct {}
+Clamp :: struct {
+	using _: gtk.Widget,
+}
 
 // A layout manager constraining its children to a given size.
 //
@@ -2209,7 +2237,9 @@ Clamp :: struct {}
 //
 // See also: [class@Clamp], [class@ClampScrollable].
 // parent: Gtk.LayoutManager
-ClampLayout :: struct {}
+ClampLayout :: struct {
+	using _: gtk.LayoutManager,
+}
 
 // A scrollable [class@Clamp].
 //
@@ -2221,7 +2251,9 @@ ClampLayout :: struct {}
 //
 // See also: [class@ClampLayout].
 // parent: Gtk.Widget
-ClampScrollable :: struct {}
+ClampScrollable :: struct {
+	using _: gtk.Widget,
+}
 
 // A [class@Gtk.ListBoxRow] used to choose from a list of items.
 //
@@ -2272,7 +2304,7 @@ ClampScrollable :: struct {}
 // `AdwComboRow` uses the [enum@Gtk.AccessibleRole.combo-box] role.
 // parent: ActionRow
 ComboRow :: struct {
-	parent_instance: ActionRow,
+	using _: ActionRow,
 }
 
 // A binding between a [class@GObject.Object] property and a CSS class on a
@@ -2322,7 +2354,9 @@ ComboRow :: struct {
 // release a binding, instead of relying on the last reference on the binding,
 // source, and target instances to drop.
 // parent: GObject.Object
-CssClassBinding :: struct {}
+CssClassBinding :: struct {
+	using _: gobject.Object,
+}
 
 // An adaptive dialog container.
 //
@@ -2383,7 +2417,7 @@ CssClassBinding :: struct {}
 // [property@Gtk.Widget:height-request] properties must be set manually.
 // parent: Gtk.Widget
 Dialog :: struct {
-	parent_instance: gtk.Widget,
+	using _: gtk.Widget,
 }
 
 // A [class@Gtk.ListBoxRow] with an embedded text entry.
@@ -2422,18 +2456,22 @@ Dialog :: struct {
 // class.
 // parent: PreferencesRow
 EntryRow :: struct {
-	parent_instance: PreferencesRow,
+	using _: PreferencesRow,
 }
 
 // `AdwEnumListItem` is the type of items in a [class@EnumListModel].
 // parent: GObject.Object
-EnumListItem :: struct {}
+EnumListItem :: struct {
+	using _: gobject.Object,
+}
 
 // A [iface@Gio.ListModel] representing values of a given enum.
 //
 // `AdwEnumListModel` contains objects of type [class@EnumListItem].
 // parent: GObject.Object
-EnumListModel :: struct {}
+EnumListModel :: struct {
+	using _: gobject.Object,
+}
 
 // A [class@Gtk.ListBoxRow] used to reveal widgets.
 //
@@ -2474,7 +2512,7 @@ EnumListModel :: struct {}
 // becomes monospace, not the title or any extra widgets.
 // parent: PreferencesRow
 ExpanderRow :: struct {
-	parent_instance: PreferencesRow,
+	using _: PreferencesRow,
 }
 
 // An adaptive container acting like a box or an overlay.
@@ -2535,7 +2573,9 @@ ExpanderRow :: struct {
 // `AdwFlap` has a single CSS node with name `flap`. The node will get the style
 // classes `.folded` when it is folded, and `.unfolded` when it's not.
 // parent: Gtk.Widget
-Flap :: struct {}
+Flap :: struct {
+	using _: gtk.Widget,
+}
 
 // A title bar widget.
 //
@@ -2632,7 +2672,9 @@ Flap :: struct {}
 //
 // `AdwHeaderBar` uses the [enum@Gtk.AccessibleRole.group] role.
 // parent: Gtk.Widget
-HeaderBar :: struct {}
+HeaderBar :: struct {
+	using _: gtk.Widget,
+}
 
 // A view switcher that uses a toggle group.
 //
@@ -2675,11 +2717,15 @@ HeaderBar :: struct {}
 // See also: [class@ViewSwitcher], [class@ViewSwitcherBar],
 // [class@ViewSwitcherSidebar].
 // parent: Gtk.Widget
-InlineViewSwitcher :: struct {}
+InlineViewSwitcher :: struct {
+	using _: gtk.Widget,
+}
 
 // An individual layout in [class@MultiLayoutView].
 // parent: GObject.Object
-Layout :: struct {}
+Layout :: struct {
+	using _: gobject.Object,
+}
 
 // A child slot within [class@Layout].
 //
@@ -2688,7 +2734,9 @@ Layout :: struct {}
 //
 // See [class@MultiLayoutView].
 // parent: Gtk.Widget
-LayoutSlot :: struct {}
+LayoutSlot :: struct {
+	using _: gtk.Widget,
+}
 
 // An adaptive container acting like a box or a stack.
 //
@@ -2722,11 +2770,15 @@ LayoutSlot :: struct {}
 // style classes `.folded` when it is folded, `.unfolded` when it's not, or none
 // if it hasn't computed its fold yet.
 // parent: Gtk.Widget
-Leaflet :: struct {}
+Leaflet :: struct {
+	using _: gtk.Widget,
+}
 
 // An auxiliary class used by [class@Leaflet].
 // parent: GObject.Object
-LeafletPage :: struct {}
+LeafletPage :: struct {
+	using _: gobject.Object,
+}
 
 // A dialog presenting a message or a question.
 //
@@ -2859,7 +2911,7 @@ LeafletPage :: struct {}
 // `AdwMessageDialog` uses the [enum@Gtk.AccessibleRole.dialog] role.
 // parent: Gtk.Window
 MessageDialog :: struct {
-	parent_instance: gtk.Window,
+	using _: gtk.Window,
 }
 
 // A widget for switching between different layouts.
@@ -2943,7 +2995,9 @@ MessageDialog :: struct {
 //
 // `AdwMultiLayoutView` has a single CSS node with name `multi-layout-view`.
 // parent: Gtk.Widget
-MultiLayoutView :: struct {}
+MultiLayoutView :: struct {
+	using _: gtk.Widget,
+}
 
 // A page within [class@NavigationView] or [class@NavigationSplitView].
 //
@@ -2973,7 +3027,7 @@ MultiLayoutView :: struct {}
 // `AdwNavigationPage` uses the [enum@Gtk.AccessibleRole.group] role.
 // parent: Gtk.Widget
 NavigationPage :: struct {
-	parent_instance: gtk.Widget,
+	using _: gtk.Widget,
 }
 
 // A widget presenting sidebar and content side by side or as a navigation view.
@@ -3124,7 +3178,9 @@ NavigationPage :: struct {
 //
 // `AdwNavigationSplitView` uses the [enum@Gtk.AccessibleRole.group] role.
 // parent: Gtk.Widget
-NavigationSplitView :: struct {}
+NavigationSplitView :: struct {
+	using _: gtk.Widget,
+}
 
 // A page-based navigation container.
 //
@@ -3284,11 +3340,15 @@ NavigationSplitView :: struct {}
 //
 // `AdwNavigationView` uses the [enum@Gtk.AccessibleRole.group] role.
 // parent: Gtk.Widget
-NavigationView :: struct {}
+NavigationView :: struct {
+	using _: gtk.Widget,
+}
 
 // An [class@AnimationTarget] that doesn't do anything.
 // parent: AnimationTarget
-NoneAnimationTarget :: struct {}
+NoneAnimationTarget :: struct {
+	using _: AnimationTarget,
+}
 
 // A widget presenting sidebar and content side by side or as an overlay.
 //
@@ -3422,7 +3482,9 @@ NoneAnimationTarget :: struct {}
 //
 // `AdwOverlaySplitView` uses the [enum@Gtk.AccessibleRole.group] role.
 // parent: Gtk.Widget
-OverlaySplitView :: struct {}
+OverlaySplitView :: struct {
+	using _: gtk.Widget,
+}
 
 // A [class@EntryRow] tailored for entering secrets.
 //
@@ -3444,7 +3506,9 @@ OverlaySplitView :: struct {}
 // `AdwPasswordEntryRow` has a single CSS node with name `row` that carries
 // `.entry` and `.password` style classes.
 // parent: EntryRow
-PasswordEntryRow :: struct {}
+PasswordEntryRow :: struct {
+	using _: EntryRow,
+}
 
 // A dialog showing application's preferences.
 //
@@ -3468,7 +3532,7 @@ PasswordEntryRow :: struct {}
 // style class `.preferences`.
 // parent: Dialog
 PreferencesDialog :: struct {
-	parent_instance: Dialog,
+	using _: Dialog,
 }
 
 // A group of preference rows.
@@ -3509,7 +3573,7 @@ PreferencesDialog :: struct {
 // `AdwPreferencesGroup` uses the [enum@Gtk.AccessibleRole.group] role.
 // parent: Gtk.Widget
 PreferencesGroup :: struct {
-	parent_instance: gtk.Widget,
+	using _: gtk.Widget,
 }
 
 // A page from [class@PreferencesDialog].
@@ -3531,7 +3595,7 @@ PreferencesGroup :: struct {
 // `AdwPreferencesPage` uses the [enum@Gtk.AccessibleRole.group] role.
 // parent: Gtk.Widget
 PreferencesPage :: struct {
-	parent_instance: gtk.Widget,
+	using _: gtk.Widget,
 }
 
 // A [class@Gtk.ListBoxRow] used to present preferences.
@@ -3545,7 +3609,7 @@ PreferencesPage :: struct {
 // compose the inputs of the preference around it.
 // parent: Gtk.ListBoxRow
 PreferencesRow :: struct {
-	parent_instance: gtk.ListBoxRow,
+	using _: gtk.ListBoxRow,
 }
 
 // A window to present an application's preferences.
@@ -3564,13 +3628,15 @@ PreferencesRow :: struct {
 // style class `.preferences`.
 // parent: Window
 PreferencesWindow :: struct {
-	parent_instance: Window,
+	using _: Window,
 }
 
 // An [class@AnimationTarget] changing the value of a property of a
 // [class@GObject.Object] instance.
 // parent: AnimationTarget
-PropertyAnimationTarget :: struct {}
+PropertyAnimationTarget :: struct {
+	using _: AnimationTarget,
+}
 
 // A widget that displays a keyboard shortcut.
 //
@@ -3637,7 +3703,9 @@ PropertyAnimationTarget :: struct {}
 //
 // See also: [class@ShortcutsDialog].
 // parent: Gtk.Widget
-ShortcutLabel :: struct {}
+ShortcutLabel :: struct {
+	using _: gtk.Widget,
+}
 
 // A dialog that displays application's keyboard shortcuts.
 //
@@ -3725,7 +3793,9 @@ ShortcutLabel :: struct {}
 //
 // See also: [class@ShortcutLabel].
 // parent: Dialog
-ShortcutsDialog :: struct {}
+ShortcutsDialog :: struct {
+	using _: Dialog,
+}
 
 // An object representing an individual shortcut in [class@ShortcutsSection].
 //
@@ -3744,7 +3814,9 @@ ShortcutsDialog :: struct {}
 // displayed for the specified text direction. This allows to display different
 // shortcuts for different text directions.
 // parent: GObject.Object
-ShortcutsItem :: struct {}
+ShortcutsItem :: struct {
+	using _: gobject.Object,
+}
 
 // An object representing a section in [class@ShortcutsDialog].
 //
@@ -3758,7 +3830,9 @@ ShortcutsItem :: struct {}
 //
 // `AdwShortcutsSection` allows adding `AdwShortcutsItem` objects as children.
 // parent: GObject.Object
-ShortcutsSection :: struct {}
+ShortcutsSection :: struct {
+	using _: gobject.Object,
+}
 
 // Adaptive sidebar widget.
 //
@@ -3983,7 +4057,9 @@ ShortcutsSection :: struct {}
 //
 // `AdwSidebar` uses the [enum@Gtk.AccessibleRole.generic] role.
 // parent: Gtk.Widget
-Sidebar :: struct {}
+Sidebar :: struct {
+	using _: gtk.Widget,
+}
 
 // An item within [class@SidebarSection].
 //
@@ -4020,7 +4096,7 @@ Sidebar :: struct {}
 // page with data can store it in the items themselves  this way.
 // parent: GObject.Object
 SidebarItem :: struct {
-	parent_instance: gobject.Object,
+	using _: gobject.Object,
 }
 
 // A section within [class@Sidebar].
@@ -4094,7 +4170,9 @@ SidebarItem :: struct {
 //   <img src="sidebar-section.png" alt="sidebar-section">
 // </picture>
 // parent: GObject.Object
-SidebarSection :: struct {}
+SidebarSection :: struct {
+	using _: gobject.Object,
+}
 
 // An [class@ActionRow] with an embedded spin button.
 //
@@ -4132,7 +4210,9 @@ SidebarSection :: struct {}
 // `AdwSpinRow` uses an internal `GtkSpinButton` with the
 // [enum@Gtk.AccessibleRole.spin-button] role.
 // parent: ActionRow
-SpinRow :: struct {}
+SpinRow :: struct {
+	using _: ActionRow,
+}
 
 // A widget showing a loading spinner.
 //
@@ -4171,7 +4251,9 @@ SpinRow :: struct {}
 //
 // `AdwSpinner` uses the [enum@Gtk.AccessibleRole.progress-bar] role.
 // parent: Gtk.Widget
-Spinner :: struct {}
+Spinner :: struct {
+	using _: gtk.Widget,
+}
 
 // A paintable showing a loading spinner.
 //
@@ -4203,7 +4285,9 @@ Spinner :: struct {}
 // </object>
 // ```
 // parent: GObject.Object
-SpinnerPaintable :: struct {}
+SpinnerPaintable :: struct {
+	using _: gobject.Object,
+}
 
 // A combined button and dropdown widget.
 //
@@ -4253,7 +4337,9 @@ SpinnerPaintable :: struct {}
 //
 // `AdwSplitButton` uses the [enum@Gtk.AccessibleRole.group] role.
 // parent: Gtk.Widget
-SplitButton :: struct {}
+SplitButton :: struct {
+	using _: gtk.Widget,
+}
 
 // A spring-based [class@Animation].
 //
@@ -4287,7 +4373,9 @@ SplitButton :: struct {}
 // If the initial and final values are equal, and the initial velocity is not 0,
 // the animation value will bounce and return to its resting position.
 // parent: Animation
-SpringAnimation :: struct {}
+SpringAnimation :: struct {
+	using _: Animation,
+}
 
 // A best fit container.
 //
@@ -4312,11 +4400,15 @@ SpringAnimation :: struct {}
 //
 // `AdwSqueezer` has a single CSS node with name `squeezer`.
 // parent: Gtk.Widget
-Squeezer :: struct {}
+Squeezer :: struct {
+	using _: gtk.Widget,
+}
 
 // An auxiliary class used by [class@Squeezer].
 // parent: GObject.Object
-SqueezerPage :: struct {}
+SqueezerPage :: struct {
+	using _: gobject.Object,
+}
 
 // A page used for empty/error states and similar use-cases.
 //
@@ -4348,7 +4440,9 @@ SqueezerPage :: struct {}
 //   <img src="status-page-compact.png" alt="status-page-compact">
 // </picture>
 // parent: Gtk.Widget
-StatusPage :: struct {}
+StatusPage :: struct {
+	using _: gtk.Widget,
+}
 
 // A class for managing application-wide styling.
 //
@@ -4361,7 +4455,9 @@ StatusPage :: struct {}
 // appearance, as well as whether a system-wide color scheme and accent color
 // preferences exists.
 // parent: GObject.Object
-StyleManager :: struct {}
+StyleManager :: struct {
+	using _: gobject.Object,
+}
 
 // A swipe tracker used in [class@Carousel], [class@NavigationView] and
 // [class@OverlaySplitView].
@@ -4375,7 +4471,9 @@ StyleManager :: struct {}
 // [property@SwipeTracker:reversed] can be used for supporting RTL text
 // direction.
 // parent: GObject.Object
-SwipeTracker :: struct {}
+SwipeTracker :: struct {
+	using _: gobject.Object,
+}
 
 // A [class@Gtk.ListBoxRow] used to represent two states.
 //
@@ -4408,7 +4506,9 @@ SwipeTracker :: struct {}
 //
 // `AdwSwitchRow` uses the [enum@Gtk.AccessibleRole.switch] role.
 // parent: ActionRow
-SwitchRow :: struct {}
+SwitchRow :: struct {
+	using _: ActionRow,
+}
 
 // A tab bar for [class@TabView].
 //
@@ -4462,7 +4562,9 @@ SwitchRow :: struct {}
 //   <img src="tab-bar-inline.png" alt="tab-bar-inline">
 // </picture>
 // parent: Gtk.Widget
-TabBar :: struct {}
+TabBar :: struct {
+	using _: gtk.Widget,
+}
 
 // A button that displays the number of [class@TabView] pages.
 //
@@ -4493,7 +4595,9 @@ TabBar :: struct {}
 //
 // `AdwTabButton` uses the [enum@Gtk.AccessibleRole.button] role.
 // parent: Gtk.Widget
-TabButton :: struct {}
+TabButton :: struct {
+	using _: gtk.Widget,
+}
 
 // A tab overview for [class@TabView].
 //
@@ -4572,11 +4676,15 @@ TabButton :: struct {}
 //
 // `AdwTabOverview` has a single CSS node with name `taboverview`.
 // parent: Gtk.Widget
-TabOverview :: struct {}
+TabOverview :: struct {
+	using _: gtk.Widget,
+}
 
 // An auxiliary class used by [class@TabView].
 // parent: GObject.Object
-TabPage :: struct {}
+TabPage :: struct {
+	using _: gobject.Object,
+}
 
 // A dynamic tabbed container.
 //
@@ -4620,7 +4728,9 @@ TabPage :: struct {}
 // `AdwTabView` uses the [enum@Gtk.AccessibleRole.tab-panel] role for the tab
 // pages which are the accessible parent objects of the child widgets.
 // parent: Gtk.Widget
-TabView :: struct {}
+TabView :: struct {
+	using _: gtk.Widget,
+}
 
 // A time-based [class@Animation].
 //
@@ -4639,7 +4749,9 @@ TabView :: struct {}
 // [property@TimedAnimation:alternate] is set to `TRUE`, it will also change the
 // direction every other iteration.
 // parent: Animation
-TimedAnimation :: struct {}
+TimedAnimation :: struct {
+	using _: Animation,
+}
 
 // A helper object for [class@ToastOverlay].
 //
@@ -4763,7 +4875,9 @@ TimedAnimation :: struct {}
 //   <img src="toast-undo.png" alt="toast-undo">
 // </picture>
 // parent: GObject.Object
-Toast :: struct {}
+Toast :: struct {
+	using _: gobject.Object,
+}
 
 // A widget showing toasts above its content.
 //
@@ -4808,7 +4922,9 @@ Toast :: struct {}
 //
 // `AdwToastOverlay` uses the [enum@Gtk.AccessibleRole.group] role.
 // parent: Gtk.Widget
-ToastOverlay :: struct {}
+ToastOverlay :: struct {
+	using _: gtk.Widget,
+}
 
 // A toggle within [class@ToggleGroup].
 //
@@ -4816,7 +4932,9 @@ ToastOverlay :: struct {}
 // If the name is set, [property@ToggleGroup:active-name] can be used to access
 // toggles instead of index.
 // parent: GObject.Object
-Toggle :: struct {}
+Toggle :: struct {
+	using _: gobject.Object,
+}
 
 // A group of exclusive toggles.
 //
@@ -4915,7 +5033,9 @@ Toggle :: struct {}
 // `AdwToggleGroup` uses the [enum@Gtk.AccessibleRole.radio-group] role. Its
 // toggles use the [enum@Gtk.AccessibleRole.radio] role.
 // parent: Gtk.Widget
-ToggleGroup :: struct {}
+ToggleGroup :: struct {
+	using _: gtk.Widget,
+}
 
 // A widget containing a page, as well as top and/or bottom bars.
 //
@@ -5016,7 +5136,9 @@ ToggleGroup :: struct {}
 //
 // `AdwToolbarView` uses the [enum@Gtk.AccessibleRole.group] role.
 // parent: Gtk.Widget
-ToolbarView :: struct {}
+ToolbarView :: struct {
+	using _: gtk.Widget,
+}
 
 // A view container for [class@ViewSwitcher].
 //
@@ -5081,17 +5203,23 @@ ToolbarView :: struct {}
 // `AdwViewStack` uses the [enum@Gtk.AccessibleRole.tab-panel] for the stack
 // pages which are the accessible parent objects of the child widgets.
 // parent: Gtk.Widget
-ViewStack :: struct {}
+ViewStack :: struct {
+	using _: gtk.Widget,
+}
 
 // An auxiliary class used by [class@ViewStack].
 // parent: GObject.Object
-ViewStackPage :: struct {}
+ViewStackPage :: struct {
+	using _: gobject.Object,
+}
 
 // An auxiliary class used by [class@ViewStack].
 //
 // See [property@ViewStack:pages].
 // parent: GObject.Object
-ViewStackPages :: struct {}
+ViewStackPages :: struct {
+	using _: gobject.Object,
+}
 
 // An adaptive view switcher.
 //
@@ -5165,7 +5293,9 @@ ViewStackPages :: struct {}
 // See also: [class@ViewSwitcherBar], [class@InlineViewSwitcher],
 // [class@ViewSwitcherSidebar].
 // parent: Gtk.Widget
-ViewSwitcher :: struct {}
+ViewSwitcher :: struct {
+	using _: gtk.Widget,
+}
 
 // A view switcher action bar.
 //
@@ -5230,7 +5360,9 @@ ViewSwitcher :: struct {}
 // See also: [class@ViewSwitcher], [class@InlineViewSwitcher],
 // [class@ViewSwitcherSidebar].
 // parent: Gtk.Widget
-ViewSwitcherBar :: struct {}
+ViewSwitcherBar :: struct {
+	using _: gtk.Widget,
+}
 
 // An adaptive sidebar that controls an [class@ViewStack].
 //
@@ -5280,7 +5412,9 @@ ViewSwitcherBar :: struct {}
 // See also: [class@ViewSwitcher], [class@ViewSwitcherBar],
 // [class@InlineViewSwitcher].
 // parent: Gtk.Widget
-ViewSwitcherSidebar :: struct {}
+ViewSwitcherSidebar :: struct {
+	using _: gtk.Widget,
+}
 
 // A view switcher title.
 //
@@ -5342,7 +5476,9 @@ ViewSwitcherSidebar :: struct {}
 //
 // `AdwViewSwitcherTitle` has a single CSS node with name `viewswitchertitle`.
 // parent: Gtk.Widget
-ViewSwitcherTitle :: struct {}
+ViewSwitcherTitle :: struct {
+	using _: gtk.Widget,
+}
 
 // A freeform window.
 //
@@ -5425,7 +5561,7 @@ ViewSwitcherTitle :: struct {}
 // and controlled via the [property@Window:adaptive-preview] property.
 // parent: Gtk.Window
 Window :: struct {
-	parent_instance: gtk.Window,
+	using _: gtk.Window,
 }
 
 // A helper widget for setting a window's title and subtitle.
@@ -5442,7 +5578,9 @@ Window :: struct {
 //
 // `AdwWindowTitle` has a single CSS node with name `windowtitle`.
 // parent: Gtk.Widget
-WindowTitle :: struct {}
+WindowTitle :: struct {
+	using _: gtk.Widget,
+}
 
 // A box-like widget that can wrap into multiple lines.
 //
@@ -5502,7 +5640,9 @@ WindowTitle :: struct {}
 //
 // `AdwWrapBox` uses the [enum@Gtk.AccessibleRole.group] role.
 // parent: Gtk.Widget
-WrapBox :: struct {}
+WrapBox :: struct {
+	using _: gtk.Widget,
+}
 
 // A box-like layout that can wrap into multiple lines.
 //
@@ -5555,7 +5695,9 @@ WrapBox :: struct {}
 //
 // See [class@WrapBox].
 // parent: Gtk.LayoutManager
-WrapLayout :: struct {}
+WrapLayout :: struct {
+	using _: gtk.LayoutManager,
+}
 
 // An interface for swipeable widgets.
 //
@@ -5585,13 +5727,13 @@ foreign lib {
 	//
 	// The matching foreground color is white.
 	@(link_name = "adw_accent_color_to_rgba")
-	accent_color_to_rgba :: proc(self: AccentColor, rgba: ^gdk.RGBA) ---
+	accent_color_to_rgba_c :: proc(self: AccentColor, rgba: ^gdk.RGBA) ---
 	// Converts @self to a `GdkRGBA` representing its standalone color.
 	//
 	// It will typically be darker for light background, and lighter for dark
 	// background, ensuring contrast.
 	@(link_name = "adw_accent_color_to_standalone_rgba")
-	accent_color_to_standalone_rgba :: proc(self: AccentColor, dark: b32, rgba: ^gdk.RGBA) ---
+	accent_color_to_standalone_rgba_c :: proc(self: AccentColor, dark: b32, rgba: ^gdk.RGBA) ---
 	// Creates a binding between a property on @source and a CSS class on @target.
 	//
 	// Whenever @source_property is changed the @target_css_class is toggled either
@@ -5765,7 +5907,7 @@ foreign lib {
 	// It will typically be darker for light background, and lighter for dark
 	// background, ensuring contrast.
 	@(link_name = "adw_rgba_to_standalone")
-	rgba_to_standalone :: proc(rgba: ^gdk.RGBA, dark: b32, standalone_rgba: ^gdk.RGBA) ---
+	rgba_to_standalone_c :: proc(rgba: ^gdk.RGBA, dark: b32, standalone_rgba: ^gdk.RGBA) ---
 	@(link_name = "adw_accent_color_get_type")
 	accent_color_get_type :: proc() -> c.size_t ---
 	@(link_name = "adw_animation_state_get_type")
@@ -5905,7 +6047,7 @@ foreign lib {
 	about_dialog_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwAboutDialog`.
 	@(link_name = "adw_about_dialog_new")
-	about_dialog_new :: proc() -> ^Dialog ---
+	about_dialog_new :: proc() -> ^AboutDialog ---
 	// Creates a new `AdwAboutDialog` using AppStream metadata.
 	//
 	// This automatically sets the following properties with the following AppStream
@@ -5928,7 +6070,7 @@ foreign lib {
 	// [property@AboutDialog:release-notes] is set from the AppStream release
 	// description for that version.
 	@(link_name = "adw_about_dialog_new_from_appdata")
-	about_dialog_new_from_appdata :: proc(resource_path: cstring, release_notes_version: cstring) -> ^Dialog ---
+	about_dialog_new_from_appdata :: proc(resource_path: cstring, release_notes_version: cstring) -> ^AboutDialog ---
 	// Adds a section to the Acknowledgements page.
 	//
 	// This can be used to acknowledge additional people and organizations for their
@@ -6369,7 +6511,7 @@ foreign lib {
 	about_window_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwAboutWindow`.
 	@(link_name = "adw_about_window_new")
-	about_window_new :: proc() -> ^gtk.Widget ---
+	about_window_new :: proc() -> ^AboutWindow ---
 	// Creates a new `AdwAboutWindow` using AppStream metadata.
 	//
 	// This automatically sets the following properties with the following AppStream
@@ -6392,7 +6534,7 @@ foreign lib {
 	// [property@AboutWindow:release-notes] is set from the AppStream release
 	// description for that version.
 	@(link_name = "adw_about_window_new_from_appdata")
-	about_window_new_from_appdata :: proc(resource_path: cstring, release_notes_version: cstring) -> ^gtk.Widget ---
+	about_window_new_from_appdata :: proc(resource_path: cstring, release_notes_version: cstring) -> ^AboutWindow ---
 	// Adds a section to the Acknowledgements page.
 	//
 	// This can be used to acknowledge additional people and organizations for their
@@ -6799,7 +6941,7 @@ foreign lib {
 	action_row_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwActionRow`.
 	@(link_name = "adw_action_row_new")
-	action_row_new :: proc() -> ^gtk.Widget ---
+	action_row_new :: proc() -> ^ActionRow ---
 	// Activates @self.
 	@(link_name = "adw_action_row_activate")
 	action_row_activate :: proc(self: ^ActionRow) ---
@@ -6888,7 +7030,7 @@ foreign lib {
 	//                               filename);
 	// ```
 	@(link_name = "adw_alert_dialog_new")
-	alert_dialog_new :: proc(heading: cstring, body: cstring) -> ^Dialog ---
+	alert_dialog_new :: proc(heading: cstring, body: cstring) -> ^AlertDialog ---
 	// Adds a response with @id and @label to @self.
 	//
 	// Responses are represented as buttons in the dialog.
@@ -7173,7 +7315,7 @@ foreign lib {
 	application_window_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwApplicationWindow` for @app.
 	@(link_name = "adw_application_window_new")
-	application_window_new :: proc(app: ^gtk.Application) -> ^gtk.Widget ---
+	application_window_new :: proc(app: ^gtk.Application) -> ^ApplicationWindow ---
 	// Adds @breakpoint to @self.
 	@(link_name = "adw_application_window_add_breakpoint")
 	application_window_add_breakpoint :: proc(self: ^ApplicationWindow, breakpoint: ^Breakpoint) ---
@@ -7220,7 +7362,7 @@ foreign lib {
 	avatar_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwAvatar`.
 	@(link_name = "adw_avatar_new")
-	avatar_new :: proc(size: c.int, text: cstring, show_initials: b32) -> ^gtk.Widget ---
+	avatar_new :: proc(size: c.int, text: cstring, show_initials: b32) -> ^Avatar ---
 	// Renders @self into a [class@Gdk.Texture] at @scale_factor.
 	//
 	// This can be used to export the fallback avatar.
@@ -7273,7 +7415,7 @@ foreign lib {
 	banner_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwBanner`.
 	@(link_name = "adw_banner_new")
-	banner_new :: proc(title: cstring) -> ^gtk.Widget ---
+	banner_new :: proc(title: cstring) -> ^Banner ---
 	// Gets the button label for @self.
 	// return transfer: none, nullable: true
 	@(link_name = "adw_banner_get_button_label")
@@ -7327,7 +7469,7 @@ foreign lib {
 	bin_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwBin`.
 	@(link_name = "adw_bin_new")
-	bin_new :: proc() -> ^gtk.Widget ---
+	bin_new :: proc() -> ^Bin ---
 	// Gets the child widget of @self.
 	// return transfer: none, nullable: true
 	@(link_name = "adw_bin_get_child")
@@ -7339,7 +7481,7 @@ foreign lib {
 	bottom_sheet_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwBottomSheet`.
 	@(link_name = "adw_bottom_sheet_new")
-	bottom_sheet_new :: proc() -> ^gtk.Widget ---
+	bottom_sheet_new :: proc() -> ^BottomSheet ---
 	// Gets horizontal alignment of the bottom sheet.
 	@(link_name = "adw_bottom_sheet_get_align")
 	bottom_sheet_get_align :: proc(self: ^BottomSheet) -> c.float ---
@@ -7531,7 +7673,7 @@ foreign lib {
 	breakpoint_bin_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwBreakpointBin`.
 	@(link_name = "adw_breakpoint_bin_new")
-	breakpoint_bin_new :: proc() -> ^gtk.Widget ---
+	breakpoint_bin_new :: proc() -> ^BreakpointBin ---
 	// Adds @breakpoint to @self.
 	@(link_name = "adw_breakpoint_bin_add_breakpoint")
 	breakpoint_bin_add_breakpoint :: proc(self: ^BreakpointBin, breakpoint: ^Breakpoint) ---
@@ -7553,7 +7695,7 @@ foreign lib {
 	button_content_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwButtonContent`.
 	@(link_name = "adw_button_content_new")
-	button_content_new :: proc() -> ^gtk.Widget ---
+	button_content_new :: proc() -> ^ButtonContent ---
 	// gets whether the button can be smaller than the natural size of its contents.
 	@(link_name = "adw_button_content_get_can_shrink")
 	button_content_get_can_shrink :: proc(self: ^ButtonContent) -> b32 ---
@@ -7592,7 +7734,7 @@ foreign lib {
 	button_row_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwButtonRow`.
 	@(link_name = "adw_button_row_new")
-	button_row_new :: proc() -> ^gtk.Widget ---
+	button_row_new :: proc() -> ^ButtonRow ---
 	// Gets the end icon name for @self.
 	// return transfer: none, nullable: true
 	@(link_name = "adw_button_row_get_end_icon_name")
@@ -7613,12 +7755,12 @@ foreign lib {
 	// the animation.
 	// return transfer: full, nullable: false
 	@(link_name = "adw_callback_animation_target_new")
-	callback_animation_target_new :: proc(callback: AnimationTargetFunc, user_data: rawptr, destroy: glib.DestroyNotify) -> ^AnimationTarget ---
+	callback_animation_target_new :: proc(callback: AnimationTargetFunc, user_data: rawptr, destroy: glib.DestroyNotify) -> ^CallbackAnimationTarget ---
 	@(link_name = "adw_carousel_get_type")
 	carousel_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwCarousel`.
 	@(link_name = "adw_carousel_new")
-	carousel_new :: proc() -> ^gtk.Widget ---
+	carousel_new :: proc() -> ^Carousel ---
 	// Appends @child to @self.
 	@(link_name = "adw_carousel_append")
 	carousel_append :: proc(self: ^Carousel, child: ^gtk.Widget) ---
@@ -7721,7 +7863,7 @@ foreign lib {
 	carousel_indicator_dots_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwCarouselIndicatorDots`.
 	@(link_name = "adw_carousel_indicator_dots_new")
-	carousel_indicator_dots_new :: proc() -> ^gtk.Widget ---
+	carousel_indicator_dots_new :: proc() -> ^CarouselIndicatorDots ---
 	// Gets the displayed carousel.
 	// return transfer: none, nullable: true
 	@(link_name = "adw_carousel_indicator_dots_get_carousel")
@@ -7733,7 +7875,7 @@ foreign lib {
 	carousel_indicator_lines_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwCarouselIndicatorLines`.
 	@(link_name = "adw_carousel_indicator_lines_new")
-	carousel_indicator_lines_new :: proc() -> ^gtk.Widget ---
+	carousel_indicator_lines_new :: proc() -> ^CarouselIndicatorLines ---
 	// Gets the displayed carousel.
 	// return transfer: none, nullable: true
 	@(link_name = "adw_carousel_indicator_lines_get_carousel")
@@ -7745,7 +7887,7 @@ foreign lib {
 	clamp_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwClamp`.
 	@(link_name = "adw_clamp_new")
-	clamp_new :: proc() -> ^gtk.Widget ---
+	clamp_new :: proc() -> ^Clamp ---
 	// Gets the child widget of @self.
 	// return transfer: none, nullable: true
 	@(link_name = "adw_clamp_get_child")
@@ -7793,7 +7935,7 @@ foreign lib {
 	// Creates a new `AdwClampLayout`.
 	// return transfer: full, nullable: false
 	@(link_name = "adw_clamp_layout_new")
-	clamp_layout_new :: proc() -> ^gtk.LayoutManager ---
+	clamp_layout_new :: proc() -> ^ClampLayout ---
 	// Gets the maximum size allocated to the children.
 	@(link_name = "adw_clamp_layout_get_maximum_size")
 	clamp_layout_get_maximum_size :: proc(self: ^ClampLayout) -> c.int ---
@@ -7833,7 +7975,7 @@ foreign lib {
 	clamp_scrollable_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwClampScrollable`.
 	@(link_name = "adw_clamp_scrollable_new")
-	clamp_scrollable_new :: proc() -> ^gtk.Widget ---
+	clamp_scrollable_new :: proc() -> ^ClampScrollable ---
 	// Gets the child widget of @self.
 	// return transfer: none, nullable: true
 	@(link_name = "adw_clamp_scrollable_get_child")
@@ -7880,7 +8022,7 @@ foreign lib {
 	combo_row_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwComboRow`.
 	@(link_name = "adw_combo_row_new")
-	combo_row_new :: proc() -> ^gtk.Widget ---
+	combo_row_new :: proc() -> ^ComboRow ---
 	// Gets whether search is enabled.
 	//
 	// If set to `TRUE`, a search entry will be shown in the popup that
@@ -8146,7 +8288,7 @@ foreign lib {
 	entry_row_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwEntryRow`.
 	@(link_name = "adw_entry_row_new")
-	entry_row_new :: proc() -> ^gtk.Widget ---
+	entry_row_new :: proc() -> ^EntryRow ---
 	// Adds a prefix widget to @self.
 	@(link_name = "adw_entry_row_add_prefix")
 	entry_row_add_prefix :: proc(self: ^EntryRow, widget: ^gtk.Widget) ---
@@ -8255,7 +8397,7 @@ foreign lib {
 	expander_row_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwExpanderRow`.
 	@(link_name = "adw_expander_row_new")
-	expander_row_new :: proc() -> ^gtk.Widget ---
+	expander_row_new :: proc() -> ^ExpanderRow ---
 	// Adds an action widget to @self.
 	@(link_name = "adw_expander_row_add_action")
 	expander_row_add_action :: proc(self: ^ExpanderRow, widget: ^gtk.Widget) ---
@@ -8331,7 +8473,7 @@ foreign lib {
 	flap_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwFlap`.
 	@(link_name = "adw_flap_new")
-	flap_new :: proc() -> ^gtk.Widget ---
+	flap_new :: proc() -> ^Flap ---
 	// Gets the content widget for @self.
 	// return transfer: none, nullable: true
 	@(link_name = "adw_flap_get_content")
@@ -8479,7 +8621,7 @@ foreign lib {
 	header_bar_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwHeaderBar`.
 	@(link_name = "adw_header_bar_new")
-	header_bar_new :: proc() -> ^gtk.Widget ---
+	header_bar_new :: proc() -> ^HeaderBar ---
 	// Gets the policy for aligning the center widget.
 	@(link_name = "adw_header_bar_get_centering_policy")
 	header_bar_get_centering_policy :: proc(self: ^HeaderBar) -> CenteringPolicy ---
@@ -8581,7 +8723,7 @@ foreign lib {
 	inline_view_switcher_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwInlineViewSwitcher`.
 	@(link_name = "adw_inline_view_switcher_new")
-	inline_view_switcher_new :: proc() -> ^gtk.Widget ---
+	inline_view_switcher_new :: proc() -> ^InlineViewSwitcher ---
 	// Gets whether the toggles can be smaller than the natural size of their
 	// contents.
 	@(link_name = "adw_inline_view_switcher_get_can_shrink")
@@ -8640,7 +8782,7 @@ foreign lib {
 	layout_slot_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwLayoutSlot` with its ID set to @id.
 	@(link_name = "adw_layout_slot_new")
-	layout_slot_new :: proc(id: cstring) -> ^gtk.Widget ---
+	layout_slot_new :: proc(id: cstring) -> ^LayoutSlot ---
 	// Gets the slot id of @self.
 	@(link_name = "adw_layout_slot_get_slot_id")
 	layout_slot_get_slot_id :: proc(self: ^LayoutSlot) -> cstring ---
@@ -8648,7 +8790,7 @@ foreign lib {
 	leaflet_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwLeaflet`.
 	@(link_name = "adw_leaflet_new")
-	leaflet_new :: proc() -> ^gtk.Widget ---
+	leaflet_new :: proc() -> ^Leaflet ---
 	// Adds a child to @self.
 	@(link_name = "adw_leaflet_append")
 	leaflet_append :: proc(self: ^Leaflet, child: ^gtk.Widget) -> ^LeafletPage ---
@@ -8879,7 +9021,7 @@ foreign lib {
 	//                                 filename);
 	// ```
 	@(link_name = "adw_message_dialog_new")
-	message_dialog_new :: proc(parent: ^gtk.Window, heading: cstring, body: cstring) -> ^gtk.Widget ---
+	message_dialog_new :: proc(parent: ^gtk.Window, heading: cstring, body: cstring) -> ^MessageDialog ---
 	// Adds a response with @id and @label to @self.
 	//
 	// Responses are represented as buttons in the dialog.
@@ -9038,7 +9180,7 @@ foreign lib {
 	multi_layout_view_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwMultiLayoutView`.
 	@(link_name = "adw_multi_layout_view_new")
-	multi_layout_view_new :: proc() -> ^gtk.Widget ---
+	multi_layout_view_new :: proc() -> ^MultiLayoutView ---
 	// Adds @layout to @self.
 	@(link_name = "adw_multi_layout_view_add_layout")
 	multi_layout_view_add_layout :: proc(self: ^MultiLayoutView, layout: ^Layout) ---
@@ -9135,7 +9277,7 @@ foreign lib {
 	navigation_split_view_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwNavigationSplitView`.
 	@(link_name = "adw_navigation_split_view_new")
-	navigation_split_view_new :: proc() -> ^gtk.Widget ---
+	navigation_split_view_new :: proc() -> ^NavigationSplitView ---
 	// Gets whether @self is collapsed.
 	@(link_name = "adw_navigation_split_view_get_collapsed")
 	navigation_split_view_get_collapsed :: proc(self: ^NavigationSplitView) -> b32 ---
@@ -9236,7 +9378,7 @@ foreign lib {
 	navigation_view_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwNavigationView`.
 	@(link_name = "adw_navigation_view_new")
-	navigation_view_new :: proc() -> ^gtk.Widget ---
+	navigation_view_new :: proc() -> ^NavigationView ---
 	// Permanently adds @page to @self.
 	//
 	// Any page that has been added will stay in @self even after being popped from
@@ -9424,12 +9566,12 @@ foreign lib {
 	// Creates a new `AdwAnimationTarget` that doesn't do anything.
 	// return transfer: full, nullable: false
 	@(link_name = "adw_none_animation_target_new")
-	none_animation_target_new :: proc() -> ^AnimationTarget ---
+	none_animation_target_new :: proc() -> ^NoneAnimationTarget ---
 	@(link_name = "adw_overlay_split_view_get_type")
 	overlay_split_view_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwOverlaySplitView`.
 	@(link_name = "adw_overlay_split_view_new")
-	overlay_split_view_new :: proc() -> ^gtk.Widget ---
+	overlay_split_view_new :: proc() -> ^OverlaySplitView ---
 	// Gets whether @self is collapsed.
 	@(link_name = "adw_overlay_split_view_get_collapsed")
 	overlay_split_view_get_collapsed :: proc(self: ^OverlaySplitView) -> b32 ---
@@ -9542,12 +9684,12 @@ foreign lib {
 	password_entry_row_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwPasswordEntryRow`.
 	@(link_name = "adw_password_entry_row_new")
-	password_entry_row_new :: proc() -> ^gtk.Widget ---
+	password_entry_row_new :: proc() -> ^PasswordEntryRow ---
 	@(link_name = "adw_preferences_dialog_get_type")
 	preferences_dialog_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwPreferencesDialog`.
 	@(link_name = "adw_preferences_dialog_new")
-	preferences_dialog_new :: proc() -> ^Dialog ---
+	preferences_dialog_new :: proc() -> ^PreferencesDialog ---
 	// Adds a preferences page to @self.
 	@(link_name = "adw_preferences_dialog_add")
 	preferences_dialog_add :: proc(self: ^PreferencesDialog, page: ^PreferencesPage) ---
@@ -9593,7 +9735,7 @@ foreign lib {
 	preferences_group_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwPreferencesGroup`.
 	@(link_name = "adw_preferences_group_new")
-	preferences_group_new :: proc() -> ^gtk.Widget ---
+	preferences_group_new :: proc() -> ^PreferencesGroup ---
 	// Adds a child to @self.
 	@(link_name = "adw_preferences_group_add")
 	preferences_group_add :: proc(self: ^PreferencesGroup, child: ^gtk.Widget) ---
@@ -9649,7 +9791,7 @@ foreign lib {
 	preferences_page_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwPreferencesPage`.
 	@(link_name = "adw_preferences_page_new")
-	preferences_page_new :: proc() -> ^gtk.Widget ---
+	preferences_page_new :: proc() -> ^PreferencesPage ---
 	// Adds a preferences group to @self.
 	@(link_name = "adw_preferences_page_add")
 	preferences_page_add :: proc(self: ^PreferencesPage, group: ^PreferencesGroup) ---
@@ -9722,7 +9864,7 @@ foreign lib {
 	preferences_row_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwPreferencesRow`.
 	@(link_name = "adw_preferences_row_new")
-	preferences_row_new :: proc() -> ^gtk.Widget ---
+	preferences_row_new :: proc() -> ^PreferencesRow ---
 	// Gets the title of the preference represented by @self.
 	@(link_name = "adw_preferences_row_get_title")
 	preferences_row_get_title :: proc(self: ^PreferencesRow) -> cstring ---
@@ -9760,7 +9902,7 @@ foreign lib {
 	preferences_window_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwPreferencesWindow`.
 	@(link_name = "adw_preferences_window_new")
-	preferences_window_new :: proc() -> ^gtk.Widget ---
+	preferences_window_new :: proc() -> ^PreferencesWindow ---
 	// Adds a preferences page to @self.
 	@(link_name = "adw_preferences_window_add")
 	preferences_window_add :: proc(self: ^PreferencesWindow, page: ^PreferencesPage) ---
@@ -9838,12 +9980,12 @@ foreign lib {
 	// @object.
 	// return transfer: full, nullable: false
 	@(link_name = "adw_property_animation_target_new")
-	property_animation_target_new :: proc(object: ^gobject.Object, property_name: cstring) -> ^AnimationTarget ---
+	property_animation_target_new :: proc(object: ^gobject.Object, property_name: cstring) -> ^PropertyAnimationTarget ---
 	// Creates a new `AdwPropertyAnimationTarget` for the @pspec property on
 	// @object.
 	// return transfer: full, nullable: false
 	@(link_name = "adw_property_animation_target_new_for_pspec")
-	property_animation_target_new_for_pspec :: proc(object: ^gobject.Object, pspec: ^gobject.ParamSpec) -> ^AnimationTarget ---
+	property_animation_target_new_for_pspec :: proc(object: ^gobject.Object, pspec: ^gobject.ParamSpec) -> ^PropertyAnimationTarget ---
 	// Gets the object animated by @self.
 	//
 	// The `AdwPropertyAnimationTarget` instance does not hold a strong reference on
@@ -9858,7 +10000,7 @@ foreign lib {
 	shortcut_label_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwShortcutLabel` showing @accelerator.
 	@(link_name = "adw_shortcut_label_new")
-	shortcut_label_new :: proc(accelerator: cstring) -> ^gtk.Widget ---
+	shortcut_label_new :: proc(accelerator: cstring) -> ^ShortcutLabel ---
 	// Gets the accelerator displayed by @self.
 	@(link_name = "adw_shortcut_label_get_accelerator")
 	shortcut_label_get_accelerator :: proc(self: ^ShortcutLabel) -> cstring ---
@@ -9875,7 +10017,7 @@ foreign lib {
 	shortcuts_dialog_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwShortcutsDialog`.
 	@(link_name = "adw_shortcuts_dialog_new")
-	shortcuts_dialog_new :: proc() -> ^Dialog ---
+	shortcuts_dialog_new :: proc() -> ^ShortcutsDialog ---
 	// Adds @section to @self.
 	@(link_name = "adw_shortcuts_dialog_add")
 	shortcuts_dialog_add :: proc(self: ^ShortcutsDialog, section: ^ShortcutsSection) ---
@@ -9944,7 +10086,7 @@ foreign lib {
 	sidebar_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwSidebar`.
 	@(link_name = "adw_sidebar_new")
-	sidebar_new :: proc() -> ^gtk.Widget ---
+	sidebar_new :: proc() -> ^Sidebar ---
 	// Appends @section to @self.
 	@(link_name = "adw_sidebar_append")
 	sidebar_append :: proc(self: ^Sidebar, section: ^SidebarSection) ---
@@ -10343,7 +10485,7 @@ foreign lib {
 	spin_row_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwSpinRow`.
 	@(link_name = "adw_spin_row_new")
-	spin_row_new :: proc(adjustment: ^gtk.Adjustment, climb_rate: c.double, digits: c.uint) -> ^gtk.Widget ---
+	spin_row_new :: proc(adjustment: ^gtk.Adjustment, climb_rate: c.double, digits: c.uint) -> ^SpinRow ---
 	// Creates a new `AdwSpinRow` with the given properties.
 	//
 	// This is a convenience constructor that allows creation of a numeric
@@ -10356,7 +10498,7 @@ foreign lib {
 	//     of ten. If the resulting precision is not suitable for your needs, use
 	//     [method@SpinRow.set_digits] to correct it.
 	@(link_name = "adw_spin_row_new_with_range")
-	spin_row_new_with_range :: proc(min_: c.double, max_: c.double, step: c.double) -> ^gtk.Widget ---
+	spin_row_new_with_range :: proc(min_: c.double, max_: c.double, step: c.double) -> ^SpinRow ---
 	// Changes the properties of an existing spin row.
 	//
 	// The adjustment, climb rate, and number of decimal places are updated
@@ -10426,7 +10568,7 @@ foreign lib {
 	spinner_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwSpinner`.
 	@(link_name = "adw_spinner_new")
-	spinner_new :: proc() -> ^gtk.Widget ---
+	spinner_new :: proc() -> ^Spinner ---
 	@(link_name = "adw_spinner_paintable_get_type")
 	spinner_paintable_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwSpinnerPaintable` for @widget.
@@ -10444,7 +10586,7 @@ foreign lib {
 	split_button_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwSplitButton`.
 	@(link_name = "adw_split_button_new")
-	split_button_new :: proc() -> ^gtk.Widget ---
+	split_button_new :: proc() -> ^SplitButton ---
 	// gets whether the button can be smaller than the natural size of its contents.
 	@(link_name = "adw_split_button_get_can_shrink")
 	split_button_get_can_shrink :: proc(self: ^SplitButton) -> b32 ---
@@ -10556,7 +10698,7 @@ foreign lib {
 	// The animation will animate @target from @from to @to with the dynamics of a
 	// spring described by @spring_params.
 	@(link_name = "adw_spring_animation_new")
-	spring_animation_new :: proc(widget: ^gtk.Widget, from: c.double, to: c.double, spring_params: ^SpringParams, target: ^AnimationTarget) -> ^Animation ---
+	spring_animation_new :: proc(widget: ^gtk.Widget, from: c.double, to: c.double, spring_params: ^SpringParams, target: ^AnimationTarget) -> ^SpringAnimation ---
 	// Calculates the value @self will have at @time.
 	//
 	// The time starts at 0 and ends at
@@ -10646,7 +10788,7 @@ foreign lib {
 	squeezer_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwSqueezer`.
 	@(link_name = "adw_squeezer_new")
-	squeezer_new :: proc() -> ^gtk.Widget ---
+	squeezer_new :: proc() -> ^Squeezer ---
 	// Adds a child to @self.
 	@(link_name = "adw_squeezer_add")
 	squeezer_add :: proc(self: ^Squeezer, child: ^gtk.Widget) -> ^SqueezerPage ---
@@ -10780,7 +10922,7 @@ foreign lib {
 	status_page_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwStatusPage`.
 	@(link_name = "adw_status_page_new")
-	status_page_new :: proc() -> ^gtk.Widget ---
+	status_page_new :: proc() -> ^StatusPage ---
 	// Gets the child widget of @self.
 	// return transfer: none, nullable: true
 	@(link_name = "adw_status_page_get_child")
@@ -11013,7 +11155,7 @@ foreign lib {
 	switch_row_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwSwitchRow`.
 	@(link_name = "adw_switch_row_new")
-	switch_row_new :: proc() -> ^gtk.Widget ---
+	switch_row_new :: proc() -> ^SwitchRow ---
 	// Gets whether @self is in its "on" or "off" position.
 	@(link_name = "adw_switch_row_get_active")
 	switch_row_get_active :: proc(self: ^SwitchRow) -> b32 ---
@@ -11117,7 +11259,7 @@ foreign lib {
 	tab_button_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwTabButton`.
 	@(link_name = "adw_tab_button_new")
-	tab_button_new :: proc() -> ^gtk.Widget ---
+	tab_button_new :: proc() -> ^TabButton ---
 	// Gets the tab view @self displays.
 	// return transfer: none, nullable: true
 	@(link_name = "adw_tab_button_get_view")
@@ -11129,7 +11271,7 @@ foreign lib {
 	tab_overview_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwTabOverview`.
 	@(link_name = "adw_tab_overview_new")
-	tab_overview_new :: proc() -> ^gtk.Widget ---
+	tab_overview_new :: proc() -> ^TabOverview ---
 	// Gets the child widget of @self.
 	// return transfer: none, nullable: true
 	@(link_name = "adw_tab_overview_get_child")
@@ -11692,7 +11834,7 @@ foreign lib {
 	// Creates a new `AdwTimedAnimation` on @widget to animate @target from @from
 	// to @to.
 	@(link_name = "adw_timed_animation_new")
-	timed_animation_new :: proc(widget: ^gtk.Widget, from: c.double, to: c.double, duration: c.uint, target: ^AnimationTarget) -> ^Animation ---
+	timed_animation_new :: proc(widget: ^gtk.Widget, from: c.double, to: c.double, duration: c.uint, target: ^AnimationTarget) -> ^TimedAnimation ---
 	// Gets whether @self changes direction on every iteration.
 	@(link_name = "adw_timed_animation_get_alternate")
 	timed_animation_get_alternate :: proc(self: ^TimedAnimation) -> b32 ---
@@ -11875,7 +12017,7 @@ foreign lib {
 	toast_overlay_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwToastOverlay`.
 	@(link_name = "adw_toast_overlay_new")
-	toast_overlay_new :: proc() -> ^gtk.Widget ---
+	toast_overlay_new :: proc() -> ^ToastOverlay ---
 	// Displays @toast.
 	//
 	// Only one toast can be shown at a time; if a toast is already being displayed,
@@ -11992,7 +12134,7 @@ foreign lib {
 	toggle_group_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwToggleGroup`.
 	@(link_name = "adw_toggle_group_new")
-	toggle_group_new :: proc() -> ^gtk.Widget ---
+	toggle_group_new :: proc() -> ^ToggleGroup ---
 	// Adds a toggle to @self.
 	@(link_name = "adw_toggle_group_add")
 	toggle_group_add :: proc(self: ^ToggleGroup, toggle: ^Toggle) ---
@@ -12069,7 +12211,7 @@ foreign lib {
 	toolbar_view_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwToolbarView`.
 	@(link_name = "adw_toolbar_view_new")
-	toolbar_view_new :: proc() -> ^gtk.Widget ---
+	toolbar_view_new :: proc() -> ^ToolbarView ---
 	// Adds a bottom bar to @self.
 	@(link_name = "adw_toolbar_view_add_bottom_bar")
 	toolbar_view_add_bottom_bar :: proc(self: ^ToolbarView, widget: ^gtk.Widget) ---
@@ -12214,7 +12356,7 @@ foreign lib {
 	view_stack_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwViewStack`.
 	@(link_name = "adw_view_stack_new")
-	view_stack_new :: proc() -> ^gtk.Widget ---
+	view_stack_new :: proc() -> ^ViewStack ---
 	// Adds a child to @self.
 	@(link_name = "adw_view_stack_add")
 	view_stack_add :: proc(self: ^ViewStack, child: ^gtk.Widget) -> ^ViewStackPage ---
@@ -12425,7 +12567,7 @@ foreign lib {
 	view_switcher_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwViewSwitcher`.
 	@(link_name = "adw_view_switcher_new")
-	view_switcher_new :: proc() -> ^gtk.Widget ---
+	view_switcher_new :: proc() -> ^ViewSwitcher ---
 	// Gets the policy of @self.
 	@(link_name = "adw_view_switcher_get_policy")
 	view_switcher_get_policy :: proc(self: ^ViewSwitcher) -> ViewSwitcherPolicy ---
@@ -12443,7 +12585,7 @@ foreign lib {
 	view_switcher_bar_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwViewSwitcherBar`.
 	@(link_name = "adw_view_switcher_bar_new")
-	view_switcher_bar_new :: proc() -> ^gtk.Widget ---
+	view_switcher_bar_new :: proc() -> ^ViewSwitcherBar ---
 	// Gets whether @self should be revealed or hidden.
 	@(link_name = "adw_view_switcher_bar_get_reveal")
 	view_switcher_bar_get_reveal :: proc(self: ^ViewSwitcherBar) -> b32 ---
@@ -12461,7 +12603,7 @@ foreign lib {
 	view_switcher_sidebar_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwViewSwitcherSidebar`.
 	@(link_name = "adw_view_switcher_sidebar_new")
-	view_switcher_sidebar_new :: proc() -> ^gtk.Widget ---
+	view_switcher_sidebar_new :: proc() -> ^ViewSwitcherSidebar ---
 	// Gets the item filter for @self.
 	// return transfer: none, nullable: true
 	@(link_name = "adw_view_switcher_sidebar_get_filter")
@@ -12548,7 +12690,7 @@ foreign lib {
 	view_switcher_title_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwViewSwitcherTitle`.
 	@(link_name = "adw_view_switcher_title_new")
-	view_switcher_title_new :: proc() -> ^gtk.Widget ---
+	view_switcher_title_new :: proc() -> ^ViewSwitcherTitle ---
 	// Gets the stack controlled by @self.
 	// return transfer: none, nullable: true
 	@(link_name = "adw_view_switcher_title_get_stack")
@@ -12596,7 +12738,7 @@ foreign lib {
 	window_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwWindow`.
 	@(link_name = "adw_window_new")
-	window_new :: proc() -> ^gtk.Widget ---
+	window_new :: proc() -> ^Window ---
 	// Adds @breakpoint to @self.
 	@(link_name = "adw_window_add_breakpoint")
 	window_add_breakpoint :: proc(self: ^Window, breakpoint: ^Breakpoint) ---
@@ -12643,7 +12785,7 @@ foreign lib {
 	window_title_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwWindowTitle`.
 	@(link_name = "adw_window_title_new")
-	window_title_new :: proc(title: cstring, subtitle: cstring) -> ^gtk.Widget ---
+	window_title_new :: proc(title: cstring, subtitle: cstring) -> ^WindowTitle ---
 	// Gets the subtitle of @self.
 	@(link_name = "adw_window_title_get_subtitle")
 	window_title_get_subtitle :: proc(self: ^WindowTitle) -> cstring ---
@@ -12665,7 +12807,7 @@ foreign lib {
 	wrap_box_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwWrapBox`.
 	@(link_name = "adw_wrap_box_new")
-	wrap_box_new :: proc() -> ^gtk.Widget ---
+	wrap_box_new :: proc() -> ^WrapBox ---
 	// Adds @child as the last child to @self.
 	@(link_name = "adw_wrap_box_append")
 	wrap_box_append :: proc(self: ^WrapBox, child: ^gtk.Widget) ---
@@ -12834,7 +12976,7 @@ foreign lib {
 	// Creates a new `AdwWrapLayout`.
 	// return transfer: full, nullable: false
 	@(link_name = "adw_wrap_layout_new")
-	wrap_layout_new :: proc() -> ^gtk.LayoutManager ---
+	wrap_layout_new :: proc() -> ^WrapLayout ---
 	// Gets the alignment of the children within each line.
 	@(link_name = "adw_wrap_layout_get_align")
 	wrap_layout_get_align :: proc(self: ^WrapLayout) -> c.float ---
@@ -12992,7 +13134,7 @@ foreign lib {
 	// end the swipe on.
 	// return transfer: full, nullable: false
 	@(link_name = "adw_swipeable_get_snap_points")
-	swipeable_get_snap_points :: proc(self: ^Swipeable, n_snap_points: ^c.int) -> [^]c.double ---
+	swipeable_get_snap_points_c :: proc(self: ^Swipeable, n_snap_points: ^c.int) -> [^]c.double ---
 	// Gets the area @self can start a swipe from for the given direction and
 	// gesture type.
 	//
@@ -13003,9 +13145,36 @@ foreign lib {
 	// If not implemented, the default implementation returns the allocation of
 	// @self, allowing swipes from anywhere.
 	@(link_name = "adw_swipeable_get_swipe_area")
-	swipeable_get_swipe_area :: proc(self: ^Swipeable, navigation_direction: NavigationDirection, is_drag: b32, rect: ^gdk.Rectangle) ---
+	swipeable_get_swipe_area_c :: proc(self: ^Swipeable, navigation_direction: NavigationDirection, is_drag: b32, rect: ^gdk.Rectangle) ---
 }
 
+accent_color_to_rgba_vals :: proc(self: AccentColor) -> gdk.RGBA {
+	out_rgba: gdk.RGBA
+	accent_color_to_rgba_c(self, &out_rgba)
+	return out_rgba
+}
+accent_color_to_rgba :: proc {
+	accent_color_to_rgba_c,
+	accent_color_to_rgba_vals,
+}
+accent_color_to_standalone_rgba_vals :: proc(self: AccentColor, dark: b32) -> gdk.RGBA {
+	out_rgba: gdk.RGBA
+	accent_color_to_standalone_rgba_c(self, dark, &out_rgba)
+	return out_rgba
+}
+accent_color_to_standalone_rgba :: proc {
+	accent_color_to_standalone_rgba_c,
+	accent_color_to_standalone_rgba_vals,
+}
+rgba_to_standalone_vals :: proc(rgba: ^gdk.RGBA, dark: b32) -> gdk.RGBA {
+	out_standalone_rgba: gdk.RGBA
+	rgba_to_standalone_c(rgba, dark, &out_standalone_rgba)
+	return out_standalone_rgba
+}
+rgba_to_standalone :: proc {
+	rgba_to_standalone_c,
+	rgba_to_standalone_vals,
+}
 about_dialog_add_acknowledgement_section_strings :: proc(
 	self: ^AboutDialog,
 	name: cstring,
@@ -13211,6 +13380,31 @@ tab_overview_setup_extra_drop_target_slice :: proc(
 tab_overview_setup_extra_drop_target :: proc {
 	tab_overview_setup_extra_drop_target_c,
 	tab_overview_setup_extra_drop_target_slice,
+}
+swipeable_get_snap_points_out_slice :: proc(self: ^Swipeable) -> []c.double {
+	out_len: c.int
+	ptr := swipeable_get_snap_points_c(self, &out_len)
+	if ptr == nil || out_len <= 0 {
+		return nil
+	}
+	return ptr[:int(out_len)]
+}
+swipeable_get_snap_points :: proc {
+	swipeable_get_snap_points_c,
+	swipeable_get_snap_points_out_slice,
+}
+swipeable_get_swipe_area_vals :: proc(
+	self: ^Swipeable,
+	navigation_direction: NavigationDirection,
+	is_drag: b32,
+) -> gdk.Rectangle {
+	out_rect: gdk.Rectangle
+	swipeable_get_swipe_area_c(self, navigation_direction, is_drag, &out_rect)
+	return out_rect
+}
+swipeable_get_swipe_area :: proc {
+	swipeable_get_swipe_area_c,
+	swipeable_get_swipe_area_vals,
 }
 
 SIGNAL_ABOUTDIALOG_ACTIVATE_LINK :: "activate-link"

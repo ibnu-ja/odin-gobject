@@ -1814,11 +1814,15 @@ VulkanContextClass :: struct {}
 // g_object_unref (context);
 // ```
 // parent: Gio.AppLaunchContext
-AppLaunchContext :: struct {}
+AppLaunchContext :: struct {
+	using _: gio.AppLaunchContext,
+}
 
 // An event related to a button on a pointer device.
 // parent: Event
-ButtonEvent :: struct {}
+ButtonEvent :: struct {
+	using _: Event,
+}
 
 // Represents the platform-specific draw context.
 //
@@ -1826,7 +1830,9 @@ ButtonEvent :: struct {}
 // [method@Gdk.Surface.create_cairo_context], and the context
 // can then be used to draw on that surface.
 // parent: DrawContext
-CairoContext :: struct {}
+CairoContext :: struct {
+	using _: DrawContext,
+}
 
 // Contains the parameters that define a colorstate with cicp parameters.
 //
@@ -1848,7 +1854,9 @@ CairoContext :: struct {}
 // create a variant of a color state, by changing just one of the cicp
 // parameters, or just to obtain information about the color state.
 // parent: GObject.Object
-CicpParams :: struct {}
+CicpParams :: struct {
+	using _: gobject.Object,
+}
 
 // Represents data shared between applications or inside an application.
 //
@@ -1867,7 +1875,9 @@ CicpParams :: struct {}
 // [method@Gdk.Clipboard.read_texture_async]. For other data, use
 // [method@Gdk.Clipboard.read_async], which provides a `GInputStream` object.
 // parent: GObject.Object
-Clipboard :: struct {}
+Clipboard :: struct {
+	using _: gobject.Object,
+}
 
 // Deserializes content received via inter-application data transfers.
 //
@@ -1880,7 +1890,9 @@ Clipboard :: struct {}
 //
 // Also see [class@Gdk.ContentSerializer].
 // parent: GObject.Object
-ContentDeserializer :: struct {}
+ContentDeserializer :: struct {
+	using _: gobject.Object,
+}
 
 // Provides content for the clipboard or for drag-and-drop operations
 // in a number of formats.
@@ -1893,7 +1905,7 @@ ContentDeserializer :: struct {}
 // to add support for application-specific data formats.
 // parent: GObject.Object
 ContentProvider :: struct {
-	parent_instance: gobject.Object,
+	using _: gobject.Object,
 }
 
 // Serializes content for inter-application data transfers.
@@ -1908,11 +1920,15 @@ ContentProvider :: struct {
 //
 // Also see [class@Gdk.ContentDeserializer].
 // parent: GObject.Object
-ContentSerializer :: struct {}
+ContentSerializer :: struct {
+	using _: gobject.Object,
+}
 
 // An event caused by a pointing device moving between surfaces.
 // parent: Event
-CrossingEvent :: struct {}
+CrossingEvent :: struct {
+	using _: Event,
+}
 
 // Used to create and destroy cursors.
 //
@@ -1949,26 +1965,36 @@ CrossingEvent :: struct {}
 // easier to support cursors. If none of the provided cursors can be supported,
 // the default cursor will be the ultimate fallback.
 // parent: GObject.Object
-Cursor :: struct {}
+Cursor :: struct {
+	using _: gobject.Object,
+}
 
 // An event related to drag and drop operations.
 // parent: Event
-DNDEvent :: struct {}
+DNDEvent :: struct {
+	using _: Event,
+}
 
 // An event related to closing a top-level surface.
 // parent: Event
-DeleteEvent :: struct {}
+DeleteEvent :: struct {
+	using _: Event,
+}
 
 // Represents an input device, such as a keyboard, mouse or touchpad.
 //
 // See the [class@Gdk.Seat] documentation for more information
 // about the various kinds of devices, and their relationships.
 // parent: GObject.Object
-Device :: struct {}
+Device :: struct {
+	using _: gobject.Object,
+}
 
 // A physical tool associated to a `GdkDevice`.
 // parent: GObject.Object
-DeviceTool :: struct {}
+DeviceTool :: struct {
+	using _: gobject.Object,
+}
 
 // A representation of a workstation.
 //
@@ -1985,7 +2011,9 @@ DeviceTool :: struct {}
 // Output devices are represented by [class@Gdk.Monitor] objects, which can
 // be accessed with [method@Gdk.Display.get_monitor_at_surface] and similar APIs.
 // parent: GObject.Object
-Display :: struct {}
+Display :: struct {
+	using _: gobject.Object,
+}
 
 // Offers notification when displays appear or disappear.
 //
@@ -2031,7 +2059,9 @@ Display :: struct {}
 //   g_error ("Unsupported GDK backend");
 // ```
 // parent: GObject.Object
-DisplayManager :: struct {}
+DisplayManager :: struct {
+	using _: gobject.Object,
+}
 
 // A `GdkTexture` representing a DMA buffer.
 //
@@ -2040,7 +2070,9 @@ DisplayManager :: struct {}
 //
 // Dma-buf textures can only be created on Linux.
 // parent: Texture
-DmabufTexture :: struct {}
+DmabufTexture :: struct {
+	using _: Texture,
+}
 
 // Constructs [class@Gdk.Texture] objects from DMA buffers.
 //
@@ -2101,7 +2133,9 @@ DmabufTexture :: struct {}
 //
 // * The header file [drm_fourcc.h](https://gitlab.freedesktop.org/mesa/drm/-/blob/main/include/drm/drm_fourcc.h)
 // parent: GObject.Object
-DmabufTextureBuilder :: struct {}
+DmabufTextureBuilder :: struct {
+	using _: gobject.Object,
+}
 
 // Represents the source of an ongoing DND operation.
 //
@@ -2114,7 +2148,9 @@ DmabufTextureBuilder :: struct {}
 // and so they are not normally needed in GTK applications. See the
 // "Drag and Drop" section of the GTK documentation for more information.
 // parent: GObject.Object
-Drag :: struct {}
+Drag :: struct {
+	using _: gobject.Object,
+}
 
 // Base class for objects implementing different rendering methods.
 //
@@ -2126,7 +2162,9 @@ Drag :: struct {}
 //
 // A `GdkDrawContext` is always associated with a single toplevel surface.
 // parent: GObject.Object
-DrawContext :: struct {}
+DrawContext :: struct {
+	using _: gobject.Object,
+}
 
 // Represents the target of an ongoing DND operation.
 //
@@ -2143,7 +2181,9 @@ DrawContext :: struct {}
 // and so they are not normally needed in GTK applications. See the
 // "Drag and Drop" section of the GTK documentation for more information.
 // parent: GObject.Object
-Drop :: struct {}
+Drop :: struct {
+	using _: gobject.Object,
+}
 
 // Represents windowing system events.
 //
@@ -2156,7 +2196,9 @@ Event :: struct {}
 
 // An event related to a keyboard focus change.
 // parent: Event
-FocusEvent :: struct {}
+FocusEvent :: struct {
+	using _: Event,
+}
 
 // Tells the application when to update and repaint a surface.
 //
@@ -2191,7 +2233,9 @@ FocusEvent :: struct {}
 // and the value inside the [signal@Gdk.FrameClock::update] signal of the clock,
 // they will stay exactly synchronized.
 // parent: GObject.Object
-FrameClock :: struct {}
+FrameClock :: struct {
+	using _: gobject.Object,
+}
 
 // Represents a platform-specific OpenGL draw context.
 //
@@ -2242,11 +2286,15 @@ FrameClock :: struct {}
 // [func@Gdk.GLContext.get_current]; you can also unset any `GdkGLContext`
 // that is currently set by calling [func@Gdk.GLContext.clear_current].
 // parent: DrawContext
-GLContext :: struct {}
+GLContext :: struct {
+	using _: DrawContext,
+}
 
 // A `GdkTexture` representing a GL texture object.
 // parent: Texture
-GLTexture :: struct {}
+GLTexture :: struct {
+	using _: Texture,
+}
 
 // Constructs [class@Gdk.Texture] objects from GL textures.
 //
@@ -2259,19 +2307,27 @@ GLTexture :: struct {}
 // `GdkGLTextureBuilder` can be used for quick one-shot construction of
 // textures as well as kept around and reused to construct multiple textures.
 // parent: GObject.Object
-GLTextureBuilder :: struct {}
+GLTextureBuilder :: struct {
+	using _: gobject.Object,
+}
 
 // An event related to a broken windowing system grab.
 // parent: Event
-GrabBrokenEvent :: struct {}
+GrabBrokenEvent :: struct {
+	using _: Event,
+}
 
 // An event related to a key-based device.
 // parent: Event
-KeyEvent :: struct {}
+KeyEvent :: struct {
+	using _: Event,
+}
 
 // A `GdkTexture` representing image data in memory.
 // parent: Texture
-MemoryTexture :: struct {}
+MemoryTexture :: struct {
+	using _: Texture,
+}
 
 // Constructs [class@Gdk.Texture] objects from system memory provided
 // via [struct@GLib.Bytes].
@@ -2285,7 +2341,9 @@ MemoryTexture :: struct {}
 // `GdkMemoryTextureBuilder` can be used for quick one-shot construction of
 // textures as well as kept around and reused to construct multiple textures.
 // parent: GObject.Object
-MemoryTextureBuilder :: struct {}
+MemoryTextureBuilder :: struct {
+	using _: gobject.Object,
+}
 
 // Represents the individual outputs that are associated with a `GdkDisplay`.
 //
@@ -2294,35 +2352,47 @@ MemoryTextureBuilder :: struct {}
 // [method@Gdk.Display.get_monitor_at_surface] to find a particular
 // monitor.
 // parent: GObject.Object
-Monitor :: struct {}
+Monitor :: struct {
+	using _: gobject.Object,
+}
 
 // An event related to a pointer or touch device motion.
 // parent: Event
-MotionEvent :: struct {}
+MotionEvent :: struct {
+	using _: Event,
+}
 
 // An event related to a pad-based device.
 // parent: Event
-PadEvent :: struct {}
+PadEvent :: struct {
+	using _: Event,
+}
 
 // An event related to the proximity of a tool to a device.
 // parent: Event
-ProximityEvent :: struct {}
+ProximityEvent :: struct {
+	using _: Event,
+}
 
 // An event related to a scrolling motion.
 // parent: Event
-ScrollEvent :: struct {}
+ScrollEvent :: struct {
+	using _: Event,
+}
 
 // Represents a collection of input devices that belong to a user.
 // parent: GObject.Object
 Seat :: struct {
-	parent_instance: gobject.Object,
+	using _: gobject.Object,
 }
 
 // Base type for snapshot operations.
 //
 // The subclass of `GdkSnapshot` used by GTK is [GtkSnapshot](../gtk4/class.Snapshot.html).
 // parent: GObject.Object
-Snapshot :: struct {}
+Snapshot :: struct {
+	using _: gobject.Object,
+}
 
 // Represents a rectangular region on the screen.
 //
@@ -2334,7 +2404,9 @@ Snapshot :: struct {}
 // API to interact with these surfaces. Other, more specialized surface
 // types exist, but you will rarely interact with them directly.
 // parent: GObject.Object
-Surface :: struct {}
+Surface :: struct {
+	using _: gobject.Object,
+}
 
 // Refers to pixel data in various forms.
 //
@@ -2363,11 +2435,15 @@ Surface :: struct {}
 // [glycin](https://lib.rs/crates/glycin), if you need to load untrusted image
 // data.
 // parent: GObject.Object
-Texture :: struct {}
+Texture :: struct {
+	using _: gobject.Object,
+}
 
 // An event related to a touch-based device.
 // parent: Event
-TouchEvent :: struct {}
+TouchEvent :: struct {
+	using _: Event,
+}
 
 // An event related to a gesture on a touchpad device.
 //
@@ -2376,7 +2452,9 @@ TouchEvent :: struct {}
 // recognition to the clients, touchpad gestures are typically
 // processed by the system, resulting in these events.
 // parent: Event
-TouchpadEvent :: struct {}
+TouchpadEvent :: struct {
+	using _: Event,
+}
 
 // Represents the platform-specific Vulkan draw context.
 //
@@ -2387,7 +2465,9 @@ TouchpadEvent :: struct {}
 // Support for `GdkVulkanContext` is platform-specific and context creation
 // can fail, returning %NULL context.
 // parent: DrawContext
-VulkanContext :: struct {}
+VulkanContext :: struct {
+	using _: DrawContext,
+}
 
 // An interface for tablet pad devices.
 //
@@ -5063,7 +5143,7 @@ foreign lib {
 	content_deserialize_async :: proc(stream: ^gio.InputStream, mime_type: cstring, type_: c.size_t, io_priority: c.int, cancellable: ^gio.Cancellable, callback: gio.AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes a content deserialization operation.
 	@(link_name = "gdk_content_deserialize_finish")
-	content_deserialize_finish :: proc(result: ^gio.AsyncResult, value: ^gobject.Value, error_: ^^glib.Error) -> b32 ---
+	content_deserialize_finish_c :: proc(result: ^gio.AsyncResult, value: ^gobject.Value, error_: ^^glib.Error) -> b32 ---
 	// Parses the given @string into `GdkContentFormats` and
 	// returns the formats.
 	//
@@ -5097,7 +5177,7 @@ foreign lib {
 	content_serialize_async :: proc(stream: ^gio.OutputStream, mime_type: cstring, value: ^gobject.Value, io_priority: c.int, cancellable: ^gio.Cancellable, callback: gio.AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes a content serialization operation.
 	@(link_name = "gdk_content_serialize_finish")
-	content_serialize_finish :: proc(result: ^gio.AsyncResult, error_: ^^glib.Error) -> b32 ---
+	content_serialize_finish_c :: proc(result: ^gio.AsyncResult, error_: ^^glib.Error) -> b32 ---
 	// Registers an error quark for [class@Gdk.DmabufTexture] errors.
 	@(link_name = "gdk_dmabuf_error_quark")
 	dmabuf_error_quark :: proc() -> glib.Quark ---
@@ -5117,19 +5197,19 @@ foreign lib {
 	// This assumes that both events have X/Y information.
 	// If not, this function returns %FALSE.
 	@(link_name = "gdk_events_get_angle")
-	events_get_angle :: proc(event1: ^Event, event2: ^Event, angle: ^c.double) -> b32 ---
+	events_get_angle_c :: proc(event1: ^Event, event2: ^Event, angle: ^c.double) -> b32 ---
 	// Returns the point halfway between the events' positions.
 	//
 	// This assumes that both events have X/Y information.
 	// If not, this function returns %FALSE.
 	@(link_name = "gdk_events_get_center")
-	events_get_center :: proc(event1: ^Event, event2: ^Event, x: ^c.double, y: ^c.double) -> b32 ---
+	events_get_center_c :: proc(event1: ^Event, event2: ^Event, x: ^c.double, y: ^c.double) -> b32 ---
 	// Returns the distance between the event locations.
 	//
 	// This assumes that both events have X/Y information.
 	// If not, this function returns %FALSE.
 	@(link_name = "gdk_events_get_distance")
-	events_get_distance :: proc(event1: ^Event, event2: ^Event, distance: ^c.double) -> b32 ---
+	events_get_distance_c :: proc(event1: ^Event, event2: ^Event, distance: ^c.double) -> b32 ---
 	// Registers an error quark for [class@Gdk.GLContext] errors.
 	@(link_name = "gdk_gl_error_quark")
 	gl_error_quark :: proc() -> glib.Quark ---
@@ -5144,7 +5224,7 @@ foreign lib {
 	//
 	// Examples of keyvals are `GDK_KEY_a`, `GDK_KEY_Enter`, `GDK_KEY_F1`, etc.
 	@(link_name = "gdk_keyval_convert_case")
-	keyval_convert_case :: proc(symbol: c.uint, lower: ^c.uint, upper: ^c.uint) ---
+	keyval_convert_case_c :: proc(symbol: c.uint, lower: ^c.uint, upper: ^c.uint) ---
 	// Converts a key name to a key value.
 	//
 	// The names are the same as those in the
@@ -5161,7 +5241,7 @@ foreign lib {
 	// `GDK_KEY_KP_Left` and `GDK_KEY_Left`.
 	// return transfer: none, nullable: true
 	@(link_name = "gdk_keyval_get_aliases")
-	keyval_get_aliases :: proc(keyval: c.uint, n_aliases: ^c.uint) -> [^]c.uint ---
+	keyval_get_aliases_c :: proc(keyval: c.uint, n_aliases: ^c.uint) -> [^]c.uint ---
 	// Returns true if the given key value is in lower case.
 	@(link_name = "gdk_keyval_is_lower")
 	keyval_is_lower :: proc(keyval: c.uint) -> b32 ---
@@ -5393,14 +5473,14 @@ foreign lib {
 	// they are empty. In that case %NULL will be returned.
 	// return transfer: none, nullable: true
 	@(link_name = "gdk_content_formats_get_gtypes")
-	content_formats_get_gtypes :: proc(formats: ^ContentFormats, n_gtypes: ^c.size_t) -> [^]c.size_t ---
+	content_formats_get_gtypes_c :: proc(formats: ^ContentFormats, n_gtypes: ^c.size_t) -> [^]c.size_t ---
 	// Gets the mime types included in @formats.
 	//
 	// Note that @formats may not contain any mime types, in particular
 	// when they are empty. In that case %NULL will be returned.
 	// return transfer: none, nullable: true
 	@(link_name = "gdk_content_formats_get_mime_types")
-	content_formats_get_mime_types :: proc(formats: ^ContentFormats, n_mime_types: ^c.size_t) -> [^]cstring ---
+	content_formats_get_mime_types_c :: proc(formats: ^ContentFormats, n_mime_types: ^c.size_t) -> [^]cstring ---
 	// Returns whether the content formats contain any formats.
 	@(link_name = "gdk_content_formats_is_empty")
 	content_formats_is_empty :: proc(formats: ^ContentFormats) -> b32 ---
@@ -5519,7 +5599,7 @@ foreign lib {
 	// Gets the fourcc code and modifier for a format
 	// that is contained in @formats.
 	@(link_name = "gdk_dmabuf_formats_get_format")
-	dmabuf_formats_get_format :: proc(formats: ^DmabufFormats, idx: c.size_t, fourcc: ^u32, modifier: ^u64) ---
+	dmabuf_formats_get_format_c :: proc(formats: ^DmabufFormats, idx: c.size_t, fourcc: ^u32, modifier: ^u64) ---
 	// Returns the number of formats that the @formats object
 	// contains.
 	//
@@ -5672,13 +5752,13 @@ foreign lib {
 	popup_layout_get_anchor_rect :: proc(layout: ^PopupLayout) -> ^Rectangle ---
 	// Retrieves the offset for the anchor rectangle.
 	@(link_name = "gdk_popup_layout_get_offset")
-	popup_layout_get_offset :: proc(layout: ^PopupLayout, dx: ^c.int, dy: ^c.int) ---
+	popup_layout_get_offset_c :: proc(layout: ^PopupLayout, dx: ^c.int, dy: ^c.int) ---
 	// Returns the anchor position on the anchor rectangle.
 	@(link_name = "gdk_popup_layout_get_rect_anchor")
 	popup_layout_get_rect_anchor :: proc(layout: ^PopupLayout) -> Gravity ---
 	// Obtains the shadow widths of this layout.
 	@(link_name = "gdk_popup_layout_get_shadow_width")
-	popup_layout_get_shadow_width :: proc(layout: ^PopupLayout, left: ^c.int, right: ^c.int, top: ^c.int, bottom: ^c.int) ---
+	popup_layout_get_shadow_width_c :: proc(layout: ^PopupLayout, left: ^c.int, right: ^c.int, top: ^c.int, bottom: ^c.int) ---
 	// Returns the anchor position on the popup surface.
 	@(link_name = "gdk_popup_layout_get_surface_anchor")
 	popup_layout_get_surface_anchor :: proc(layout: ^PopupLayout) -> Gravity ---
@@ -5806,7 +5886,7 @@ foreign lib {
 	// in whether the rectangles intersect, but not in the intersecting area
 	// itself, pass %NULL for @dest.
 	@(link_name = "gdk_rectangle_intersect")
-	rectangle_intersect :: proc(src1: ^Rectangle, src2: ^Rectangle, dest: ^Rectangle) -> b32 ---
+	rectangle_intersect_c :: proc(src1: ^Rectangle, src2: ^Rectangle, dest: ^Rectangle) -> b32 ---
 	// Calculates the union of two rectangles.
 	//
 	// The union of rectangles @src1 and @src2 is the smallest rectangle which
@@ -5816,7 +5896,7 @@ foreign lib {
 	// Note that this function does not ignore 'empty' rectangles (ie. with
 	// zero width or height).
 	@(link_name = "gdk_rectangle_union")
-	rectangle_union :: proc(src1: ^Rectangle, src2: ^Rectangle, dest: ^Rectangle) ---
+	rectangle_union_c :: proc(src1: ^Rectangle, src2: ^Rectangle, dest: ^Rectangle) ---
 	@(link_name = "gdk_texture_downloader_get_type")
 	texture_downloader_get_type :: proc() -> c.size_t ---
 	// Creates a new texture downloader for @texture.
@@ -5844,7 +5924,7 @@ foreign lib {
 	// [method@Gdk.TextureDownloader.download_bytes_with_planes] for that purpose.
 	// return transfer: full, nullable: false
 	@(link_name = "gdk_texture_downloader_download_bytes")
-	texture_downloader_download_bytes :: proc(self: ^TextureDownloader, out_stride: ^c.size_t) -> ^glib.Bytes ---
+	texture_downloader_download_bytes_c :: proc(self: ^TextureDownloader, out_stride: ^c.size_t) -> ^glib.Bytes ---
 	// Downloads the given texture pixels into a `GBytes`. The offsets and
 	// strides of the resulting buffer will be stored in the respective values.
 	//
@@ -5908,7 +5988,7 @@ foreign lib {
 	// the value pointed to by @fullscreen is set to true if it should go
 	// fullscreen, or false, if it should go unfullscreen.
 	@(link_name = "gdk_toplevel_layout_get_fullscreen")
-	toplevel_layout_get_fullscreen :: proc(layout: ^ToplevelLayout, fullscreen: ^b32) -> b32 ---
+	toplevel_layout_get_fullscreen_c :: proc(layout: ^ToplevelLayout, fullscreen: ^b32) -> b32 ---
 	// Returns the monitor that the layout is fullscreening
 	// the surface on.
 	// return transfer: none, nullable: true
@@ -5918,7 +5998,7 @@ foreign lib {
 	// the value pointed to by @maximized is set to true if it should go
 	// maximized, or false, if it should go unmaximized.
 	@(link_name = "gdk_toplevel_layout_get_maximized")
-	toplevel_layout_get_maximized :: proc(layout: ^ToplevelLayout, maximized: ^b32) -> b32 ---
+	toplevel_layout_get_maximized_c :: proc(layout: ^ToplevelLayout, maximized: ^b32) -> b32 ---
 	// Returns whether the layout should allow the user
 	// to resize the surface.
 	@(link_name = "gdk_toplevel_layout_get_resizable")
@@ -5952,7 +6032,7 @@ foreign lib {
 	// window is being presented on, or something else that limits the way a
 	// toplevel can be presented.
 	@(link_name = "gdk_toplevel_size_get_bounds")
-	toplevel_size_get_bounds :: proc(size: ^ToplevelSize, bounds_width: ^c.int, bounds_height: ^c.int) ---
+	toplevel_size_get_bounds_c :: proc(size: ^ToplevelSize, bounds_width: ^c.int, bounds_height: ^c.int) ---
 	// Sets the minimum size of the toplevel.
 	//
 	// The minimum size corresponds to the limitations the toplevel can be shrunk
@@ -6067,7 +6147,7 @@ foreign lib {
 	// with an error message that can be presented to the user.
 	// return transfer: full, nullable: false
 	@(link_name = "gdk_cicp_params_build_color_state")
-	cicp_params_build_color_state :: proc(self: ^CicpParams, error_: ^^glib.Error) -> ^ColorState ---
+	cicp_params_build_color_state_c :: proc(self: ^CicpParams, error_: ^^glib.Error) -> ^ColorState ---
 	// Returns the value of the color-primaries property
 	// of @self.
 	@(link_name = "gdk_cicp_params_get_color_primaries")
@@ -6130,7 +6210,7 @@ foreign lib {
 	// See [method@Gdk.Clipboard.read_async].
 	// return transfer: full, nullable: true
 	@(link_name = "gdk_clipboard_read_finish")
-	clipboard_read_finish :: proc(clipboard: ^Clipboard, result: ^gio.AsyncResult, out_mime_type: ^cstring, error_: ^^glib.Error) -> ^gio.InputStream ---
+	clipboard_read_finish_c :: proc(clipboard: ^Clipboard, result: ^gio.AsyncResult, out_mime_type: ^cstring, error_: ^^glib.Error) -> ^gio.InputStream ---
 	// Asynchronously request the @clipboard contents converted to a string.
 	//
 	// This is a simple wrapper around [method@Gdk.Clipboard.read_value_async].
@@ -6143,7 +6223,7 @@ foreign lib {
 	// See [method@Gdk.Clipboard.read_text_async].
 	// return transfer: full, nullable: true
 	@(link_name = "gdk_clipboard_read_text_finish")
-	clipboard_read_text_finish :: proc(clipboard: ^Clipboard, result: ^gio.AsyncResult, error_: ^^glib.Error) -> cstring ---
+	clipboard_read_text_finish_c :: proc(clipboard: ^Clipboard, result: ^gio.AsyncResult, error_: ^^glib.Error) -> cstring ---
 	// Asynchronously request the @clipboard contents converted to a `GdkPixbuf`.
 	//
 	// This is a simple wrapper around [method@Gdk.Clipboard.read_value_async].
@@ -6156,7 +6236,7 @@ foreign lib {
 	// See [method@Gdk.Clipboard.read_texture_async].
 	// return transfer: full, nullable: true
 	@(link_name = "gdk_clipboard_read_texture_finish")
-	clipboard_read_texture_finish :: proc(clipboard: ^Clipboard, result: ^gio.AsyncResult, error_: ^^glib.Error) -> ^Texture ---
+	clipboard_read_texture_finish_c :: proc(clipboard: ^Clipboard, result: ^gio.AsyncResult, error_: ^^glib.Error) -> ^Texture ---
 	// Asynchronously request the @clipboard contents converted to the given
 	// @type.
 	//
@@ -6169,7 +6249,7 @@ foreign lib {
 	//
 	// See [method@Gdk.Clipboard.read_value_async].
 	@(link_name = "gdk_clipboard_read_value_finish")
-	clipboard_read_value_finish :: proc(clipboard: ^Clipboard, result: ^gio.AsyncResult, error_: ^^glib.Error) -> ^gobject.Value ---
+	clipboard_read_value_finish_c :: proc(clipboard: ^Clipboard, result: ^gio.AsyncResult, error_: ^^glib.Error) -> ^gobject.Value ---
 	// Sets a new content provider on @clipboard.
 	//
 	// The clipboard will claim the `GdkDisplay`'s resources and advertise
@@ -6205,7 +6285,7 @@ foreign lib {
 	//
 	// See [method@Gdk.Clipboard.store_async].
 	@(link_name = "gdk_clipboard_store_finish")
-	clipboard_store_finish :: proc(clipboard: ^Clipboard, result: ^gio.AsyncResult, error_: ^^glib.Error) -> b32 ---
+	clipboard_store_finish_c :: proc(clipboard: ^Clipboard, result: ^gio.AsyncResult, error_: ^^glib.Error) -> b32 ---
 	@(link_name = "gdk_content_deserializer_get_type")
 	content_deserializer_get_type :: proc() -> c.size_t ---
 	// Gets the cancellable for the current operation.
@@ -6294,7 +6374,7 @@ foreign lib {
 	// given `GType` is not supported, this operation can fail and
 	// `G_IO_ERROR_NOT_SUPPORTED` will be reported.
 	@(link_name = "gdk_content_provider_get_value")
-	content_provider_get_value :: proc(provider: ^ContentProvider, value: ^gobject.Value, error_: ^^glib.Error) -> b32 ---
+	content_provider_get_value_c :: proc(provider: ^ContentProvider, value: ^gobject.Value, error_: ^^glib.Error) -> b32 ---
 	// Gets the formats that the provider can provide its current contents in.
 	// return transfer: full, nullable: false
 	@(link_name = "gdk_content_provider_ref_formats")
@@ -6322,7 +6402,7 @@ foreign lib {
 	//
 	// See [method@Gdk.ContentProvider.write_mime_type_async].
 	@(link_name = "gdk_content_provider_write_mime_type_finish")
-	content_provider_write_mime_type_finish :: proc(provider: ^ContentProvider, result: ^gio.AsyncResult, error_: ^^glib.Error) -> b32 ---
+	content_provider_write_mime_type_finish_c :: proc(provider: ^ContentProvider, result: ^gio.AsyncResult, error_: ^^glib.Error) -> b32 ---
 	@(link_name = "gdk_content_serializer_get_type")
 	content_serializer_get_type :: proc() -> c.size_t ---
 	// Gets the cancellable for the current operation.
@@ -6574,7 +6654,7 @@ foreign lib {
 	// (for example, belongs to another application).
 	// return transfer: none, nullable: true
 	@(link_name = "gdk_device_get_surface_at_position")
-	device_get_surface_at_position :: proc(device: ^Device, win_x: ^c.double, win_y: ^c.double) -> ^Surface ---
+	device_get_surface_at_position_c :: proc(device: ^Device, win_x: ^c.double, win_y: ^c.double) -> ^Surface ---
 	// Returns the timestamp of the last activity for this device.
 	//
 	// In practice, this means the timestamp of the last event that was
@@ -6667,7 +6747,7 @@ foreign lib {
 	// call [method@Gdk.GLContext.make_current] or [method@Gdk.GLContext.realize].
 	// return transfer: full, nullable: false
 	@(link_name = "gdk_display_create_gl_context")
-	display_create_gl_context :: proc(self: ^Display, error_: ^^glib.Error) -> ^GLContext ---
+	display_create_gl_context_c :: proc(self: ^Display, error_: ^^glib.Error) -> ^GLContext ---
 	// Returns %TRUE if there is an ongoing grab on @device for @display.
 	@(link_name = "gdk_display_device_is_grabbed")
 	display_device_is_grabbed :: proc(display: ^Display, device: ^Device) -> b32 ---
@@ -6827,7 +6907,7 @@ foreign lib {
 	// as needed. But you can use it as a check when setting up code that
 	// might make use of OpenGL.
 	@(link_name = "gdk_display_prepare_gl")
-	display_prepare_gl :: proc(self: ^Display, error_: ^^glib.Error) -> b32 ---
+	display_prepare_gl_c :: proc(self: ^Display, error_: ^^glib.Error) -> b32 ---
 	// Adds the given event to the event queue for @display.
 	@(link_name = "gdk_display_put_event")
 	display_put_event :: proc(display: ^Display, event: ^Event) ---
@@ -6877,7 +6957,7 @@ foreign lib {
 	// contains the translated keyval. It is exported for the benefit of
 	// virtualized test environments.
 	@(link_name = "gdk_display_translate_key")
-	display_translate_key :: proc(display: ^Display, keycode: c.uint, state: ModifierType, group: c.int, keyval: ^c.uint, effective_group: ^c.int, level: ^c.int, consumed: ^ModifierType) -> b32 ---
+	display_translate_key_c :: proc(display: ^Display, keycode: c.uint, state: ModifierType, group: c.int, keyval: ^c.uint, effective_group: ^c.int, level: ^c.int, consumed: ^ModifierType) -> b32 ---
 	// Gets the default `GdkDisplay`.
 	//
 	// This is a convenience function for:
@@ -6946,7 +7026,7 @@ foreign lib {
 	// possibly with changing properties in between.
 	// return transfer: full, nullable: true
 	@(link_name = "gdk_dmabuf_texture_builder_build")
-	dmabuf_texture_builder_build :: proc(self: ^DmabufTextureBuilder, destroy: glib.DestroyNotify, data: rawptr, error_: ^^glib.Error) -> ^Texture ---
+	dmabuf_texture_builder_build_c :: proc(self: ^DmabufTextureBuilder, destroy: glib.DestroyNotify, data: rawptr, error_: ^^glib.Error) -> ^Texture ---
 	// Gets the color state previously set via gdk_dmabuf_texture_builder_set_color_state().
 	// return transfer: none, nullable: true
 	@(link_name = "gdk_dmabuf_texture_builder_get_color_state")
@@ -7258,7 +7338,7 @@ foreign lib {
 	// See [method@Gdk.Drop.read_async].
 	// return transfer: full, nullable: true
 	@(link_name = "gdk_drop_read_finish")
-	drop_read_finish :: proc(self: ^Drop, result: ^gio.AsyncResult, out_mime_type: ^cstring, error_: ^^glib.Error) -> ^gio.InputStream ---
+	drop_read_finish_c :: proc(self: ^Drop, result: ^gio.AsyncResult, out_mime_type: ^cstring, error_: ^^glib.Error) -> ^gio.InputStream ---
 	// Asynchronously request the drag operation's contents converted
 	// to the given @type.
 	//
@@ -7271,7 +7351,7 @@ foreign lib {
 	//
 	// See [method@Gdk.Drop.read_value_async].
 	@(link_name = "gdk_drop_read_value_finish")
-	drop_read_value_finish :: proc(self: ^Drop, result: ^gio.AsyncResult, error_: ^^glib.Error) -> ^gobject.Value ---
+	drop_read_value_finish_c :: proc(self: ^Drop, result: ^gio.AsyncResult, error_: ^^glib.Error) -> ^gobject.Value ---
 	// Selects all actions that are potentially supported by the destination.
 	//
 	// When calling this function, do not restrict the passed in actions to
@@ -7301,7 +7381,7 @@ foreign lib {
 	// To find out which axes are used, use [method@Gdk.DeviceTool.get_axes]
 	// on the device tool returned by [method@Gdk.Event.get_device_tool].
 	@(link_name = "gdk_event_get_axis")
-	event_get_axis :: proc(event: ^Event, axis_use: AxisUse, value: ^c.double) -> b32 ---
+	event_get_axis_c :: proc(event: ^Event, axis_use: AxisUse, value: ^c.double) -> b32 ---
 	// Returns the device of an event.
 	// return transfer: none, nullable: true
 	@(link_name = "gdk_event_get_device")
@@ -7343,7 +7423,7 @@ foreign lib {
 	// has a tool.
 	// return transfer: container, nullable: true
 	@(link_name = "gdk_event_get_history")
-	event_get_history :: proc(event: ^Event, out_n_coords: ^c.uint) -> [^]TimeCoord ---
+	event_get_history_c :: proc(event: ^Event, out_n_coords: ^c.uint) -> [^]TimeCoord ---
 	// Returns the modifier state field of an event.
 	@(link_name = "gdk_event_get_modifier_state")
 	event_get_modifier_state :: proc(event: ^Event) -> ModifierType ---
@@ -7356,7 +7436,7 @@ foreign lib {
 	//
 	// This position is in [surface coordinates](coordinates.html).
 	@(link_name = "gdk_event_get_position")
-	event_get_position :: proc(event: ^Event, x: ^c.double, y: ^c.double) -> b32 ---
+	event_get_position_c :: proc(event: ^Event, x: ^c.double, y: ^c.double) -> b32 ---
 	// Returns the seat that originated the event.
 	// return transfer: none, nullable: true
 	@(link_name = "gdk_event_get_seat")
@@ -7454,7 +7534,7 @@ foreign lib {
 	// predicts a presentation time that is a multiple of the refresh
 	// interval after the last presentation time, and later than @base_time.
 	@(link_name = "gdk_frame_clock_get_refresh_info")
-	frame_clock_get_refresh_info :: proc(frame_clock: ^FrameClock, base_time: i64, refresh_interval_return: ^i64, presentation_time_return: ^i64) ---
+	frame_clock_get_refresh_info_c :: proc(frame_clock: ^FrameClock, base_time: i64, refresh_interval_return: ^i64, presentation_time_return: ^i64) ---
 	// Retrieves a `GdkFrameTimings` object holding timing information
 	// for the current frame or a recent frame.
 	//
@@ -7508,7 +7588,7 @@ foreign lib {
 	//
 	// See [method@Gdk.GLContext.set_required_version].
 	@(link_name = "gdk_gl_context_get_required_version")
-	gl_context_get_required_version :: proc(context_: ^GLContext, major: ^c.int, minor: ^c.int) ---
+	gl_context_get_required_version_c :: proc(context_: ^GLContext, major: ^c.int, minor: ^c.int) ---
 	// Used to retrieves the `GdkGLContext` that this @context share data with.
 	//
 	// As many contexts can share data now and no single shared context exists
@@ -7527,7 +7607,7 @@ foreign lib {
 	//
 	// The @context must be realized prior to calling this function.
 	@(link_name = "gdk_gl_context_get_version")
-	gl_context_get_version :: proc(context_: ^GLContext, major: ^c.int, minor: ^c.int) ---
+	gl_context_get_version_c :: proc(context_: ^GLContext, major: ^c.int, minor: ^c.int) ---
 	// Whether the `GdkGLContext` is in legacy mode or not.
 	//
 	// The `GdkGLContext` must be realized before calling this function.
@@ -7567,7 +7647,7 @@ foreign lib {
 	//
 	// It is safe to call this function on a realized `GdkGLContext`.
 	@(link_name = "gdk_gl_context_realize")
-	gl_context_realize :: proc(context_: ^GLContext, error_: ^^glib.Error) -> b32 ---
+	gl_context_realize_c :: proc(context_: ^GLContext, error_: ^^glib.Error) -> b32 ---
 	// Sets the allowed APIs. When gdk_gl_context_realize() is called, only the
 	// allowed APIs will be tried. If you set this to 0, realizing will always fail.
 	//
@@ -7821,7 +7901,7 @@ foreign lib {
 	//
 	// See [method@Gdk.KeyEvent.matches].
 	@(link_name = "gdk_key_event_get_match")
-	key_event_get_match :: proc(event: ^KeyEvent, keyval: ^c.uint, modifiers: ^ModifierType) -> b32 ---
+	key_event_get_match_c :: proc(event: ^KeyEvent, keyval: ^c.uint, modifiers: ^ModifierType) -> b32 ---
 	// Extracts whether the key event is for a modifier key.
 	@(link_name = "gdk_key_event_is_modifier")
 	key_event_is_modifier :: proc(event: ^KeyEvent) -> b32 ---
@@ -7980,7 +8060,7 @@ foreign lib {
 	// The returned geometry is in  ”application pixels”, not in
 	// ”device pixels” (see [method@Gdk.Monitor.get_scale]).
 	@(link_name = "gdk_monitor_get_geometry")
-	monitor_get_geometry :: proc(monitor: ^Monitor, geometry: ^Rectangle) ---
+	monitor_get_geometry_c :: proc(monitor: ^Monitor, geometry: ^Rectangle) ---
 	// Gets the height in millimeters of the monitor.
 	@(link_name = "gdk_monitor_get_height_mm")
 	monitor_get_height_mm :: proc(monitor: ^Monitor) -> c.int ---
@@ -8043,14 +8123,14 @@ foreign lib {
 	pad_event_get_type :: proc() -> c.size_t ---
 	// Extracts the information from a pad strip or ring event.
 	@(link_name = "gdk_pad_event_get_axis_value")
-	pad_event_get_axis_value :: proc(event: ^PadEvent, index: ^c.uint, value: ^c.double) ---
+	pad_event_get_axis_value_c :: proc(event: ^PadEvent, index: ^c.uint, value: ^c.double) ---
 	// Extracts information about the pressed button from
 	// a pad event.
 	@(link_name = "gdk_pad_event_get_button")
 	pad_event_get_button :: proc(event: ^PadEvent) -> c.uint ---
 	// Extracts group and mode information from a pad event.
 	@(link_name = "gdk_pad_event_get_group_mode")
-	pad_event_get_group_mode :: proc(event: ^PadEvent, group: ^c.uint, mode: ^c.uint) ---
+	pad_event_get_group_mode_c :: proc(event: ^PadEvent, group: ^c.uint, mode: ^c.uint) ---
 	@(link_name = "gdk_proximity_event_get_type")
 	proximity_event_get_type :: proc() -> c.size_t ---
 	@(link_name = "gdk_scroll_event_get_type")
@@ -8063,7 +8143,7 @@ foreign lib {
 	// For the representation unit of these deltas, see
 	// [method@Gdk.ScrollEvent.get_unit].
 	@(link_name = "gdk_scroll_event_get_deltas")
-	scroll_event_get_deltas :: proc(event: ^ScrollEvent, delta_x: ^c.double, delta_y: ^c.double) ---
+	scroll_event_get_deltas_c :: proc(event: ^ScrollEvent, delta_x: ^c.double, delta_y: ^c.double) ---
 	// Extracts the direction of a scroll event.
 	@(link_name = "gdk_scroll_event_get_direction")
 	scroll_event_get_direction :: proc(event: ^ScrollEvent) -> ScrollDirection ---
@@ -8144,7 +8224,7 @@ foreign lib {
 	// call [method@Gdk.GLContext.make_current] or [method@Gdk.GLContext.realize].
 	// return transfer: full, nullable: false
 	@(link_name = "gdk_surface_create_gl_context")
-	surface_create_gl_context :: proc(surface: ^Surface, error_: ^^glib.Error) -> ^GLContext ---
+	surface_create_gl_context_c :: proc(surface: ^Surface, error_: ^^glib.Error) -> ^GLContext ---
 	// Create a new Cairo surface that is as compatible as possible with the
 	// given @surface.
 	//
@@ -8166,7 +8246,7 @@ foreign lib {
 	// Sets an error and returns %NULL.
 	// return transfer: full, nullable: false
 	@(link_name = "gdk_surface_create_vulkan_context")
-	surface_create_vulkan_context :: proc(surface: ^Surface, error_: ^^glib.Error) -> ^VulkanContext ---
+	surface_create_vulkan_context_c :: proc(surface: ^Surface, error_: ^^glib.Error) -> ^VulkanContext ---
 	// Destroys the window system resources associated with @surface and
 	// decrements @surface's reference count.
 	//
@@ -8203,7 +8283,7 @@ foreign lib {
 	// The position is given in coordinates relative to the upper
 	// left corner of @surface.
 	@(link_name = "gdk_surface_get_device_position")
-	surface_get_device_position :: proc(surface: ^Surface, device: ^Device, x: ^c.double, y: ^c.double, mask: ^ModifierType) -> b32 ---
+	surface_get_device_position_c :: proc(surface: ^Surface, device: ^Device, x: ^c.double, y: ^c.double, mask: ^ModifierType) -> b32 ---
 	// Gets the `GdkDisplay` associated with a `GdkSurface`.
 	@(link_name = "gdk_surface_get_display")
 	surface_get_display :: proc(surface: ^Surface) -> ^Display ---
@@ -8365,7 +8445,7 @@ foreign lib {
 	//     load many image formats into a `GdkTexture`.
 	// return transfer: full, nullable: false
 	@(link_name = "gdk_texture_new_from_bytes")
-	texture_new_from_bytes :: proc(bytes: ^glib.Bytes, error_: ^^glib.Error) -> ^Texture ---
+	texture_new_from_bytes_c :: proc(bytes: ^glib.Bytes, error_: ^^glib.Error) -> ^Texture ---
 	// Creates a new texture by loading an image from a file.
 	//
 	// The file format is detected automatically. The supported formats
@@ -8383,7 +8463,7 @@ foreign lib {
 	//     load many image formats into a `GdkTexture`.
 	// return transfer: full, nullable: false
 	@(link_name = "gdk_texture_new_from_file")
-	texture_new_from_file :: proc(file: ^gio.File, error_: ^^glib.Error) -> ^Texture ---
+	texture_new_from_file_c :: proc(file: ^gio.File, error_: ^^glib.Error) -> ^Texture ---
 	// Creates a new texture by loading an image from a file.
 	//
 	// The file format is detected automatically. The supported formats
@@ -8401,7 +8481,7 @@ foreign lib {
 	//     load many image formats into a `GdkTexture`.
 	// return transfer: full, nullable: false
 	@(link_name = "gdk_texture_new_from_filename")
-	texture_new_from_filename :: proc(path: cstring, error_: ^^glib.Error) -> ^Texture ---
+	texture_new_from_filename_c :: proc(path: cstring, error_: ^^glib.Error) -> ^Texture ---
 	// Creates a new texture by loading an image from a resource.
 	//
 	// The file format is detected automatically. The supported formats
@@ -8517,7 +8597,7 @@ foreign lib {
 	touchpad_event_get_type :: proc() -> c.size_t ---
 	// Extracts delta information from a touchpad event.
 	@(link_name = "gdk_touchpad_event_get_deltas")
-	touchpad_event_get_deltas :: proc(event: ^TouchpadEvent, dx: ^c.double, dy: ^c.double) ---
+	touchpad_event_get_deltas_c :: proc(event: ^TouchpadEvent, dx: ^c.double, dy: ^c.double) ---
 	// Extracts the touchpad gesture phase from a touchpad event.
 	@(link_name = "gdk_touchpad_event_get_gesture_phase")
 	touchpad_event_get_gesture_phase :: proc(event: ^TouchpadEvent) -> TouchpadGesturePhase ---
@@ -8570,7 +8650,7 @@ foreign lib {
 	// function in GtkWidget:measure implementations to compute the
 	// other dimension when only one dimension is given.
 	@(link_name = "gdk_paintable_compute_concrete_size")
-	paintable_compute_concrete_size :: proc(paintable: ^Paintable, specified_width: c.double, specified_height: c.double, default_width: c.double, default_height: c.double, concrete_width: ^c.double, concrete_height: ^c.double) ---
+	paintable_compute_concrete_size_c :: proc(paintable: ^Paintable, specified_width: c.double, specified_height: c.double, default_width: c.double, default_height: c.double, concrete_width: ^c.double, concrete_height: ^c.double) ---
 	// Gets an immutable paintable for the current contents displayed by @paintable.
 	//
 	// This is useful when you want to retain the current state of an animation,
@@ -8867,6 +8947,80 @@ foreign lib {
 	toplevel_titlebar_gesture :: proc(toplevel: ^Toplevel, gesture: TitlebarGesture) -> b32 ---
 }
 
+content_deserialize_finish_err :: proc(
+	result: ^gio.AsyncResult,
+	value: ^gobject.Value,
+) -> (
+	b32,
+	^glib.Error,
+) {
+	err: ^glib.Error
+	res := content_deserialize_finish_c(result, value, &err)
+	return res, err
+}
+content_deserialize_finish :: proc {
+	content_deserialize_finish_c,
+	content_deserialize_finish_err,
+}
+content_serialize_finish_err :: proc(result: ^gio.AsyncResult) -> (b32, ^glib.Error) {
+	err: ^glib.Error
+	res := content_serialize_finish_c(result, &err)
+	return res, err
+}
+content_serialize_finish :: proc {
+	content_serialize_finish_c,
+	content_serialize_finish_err,
+}
+events_get_angle_vals :: proc(event1: ^Event, event2: ^Event) -> (c.double, bool) {
+	out_angle: c.double
+	res := events_get_angle_c(event1, event2, &out_angle)
+	return out_angle, bool(res)
+}
+events_get_angle :: proc {
+	events_get_angle_c,
+	events_get_angle_vals,
+}
+events_get_center_vals :: proc(event1: ^Event, event2: ^Event) -> (c.double, c.double, bool) {
+	out_x: c.double
+	out_y: c.double
+	res := events_get_center_c(event1, event2, &out_x, &out_y)
+	return out_x, out_y, bool(res)
+}
+events_get_center :: proc {
+	events_get_center_c,
+	events_get_center_vals,
+}
+events_get_distance_vals :: proc(event1: ^Event, event2: ^Event) -> (c.double, bool) {
+	out_distance: c.double
+	res := events_get_distance_c(event1, event2, &out_distance)
+	return out_distance, bool(res)
+}
+events_get_distance :: proc {
+	events_get_distance_c,
+	events_get_distance_vals,
+}
+keyval_convert_case_vals :: proc(symbol: c.uint) -> (c.uint, c.uint) {
+	out_lower: c.uint
+	out_upper: c.uint
+	keyval_convert_case_c(symbol, &out_lower, &out_upper)
+	return out_lower, out_upper
+}
+keyval_convert_case :: proc {
+	keyval_convert_case_c,
+	keyval_convert_case_vals,
+}
+keyval_get_aliases_out_slice :: proc(keyval: c.uint) -> []c.uint {
+	out_len: c.uint
+	ptr := keyval_get_aliases_c(keyval, &out_len)
+	if ptr == nil || out_len <= 0 {
+		return nil
+	}
+	return ptr[:int(out_len)]
+}
+keyval_get_aliases :: proc {
+	keyval_get_aliases_c,
+	keyval_get_aliases_out_slice,
+}
 content_formats_new_strings :: proc(
 	mime_types: []string,
 	n_mime_types: c.uint,
@@ -8882,12 +9036,137 @@ content_formats_new :: proc {
 	content_formats_new_strings,
 	content_formats_new_slice,
 }
+content_formats_get_gtypes_out_slice :: proc(formats: ^ContentFormats) -> []c.size_t {
+	out_len: c.size_t
+	ptr := content_formats_get_gtypes_c(formats, &out_len)
+	if ptr == nil || out_len <= 0 {
+		return nil
+	}
+	return ptr[:int(out_len)]
+}
+content_formats_get_gtypes :: proc {
+	content_formats_get_gtypes_c,
+	content_formats_get_gtypes_out_slice,
+}
+content_formats_get_mime_types_out_slice :: proc(formats: ^ContentFormats) -> []cstring {
+	out_len: c.size_t
+	ptr := content_formats_get_mime_types_c(formats, &out_len)
+	if ptr == nil || out_len <= 0 {
+		return nil
+	}
+	return ptr[:int(out_len)]
+}
+content_formats_get_mime_types :: proc {
+	content_formats_get_mime_types_c,
+	content_formats_get_mime_types_out_slice,
+}
+dmabuf_formats_get_format_vals :: proc(formats: ^DmabufFormats, idx: c.size_t) -> (u32, u64) {
+	out_fourcc: u32
+	out_modifier: u64
+	dmabuf_formats_get_format_c(formats, idx, &out_fourcc, &out_modifier)
+	return out_fourcc, out_modifier
+}
+dmabuf_formats_get_format :: proc {
+	dmabuf_formats_get_format_c,
+	dmabuf_formats_get_format_vals,
+}
 file_list_new_from_array_slice :: proc(files: []^gio.File) -> ^FileList {
 	return file_list_new_from_array_c(raw_data(files), c.size_t(len(files)))
 }
 file_list_new_from_array :: proc {
 	file_list_new_from_array_c,
 	file_list_new_from_array_slice,
+}
+popup_layout_get_offset_vals :: proc(layout: ^PopupLayout) -> (c.int, c.int) {
+	out_dx: c.int
+	out_dy: c.int
+	popup_layout_get_offset_c(layout, &out_dx, &out_dy)
+	return out_dx, out_dy
+}
+popup_layout_get_offset :: proc {
+	popup_layout_get_offset_c,
+	popup_layout_get_offset_vals,
+}
+popup_layout_get_shadow_width_vals :: proc(layout: ^PopupLayout) -> (c.int, c.int, c.int, c.int) {
+	out_left: c.int
+	out_right: c.int
+	out_top: c.int
+	out_bottom: c.int
+	popup_layout_get_shadow_width_c(layout, &out_left, &out_right, &out_top, &out_bottom)
+	return out_left, out_right, out_top, out_bottom
+}
+popup_layout_get_shadow_width :: proc {
+	popup_layout_get_shadow_width_c,
+	popup_layout_get_shadow_width_vals,
+}
+rectangle_intersect_vals :: proc(src1: ^Rectangle, src2: ^Rectangle) -> (Rectangle, bool) {
+	out_dest: Rectangle
+	res := rectangle_intersect_c(src1, src2, &out_dest)
+	return out_dest, bool(res)
+}
+rectangle_intersect :: proc {
+	rectangle_intersect_c,
+	rectangle_intersect_vals,
+}
+rectangle_union_vals :: proc(src1: ^Rectangle, src2: ^Rectangle) -> Rectangle {
+	out_dest: Rectangle
+	rectangle_union_c(src1, src2, &out_dest)
+	return out_dest
+}
+rectangle_union :: proc {
+	rectangle_union_c,
+	rectangle_union_vals,
+}
+texture_downloader_download_bytes_vals :: proc(
+	self: ^TextureDownloader,
+) -> (
+	^glib.Bytes,
+	c.size_t,
+) {
+	out_out_stride: c.size_t
+	res := texture_downloader_download_bytes_c(self, &out_out_stride)
+	return res, out_out_stride
+}
+texture_downloader_download_bytes :: proc {
+	texture_downloader_download_bytes_c,
+	texture_downloader_download_bytes_vals,
+}
+toplevel_layout_get_fullscreen_vals :: proc(layout: ^ToplevelLayout) -> (b32, bool) {
+	out_fullscreen: b32
+	res := toplevel_layout_get_fullscreen_c(layout, &out_fullscreen)
+	return out_fullscreen, bool(res)
+}
+toplevel_layout_get_fullscreen :: proc {
+	toplevel_layout_get_fullscreen_c,
+	toplevel_layout_get_fullscreen_vals,
+}
+toplevel_layout_get_maximized_vals :: proc(layout: ^ToplevelLayout) -> (b32, bool) {
+	out_maximized: b32
+	res := toplevel_layout_get_maximized_c(layout, &out_maximized)
+	return out_maximized, bool(res)
+}
+toplevel_layout_get_maximized :: proc {
+	toplevel_layout_get_maximized_c,
+	toplevel_layout_get_maximized_vals,
+}
+toplevel_size_get_bounds_vals :: proc(size: ^ToplevelSize) -> (c.int, c.int) {
+	out_bounds_width: c.int
+	out_bounds_height: c.int
+	toplevel_size_get_bounds_c(size, &out_bounds_width, &out_bounds_height)
+	return out_bounds_width, out_bounds_height
+}
+toplevel_size_get_bounds :: proc {
+	toplevel_size_get_bounds_c,
+	toplevel_size_get_bounds_vals,
+}
+cicp_params_build_color_state_err :: proc(self: ^CicpParams) -> (^ColorState, ^glib.Error) {
+	err: ^glib.Error
+	res := cicp_params_build_color_state_c(self, &err)
+	return res, err
+}
+cicp_params_build_color_state :: proc {
+	cicp_params_build_color_state_c,
+	cicp_params_build_color_state_err,
 }
 clipboard_read_async_strings :: proc(
 	clipboard: ^Clipboard,
@@ -8911,12 +9190,194 @@ clipboard_read_async :: proc {
 	clipboard_read_async_c,
 	clipboard_read_async_strings,
 }
+clipboard_read_finish_err :: proc(
+	clipboard: ^Clipboard,
+	result: ^gio.AsyncResult,
+	out_mime_type: ^cstring,
+) -> (
+	^gio.InputStream,
+	^glib.Error,
+) {
+	err: ^glib.Error
+	res := clipboard_read_finish_c(clipboard, result, out_mime_type, &err)
+	return res, err
+}
+clipboard_read_finish :: proc {
+	clipboard_read_finish_c,
+	clipboard_read_finish_err,
+}
+clipboard_read_text_finish_err :: proc(
+	clipboard: ^Clipboard,
+	result: ^gio.AsyncResult,
+) -> (
+	cstring,
+	^glib.Error,
+) {
+	err: ^glib.Error
+	res := clipboard_read_text_finish_c(clipboard, result, &err)
+	return res, err
+}
+clipboard_read_text_finish :: proc {
+	clipboard_read_text_finish_c,
+	clipboard_read_text_finish_err,
+}
+clipboard_read_texture_finish_err :: proc(
+	clipboard: ^Clipboard,
+	result: ^gio.AsyncResult,
+) -> (
+	^Texture,
+	^glib.Error,
+) {
+	err: ^glib.Error
+	res := clipboard_read_texture_finish_c(clipboard, result, &err)
+	return res, err
+}
+clipboard_read_texture_finish :: proc {
+	clipboard_read_texture_finish_c,
+	clipboard_read_texture_finish_err,
+}
+clipboard_read_value_finish_err :: proc(
+	clipboard: ^Clipboard,
+	result: ^gio.AsyncResult,
+) -> (
+	^gobject.Value,
+	^glib.Error,
+) {
+	err: ^glib.Error
+	res := clipboard_read_value_finish_c(clipboard, result, &err)
+	return res, err
+}
+clipboard_read_value_finish :: proc {
+	clipboard_read_value_finish_c,
+	clipboard_read_value_finish_err,
+}
+clipboard_store_finish_err :: proc(
+	clipboard: ^Clipboard,
+	result: ^gio.AsyncResult,
+) -> (
+	b32,
+	^glib.Error,
+) {
+	err: ^glib.Error
+	res := clipboard_store_finish_c(clipboard, result, &err)
+	return res, err
+}
+clipboard_store_finish :: proc {
+	clipboard_store_finish_c,
+	clipboard_store_finish_err,
+}
 content_provider_new_union_slice :: proc(providers: []^ContentProvider) -> ^ContentProvider {
 	return content_provider_new_union_c(raw_data(providers), c.size_t(len(providers)))
 }
 content_provider_new_union :: proc {
 	content_provider_new_union_c,
 	content_provider_new_union_slice,
+}
+content_provider_get_value_err :: proc(
+	provider: ^ContentProvider,
+	value: ^gobject.Value,
+) -> (
+	b32,
+	^glib.Error,
+) {
+	err: ^glib.Error
+	res := content_provider_get_value_c(provider, value, &err)
+	return res, err
+}
+content_provider_get_value :: proc {
+	content_provider_get_value_c,
+	content_provider_get_value_err,
+}
+content_provider_write_mime_type_finish_err :: proc(
+	provider: ^ContentProvider,
+	result: ^gio.AsyncResult,
+) -> (
+	b32,
+	^glib.Error,
+) {
+	err: ^glib.Error
+	res := content_provider_write_mime_type_finish_c(provider, result, &err)
+	return res, err
+}
+content_provider_write_mime_type_finish :: proc {
+	content_provider_write_mime_type_finish_c,
+	content_provider_write_mime_type_finish_err,
+}
+device_get_surface_at_position_vals :: proc(device: ^Device) -> (^Surface, c.double, c.double) {
+	out_win_x: c.double
+	out_win_y: c.double
+	res := device_get_surface_at_position_c(device, &out_win_x, &out_win_y)
+	return res, out_win_x, out_win_y
+}
+device_get_surface_at_position :: proc {
+	device_get_surface_at_position_c,
+	device_get_surface_at_position_vals,
+}
+display_create_gl_context_err :: proc(self: ^Display) -> (^GLContext, ^glib.Error) {
+	err: ^glib.Error
+	res := display_create_gl_context_c(self, &err)
+	return res, err
+}
+display_create_gl_context :: proc {
+	display_create_gl_context_c,
+	display_create_gl_context_err,
+}
+display_prepare_gl_err :: proc(self: ^Display) -> (b32, ^glib.Error) {
+	err: ^glib.Error
+	res := display_prepare_gl_c(self, &err)
+	return res, err
+}
+display_prepare_gl :: proc {
+	display_prepare_gl_c,
+	display_prepare_gl_err,
+}
+display_translate_key_vals :: proc(
+	display: ^Display,
+	keycode: c.uint,
+	state: ModifierType,
+	group: c.int,
+) -> (
+	c.uint,
+	c.int,
+	c.int,
+	ModifierType,
+	bool,
+) {
+	out_keyval: c.uint
+	out_effective_group: c.int
+	out_level: c.int
+	out_consumed: ModifierType
+	res := display_translate_key_c(
+		display,
+		keycode,
+		state,
+		group,
+		&out_keyval,
+		&out_effective_group,
+		&out_level,
+		&out_consumed,
+	)
+	return out_keyval, out_effective_group, out_level, out_consumed, bool(res)
+}
+display_translate_key :: proc {
+	display_translate_key_c,
+	display_translate_key_vals,
+}
+dmabuf_texture_builder_build_err :: proc(
+	self: ^DmabufTextureBuilder,
+	destroy: glib.DestroyNotify,
+	data: rawptr,
+) -> (
+	^Texture,
+	^glib.Error,
+) {
+	err: ^glib.Error
+	res := dmabuf_texture_builder_build_c(self, destroy, data, &err)
+	return res, err
+}
+dmabuf_texture_builder_build :: proc {
+	dmabuf_texture_builder_build_c,
+	dmabuf_texture_builder_build_err,
 }
 drop_read_async_strings :: proc(
 	self: ^Drop,
@@ -8939,6 +9400,262 @@ drop_read_async_strings :: proc(
 drop_read_async :: proc {
 	drop_read_async_c,
 	drop_read_async_strings,
+}
+drop_read_finish_err :: proc(
+	self: ^Drop,
+	result: ^gio.AsyncResult,
+	out_mime_type: ^cstring,
+) -> (
+	^gio.InputStream,
+	^glib.Error,
+) {
+	err: ^glib.Error
+	res := drop_read_finish_c(self, result, out_mime_type, &err)
+	return res, err
+}
+drop_read_finish :: proc {
+	drop_read_finish_c,
+	drop_read_finish_err,
+}
+drop_read_value_finish_err :: proc(
+	self: ^Drop,
+	result: ^gio.AsyncResult,
+) -> (
+	^gobject.Value,
+	^glib.Error,
+) {
+	err: ^glib.Error
+	res := drop_read_value_finish_c(self, result, &err)
+	return res, err
+}
+drop_read_value_finish :: proc {
+	drop_read_value_finish_c,
+	drop_read_value_finish_err,
+}
+event_get_axis_vals :: proc(event: ^Event, axis_use: AxisUse) -> (c.double, bool) {
+	out_value: c.double
+	res := event_get_axis_c(event, axis_use, &out_value)
+	return out_value, bool(res)
+}
+event_get_axis :: proc {
+	event_get_axis_c,
+	event_get_axis_vals,
+}
+event_get_history_out_slice :: proc(event: ^Event) -> []TimeCoord {
+	out_len: c.uint
+	ptr := event_get_history_c(event, &out_len)
+	if ptr == nil || out_len <= 0 {
+		return nil
+	}
+	return ptr[:int(out_len)]
+}
+event_get_history :: proc {
+	event_get_history_c,
+	event_get_history_out_slice,
+}
+event_get_position_vals :: proc(event: ^Event) -> (c.double, c.double, bool) {
+	out_x: c.double
+	out_y: c.double
+	res := event_get_position_c(event, &out_x, &out_y)
+	return out_x, out_y, bool(res)
+}
+event_get_position :: proc {
+	event_get_position_c,
+	event_get_position_vals,
+}
+frame_clock_get_refresh_info_vals :: proc(frame_clock: ^FrameClock, base_time: i64) -> (i64, i64) {
+	out_refresh_interval_return: i64
+	out_presentation_time_return: i64
+	frame_clock_get_refresh_info_c(
+		frame_clock,
+		base_time,
+		&out_refresh_interval_return,
+		&out_presentation_time_return,
+	)
+	return out_refresh_interval_return, out_presentation_time_return
+}
+frame_clock_get_refresh_info :: proc {
+	frame_clock_get_refresh_info_c,
+	frame_clock_get_refresh_info_vals,
+}
+gl_context_get_required_version_vals :: proc(context_: ^GLContext) -> (c.int, c.int) {
+	out_major: c.int
+	out_minor: c.int
+	gl_context_get_required_version_c(context_, &out_major, &out_minor)
+	return out_major, out_minor
+}
+gl_context_get_required_version :: proc {
+	gl_context_get_required_version_c,
+	gl_context_get_required_version_vals,
+}
+gl_context_get_version_vals :: proc(context_: ^GLContext) -> (c.int, c.int) {
+	out_major: c.int
+	out_minor: c.int
+	gl_context_get_version_c(context_, &out_major, &out_minor)
+	return out_major, out_minor
+}
+gl_context_get_version :: proc {
+	gl_context_get_version_c,
+	gl_context_get_version_vals,
+}
+gl_context_realize_err :: proc(context_: ^GLContext) -> (b32, ^glib.Error) {
+	err: ^glib.Error
+	res := gl_context_realize_c(context_, &err)
+	return res, err
+}
+gl_context_realize :: proc {
+	gl_context_realize_c,
+	gl_context_realize_err,
+}
+key_event_get_match_vals :: proc(event: ^KeyEvent) -> (c.uint, ModifierType, bool) {
+	out_keyval: c.uint
+	out_modifiers: ModifierType
+	res := key_event_get_match_c(event, &out_keyval, &out_modifiers)
+	return out_keyval, out_modifiers, bool(res)
+}
+key_event_get_match :: proc {
+	key_event_get_match_c,
+	key_event_get_match_vals,
+}
+monitor_get_geometry_vals :: proc(monitor: ^Monitor) -> Rectangle {
+	out_geometry: Rectangle
+	monitor_get_geometry_c(monitor, &out_geometry)
+	return out_geometry
+}
+monitor_get_geometry :: proc {
+	monitor_get_geometry_c,
+	monitor_get_geometry_vals,
+}
+pad_event_get_axis_value_vals :: proc(event: ^PadEvent) -> (c.uint, c.double) {
+	out_index: c.uint
+	out_value: c.double
+	pad_event_get_axis_value_c(event, &out_index, &out_value)
+	return out_index, out_value
+}
+pad_event_get_axis_value :: proc {
+	pad_event_get_axis_value_c,
+	pad_event_get_axis_value_vals,
+}
+pad_event_get_group_mode_vals :: proc(event: ^PadEvent) -> (c.uint, c.uint) {
+	out_group: c.uint
+	out_mode: c.uint
+	pad_event_get_group_mode_c(event, &out_group, &out_mode)
+	return out_group, out_mode
+}
+pad_event_get_group_mode :: proc {
+	pad_event_get_group_mode_c,
+	pad_event_get_group_mode_vals,
+}
+scroll_event_get_deltas_vals :: proc(event: ^ScrollEvent) -> (c.double, c.double) {
+	out_delta_x: c.double
+	out_delta_y: c.double
+	scroll_event_get_deltas_c(event, &out_delta_x, &out_delta_y)
+	return out_delta_x, out_delta_y
+}
+scroll_event_get_deltas :: proc {
+	scroll_event_get_deltas_c,
+	scroll_event_get_deltas_vals,
+}
+surface_create_gl_context_err :: proc(surface: ^Surface) -> (^GLContext, ^glib.Error) {
+	err: ^glib.Error
+	res := surface_create_gl_context_c(surface, &err)
+	return res, err
+}
+surface_create_gl_context :: proc {
+	surface_create_gl_context_c,
+	surface_create_gl_context_err,
+}
+surface_create_vulkan_context_err :: proc(surface: ^Surface) -> (^VulkanContext, ^glib.Error) {
+	err: ^glib.Error
+	res := surface_create_vulkan_context_c(surface, &err)
+	return res, err
+}
+surface_create_vulkan_context :: proc {
+	surface_create_vulkan_context_c,
+	surface_create_vulkan_context_err,
+}
+surface_get_device_position_vals :: proc(
+	surface: ^Surface,
+	device: ^Device,
+) -> (
+	c.double,
+	c.double,
+	ModifierType,
+	bool,
+) {
+	out_x: c.double
+	out_y: c.double
+	out_mask: ModifierType
+	res := surface_get_device_position_c(surface, device, &out_x, &out_y, &out_mask)
+	return out_x, out_y, out_mask, bool(res)
+}
+surface_get_device_position :: proc {
+	surface_get_device_position_c,
+	surface_get_device_position_vals,
+}
+texture_new_from_bytes_err :: proc(bytes: ^glib.Bytes) -> (^Texture, ^glib.Error) {
+	err: ^glib.Error
+	res := texture_new_from_bytes_c(bytes, &err)
+	return res, err
+}
+texture_new_from_bytes :: proc {
+	texture_new_from_bytes_c,
+	texture_new_from_bytes_err,
+}
+texture_new_from_file_err :: proc(file: ^gio.File) -> (^Texture, ^glib.Error) {
+	err: ^glib.Error
+	res := texture_new_from_file_c(file, &err)
+	return res, err
+}
+texture_new_from_file :: proc {
+	texture_new_from_file_c,
+	texture_new_from_file_err,
+}
+texture_new_from_filename_err :: proc(path: cstring) -> (^Texture, ^glib.Error) {
+	err: ^glib.Error
+	res := texture_new_from_filename_c(path, &err)
+	return res, err
+}
+texture_new_from_filename :: proc {
+	texture_new_from_filename_c,
+	texture_new_from_filename_err,
+}
+touchpad_event_get_deltas_vals :: proc(event: ^TouchpadEvent) -> (c.double, c.double) {
+	out_dx: c.double
+	out_dy: c.double
+	touchpad_event_get_deltas_c(event, &out_dx, &out_dy)
+	return out_dx, out_dy
+}
+touchpad_event_get_deltas :: proc {
+	touchpad_event_get_deltas_c,
+	touchpad_event_get_deltas_vals,
+}
+paintable_compute_concrete_size_vals :: proc(
+	paintable: ^Paintable,
+	specified_width: c.double,
+	specified_height: c.double,
+	default_width: c.double,
+	default_height: c.double,
+) -> (
+	c.double,
+	c.double,
+) {
+	out_concrete_width: c.double
+	out_concrete_height: c.double
+	paintable_compute_concrete_size_c(
+		paintable,
+		specified_width,
+		specified_height,
+		default_width,
+		default_height,
+		&out_concrete_width,
+		&out_concrete_height,
+	)
+	return out_concrete_width, out_concrete_height
+}
+paintable_compute_concrete_size :: proc {
+	paintable_compute_concrete_size_c,
+	paintable_compute_concrete_size_vals,
 }
 
 SIGNAL_CLIPBOARD_CHANGED :: "changed"

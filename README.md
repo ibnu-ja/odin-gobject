@@ -64,8 +64,8 @@ on_activate :: proc "c" (app: ^gio.Application, user_data: rawptr) {
 	context = state.ctx
 
 	win := gtk.application_window_new(gtk.as_application(app))
-	gtk.window_set_title(gtk.as_window(win), "Hello Odin")
-	gtk.window_set_default_size(gtk.as_window(win), 400, 300)
+	gtk.window_set_title(win, "Hello Odin")
+	gtk.window_set_default_size(win, 400, 300)
 
 	box := gtk.box_new(.VERTICAL, 12)
 	gtk.widget_set_halign(box, .CENTER)
@@ -73,15 +73,15 @@ on_activate :: proc "c" (app: ^gio.Application, user_data: rawptr) {
 
 	label := gtk.label_new("Hellope!")
 	gtk.widget_add_css_class(label, "title-1")
-	gtk.box_append(gtk.as_box(box), label)
+	gtk.box_append(box, label)
 
 	btn := gtk.button_new_with_label("Click me")
 	gtk.widget_set_halign(btn, .CENTER)
-	_ = gtk.button_on_clicked(gtk.as_button(btn), on_clicked, state)
-	gtk.box_append(gtk.as_box(box), btn)
+	_ = gtk.button_on_clicked(btn, on_clicked, state)
+	gtk.box_append(box, btn)
 
-	gtk.window_set_child(gtk.as_window(win), box)
-	gtk.window_present(gtk.as_window(win))
+	gtk.window_set_child(win, box)
+	gtk.window_present(win)
 }
 
 main :: proc() {
@@ -92,10 +92,10 @@ main :: proc() {
 		ctx = context,
 		app = app,
 	}
-	_ = gio.application_on_activate(gio.as_application(app), on_activate, &state)
+	_ = gio.application_on_activate(app, on_activate, &state)
 
 	log.info("starting app")
-	exit_code := gio.application_run_args(gio.as_application(app))
+	exit_code := gio.application_run_args(app)
 	glib.destroy_glib_logger(context.logger)
 	os.exit(int(exit_code))
 }
@@ -185,30 +185,360 @@ For a full Meson + Flatpak + Blueprint template, see [odin-adw-app-template](htt
 
 ## Extensions
 
-A few hand-written helpers live in `extensions/` and get copied into `bindings/<pkg>/ext.odin` when you generate bindings.
+`odin-gir` copies hand-written helpers from `extensions/` into `bindings/<pkg>/ext.odin` and generates typed wrappers inside each package. Import `gio`, `gobject`, `glib`, or `gtk` as usual (never `extensions/` directly).
 
-**`gio`**
-- `application_run_args(app, args := os.args)` — passes `os.args` as `argc`/`argv` to `g_application_run`.
+### `gio`
 
-**`gobject`**
-- Type checks & casts: `type_is`, `type_cast` (runtime-checked in debug builds, plain cast in `-o:speed`).
-- Subclassing: `register_class`, `register_type_once` (wraps `g_once_init_enter`/`leave`).
-- Creating objects: `object_new_with_properties`, `object_new_props` (with `flags_prop`, `object_prop`).
-- Values: `value_init_int`, `value_init_bool`, `value_init_string`.
-- Signals: `signal_connect`, `signal_connect_after`, `signal_connect_swapped`, `signal_disconnect`.
+`g_application_run` expects C `argc` and `argv` arguments, while Odin uses `os.args` (`[]string`). `gio.application_run_args` converts `os.args` (or any `[]string` you pass) using `context.temp_allocator`:
 
-**`glib`**
-- Errors: `error_message`, `error_clear` (nil-safe).
-- Collections: `list_next`, `slist_next`, `ptr_array_len`, `ptr_array_get`.
-- Strings: `cstrv` (converts `[]string` to a `nil`-terminated `[^]cstring`).
-- Logging: `create_glib_logger`, `destroy_glib_logger` (routes `core:log` to GLib).
+```odin
+app := gtk.application_new("com.example.HelloOdin", gio.ApplicationFlags_DEFAULT_FLAGS)
+// ... connect signals ...
+exit_code := gio.application_run_args(app) // uses os.args by default
 
-**Generated conveniences**
-- `as_<type>(ptr)` — debug-checked cast helpers (plain cast in `-o:speed`).
-- `<owner>_on_<signal>(instance, handler, user_data = nil)` — typed signal connect wrappers.
-- `*_strings` / `*_slice` — `proc` group overloads for `[]string` (`[^]cstring`) and `[]T` (`ptr` + `len`) parameters.
+// Or pass your own slice, for example without forwarding extra flags:
+exit_code = gio.application_run_args(app, os.args[:1])
+```
+
+### `gobject`
+
+GTK functions often return a base pointer like `^gtk.Widget` when the widget is actually a `^gtk.Button`. A raw `cast(^gtk.Button)` is unsafe if the type does not match.
+
+`gobject.type_is` checks the runtime type, and `gobject.type_cast` returns `nil` on a mismatch in debug builds (compiling to a plain cast with `-o:speed`):
+
+```odin
+// gtk.window_get_child returns ^gtk.Widget, so check before casting to ^gtk.Button:
+child := gtk.window_get_child(win)
+if gobject.type_is(child, gtk.button_get_type) {
+	btn := gobject.type_cast(gtk.Button, child, gtk.button_get_type)
+	gtk.button_set_label(btn, "Updated")
+}
+```
+
+To subclass a GObject type:
+
+- Embed the parent instance and class structs as the first fields of your structs.
+- Register the type with `register_type_once` (wraps `g_once_init_enter`/`leave` and `g_type_register_static_simple` with struct sizes filled in).
+- Instantiate it with `object_new_props` (pass your struct type as the first argument to get `^T` instead of `rawptr`; use `flags_prop` and `object_prop` for flags and objects).
+
+Example `My_Counter` subclass with a `"count"` property:
+
+```odin
+My_Counter :: struct {
+	parent_instance: gobject.Object,
+	count:           c.int,
+}
+
+My_Counter_Class :: struct {
+	parent_class: gobject.ObjectClass,
+}
+
+PROP_COUNT :: 1
+
+my_counter_get_property :: proc "c" (
+	object: ^gobject.Object,
+	property_id: c.uint,
+	value: ^gobject.Value,
+	pspec: ^gobject.ParamSpec,
+) {
+	self := cast(^My_Counter)object
+	switch property_id {
+	case PROP_COUNT:
+		gobject.value_set_int(value, self.count)
+	}
+}
+
+my_counter_set_property :: proc "c" (
+	object: ^gobject.Object,
+	property_id: c.uint,
+	value: ^gobject.Value,
+	pspec: ^gobject.ParamSpec,
+) {
+	self := cast(^My_Counter)object
+	switch property_id {
+	case PROP_COUNT:
+		self.count = gobject.value_get_int(value)
+	}
+}
+
+my_counter_class_init :: proc "c" (g_class: ^gobject.TypeClass, class_data: rawptr) {
+	object_class := cast(^gobject.ObjectClass)g_class
+	object_class.get_property = my_counter_get_property
+	object_class.set_property = my_counter_set_property
+	gobject.object_class_install_property(
+		object_class,
+		PROP_COUNT,
+		gobject.param_spec_int(
+			"count",
+			"Count",
+			"Current counter value",
+			0,
+			100,
+			0,
+			{.READABLE, .WRITABLE},
+		),
+	)
+}
+
+my_counter_init :: proc "c" (instance: ^gobject.TypeInstance, g_class: ^gobject.TypeClass) {
+	self := cast(^My_Counter)instance
+	self.count = 1
+}
+
+my_counter_get_type :: proc() -> c.size_t {
+	@(static) type_id: c.size_t
+	return gobject.register_type_once(
+		&type_id,
+		gobject.object_get_type(),
+		"MyCounter",
+		My_Counter,
+		My_Counter_Class,
+		my_counter_class_init,
+		my_counter_init,
+		{.FINAL},
+	)
+}
+
+my_counter_new :: proc(initial_count: c.int) -> ^My_Counter {
+	return gobject.object_new_props(
+		My_Counter,
+		my_counter_get_type(),
+		{"count", initial_count},
+	)
+}
+
+// Create and free an instance:
+counter := my_counter_new(5)
+defer gobject.object_unref(gobject.as_object(counter))
+```
+
+What each part does:
+
+- `My_Counter` and `My_Counter_Class` define your new instance and class types. In GObject, subclassing works by placing the parent struct as the very first field in your struct. Because it sits at offset zero, a `^My_Counter` pointer can also be treated as a `^gobject.Object`. Any extra fields your type needs, like `count`, go after `parent_instance`.
+- `PROP_COUNT`, `my_counter_get_property`, and `my_counter_set_property` expose `count` as a GObject property. Adding a field to `My_Counter` only stores data in Odin. To let GObject read and write it through `object_new_props`, `g_object_get`, or property bindings, you give it a numeric ID starting at `1` (`0` is reserved) and write getter and setter procedures that read from or write to `^gobject.Value`.
+- `my_counter_class_init` runs once, the first time GObject creates your class. This is where you override virtual procedures on the parent class and install properties. Cast `g_class` to `^gobject.ObjectClass` to attach the property getter and setter, and install `"count"` with `param_spec_int` and `object_class_install_property`.
+- `my_counter_init` runs once for every new instance of `My_Counter` that gets created, before construct properties are applied. Cast `instance` to `^My_Counter` and set `self.count` to its default value.
+- `my_counter_get_type` registers `My_Counter` with GObject's runtime type system and returns its numeric type ID. The `@(static) type_id` variable keeps that ID around across calls. `register_type_once` wraps `g_once_init_enter`, `g_type_register_static_simple`, and `g_once_init_leave`, fills in the struct sizes for you, and makes sure the type is only registered the first time `my_counter_get_type` is called. Passing `{.FINAL}` tells GObject that nothing else should subclass `My_Counter`.
+- `my_counter_new` creates a new instance with `object_new_props`. Passing `My_Counter` as the first argument makes `object_new_props` return `^My_Counter` instead of `rawptr`. Plain values like `c.int`, `cstring`, and `bool` can be passed directly, while bit flags use `flags_prop` and GObject pointers use `object_prop`.
+- Finally, `gobject.object_unref` releases the instance when you are done with it.
+
+For custom signals or property notifications like `"notify::count"`, use `gobject.signal_connect` (plus `signal_connect_after`, `signal_connect_swapped`, and `signal_disconnect`). You can also wrap it in your own typed `*_on_*` helper proc for your subclass, just like the generated ones for standard GTK and Adwaita widgets:
+
+```odin
+My_Counter_Notify_Callback :: #type proc "c" (
+	counter: ^My_Counter,
+	pspec: ^gobject.ParamSpec,
+	user_data: rawptr,
+)
+
+my_counter_on_count_changed :: proc(
+	counter: ^My_Counter,
+	handler: My_Counter_Notify_Callback,
+	user_data: rawptr = nil,
+) -> c.ulong {
+	return gobject.signal_connect(counter, "notify::count", handler, user_data)
+}
+
+on_count_changed :: proc "c" (
+	counter: ^My_Counter,
+	pspec: ^gobject.ParamSpec,
+	user_data: rawptr,
+) {
+	context = runtime.default_context()
+	updates := cast(^int)user_data
+	updates^ += 1
+	fmt.println("count:", counter.count, "updates:", updates^)
+}
+
+updates := 0
+counter := my_counter_new(0)
+defer gobject.object_unref(gobject.as_object(counter))
+
+handler_id := my_counter_on_count_changed(counter, on_count_changed, &updates)
+// ...
+gobject.signal_disconnect(counter, handler_id)
+```
+
+To define and emit your own custom signal (like `"reached-limit"`), register it once in `class_init` with `gobject.signal_new` and emit it with `gobject.signal_emit`:
+
+```odin
+@(private)
+signal_reached_limit_id: c.uint
+
+// Inside my_counter_class_init:
+signal_reached_limit_id = gobject.signal_new(
+	"reached-limit",
+	g_class.g_type,
+	{.RUN_LAST},
+	{gobject.G_TYPE_INT},
+)
+
+// Later, emit the signal on a counter instance:
+gobject.signal_emit(counter, signal_reached_limit_id, counter.count)
+```
+
+`value_init_int`, `value_init_bool`, and `value_init_string` initialize a `gobject.Value` and set it in one call (call `gobject.value_unset(&val)` when done):
+
+```odin
+val := gobject.value_init_int(42)
+defer gobject.value_unset(&val)
+```
+
+### `glib`
+
+`glib.error_message` and `glib.error_clear` are nil-safe helpers for `^glib.Error` values (returning `""` on `nil`, and freeing plus zeroing the pointer). See [Error handling](#error-handling) for a full example.
+
+Collection helpers avoid manual `nil` checks and raw `pdata` pointer math:
+
+- `list_next` / `slist_next`: returns `node.next`, or `nil` if `node` is `nil`.
+- `ptr_array_len` / `ptr_array_get(T, arr, i)`: nil-safe length and bounds-checked element access returning `^T` (or `rawptr` if `T` is omitted).
+
+```odin
+// Walk a ^glib.List returned by a C function:
+apps := gio.app_info_get_all()
+for node := apps; node != nil; node = glib.list_next(node) {
+	info := cast(^gio.AppInfo)node.data
+	log.info(gio.app_info_get_name(info))
+}
+
+// Index into a ^glib.PtrArray received from a C function:
+print_widgets :: proc(arr: ^glib.PtrArray) {
+	for i in 0 ..< glib.ptr_array_len(arr) {
+		widget := glib.ptr_array_get(gtk.Widget, arr, i)
+		log.info(gtk.widget_get_name(widget))
+	}
+}
+```
+
+`glib.cstrv` converts an Odin `[]string` into a `nil`-terminated `[^]cstring` (`context.temp_allocator` by default) for raw C APIs that lack a `*_strings` overload:
+
+```odin
+args := glib.cstrv([]string{"--verbose", "--port=8080"})
+```
+
+`create_glib_logger` routes Odin's `core:log` output through GLib:
+
+```odin
+logger := glib.create_glib_logger("MyApp")
+defer glib.destroy_glib_logger(logger)
+context.logger = logger
+```
+
+`os.exit(...)` skips `defer`, so call `destroy_glib_logger` right before `os.exit` or wrap your app in a `run() -> int` proc:
+
+```odin
+run :: proc() -> int {
+	logger := glib.create_glib_logger("MyApp")
+	defer glib.destroy_glib_logger(logger)
+	context.logger = logger
+	// ...
+	return int(gio.application_run_args(gio.as_application(app)))
+}
+
+main :: proc() {
+	os.exit(run())
+}
+```
+
+### Generated conveniences
+
+`odin-gir` also generates typed wrappers inside each package:
+
+`as_<type>(ptr)` downcasts or converts to an interface (runtime-checked in debug builds, plain cast in `-o:speed`). `<owner>_on_<signal>` connects signals with compile-time callback checking:
+
+```odin
+child := gtk.window_get_child(win)
+btn := gtk.as_button(child)
+_ = gtk.button_on_clicked(btn, on_clicked, &state)
+```
+
+`*_strings` overloads accept `[]string` instead of `[^]cstring` (calling `glib.cstrv` for you):
+
+```odin
+adw.about_dialog_set_developers(dlg, []string{"John Doe"})
+```
+
+`*_slice` overloads accept `[]T` instead of separate `(ptr, len)` arguments:
+
+```odin
+// Upcast app (^gtk.Application) to the gio.ActionMap interface:
+gio.action_map_add_action_entries(gio.as_action_map(app), app_actions[:], &state)
+```
+
+`*_err` overloads omit `error_: ^^glib.Error` and return `(res, err)` (remember to `defer glib.error_clear(&err)`):
+
+```odin
+res, err := gio.resource_load(path)
+defer glib.error_clear(&err)
+```
+
+`*_out_slice` overloads omit the output length pointer and return `[]T` (`glib.free(raw_data(slice))` if C allocated it with `transfer: full`):
+
+```odin
+decoded := glib.base64_decode("aGVsbG8=")
+defer glib.free(raw_data(decoded))
+```
+
+`*_vals` overloads omit C `out` pointers and return them as Odin multiple return values (converting a `b32` status return to `bool` at the end):
+
+```odin
+composed, ok := glib.unichar_compose('e', '\u0301')
+```
+
+## Working with C APIs
+
+While the helpers above make the C APIs easier to call from Odin, the underlying bindings still call straight into C. You are responsible for object lifetimes, error cleanup, and restoring Odin's `context` in C callbacks.
+
+### Object ownership
+
+When a function returns an object you own (look for the `// return transfer: full` comment above its declaration in `bindings/`), free it with `gobject.object_unref` when you are done:
+
+```odin
+builder := gtk.builder_new_from_resource("/com/example/App/window.ui")
+defer gobject.object_unref(gobject.as_object(builder))
+```
+
+Widgets you put straight into a window or container (like a `Label` or `Button`) are different. Once you pass them to `gtk.box_append` or `gtk.window_set_child`, the container owns them and frees them when it closes. Calling `object_unref` on them yourself will crash your app:
+
+```odin
+label := gtk.label_new("Hello")
+gtk.box_append(box, label) // do NOT unref label
+```
+
+`gtk.application_new` is a special case since it lives for the whole run of your program. If you create `app` once at startup and never make another one, nothing leaks. The OS reclaims everything when the process exits, so skipping `object_unref` right before exiting is fine (and slightly faster). Only call `object_unref` on `app` at the end of `main()` if you need `dispose`/`finalize` hooks to run or want clean leak-checker output.
+
+### Error handling
+
+Any function taking `error_: ^^glib.Error` can allocate an error on failure. Always clear it when you are done. `glib.error_clear` is nil-safe, so calling it when there is no error is fine:
+
+```odin
+err: ^glib.Error
+defer glib.error_clear(&err)
+
+res := gio.resource_load(path, &err)
+if err != nil {
+	log.error(glib.error_message(err))
+	return
+}
+```
+
+### Callbacks and Odin's `context`
+
+C does not have Odin's `context`, so every signal callback or virtual method override starts without one. If the callback only calls C or GTK functions, you can skip this. If it logs, allocates, or calls a `[]string` overload (which uses `context.temp_allocator`), set `context` at the top of the callback:
+
+```odin
+on_clicked :: proc "c" (_: ^gtk.Button, user_data: rawptr) {
+	state := (^App_State)(user_data)
+	context = state.ctx // keeps the logger/allocator from main()
+	log.info("button clicked")
+}
+```
+
+If you do not have a saved `App_State`, `context = runtime.default_context()` works too. Keep in mind it uses Odin's default logger unless you reassign `context.logger`.
 
 ## Generating & Testing
+
+Use the `justfile` tasks to build `odin-gir`, regenerate `bindings/`, and run the test suite:
 
 ```bash
 just build         # odin build src/ -o:speed -out:odin-gir

@@ -4520,26 +4520,26 @@ VecDeque :: struct {}
 // allocated elsewhere.
 // parent: Object
 Allocator :: struct {
-	object:         Object,
-	mem_type:       cstring,
+	using _:                 Object,
+	mem_type:                cstring,
 	// the implementation of the GstMemoryMapFunction
-	mem_map:        MemoryMapFunction,
+	mem_map:                 MemoryMapFunction,
 	// the implementation of the GstMemoryUnmapFunction
-	mem_unmap:      MemoryUnmapFunction,
+	mem_unmap:               MemoryUnmapFunction,
 	// the implementation of the GstMemoryCopyFunction
-	mem_copy:       MemoryCopyFunction,
+	mem_copy:                MemoryCopyFunction,
 	// the implementation of the GstMemoryShareFunction
-	mem_share:      MemoryShareFunction,
+	mem_share:               MemoryShareFunction,
 	// the implementation of the GstMemoryIsSpanFunction
-	mem_is_span:    MemoryIsSpanFunction,
+	mem_is_span:             MemoryIsSpanFunction,
 	// the implementation of the GstMemoryMapFullFunction.
 	//      Will be used instead of @mem_map if present. (Since: 1.6)
-	mem_map_full:   MemoryMapFullFunction,
+	mem_map_full:            MemoryMapFullFunction,
 	// the implementation of the GstMemoryUnmapFullFunction.
 	//      Will be used instead of @mem_unmap if present. (Since: 1.6)
-	mem_unmap_full: MemoryUnmapFullFunction,
-	_gst_reserved:  [2]rawptr,
-	priv:           ^AllocatorPrivate,
+	mem_unmap_full:          MemoryUnmapFullFunction,
+	_gst_reserved_Allocator: [2]rawptr,
+	priv:                    ^AllocatorPrivate,
 }
 
 // #GstBin is an element that can contain other #GstElement, allowing them to be
@@ -4648,29 +4648,29 @@ Allocator :: struct {
 // handler will return %TRUE.
 // parent: Element
 Bin :: struct {
-	element:         Element,
+	using _:           Element,
 	// the number of children in this bin
-	numchildren:     c.int,
+	numchildren:       c.int,
 	// the list of children in this bin
-	children:        ^glib.List,
+	children:          ^glib.List,
 	// updated whenever @children changes
-	children_cookie: u32,
+	children_cookie:   u32,
 	// internal bus for handling child messages
-	child_bus:       ^Bus,
+	child_bus:         ^Bus,
 	// queued and cached messages
-	messages:        ^glib.List,
+	messages:          ^glib.List,
 	// the bin is currently calculating its state
-	polling:         b32,
+	polling:           b32,
 	// the bin needs to recalculate its state (deprecated)
-	state_dirty:     b32,
+	state_dirty:       b32,
 	// the bin needs to select a new clock
-	clock_dirty:     b32,
+	clock_dirty:       b32,
 	// the last clock selected
-	provided_clock:  ^Clock,
+	provided_clock:    ^Clock,
 	// the element that provided @provided_clock
-	clock_provider:  ^Element,
-	priv:            ^BinPrivate,
-	_gst_reserved:   [4]rawptr,
+	clock_provider:    ^Element,
+	priv:              ^BinPrivate,
+	_gst_reserved_Bin: [4]rawptr,
 }
 
 // A fundamental type that describes a 64-bit bitmask
@@ -4713,11 +4713,11 @@ Bitmask :: struct {}
 // parent: Object
 BufferPool :: struct {
 	// the parent structure
-	object:        Object,
+	using _:                  Object,
 	// whether the pool is currently gathering back outstanding buffers
-	flushing:      c.int,
-	priv:          ^BufferPoolPrivate,
-	_gst_reserved: [4]rawptr,
+	flushing:                 c.int,
+	priv:                     ^BufferPoolPrivate,
+	_gst_reserved_BufferPool: [4]rawptr,
 }
 
 // The #GstBus is an object responsible for delivering #GstMessage packets in
@@ -4762,9 +4762,9 @@ BufferPool :: struct {
 // parent: Object
 Bus :: struct {
 	// the parent structure
-	object:        Object,
-	priv:          ^BusPrivate,
-	_gst_reserved: [4]rawptr,
+	using _:           Object,
+	priv:              ^BusPrivate,
+	_gst_reserved_Bus: [4]rawptr,
 }
 
 // GStreamer uses a global clock to synchronize the plugins in a pipeline.
@@ -4842,9 +4842,9 @@ Bus :: struct {
 // parent: Object
 Clock :: struct {
 	// the parent structure
-	object:        Object,
-	priv:          ^ClockPrivate,
-	_gst_reserved: [4]rawptr,
+	using _:             Object,
+	priv:                ^ClockPrivate,
+	_gst_reserved_Clock: [4]rawptr,
 }
 
 // A base class for value mapping objects that attaches control sources to #GObject
@@ -4854,14 +4854,14 @@ Clock :: struct {
 // parent: Object
 ControlBinding :: struct {
 	// the parent structure
-	parent:   Object,
+	using _:             Object,
 	// name of the property of this binding
-	name:     cstring,
+	name_ControlBinding: cstring,
 	// #GParamSpec for this property
-	pspec:    ^gobject.ParamSpec,
-	object:   ^Object,
-	disabled: b32,
-	ABI:      struct #raw_union {
+	pspec:               ^gobject.ParamSpec,
+	object:              ^Object,
+	disabled:            b32,
+	ABI:                 struct #raw_union {
 		abi:           struct {
 			priv: ^ControlBindingPrivate,
 		},
@@ -4885,12 +4885,12 @@ ControlBinding :: struct {
 // parent: Object
 ControlSource :: struct {
 	// the parent structure
-	parent:          Object,
+	using _:                     Object,
 	// Function for returning a value for a given timestamp
-	get_value:       ControlSourceGetValue,
+	get_value:                   ControlSourceGetValue,
 	// Function for returning a values array for a given timestamp
-	get_value_array: ControlSourceGetValueArray,
-	_gst_reserved:   [4]rawptr,
+	get_value_array:             ControlSourceGetValueArray,
+	_gst_reserved_ControlSource: [4]rawptr,
 }
 
 // #GstDevice are objects representing a device, they contain
@@ -4902,9 +4902,9 @@ ControlSource :: struct {
 // parent: Object
 Device :: struct {
 	// The parent #GstObject structure.
-	parent:        Object,
-	priv:          ^DevicePrivate,
-	_gst_reserved: [4]rawptr,
+	using _:              Object,
+	priv:                 ^DevicePrivate,
+	_gst_reserved_Device: [4]rawptr,
 }
 
 // Applications should create a #GstDeviceMonitor when they want
@@ -4971,9 +4971,9 @@ Device :: struct {
 // parent: Object
 DeviceMonitor :: struct {
 	// the parent #GstObject structure
-	parent:        Object,
-	priv:          ^DeviceMonitorPrivate,
-	_gst_reserved: [4]rawptr,
+	using _:                     Object,
+	priv:                        ^DeviceMonitorPrivate,
+	_gst_reserved_DeviceMonitor: [4]rawptr,
 }
 
 // A #GstDeviceProvider subclass is provided by a plugin that handles devices
@@ -4988,11 +4988,11 @@ DeviceMonitor :: struct {
 // parent: Object
 DeviceProvider :: struct {
 	// The parent #GstObject
-	parent:        Object,
+	using _:                      Object,
 	// a #GList of the #GstDevice objects
-	devices:       ^glib.List,
-	priv:          ^DeviceProviderPrivate,
-	_gst_reserved: [4]rawptr,
+	devices:                      ^glib.List,
+	priv:                         ^DeviceProviderPrivate,
+	_gst_reserved_DeviceProvider: [4]rawptr,
 }
 
 // #GstDeviceProviderFactory is used to create instances of device providers. A
@@ -5004,7 +5004,9 @@ DeviceProvider :: struct {
 // provider instances or use gst_device_provider_factory_get_by_name() as a
 // convenient shortcut.
 // parent: PluginFeature
-DeviceProviderFactory :: struct {}
+DeviceProviderFactory :: struct {
+	using _: PluginFeature,
+}
 
 // A fundamental type that describes a #gdouble range
 DoubleRange :: struct {}
@@ -5029,7 +5031,9 @@ DoubleRange :: struct {}
 // }
 // ]|
 // parent: PluginFeature
-DynamicTypeFactory :: struct {}
+DynamicTypeFactory :: struct {
+	using _: PluginFeature,
+}
 
 // GstElement is the abstract base class needed to construct an element that
 // can be used in a GStreamer pipeline. Please refer to the plugin writers
@@ -5082,55 +5086,55 @@ DynamicTypeFactory :: struct {}
 // specific situations.
 // parent: Object
 Element :: struct {
-	object:        Object,
+	using _:               Object,
 	// Used to serialize execution of gst_element_set_state()
-	state_lock:    glib.RecMutex,
+	state_lock:            glib.RecMutex,
 	// Used to signal completion of a state change
-	state_cond:    glib.Cond,
+	state_cond:            glib.Cond,
 	// Used to detect concurrent execution of
 	// gst_element_set_state() and gst_element_get_state()
-	state_cookie:  u32,
+	state_cookie:          u32,
 	// the target state of an element as set by the application
-	target_state:  State,
+	target_state:          State,
 	// the current state of an element
-	current_state: State,
+	current_state:         State,
 	// the next state of an element, can be #GST_STATE_VOID_PENDING if
 	// the element is in the correct state.
-	next_state:    State,
+	next_state:            State,
 	// the final state the element should go to, can be
 	// #GST_STATE_VOID_PENDING if the element is in the correct state
-	pending_state: State,
+	pending_state:         State,
 	// the last return value of an element state change
-	last_return:   StateChangeReturn,
+	last_return:           StateChangeReturn,
 	// the bus of the element. This bus is provided to the element by the
 	// parent element or the application. A #GstPipeline has a bus of its own.
-	bus:           ^Bus,
+	bus:                   ^Bus,
 	// the clock of the element. This clock is usually provided to the
 	// element by the toplevel #GstPipeline.
-	clock:         ^Clock,
+	clock:                 ^Clock,
 	// the time of the clock right before the element is set to
 	// PLAYING. Subtracting @base_time from the current clock time in the PLAYING
 	// state will yield the running_time against the clock.
-	base_time:     ClockTimeDiff,
+	base_time:             ClockTimeDiff,
 	// the running_time of the last PAUSED state
-	start_time:    ClockTime,
+	start_time:            ClockTime,
 	// number of pads of the element, includes both source and sink pads.
-	numpads:       u16,
+	numpads:               u16,
 	// list of pads
-	pads:          ^glib.List,
+	pads:                  ^glib.List,
 	// number of source pads of the element.
-	numsrcpads:    u16,
+	numsrcpads:            u16,
 	// list of source pads
-	srcpads:       ^glib.List,
+	srcpads:               ^glib.List,
 	// number of sink pads of the element.
-	numsinkpads:   u16,
+	numsinkpads:           u16,
 	// list of sink pads
-	sinkpads:      ^glib.List,
+	sinkpads:              ^glib.List,
 	// updated whenever the a pad is added or removed
-	pads_cookie:   u32,
+	pads_cookie:           u32,
 	// list of contexts
-	contexts:      ^glib.List,
-	_gst_reserved: [3]rawptr,
+	contexts:              ^glib.List,
+	_gst_reserved_Element: [3]rawptr,
 }
 
 // #GstElementFactory is used to create instances of elements. A
@@ -5159,7 +5163,9 @@ Element :: struct {
 //   ...
 // ]|
 // parent: PluginFeature
-ElementFactory :: struct {}
+ElementFactory :: struct {
+	using _: PluginFeature,
+}
 
 // A fundamental type that describes a 32-bit flag bitfield, with 32-bit
 // mask indicating which of the bits in the field are explicitly set.
@@ -5187,8 +5193,8 @@ FractionRange :: struct {}
 // Note that GhostPads add overhead to the data processing of a pipeline.
 // parent: ProxyPad
 GhostPad :: struct {
-	pad:  ProxyPad,
-	priv: ^GhostPadPrivate,
+	using _:       ProxyPad,
+	priv_GhostPad: ^GhostPadPrivate,
 }
 
 // A fundamental type that describes a #gint64 range
@@ -5216,7 +5222,9 @@ IntRange :: struct {}
 // }
 // ]|
 // parent: PluginFeature
-MetaFactory :: struct {}
+MetaFactory :: struct {
+	using _: PluginFeature,
+}
 
 // #GstObject provides a root for the object hierarchy tree filed in by the
 // GStreamer library.  It is currently a thin wrapper on top of
@@ -5269,7 +5277,7 @@ MetaFactory :: struct {}
 //   * start your pipeline
 // parent: GObject.InitiallyUnowned
 Object :: struct {
-	object:           gobject.InitiallyUnowned,
+	using _:          gobject.InitiallyUnowned,
 	// object LOCK
 	lock:             glib.Mutex,
 	// The name of the object
@@ -5345,7 +5353,7 @@ Object :: struct {
 // respectively.
 // parent: Object
 Pad :: struct {
-	object:             Object,
+	using _:            Object,
 	// private data owned by the parent element
 	element_private:    rawptr,
 	// padtemplate for this pad
@@ -5464,7 +5472,7 @@ Pad :: struct {
 // ]|
 // parent: Object
 PadTemplate :: struct {
-	object:        Object,
+	using _:       Object,
 	name_template: cstring,
 	direction:     PadDirection,
 	presence:      PadPresence,
@@ -5481,12 +5489,16 @@ PadTemplate :: struct {
 // A fundamental type that describes a #GParamSpec for arrays of
 // values
 // parent: GObject.ParamSpec
-ParamArray :: struct {}
+ParamArray :: struct {
+	using _: gobject.ParamSpec,
+}
 
 // A fundamental type that describes a #GParamSpec for fractional
 // properties
 // parent: GObject.ParamSpec
-ParamFraction :: struct {}
+ParamFraction :: struct {
+	using _: gobject.ParamSpec,
+}
 
 // A #GstPipeline is a special #GstBin used as the toplevel container for
 // the filter graph. The #GstPipeline will manage the selection and
@@ -5539,20 +5551,20 @@ ParamFraction :: struct {}
 // gst_element_set_start_time() method.
 // parent: Bin
 Pipeline :: struct {
-	bin:           Bin,
+	using _:                Bin,
 	// The fixed clock of the pipeline, used when
 	//               GST_PIPELINE_FLAG_FIXED_CLOCK is set.
-	fixed_clock:   ^Clock,
+	fixed_clock:            ^Clock,
 	// The stream time of the pipeline. A better name for this
 	//         property would be the running_time, the total time spent in the
 	//         PLAYING state without being flushed. (deprecated, use the start_time
 	//         on GstElement).
-	stream_time:   ClockTime,
+	stream_time:            ClockTime,
 	// Extra delay added to base_time to compensate for computing delays
 	//         when setting elements to PLAYING.
-	delay:         ClockTime,
-	priv:          ^PipelinePrivate,
-	_gst_reserved: [4]rawptr,
+	delay:                  ClockTime,
+	priv_Pipeline:          ^PipelinePrivate,
+	_gst_reserved_Pipeline: [4]rawptr,
 }
 
 // GStreamer is extensible, so #GstElement instances can be loaded at runtime.
@@ -5575,16 +5587,20 @@ Pipeline :: struct {
 // repository in which case gst_plugin_load() can be needed to bring the plugin
 // into memory.
 // parent: Object
-Plugin :: struct {}
+Plugin :: struct {
+	using _: Object,
+}
 
 // This is a base class for anything that can be added to a #GstPlugin.
 // parent: Object
-PluginFeature :: struct {}
+PluginFeature :: struct {
+	using _: Object,
+}
 
 // parent: Pad
 ProxyPad :: struct {
-	pad:  Pad,
-	priv: ^ProxyPadPrivate,
+	using _:       Pad,
+	priv_ProxyPad: ^ProxyPadPrivate,
 }
 
 // One registry holds the metadata of a set of plugins.
@@ -5647,16 +5663,16 @@ ProxyPad :: struct {
 // removed at the end of initialization.
 // parent: Object
 Registry :: struct {
-	object: Object,
-	priv:   ^RegistryPrivate,
+	using _: Object,
+	priv:    ^RegistryPrivate,
 }
 
 // The #GstSharedTaskPool object.
 // parent: TaskPool
 SharedTaskPool :: struct {
-	parent:        TaskPool,
-	priv:          ^SharedTaskPoolPrivate,
-	_gst_reserved: [4]rawptr,
+	using _:                      TaskPool,
+	priv:                         ^SharedTaskPoolPrivate,
+	_gst_reserved_SharedTaskPool: [4]rawptr,
 }
 
 // A high-level object representing a single stream. It might be backed, or
@@ -5673,11 +5689,11 @@ SharedTaskPool :: struct {
 // pertinent to streams of data).
 // parent: Object
 Stream :: struct {
-	object:        Object,
+	using _:              Object,
 	// The Stream Identifier for this #GstStream
-	stream_id:     cstring,
-	priv:          ^StreamPrivate,
-	_gst_reserved: [4]rawptr,
+	stream_id:            cstring,
+	priv:                 ^StreamPrivate,
+	_gst_reserved_Stream: [4]rawptr,
 }
 
 // A collection of #GstStream that are available.
@@ -5698,10 +5714,10 @@ Stream :: struct {
 // #GST_EVENT_SELECT_STREAMS event on a pipeline, bin or element.
 // parent: Object
 StreamCollection :: struct {
-	object:        Object,
-	upstream_id:   cstring,
-	priv:          ^StreamCollectionPrivate,
-	_gst_reserved: [4]rawptr,
+	using _:                        Object,
+	upstream_id:                    cstring,
+	priv:                           ^StreamCollectionPrivate,
+	_gst_reserved_StreamCollection: [4]rawptr,
 }
 
 // The GStreamer core provides a GstSystemClock based on the system time.
@@ -5715,9 +5731,9 @@ StreamCollection :: struct {
 // wait operations.
 // parent: Clock
 SystemClock :: struct {
-	clock:         Clock,
-	priv:          ^SystemClockPrivate,
-	_gst_reserved: [4]rawptr,
+	using _:                   Clock,
+	priv_SystemClock:          ^SystemClockPrivate,
+	_gst_reserved_SystemClock: [4]rawptr,
 }
 
 // #GstTask is used by #GstElement and #GstPad to provide the data passing
@@ -5761,24 +5777,24 @@ SystemClock :: struct {
 // no effect on the thread name.
 // parent: Object
 Task :: struct {
-	object:        Object,
+	using _:            Object,
 	// the state of the task
-	state:         TaskState,
+	state:              TaskState,
 	// used to pause/resume the task
-	cond:          glib.Cond,
+	cond:               glib.Cond,
 	// The lock taken when iterating the task function
-	lock:          ^glib.RecMutex,
+	lock_Task:          ^glib.RecMutex,
 	// the function executed by this task
-	func:          TaskFunction,
+	func:               TaskFunction,
 	// user_data passed to the task function
-	user_data:     rawptr,
+	user_data:          rawptr,
 	// GDestroyNotify for @user_data
-	notify:        glib.DestroyNotify,
+	notify:             glib.DestroyNotify,
 	// a flag indicating that the task is running
-	running:       b32,
-	thread:        ^glib.Thread,
-	priv:          ^TaskPrivate,
-	_gst_reserved: [4]rawptr,
+	running:            b32,
+	thread:             ^glib.Thread,
+	priv:               ^TaskPrivate,
+	_gst_reserved_Task: [4]rawptr,
 }
 
 // This object provides an abstraction for creating threads. The default
@@ -5787,9 +5803,9 @@ Task :: struct {
 // Subclasses can be made to create custom threads.
 // parent: Object
 TaskPool :: struct {
-	object:        Object,
-	pool:          ^glib.ThreadPool,
-	_gst_reserved: [4]rawptr,
+	using _:                Object,
+	pool:                   ^glib.ThreadPool,
+	_gst_reserved_TaskPool: [4]rawptr,
 }
 
 // Tracing modules will subclass #GstTracer and register through
@@ -5798,20 +5814,24 @@ TaskPool :: struct {
 // contextual data, which they must not modify.
 // parent: Object
 Tracer :: struct {
-	parent:        Object,
-	priv:          ^TracerPrivate,
-	_gst_reserved: [4]rawptr,
+	using _:              Object,
+	priv:                 ^TracerPrivate,
+	_gst_reserved_Tracer: [4]rawptr,
 }
 
 // Use gst_tracer_factory_get_list() to get a list of tracer factories known to
 // GStreamer.
 // parent: PluginFeature
-TracerFactory :: struct {}
+TracerFactory :: struct {
+	using _: PluginFeature,
+}
 
 // Tracing modules will create instances of this class to announce the data they
 // will log and create a log formatter.
 // parent: Object
-TracerRecord :: struct {}
+TracerRecord :: struct {
+	using _: Object,
+}
 
 // These functions allow querying information about registered typefind
 // functions. How to create and register these functions is described in
@@ -5863,7 +5883,9 @@ TracerRecord :: struct {}
 //   };
 // ]|
 // parent: PluginFeature
-TypeFindFactory :: struct {}
+TypeFindFactory :: struct {
+	using _: PluginFeature,
+}
 
 // A fundamental type that describes an ordered list of #GValue
 ValueArray :: struct {}
@@ -6834,7 +6856,7 @@ foreign lib {
 	// On Windows @filename should be in UTF-8 encoding.
 	// return transfer: full, nullable: true
 	@(link_name = "gst_filename_to_uri")
-	filename_to_uri :: proc(filename: cstring, error_: ^^glib.Error) -> cstring ---
+	filename_to_uri_c :: proc(filename: cstring, error_: ^^glib.Error) -> cstring ---
 	// Gets a string representing the given flow return.
 	@(link_name = "gst_flow_get_name")
 	flow_get_name :: proc(ret: FlowReturn) -> cstring ---
@@ -6899,7 +6921,7 @@ foreign lib {
 	// for some reason.  If you want your program to fail fatally,
 	// use gst_init() instead.
 	@(link_name = "gst_init_check")
-	init_check :: proc(argc: ^c.int, argv: ^[^]^cstring, error_: ^^glib.Error) -> b32 ---
+	init_check_c :: proc(argc: ^c.int, argv: ^[^]^cstring, error_: ^^glib.Error) -> b32 ---
 	// Checks if @obj is a #GstCapsFeatures
 	@(link_name = "gst_is_caps_features")
 	is_caps_features :: proc(obj: rawptr) -> b32 ---
@@ -7024,7 +7046,7 @@ foreign lib {
 	// and want them all ghosted, you will have to create the ghost pads
 	// yourself).
 	@(link_name = "gst_parse_bin_from_description")
-	parse_bin_from_description :: proc(bin_description: cstring, ghost_unlinked_pads: b32, error_: ^^glib.Error) -> ^Bin ---
+	parse_bin_from_description_c :: proc(bin_description: cstring, ghost_unlinked_pads: b32, error_: ^^glib.Error) -> ^Bin ---
 	// This is a convenience wrapper around gst_parse_launch() to create a
 	// #GstBin from a gst-launch-style pipeline description. See
 	// gst_parse_launch() and the gst-launch man page for details about the
@@ -7035,7 +7057,7 @@ foreign lib {
 	// and want them all ghosted, you will have to create the ghost pads
 	// yourself).
 	@(link_name = "gst_parse_bin_from_description_full")
-	parse_bin_from_description_full :: proc(bin_description: cstring, ghost_unlinked_pads: b32, context_: ^ParseContext, flags: ParseFlags, error_: ^^glib.Error) -> ^Element ---
+	parse_bin_from_description_full_c :: proc(bin_description: cstring, ghost_unlinked_pads: b32, context_: ^ParseContext, flags: ParseFlags, error_: ^^glib.Error) -> ^Element ---
 	// Get the error quark used by the parsing subsystem.
 	@(link_name = "gst_parse_error_quark")
 	parse_error_quark :: proc() -> glib.Quark ---
@@ -7047,7 +7069,7 @@ foreign lib {
 	// To create a sub-pipeline (bin) for embedding into an existing pipeline
 	// use gst_parse_bin_from_description().
 	@(link_name = "gst_parse_launch")
-	parse_launch :: proc(pipeline_description: cstring, error_: ^^glib.Error) -> ^Element ---
+	parse_launch_c :: proc(pipeline_description: cstring, error_: ^^glib.Error) -> ^Element ---
 	// Create a new pipeline based on command line syntax.
 	// Please note that you might get a return value that is not %NULL even though
 	// the @error is set. In this case there was a recoverable parsing error and you
@@ -7056,7 +7078,7 @@ foreign lib {
 	// To create a sub-pipeline (bin) for embedding into an existing pipeline
 	// use gst_parse_bin_from_description_full().
 	@(link_name = "gst_parse_launch_full")
-	parse_launch_full :: proc(pipeline_description: cstring, context_: ^ParseContext, flags: ParseFlags, error_: ^^glib.Error) -> ^Element ---
+	parse_launch_full_c :: proc(pipeline_description: cstring, context_: ^ParseContext, flags: ParseFlags, error_: ^^glib.Error) -> ^Element ---
 	// Create a new element based on command line syntax.
 	// @error will contain an error message if an erroneous pipeline is specified.
 	// An error does not mean that the pipeline could not be constructed.
@@ -7181,7 +7203,7 @@ foreign lib {
 	// with the tag.
 	// You must g_value_unset() the value after use.
 	@(link_name = "gst_tag_list_copy_value")
-	tag_list_copy_value :: proc(dest: ^gobject.Value, list: ^TagList, tag: cstring) -> b32 ---
+	tag_list_copy_value_c :: proc(dest: ^gobject.Value, list: ^TagList, tag: cstring) -> b32 ---
 	// Modifies a pointer to a #GstTagList to point to a different #GstTagList. The
 	// modification is done atomically (so this is useful for ensuring thread
 	// safety in some cases), and the reference counts are updated appropriately
@@ -7200,11 +7222,11 @@ foreign lib {
 	// It concatenates all given strings using a comma. The tag must be registered
 	// as a G_TYPE_STRING or this function will fail.
 	@(link_name = "gst_tag_merge_strings_with_comma")
-	tag_merge_strings_with_comma :: proc(dest: ^gobject.Value, src: ^gobject.Value) ---
+	tag_merge_strings_with_comma_c :: proc(dest: ^gobject.Value, src: ^gobject.Value) ---
 	// This is a convenience function for the func argument of gst_tag_register().
 	// It creates a copy of the first value from the list.
 	@(link_name = "gst_tag_merge_use_first")
-	tag_merge_use_first :: proc(dest: ^gobject.Value, src: ^gobject.Value) ---
+	tag_merge_use_first_c :: proc(dest: ^gobject.Value, src: ^gobject.Value) ---
 	// Converts @type to a string representation.
 	@(link_name = "gst_toc_entry_type_get_nick")
 	toc_entry_type_get_nick :: proc(type_: TocEntryType) -> cstring ---
@@ -7225,7 +7247,7 @@ foreign lib {
 	// Checks if @type is plugin API. See gst_type_mark_as_plugin_api() for
 	// details.
 	@(link_name = "gst_type_is_plugin_api")
-	type_is_plugin_api :: proc(type_: c.size_t, flags: ^PluginAPIFlags) -> b32 ---
+	type_is_plugin_api_c :: proc(type_: c.size_t, flags: ^PluginAPIFlags) -> b32 ---
 	// Marks @type as plugin API. This should be called in `class_init` of
 	// elements that expose new types (i.e. enums, flags or internal GObjects) via
 	// properties, signals or pad templates.
@@ -7337,7 +7359,7 @@ foreign lib {
 	// Transforms a #gdouble to a fraction and simplifies
 	// the result.
 	@(link_name = "gst_util_double_to_fraction")
-	util_double_to_fraction :: proc(src: c.double, dest_n: ^c.int, dest_d: ^c.int) ---
+	util_double_to_fraction_c :: proc(src: c.double, dest_n: ^c.int, dest_d: ^c.int) ---
 	// Dumps the buffer memory into a hex representation. Useful for debugging.
 	@(link_name = "gst_util_dump_buffer")
 	util_dump_buffer :: proc(buf: ^Buffer) ---
@@ -7353,7 +7375,7 @@ foreign lib {
 	// Adds the fractions @a_n/@a_d and @b_n/@b_d and stores
 	// the result in @res_n and @res_d.
 	@(link_name = "gst_util_fraction_add")
-	util_fraction_add :: proc(a_n: c.int, a_d: c.int, b_n: c.int, b_d: c.int, res_n: ^c.int, res_d: ^c.int) -> b32 ---
+	util_fraction_add_c :: proc(a_n: c.int, a_d: c.int, b_n: c.int, b_d: c.int, res_n: ^c.int, res_d: ^c.int) -> b32 ---
 	// Compares the fractions @a_n/@a_d and @b_n/@b_d and returns
 	// -1 if a < b, 0 if a = b and 1 if a > b.
 	@(link_name = "gst_util_fraction_compare")
@@ -7361,21 +7383,21 @@ foreign lib {
 	// Multiplies the fractions @a_n/@a_d and @b_n/@b_d and stores
 	// the result in @res_n and @res_d.
 	@(link_name = "gst_util_fraction_multiply")
-	util_fraction_multiply :: proc(a_n: c.int, a_d: c.int, b_n: c.int, b_d: c.int, res_n: ^c.int, res_d: ^c.int) -> b32 ---
+	util_fraction_multiply_c :: proc(a_n: c.int, a_d: c.int, b_n: c.int, b_d: c.int, res_n: ^c.int, res_d: ^c.int) -> b32 ---
 	// Multiplies the fractions @a_n/@a_d and @b_n/@b_d and stores
 	// the result in @res_n and @res_d.
 	@(link_name = "gst_util_fraction_multiply_int64")
-	util_fraction_multiply_int64 :: proc(a_n: i64, a_d: i64, b_n: i64, b_d: i64, res_n: ^i64, res_d: ^i64) -> b32 ---
+	util_fraction_multiply_int64_c :: proc(a_n: i64, a_d: i64, b_n: i64, b_d: i64, res_n: ^i64, res_d: ^i64) -> b32 ---
 	// Transforms a fraction to a #gdouble.
 	@(link_name = "gst_util_fraction_to_double")
-	util_fraction_to_double :: proc(src_n: c.int, src_d: c.int, dest: ^c.double) ---
+	util_fraction_to_double_c :: proc(src_n: c.int, src_d: c.int, dest: ^c.double) ---
 	@(link_name = "gst_util_gdouble_to_guint64")
 	util_gdouble_to_guint64 :: proc(value: c.double) -> u64 ---
 	// Get a property of type %GST_TYPE_ARRAY and transform it into a
 	// #GValueArray. This allow language bindings to get GST_TYPE_ARRAY
 	// properties which are otherwise not an accessible type.
 	@(link_name = "gst_util_get_object_array")
-	util_get_object_array :: proc(object: ^gobject.Object, name: cstring, array: ^^gobject.ValueArray) -> b32 ---
+	util_get_object_array_c :: proc(object: ^gobject.Object, name: cstring, array: ^^gobject.ValueArray) -> b32 ---
 	// Get a timestamp as GstClockTime to be used for interval measurements.
 	// The timestamp should not be interpreted in any other way.
 	@(link_name = "gst_util_get_timestamp")
@@ -7431,7 +7453,7 @@ foreign lib {
 	// Note that this function is dangerous as it does not return any indication
 	// if the conversion worked or not.
 	@(link_name = "gst_util_set_value_from_string")
-	util_set_value_from_string :: proc(value: ^gobject.Value, value_str: cstring) ---
+	util_set_value_from_string_c :: proc(value: ^gobject.Value, value_str: cstring) ---
 	// Calculates the simpler representation of @numerator and @denominator and
 	// update both values with the resulting simplified fraction.
 	//
@@ -7509,12 +7531,12 @@ foreign lib {
 	// Tries to deserialize a string into the type specified by the given GValue.
 	// If the operation succeeds, %TRUE is returned, %FALSE otherwise.
 	@(link_name = "gst_value_deserialize")
-	value_deserialize :: proc(dest: ^gobject.Value, src: cstring) -> b32 ---
+	value_deserialize_c :: proc(dest: ^gobject.Value, src: cstring) -> b32 ---
 	// Tries to deserialize a string into the type specified by the given GValue.
 	// @pspec may be used to guide the deserializing of nested members.
 	// If the operation succeeds, %TRUE is returned, %FALSE otherwise.
 	@(link_name = "gst_value_deserialize_with_pspec")
-	value_deserialize_with_pspec :: proc(dest: ^gobject.Value, src: cstring, pspec: ^gobject.ParamSpec) -> b32 ---
+	value_deserialize_with_pspec_c :: proc(dest: ^gobject.Value, src: cstring, pspec: ^gobject.ParamSpec) -> b32 ---
 	// Fixate @src into a new value @dest.
 	// For ranges, the first element is taken. For lists and arrays, the
 	// first item is fixated and returned.
@@ -7589,17 +7611,17 @@ foreign lib {
 	// Compute a hash value of @value.
 	// #GValue considered as equals by gst_value_compare() will have the same hash value.
 	@(link_name = "gst_value_hash")
-	value_hash :: proc(value: ^gobject.Value, res: ^c.uint) -> b32 ---
+	value_hash_c :: proc(value: ^gobject.Value, res: ^c.uint) -> b32 ---
 	// Initialises the target value to be of the same type as source and then copies
 	// the contents from source to target.
 	@(link_name = "gst_value_init_and_copy")
-	value_init_and_copy :: proc(dest: ^gobject.Value, src: ^gobject.Value) ---
+	value_init_and_copy_c :: proc(dest: ^gobject.Value, src: ^gobject.Value) ---
 	// Calculates the intersection of two values.  If the values have
 	// a non-empty intersection, the value representing the intersection
 	// is placed in @dest, unless %NULL.  If the intersection is non-empty,
 	// @dest is not modified.
 	@(link_name = "gst_value_intersect")
-	value_intersect :: proc(dest: ^gobject.Value, value1: ^gobject.Value, value2: ^gobject.Value) -> b32 ---
+	value_intersect_c :: proc(dest: ^gobject.Value, value1: ^gobject.Value, value2: ^gobject.Value) -> b32 ---
 	// Tests if the given GValue, if available in a GstStructure (or any other
 	// container) contains a "fixed" (which means: one value) or an "unfixed"
 	// (which means: multiple possible values, such as data lists or data
@@ -7670,13 +7692,13 @@ foreign lib {
 	// Subtracts @subtrahend from @minuend and stores the result in @dest.
 	// Note that this means subtraction as in sets, not as in mathematics.
 	@(link_name = "gst_value_subtract")
-	value_subtract :: proc(dest: ^gobject.Value, minuend: ^gobject.Value, subtrahend: ^gobject.Value) -> b32 ---
+	value_subtract_c :: proc(dest: ^gobject.Value, minuend: ^gobject.Value, subtrahend: ^gobject.Value) -> b32 ---
 	// Creates a GValue corresponding to the union of @value1 and @value2.
 	@(link_name = "gst_value_union")
-	value_union :: proc(dest: ^gobject.Value, value1: ^gobject.Value, value2: ^gobject.Value) -> b32 ---
+	value_union_c :: proc(dest: ^gobject.Value, value1: ^gobject.Value, value2: ^gobject.Value) -> b32 ---
 	// Gets the version number of the GStreamer library.
 	@(link_name = "gst_version")
-	version :: proc(major: ^c.uint, minor: ^c.uint, micro: ^c.uint, nano: ^c.uint) ---
+	version_c :: proc(major: ^c.uint, minor: ^c.uint, micro: ^c.uint, nano: ^c.uint) ---
 	// This function returns a string that is useful for describing this version
 	// of GStreamer to the outside world: user agent strings, logging, ...
 	// return transfer: full, nullable: false
@@ -8032,7 +8054,7 @@ foreign lib {
 	//
 	// @size can be -1 to get all the memory blocks after @idx.
 	@(link_name = "gst_buffer_find_memory")
-	buffer_find_memory :: proc(buffer: ^Buffer, offset: c.size_t, size: c.size_t, idx: ^c.uint, length: ^c.uint, skip: ^c.size_t) -> b32 ---
+	buffer_find_memory_c :: proc(buffer: ^Buffer, offset: c.size_t, size: c.size_t, idx: ^c.uint, length: ^c.uint, skip: ^c.size_t) -> b32 ---
 	// Calls @func with @user_data for each meta in @buffer.
 	//
 	// @func can modify the passed meta pointer or its contents. The return value
@@ -8092,7 +8114,7 @@ foreign lib {
 	// memory block.  @offset and @maxsize can be used to resize the
 	// buffer memory blocks with gst_buffer_resize().
 	@(link_name = "gst_buffer_get_sizes")
-	buffer_get_sizes :: proc(buffer: ^Buffer, offset: ^c.size_t, maxsize: ^c.size_t) -> c.size_t ---
+	buffer_get_sizes_c :: proc(buffer: ^Buffer, offset: ^c.size_t, maxsize: ^c.size_t) -> c.size_t ---
 	// Gets the total size of @length memory blocks stating from @idx in @buffer.
 	//
 	// When not %NULL, @offset will contain the offset of the data in the
@@ -8102,7 +8124,7 @@ foreign lib {
 	// @offset and @maxsize can be used to resize the buffer memory blocks with
 	// gst_buffer_resize_range().
 	@(link_name = "gst_buffer_get_sizes_range")
-	buffer_get_sizes_range :: proc(buffer: ^Buffer, idx: c.uint, length: c.int, offset: ^c.size_t, maxsize: ^c.size_t) -> c.size_t ---
+	buffer_get_sizes_range_c :: proc(buffer: ^Buffer, idx: c.uint, length: c.int, offset: ^c.size_t, maxsize: ^c.size_t) -> c.size_t ---
 	// Gives the status of a specific flag on a buffer.
 	@(link_name = "gst_buffer_has_flags")
 	buffer_has_flags :: proc(buffer: ^Buffer, flags: BufferFlags) -> b32 ---
@@ -8141,7 +8163,7 @@ foreign lib {
 	// The memory in @info should be unmapped with gst_buffer_unmap() after
 	// usage.
 	@(link_name = "gst_buffer_map")
-	buffer_map :: proc(buffer: ^Buffer, info: ^MapInfo, flags: MapFlags) -> b32 ---
+	buffer_map_c :: proc(buffer: ^Buffer, info: ^MapInfo, flags: MapFlags) -> b32 ---
 	// Fills @info with the #GstMapInfo of @length merged memory blocks
 	// starting at @idx in @buffer. When @length is -1, all memory blocks starting
 	// from @idx are merged and mapped.
@@ -8156,7 +8178,7 @@ foreign lib {
 	//
 	// The memory in @info should be unmapped with gst_buffer_unmap() after usage.
 	@(link_name = "gst_buffer_map_range")
-	buffer_map_range :: proc(buffer: ^Buffer, idx: c.uint, length: c.int, info: ^MapInfo, flags: MapFlags) -> b32 ---
+	buffer_map_range_c :: proc(buffer: ^Buffer, idx: c.uint, length: c.int, info: ^MapInfo, flags: MapFlags) -> b32 ---
 	// Compares @size bytes starting from @offset in @buffer with the memory in @mem.
 	@(link_name = "gst_buffer_memcmp")
 	buffer_memcmp_c :: proc(buffer: ^Buffer, offset: c.size_t, mem: [^]u8, size: c.size_t) -> c.int ---
@@ -8717,7 +8739,7 @@ foreign lib {
 	context_get_structure :: proc(context_: ^Context) -> ^Structure ---
 	// Gets the task pool from @context.
 	@(link_name = "gst_context_get_task_pool")
-	context_get_task_pool :: proc(context_: ^Context, pool: ^^TaskPool) -> b32 ---
+	context_get_task_pool_c :: proc(context_: ^Context, pool: ^^TaskPool) -> b32 ---
 	// Checks if @context has @context_type.
 	@(link_name = "gst_context_has_context_type")
 	context_has_context_type :: proc(context_: ^Context, context_type: cstring) -> b32 ---
@@ -9514,97 +9536,97 @@ foreign lib {
 	event_make_writable :: proc(event: ^Event) -> ^Event ---
 	// Get the format, minsize, maxsize and async-flag in the buffersize event.
 	@(link_name = "gst_event_parse_buffer_size")
-	event_parse_buffer_size :: proc(event: ^Event, format: ^Format, minsize: ^i64, maxsize: ^i64, async: ^b32) ---
+	event_parse_buffer_size_c :: proc(event: ^Event, format: ^Format, minsize: ^i64, maxsize: ^i64, async: ^b32) ---
 	// Get the caps from @event. The caps remains valid as long as @event remains
 	// valid.
 	@(link_name = "gst_event_parse_caps")
-	event_parse_caps :: proc(event: ^Event, caps: ^^Caps) ---
+	event_parse_caps_c :: proc(event: ^Event, caps: ^^Caps) ---
 	// Parse the FLUSH_STOP event and retrieve the @reset_time member.
 	@(link_name = "gst_event_parse_flush_stop")
-	event_parse_flush_stop :: proc(event: ^Event, reset_time: ^b32) ---
+	event_parse_flush_stop_c :: proc(event: ^Event, reset_time: ^b32) ---
 	// Extract timestamp and duration from a new GAP event.
 	@(link_name = "gst_event_parse_gap")
-	event_parse_gap :: proc(event: ^Event, timestamp: ^ClockTime, duration: ^ClockTime) ---
+	event_parse_gap_c :: proc(event: ^Event, timestamp: ^ClockTime, duration: ^ClockTime) ---
 	// Retrieve the gap flags that may have been set on a gap event with
 	// gst_event_set_gap_flags().
 	@(link_name = "gst_event_parse_gap_flags")
-	event_parse_gap_flags :: proc(event: ^Event, flags: ^GapFlags) ---
+	event_parse_gap_flags_c :: proc(event: ^Event, flags: ^GapFlags) ---
 	@(link_name = "gst_event_parse_group_id")
-	event_parse_group_id :: proc(event: ^Event, group_id: ^c.uint) -> b32 ---
+	event_parse_group_id_c :: proc(event: ^Event, group_id: ^c.uint) -> b32 ---
 	// Extract rate and flags from an instant-rate-change event.
 	@(link_name = "gst_event_parse_instant_rate_change")
-	event_parse_instant_rate_change :: proc(event: ^Event, rate_multiplier: ^c.double, new_flags: ^SegmentFlags) ---
+	event_parse_instant_rate_change_c :: proc(event: ^Event, rate_multiplier: ^c.double, new_flags: ^SegmentFlags) ---
 	// Extract the rate multiplier and running times from an instant-rate-sync-time event.
 	@(link_name = "gst_event_parse_instant_rate_sync_time")
-	event_parse_instant_rate_sync_time :: proc(event: ^Event, rate_multiplier: ^c.double, running_time: ^ClockTime, upstream_running_time: ^ClockTime) ---
+	event_parse_instant_rate_sync_time_c :: proc(event: ^Event, rate_multiplier: ^c.double, running_time: ^ClockTime, upstream_running_time: ^ClockTime) ---
 	// Get the latency in the latency event.
 	@(link_name = "gst_event_parse_latency")
-	event_parse_latency :: proc(event: ^Event, latency: ^ClockTime) ---
+	event_parse_latency_c :: proc(event: ^Event, latency: ^ClockTime) ---
 	// Parses an event containing protection system specific information and stores
 	// the results in @system_id, @data and @origin. The data stored in @system_id,
 	// @origin and @data are valid until @event is released.
 	@(link_name = "gst_event_parse_protection")
-	event_parse_protection :: proc(event: ^Event, system_id: ^cstring, data: ^^Buffer, origin: ^cstring) ---
+	event_parse_protection_c :: proc(event: ^Event, system_id: ^cstring, data: ^^Buffer, origin: ^cstring) ---
 	// Get the type, proportion, diff and timestamp in the qos event. See
 	// gst_event_new_qos() for more information about the different QoS values.
 	//
 	// @timestamp will be adjusted for any pad offsets of pads it was passing through.
 	@(link_name = "gst_event_parse_qos")
-	event_parse_qos :: proc(event: ^Event, type_: ^QOSType, proportion: ^c.double, diff: ^ClockTimeDiff, timestamp: ^ClockTime) ---
+	event_parse_qos_c :: proc(event: ^Event, type_: ^QOSType, proportion: ^c.double, diff: ^ClockTimeDiff, timestamp: ^ClockTime) ---
 	// Parses a seek @event and stores the results in the given result locations.
 	@(link_name = "gst_event_parse_seek")
-	event_parse_seek :: proc(event: ^Event, rate: ^c.double, format: ^Format, flags: ^SeekFlags, start_type: ^SeekType, start: ^i64, stop_type: ^SeekType, stop: ^i64) ---
+	event_parse_seek_c :: proc(event: ^Event, rate: ^c.double, format: ^Format, flags: ^SeekFlags, start_type: ^SeekType, start: ^i64, stop_type: ^SeekType, stop: ^i64) ---
 	// Retrieve the trickmode interval that may have been set on a
 	// seek event with gst_event_set_seek_trickmode_interval().
 	@(link_name = "gst_event_parse_seek_trickmode_interval")
-	event_parse_seek_trickmode_interval :: proc(event: ^Event, interval: ^ClockTime) ---
+	event_parse_seek_trickmode_interval_c :: proc(event: ^Event, interval: ^ClockTime) ---
 	// Parses a segment @event and stores the result in the given @segment location.
 	// @segment remains valid only until the @event is freed. Don't modify the segment
 	// and make a copy if you want to modify it or store it for later use.
 	@(link_name = "gst_event_parse_segment")
-	event_parse_segment :: proc(event: ^Event, segment: ^^Segment) ---
+	event_parse_segment_c :: proc(event: ^Event, segment: ^^Segment) ---
 	// Extracts the position and format from the segment done message.
 	@(link_name = "gst_event_parse_segment_done")
-	event_parse_segment_done :: proc(event: ^Event, format: ^Format, position: ^i64) ---
+	event_parse_segment_done_c :: proc(event: ^Event, format: ^Format, position: ^i64) ---
 	// Parse the SELECT_STREAMS event and retrieve the contained streams.
 	@(link_name = "gst_event_parse_select_streams")
-	event_parse_select_streams :: proc(event: ^Event, streams: ^^glib.List) ---
+	event_parse_select_streams_c :: proc(event: ^Event, streams: ^^glib.List) ---
 	// Parse the sink-message event. Unref @msg after usage.
 	@(link_name = "gst_event_parse_sink_message")
-	event_parse_sink_message :: proc(event: ^Event, msg: ^^Message) ---
+	event_parse_sink_message_c :: proc(event: ^Event, msg: ^^Message) ---
 	// Parse the step event.
 	@(link_name = "gst_event_parse_step")
-	event_parse_step :: proc(event: ^Event, format: ^Format, amount: ^u64, rate: ^c.double, flush: ^b32, intermediate: ^b32) ---
+	event_parse_step_c :: proc(event: ^Event, format: ^Format, amount: ^u64, rate: ^c.double, flush: ^b32, intermediate: ^b32) ---
 	// Parse a stream-start @event and extract the #GstStream from it.
 	@(link_name = "gst_event_parse_stream")
-	event_parse_stream :: proc(event: ^Event, stream: ^^Stream) ---
+	event_parse_stream_c :: proc(event: ^Event, stream: ^^Stream) ---
 	// Retrieve new #GstStreamCollection from STREAM_COLLECTION event @event.
 	@(link_name = "gst_event_parse_stream_collection")
-	event_parse_stream_collection :: proc(event: ^Event, collection: ^^StreamCollection) ---
+	event_parse_stream_collection_c :: proc(event: ^Event, collection: ^^StreamCollection) ---
 	@(link_name = "gst_event_parse_stream_flags")
-	event_parse_stream_flags :: proc(event: ^Event, flags: ^StreamFlags) ---
+	event_parse_stream_flags_c :: proc(event: ^Event, flags: ^StreamFlags) ---
 	// Parse a stream-group-done @event and store the result in the given
 	// @group_id location.
 	@(link_name = "gst_event_parse_stream_group_done")
-	event_parse_stream_group_done :: proc(event: ^Event, group_id: ^c.uint) ---
+	event_parse_stream_group_done_c :: proc(event: ^Event, group_id: ^c.uint) ---
 	// Parse a stream-id @event and store the result in the given @stream_id
 	// location. The string stored in @stream_id must not be modified and will
 	// remain valid only until @event gets freed. Make a copy if you want to
 	// modify it or store it for later use.
 	@(link_name = "gst_event_parse_stream_start")
-	event_parse_stream_start :: proc(event: ^Event, stream_id: ^cstring) ---
+	event_parse_stream_start_c :: proc(event: ^Event, stream_id: ^cstring) ---
 	// Parses a tag @event and stores the results in the given @taglist location.
 	// No reference to the taglist will be returned, it remains valid only until
 	// the @event is freed. Don't modify or free the taglist, make a copy if you
 	// want to modify it or store it for later use.
 	@(link_name = "gst_event_parse_tag")
-	event_parse_tag :: proc(event: ^Event, taglist: ^^TagList) ---
+	event_parse_tag_c :: proc(event: ^Event, taglist: ^^TagList) ---
 	// Parse a TOC @event and store the results in the given @toc and @updated locations.
 	@(link_name = "gst_event_parse_toc")
-	event_parse_toc :: proc(event: ^Event, toc: ^^Toc, updated: ^b32) ---
+	event_parse_toc_c :: proc(event: ^Event, toc: ^^Toc, updated: ^b32) ---
 	// Parse a TOC select @event and store the results in the given @uid location.
 	@(link_name = "gst_event_parse_toc_select")
-	event_parse_toc_select :: proc(event: ^Event, uid: ^cstring) ---
+	event_parse_toc_select_c :: proc(event: ^Event, uid: ^cstring) ---
 	// Sets @flags on @event to give additional information about the reason for
 	// the #GST_EVENT_GAP.
 	@(link_name = "gst_event_set_gap_flags")
@@ -9743,7 +9765,7 @@ foreign lib {
 	// This function will return %FALSE if an error happened to the iterator
 	// or if the element wasn't found.
 	@(link_name = "gst_iterator_find_custom")
-	iterator_find_custom :: proc(it: ^Iterator, func: glib.CompareFunc, elem: ^gobject.Value, user_data: rawptr) -> b32 ---
+	iterator_find_custom_c :: proc(it: ^Iterator, func: glib.CompareFunc, elem: ^gobject.Value, user_data: rawptr) -> b32 ---
 	// Folds @func over the elements of @iter. That is to say, @func will be called
 	// as @func (object, @ret, @user_data) for each object in @it. The normal use
 	// of this procedure is to accumulate the results of operating on the objects in
@@ -9787,7 +9809,7 @@ foreign lib {
 	//
 	// A return value of %GST_ITERATOR_ERROR indicates an unrecoverable fatal error.
 	@(link_name = "gst_iterator_next")
-	iterator_next :: proc(it: ^Iterator, elem: ^gobject.Value) -> IteratorResult ---
+	iterator_next_c :: proc(it: ^Iterator, elem: ^gobject.Value) -> IteratorResult ---
 	// Pushes @other iterator onto @it. All calls performed on @it are
 	// forwarded to @other. If @other returns %GST_ITERATOR_DONE, it is
 	// popped again and calls are handled by @it again.
@@ -9821,7 +9843,7 @@ foreign lib {
 	map_info_clear :: proc(info: ^MapInfo) ---
 	// return transfer: none, nullable: true
 	@(link_name = "gst_map_info_get_data")
-	map_info_get_data :: proc(info: ^MapInfo, size: ^c.size_t) -> [^]u8 ---
+	map_info_get_data_c :: proc(info: ^MapInfo, size: ^c.size_t) -> [^]u8 ---
 	// Initializes @info.
 	@(link_name = "gst_map_info_init")
 	map_info_init :: proc(info: ^MapInfo) ---
@@ -9842,7 +9864,7 @@ foreign lib {
 	memory_copy :: proc(mem: ^Memory, offset: c.ssize_t, size: c.ssize_t) -> ^Memory ---
 	// Get the current @size, @offset and @maxsize of @mem.
 	@(link_name = "gst_memory_get_sizes")
-	memory_get_sizes :: proc(mem: ^Memory, offset: ^c.size_t, maxsize: ^c.size_t) -> c.size_t ---
+	memory_get_sizes_c :: proc(mem: ^Memory, offset: ^c.size_t, maxsize: ^c.size_t) -> c.size_t ---
 	// Check if @mem1 and mem2 share the memory with a common parent memory object
 	// and that the memory is contiguous.
 	//
@@ -9850,7 +9872,7 @@ foreign lib {
 	// efficiently by performing gst_memory_share() on the parent object from
 	// the returned @offset.
 	@(link_name = "gst_memory_is_span")
-	memory_is_span :: proc(mem1: ^Memory, mem2: ^Memory, offset: ^c.size_t) -> b32 ---
+	memory_is_span_c :: proc(mem1: ^Memory, mem2: ^Memory, offset: ^c.size_t) -> b32 ---
 	// Check if @mem if allocated with an allocator for @mem_type.
 	@(link_name = "gst_memory_is_type")
 	memory_is_type :: proc(mem: ^Memory, mem_type: cstring) -> b32 ---
@@ -9866,7 +9888,7 @@ foreign lib {
 	// #GstMemory.
 	// return transfer: full, nullable: true
 	@(link_name = "gst_memory_make_mapped")
-	memory_make_mapped :: proc(mem: ^Memory, info: ^MapInfo, flags: MapFlags) -> ^Memory ---
+	memory_make_mapped_c :: proc(mem: ^Memory, info: ^MapInfo, flags: MapFlags) -> ^Memory ---
 	// Returns a writable copy of @memory.
 	//
 	// If there is only one reference count on @memory, the caller must be the owner,
@@ -9894,7 +9916,7 @@ foreign lib {
 	// For each gst_memory_map() call, a corresponding gst_memory_unmap() call
 	// should be done.
 	@(link_name = "gst_memory_map")
-	memory_map :: proc(mem: ^Memory, info: ^MapInfo, flags: MapFlags) -> b32 ---
+	memory_map_c :: proc(mem: ^Memory, info: ^MapInfo, flags: MapFlags) -> b32 ---
 	// Resize the memory region. @mem should be writable and offset + size should be
 	// less than the maxsize of @mem.
 	//
@@ -10298,52 +10320,52 @@ foreign lib {
 	//
 	// MT safe.
 	@(link_name = "gst_message_parse_async_done")
-	message_parse_async_done :: proc(message: ^Message, running_time: ^ClockTime) ---
+	message_parse_async_done_c :: proc(message: ^Message, running_time: ^ClockTime) ---
 	// Extracts the buffering percent from the GstMessage. see also
 	// gst_message_new_buffering().
 	//
 	// MT safe.
 	@(link_name = "gst_message_parse_buffering")
-	message_parse_buffering :: proc(message: ^Message, percent: ^c.int) ---
+	message_parse_buffering_c :: proc(message: ^Message, percent: ^c.int) ---
 	// Extracts the buffering stats values from @message.
 	@(link_name = "gst_message_parse_buffering_stats")
-	message_parse_buffering_stats :: proc(message: ^Message, mode: ^BufferingMode, avg_in: ^c.int, avg_out: ^c.int, buffering_left: ^i64) ---
+	message_parse_buffering_stats_c :: proc(message: ^Message, mode: ^BufferingMode, avg_in: ^c.int, avg_out: ^c.int, buffering_left: ^i64) ---
 	// Extracts the lost clock from the GstMessage.
 	// The clock object returned remains valid until the message is freed.
 	//
 	// MT safe.
 	@(link_name = "gst_message_parse_clock_lost")
-	message_parse_clock_lost :: proc(message: ^Message, clock: ^^Clock) ---
+	message_parse_clock_lost_c :: proc(message: ^Message, clock: ^^Clock) ---
 	// Extracts the clock and ready flag from the GstMessage.
 	// The clock object returned remains valid until the message is freed.
 	//
 	// MT safe.
 	@(link_name = "gst_message_parse_clock_provide")
-	message_parse_clock_provide :: proc(message: ^Message, clock: ^^Clock, ready: ^b32) ---
+	message_parse_clock_provide_c :: proc(message: ^Message, clock: ^^Clock, ready: ^b32) ---
 	// Parse a context type from an existing GST_MESSAGE_NEED_CONTEXT message.
 	@(link_name = "gst_message_parse_context_type")
-	message_parse_context_type :: proc(message: ^Message, context_type: ^cstring) -> b32 ---
+	message_parse_context_type_c :: proc(message: ^Message, context_type: ^cstring) -> b32 ---
 	// Parses a device-added message. The device-added message is produced by
 	// #GstDeviceProvider or a #GstDeviceMonitor. It announces the appearance
 	// of monitored devices.
 	@(link_name = "gst_message_parse_device_added")
-	message_parse_device_added :: proc(message: ^Message, device: ^^Device) ---
+	message_parse_device_added_c :: proc(message: ^Message, device: ^^Device) ---
 	// Parses a device-changed message. The device-changed message is produced by
 	// #GstDeviceProvider or a #GstDeviceMonitor. It announces the
 	// disappearance of monitored devices. * It announce that a device properties has
 	// changed and @device represents the new modified version of @changed_device.
 	@(link_name = "gst_message_parse_device_changed")
-	message_parse_device_changed :: proc(message: ^Message, device: ^^Device, changed_device: ^^Device) ---
+	message_parse_device_changed_c :: proc(message: ^Message, device: ^^Device, changed_device: ^^Device) ---
 	// Parses a device-monitor-started message. The device-monitor-started message
 	// is produced by a #GstDeviceMonitor once at least one #GstDeviceProvider
 	// successfully starts probing.
 	@(link_name = "gst_message_parse_device_monitor_started")
-	message_parse_device_monitor_started :: proc(message: ^Message, success: ^b32) ---
+	message_parse_device_monitor_started_c :: proc(message: ^Message, success: ^b32) ---
 	// Parses a device-removed message. The device-removed message is produced by
 	// #GstDeviceProvider or a #GstDeviceMonitor. It announces the
 	// disappearance of monitored devices.
 	@(link_name = "gst_message_parse_device_removed")
-	message_parse_device_removed :: proc(message: ^Message, device: ^^Device) ---
+	message_parse_device_removed_c :: proc(message: ^Message, device: ^^Device) ---
 	// Extracts the GError and debug string from the GstMessage. The values returned
 	// in the output arguments are copies; the caller must free them when done.
 	//
@@ -10370,54 +10392,54 @@ foreign lib {
 	//
 	// MT safe.
 	@(link_name = "gst_message_parse_error")
-	message_parse_error :: proc(message: ^Message, gerror: ^^glib.Error, debug: ^cstring) ---
+	message_parse_error_c :: proc(message: ^Message, gerror: ^^glib.Error, debug: ^cstring) ---
 	// Returns the optional details structure, may be NULL if none.
 	// The returned structure must not be freed.
 	@(link_name = "gst_message_parse_error_details")
-	message_parse_error_details :: proc(message: ^Message, structure: ^^Structure) ---
+	message_parse_error_details_c :: proc(message: ^Message, structure: ^^Structure) ---
 	// Returns the details structure if present or will create one if not present.
 	// The returned structure must not be freed.
 	@(link_name = "gst_message_parse_error_writable_details")
-	message_parse_error_writable_details :: proc(message: ^Message, structure: ^^Structure) ---
+	message_parse_error_writable_details_c :: proc(message: ^Message, structure: ^^Structure) ---
 	// Extract the group from the STREAM_START message.
 	@(link_name = "gst_message_parse_group_id")
-	message_parse_group_id :: proc(message: ^Message, group_id: ^c.uint) -> b32 ---
+	message_parse_group_id_c :: proc(message: ^Message, group_id: ^c.uint) -> b32 ---
 	// Extract the context from the HAVE_CONTEXT message.
 	//
 	// MT safe.
 	@(link_name = "gst_message_parse_have_context")
-	message_parse_have_context :: proc(message: ^Message, context_: ^^Context) ---
+	message_parse_have_context_c :: proc(message: ^Message, context_: ^^Context) ---
 	// Extracts the GError and debug string from the GstMessage. The values returned
 	// in the output arguments are copies; the caller must free them when done.
 	//
 	// MT safe.
 	@(link_name = "gst_message_parse_info")
-	message_parse_info :: proc(message: ^Message, gerror: ^^glib.Error, debug: ^cstring) ---
+	message_parse_info_c :: proc(message: ^Message, gerror: ^^glib.Error, debug: ^cstring) ---
 	// Returns the optional details structure, may be NULL if none
 	// The returned structure must not be freed.
 	@(link_name = "gst_message_parse_info_details")
-	message_parse_info_details :: proc(message: ^Message, structure: ^^Structure) ---
+	message_parse_info_details_c :: proc(message: ^Message, structure: ^^Structure) ---
 	// Returns the details structure if present or will create one if not present.
 	// The returned structure must not be freed.
 	@(link_name = "gst_message_parse_info_writable_details")
-	message_parse_info_writable_details :: proc(message: ^Message, structure: ^^Structure) ---
+	message_parse_info_writable_details_c :: proc(message: ^Message, structure: ^^Structure) ---
 	// Parses the rate_multiplier from the instant-rate-request message.
 	@(link_name = "gst_message_parse_instant_rate_request")
-	message_parse_instant_rate_request :: proc(message: ^Message, rate_multiplier: ^c.double) ---
+	message_parse_instant_rate_request_c :: proc(message: ^Message, rate_multiplier: ^c.double) ---
 	// Extracts the new clock from the GstMessage.
 	// The clock object returned remains valid until the message is freed.
 	//
 	// MT safe.
 	@(link_name = "gst_message_parse_new_clock")
-	message_parse_new_clock :: proc(message: ^Message, clock: ^^Clock) ---
+	message_parse_new_clock_c :: proc(message: ^Message, clock: ^^Clock) ---
 	// Parses the progress @type, @code and @text.
 	@(link_name = "gst_message_parse_progress")
-	message_parse_progress :: proc(message: ^Message, type_: ^ProgressType, code: ^cstring, text: ^cstring) ---
+	message_parse_progress_c :: proc(message: ^Message, type_: ^ProgressType, code: ^cstring, text: ^cstring) ---
 	// Parses a property-notify message. These will be posted on the bus only
 	// when set up with gst_element_add_property_notify_watch() or
 	// gst_element_add_property_deep_notify_watch().
 	@(link_name = "gst_message_parse_property_notify")
-	message_parse_property_notify :: proc(message: ^Message, object: ^^Object, property_name: ^cstring, property_value: ^^gobject.Value) ---
+	message_parse_property_notify_c :: proc(message: ^Message, object: ^^Object, property_name: ^cstring, property_value: ^^gobject.Value) ---
 	// Extract the timestamps and live status from the QoS message.
 	//
 	// The returned values give the running_time, stream_time, timestamp and
@@ -10426,7 +10448,7 @@ foreign lib {
 	//
 	// MT safe.
 	@(link_name = "gst_message_parse_qos")
-	message_parse_qos :: proc(message: ^Message, live: ^b32, running_time: ^u64, stream_time: ^u64, timestamp: ^u64, duration: ^u64) ---
+	message_parse_qos_c :: proc(message: ^Message, live: ^b32, running_time: ^u64, stream_time: ^u64, timestamp: ^u64, duration: ^u64) ---
 	// Extract the QoS stats representing the history of the current continuous
 	// pipeline playback period.
 	//
@@ -10435,37 +10457,37 @@ foreign lib {
 	//
 	// MT safe.
 	@(link_name = "gst_message_parse_qos_stats")
-	message_parse_qos_stats :: proc(message: ^Message, format: ^Format, processed: ^u64, dropped: ^u64) ---
+	message_parse_qos_stats_c :: proc(message: ^Message, format: ^Format, processed: ^u64, dropped: ^u64) ---
 	// Extract the QoS values that have been calculated/analysed from the QoS data
 	//
 	// MT safe.
 	@(link_name = "gst_message_parse_qos_values")
-	message_parse_qos_values :: proc(message: ^Message, jitter: ^i64, proportion: ^c.double, quality: ^c.int) ---
+	message_parse_qos_values_c :: proc(message: ^Message, jitter: ^i64, proportion: ^c.double, quality: ^c.int) ---
 	// Parses the location and/or structure from the entry with the given index.
 	// The index must be between 0 and gst_message_get_num_redirect_entries() - 1.
 	// Returned pointers are valid for as long as this message exists.
 	@(link_name = "gst_message_parse_redirect_entry")
-	message_parse_redirect_entry :: proc(message: ^Message, entry_index: c.size_t, location: ^cstring, tag_list: ^^TagList, entry_struct: ^^Structure) ---
+	message_parse_redirect_entry_c :: proc(message: ^Message, entry_index: c.size_t, location: ^cstring, tag_list: ^^TagList, entry_struct: ^^Structure) ---
 	// Extract the requested state from the request_state message.
 	//
 	// MT safe.
 	@(link_name = "gst_message_parse_request_state")
-	message_parse_request_state :: proc(message: ^Message, state: ^State) ---
+	message_parse_request_state_c :: proc(message: ^Message, state: ^State) ---
 	// Extract the running-time from the RESET_TIME message.
 	//
 	// MT safe.
 	@(link_name = "gst_message_parse_reset_time")
-	message_parse_reset_time :: proc(message: ^Message, running_time: ^ClockTime) ---
+	message_parse_reset_time_c :: proc(message: ^Message, running_time: ^ClockTime) ---
 	// Extracts the position and format from the segment done message.
 	//
 	// MT safe.
 	@(link_name = "gst_message_parse_segment_done")
-	message_parse_segment_done :: proc(message: ^Message, format: ^Format, position: ^i64) ---
+	message_parse_segment_done_c :: proc(message: ^Message, format: ^Format, position: ^i64) ---
 	// Extracts the position and format from the segment start message.
 	//
 	// MT safe.
 	@(link_name = "gst_message_parse_segment_start")
-	message_parse_segment_start :: proc(message: ^Message, format: ^Format, position: ^i64) ---
+	message_parse_segment_start_c :: proc(message: ^Message, format: ^Format, position: ^i64) ---
 	// Extracts the old and new states from the GstMessage.
 	//
 	// Typical usage of this function might be:
@@ -10489,35 +10511,35 @@ foreign lib {
 	//
 	// MT safe.
 	@(link_name = "gst_message_parse_state_changed")
-	message_parse_state_changed :: proc(message: ^Message, oldstate: ^State, newstate: ^State, pending: ^State) ---
+	message_parse_state_changed_c :: proc(message: ^Message, oldstate: ^State, newstate: ^State, pending: ^State) ---
 	// Extract the values the step_done message.
 	//
 	// MT safe.
 	@(link_name = "gst_message_parse_step_done")
-	message_parse_step_done :: proc(message: ^Message, format: ^Format, amount: ^u64, rate: ^c.double, flush: ^b32, intermediate: ^b32, duration: ^u64, eos: ^b32) ---
+	message_parse_step_done_c :: proc(message: ^Message, format: ^Format, amount: ^u64, rate: ^c.double, flush: ^b32, intermediate: ^b32, duration: ^u64, eos: ^b32) ---
 	// Extract the values from step_start message.
 	//
 	// MT safe.
 	@(link_name = "gst_message_parse_step_start")
-	message_parse_step_start :: proc(message: ^Message, active: ^b32, format: ^Format, amount: ^u64, rate: ^c.double, flush: ^b32, intermediate: ^b32) ---
+	message_parse_step_start_c :: proc(message: ^Message, active: ^b32, format: ^Format, amount: ^u64, rate: ^c.double, flush: ^b32, intermediate: ^b32) ---
 	// Parses a stream-collection message.
 	@(link_name = "gst_message_parse_stream_collection")
-	message_parse_stream_collection :: proc(message: ^Message, collection: ^^StreamCollection) ---
+	message_parse_stream_collection_c :: proc(message: ^Message, collection: ^^StreamCollection) ---
 	// Extracts the stream status type and owner the GstMessage. The returned
 	// owner remains valid for as long as the reference to @message is valid and
 	// should thus not be unreffed.
 	//
 	// MT safe.
 	@(link_name = "gst_message_parse_stream_status")
-	message_parse_stream_status :: proc(message: ^Message, type_: ^StreamStatusType, owner: ^^Element) ---
+	message_parse_stream_status_c :: proc(message: ^Message, type_: ^StreamStatusType, owner: ^^Element) ---
 	// Parses a streams-selected message.
 	@(link_name = "gst_message_parse_streams_selected")
-	message_parse_streams_selected :: proc(message: ^Message, collection: ^^StreamCollection) ---
+	message_parse_streams_selected_c :: proc(message: ^Message, collection: ^^StreamCollection) ---
 	// Extracts the change type and completion status from the GstMessage.
 	//
 	// MT safe.
 	@(link_name = "gst_message_parse_structure_change")
-	message_parse_structure_change :: proc(message: ^Message, type_: ^StructureChangeType, owner: ^^Element, busy: ^b32) ---
+	message_parse_structure_change_c :: proc(message: ^Message, type_: ^StructureChangeType, owner: ^^Element, busy: ^b32) ---
 	// Extracts the tag list from the GstMessage. The tag list returned in the
 	// output argument is a copy; the caller must free it when done.
 	//
@@ -10541,28 +10563,28 @@ foreign lib {
 	//
 	// MT safe.
 	@(link_name = "gst_message_parse_tag")
-	message_parse_tag :: proc(message: ^Message, tag_list: ^^TagList) ---
+	message_parse_tag_c :: proc(message: ^Message, tag_list: ^^TagList) ---
 	// Extract the TOC from the #GstMessage. The TOC returned in the
 	// output argument is a copy; the caller must free it with
 	// gst_toc_unref() when done.
 	//
 	// MT safe.
 	@(link_name = "gst_message_parse_toc")
-	message_parse_toc :: proc(message: ^Message, toc: ^^Toc, updated: ^b32) ---
+	message_parse_toc_c :: proc(message: ^Message, toc: ^^Toc, updated: ^b32) ---
 	// Extracts the GError and debug string from the GstMessage. The values returned
 	// in the output arguments are copies; the caller must free them when done.
 	//
 	// MT safe.
 	@(link_name = "gst_message_parse_warning")
-	message_parse_warning :: proc(message: ^Message, gerror: ^^glib.Error, debug: ^cstring) ---
+	message_parse_warning_c :: proc(message: ^Message, gerror: ^^glib.Error, debug: ^cstring) ---
 	// Returns the optional details structure, may be NULL if none
 	// The returned structure must not be freed.
 	@(link_name = "gst_message_parse_warning_details")
-	message_parse_warning_details :: proc(message: ^Message, structure: ^^Structure) ---
+	message_parse_warning_details_c :: proc(message: ^Message, structure: ^^Structure) ---
 	// Returns the details structure if present or will create one if not present.
 	// The returned structure must not be freed.
 	@(link_name = "gst_message_parse_warning_writable_details")
-	message_parse_warning_writable_details :: proc(message: ^Message, structure: ^^Structure) ---
+	message_parse_warning_writable_details_c :: proc(message: ^Message, structure: ^^Structure) ---
 	// Configures the buffering stats values in @message.
 	@(link_name = "gst_message_set_buffering_stats")
 	message_set_buffering_stats :: proc(message: ^Message, mode: BufferingMode, avg_in: c.int, avg_out: c.int, buffering_left: i64) ---
@@ -11103,7 +11125,7 @@ foreign lib {
 	// @index will contain the index where the requested API and the parameters
 	// can be found.
 	@(link_name = "gst_query_find_allocation_meta")
-	query_find_allocation_meta :: proc(query: ^Query, api: c.size_t, index: ^c.uint) -> b32 ---
+	query_find_allocation_meta_c :: proc(query: ^Query, api: c.size_t, index: ^c.uint) -> b32 ---
 	// Retrieve the number of values currently stored in the
 	// meta API array of the query's structure.
 	@(link_name = "gst_query_get_n_allocation_metas")
@@ -11167,10 +11189,10 @@ foreign lib {
 	// Get the caps from @query. The caps remains valid as long as @query remains
 	// valid.
 	@(link_name = "gst_query_parse_accept_caps")
-	query_parse_accept_caps :: proc(query: ^Query, caps: ^^Caps) ---
+	query_parse_accept_caps_c :: proc(query: ^Query, caps: ^^Caps) ---
 	// Parse the result from @query and store in @result.
 	@(link_name = "gst_query_parse_accept_caps_result")
-	query_parse_accept_caps_result :: proc(query: ^Query, result: ^b32) ---
+	query_parse_accept_caps_result_c :: proc(query: ^Query, result: ^b32) ---
 	// Parse an allocation query, writing the requested caps in @caps and
 	// whether a pool is needed in @need_pool, if the respective parameters
 	// are non-%NULL.
@@ -11178,73 +11200,73 @@ foreign lib {
 	// Pool details can be retrieved using gst_query_get_n_allocation_pools() and
 	// gst_query_parse_nth_allocation_pool().
 	@(link_name = "gst_query_parse_allocation")
-	query_parse_allocation :: proc(query: ^Query, caps: ^^Caps, need_pool: ^b32) ---
+	query_parse_allocation_c :: proc(query: ^Query, caps: ^^Caps, need_pool: ^b32) ---
 	// Get the results of a bitrate query. See also gst_query_set_bitrate().
 	@(link_name = "gst_query_parse_bitrate")
-	query_parse_bitrate :: proc(query: ^Query, nominal_bitrate: ^c.uint) ---
+	query_parse_bitrate_c :: proc(query: ^Query, nominal_bitrate: ^c.uint) ---
 	// Get the percentage of buffered data. This is a value between 0 and 100.
 	// The @busy indicator is %TRUE when the buffering is in progress.
 	@(link_name = "gst_query_parse_buffering_percent")
-	query_parse_buffering_percent :: proc(query: ^Query, busy: ^b32, percent: ^c.int) ---
+	query_parse_buffering_percent_c :: proc(query: ^Query, busy: ^b32, percent: ^c.int) ---
 	// Parse an available query, writing the format into @format, and
 	// other results into the passed parameters, if the respective parameters
 	// are non-%NULL
 	@(link_name = "gst_query_parse_buffering_range")
-	query_parse_buffering_range :: proc(query: ^Query, format: ^Format, start: ^i64, stop: ^i64, estimated_total: ^i64) ---
+	query_parse_buffering_range_c :: proc(query: ^Query, format: ^Format, start: ^i64, stop: ^i64, estimated_total: ^i64) ---
 	// Extracts the buffering stats values from @query.
 	@(link_name = "gst_query_parse_buffering_stats")
-	query_parse_buffering_stats :: proc(query: ^Query, mode: ^BufferingMode, avg_in: ^c.int, avg_out: ^c.int, buffering_left: ^i64) ---
+	query_parse_buffering_stats_c :: proc(query: ^Query, mode: ^BufferingMode, avg_in: ^c.int, avg_out: ^c.int, buffering_left: ^i64) ---
 	// Get the filter from the caps @query. The caps remains valid as long as
 	// @query remains valid.
 	@(link_name = "gst_query_parse_caps")
-	query_parse_caps :: proc(query: ^Query, filter: ^^Caps) ---
+	query_parse_caps_c :: proc(query: ^Query, filter: ^^Caps) ---
 	// Get the caps result from @query. The caps remains valid as long as
 	// @query remains valid.
 	@(link_name = "gst_query_parse_caps_result")
-	query_parse_caps_result :: proc(query: ^Query, caps: ^^Caps) ---
+	query_parse_caps_result_c :: proc(query: ^Query, caps: ^^Caps) ---
 	// Get the context from the context @query. The context remains valid as long as
 	// @query remains valid.
 	@(link_name = "gst_query_parse_context")
-	query_parse_context :: proc(query: ^Query, context_: ^^Context) ---
+	query_parse_context_c :: proc(query: ^Query, context_: ^^Context) ---
 	// Parse a context type from an existing GST_QUERY_CONTEXT query.
 	@(link_name = "gst_query_parse_context_type")
-	query_parse_context_type :: proc(query: ^Query, context_type: ^cstring) -> b32 ---
+	query_parse_context_type_c :: proc(query: ^Query, context_type: ^cstring) -> b32 ---
 	// Parse a convert query answer. Any of @src_format, @src_value, @dest_format,
 	// and @dest_value may be %NULL, in which case that value is omitted.
 	@(link_name = "gst_query_parse_convert")
-	query_parse_convert :: proc(query: ^Query, src_format: ^Format, src_value: ^i64, dest_format: ^Format, dest_value: ^i64) ---
+	query_parse_convert_c :: proc(query: ^Query, src_format: ^Format, src_value: ^i64, dest_format: ^Format, dest_value: ^i64) ---
 	// Parse a duration query answer. Write the format of the duration into @format,
 	// and the value into @duration, if the respective variables are non-%NULL.
 	@(link_name = "gst_query_parse_duration")
-	query_parse_duration :: proc(query: ^Query, format: ^Format, duration: ^i64) ---
+	query_parse_duration_c :: proc(query: ^Query, format: ^Format, duration: ^i64) ---
 	// Parse a latency query answer.
 	@(link_name = "gst_query_parse_latency")
-	query_parse_latency :: proc(query: ^Query, live: ^b32, min_latency: ^ClockTime, max_latency: ^ClockTime) ---
+	query_parse_latency_c :: proc(query: ^Query, live: ^b32, min_latency: ^ClockTime, max_latency: ^ClockTime) ---
 	// Parse the number of formats in the formats @query.
 	@(link_name = "gst_query_parse_n_formats")
-	query_parse_n_formats :: proc(query: ^Query, n_formats: ^c.uint) ---
+	query_parse_n_formats_c :: proc(query: ^Query, n_formats: ^c.uint) ---
 	// Parse an available query and get the metadata API
 	// at @index of the metadata API array.
 	@(link_name = "gst_query_parse_nth_allocation_meta")
-	query_parse_nth_allocation_meta :: proc(query: ^Query, index: c.uint, params: ^^Structure) -> c.size_t ---
+	query_parse_nth_allocation_meta_c :: proc(query: ^Query, index: c.uint, params: ^^Structure) -> c.size_t ---
 	// Parse an available query and get the allocator and its params
 	// at @index of the allocator array.
 	@(link_name = "gst_query_parse_nth_allocation_param")
-	query_parse_nth_allocation_param :: proc(query: ^Query, index: c.uint, allocator: ^^Allocator, params: ^AllocationParams) ---
+	query_parse_nth_allocation_param_c :: proc(query: ^Query, index: c.uint, allocator: ^^Allocator, params: ^AllocationParams) ---
 	// Get the pool parameters in @query.
 	//
 	// Unref @pool with gst_object_unref() when it's not needed any more.
 	@(link_name = "gst_query_parse_nth_allocation_pool")
-	query_parse_nth_allocation_pool :: proc(query: ^Query, index: c.uint, pool: ^^BufferPool, size: ^c.uint, min_buffers: ^c.uint, max_buffers: ^c.uint) ---
+	query_parse_nth_allocation_pool_c :: proc(query: ^Query, index: c.uint, pool: ^^BufferPool, size: ^c.uint, min_buffers: ^c.uint, max_buffers: ^c.uint) ---
 	// Parse an available query and get the start and stop values stored
 	// at the @index of the buffered ranges array.
 	@(link_name = "gst_query_parse_nth_buffering_range")
-	query_parse_nth_buffering_range :: proc(query: ^Query, index: c.uint, start: ^i64, stop: ^i64) -> b32 ---
+	query_parse_nth_buffering_range_c :: proc(query: ^Query, index: c.uint, start: ^i64, stop: ^i64) -> b32 ---
 	// Parse the format query and retrieve the @nth format from it into
 	// @format. If the list contains less elements than @nth, @format will be
 	// set to GST_FORMAT_UNDEFINED.
 	@(link_name = "gst_query_parse_nth_format")
-	query_parse_nth_format :: proc(query: ^Query, nth: c.uint, format: ^Format) ---
+	query_parse_nth_format_c :: proc(query: ^Query, nth: c.uint, format: ^Format) ---
 	// Parse an available query and get the scheduling mode
 	// at @index of the scheduling modes array.
 	@(link_name = "gst_query_parse_nth_scheduling_mode")
@@ -11252,40 +11274,40 @@ foreign lib {
 	// Parse a position query, writing the format into @format, and the position
 	// into @cur, if the respective parameters are non-%NULL.
 	@(link_name = "gst_query_parse_position")
-	query_parse_position :: proc(query: ^Query, format: ^Format, cur: ^i64) ---
+	query_parse_position_c :: proc(query: ^Query, format: ^Format, cur: ^i64) ---
 	// Set the scheduling properties.
 	@(link_name = "gst_query_parse_scheduling")
-	query_parse_scheduling :: proc(query: ^Query, flags: ^SchedulingFlags, minsize: ^c.int, maxsize: ^c.int, align: ^c.int) ---
+	query_parse_scheduling_c :: proc(query: ^Query, flags: ^SchedulingFlags, minsize: ^c.int, maxsize: ^c.int, align: ^c.int) ---
 	// Parse a seeking query, writing the format into @format, and
 	// other results into the passed parameters, if the respective parameters
 	// are non-%NULL
 	@(link_name = "gst_query_parse_seeking")
-	query_parse_seeking :: proc(query: ^Query, format: ^Format, seekable: ^b32, segment_start: ^i64, segment_end: ^i64) ---
+	query_parse_seeking_c :: proc(query: ^Query, format: ^Format, seekable: ^b32, segment_start: ^i64, segment_end: ^i64) ---
 	// Parse a segment query answer. Any of @rate, @format, @start_value, and
 	// @stop_value may be %NULL, which will cause this value to be omitted.
 	//
 	// See gst_query_set_segment() for an explanation of the function arguments.
 	@(link_name = "gst_query_parse_segment")
-	query_parse_segment :: proc(query: ^Query, rate: ^c.double, format: ^Format, start_value: ^i64, stop_value: ^i64) ---
+	query_parse_segment_c :: proc(query: ^Query, rate: ^c.double, format: ^Format, start_value: ^i64, stop_value: ^i64) ---
 	// Get the results of a selectable query. See also gst_query_set_selectable().
 	@(link_name = "gst_query_parse_selectable")
-	query_parse_selectable :: proc(query: ^Query, selectable: ^b32) ---
+	query_parse_selectable_c :: proc(query: ^Query, selectable: ^b32) ---
 	// Parse an URI query, writing the URI into @uri as a newly
 	// allocated string, if the respective parameters are non-%NULL.
 	// Free the string with g_free() after usage.
 	@(link_name = "gst_query_parse_uri")
-	query_parse_uri :: proc(query: ^Query, uri: ^cstring) ---
+	query_parse_uri_c :: proc(query: ^Query, uri: ^cstring) ---
 	// Parse an URI query, writing the URI into @uri as a newly
 	// allocated string, if the respective parameters are non-%NULL.
 	// Free the string with g_free() after usage.
 	@(link_name = "gst_query_parse_uri_redirection")
-	query_parse_uri_redirection :: proc(query: ^Query, uri: ^cstring) ---
+	query_parse_uri_redirection_c :: proc(query: ^Query, uri: ^cstring) ---
 	// Parse an URI query, and set @permanent to %TRUE if there is a redirection
 	// and it should be considered permanent. If a redirection is permanent,
 	// applications should update their internal storage of the URI, otherwise
 	// they should make all future requests to the original URI.
 	@(link_name = "gst_query_parse_uri_redirection_permanent")
-	query_parse_uri_redirection_permanent :: proc(query: ^Query, permanent: ^b32) ---
+	query_parse_uri_redirection_permanent_c :: proc(query: ^Query, permanent: ^b32) ---
 	// Increases the refcount of the given query by one.
 	// return transfer: full, nullable: false
 	@(link_name = "gst_query_ref")
@@ -11471,7 +11493,7 @@ foreign lib {
 	// Note that when @stop is -1, @clip_stop will be set to the end of the
 	// segment. Depending on the use case, this may or may not be what you want.
 	@(link_name = "gst_segment_clip")
-	segment_clip :: proc(segment: ^Segment, format: Format, start: u64, stop: u64, clip_start: ^u64, clip_stop: ^u64) -> b32 ---
+	segment_clip_c :: proc(segment: ^Segment, format: Format, start: u64, stop: u64, clip_start: ^u64, clip_stop: ^u64) -> b32 ---
 	// Create a copy of given @segment.
 	//
 	// Free-function: gst_segment_free
@@ -11509,7 +11531,7 @@ foreign lib {
 	// position field. This field can be %FALSE if, for example, only the @rate
 	// has been changed but not the playback position.
 	@(link_name = "gst_segment_do_seek")
-	segment_do_seek :: proc(segment: ^Segment, rate: c.double, format: Format, flags: SeekFlags, start_type: SeekType, start: u64, stop_type: SeekType, stop: u64, update: ^b32) -> b32 ---
+	segment_do_seek_c :: proc(segment: ^Segment, rate: c.double, format: Format, flags: SeekFlags, start_type: SeekType, start: u64, stop_type: SeekType, stop: u64, update: ^b32) -> b32 ---
 	// Free the allocated segment @segment.
 	@(link_name = "gst_segment_free")
 	segment_free :: proc(segment: ^Segment) ---
@@ -11549,7 +11571,7 @@ foreign lib {
 	// in the position variable should be negated to get the real negative segment
 	// position.
 	@(link_name = "gst_segment_position_from_running_time_full")
-	segment_position_from_running_time_full :: proc(segment: ^Segment, format: Format, running_time: u64, position: ^u64) -> c.int ---
+	segment_position_from_running_time_full_c :: proc(segment: ^Segment, format: Format, running_time: u64, position: ^u64) -> c.int ---
 	// Convert @stream_time into a position in the segment so that
 	// gst_segment_to_stream_time() with that position returns @stream_time.
 	@(link_name = "gst_segment_position_from_stream_time")
@@ -11570,7 +11592,7 @@ foreign lib {
 	// When this function returns -1, the returned @position should be negated
 	// to get the real negative segment position.
 	@(link_name = "gst_segment_position_from_stream_time_full")
-	segment_position_from_stream_time_full :: proc(segment: ^Segment, format: Format, stream_time: u64, position: ^u64) -> c.int ---
+	segment_position_from_stream_time_full_c :: proc(segment: ^Segment, format: Format, stream_time: u64, position: ^u64) -> c.int ---
 	// Adjust the start/stop and base values of @segment such that the next valid
 	// buffer will be one with @running_time.
 	@(link_name = "gst_segment_set_running_time")
@@ -11606,7 +11628,7 @@ foreign lib {
 	// When this function returns -1, the returned @running_time should be negated
 	// to get the real negative running time.
 	@(link_name = "gst_segment_to_running_time_full")
-	segment_to_running_time_full :: proc(segment: ^Segment, format: Format, position: u64, running_time: ^u64) -> c.int ---
+	segment_to_running_time_full_c :: proc(segment: ^Segment, format: Format, position: u64, running_time: ^u64) -> c.int ---
 	// Translate @position to stream time using the currently configured
 	// segment. The @position value must be between @segment start and
 	// stop value.
@@ -11635,7 +11657,7 @@ foreign lib {
 	// When this function returns -1, the returned @stream_time should be negated
 	// to get the real negative stream time.
 	@(link_name = "gst_segment_to_stream_time_full")
-	segment_to_stream_time_full :: proc(segment: ^Segment, format: Format, position: u64, stream_time: ^u64) -> c.int ---
+	segment_to_stream_time_full_c :: proc(segment: ^Segment, format: Format, position: u64, stream_time: ^u64) -> c.int ---
 	@(link_name = "gst_static_caps_get_type")
 	static_caps_get_type :: proc() -> c.size_t ---
 	// Cleans up the cached caps contained in @static_caps.
@@ -11664,7 +11686,7 @@ foreign lib {
 	// Free-function: gst_structure_free
 	// return transfer: full, nullable: true
 	@(link_name = "gst_structure_from_string")
-	structure_from_string :: proc(string_: cstring, end: ^cstring) -> ^Structure ---
+	structure_from_string_c :: proc(string_: cstring, end: ^cstring) -> ^Structure ---
 	// Creates a new, empty #GstStructure with the given @name.
 	//
 	// See gst_structure_set_name() for constraints on the @name parameter.
@@ -11780,22 +11802,22 @@ foreign lib {
 	// allocated #GValueArray and return it through @array. Be aware that this is
 	// slower then getting the #GValue directly.
 	@(link_name = "gst_structure_get_array")
-	structure_get_array :: proc(structure: ^Structure, fieldname: cstring, array: ^^gobject.ValueArray) -> b32 ---
+	structure_get_array_c :: proc(structure: ^Structure, fieldname: cstring, array: ^^gobject.ValueArray) -> b32 ---
 	// Sets the boolean pointed to by @value corresponding to the value of the
 	// given field.  Caller is responsible for making sure the field exists
 	// and has the correct type.
 	@(link_name = "gst_structure_get_boolean")
-	structure_get_boolean :: proc(structure: ^Structure, fieldname: cstring, value: ^b32) -> b32 ---
+	structure_get_boolean_c :: proc(structure: ^Structure, fieldname: cstring, value: ^b32) -> b32 ---
 	// Set pointer pointed by @caps to the address of the value of type caps
 	// correspondind to field with fieldname @fieldname. Caller is responsible
 	// for making sure the field exists and has the correct type.
 	@(link_name = "gst_structure_get_caps")
-	structure_get_caps :: proc(structure: ^Structure, fieldname: cstring, caps: ^^Caps) -> b32 ---
+	structure_get_caps_c :: proc(structure: ^Structure, fieldname: cstring, caps: ^^Caps) -> b32 ---
 	// Sets the clock time pointed to by @value corresponding to the clock time
 	// of the given field.  Caller is responsible for making sure the field exists
 	// and has the correct type.
 	@(link_name = "gst_structure_get_clock_time")
-	structure_get_clock_time :: proc(structure: ^Structure, fieldname: cstring, value: ^ClockTime) -> b32 ---
+	structure_get_clock_time_c :: proc(structure: ^Structure, fieldname: cstring, value: ^ClockTime) -> b32 ---
 	// Sets the date pointed to by @value corresponding to the date of the
 	// given field.  Caller is responsible for making sure the field exists
 	// and has the correct type.
@@ -11805,7 +11827,7 @@ foreign lib {
 	// inconsistent with e.g. gst_structure_get_string() which doesn't return a
 	// copy of the string).
 	@(link_name = "gst_structure_get_date")
-	structure_get_date :: proc(structure: ^Structure, fieldname: cstring, value: ^^glib.Date) -> b32 ---
+	structure_get_date_c :: proc(structure: ^Structure, fieldname: cstring, value: ^^glib.Date) -> b32 ---
 	// Sets the datetime pointed to by @value corresponding to the datetime of the
 	// given field. Caller is responsible for making sure the field exists
 	// and has the correct type.
@@ -11815,17 +11837,17 @@ foreign lib {
 	// (note: this is inconsistent with e.g. gst_structure_get_string()
 	// which doesn't return a copy of the string).
 	@(link_name = "gst_structure_get_date_time")
-	structure_get_date_time :: proc(structure: ^Structure, fieldname: cstring, value: ^^DateTime) -> b32 ---
+	structure_get_date_time_c :: proc(structure: ^Structure, fieldname: cstring, value: ^^DateTime) -> b32 ---
 	// Sets the double pointed to by @value corresponding to the value of the
 	// given field.  Caller is responsible for making sure the field exists
 	// and has the correct type.
 	@(link_name = "gst_structure_get_double")
-	structure_get_double :: proc(structure: ^Structure, fieldname: cstring, value: ^c.double) -> b32 ---
+	structure_get_double_c :: proc(structure: ^Structure, fieldname: cstring, value: ^c.double) -> b32 ---
 	// Sets the int pointed to by @value corresponding to the value of the
 	// given field.  Caller is responsible for making sure the field exists,
 	// has the correct type and that the enumtype is correct.
 	@(link_name = "gst_structure_get_enum")
-	structure_get_enum :: proc(structure: ^Structure, fieldname: cstring, enumtype: c.size_t, value: ^c.int) -> b32 ---
+	structure_get_enum_c :: proc(structure: ^Structure, fieldname: cstring, enumtype: c.size_t, value: ^c.int) -> b32 ---
 	// Finds the field with the given name, and returns the type of the
 	// value it contains.  If the field is not found, G_TYPE_INVALID is
 	// returned.
@@ -11835,32 +11857,32 @@ foreign lib {
 	// given field. Caller is responsible for making sure the field exists,
 	// has the correct type and that the flagstype is correct.
 	@(link_name = "gst_structure_get_flags")
-	structure_get_flags :: proc(structure: ^Structure, fieldname: cstring, flags_type: c.size_t, value: ^c.uint) -> b32 ---
+	structure_get_flags_c :: proc(structure: ^Structure, fieldname: cstring, flags_type: c.size_t, value: ^c.uint) -> b32 ---
 	// Read the GstFlagSet flags and mask out of the structure into the
 	// provided pointers.
 	@(link_name = "gst_structure_get_flagset")
-	structure_get_flagset :: proc(structure: ^Structure, fieldname: cstring, value_flags: ^c.uint, value_mask: ^c.uint) -> b32 ---
+	structure_get_flagset_c :: proc(structure: ^Structure, fieldname: cstring, value_flags: ^c.uint, value_mask: ^c.uint) -> b32 ---
 	// Sets the integers pointed to by @value_numerator and @value_denominator
 	// corresponding to the value of the given field.  Caller is responsible
 	// for making sure the field exists and has the correct type.
 	@(link_name = "gst_structure_get_fraction")
-	structure_get_fraction :: proc(structure: ^Structure, fieldname: cstring, value_numerator: ^c.int, value_denominator: ^c.int) -> b32 ---
+	structure_get_fraction_c :: proc(structure: ^Structure, fieldname: cstring, value_numerator: ^c.int, value_denominator: ^c.int) -> b32 ---
 	// Sets the int pointed to by @value corresponding to the value of the
 	// given field.  Caller is responsible for making sure the field exists
 	// and has the correct type.
 	@(link_name = "gst_structure_get_int")
-	structure_get_int :: proc(structure: ^Structure, fieldname: cstring, value: ^c.int) -> b32 ---
+	structure_get_int_c :: proc(structure: ^Structure, fieldname: cstring, value: ^c.int) -> b32 ---
 	// Sets the #gint64 pointed to by @value corresponding to the value of the
 	// given field. Caller is responsible for making sure the field exists
 	// and has the correct type.
 	@(link_name = "gst_structure_get_int64")
-	structure_get_int64 :: proc(structure: ^Structure, fieldname: cstring, value: ^i64) -> b32 ---
+	structure_get_int64_c :: proc(structure: ^Structure, fieldname: cstring, value: ^i64) -> b32 ---
 	// This is useful in language bindings where unknown #GValue types are not
 	// supported. This function will convert the %GST_TYPE_LIST into a newly
 	// allocated GValueArray and return it through @array. Be aware that this is
 	// slower then getting the #GValue directly.
 	@(link_name = "gst_structure_get_list")
-	structure_get_list :: proc(structure: ^Structure, fieldname: cstring, array: ^^gobject.ValueArray) -> b32 ---
+	structure_get_list_c :: proc(structure: ^Structure, fieldname: cstring, array: ^^gobject.ValueArray) -> b32 ---
 	// Get the name of @structure as a string.
 	@(link_name = "gst_structure_get_name")
 	structure_get_name :: proc(structure: ^Structure) -> cstring ---
@@ -11883,12 +11905,12 @@ foreign lib {
 	// given field.  Caller is responsible for making sure the field exists
 	// and has the correct type.
 	@(link_name = "gst_structure_get_uint")
-	structure_get_uint :: proc(structure: ^Structure, fieldname: cstring, value: ^c.uint) -> b32 ---
+	structure_get_uint_c :: proc(structure: ^Structure, fieldname: cstring, value: ^c.uint) -> b32 ---
 	// Sets the #guint64 pointed to by @value corresponding to the value of the
 	// given field. Caller is responsible for making sure the field exists
 	// and has the correct type.
 	@(link_name = "gst_structure_get_uint64")
-	structure_get_uint64 :: proc(structure: ^Structure, fieldname: cstring, value: ^u64) -> b32 ---
+	structure_get_uint64_c :: proc(structure: ^Structure, fieldname: cstring, value: ^u64) -> b32 ---
 	// Get the value of the field with name @fieldname.
 	// return transfer: none, nullable: true
 	@(link_name = "gst_structure_get_value")
@@ -12119,71 +12141,71 @@ foreign lib {
 	// Copies the contents for the given tag into the value, merging multiple values
 	// into one if multiple values are associated with the tag.
 	@(link_name = "gst_tag_list_get_boolean")
-	tag_list_get_boolean :: proc(list: ^TagList, tag: cstring, value: ^b32) -> b32 ---
+	tag_list_get_boolean_c :: proc(list: ^TagList, tag: cstring, value: ^b32) -> b32 ---
 	// Gets the value that is at the given index for the given tag in the given
 	// list.
 	@(link_name = "gst_tag_list_get_boolean_index")
-	tag_list_get_boolean_index :: proc(list: ^TagList, tag: cstring, index: c.uint, value: ^b32) -> b32 ---
+	tag_list_get_boolean_index_c :: proc(list: ^TagList, tag: cstring, index: c.uint, value: ^b32) -> b32 ---
 	// Copies the first date for the given tag in the taglist into the variable
 	// pointed to by @value. Free the date with g_date_free() when it is no longer
 	// needed.
 	//
 	// Free-function: g_date_free
 	@(link_name = "gst_tag_list_get_date")
-	tag_list_get_date :: proc(list: ^TagList, tag: cstring, value: ^^glib.Date) -> b32 ---
+	tag_list_get_date_c :: proc(list: ^TagList, tag: cstring, value: ^^glib.Date) -> b32 ---
 	// Gets the date that is at the given index for the given tag in the given
 	// list and copies it into the variable pointed to by @value. Free the date
 	// with g_date_free() when it is no longer needed.
 	//
 	// Free-function: g_date_free
 	@(link_name = "gst_tag_list_get_date_index")
-	tag_list_get_date_index :: proc(list: ^TagList, tag: cstring, index: c.uint, value: ^^glib.Date) -> b32 ---
+	tag_list_get_date_index_c :: proc(list: ^TagList, tag: cstring, index: c.uint, value: ^^glib.Date) -> b32 ---
 	// Copies the first datetime for the given tag in the taglist into the variable
 	// pointed to by @value. Unref the date with gst_date_time_unref() when
 	// it is no longer needed.
 	//
 	// Free-function: gst_date_time_unref
 	@(link_name = "gst_tag_list_get_date_time")
-	tag_list_get_date_time :: proc(list: ^TagList, tag: cstring, value: ^^DateTime) -> b32 ---
+	tag_list_get_date_time_c :: proc(list: ^TagList, tag: cstring, value: ^^DateTime) -> b32 ---
 	// Gets the datetime that is at the given index for the given tag in the given
 	// list and copies it into the variable pointed to by @value. Unref the datetime
 	// with gst_date_time_unref() when it is no longer needed.
 	//
 	// Free-function: gst_date_time_unref
 	@(link_name = "gst_tag_list_get_date_time_index")
-	tag_list_get_date_time_index :: proc(list: ^TagList, tag: cstring, index: c.uint, value: ^^DateTime) -> b32 ---
+	tag_list_get_date_time_index_c :: proc(list: ^TagList, tag: cstring, index: c.uint, value: ^^DateTime) -> b32 ---
 	// Copies the contents for the given tag into the value, merging multiple values
 	// into one if multiple values are associated with the tag.
 	@(link_name = "gst_tag_list_get_double")
-	tag_list_get_double :: proc(list: ^TagList, tag: cstring, value: ^c.double) -> b32 ---
+	tag_list_get_double_c :: proc(list: ^TagList, tag: cstring, value: ^c.double) -> b32 ---
 	// Gets the value that is at the given index for the given tag in the given
 	// list.
 	@(link_name = "gst_tag_list_get_double_index")
-	tag_list_get_double_index :: proc(list: ^TagList, tag: cstring, index: c.uint, value: ^c.double) -> b32 ---
+	tag_list_get_double_index_c :: proc(list: ^TagList, tag: cstring, index: c.uint, value: ^c.double) -> b32 ---
 	// Copies the contents for the given tag into the value, merging multiple values
 	// into one if multiple values are associated with the tag.
 	@(link_name = "gst_tag_list_get_float")
-	tag_list_get_float :: proc(list: ^TagList, tag: cstring, value: ^c.float) -> b32 ---
+	tag_list_get_float_c :: proc(list: ^TagList, tag: cstring, value: ^c.float) -> b32 ---
 	// Gets the value that is at the given index for the given tag in the given
 	// list.
 	@(link_name = "gst_tag_list_get_float_index")
-	tag_list_get_float_index :: proc(list: ^TagList, tag: cstring, index: c.uint, value: ^c.float) -> b32 ---
+	tag_list_get_float_index_c :: proc(list: ^TagList, tag: cstring, index: c.uint, value: ^c.float) -> b32 ---
 	// Copies the contents for the given tag into the value, merging multiple values
 	// into one if multiple values are associated with the tag.
 	@(link_name = "gst_tag_list_get_int")
-	tag_list_get_int :: proc(list: ^TagList, tag: cstring, value: ^c.int) -> b32 ---
+	tag_list_get_int_c :: proc(list: ^TagList, tag: cstring, value: ^c.int) -> b32 ---
 	// Copies the contents for the given tag into the value, merging multiple values
 	// into one if multiple values are associated with the tag.
 	@(link_name = "gst_tag_list_get_int64")
-	tag_list_get_int64 :: proc(list: ^TagList, tag: cstring, value: ^i64) -> b32 ---
+	tag_list_get_int64_c :: proc(list: ^TagList, tag: cstring, value: ^i64) -> b32 ---
 	// Gets the value that is at the given index for the given tag in the given
 	// list.
 	@(link_name = "gst_tag_list_get_int64_index")
-	tag_list_get_int64_index :: proc(list: ^TagList, tag: cstring, index: c.uint, value: ^i64) -> b32 ---
+	tag_list_get_int64_index_c :: proc(list: ^TagList, tag: cstring, index: c.uint, value: ^i64) -> b32 ---
 	// Gets the value that is at the given index for the given tag in the given
 	// list.
 	@(link_name = "gst_tag_list_get_int_index")
-	tag_list_get_int_index :: proc(list: ^TagList, tag: cstring, index: c.uint, value: ^c.int) -> b32 ---
+	tag_list_get_int_index_c :: proc(list: ^TagList, tag: cstring, index: c.uint, value: ^c.int) -> b32 ---
 	// Copies the contents for the given tag into the value, merging multiple values
 	// into one if multiple values are associated with the tag.
 	@(link_name = "gst_tag_list_get_pointer")
@@ -12200,7 +12222,7 @@ foreign lib {
 	//
 	// Free-function: gst_sample_unref
 	@(link_name = "gst_tag_list_get_sample")
-	tag_list_get_sample :: proc(list: ^TagList, tag: cstring, sample: ^^Sample) -> b32 ---
+	tag_list_get_sample_c :: proc(list: ^TagList, tag: cstring, sample: ^^Sample) -> b32 ---
 	// Gets the sample that is at the given index for the given tag in the given
 	// list and copies it into the variable pointed to by @sample. Free the sample
 	// with gst_sample_unref() when it is no longer needed. You can retrieve the
@@ -12209,7 +12231,7 @@ foreign lib {
 	//
 	// Free-function: gst_sample_unref
 	@(link_name = "gst_tag_list_get_sample_index")
-	tag_list_get_sample_index :: proc(list: ^TagList, tag: cstring, index: c.uint, sample: ^^Sample) -> b32 ---
+	tag_list_get_sample_index_c :: proc(list: ^TagList, tag: cstring, index: c.uint, sample: ^^Sample) -> b32 ---
 	// Gets the scope of @list.
 	@(link_name = "gst_tag_list_get_scope")
 	tag_list_get_scope :: proc(list: ^TagList) -> TagScope ---
@@ -12225,7 +12247,7 @@ foreign lib {
 	//
 	// Free-function: g_free
 	@(link_name = "gst_tag_list_get_string")
-	tag_list_get_string :: proc(list: ^TagList, tag: cstring, value: ^cstring) -> b32 ---
+	tag_list_get_string_c :: proc(list: ^TagList, tag: cstring, value: ^cstring) -> b32 ---
 	// Gets the value that is at the given index for the given tag in the given
 	// list.
 	//
@@ -12235,26 +12257,26 @@ foreign lib {
 	//
 	// Free-function: g_free
 	@(link_name = "gst_tag_list_get_string_index")
-	tag_list_get_string_index :: proc(list: ^TagList, tag: cstring, index: c.uint, value: ^cstring) -> b32 ---
+	tag_list_get_string_index_c :: proc(list: ^TagList, tag: cstring, index: c.uint, value: ^cstring) -> b32 ---
 	// Checks how many value are stored in this tag list for the given tag.
 	@(link_name = "gst_tag_list_get_tag_size")
 	tag_list_get_tag_size :: proc(list: ^TagList, tag: cstring) -> c.uint ---
 	// Copies the contents for the given tag into the value, merging multiple values
 	// into one if multiple values are associated with the tag.
 	@(link_name = "gst_tag_list_get_uint")
-	tag_list_get_uint :: proc(list: ^TagList, tag: cstring, value: ^c.uint) -> b32 ---
+	tag_list_get_uint_c :: proc(list: ^TagList, tag: cstring, value: ^c.uint) -> b32 ---
 	// Copies the contents for the given tag into the value, merging multiple values
 	// into one if multiple values are associated with the tag.
 	@(link_name = "gst_tag_list_get_uint64")
-	tag_list_get_uint64 :: proc(list: ^TagList, tag: cstring, value: ^u64) -> b32 ---
+	tag_list_get_uint64_c :: proc(list: ^TagList, tag: cstring, value: ^u64) -> b32 ---
 	// Gets the value that is at the given index for the given tag in the given
 	// list.
 	@(link_name = "gst_tag_list_get_uint64_index")
-	tag_list_get_uint64_index :: proc(list: ^TagList, tag: cstring, index: c.uint, value: ^u64) -> b32 ---
+	tag_list_get_uint64_index_c :: proc(list: ^TagList, tag: cstring, index: c.uint, value: ^u64) -> b32 ---
 	// Gets the value that is at the given index for the given tag in the given
 	// list.
 	@(link_name = "gst_tag_list_get_uint_index")
-	tag_list_get_uint_index :: proc(list: ^TagList, tag: cstring, index: c.uint, value: ^c.uint) -> b32 ---
+	tag_list_get_uint_index_c :: proc(list: ^TagList, tag: cstring, index: c.uint, value: ^c.uint) -> b32 ---
 	// Gets the value that is at the given index for the given tag in the given
 	// list.
 	// return transfer: none, nullable: true
@@ -12307,7 +12329,7 @@ foreign lib {
 	// to be freed by the caller. The returned string is also guaranteed to
 	// be non-%NULL and non-empty.
 	@(link_name = "gst_tag_list_peek_string_index")
-	tag_list_peek_string_index :: proc(list: ^TagList, tag: cstring, index: c.uint, value: ^cstring) -> b32 ---
+	tag_list_peek_string_index_c :: proc(list: ^TagList, tag: cstring, index: c.uint, value: ^cstring) -> b32 ---
 	// Removes the given tag from the taglist.
 	@(link_name = "gst_tag_list_remove_tag")
 	tag_list_remove_tag :: proc(list: ^TagList, tag: cstring) ---
@@ -12365,7 +12387,7 @@ foreign lib {
 	// is not automatically applying the loop. The application can process this
 	// meta data and use it e.g. to send a seek-event to loop a section.
 	@(link_name = "gst_toc_entry_get_loop")
-	toc_entry_get_loop :: proc(entry: ^TocEntry, loop_type: ^TocLoopType, repeat_count: ^c.int) -> b32 ---
+	toc_entry_get_loop_c :: proc(entry: ^TocEntry, loop_type: ^TocLoopType, repeat_count: ^c.int) -> b32 ---
 	// Gets the parent #GstTocEntry of @entry.
 	// return transfer: none, nullable: true
 	@(link_name = "gst_toc_entry_get_parent")
@@ -12373,7 +12395,7 @@ foreign lib {
 	// Get @start and @stop values from the @entry and write them into appropriate
 	// storages.
 	@(link_name = "gst_toc_entry_get_start_stop_times")
-	toc_entry_get_start_stop_times :: proc(entry: ^TocEntry, start: ^i64, stop: ^i64) -> b32 ---
+	toc_entry_get_start_stop_times_c :: proc(entry: ^TocEntry, start: ^i64, stop: ^i64) -> b32 ---
 	// Gets the sub-entries of @entry.
 	@(link_name = "gst_toc_entry_get_sub_entries")
 	toc_entry_get_sub_entries :: proc(entry: ^TocEntry) -> ^glib.List ---
@@ -12429,7 +12451,7 @@ foreign lib {
 	// returns and must not be freed.
 	// return transfer: none, nullable: true
 	@(link_name = "gst_type_find_peek")
-	type_find_peek :: proc(find: ^TypeFind, offset: i64, size: ^c.uint) -> [^]u8 ---
+	type_find_peek_c :: proc(find: ^TypeFind, offset: i64, size: ^c.uint) -> [^]u8 ---
 	// If a #GstTypeFindFunction calls this function it suggests the caps with the
 	// given probability. A #GstTypeFindFunction may supply different suggestions
 	// in one call.
@@ -12705,7 +12727,7 @@ foreign lib {
 	bin_get_type :: proc() -> c.size_t ---
 	// Creates a new bin with the given name.
 	@(link_name = "gst_bin_new")
-	bin_new :: proc(name: cstring) -> ^Element ---
+	bin_new :: proc(name: cstring) -> ^Bin ---
 	// Adds the given element to the bin.  Sets the element's parent, and thus
 	// takes ownership of the element. An element can only be added to one bin.
 	//
@@ -12834,7 +12856,7 @@ foreign lib {
 	//
 	// @params can contain optional parameters to influence the allocation.
 	@(link_name = "gst_buffer_pool_acquire_buffer")
-	buffer_pool_acquire_buffer :: proc(pool: ^BufferPool, buffer: ^^Buffer, params: ^BufferPoolAcquireParams) -> FlowReturn ---
+	buffer_pool_acquire_buffer_c :: proc(pool: ^BufferPool, buffer: ^^Buffer, params: ^BufferPoolAcquireParams) -> FlowReturn ---
 	// Gets a copy of the current configuration of the pool. This configuration
 	// can be modified and used for the gst_buffer_pool_set_config() call.
 	// return transfer: full, nullable: false
@@ -12900,7 +12922,7 @@ foreign lib {
 	buffer_pool_config_add_option :: proc(config: ^Structure, option: cstring) ---
 	// Gets the @allocator and @params from @config.
 	@(link_name = "gst_buffer_pool_config_get_allocator")
-	buffer_pool_config_get_allocator :: proc(config: ^Structure, allocator: ^^Allocator, params: ^AllocationParams) -> b32 ---
+	buffer_pool_config_get_allocator_c :: proc(config: ^Structure, allocator: ^^Allocator, params: ^AllocationParams) -> b32 ---
 	// Parses an available @config and gets the option at @index of the options API
 	// array.
 	// return transfer: none, nullable: true
@@ -12908,7 +12930,7 @@ foreign lib {
 	buffer_pool_config_get_option :: proc(config: ^Structure, index: c.uint) -> cstring ---
 	// Gets the configuration values from @config.
 	@(link_name = "gst_buffer_pool_config_get_params")
-	buffer_pool_config_get_params :: proc(config: ^Structure, caps: ^^Caps, size: ^c.uint, min_buffers: ^c.uint, max_buffers: ^c.uint) -> b32 ---
+	buffer_pool_config_get_params_c :: proc(config: ^Structure, caps: ^^Caps, size: ^c.uint, min_buffers: ^c.uint, max_buffers: ^c.uint) -> b32 ---
 	// Checks if @config contains @option.
 	@(link_name = "gst_buffer_pool_config_has_option")
 	buffer_pool_config_has_option :: proc(config: ^Structure, option: cstring) -> b32 ---
@@ -13053,7 +13075,7 @@ foreign lib {
 	// for getting notifications via g_poll() or similar and then use the normal
 	// GstBus API, e.g. gst_bus_pop().
 	@(link_name = "gst_bus_get_pollfd")
-	bus_get_pollfd :: proc(bus: ^Bus, fd: ^glib.PollFD) ---
+	bus_get_pollfd_c :: proc(bus: ^Bus, fd: ^glib.PollFD) ---
 	// Checks if there are pending messages on the bus that
 	// should be handled.
 	@(link_name = "gst_bus_have_pending")
@@ -13172,7 +13194,7 @@ foreign lib {
 	// be used to control the sampling frequency of the master and slave
 	// clocks.
 	@(link_name = "gst_clock_add_observation")
-	clock_add_observation :: proc(clock: ^Clock, observation_internal: ClockTime, observation_external: ClockTime, r_squared: ^c.double) -> b32 ---
+	clock_add_observation_c :: proc(clock: ^Clock, observation_internal: ClockTime, observation_external: ClockTime, r_squared: ^c.double) -> b32 ---
 	// Add a clock observation to the internal slaving algorithm the same as
 	// gst_clock_add_observation(), and return the result of the external or master
 	// clock estimation, without updating the internal calibration.
@@ -13180,7 +13202,7 @@ foreign lib {
 	// The caller can then take the results and call gst_clock_set_calibration()
 	// with the values, or some modified version of them.
 	@(link_name = "gst_clock_add_observation_unapplied")
-	clock_add_observation_unapplied :: proc(clock: ^Clock, observation_internal: ClockTime, observation_external: ClockTime, r_squared: ^c.double, internal: ^ClockTime, external: ^ClockTime, rate_num: ^ClockTime, rate_denom: ^ClockTime) -> b32 ---
+	clock_add_observation_unapplied_c :: proc(clock: ^Clock, observation_internal: ClockTime, observation_external: ClockTime, r_squared: ^c.double, internal: ^ClockTime, external: ^ClockTime, rate_num: ^ClockTime, rate_denom: ^ClockTime) -> b32 ---
 	// Converts the given @internal clock time to the external time, adjusting for the
 	// rate and reference time set with gst_clock_set_calibration() and making sure
 	// that the returned time is increasing. This function should be called with the
@@ -13204,7 +13226,7 @@ foreign lib {
 	// @internal, @external, @rate_num, and @rate_denom can be left %NULL if the
 	// caller is not interested in the values.
 	@(link_name = "gst_clock_get_calibration")
-	clock_get_calibration :: proc(clock: ^Clock, internal: ^ClockTime, external: ^ClockTime, rate_num: ^ClockTime, rate_denom: ^ClockTime) ---
+	clock_get_calibration_c :: proc(clock: ^Clock, internal: ^ClockTime, external: ^ClockTime, rate_num: ^ClockTime, rate_denom: ^ClockTime) ---
 	// Gets the current internal time of the given clock. The time is returned
 	// unadjusted for the offset and the rate.
 	@(link_name = "gst_clock_get_internal_time")
@@ -13377,7 +13399,7 @@ foreign lib {
 	// Negative values indicate how much time was spent waiting on the clock
 	// before this function returned.
 	@(link_name = "gst_clock_id_wait")
-	clock_id_wait :: proc(id: ClockID, jitter: ^ClockTimeDiff) -> ClockReturn ---
+	clock_id_wait_c :: proc(id: ClockID, jitter: ^ClockTimeDiff) -> ClockReturn ---
 	// Registers a callback on the given #GstClockID @id with the given
 	// function and user_data. When passing a #GstClockID with an invalid
 	// time to this function, the callback will be called immediately
@@ -13420,7 +13442,7 @@ foreign lib {
 	control_source_get_type :: proc() -> c.size_t ---
 	// Gets the value for this #GstControlSource at a given timestamp.
 	@(link_name = "gst_control_source_get_value")
-	control_source_get_value :: proc(self: ^ControlSource, timestamp: ClockTime, value: ^c.double) -> b32 ---
+	control_source_get_value_c :: proc(self: ^ControlSource, timestamp: ClockTime, value: ^c.double) -> b32 ---
 	// Gets an array of values for for this #GstControlSource. Values that are
 	// undefined contain NANs.
 	@(link_name = "gst_control_source_get_value_array")
@@ -13882,7 +13904,7 @@ foreign lib {
 	// an element is not producing data to complete the preroll. When setting the
 	// element to playing, the preroll will complete and playback will start.
 	@(link_name = "gst_element_get_state")
-	element_get_state :: proc(element: ^Element, state: ^State, pending: ^State, timeout: ClockTime) -> StateChangeReturn ---
+	element_get_state_c :: proc(element: ^Element, state: ^State, pending: ^State, timeout: ClockTime) -> StateChangeReturn ---
 	// Retrieves a pad from @element by name. This version only retrieves
 	// already-existing (i.e. 'static') pads.
 	// return transfer: full, nullable: true
@@ -14029,7 +14051,7 @@ foreign lib {
 	element_query :: proc(element: ^Element, query: ^Query) -> b32 ---
 	// Queries an element to convert @src_val in @src_format to @dest_format.
 	@(link_name = "gst_element_query_convert")
-	element_query_convert :: proc(element: ^Element, src_format: Format, src_val: i64, dest_format: Format, dest_val: ^i64) -> b32 ---
+	element_query_convert_c :: proc(element: ^Element, src_format: Format, src_val: i64, dest_format: Format, dest_val: ^i64) -> b32 ---
 	// Queries an element (usually top-level pipeline or playbin element) for the
 	// total stream duration in nanoseconds. This query will only work once the
 	// pipeline is prerolled (i.e. reached PAUSED or PLAYING state). The application
@@ -14039,7 +14061,7 @@ foreign lib {
 	// message on the pipeline bus, in which case you should re-query the duration
 	// using this function.
 	@(link_name = "gst_element_query_duration")
-	element_query_duration :: proc(element: ^Element, format: Format, duration: ^i64) -> b32 ---
+	element_query_duration_c :: proc(element: ^Element, format: Format, duration: ^i64) -> b32 ---
 	// Queries an element (usually top-level pipeline or playbin element) for the
 	// stream position in nanoseconds. This will be a value between 0 and the
 	// stream duration (if the stream duration is known). This query will usually
@@ -14050,7 +14072,7 @@ foreign lib {
 	// If one repeatedly calls this function one can also create a query and reuse
 	// it in gst_element_query().
 	@(link_name = "gst_element_query_position")
-	element_query_position :: proc(element: ^Element, format: Format, cur: ^i64) -> b32 ---
+	element_query_position_c :: proc(element: ^Element, format: Format, cur: ^i64) -> b32 ---
 	// Makes the element free the previously requested pad as obtained
 	// with gst_element_request_pad().
 	//
@@ -14215,7 +14237,7 @@ foreign lib {
 	element_unlink_pads :: proc(src: ^Element, srcpadname: cstring, dest: ^Element, destpadname: cstring) ---
 	// Creates an element for handling the given URI.
 	@(link_name = "gst_element_make_from_uri")
-	element_make_from_uri :: proc(type_: URIType, uri: cstring, elementname: cstring, error_: ^^glib.Error) -> ^Element ---
+	element_make_from_uri_c :: proc(type_: URIType, uri: cstring, elementname: cstring, error_: ^^glib.Error) -> ^Element ---
 	// Create a new elementfactory capable of instantiating objects of the
 	// @type and add the factory to @plugin.
 	@(link_name = "gst_element_register")
@@ -14359,14 +14381,14 @@ foreign lib {
 	// Will ref the target.
 	// return transfer: none, nullable: true
 	@(link_name = "gst_ghost_pad_new")
-	ghost_pad_new :: proc(name: cstring, target: ^Pad) -> ^Pad ---
+	ghost_pad_new :: proc(name: cstring, target: ^Pad) -> ^GhostPad ---
 	// Create a new ghostpad with @target as the target. The direction will be taken
 	// from the target pad. The template used on the ghostpad will be @template.
 	//
 	// Will ref the target.
 	// return transfer: none, nullable: true
 	@(link_name = "gst_ghost_pad_new_from_template")
-	ghost_pad_new_from_template :: proc(name: cstring, target: ^Pad, templ: ^PadTemplate) -> ^Pad ---
+	ghost_pad_new_from_template :: proc(name: cstring, target: ^Pad, templ: ^PadTemplate) -> ^GhostPad ---
 	// Create a new ghostpad without a target with the given direction.
 	// A target can be set on the ghostpad later with the
 	// gst_ghost_pad_set_target() function.
@@ -14374,12 +14396,12 @@ foreign lib {
 	// The created ghostpad will not have a padtemplate.
 	// return transfer: none, nullable: true
 	@(link_name = "gst_ghost_pad_new_no_target")
-	ghost_pad_new_no_target :: proc(name: cstring, dir: PadDirection) -> ^Pad ---
+	ghost_pad_new_no_target :: proc(name: cstring, dir: PadDirection) -> ^GhostPad ---
 	// Create a new ghostpad based on @templ, without setting a target. The
 	// direction will be taken from the @templ.
 	// return transfer: none, nullable: true
 	@(link_name = "gst_ghost_pad_new_no_target_from_template")
-	ghost_pad_new_no_target_from_template :: proc(name: cstring, templ: ^PadTemplate) -> ^Pad ---
+	ghost_pad_new_no_target_from_template :: proc(name: cstring, templ: ^PadTemplate) -> ^GhostPad ---
 	// Finish initialization of a newly allocated ghost pad.
 	//
 	// This function is most useful in language bindings and when subclassing
@@ -14787,7 +14809,7 @@ foreign lib {
 	//
 	// This is a lowlevel function. Usually gst_pad_pull_range() is used.
 	@(link_name = "gst_pad_get_range")
-	pad_get_range :: proc(pad: ^Pad, offset: u64, size: c.uint, buffer: ^^Buffer) -> FlowReturn ---
+	pad_get_range_c :: proc(pad: ^Pad, offset: u64, size: c.uint, buffer: ^^Buffer) -> FlowReturn ---
 	// If there is a single internal link of the given pad, this function will
 	// return it. Otherwise, it will return NULL.
 	// return transfer: full, nullable: true
@@ -14931,13 +14953,13 @@ foreign lib {
 	// Queries the peer pad of a given sink pad to convert @src_val in @src_format
 	// to @dest_format.
 	@(link_name = "gst_pad_peer_query_convert")
-	pad_peer_query_convert :: proc(pad: ^Pad, src_format: Format, src_val: i64, dest_format: Format, dest_val: ^i64) -> b32 ---
+	pad_peer_query_convert_c :: proc(pad: ^Pad, src_format: Format, src_val: i64, dest_format: Format, dest_val: ^i64) -> b32 ---
 	// Queries the peer pad of a given sink pad for the total stream duration.
 	@(link_name = "gst_pad_peer_query_duration")
-	pad_peer_query_duration :: proc(pad: ^Pad, format: Format, duration: ^i64) -> b32 ---
+	pad_peer_query_duration_c :: proc(pad: ^Pad, format: Format, duration: ^i64) -> b32 ---
 	// Queries the peer of a given sink pad for the stream position.
 	@(link_name = "gst_pad_peer_query_position")
-	pad_peer_query_position :: proc(pad: ^Pad, format: Format, cur: ^i64) -> b32 ---
+	pad_peer_query_position_c :: proc(pad: ^Pad, format: Format, cur: ^i64) -> b32 ---
 	// Checks if all internally linked pads of @pad accepts the caps in @query and
 	// returns the intersection of the results.
 	//
@@ -14980,7 +15002,7 @@ foreign lib {
 	// an EOS condition is near or when @buffer is not large enough to hold @size
 	// bytes. The caller should check the result buffer size to get the result size.
 	@(link_name = "gst_pad_pull_range")
-	pad_pull_range :: proc(pad: ^Pad, offset: u64, size: c.uint, buffer: ^^Buffer) -> FlowReturn ---
+	pad_pull_range_c :: proc(pad: ^Pad, offset: u64, size: c.uint, buffer: ^^Buffer) -> FlowReturn ---
 	// Pushes a buffer to the peer of @pad.
 	//
 	// This function will call installed block probes before triggering any
@@ -15052,7 +15074,7 @@ foreign lib {
 	pad_query_caps :: proc(pad: ^Pad, filter: ^Caps) -> ^Caps ---
 	// Queries a pad to convert @src_val in @src_format to @dest_format.
 	@(link_name = "gst_pad_query_convert")
-	pad_query_convert :: proc(pad: ^Pad, src_format: Format, src_val: i64, dest_format: Format, dest_val: ^i64) -> b32 ---
+	pad_query_convert_c :: proc(pad: ^Pad, src_format: Format, src_val: i64, dest_format: Format, dest_val: ^i64) -> b32 ---
 	// Invokes the default query handler for the given pad.
 	// The query is sent to all pads internally linked to @pad. Note that
 	// if there are many possible sink pads that are internally linked to
@@ -15062,10 +15084,10 @@ foreign lib {
 	pad_query_default :: proc(pad: ^Pad, parent: ^Object, query: ^Query) -> b32 ---
 	// Queries a pad for the total stream duration.
 	@(link_name = "gst_pad_query_duration")
-	pad_query_duration :: proc(pad: ^Pad, format: Format, duration: ^i64) -> b32 ---
+	pad_query_duration_c :: proc(pad: ^Pad, format: Format, duration: ^i64) -> b32 ---
 	// Queries a pad for the stream position.
 	@(link_name = "gst_pad_query_position")
-	pad_query_position :: proc(pad: ^Pad, format: Format, cur: ^i64) -> b32 ---
+	pad_query_position_c :: proc(pad: ^Pad, format: Format, cur: ^i64) -> b32 ---
 	// Remove the probe with @id from @pad.
 	//
 	// MT safe.
@@ -15254,7 +15276,7 @@ foreign lib {
 	pipeline_get_type :: proc() -> c.size_t ---
 	// Create a new pipeline with the given name.
 	@(link_name = "gst_pipeline_new")
-	pipeline_new :: proc(name: cstring) -> ^Element ---
+	pipeline_new :: proc(name: cstring) -> ^Pipeline ---
 	// Let @pipeline select a clock automatically. This is the default
 	// behaviour.
 	//
@@ -15457,7 +15479,7 @@ foreign lib {
 	// Loads the given plugin and refs it.  Caller needs to unref after use.
 	// return transfer: full, nullable: false
 	@(link_name = "gst_plugin_load_file")
-	plugin_load_file :: proc(filename: cstring, error_: ^^glib.Error) -> ^Plugin ---
+	plugin_load_file_c :: proc(filename: cstring, error_: ^^glib.Error) -> ^Plugin ---
 	// Registers a static plugin, ie. a plugin which is private to an application
 	// or library and contained within the application or library (as opposed to
 	// being shipped as a separate module file).
@@ -15549,7 +15571,7 @@ foreign lib {
 	proxy_pad_chain_list_default :: proc(pad: ^Pad, parent: ^Object, list: ^BufferList) -> FlowReturn ---
 	// Invoke the default getrange function of the proxy pad.
 	@(link_name = "gst_proxy_pad_getrange_default")
-	proxy_pad_getrange_default :: proc(pad: ^Pad, parent: ^Object, offset: u64, size: c.uint, buffer: ^^Buffer) -> FlowReturn ---
+	proxy_pad_getrange_default_c :: proc(pad: ^Pad, parent: ^Object, offset: u64, size: c.uint, buffer: ^^Buffer) -> FlowReturn ---
 	// Invoke the default iterate internal links function of the proxy pad.
 	// return transfer: full, nullable: true
 	@(link_name = "gst_proxy_pad_iterate_internal_links_default")
@@ -15665,7 +15687,7 @@ foreign lib {
 	// would cause obvious deadlocks if they happen to share the same thread.
 	// return transfer: full, nullable: false
 	@(link_name = "gst_shared_task_pool_new")
-	shared_task_pool_new :: proc() -> ^TaskPool ---
+	shared_task_pool_new :: proc() -> ^SharedTaskPool ---
 	@(link_name = "gst_shared_task_pool_get_max_threads")
 	shared_task_pool_get_max_threads :: proc(pool: ^SharedTaskPool) -> c.uint ---
 	// Update the maximal number of threads the @pool may spawn. When
@@ -15885,11 +15907,11 @@ foreign lib {
 	//
 	// MT safe.
 	@(link_name = "gst_task_pool_prepare")
-	task_pool_prepare :: proc(pool: ^TaskPool, error_: ^^glib.Error) ---
+	task_pool_prepare_c :: proc(pool: ^TaskPool, error_: ^^glib.Error) ---
 	// Start the execution of a new thread from @pool.
 	// return transfer: full, nullable: true
 	@(link_name = "gst_task_pool_push")
-	task_pool_push :: proc(pool: ^TaskPool, func: TaskPoolFunction, user_data: rawptr, error_: ^^glib.Error) -> rawptr ---
+	task_pool_push_c :: proc(pool: ^TaskPool, func: TaskPoolFunction, user_data: rawptr, error_: ^^glib.Error) -> rawptr ---
 	@(link_name = "gst_tracer_get_type")
 	tracer_get_type :: proc() -> c.size_t ---
 	// Create a new tracer-factory  capable of instantiating objects of the
@@ -15978,7 +16000,7 @@ foreign lib {
 	// of type #GST_TYPE_LIST are treated as if they were lists of length 1.
 	// @dest will be initialized to the type #GST_TYPE_LIST.
 	@(link_name = "gst_value_list_concat")
-	value_list_concat :: proc(dest: ^gobject.Value, value1: ^gobject.Value, value2: ^gobject.Value) ---
+	value_list_concat_c :: proc(dest: ^gobject.Value, value1: ^gobject.Value, value2: ^gobject.Value) ---
 	// Gets the number of values contained in @value.
 	@(link_name = "gst_value_list_get_size")
 	value_list_get_size :: proc(value: ^gobject.Value) -> c.uint ---
@@ -15996,7 +16018,7 @@ foreign lib {
 	// contain any duplicates, or a non-list type (if @value1 and @value2
 	// were equal).
 	@(link_name = "gst_value_list_merge")
-	value_list_merge :: proc(dest: ^gobject.Value, value1: ^gobject.Value, value2: ^gobject.Value) ---
+	value_list_merge_c :: proc(dest: ^gobject.Value, value1: ^gobject.Value, value2: ^gobject.Value) ---
 	// Prepends @prepend_value to the GstValueList in @value.
 	@(link_name = "gst_value_list_prepend_value")
 	value_list_prepend_value :: proc(value: ^gobject.Value, prepend_value: ^gobject.Value) ---
@@ -16012,7 +16034,7 @@ foreign lib {
 	// of type #GST_TYPE_UNIQUE_LIST are treated as if they were sets of length 1.
 	// @dest will be initialized to the type #GST_TYPE_UNIQUE_LIST.
 	@(link_name = "gst_value_unique_list_concat")
-	value_unique_list_concat :: proc(dest: ^gobject.Value, value1: ^gobject.Value, value2: ^gobject.Value) ---
+	value_unique_list_concat_c :: proc(dest: ^gobject.Value, value1: ^gobject.Value, value2: ^gobject.Value) ---
 	// Gets the number of values contained in @value.
 	@(link_name = "gst_value_unique_list_get_size")
 	value_unique_list_get_size :: proc(value: ^gobject.Value) -> c.uint ---
@@ -16060,10 +16082,10 @@ foreign lib {
 	// Gets a single property using the GstChildProxy mechanism.
 	// You are responsible for freeing it by calling g_value_unset()
 	@(link_name = "gst_child_proxy_get_property")
-	child_proxy_get_property :: proc(object: ^ChildProxy, name: cstring, value: ^gobject.Value) ---
+	child_proxy_get_property_c :: proc(object: ^ChildProxy, name: cstring, value: ^gobject.Value) ---
 	// Looks up which object and #GParamSpec would be effected by the given @name.
 	@(link_name = "gst_child_proxy_lookup")
-	child_proxy_lookup :: proc(object: ^ChildProxy, name: cstring, target: ^^gobject.Object, pspec: ^^gobject.ParamSpec) -> b32 ---
+	child_proxy_lookup_c :: proc(object: ^ChildProxy, name: cstring, target: ^^gobject.Object, pspec: ^^gobject.ParamSpec) -> b32 ---
 	// Sets a single property using the GstChildProxy mechanism.
 	@(link_name = "gst_child_proxy_set_property")
 	child_proxy_set_property :: proc(object: ^ChildProxy, name: cstring, value: ^gobject.Value) ---
@@ -16075,7 +16097,7 @@ foreign lib {
 	// Gets the @value for an existing meta data @tag. Meta data @tag names can be
 	// something like e.g. "comment". Returned values need to be released when done.
 	@(link_name = "gst_preset_get_meta")
-	preset_get_meta :: proc(preset: ^Preset, name: cstring, tag: cstring, value: ^cstring) -> b32 ---
+	preset_get_meta_c :: proc(preset: ^Preset, name: cstring, tag: cstring, value: ^cstring) -> b32 ---
 	// Get a copy of preset names as a %NULL terminated string array.
 	// return transfer: full, nullable: false
 	@(link_name = "gst_preset_get_preset_names")
@@ -16162,9 +16184,27 @@ foreign lib {
 	uri_handler_get_uri_type :: proc(handler: ^URIHandler) -> URIType ---
 	// Tries to set the URI of the given handler.
 	@(link_name = "gst_uri_handler_set_uri")
-	uri_handler_set_uri :: proc(handler: ^URIHandler, uri: cstring, error_: ^^glib.Error) -> b32 ---
+	uri_handler_set_uri_c :: proc(handler: ^URIHandler, uri: cstring, error_: ^^glib.Error) -> b32 ---
 }
 
+filename_to_uri_err :: proc(filename: cstring) -> (cstring, ^glib.Error) {
+	err: ^glib.Error
+	res := filename_to_uri_c(filename, &err)
+	return res, err
+}
+filename_to_uri :: proc {
+	filename_to_uri_c,
+	filename_to_uri_err,
+}
+init_check_err :: proc(argc: ^c.int, argv: ^[^]^cstring) -> (b32, ^glib.Error) {
+	err: ^glib.Error
+	res := init_check_c(argc, argv, &err)
+	return res, err
+}
+init_check :: proc {
+	init_check_c,
+	init_check_err,
+}
 meta_api_type_register_strings :: proc(
 	api: cstring,
 	tags: []string,
@@ -16190,9 +16230,15 @@ meta_api_type_tags_contain_only :: proc {
 meta_deserialize_slice :: proc(buffer: ^Buffer, data: []u8, consumed: ^u32) -> ^Meta {
 	return meta_deserialize_c(buffer, raw_data(data), c.size_t(len(data)), consumed)
 }
+meta_deserialize_vals :: proc(buffer: ^Buffer, data: [^]u8, size: c.size_t) -> (^Meta, u32) {
+	out_consumed: u32
+	res := meta_deserialize_c(buffer, data, size, &out_consumed)
+	return res, out_consumed
+}
 meta_deserialize :: proc {
 	meta_deserialize_c,
 	meta_deserialize_slice,
+	meta_deserialize_vals,
 }
 meta_register_custom_strings :: proc(
 	name: cstring,
@@ -16214,6 +16260,69 @@ meta_register_custom :: proc {
 	meta_register_custom_c,
 	meta_register_custom_strings,
 }
+parse_bin_from_description_err :: proc(
+	bin_description: cstring,
+	ghost_unlinked_pads: b32,
+) -> (
+	^Bin,
+	^glib.Error,
+) {
+	err: ^glib.Error
+	res := parse_bin_from_description_c(bin_description, ghost_unlinked_pads, &err)
+	return res, err
+}
+parse_bin_from_description :: proc {
+	parse_bin_from_description_c,
+	parse_bin_from_description_err,
+}
+parse_bin_from_description_full_err :: proc(
+	bin_description: cstring,
+	ghost_unlinked_pads: b32,
+	context_: ^ParseContext,
+	flags: ParseFlags,
+) -> (
+	^Element,
+	^glib.Error,
+) {
+	err: ^glib.Error
+	res := parse_bin_from_description_full_c(
+		bin_description,
+		ghost_unlinked_pads,
+		context_,
+		flags,
+		&err,
+	)
+	return res, err
+}
+parse_bin_from_description_full :: proc {
+	parse_bin_from_description_full_c,
+	parse_bin_from_description_full_err,
+}
+parse_launch_err :: proc(pipeline_description: cstring) -> (^Element, ^glib.Error) {
+	err: ^glib.Error
+	res := parse_launch_c(pipeline_description, &err)
+	return res, err
+}
+parse_launch :: proc {
+	parse_launch_c,
+	parse_launch_err,
+}
+parse_launch_full_err :: proc(
+	pipeline_description: cstring,
+	context_: ^ParseContext,
+	flags: ParseFlags,
+) -> (
+	^Element,
+	^glib.Error,
+) {
+	err: ^glib.Error
+	res := parse_launch_full_c(pipeline_description, context_, flags, &err)
+	return res, err
+}
+parse_launch_full :: proc {
+	parse_launch_full_c,
+	parse_launch_full_err,
+}
 parse_launchv_strings :: proc(
 	argv: []string,
 	error_: ^^glib.Error,
@@ -16221,9 +16330,15 @@ parse_launchv_strings :: proc(
 ) -> ^Element {
 	return parse_launchv_c(glib.cstrv(argv, allocator), error_)
 }
+parse_launchv_err :: proc(argv: [^]cstring) -> (^Element, ^glib.Error) {
+	err: ^glib.Error
+	res := parse_launchv_c(argv, &err)
+	return res, err
+}
 parse_launchv :: proc {
 	parse_launchv_c,
 	parse_launchv_strings,
+	parse_launchv_err,
 }
 parse_launchv_full_strings :: proc(
 	argv: []string,
@@ -16234,9 +16349,22 @@ parse_launchv_full_strings :: proc(
 ) -> ^Element {
 	return parse_launchv_full_c(glib.cstrv(argv, allocator), context_, flags, error_)
 }
+parse_launchv_full_err :: proc(
+	argv: [^]cstring,
+	context_: ^ParseContext,
+	flags: ParseFlags,
+) -> (
+	^Element,
+	^glib.Error,
+) {
+	err: ^glib.Error
+	res := parse_launchv_full_c(argv, context_, flags, &err)
+	return res, err
+}
 parse_launchv_full :: proc {
 	parse_launchv_full_c,
 	parse_launchv_full_strings,
+	parse_launchv_full_err,
 }
 protection_filter_systems_by_available_decryptors_strings :: proc(
 	system_identifiers: []string,
@@ -16260,12 +16388,241 @@ protection_select_system :: proc {
 	protection_select_system_c,
 	protection_select_system_strings,
 }
+tag_list_copy_value_vals :: proc(list: ^TagList, tag: cstring) -> (gobject.Value, bool) {
+	out_dest: gobject.Value
+	res := tag_list_copy_value_c(&out_dest, list, tag)
+	return out_dest, bool(res)
+}
+tag_list_copy_value :: proc {
+	tag_list_copy_value_c,
+	tag_list_copy_value_vals,
+}
+tag_merge_strings_with_comma_vals :: proc(src: ^gobject.Value) -> gobject.Value {
+	out_dest: gobject.Value
+	tag_merge_strings_with_comma_c(&out_dest, src)
+	return out_dest
+}
+tag_merge_strings_with_comma :: proc {
+	tag_merge_strings_with_comma_c,
+	tag_merge_strings_with_comma_vals,
+}
+tag_merge_use_first_vals :: proc(src: ^gobject.Value) -> gobject.Value {
+	out_dest: gobject.Value
+	tag_merge_use_first_c(&out_dest, src)
+	return out_dest
+}
+tag_merge_use_first :: proc {
+	tag_merge_use_first_c,
+	tag_merge_use_first_vals,
+}
+type_is_plugin_api_vals :: proc(type_: c.size_t) -> (PluginAPIFlags, bool) {
+	out_flags: PluginAPIFlags
+	res := type_is_plugin_api_c(type_, &out_flags)
+	return out_flags, bool(res)
+}
+type_is_plugin_api :: proc {
+	type_is_plugin_api_c,
+	type_is_plugin_api_vals,
+}
+util_double_to_fraction_vals :: proc(src: c.double) -> (c.int, c.int) {
+	out_dest_n: c.int
+	out_dest_d: c.int
+	util_double_to_fraction_c(src, &out_dest_n, &out_dest_d)
+	return out_dest_n, out_dest_d
+}
+util_double_to_fraction :: proc {
+	util_double_to_fraction_c,
+	util_double_to_fraction_vals,
+}
 util_dump_mem_slice :: proc(mem: []u8) {
 	util_dump_mem_c(raw_data(mem), c.uint(len(mem)))
 }
 util_dump_mem :: proc {
 	util_dump_mem_c,
 	util_dump_mem_slice,
+}
+util_fraction_add_vals :: proc(
+	a_n: c.int,
+	a_d: c.int,
+	b_n: c.int,
+	b_d: c.int,
+) -> (
+	c.int,
+	c.int,
+	bool,
+) {
+	out_res_n: c.int
+	out_res_d: c.int
+	res := util_fraction_add_c(a_n, a_d, b_n, b_d, &out_res_n, &out_res_d)
+	return out_res_n, out_res_d, bool(res)
+}
+util_fraction_add :: proc {
+	util_fraction_add_c,
+	util_fraction_add_vals,
+}
+util_fraction_multiply_vals :: proc(
+	a_n: c.int,
+	a_d: c.int,
+	b_n: c.int,
+	b_d: c.int,
+) -> (
+	c.int,
+	c.int,
+	bool,
+) {
+	out_res_n: c.int
+	out_res_d: c.int
+	res := util_fraction_multiply_c(a_n, a_d, b_n, b_d, &out_res_n, &out_res_d)
+	return out_res_n, out_res_d, bool(res)
+}
+util_fraction_multiply :: proc {
+	util_fraction_multiply_c,
+	util_fraction_multiply_vals,
+}
+util_fraction_multiply_int64_vals :: proc(
+	a_n: i64,
+	a_d: i64,
+	b_n: i64,
+	b_d: i64,
+) -> (
+	i64,
+	i64,
+	bool,
+) {
+	out_res_n: i64
+	out_res_d: i64
+	res := util_fraction_multiply_int64_c(a_n, a_d, b_n, b_d, &out_res_n, &out_res_d)
+	return out_res_n, out_res_d, bool(res)
+}
+util_fraction_multiply_int64 :: proc {
+	util_fraction_multiply_int64_c,
+	util_fraction_multiply_int64_vals,
+}
+util_fraction_to_double_vals :: proc(src_n: c.int, src_d: c.int) -> c.double {
+	out_dest: c.double
+	util_fraction_to_double_c(src_n, src_d, &out_dest)
+	return out_dest
+}
+util_fraction_to_double :: proc {
+	util_fraction_to_double_c,
+	util_fraction_to_double_vals,
+}
+util_get_object_array_vals :: proc(
+	object: ^gobject.Object,
+	name: cstring,
+) -> (
+	^gobject.ValueArray,
+	bool,
+) {
+	out_array: ^gobject.ValueArray
+	res := util_get_object_array_c(object, name, &out_array)
+	return out_array, bool(res)
+}
+util_get_object_array :: proc {
+	util_get_object_array_c,
+	util_get_object_array_vals,
+}
+util_set_value_from_string_vals :: proc(value_str: cstring) -> gobject.Value {
+	out_value: gobject.Value
+	util_set_value_from_string_c(&out_value, value_str)
+	return out_value
+}
+util_set_value_from_string :: proc {
+	util_set_value_from_string_c,
+	util_set_value_from_string_vals,
+}
+value_deserialize_vals :: proc(src: cstring) -> (gobject.Value, bool) {
+	out_dest: gobject.Value
+	res := value_deserialize_c(&out_dest, src)
+	return out_dest, bool(res)
+}
+value_deserialize :: proc {
+	value_deserialize_c,
+	value_deserialize_vals,
+}
+value_deserialize_with_pspec_vals :: proc(
+	src: cstring,
+	pspec: ^gobject.ParamSpec,
+) -> (
+	gobject.Value,
+	bool,
+) {
+	out_dest: gobject.Value
+	res := value_deserialize_with_pspec_c(&out_dest, src, pspec)
+	return out_dest, bool(res)
+}
+value_deserialize_with_pspec :: proc {
+	value_deserialize_with_pspec_c,
+	value_deserialize_with_pspec_vals,
+}
+value_hash_vals :: proc(value: ^gobject.Value) -> (c.uint, bool) {
+	out_res: c.uint
+	res := value_hash_c(value, &out_res)
+	return out_res, bool(res)
+}
+value_hash :: proc {
+	value_hash_c,
+	value_hash_vals,
+}
+value_init_and_copy_vals :: proc(src: ^gobject.Value) -> gobject.Value {
+	out_dest: gobject.Value
+	value_init_and_copy_c(&out_dest, src)
+	return out_dest
+}
+value_init_and_copy :: proc {
+	value_init_and_copy_c,
+	value_init_and_copy_vals,
+}
+value_intersect_vals :: proc(
+	value1: ^gobject.Value,
+	value2: ^gobject.Value,
+) -> (
+	gobject.Value,
+	bool,
+) {
+	out_dest: gobject.Value
+	res := value_intersect_c(&out_dest, value1, value2)
+	return out_dest, bool(res)
+}
+value_intersect :: proc {
+	value_intersect_c,
+	value_intersect_vals,
+}
+value_subtract_vals :: proc(
+	minuend: ^gobject.Value,
+	subtrahend: ^gobject.Value,
+) -> (
+	gobject.Value,
+	bool,
+) {
+	out_dest: gobject.Value
+	res := value_subtract_c(&out_dest, minuend, subtrahend)
+	return out_dest, bool(res)
+}
+value_subtract :: proc {
+	value_subtract_c,
+	value_subtract_vals,
+}
+value_union_vals :: proc(value1: ^gobject.Value, value2: ^gobject.Value) -> (gobject.Value, bool) {
+	out_dest: gobject.Value
+	res := value_union_c(&out_dest, value1, value2)
+	return out_dest, bool(res)
+}
+value_union :: proc {
+	value_union_c,
+	value_union_vals,
+}
+version_vals :: proc() -> (c.uint, c.uint, c.uint, c.uint) {
+	out_major: c.uint
+	out_minor: c.uint
+	out_micro: c.uint
+	out_nano: c.uint
+	version_c(&out_major, &out_minor, &out_micro, &out_nano)
+	return out_major, out_minor, out_micro, out_nano
+}
+version :: proc {
+	version_c,
+	version_vals,
 }
 buffer_new_memdup_slice :: proc(data: []u8) -> ^Buffer {
 	return buffer_new_memdup_c(raw_data(data), c.size_t(len(data)))
@@ -16310,12 +16667,420 @@ buffer_fill :: proc {
 	buffer_fill_c,
 	buffer_fill_slice,
 }
+buffer_find_memory_vals :: proc(
+	buffer: ^Buffer,
+	offset: c.size_t,
+	size: c.size_t,
+) -> (
+	c.uint,
+	c.uint,
+	c.size_t,
+	bool,
+) {
+	out_idx: c.uint
+	out_length: c.uint
+	out_skip: c.size_t
+	res := buffer_find_memory_c(buffer, offset, size, &out_idx, &out_length, &out_skip)
+	return out_idx, out_length, out_skip, bool(res)
+}
+buffer_find_memory :: proc {
+	buffer_find_memory_c,
+	buffer_find_memory_vals,
+}
+buffer_get_sizes_vals :: proc(buffer: ^Buffer) -> (c.size_t, c.size_t, c.size_t) {
+	out_offset: c.size_t
+	out_maxsize: c.size_t
+	res := buffer_get_sizes_c(buffer, &out_offset, &out_maxsize)
+	return res, out_offset, out_maxsize
+}
+buffer_get_sizes :: proc {
+	buffer_get_sizes_c,
+	buffer_get_sizes_vals,
+}
+buffer_get_sizes_range_vals :: proc(
+	buffer: ^Buffer,
+	idx: c.uint,
+	length: c.int,
+) -> (
+	c.size_t,
+	c.size_t,
+	c.size_t,
+) {
+	out_offset: c.size_t
+	out_maxsize: c.size_t
+	res := buffer_get_sizes_range_c(buffer, idx, length, &out_offset, &out_maxsize)
+	return res, out_offset, out_maxsize
+}
+buffer_get_sizes_range :: proc {
+	buffer_get_sizes_range_c,
+	buffer_get_sizes_range_vals,
+}
+buffer_map_vals :: proc(buffer: ^Buffer, flags: MapFlags) -> (MapInfo, bool) {
+	out_info: MapInfo
+	res := buffer_map_c(buffer, &out_info, flags)
+	return out_info, bool(res)
+}
+buffer_map :: proc {
+	buffer_map_c,
+	buffer_map_vals,
+}
+buffer_map_range_vals :: proc(
+	buffer: ^Buffer,
+	idx: c.uint,
+	length: c.int,
+	flags: MapFlags,
+) -> (
+	MapInfo,
+	bool,
+) {
+	out_info: MapInfo
+	res := buffer_map_range_c(buffer, idx, length, &out_info, flags)
+	return out_info, bool(res)
+}
+buffer_map_range :: proc {
+	buffer_map_range_c,
+	buffer_map_range_vals,
+}
 buffer_memcmp_slice :: proc(buffer: ^Buffer, offset: c.size_t, mem: []u8) -> c.int {
 	return buffer_memcmp_c(buffer, offset, raw_data(mem), c.size_t(len(mem)))
 }
 buffer_memcmp :: proc {
 	buffer_memcmp_c,
 	buffer_memcmp_slice,
+}
+context_get_task_pool_vals :: proc(context_: ^Context) -> (^TaskPool, bool) {
+	out_pool: ^TaskPool
+	res := context_get_task_pool_c(context_, &out_pool)
+	return out_pool, bool(res)
+}
+context_get_task_pool :: proc {
+	context_get_task_pool_c,
+	context_get_task_pool_vals,
+}
+event_parse_buffer_size_vals :: proc(event: ^Event) -> (Format, i64, i64, b32) {
+	out_format: Format
+	out_minsize: i64
+	out_maxsize: i64
+	out_async: b32
+	event_parse_buffer_size_c(event, &out_format, &out_minsize, &out_maxsize, &out_async)
+	return out_format, out_minsize, out_maxsize, out_async
+}
+event_parse_buffer_size :: proc {
+	event_parse_buffer_size_c,
+	event_parse_buffer_size_vals,
+}
+event_parse_caps_vals :: proc(event: ^Event) -> ^Caps {
+	out_caps: ^Caps
+	event_parse_caps_c(event, &out_caps)
+	return out_caps
+}
+event_parse_caps :: proc {
+	event_parse_caps_c,
+	event_parse_caps_vals,
+}
+event_parse_flush_stop_vals :: proc(event: ^Event) -> b32 {
+	out_reset_time: b32
+	event_parse_flush_stop_c(event, &out_reset_time)
+	return out_reset_time
+}
+event_parse_flush_stop :: proc {
+	event_parse_flush_stop_c,
+	event_parse_flush_stop_vals,
+}
+event_parse_gap_vals :: proc(event: ^Event) -> (ClockTime, ClockTime) {
+	out_timestamp: ClockTime
+	out_duration: ClockTime
+	event_parse_gap_c(event, &out_timestamp, &out_duration)
+	return out_timestamp, out_duration
+}
+event_parse_gap :: proc {
+	event_parse_gap_c,
+	event_parse_gap_vals,
+}
+event_parse_gap_flags_vals :: proc(event: ^Event) -> GapFlags {
+	out_flags: GapFlags
+	event_parse_gap_flags_c(event, &out_flags)
+	return out_flags
+}
+event_parse_gap_flags :: proc {
+	event_parse_gap_flags_c,
+	event_parse_gap_flags_vals,
+}
+event_parse_group_id_vals :: proc(event: ^Event) -> (c.uint, bool) {
+	out_group_id: c.uint
+	res := event_parse_group_id_c(event, &out_group_id)
+	return out_group_id, bool(res)
+}
+event_parse_group_id :: proc {
+	event_parse_group_id_c,
+	event_parse_group_id_vals,
+}
+event_parse_instant_rate_change_vals :: proc(event: ^Event) -> (c.double, SegmentFlags) {
+	out_rate_multiplier: c.double
+	out_new_flags: SegmentFlags
+	event_parse_instant_rate_change_c(event, &out_rate_multiplier, &out_new_flags)
+	return out_rate_multiplier, out_new_flags
+}
+event_parse_instant_rate_change :: proc {
+	event_parse_instant_rate_change_c,
+	event_parse_instant_rate_change_vals,
+}
+event_parse_instant_rate_sync_time_vals :: proc(
+	event: ^Event,
+) -> (
+	c.double,
+	ClockTime,
+	ClockTime,
+) {
+	out_rate_multiplier: c.double
+	out_running_time: ClockTime
+	out_upstream_running_time: ClockTime
+	event_parse_instant_rate_sync_time_c(
+		event,
+		&out_rate_multiplier,
+		&out_running_time,
+		&out_upstream_running_time,
+	)
+	return out_rate_multiplier, out_running_time, out_upstream_running_time
+}
+event_parse_instant_rate_sync_time :: proc {
+	event_parse_instant_rate_sync_time_c,
+	event_parse_instant_rate_sync_time_vals,
+}
+event_parse_latency_vals :: proc(event: ^Event) -> ClockTime {
+	out_latency: ClockTime
+	event_parse_latency_c(event, &out_latency)
+	return out_latency
+}
+event_parse_latency :: proc {
+	event_parse_latency_c,
+	event_parse_latency_vals,
+}
+event_parse_protection_vals :: proc(event: ^Event) -> (cstring, ^Buffer, cstring) {
+	out_system_id: cstring
+	out_data: ^Buffer
+	out_origin: cstring
+	event_parse_protection_c(event, &out_system_id, &out_data, &out_origin)
+	return out_system_id, out_data, out_origin
+}
+event_parse_protection :: proc {
+	event_parse_protection_c,
+	event_parse_protection_vals,
+}
+event_parse_qos_vals :: proc(event: ^Event) -> (QOSType, c.double, ClockTimeDiff, ClockTime) {
+	out_type_: QOSType
+	out_proportion: c.double
+	out_diff: ClockTimeDiff
+	out_timestamp: ClockTime
+	event_parse_qos_c(event, &out_type_, &out_proportion, &out_diff, &out_timestamp)
+	return out_type_, out_proportion, out_diff, out_timestamp
+}
+event_parse_qos :: proc {
+	event_parse_qos_c,
+	event_parse_qos_vals,
+}
+event_parse_seek_vals :: proc(
+	event: ^Event,
+) -> (
+	c.double,
+	Format,
+	SeekFlags,
+	SeekType,
+	i64,
+	SeekType,
+	i64,
+) {
+	out_rate: c.double
+	out_format: Format
+	out_flags: SeekFlags
+	out_start_type: SeekType
+	out_start: i64
+	out_stop_type: SeekType
+	out_stop: i64
+	event_parse_seek_c(
+		event,
+		&out_rate,
+		&out_format,
+		&out_flags,
+		&out_start_type,
+		&out_start,
+		&out_stop_type,
+		&out_stop,
+	)
+	return out_rate, out_format, out_flags, out_start_type, out_start, out_stop_type, out_stop
+}
+event_parse_seek :: proc {
+	event_parse_seek_c,
+	event_parse_seek_vals,
+}
+event_parse_seek_trickmode_interval_vals :: proc(event: ^Event) -> ClockTime {
+	out_interval: ClockTime
+	event_parse_seek_trickmode_interval_c(event, &out_interval)
+	return out_interval
+}
+event_parse_seek_trickmode_interval :: proc {
+	event_parse_seek_trickmode_interval_c,
+	event_parse_seek_trickmode_interval_vals,
+}
+event_parse_segment_vals :: proc(event: ^Event) -> ^Segment {
+	out_segment: ^Segment
+	event_parse_segment_c(event, &out_segment)
+	return out_segment
+}
+event_parse_segment :: proc {
+	event_parse_segment_c,
+	event_parse_segment_vals,
+}
+event_parse_segment_done_vals :: proc(event: ^Event) -> (Format, i64) {
+	out_format: Format
+	out_position: i64
+	event_parse_segment_done_c(event, &out_format, &out_position)
+	return out_format, out_position
+}
+event_parse_segment_done :: proc {
+	event_parse_segment_done_c,
+	event_parse_segment_done_vals,
+}
+event_parse_select_streams_vals :: proc(event: ^Event) -> ^glib.List {
+	out_streams: ^glib.List
+	event_parse_select_streams_c(event, &out_streams)
+	return out_streams
+}
+event_parse_select_streams :: proc {
+	event_parse_select_streams_c,
+	event_parse_select_streams_vals,
+}
+event_parse_sink_message_vals :: proc(event: ^Event) -> ^Message {
+	out_msg: ^Message
+	event_parse_sink_message_c(event, &out_msg)
+	return out_msg
+}
+event_parse_sink_message :: proc {
+	event_parse_sink_message_c,
+	event_parse_sink_message_vals,
+}
+event_parse_step_vals :: proc(event: ^Event) -> (Format, u64, c.double, b32, b32) {
+	out_format: Format
+	out_amount: u64
+	out_rate: c.double
+	out_flush: b32
+	out_intermediate: b32
+	event_parse_step_c(event, &out_format, &out_amount, &out_rate, &out_flush, &out_intermediate)
+	return out_format, out_amount, out_rate, out_flush, out_intermediate
+}
+event_parse_step :: proc {
+	event_parse_step_c,
+	event_parse_step_vals,
+}
+event_parse_stream_vals :: proc(event: ^Event) -> ^Stream {
+	out_stream: ^Stream
+	event_parse_stream_c(event, &out_stream)
+	return out_stream
+}
+event_parse_stream :: proc {
+	event_parse_stream_c,
+	event_parse_stream_vals,
+}
+event_parse_stream_collection_vals :: proc(event: ^Event) -> ^StreamCollection {
+	out_collection: ^StreamCollection
+	event_parse_stream_collection_c(event, &out_collection)
+	return out_collection
+}
+event_parse_stream_collection :: proc {
+	event_parse_stream_collection_c,
+	event_parse_stream_collection_vals,
+}
+event_parse_stream_flags_vals :: proc(event: ^Event) -> StreamFlags {
+	out_flags: StreamFlags
+	event_parse_stream_flags_c(event, &out_flags)
+	return out_flags
+}
+event_parse_stream_flags :: proc {
+	event_parse_stream_flags_c,
+	event_parse_stream_flags_vals,
+}
+event_parse_stream_group_done_vals :: proc(event: ^Event) -> c.uint {
+	out_group_id: c.uint
+	event_parse_stream_group_done_c(event, &out_group_id)
+	return out_group_id
+}
+event_parse_stream_group_done :: proc {
+	event_parse_stream_group_done_c,
+	event_parse_stream_group_done_vals,
+}
+event_parse_stream_start_vals :: proc(event: ^Event) -> cstring {
+	out_stream_id: cstring
+	event_parse_stream_start_c(event, &out_stream_id)
+	return out_stream_id
+}
+event_parse_stream_start :: proc {
+	event_parse_stream_start_c,
+	event_parse_stream_start_vals,
+}
+event_parse_tag_vals :: proc(event: ^Event) -> ^TagList {
+	out_taglist: ^TagList
+	event_parse_tag_c(event, &out_taglist)
+	return out_taglist
+}
+event_parse_tag :: proc {
+	event_parse_tag_c,
+	event_parse_tag_vals,
+}
+event_parse_toc_vals :: proc(event: ^Event) -> (^Toc, b32) {
+	out_toc: ^Toc
+	out_updated: b32
+	event_parse_toc_c(event, &out_toc, &out_updated)
+	return out_toc, out_updated
+}
+event_parse_toc :: proc {
+	event_parse_toc_c,
+	event_parse_toc_vals,
+}
+event_parse_toc_select_vals :: proc(event: ^Event) -> cstring {
+	out_uid: cstring
+	event_parse_toc_select_c(event, &out_uid)
+	return out_uid
+}
+event_parse_toc_select :: proc {
+	event_parse_toc_select_c,
+	event_parse_toc_select_vals,
+}
+iterator_find_custom_vals :: proc(
+	it: ^Iterator,
+	func: glib.CompareFunc,
+	user_data: rawptr,
+) -> (
+	gobject.Value,
+	bool,
+) {
+	out_elem: gobject.Value
+	res := iterator_find_custom_c(it, func, &out_elem, user_data)
+	return out_elem, bool(res)
+}
+iterator_find_custom :: proc {
+	iterator_find_custom_c,
+	iterator_find_custom_vals,
+}
+iterator_next_vals :: proc(it: ^Iterator) -> (IteratorResult, gobject.Value) {
+	out_elem: gobject.Value
+	res := iterator_next_c(it, &out_elem)
+	return res, out_elem
+}
+iterator_next :: proc {
+	iterator_next_c,
+	iterator_next_vals,
+}
+map_info_get_data_out_slice :: proc(info: ^MapInfo) -> []u8 {
+	out_len: c.size_t
+	ptr := map_info_get_data_c(info, &out_len)
+	if ptr == nil || out_len <= 0 {
+		return nil
+	}
+	return ptr[:int(out_len)]
+}
+map_info_get_data :: proc {
+	map_info_get_data_c,
+	map_info_get_data_out_slice,
 }
 memory_new_wrapped_slice :: proc(
 	flags: MemoryFlags,
@@ -16339,12 +17104,1648 @@ memory_new_wrapped :: proc {
 	memory_new_wrapped_c,
 	memory_new_wrapped_slice,
 }
+memory_get_sizes_vals :: proc(mem: ^Memory) -> (c.size_t, c.size_t, c.size_t) {
+	out_offset: c.size_t
+	out_maxsize: c.size_t
+	res := memory_get_sizes_c(mem, &out_offset, &out_maxsize)
+	return res, out_offset, out_maxsize
+}
+memory_get_sizes :: proc {
+	memory_get_sizes_c,
+	memory_get_sizes_vals,
+}
+memory_is_span_vals :: proc(mem1: ^Memory, mem2: ^Memory) -> (c.size_t, bool) {
+	out_offset: c.size_t
+	res := memory_is_span_c(mem1, mem2, &out_offset)
+	return out_offset, bool(res)
+}
+memory_is_span :: proc {
+	memory_is_span_c,
+	memory_is_span_vals,
+}
+memory_make_mapped_vals :: proc(mem: ^Memory, flags: MapFlags) -> (^Memory, MapInfo) {
+	out_info: MapInfo
+	res := memory_make_mapped_c(mem, &out_info, flags)
+	return res, out_info
+}
+memory_make_mapped :: proc {
+	memory_make_mapped_c,
+	memory_make_mapped_vals,
+}
+memory_map_vals :: proc(mem: ^Memory, flags: MapFlags) -> (MapInfo, bool) {
+	out_info: MapInfo
+	res := memory_map_c(mem, &out_info, flags)
+	return out_info, bool(res)
+}
+memory_map :: proc {
+	memory_map_c,
+	memory_map_vals,
+}
+message_parse_async_done_vals :: proc(message: ^Message) -> ClockTime {
+	out_running_time: ClockTime
+	message_parse_async_done_c(message, &out_running_time)
+	return out_running_time
+}
+message_parse_async_done :: proc {
+	message_parse_async_done_c,
+	message_parse_async_done_vals,
+}
+message_parse_buffering_vals :: proc(message: ^Message) -> c.int {
+	out_percent: c.int
+	message_parse_buffering_c(message, &out_percent)
+	return out_percent
+}
+message_parse_buffering :: proc {
+	message_parse_buffering_c,
+	message_parse_buffering_vals,
+}
+message_parse_buffering_stats_vals :: proc(
+	message: ^Message,
+) -> (
+	BufferingMode,
+	c.int,
+	c.int,
+	i64,
+) {
+	out_mode: BufferingMode
+	out_avg_in: c.int
+	out_avg_out: c.int
+	out_buffering_left: i64
+	message_parse_buffering_stats_c(
+		message,
+		&out_mode,
+		&out_avg_in,
+		&out_avg_out,
+		&out_buffering_left,
+	)
+	return out_mode, out_avg_in, out_avg_out, out_buffering_left
+}
+message_parse_buffering_stats :: proc {
+	message_parse_buffering_stats_c,
+	message_parse_buffering_stats_vals,
+}
+message_parse_clock_lost_vals :: proc(message: ^Message) -> ^Clock {
+	out_clock: ^Clock
+	message_parse_clock_lost_c(message, &out_clock)
+	return out_clock
+}
+message_parse_clock_lost :: proc {
+	message_parse_clock_lost_c,
+	message_parse_clock_lost_vals,
+}
+message_parse_clock_provide_vals :: proc(message: ^Message) -> (^Clock, b32) {
+	out_clock: ^Clock
+	out_ready: b32
+	message_parse_clock_provide_c(message, &out_clock, &out_ready)
+	return out_clock, out_ready
+}
+message_parse_clock_provide :: proc {
+	message_parse_clock_provide_c,
+	message_parse_clock_provide_vals,
+}
+message_parse_context_type_vals :: proc(message: ^Message) -> (cstring, bool) {
+	out_context_type: cstring
+	res := message_parse_context_type_c(message, &out_context_type)
+	return out_context_type, bool(res)
+}
+message_parse_context_type :: proc {
+	message_parse_context_type_c,
+	message_parse_context_type_vals,
+}
+message_parse_device_added_vals :: proc(message: ^Message) -> ^Device {
+	out_device: ^Device
+	message_parse_device_added_c(message, &out_device)
+	return out_device
+}
+message_parse_device_added :: proc {
+	message_parse_device_added_c,
+	message_parse_device_added_vals,
+}
+message_parse_device_changed_vals :: proc(message: ^Message) -> (^Device, ^Device) {
+	out_device: ^Device
+	out_changed_device: ^Device
+	message_parse_device_changed_c(message, &out_device, &out_changed_device)
+	return out_device, out_changed_device
+}
+message_parse_device_changed :: proc {
+	message_parse_device_changed_c,
+	message_parse_device_changed_vals,
+}
+message_parse_device_monitor_started_vals :: proc(message: ^Message) -> b32 {
+	out_success: b32
+	message_parse_device_monitor_started_c(message, &out_success)
+	return out_success
+}
+message_parse_device_monitor_started :: proc {
+	message_parse_device_monitor_started_c,
+	message_parse_device_monitor_started_vals,
+}
+message_parse_device_removed_vals :: proc(message: ^Message) -> ^Device {
+	out_device: ^Device
+	message_parse_device_removed_c(message, &out_device)
+	return out_device
+}
+message_parse_device_removed :: proc {
+	message_parse_device_removed_c,
+	message_parse_device_removed_vals,
+}
+message_parse_error_vals :: proc(message: ^Message) -> (^glib.Error, cstring) {
+	out_gerror: ^glib.Error
+	out_debug: cstring
+	message_parse_error_c(message, &out_gerror, &out_debug)
+	return out_gerror, out_debug
+}
+message_parse_error :: proc {
+	message_parse_error_c,
+	message_parse_error_vals,
+}
+message_parse_error_details_vals :: proc(message: ^Message) -> ^Structure {
+	out_structure: ^Structure
+	message_parse_error_details_c(message, &out_structure)
+	return out_structure
+}
+message_parse_error_details :: proc {
+	message_parse_error_details_c,
+	message_parse_error_details_vals,
+}
+message_parse_error_writable_details_vals :: proc(message: ^Message) -> ^Structure {
+	out_structure: ^Structure
+	message_parse_error_writable_details_c(message, &out_structure)
+	return out_structure
+}
+message_parse_error_writable_details :: proc {
+	message_parse_error_writable_details_c,
+	message_parse_error_writable_details_vals,
+}
+message_parse_group_id_vals :: proc(message: ^Message) -> (c.uint, bool) {
+	out_group_id: c.uint
+	res := message_parse_group_id_c(message, &out_group_id)
+	return out_group_id, bool(res)
+}
+message_parse_group_id :: proc {
+	message_parse_group_id_c,
+	message_parse_group_id_vals,
+}
+message_parse_have_context_vals :: proc(message: ^Message) -> ^Context {
+	out_context_: ^Context
+	message_parse_have_context_c(message, &out_context_)
+	return out_context_
+}
+message_parse_have_context :: proc {
+	message_parse_have_context_c,
+	message_parse_have_context_vals,
+}
+message_parse_info_vals :: proc(message: ^Message) -> (^glib.Error, cstring) {
+	out_gerror: ^glib.Error
+	out_debug: cstring
+	message_parse_info_c(message, &out_gerror, &out_debug)
+	return out_gerror, out_debug
+}
+message_parse_info :: proc {
+	message_parse_info_c,
+	message_parse_info_vals,
+}
+message_parse_info_details_vals :: proc(message: ^Message) -> ^Structure {
+	out_structure: ^Structure
+	message_parse_info_details_c(message, &out_structure)
+	return out_structure
+}
+message_parse_info_details :: proc {
+	message_parse_info_details_c,
+	message_parse_info_details_vals,
+}
+message_parse_info_writable_details_vals :: proc(message: ^Message) -> ^Structure {
+	out_structure: ^Structure
+	message_parse_info_writable_details_c(message, &out_structure)
+	return out_structure
+}
+message_parse_info_writable_details :: proc {
+	message_parse_info_writable_details_c,
+	message_parse_info_writable_details_vals,
+}
+message_parse_instant_rate_request_vals :: proc(message: ^Message) -> c.double {
+	out_rate_multiplier: c.double
+	message_parse_instant_rate_request_c(message, &out_rate_multiplier)
+	return out_rate_multiplier
+}
+message_parse_instant_rate_request :: proc {
+	message_parse_instant_rate_request_c,
+	message_parse_instant_rate_request_vals,
+}
+message_parse_new_clock_vals :: proc(message: ^Message) -> ^Clock {
+	out_clock: ^Clock
+	message_parse_new_clock_c(message, &out_clock)
+	return out_clock
+}
+message_parse_new_clock :: proc {
+	message_parse_new_clock_c,
+	message_parse_new_clock_vals,
+}
+message_parse_progress_vals :: proc(message: ^Message) -> (ProgressType, cstring, cstring) {
+	out_type_: ProgressType
+	out_code: cstring
+	out_text: cstring
+	message_parse_progress_c(message, &out_type_, &out_code, &out_text)
+	return out_type_, out_code, out_text
+}
+message_parse_progress :: proc {
+	message_parse_progress_c,
+	message_parse_progress_vals,
+}
+message_parse_property_notify_vals :: proc(
+	message: ^Message,
+) -> (
+	^Object,
+	cstring,
+	^gobject.Value,
+) {
+	out_object: ^Object
+	out_property_name: cstring
+	out_property_value: ^gobject.Value
+	message_parse_property_notify_c(message, &out_object, &out_property_name, &out_property_value)
+	return out_object, out_property_name, out_property_value
+}
+message_parse_property_notify :: proc {
+	message_parse_property_notify_c,
+	message_parse_property_notify_vals,
+}
+message_parse_qos_vals :: proc(message: ^Message) -> (b32, u64, u64, u64, u64) {
+	out_live: b32
+	out_running_time: u64
+	out_stream_time: u64
+	out_timestamp: u64
+	out_duration: u64
+	message_parse_qos_c(
+		message,
+		&out_live,
+		&out_running_time,
+		&out_stream_time,
+		&out_timestamp,
+		&out_duration,
+	)
+	return out_live, out_running_time, out_stream_time, out_timestamp, out_duration
+}
+message_parse_qos :: proc {
+	message_parse_qos_c,
+	message_parse_qos_vals,
+}
+message_parse_qos_stats_vals :: proc(message: ^Message) -> (Format, u64, u64) {
+	out_format: Format
+	out_processed: u64
+	out_dropped: u64
+	message_parse_qos_stats_c(message, &out_format, &out_processed, &out_dropped)
+	return out_format, out_processed, out_dropped
+}
+message_parse_qos_stats :: proc {
+	message_parse_qos_stats_c,
+	message_parse_qos_stats_vals,
+}
+message_parse_qos_values_vals :: proc(message: ^Message) -> (i64, c.double, c.int) {
+	out_jitter: i64
+	out_proportion: c.double
+	out_quality: c.int
+	message_parse_qos_values_c(message, &out_jitter, &out_proportion, &out_quality)
+	return out_jitter, out_proportion, out_quality
+}
+message_parse_qos_values :: proc {
+	message_parse_qos_values_c,
+	message_parse_qos_values_vals,
+}
+message_parse_redirect_entry_vals :: proc(
+	message: ^Message,
+	entry_index: c.size_t,
+) -> (
+	cstring,
+	^TagList,
+	^Structure,
+) {
+	out_location: cstring
+	out_tag_list: ^TagList
+	out_entry_struct: ^Structure
+	message_parse_redirect_entry_c(
+		message,
+		entry_index,
+		&out_location,
+		&out_tag_list,
+		&out_entry_struct,
+	)
+	return out_location, out_tag_list, out_entry_struct
+}
+message_parse_redirect_entry :: proc {
+	message_parse_redirect_entry_c,
+	message_parse_redirect_entry_vals,
+}
+message_parse_request_state_vals :: proc(message: ^Message) -> State {
+	out_state: State
+	message_parse_request_state_c(message, &out_state)
+	return out_state
+}
+message_parse_request_state :: proc {
+	message_parse_request_state_c,
+	message_parse_request_state_vals,
+}
+message_parse_reset_time_vals :: proc(message: ^Message) -> ClockTime {
+	out_running_time: ClockTime
+	message_parse_reset_time_c(message, &out_running_time)
+	return out_running_time
+}
+message_parse_reset_time :: proc {
+	message_parse_reset_time_c,
+	message_parse_reset_time_vals,
+}
+message_parse_segment_done_vals :: proc(message: ^Message) -> (Format, i64) {
+	out_format: Format
+	out_position: i64
+	message_parse_segment_done_c(message, &out_format, &out_position)
+	return out_format, out_position
+}
+message_parse_segment_done :: proc {
+	message_parse_segment_done_c,
+	message_parse_segment_done_vals,
+}
+message_parse_segment_start_vals :: proc(message: ^Message) -> (Format, i64) {
+	out_format: Format
+	out_position: i64
+	message_parse_segment_start_c(message, &out_format, &out_position)
+	return out_format, out_position
+}
+message_parse_segment_start :: proc {
+	message_parse_segment_start_c,
+	message_parse_segment_start_vals,
+}
+message_parse_state_changed_vals :: proc(message: ^Message) -> (State, State, State) {
+	out_oldstate: State
+	out_newstate: State
+	out_pending: State
+	message_parse_state_changed_c(message, &out_oldstate, &out_newstate, &out_pending)
+	return out_oldstate, out_newstate, out_pending
+}
+message_parse_state_changed :: proc {
+	message_parse_state_changed_c,
+	message_parse_state_changed_vals,
+}
+message_parse_step_done_vals :: proc(
+	message: ^Message,
+) -> (
+	Format,
+	u64,
+	c.double,
+	b32,
+	b32,
+	u64,
+	b32,
+) {
+	out_format: Format
+	out_amount: u64
+	out_rate: c.double
+	out_flush: b32
+	out_intermediate: b32
+	out_duration: u64
+	out_eos: b32
+	message_parse_step_done_c(
+		message,
+		&out_format,
+		&out_amount,
+		&out_rate,
+		&out_flush,
+		&out_intermediate,
+		&out_duration,
+		&out_eos,
+	)
+	return out_format, out_amount, out_rate, out_flush, out_intermediate, out_duration, out_eos
+}
+message_parse_step_done :: proc {
+	message_parse_step_done_c,
+	message_parse_step_done_vals,
+}
+message_parse_step_start_vals :: proc(
+	message: ^Message,
+) -> (
+	b32,
+	Format,
+	u64,
+	c.double,
+	b32,
+	b32,
+) {
+	out_active: b32
+	out_format: Format
+	out_amount: u64
+	out_rate: c.double
+	out_flush: b32
+	out_intermediate: b32
+	message_parse_step_start_c(
+		message,
+		&out_active,
+		&out_format,
+		&out_amount,
+		&out_rate,
+		&out_flush,
+		&out_intermediate,
+	)
+	return out_active, out_format, out_amount, out_rate, out_flush, out_intermediate
+}
+message_parse_step_start :: proc {
+	message_parse_step_start_c,
+	message_parse_step_start_vals,
+}
+message_parse_stream_collection_vals :: proc(message: ^Message) -> ^StreamCollection {
+	out_collection: ^StreamCollection
+	message_parse_stream_collection_c(message, &out_collection)
+	return out_collection
+}
+message_parse_stream_collection :: proc {
+	message_parse_stream_collection_c,
+	message_parse_stream_collection_vals,
+}
+message_parse_stream_status_vals :: proc(message: ^Message) -> (StreamStatusType, ^Element) {
+	out_type_: StreamStatusType
+	out_owner: ^Element
+	message_parse_stream_status_c(message, &out_type_, &out_owner)
+	return out_type_, out_owner
+}
+message_parse_stream_status :: proc {
+	message_parse_stream_status_c,
+	message_parse_stream_status_vals,
+}
+message_parse_streams_selected_vals :: proc(message: ^Message) -> ^StreamCollection {
+	out_collection: ^StreamCollection
+	message_parse_streams_selected_c(message, &out_collection)
+	return out_collection
+}
+message_parse_streams_selected :: proc {
+	message_parse_streams_selected_c,
+	message_parse_streams_selected_vals,
+}
+message_parse_structure_change_vals :: proc(
+	message: ^Message,
+) -> (
+	StructureChangeType,
+	^Element,
+	b32,
+) {
+	out_type_: StructureChangeType
+	out_owner: ^Element
+	out_busy: b32
+	message_parse_structure_change_c(message, &out_type_, &out_owner, &out_busy)
+	return out_type_, out_owner, out_busy
+}
+message_parse_structure_change :: proc {
+	message_parse_structure_change_c,
+	message_parse_structure_change_vals,
+}
+message_parse_tag_vals :: proc(message: ^Message) -> ^TagList {
+	out_tag_list: ^TagList
+	message_parse_tag_c(message, &out_tag_list)
+	return out_tag_list
+}
+message_parse_tag :: proc {
+	message_parse_tag_c,
+	message_parse_tag_vals,
+}
+message_parse_toc_vals :: proc(message: ^Message) -> (^Toc, b32) {
+	out_toc: ^Toc
+	out_updated: b32
+	message_parse_toc_c(message, &out_toc, &out_updated)
+	return out_toc, out_updated
+}
+message_parse_toc :: proc {
+	message_parse_toc_c,
+	message_parse_toc_vals,
+}
+message_parse_warning_vals :: proc(message: ^Message) -> (^glib.Error, cstring) {
+	out_gerror: ^glib.Error
+	out_debug: cstring
+	message_parse_warning_c(message, &out_gerror, &out_debug)
+	return out_gerror, out_debug
+}
+message_parse_warning :: proc {
+	message_parse_warning_c,
+	message_parse_warning_vals,
+}
+message_parse_warning_details_vals :: proc(message: ^Message) -> ^Structure {
+	out_structure: ^Structure
+	message_parse_warning_details_c(message, &out_structure)
+	return out_structure
+}
+message_parse_warning_details :: proc {
+	message_parse_warning_details_c,
+	message_parse_warning_details_vals,
+}
+message_parse_warning_writable_details_vals :: proc(message: ^Message) -> ^Structure {
+	out_structure: ^Structure
+	message_parse_warning_writable_details_c(message, &out_structure)
+	return out_structure
+}
+message_parse_warning_writable_details :: proc {
+	message_parse_warning_writable_details_c,
+	message_parse_warning_writable_details_vals,
+}
+query_find_allocation_meta_vals :: proc(query: ^Query, api: c.size_t) -> (c.uint, bool) {
+	out_index: c.uint
+	res := query_find_allocation_meta_c(query, api, &out_index)
+	return out_index, bool(res)
+}
+query_find_allocation_meta :: proc {
+	query_find_allocation_meta_c,
+	query_find_allocation_meta_vals,
+}
+query_parse_accept_caps_vals :: proc(query: ^Query) -> ^Caps {
+	out_caps: ^Caps
+	query_parse_accept_caps_c(query, &out_caps)
+	return out_caps
+}
+query_parse_accept_caps :: proc {
+	query_parse_accept_caps_c,
+	query_parse_accept_caps_vals,
+}
+query_parse_accept_caps_result_vals :: proc(query: ^Query) -> b32 {
+	out_result: b32
+	query_parse_accept_caps_result_c(query, &out_result)
+	return out_result
+}
+query_parse_accept_caps_result :: proc {
+	query_parse_accept_caps_result_c,
+	query_parse_accept_caps_result_vals,
+}
+query_parse_allocation_vals :: proc(query: ^Query) -> (^Caps, b32) {
+	out_caps: ^Caps
+	out_need_pool: b32
+	query_parse_allocation_c(query, &out_caps, &out_need_pool)
+	return out_caps, out_need_pool
+}
+query_parse_allocation :: proc {
+	query_parse_allocation_c,
+	query_parse_allocation_vals,
+}
+query_parse_bitrate_vals :: proc(query: ^Query) -> c.uint {
+	out_nominal_bitrate: c.uint
+	query_parse_bitrate_c(query, &out_nominal_bitrate)
+	return out_nominal_bitrate
+}
+query_parse_bitrate :: proc {
+	query_parse_bitrate_c,
+	query_parse_bitrate_vals,
+}
+query_parse_buffering_percent_vals :: proc(query: ^Query) -> (b32, c.int) {
+	out_busy: b32
+	out_percent: c.int
+	query_parse_buffering_percent_c(query, &out_busy, &out_percent)
+	return out_busy, out_percent
+}
+query_parse_buffering_percent :: proc {
+	query_parse_buffering_percent_c,
+	query_parse_buffering_percent_vals,
+}
+query_parse_buffering_range_vals :: proc(query: ^Query) -> (Format, i64, i64, i64) {
+	out_format: Format
+	out_start: i64
+	out_stop: i64
+	out_estimated_total: i64
+	query_parse_buffering_range_c(query, &out_format, &out_start, &out_stop, &out_estimated_total)
+	return out_format, out_start, out_stop, out_estimated_total
+}
+query_parse_buffering_range :: proc {
+	query_parse_buffering_range_c,
+	query_parse_buffering_range_vals,
+}
+query_parse_buffering_stats_vals :: proc(query: ^Query) -> (BufferingMode, c.int, c.int, i64) {
+	out_mode: BufferingMode
+	out_avg_in: c.int
+	out_avg_out: c.int
+	out_buffering_left: i64
+	query_parse_buffering_stats_c(query, &out_mode, &out_avg_in, &out_avg_out, &out_buffering_left)
+	return out_mode, out_avg_in, out_avg_out, out_buffering_left
+}
+query_parse_buffering_stats :: proc {
+	query_parse_buffering_stats_c,
+	query_parse_buffering_stats_vals,
+}
+query_parse_caps_vals :: proc(query: ^Query) -> ^Caps {
+	out_filter: ^Caps
+	query_parse_caps_c(query, &out_filter)
+	return out_filter
+}
+query_parse_caps :: proc {
+	query_parse_caps_c,
+	query_parse_caps_vals,
+}
+query_parse_caps_result_vals :: proc(query: ^Query) -> ^Caps {
+	out_caps: ^Caps
+	query_parse_caps_result_c(query, &out_caps)
+	return out_caps
+}
+query_parse_caps_result :: proc {
+	query_parse_caps_result_c,
+	query_parse_caps_result_vals,
+}
+query_parse_context_vals :: proc(query: ^Query) -> ^Context {
+	out_context_: ^Context
+	query_parse_context_c(query, &out_context_)
+	return out_context_
+}
+query_parse_context :: proc {
+	query_parse_context_c,
+	query_parse_context_vals,
+}
+query_parse_context_type_vals :: proc(query: ^Query) -> (cstring, bool) {
+	out_context_type: cstring
+	res := query_parse_context_type_c(query, &out_context_type)
+	return out_context_type, bool(res)
+}
+query_parse_context_type :: proc {
+	query_parse_context_type_c,
+	query_parse_context_type_vals,
+}
+query_parse_convert_vals :: proc(query: ^Query) -> (Format, i64, Format, i64) {
+	out_src_format: Format
+	out_src_value: i64
+	out_dest_format: Format
+	out_dest_value: i64
+	query_parse_convert_c(
+		query,
+		&out_src_format,
+		&out_src_value,
+		&out_dest_format,
+		&out_dest_value,
+	)
+	return out_src_format, out_src_value, out_dest_format, out_dest_value
+}
+query_parse_convert :: proc {
+	query_parse_convert_c,
+	query_parse_convert_vals,
+}
+query_parse_duration_vals :: proc(query: ^Query) -> (Format, i64) {
+	out_format: Format
+	out_duration: i64
+	query_parse_duration_c(query, &out_format, &out_duration)
+	return out_format, out_duration
+}
+query_parse_duration :: proc {
+	query_parse_duration_c,
+	query_parse_duration_vals,
+}
+query_parse_latency_vals :: proc(query: ^Query) -> (b32, ClockTime, ClockTime) {
+	out_live: b32
+	out_min_latency: ClockTime
+	out_max_latency: ClockTime
+	query_parse_latency_c(query, &out_live, &out_min_latency, &out_max_latency)
+	return out_live, out_min_latency, out_max_latency
+}
+query_parse_latency :: proc {
+	query_parse_latency_c,
+	query_parse_latency_vals,
+}
+query_parse_n_formats_vals :: proc(query: ^Query) -> c.uint {
+	out_n_formats: c.uint
+	query_parse_n_formats_c(query, &out_n_formats)
+	return out_n_formats
+}
+query_parse_n_formats :: proc {
+	query_parse_n_formats_c,
+	query_parse_n_formats_vals,
+}
+query_parse_nth_allocation_meta_vals :: proc(
+	query: ^Query,
+	index: c.uint,
+) -> (
+	c.size_t,
+	^Structure,
+) {
+	out_params: ^Structure
+	res := query_parse_nth_allocation_meta_c(query, index, &out_params)
+	return res, out_params
+}
+query_parse_nth_allocation_meta :: proc {
+	query_parse_nth_allocation_meta_c,
+	query_parse_nth_allocation_meta_vals,
+}
+query_parse_nth_allocation_param_vals :: proc(
+	query: ^Query,
+	index: c.uint,
+) -> (
+	^Allocator,
+	AllocationParams,
+) {
+	out_allocator: ^Allocator
+	out_params: AllocationParams
+	query_parse_nth_allocation_param_c(query, index, &out_allocator, &out_params)
+	return out_allocator, out_params
+}
+query_parse_nth_allocation_param :: proc {
+	query_parse_nth_allocation_param_c,
+	query_parse_nth_allocation_param_vals,
+}
+query_parse_nth_allocation_pool_vals :: proc(
+	query: ^Query,
+	index: c.uint,
+) -> (
+	^BufferPool,
+	c.uint,
+	c.uint,
+	c.uint,
+) {
+	out_pool: ^BufferPool
+	out_size: c.uint
+	out_min_buffers: c.uint
+	out_max_buffers: c.uint
+	query_parse_nth_allocation_pool_c(
+		query,
+		index,
+		&out_pool,
+		&out_size,
+		&out_min_buffers,
+		&out_max_buffers,
+	)
+	return out_pool, out_size, out_min_buffers, out_max_buffers
+}
+query_parse_nth_allocation_pool :: proc {
+	query_parse_nth_allocation_pool_c,
+	query_parse_nth_allocation_pool_vals,
+}
+query_parse_nth_buffering_range_vals :: proc(query: ^Query, index: c.uint) -> (i64, i64, bool) {
+	out_start: i64
+	out_stop: i64
+	res := query_parse_nth_buffering_range_c(query, index, &out_start, &out_stop)
+	return out_start, out_stop, bool(res)
+}
+query_parse_nth_buffering_range :: proc {
+	query_parse_nth_buffering_range_c,
+	query_parse_nth_buffering_range_vals,
+}
+query_parse_nth_format_vals :: proc(query: ^Query, nth: c.uint) -> Format {
+	out_format: Format
+	query_parse_nth_format_c(query, nth, &out_format)
+	return out_format
+}
+query_parse_nth_format :: proc {
+	query_parse_nth_format_c,
+	query_parse_nth_format_vals,
+}
+query_parse_position_vals :: proc(query: ^Query) -> (Format, i64) {
+	out_format: Format
+	out_cur: i64
+	query_parse_position_c(query, &out_format, &out_cur)
+	return out_format, out_cur
+}
+query_parse_position :: proc {
+	query_parse_position_c,
+	query_parse_position_vals,
+}
+query_parse_scheduling_vals :: proc(query: ^Query) -> (SchedulingFlags, c.int, c.int, c.int) {
+	out_flags: SchedulingFlags
+	out_minsize: c.int
+	out_maxsize: c.int
+	out_align: c.int
+	query_parse_scheduling_c(query, &out_flags, &out_minsize, &out_maxsize, &out_align)
+	return out_flags, out_minsize, out_maxsize, out_align
+}
+query_parse_scheduling :: proc {
+	query_parse_scheduling_c,
+	query_parse_scheduling_vals,
+}
+query_parse_seeking_vals :: proc(query: ^Query) -> (Format, b32, i64, i64) {
+	out_format: Format
+	out_seekable: b32
+	out_segment_start: i64
+	out_segment_end: i64
+	query_parse_seeking_c(query, &out_format, &out_seekable, &out_segment_start, &out_segment_end)
+	return out_format, out_seekable, out_segment_start, out_segment_end
+}
+query_parse_seeking :: proc {
+	query_parse_seeking_c,
+	query_parse_seeking_vals,
+}
+query_parse_segment_vals :: proc(query: ^Query) -> (c.double, Format, i64, i64) {
+	out_rate: c.double
+	out_format: Format
+	out_start_value: i64
+	out_stop_value: i64
+	query_parse_segment_c(query, &out_rate, &out_format, &out_start_value, &out_stop_value)
+	return out_rate, out_format, out_start_value, out_stop_value
+}
+query_parse_segment :: proc {
+	query_parse_segment_c,
+	query_parse_segment_vals,
+}
+query_parse_selectable_vals :: proc(query: ^Query) -> b32 {
+	out_selectable: b32
+	query_parse_selectable_c(query, &out_selectable)
+	return out_selectable
+}
+query_parse_selectable :: proc {
+	query_parse_selectable_c,
+	query_parse_selectable_vals,
+}
+query_parse_uri_vals :: proc(query: ^Query) -> cstring {
+	out_uri: cstring
+	query_parse_uri_c(query, &out_uri)
+	return out_uri
+}
+query_parse_uri :: proc {
+	query_parse_uri_c,
+	query_parse_uri_vals,
+}
+query_parse_uri_redirection_vals :: proc(query: ^Query) -> cstring {
+	out_uri: cstring
+	query_parse_uri_redirection_c(query, &out_uri)
+	return out_uri
+}
+query_parse_uri_redirection :: proc {
+	query_parse_uri_redirection_c,
+	query_parse_uri_redirection_vals,
+}
+query_parse_uri_redirection_permanent_vals :: proc(query: ^Query) -> b32 {
+	out_permanent: b32
+	query_parse_uri_redirection_permanent_c(query, &out_permanent)
+	return out_permanent
+}
+query_parse_uri_redirection_permanent :: proc {
+	query_parse_uri_redirection_permanent_c,
+	query_parse_uri_redirection_permanent_vals,
+}
 query_set_formatsv_slice :: proc(query: ^Query, formats: []Format) {
 	query_set_formatsv_c(query, c.int(len(formats)), raw_data(formats))
 }
 query_set_formatsv :: proc {
 	query_set_formatsv_c,
 	query_set_formatsv_slice,
+}
+segment_clip_vals :: proc(
+	segment: ^Segment,
+	format: Format,
+	start: u64,
+	stop: u64,
+) -> (
+	u64,
+	u64,
+	bool,
+) {
+	out_clip_start: u64
+	out_clip_stop: u64
+	res := segment_clip_c(segment, format, start, stop, &out_clip_start, &out_clip_stop)
+	return out_clip_start, out_clip_stop, bool(res)
+}
+segment_clip :: proc {
+	segment_clip_c,
+	segment_clip_vals,
+}
+segment_do_seek_vals :: proc(
+	segment: ^Segment,
+	rate: c.double,
+	format: Format,
+	flags: SeekFlags,
+	start_type: SeekType,
+	start: u64,
+	stop_type: SeekType,
+	stop: u64,
+) -> (
+	b32,
+	bool,
+) {
+	out_update: b32
+	res := segment_do_seek_c(
+		segment,
+		rate,
+		format,
+		flags,
+		start_type,
+		start,
+		stop_type,
+		stop,
+		&out_update,
+	)
+	return out_update, bool(res)
+}
+segment_do_seek :: proc {
+	segment_do_seek_c,
+	segment_do_seek_vals,
+}
+segment_position_from_running_time_full_vals :: proc(
+	segment: ^Segment,
+	format: Format,
+	running_time: u64,
+) -> (
+	c.int,
+	u64,
+) {
+	out_position: u64
+	res := segment_position_from_running_time_full_c(segment, format, running_time, &out_position)
+	return res, out_position
+}
+segment_position_from_running_time_full :: proc {
+	segment_position_from_running_time_full_c,
+	segment_position_from_running_time_full_vals,
+}
+segment_position_from_stream_time_full_vals :: proc(
+	segment: ^Segment,
+	format: Format,
+	stream_time: u64,
+) -> (
+	c.int,
+	u64,
+) {
+	out_position: u64
+	res := segment_position_from_stream_time_full_c(segment, format, stream_time, &out_position)
+	return res, out_position
+}
+segment_position_from_stream_time_full :: proc {
+	segment_position_from_stream_time_full_c,
+	segment_position_from_stream_time_full_vals,
+}
+segment_to_running_time_full_vals :: proc(
+	segment: ^Segment,
+	format: Format,
+	position: u64,
+) -> (
+	c.int,
+	u64,
+) {
+	out_running_time: u64
+	res := segment_to_running_time_full_c(segment, format, position, &out_running_time)
+	return res, out_running_time
+}
+segment_to_running_time_full :: proc {
+	segment_to_running_time_full_c,
+	segment_to_running_time_full_vals,
+}
+segment_to_stream_time_full_vals :: proc(
+	segment: ^Segment,
+	format: Format,
+	position: u64,
+) -> (
+	c.int,
+	u64,
+) {
+	out_stream_time: u64
+	res := segment_to_stream_time_full_c(segment, format, position, &out_stream_time)
+	return res, out_stream_time
+}
+segment_to_stream_time_full :: proc {
+	segment_to_stream_time_full_c,
+	segment_to_stream_time_full_vals,
+}
+structure_from_string_vals :: proc(string_: cstring) -> (^Structure, cstring) {
+	out_end: cstring
+	res := structure_from_string_c(string_, &out_end)
+	return res, out_end
+}
+structure_from_string :: proc {
+	structure_from_string_c,
+	structure_from_string_vals,
+}
+structure_get_array_vals :: proc(
+	structure: ^Structure,
+	fieldname: cstring,
+) -> (
+	^gobject.ValueArray,
+	bool,
+) {
+	out_array: ^gobject.ValueArray
+	res := structure_get_array_c(structure, fieldname, &out_array)
+	return out_array, bool(res)
+}
+structure_get_array :: proc {
+	structure_get_array_c,
+	structure_get_array_vals,
+}
+structure_get_boolean_vals :: proc(structure: ^Structure, fieldname: cstring) -> (b32, bool) {
+	out_value: b32
+	res := structure_get_boolean_c(structure, fieldname, &out_value)
+	return out_value, bool(res)
+}
+structure_get_boolean :: proc {
+	structure_get_boolean_c,
+	structure_get_boolean_vals,
+}
+structure_get_caps_vals :: proc(structure: ^Structure, fieldname: cstring) -> (^Caps, bool) {
+	out_caps: ^Caps
+	res := structure_get_caps_c(structure, fieldname, &out_caps)
+	return out_caps, bool(res)
+}
+structure_get_caps :: proc {
+	structure_get_caps_c,
+	structure_get_caps_vals,
+}
+structure_get_clock_time_vals :: proc(
+	structure: ^Structure,
+	fieldname: cstring,
+) -> (
+	ClockTime,
+	bool,
+) {
+	out_value: ClockTime
+	res := structure_get_clock_time_c(structure, fieldname, &out_value)
+	return out_value, bool(res)
+}
+structure_get_clock_time :: proc {
+	structure_get_clock_time_c,
+	structure_get_clock_time_vals,
+}
+structure_get_date_vals :: proc(structure: ^Structure, fieldname: cstring) -> (^glib.Date, bool) {
+	out_value: ^glib.Date
+	res := structure_get_date_c(structure, fieldname, &out_value)
+	return out_value, bool(res)
+}
+structure_get_date :: proc {
+	structure_get_date_c,
+	structure_get_date_vals,
+}
+structure_get_date_time_vals :: proc(
+	structure: ^Structure,
+	fieldname: cstring,
+) -> (
+	^DateTime,
+	bool,
+) {
+	out_value: ^DateTime
+	res := structure_get_date_time_c(structure, fieldname, &out_value)
+	return out_value, bool(res)
+}
+structure_get_date_time :: proc {
+	structure_get_date_time_c,
+	structure_get_date_time_vals,
+}
+structure_get_double_vals :: proc(structure: ^Structure, fieldname: cstring) -> (c.double, bool) {
+	out_value: c.double
+	res := structure_get_double_c(structure, fieldname, &out_value)
+	return out_value, bool(res)
+}
+structure_get_double :: proc {
+	structure_get_double_c,
+	structure_get_double_vals,
+}
+structure_get_enum_vals :: proc(
+	structure: ^Structure,
+	fieldname: cstring,
+	enumtype: c.size_t,
+) -> (
+	c.int,
+	bool,
+) {
+	out_value: c.int
+	res := structure_get_enum_c(structure, fieldname, enumtype, &out_value)
+	return out_value, bool(res)
+}
+structure_get_enum :: proc {
+	structure_get_enum_c,
+	structure_get_enum_vals,
+}
+structure_get_flags_vals :: proc(
+	structure: ^Structure,
+	fieldname: cstring,
+	flags_type: c.size_t,
+) -> (
+	c.uint,
+	bool,
+) {
+	out_value: c.uint
+	res := structure_get_flags_c(structure, fieldname, flags_type, &out_value)
+	return out_value, bool(res)
+}
+structure_get_flags :: proc {
+	structure_get_flags_c,
+	structure_get_flags_vals,
+}
+structure_get_flagset_vals :: proc(
+	structure: ^Structure,
+	fieldname: cstring,
+) -> (
+	c.uint,
+	c.uint,
+	bool,
+) {
+	out_value_flags: c.uint
+	out_value_mask: c.uint
+	res := structure_get_flagset_c(structure, fieldname, &out_value_flags, &out_value_mask)
+	return out_value_flags, out_value_mask, bool(res)
+}
+structure_get_flagset :: proc {
+	structure_get_flagset_c,
+	structure_get_flagset_vals,
+}
+structure_get_fraction_vals :: proc(
+	structure: ^Structure,
+	fieldname: cstring,
+) -> (
+	c.int,
+	c.int,
+	bool,
+) {
+	out_value_numerator: c.int
+	out_value_denominator: c.int
+	res := structure_get_fraction_c(
+		structure,
+		fieldname,
+		&out_value_numerator,
+		&out_value_denominator,
+	)
+	return out_value_numerator, out_value_denominator, bool(res)
+}
+structure_get_fraction :: proc {
+	structure_get_fraction_c,
+	structure_get_fraction_vals,
+}
+structure_get_int_vals :: proc(structure: ^Structure, fieldname: cstring) -> (c.int, bool) {
+	out_value: c.int
+	res := structure_get_int_c(structure, fieldname, &out_value)
+	return out_value, bool(res)
+}
+structure_get_int :: proc {
+	structure_get_int_c,
+	structure_get_int_vals,
+}
+structure_get_int64_vals :: proc(structure: ^Structure, fieldname: cstring) -> (i64, bool) {
+	out_value: i64
+	res := structure_get_int64_c(structure, fieldname, &out_value)
+	return out_value, bool(res)
+}
+structure_get_int64 :: proc {
+	structure_get_int64_c,
+	structure_get_int64_vals,
+}
+structure_get_list_vals :: proc(
+	structure: ^Structure,
+	fieldname: cstring,
+) -> (
+	^gobject.ValueArray,
+	bool,
+) {
+	out_array: ^gobject.ValueArray
+	res := structure_get_list_c(structure, fieldname, &out_array)
+	return out_array, bool(res)
+}
+structure_get_list :: proc {
+	structure_get_list_c,
+	structure_get_list_vals,
+}
+structure_get_uint_vals :: proc(structure: ^Structure, fieldname: cstring) -> (c.uint, bool) {
+	out_value: c.uint
+	res := structure_get_uint_c(structure, fieldname, &out_value)
+	return out_value, bool(res)
+}
+structure_get_uint :: proc {
+	structure_get_uint_c,
+	structure_get_uint_vals,
+}
+structure_get_uint64_vals :: proc(structure: ^Structure, fieldname: cstring) -> (u64, bool) {
+	out_value: u64
+	res := structure_get_uint64_c(structure, fieldname, &out_value)
+	return out_value, bool(res)
+}
+structure_get_uint64 :: proc {
+	structure_get_uint64_c,
+	structure_get_uint64_vals,
+}
+tag_list_get_boolean_vals :: proc(list: ^TagList, tag: cstring) -> (b32, bool) {
+	out_value: b32
+	res := tag_list_get_boolean_c(list, tag, &out_value)
+	return out_value, bool(res)
+}
+tag_list_get_boolean :: proc {
+	tag_list_get_boolean_c,
+	tag_list_get_boolean_vals,
+}
+tag_list_get_boolean_index_vals :: proc(
+	list: ^TagList,
+	tag: cstring,
+	index: c.uint,
+) -> (
+	b32,
+	bool,
+) {
+	out_value: b32
+	res := tag_list_get_boolean_index_c(list, tag, index, &out_value)
+	return out_value, bool(res)
+}
+tag_list_get_boolean_index :: proc {
+	tag_list_get_boolean_index_c,
+	tag_list_get_boolean_index_vals,
+}
+tag_list_get_date_vals :: proc(list: ^TagList, tag: cstring) -> (^glib.Date, bool) {
+	out_value: ^glib.Date
+	res := tag_list_get_date_c(list, tag, &out_value)
+	return out_value, bool(res)
+}
+tag_list_get_date :: proc {
+	tag_list_get_date_c,
+	tag_list_get_date_vals,
+}
+tag_list_get_date_index_vals :: proc(
+	list: ^TagList,
+	tag: cstring,
+	index: c.uint,
+) -> (
+	^glib.Date,
+	bool,
+) {
+	out_value: ^glib.Date
+	res := tag_list_get_date_index_c(list, tag, index, &out_value)
+	return out_value, bool(res)
+}
+tag_list_get_date_index :: proc {
+	tag_list_get_date_index_c,
+	tag_list_get_date_index_vals,
+}
+tag_list_get_date_time_vals :: proc(list: ^TagList, tag: cstring) -> (^DateTime, bool) {
+	out_value: ^DateTime
+	res := tag_list_get_date_time_c(list, tag, &out_value)
+	return out_value, bool(res)
+}
+tag_list_get_date_time :: proc {
+	tag_list_get_date_time_c,
+	tag_list_get_date_time_vals,
+}
+tag_list_get_date_time_index_vals :: proc(
+	list: ^TagList,
+	tag: cstring,
+	index: c.uint,
+) -> (
+	^DateTime,
+	bool,
+) {
+	out_value: ^DateTime
+	res := tag_list_get_date_time_index_c(list, tag, index, &out_value)
+	return out_value, bool(res)
+}
+tag_list_get_date_time_index :: proc {
+	tag_list_get_date_time_index_c,
+	tag_list_get_date_time_index_vals,
+}
+tag_list_get_double_vals :: proc(list: ^TagList, tag: cstring) -> (c.double, bool) {
+	out_value: c.double
+	res := tag_list_get_double_c(list, tag, &out_value)
+	return out_value, bool(res)
+}
+tag_list_get_double :: proc {
+	tag_list_get_double_c,
+	tag_list_get_double_vals,
+}
+tag_list_get_double_index_vals :: proc(
+	list: ^TagList,
+	tag: cstring,
+	index: c.uint,
+) -> (
+	c.double,
+	bool,
+) {
+	out_value: c.double
+	res := tag_list_get_double_index_c(list, tag, index, &out_value)
+	return out_value, bool(res)
+}
+tag_list_get_double_index :: proc {
+	tag_list_get_double_index_c,
+	tag_list_get_double_index_vals,
+}
+tag_list_get_float_vals :: proc(list: ^TagList, tag: cstring) -> (c.float, bool) {
+	out_value: c.float
+	res := tag_list_get_float_c(list, tag, &out_value)
+	return out_value, bool(res)
+}
+tag_list_get_float :: proc {
+	tag_list_get_float_c,
+	tag_list_get_float_vals,
+}
+tag_list_get_float_index_vals :: proc(
+	list: ^TagList,
+	tag: cstring,
+	index: c.uint,
+) -> (
+	c.float,
+	bool,
+) {
+	out_value: c.float
+	res := tag_list_get_float_index_c(list, tag, index, &out_value)
+	return out_value, bool(res)
+}
+tag_list_get_float_index :: proc {
+	tag_list_get_float_index_c,
+	tag_list_get_float_index_vals,
+}
+tag_list_get_int_vals :: proc(list: ^TagList, tag: cstring) -> (c.int, bool) {
+	out_value: c.int
+	res := tag_list_get_int_c(list, tag, &out_value)
+	return out_value, bool(res)
+}
+tag_list_get_int :: proc {
+	tag_list_get_int_c,
+	tag_list_get_int_vals,
+}
+tag_list_get_int64_vals :: proc(list: ^TagList, tag: cstring) -> (i64, bool) {
+	out_value: i64
+	res := tag_list_get_int64_c(list, tag, &out_value)
+	return out_value, bool(res)
+}
+tag_list_get_int64 :: proc {
+	tag_list_get_int64_c,
+	tag_list_get_int64_vals,
+}
+tag_list_get_int64_index_vals :: proc(list: ^TagList, tag: cstring, index: c.uint) -> (i64, bool) {
+	out_value: i64
+	res := tag_list_get_int64_index_c(list, tag, index, &out_value)
+	return out_value, bool(res)
+}
+tag_list_get_int64_index :: proc {
+	tag_list_get_int64_index_c,
+	tag_list_get_int64_index_vals,
+}
+tag_list_get_int_index_vals :: proc(list: ^TagList, tag: cstring, index: c.uint) -> (c.int, bool) {
+	out_value: c.int
+	res := tag_list_get_int_index_c(list, tag, index, &out_value)
+	return out_value, bool(res)
+}
+tag_list_get_int_index :: proc {
+	tag_list_get_int_index_c,
+	tag_list_get_int_index_vals,
+}
+tag_list_get_sample_vals :: proc(list: ^TagList, tag: cstring) -> (^Sample, bool) {
+	out_sample: ^Sample
+	res := tag_list_get_sample_c(list, tag, &out_sample)
+	return out_sample, bool(res)
+}
+tag_list_get_sample :: proc {
+	tag_list_get_sample_c,
+	tag_list_get_sample_vals,
+}
+tag_list_get_sample_index_vals :: proc(
+	list: ^TagList,
+	tag: cstring,
+	index: c.uint,
+) -> (
+	^Sample,
+	bool,
+) {
+	out_sample: ^Sample
+	res := tag_list_get_sample_index_c(list, tag, index, &out_sample)
+	return out_sample, bool(res)
+}
+tag_list_get_sample_index :: proc {
+	tag_list_get_sample_index_c,
+	tag_list_get_sample_index_vals,
+}
+tag_list_get_string_vals :: proc(list: ^TagList, tag: cstring) -> (cstring, bool) {
+	out_value: cstring
+	res := tag_list_get_string_c(list, tag, &out_value)
+	return out_value, bool(res)
+}
+tag_list_get_string :: proc {
+	tag_list_get_string_c,
+	tag_list_get_string_vals,
+}
+tag_list_get_string_index_vals :: proc(
+	list: ^TagList,
+	tag: cstring,
+	index: c.uint,
+) -> (
+	cstring,
+	bool,
+) {
+	out_value: cstring
+	res := tag_list_get_string_index_c(list, tag, index, &out_value)
+	return out_value, bool(res)
+}
+tag_list_get_string_index :: proc {
+	tag_list_get_string_index_c,
+	tag_list_get_string_index_vals,
+}
+tag_list_get_uint_vals :: proc(list: ^TagList, tag: cstring) -> (c.uint, bool) {
+	out_value: c.uint
+	res := tag_list_get_uint_c(list, tag, &out_value)
+	return out_value, bool(res)
+}
+tag_list_get_uint :: proc {
+	tag_list_get_uint_c,
+	tag_list_get_uint_vals,
+}
+tag_list_get_uint64_vals :: proc(list: ^TagList, tag: cstring) -> (u64, bool) {
+	out_value: u64
+	res := tag_list_get_uint64_c(list, tag, &out_value)
+	return out_value, bool(res)
+}
+tag_list_get_uint64 :: proc {
+	tag_list_get_uint64_c,
+	tag_list_get_uint64_vals,
+}
+tag_list_get_uint64_index_vals :: proc(
+	list: ^TagList,
+	tag: cstring,
+	index: c.uint,
+) -> (
+	u64,
+	bool,
+) {
+	out_value: u64
+	res := tag_list_get_uint64_index_c(list, tag, index, &out_value)
+	return out_value, bool(res)
+}
+tag_list_get_uint64_index :: proc {
+	tag_list_get_uint64_index_c,
+	tag_list_get_uint64_index_vals,
+}
+tag_list_get_uint_index_vals :: proc(
+	list: ^TagList,
+	tag: cstring,
+	index: c.uint,
+) -> (
+	c.uint,
+	bool,
+) {
+	out_value: c.uint
+	res := tag_list_get_uint_index_c(list, tag, index, &out_value)
+	return out_value, bool(res)
+}
+tag_list_get_uint_index :: proc {
+	tag_list_get_uint_index_c,
+	tag_list_get_uint_index_vals,
+}
+tag_list_peek_string_index_vals :: proc(
+	list: ^TagList,
+	tag: cstring,
+	index: c.uint,
+) -> (
+	cstring,
+	bool,
+) {
+	out_value: cstring
+	res := tag_list_peek_string_index_c(list, tag, index, &out_value)
+	return out_value, bool(res)
+}
+tag_list_peek_string_index :: proc {
+	tag_list_peek_string_index_c,
+	tag_list_peek_string_index_vals,
+}
+toc_entry_get_loop_vals :: proc(entry: ^TocEntry) -> (TocLoopType, c.int, bool) {
+	out_loop_type: TocLoopType
+	out_repeat_count: c.int
+	res := toc_entry_get_loop_c(entry, &out_loop_type, &out_repeat_count)
+	return out_loop_type, out_repeat_count, bool(res)
+}
+toc_entry_get_loop :: proc {
+	toc_entry_get_loop_c,
+	toc_entry_get_loop_vals,
+}
+toc_entry_get_start_stop_times_vals :: proc(entry: ^TocEntry) -> (i64, i64, bool) {
+	out_start: i64
+	out_stop: i64
+	res := toc_entry_get_start_stop_times_c(entry, &out_start, &out_stop)
+	return out_start, out_stop, bool(res)
+}
+toc_entry_get_start_stop_times :: proc {
+	toc_entry_get_start_stop_times_c,
+	toc_entry_get_start_stop_times_vals,
+}
+type_find_peek_out_slice :: proc(find: ^TypeFind, offset: i64) -> []u8 {
+	out_len: c.uint
+	ptr := type_find_peek_c(find, offset, &out_len)
+	if ptr == nil || out_len <= 0 {
+		return nil
+	}
+	return ptr[:int(out_len)]
+}
+type_find_peek :: proc {
+	type_find_peek_c,
+	type_find_peek_out_slice,
+}
+buffer_pool_acquire_buffer_vals :: proc(
+	pool: ^BufferPool,
+	params: ^BufferPoolAcquireParams,
+) -> (
+	FlowReturn,
+	^Buffer,
+) {
+	out_buffer: ^Buffer
+	res := buffer_pool_acquire_buffer_c(pool, &out_buffer, params)
+	return res, out_buffer
+}
+buffer_pool_acquire_buffer :: proc {
+	buffer_pool_acquire_buffer_c,
+	buffer_pool_acquire_buffer_vals,
+}
+buffer_pool_config_get_allocator_vals :: proc(
+	config: ^Structure,
+) -> (
+	^Allocator,
+	AllocationParams,
+	bool,
+) {
+	out_allocator: ^Allocator
+	out_params: AllocationParams
+	res := buffer_pool_config_get_allocator_c(config, &out_allocator, &out_params)
+	return out_allocator, out_params, bool(res)
+}
+buffer_pool_config_get_allocator :: proc {
+	buffer_pool_config_get_allocator_c,
+	buffer_pool_config_get_allocator_vals,
+}
+buffer_pool_config_get_params_vals :: proc(
+	config: ^Structure,
+) -> (
+	^Caps,
+	c.uint,
+	c.uint,
+	c.uint,
+	bool,
+) {
+	out_caps: ^Caps
+	out_size: c.uint
+	out_min_buffers: c.uint
+	out_max_buffers: c.uint
+	res := buffer_pool_config_get_params_c(
+		config,
+		&out_caps,
+		&out_size,
+		&out_min_buffers,
+		&out_max_buffers,
+	)
+	return out_caps, out_size, out_min_buffers, out_max_buffers, bool(res)
+}
+buffer_pool_config_get_params :: proc {
+	buffer_pool_config_get_params_c,
+	buffer_pool_config_get_params_vals,
+}
+bus_get_pollfd_vals :: proc(bus: ^Bus) -> glib.PollFD {
+	out_fd: glib.PollFD
+	bus_get_pollfd_c(bus, &out_fd)
+	return out_fd
+}
+bus_get_pollfd :: proc {
+	bus_get_pollfd_c,
+	bus_get_pollfd_vals,
+}
+clock_add_observation_vals :: proc(
+	clock: ^Clock,
+	observation_internal: ClockTime,
+	observation_external: ClockTime,
+) -> (
+	c.double,
+	bool,
+) {
+	out_r_squared: c.double
+	res := clock_add_observation_c(
+		clock,
+		observation_internal,
+		observation_external,
+		&out_r_squared,
+	)
+	return out_r_squared, bool(res)
+}
+clock_add_observation :: proc {
+	clock_add_observation_c,
+	clock_add_observation_vals,
+}
+clock_add_observation_unapplied_vals :: proc(
+	clock: ^Clock,
+	observation_internal: ClockTime,
+	observation_external: ClockTime,
+) -> (
+	c.double,
+	ClockTime,
+	ClockTime,
+	ClockTime,
+	ClockTime,
+	bool,
+) {
+	out_r_squared: c.double
+	out_internal: ClockTime
+	out_external: ClockTime
+	out_rate_num: ClockTime
+	out_rate_denom: ClockTime
+	res := clock_add_observation_unapplied_c(
+		clock,
+		observation_internal,
+		observation_external,
+		&out_r_squared,
+		&out_internal,
+		&out_external,
+		&out_rate_num,
+		&out_rate_denom,
+	)
+	return out_r_squared, out_internal, out_external, out_rate_num, out_rate_denom, bool(res)
+}
+clock_add_observation_unapplied :: proc {
+	clock_add_observation_unapplied_c,
+	clock_add_observation_unapplied_vals,
+}
+clock_get_calibration_vals :: proc(clock: ^Clock) -> (ClockTime, ClockTime, ClockTime, ClockTime) {
+	out_internal: ClockTime
+	out_external: ClockTime
+	out_rate_num: ClockTime
+	out_rate_denom: ClockTime
+	clock_get_calibration_c(clock, &out_internal, &out_external, &out_rate_num, &out_rate_denom)
+	return out_internal, out_external, out_rate_num, out_rate_denom
+}
+clock_get_calibration :: proc {
+	clock_get_calibration_c,
+	clock_get_calibration_vals,
+}
+clock_id_wait_vals :: proc(id: ClockID) -> (ClockReturn, ClockTimeDiff) {
+	out_jitter: ClockTimeDiff
+	res := clock_id_wait_c(id, &out_jitter)
+	return res, out_jitter
+}
+clock_id_wait :: proc {
+	clock_id_wait_c,
+	clock_id_wait_vals,
 }
 control_binding_get_g_value_array_slice :: proc(
 	binding: ^ControlBinding,
@@ -16363,6 +18764,21 @@ control_binding_get_g_value_array_slice :: proc(
 control_binding_get_g_value_array :: proc {
 	control_binding_get_g_value_array_c,
 	control_binding_get_g_value_array_slice,
+}
+control_source_get_value_vals :: proc(
+	self: ^ControlSource,
+	timestamp: ClockTime,
+) -> (
+	c.double,
+	bool,
+) {
+	out_value: c.double
+	res := control_source_get_value_c(self, timestamp, &out_value)
+	return out_value, bool(res)
+}
+control_source_get_value :: proc {
+	control_source_get_value_c,
+	control_source_get_value_vals,
 }
 control_source_get_value_array_slice :: proc(
 	self: ^ControlSource,
@@ -16403,6 +18819,74 @@ device_provider_factory_has_classesv_strings :: proc(
 device_provider_factory_has_classesv :: proc {
 	device_provider_factory_has_classesv_c,
 	device_provider_factory_has_classesv_strings,
+}
+element_get_state_vals :: proc(
+	element: ^Element,
+	timeout: ClockTime,
+) -> (
+	StateChangeReturn,
+	State,
+	State,
+) {
+	out_state: State
+	out_pending: State
+	res := element_get_state_c(element, &out_state, &out_pending, timeout)
+	return res, out_state, out_pending
+}
+element_get_state :: proc {
+	element_get_state_c,
+	element_get_state_vals,
+}
+element_query_convert_vals :: proc(
+	element: ^Element,
+	src_format: Format,
+	src_val: i64,
+	dest_format: Format,
+) -> (
+	i64,
+	bool,
+) {
+	out_dest_val: i64
+	res := element_query_convert_c(element, src_format, src_val, dest_format, &out_dest_val)
+	return out_dest_val, bool(res)
+}
+element_query_convert :: proc {
+	element_query_convert_c,
+	element_query_convert_vals,
+}
+element_query_duration_vals :: proc(element: ^Element, format: Format) -> (i64, bool) {
+	out_duration: i64
+	res := element_query_duration_c(element, format, &out_duration)
+	return out_duration, bool(res)
+}
+element_query_duration :: proc {
+	element_query_duration_c,
+	element_query_duration_vals,
+}
+element_query_position_vals :: proc(element: ^Element, format: Format) -> (i64, bool) {
+	out_cur: i64
+	res := element_query_position_c(element, format, &out_cur)
+	return out_cur, bool(res)
+}
+element_query_position :: proc {
+	element_query_position_c,
+	element_query_position_vals,
+}
+element_make_from_uri_err :: proc(
+	type_: URIType,
+	uri: cstring,
+	elementname: cstring,
+) -> (
+	^Element,
+	^glib.Error,
+) {
+	err: ^glib.Error
+	res := element_make_from_uri_c(type_, uri, elementname, &err)
+	return res, err
+}
+element_make_from_uri :: proc {
+	element_make_from_uri_c,
+	element_make_from_uri_err,
 }
 element_factory_create_with_properties_strings :: proc(
 	factory: ^ElementFactory,
@@ -16473,6 +18957,94 @@ object_default_deep_notify :: proc {
 	object_default_deep_notify_c,
 	object_default_deep_notify_strings,
 }
+pad_get_range_vals :: proc(pad: ^Pad, offset: u64, size: c.uint) -> (FlowReturn, ^Buffer) {
+	out_buffer: ^Buffer
+	res := pad_get_range_c(pad, offset, size, &out_buffer)
+	return res, out_buffer
+}
+pad_get_range :: proc {
+	pad_get_range_c,
+	pad_get_range_vals,
+}
+pad_peer_query_convert_vals :: proc(
+	pad: ^Pad,
+	src_format: Format,
+	src_val: i64,
+	dest_format: Format,
+) -> (
+	i64,
+	bool,
+) {
+	out_dest_val: i64
+	res := pad_peer_query_convert_c(pad, src_format, src_val, dest_format, &out_dest_val)
+	return out_dest_val, bool(res)
+}
+pad_peer_query_convert :: proc {
+	pad_peer_query_convert_c,
+	pad_peer_query_convert_vals,
+}
+pad_peer_query_duration_vals :: proc(pad: ^Pad, format: Format) -> (i64, bool) {
+	out_duration: i64
+	res := pad_peer_query_duration_c(pad, format, &out_duration)
+	return out_duration, bool(res)
+}
+pad_peer_query_duration :: proc {
+	pad_peer_query_duration_c,
+	pad_peer_query_duration_vals,
+}
+pad_peer_query_position_vals :: proc(pad: ^Pad, format: Format) -> (i64, bool) {
+	out_cur: i64
+	res := pad_peer_query_position_c(pad, format, &out_cur)
+	return out_cur, bool(res)
+}
+pad_peer_query_position :: proc {
+	pad_peer_query_position_c,
+	pad_peer_query_position_vals,
+}
+pad_pull_range_vals :: proc(pad: ^Pad, offset: u64, size: c.uint) -> (FlowReturn, ^Buffer) {
+	out_buffer: ^Buffer
+	res := pad_pull_range_c(pad, offset, size, &out_buffer)
+	return res, out_buffer
+}
+pad_pull_range :: proc {
+	pad_pull_range_c,
+	pad_pull_range_vals,
+}
+pad_query_convert_vals :: proc(
+	pad: ^Pad,
+	src_format: Format,
+	src_val: i64,
+	dest_format: Format,
+) -> (
+	i64,
+	bool,
+) {
+	out_dest_val: i64
+	res := pad_query_convert_c(pad, src_format, src_val, dest_format, &out_dest_val)
+	return out_dest_val, bool(res)
+}
+pad_query_convert :: proc {
+	pad_query_convert_c,
+	pad_query_convert_vals,
+}
+pad_query_duration_vals :: proc(pad: ^Pad, format: Format) -> (i64, bool) {
+	out_duration: i64
+	res := pad_query_duration_c(pad, format, &out_duration)
+	return out_duration, bool(res)
+}
+pad_query_duration :: proc {
+	pad_query_duration_c,
+	pad_query_duration_vals,
+}
+pad_query_position_vals :: proc(pad: ^Pad, format: Format) -> (i64, bool) {
+	out_cur: i64
+	res := pad_query_position_c(pad, format, &out_cur)
+	return out_cur, bool(res)
+}
+pad_query_position :: proc {
+	pad_query_position_c,
+	pad_query_position_vals,
+}
 plugin_add_dependency_strings :: proc(
 	plugin: ^Plugin,
 	env_vars: []string,
@@ -16492,6 +19064,131 @@ plugin_add_dependency_strings :: proc(
 plugin_add_dependency :: proc {
 	plugin_add_dependency_c,
 	plugin_add_dependency_strings,
+}
+plugin_load_file_err :: proc(filename: cstring) -> (^Plugin, ^glib.Error) {
+	err: ^glib.Error
+	res := plugin_load_file_c(filename, &err)
+	return res, err
+}
+plugin_load_file :: proc {
+	plugin_load_file_c,
+	plugin_load_file_err,
+}
+proxy_pad_getrange_default_vals :: proc(
+	pad: ^Pad,
+	parent: ^Object,
+	offset: u64,
+	size: c.uint,
+) -> (
+	FlowReturn,
+	^Buffer,
+) {
+	out_buffer: ^Buffer
+	res := proxy_pad_getrange_default_c(pad, parent, offset, size, &out_buffer)
+	return res, out_buffer
+}
+proxy_pad_getrange_default :: proc {
+	proxy_pad_getrange_default_c,
+	proxy_pad_getrange_default_vals,
+}
+task_pool_prepare_err :: proc(pool: ^TaskPool) -> ^glib.Error {
+	err: ^glib.Error
+	task_pool_prepare_c(pool, &err)
+	return err
+}
+task_pool_prepare :: proc {
+	task_pool_prepare_c,
+	task_pool_prepare_err,
+}
+task_pool_push_err :: proc(
+	pool: ^TaskPool,
+	func: TaskPoolFunction,
+	user_data: rawptr,
+) -> (
+	rawptr,
+	^glib.Error,
+) {
+	err: ^glib.Error
+	res := task_pool_push_c(pool, func, user_data, &err)
+	return res, err
+}
+task_pool_push :: proc {
+	task_pool_push_c,
+	task_pool_push_err,
+}
+value_list_concat_vals :: proc(value1: ^gobject.Value, value2: ^gobject.Value) -> gobject.Value {
+	out_dest: gobject.Value
+	value_list_concat_c(&out_dest, value1, value2)
+	return out_dest
+}
+value_list_concat :: proc {
+	value_list_concat_c,
+	value_list_concat_vals,
+}
+value_list_merge_vals :: proc(value1: ^gobject.Value, value2: ^gobject.Value) -> gobject.Value {
+	out_dest: gobject.Value
+	value_list_merge_c(&out_dest, value1, value2)
+	return out_dest
+}
+value_list_merge :: proc {
+	value_list_merge_c,
+	value_list_merge_vals,
+}
+value_unique_list_concat_vals :: proc(
+	value1: ^gobject.Value,
+	value2: ^gobject.Value,
+) -> gobject.Value {
+	out_dest: gobject.Value
+	value_unique_list_concat_c(&out_dest, value1, value2)
+	return out_dest
+}
+value_unique_list_concat :: proc {
+	value_unique_list_concat_c,
+	value_unique_list_concat_vals,
+}
+child_proxy_get_property_vals :: proc(object: ^ChildProxy, name: cstring) -> gobject.Value {
+	out_value: gobject.Value
+	child_proxy_get_property_c(object, name, &out_value)
+	return out_value
+}
+child_proxy_get_property :: proc {
+	child_proxy_get_property_c,
+	child_proxy_get_property_vals,
+}
+child_proxy_lookup_vals :: proc(
+	object: ^ChildProxy,
+	name: cstring,
+) -> (
+	^gobject.Object,
+	^gobject.ParamSpec,
+	bool,
+) {
+	out_target: ^gobject.Object
+	out_pspec: ^gobject.ParamSpec
+	res := child_proxy_lookup_c(object, name, &out_target, &out_pspec)
+	return out_target, out_pspec, bool(res)
+}
+child_proxy_lookup :: proc {
+	child_proxy_lookup_c,
+	child_proxy_lookup_vals,
+}
+preset_get_meta_vals :: proc(preset: ^Preset, name: cstring, tag: cstring) -> (cstring, bool) {
+	out_value: cstring
+	res := preset_get_meta_c(preset, name, tag, &out_value)
+	return out_value, bool(res)
+}
+preset_get_meta :: proc {
+	preset_get_meta_c,
+	preset_get_meta_vals,
+}
+uri_handler_set_uri_err :: proc(handler: ^URIHandler, uri: cstring) -> (b32, ^glib.Error) {
+	err: ^glib.Error
+	res := uri_handler_set_uri_c(handler, uri, &err)
+	return res, err
+}
+uri_handler_set_uri :: proc {
+	uri_handler_set_uri_c,
+	uri_handler_set_uri_err,
 }
 
 SIGNAL_BIN_DEEP_ELEMENT_ADDED :: "deep-element-added"

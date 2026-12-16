@@ -438,27 +438,27 @@ foreign lib {
 	box_equal :: proc(a: ^Box, b: ^Box) -> b32 ---
 	// Expands the dimensions of @box to include the coordinates at @point.
 	@(link_name = "graphene_box_expand")
-	box_expand :: proc(box: ^Box, point: ^Point3D, res: ^Box) ---
+	box_expand_c :: proc(box: ^Box, point: ^Point3D, res: ^Box) ---
 	// Expands the dimensions of @box by the given @scalar value.
 	//
 	// If @scalar is positive, the #graphene_box_t will grow; if @scalar is
 	// negative, the #graphene_box_t will shrink.
 	@(link_name = "graphene_box_expand_scalar")
-	box_expand_scalar :: proc(box: ^Box, scalar: c.float, res: ^Box) ---
+	box_expand_scalar_c :: proc(box: ^Box, scalar: c.float, res: ^Box) ---
 	// Expands the dimensions of @box to include the coordinates of the
 	// given vector.
 	@(link_name = "graphene_box_expand_vec3")
-	box_expand_vec3 :: proc(box: ^Box, vec: ^Vec3, res: ^Box) ---
+	box_expand_vec3_c :: proc(box: ^Box, vec: ^Vec3, res: ^Box) ---
 	// Frees the resources allocated by graphene_box_alloc().
 	@(link_name = "graphene_box_free")
 	box_free :: proc(box: ^Box) ---
 	// Computes the bounding #graphene_sphere_t capable of containing the given
 	// #graphene_box_t.
 	@(link_name = "graphene_box_get_bounding_sphere")
-	box_get_bounding_sphere :: proc(box: ^Box, sphere: ^Sphere) ---
+	box_get_bounding_sphere_c :: proc(box: ^Box, sphere: ^Sphere) ---
 	// Retrieves the coordinates of the center of a #graphene_box_t.
 	@(link_name = "graphene_box_get_center")
-	box_get_center :: proc(box: ^Box, center: ^Point3D) ---
+	box_get_center_c :: proc(box: ^Box, center: ^Point3D) ---
 	// Retrieves the size of the @box on the Z axis.
 	@(link_name = "graphene_box_get_depth")
 	box_get_depth :: proc(box: ^Box) -> c.float ---
@@ -468,15 +468,15 @@ foreign lib {
 	// Retrieves the coordinates of the maximum point of the given
 	// #graphene_box_t.
 	@(link_name = "graphene_box_get_max")
-	box_get_max :: proc(box: ^Box, max_: ^Point3D) ---
+	box_get_max_c :: proc(box: ^Box, max_: ^Point3D) ---
 	// Retrieves the coordinates of the minimum point of the given
 	// #graphene_box_t.
 	@(link_name = "graphene_box_get_min")
-	box_get_min :: proc(box: ^Box, min_: ^Point3D) ---
+	box_get_min_c :: proc(box: ^Box, min_: ^Point3D) ---
 	// Retrieves the size of the box on all three axes, and stores
 	// it into the given @size vector.
 	@(link_name = "graphene_box_get_size")
-	box_get_size :: proc(box: ^Box, size: ^Vec3) ---
+	box_get_size_c :: proc(box: ^Box, size: ^Vec3) ---
 	// Computes the vertices of the given #graphene_box_t.
 	@(link_name = "graphene_box_get_vertices")
 	box_get_vertices :: proc(box: ^Box, vertices: ^[8]Vec3) ---
@@ -513,10 +513,10 @@ foreign lib {
 	// If the two boxes do not intersect, @res will contain a degenerate box
 	// initialized with graphene_box_empty().
 	@(link_name = "graphene_box_intersection")
-	box_intersection :: proc(a: ^Box, b: ^Box, res: ^Box) -> b32 ---
+	box_intersection_c :: proc(a: ^Box, b: ^Box, res: ^Box) -> b32 ---
 	// Unions the two given #graphene_box_t.
 	@(link_name = "graphene_box_union")
-	box_union :: proc(a: ^Box, b: ^Box, res: ^Box) ---
+	box_union_c :: proc(a: ^Box, b: ^Box, res: ^Box) ---
 	@(link_name = "graphene_euler_get_type")
 	euler_get_type :: proc() -> c.size_t ---
 	// Allocates a new #graphene_euler_t.
@@ -611,7 +611,7 @@ foreign lib {
 	// given #graphene_euler_t, and then converting the quaternion into another
 	// #graphene_euler_t.
 	@(link_name = "graphene_euler_reorder")
-	euler_reorder :: proc(e: ^Euler, order: EulerOrder, res: ^Euler) ---
+	euler_reorder_c :: proc(e: ^Euler, order: EulerOrder, res: ^Euler) ---
 	// Converts a #graphene_euler_t into a transformation matrix expressing
 	// the extrinsic composition of rotations described by the Euler angles.
 	//
@@ -629,14 +629,14 @@ foreign lib {
 	// The rotation sign convention is right-handed, to preserve compatibility
 	// between Euler-based, quaternion-based, and angle-axis-based rotations.
 	@(link_name = "graphene_euler_to_matrix")
-	euler_to_matrix :: proc(e: ^Euler, res: ^Matrix) ---
+	euler_to_matrix_c :: proc(e: ^Euler, res: ^Matrix) ---
 	// Converts a #graphene_euler_t into a #graphene_quaternion_t.
 	@(link_name = "graphene_euler_to_quaternion")
-	euler_to_quaternion :: proc(e: ^Euler, res: ^Quaternion) ---
+	euler_to_quaternion_c :: proc(e: ^Euler, res: ^Quaternion) ---
 	// Retrieves the angles of a #graphene_euler_t and initializes a
 	// #graphene_vec3_t with them.
 	@(link_name = "graphene_euler_to_vec3")
-	euler_to_vec3 :: proc(e: ^Euler, res: ^Vec3) ---
+	euler_to_vec3_c :: proc(e: ^Euler, res: ^Vec3) ---
 	@(link_name = "graphene_frustum_get_type")
 	frustum_get_type :: proc() -> c.size_t ---
 	// Allocates a new #graphene_frustum_t structure.
@@ -691,7 +691,7 @@ foreign lib {
 	// published in "Graphics Gems II", edited by Jim Arvo, and
 	// [available online](http://web.archive.org/web/20150512160205/http://tog.acm.org/resources/GraphicsGems/gemsii/unmatrix.c).
 	@(link_name = "graphene_matrix_decompose")
-	matrix_decompose :: proc(m: ^Matrix, translate: ^Vec3, scale: ^Vec3, rotate: ^Quaternion, shear: ^Vec3, perspective: ^Vec4) -> b32 ---
+	matrix_decompose_c :: proc(m: ^Matrix, translate: ^Vec3, scale: ^Vec3, rotate: ^Quaternion, shear: ^Vec3, perspective: ^Vec4) -> b32 ---
 	// Computes the determinant of the given matrix.
 	@(link_name = "graphene_matrix_determinant")
 	matrix_determinant :: proc(m: ^Matrix) -> c.float ---
@@ -728,7 +728,7 @@ foreign lib {
 	matrix_free :: proc(m: ^Matrix) ---
 	// Retrieves the given row vector at @index_ inside a matrix.
 	@(link_name = "graphene_matrix_get_row")
-	matrix_get_row :: proc(m: ^Matrix, index_: c.uint, res: ^Vec4) ---
+	matrix_get_row_c :: proc(m: ^Matrix, index_: c.uint, res: ^Vec4) ---
 	// Retrieves the value at the given @row and @col index.
 	@(link_name = "graphene_matrix_get_value")
 	matrix_get_value :: proc(m: ^Matrix, row: c.uint, col: c.uint) -> c.float ---
@@ -831,10 +831,10 @@ foreign lib {
 	// then the interpolation cannot be performed, and this function
 	// will return an identity matrix.
 	@(link_name = "graphene_matrix_interpolate")
-	matrix_interpolate :: proc(a: ^Matrix, b: ^Matrix, factor: c.double, res: ^Matrix) ---
+	matrix_interpolate_c :: proc(a: ^Matrix, b: ^Matrix, factor: c.double, res: ^Matrix) ---
 	// Inverts the given matrix.
 	@(link_name = "graphene_matrix_inverse")
-	matrix_inverse :: proc(m: ^Matrix, res: ^Matrix) -> b32 ---
+	matrix_inverse_c :: proc(m: ^Matrix, res: ^Matrix) -> b32 ---
 	// Checks whether the given #graphene_matrix_t is compatible with an
 	// a 2D affine transformation matrix.
 	@(link_name = "graphene_matrix_is_2d")
@@ -853,7 +853,7 @@ foreign lib {
 	// Matrix multiplication is not commutative in general; the order of the factors matters.
 	// The product of this multiplication is (@a × @b)
 	@(link_name = "graphene_matrix_multiply")
-	matrix_multiply :: proc(a: ^Matrix, b: ^Matrix, res: ^Matrix) ---
+	matrix_multiply_c :: proc(a: ^Matrix, b: ^Matrix, res: ^Matrix) ---
 	// Compares the two given #graphene_matrix_t matrices and checks
 	// whether their values are within the given @epsilon of each
 	// other.
@@ -861,10 +861,10 @@ foreign lib {
 	matrix_near :: proc(a: ^Matrix, b: ^Matrix, epsilon: c.float) -> b32 ---
 	// Normalizes the given #graphene_matrix_t.
 	@(link_name = "graphene_matrix_normalize")
-	matrix_normalize :: proc(m: ^Matrix, res: ^Matrix) ---
+	matrix_normalize_c :: proc(m: ^Matrix, res: ^Matrix) ---
 	// Applies a perspective of @depth to the matrix.
 	@(link_name = "graphene_matrix_perspective")
-	matrix_perspective :: proc(m: ^Matrix, depth: c.float, res: ^Matrix) ---
+	matrix_perspective_c :: proc(m: ^Matrix, depth: c.float, res: ^Matrix) ---
 	// Prints the contents of a matrix to the standard error stream.
 	//
 	// This function is only useful for debugging; there are no guarantees
@@ -873,18 +873,18 @@ foreign lib {
 	matrix_print :: proc(m: ^Matrix) ---
 	// Projects a #graphene_point_t using the matrix @m.
 	@(link_name = "graphene_matrix_project_point")
-	matrix_project_point :: proc(m: ^Matrix, p: ^Point, res: ^Point) ---
+	matrix_project_point_c :: proc(m: ^Matrix, p: ^Point, res: ^Point) ---
 	// Projects all corners of a #graphene_rect_t using the given matrix.
 	//
 	// See also: graphene_matrix_project_point()
 	@(link_name = "graphene_matrix_project_rect")
-	matrix_project_rect :: proc(m: ^Matrix, r: ^Rect, res: ^Quad) ---
+	matrix_project_rect_c :: proc(m: ^Matrix, r: ^Rect, res: ^Quad) ---
 	// Projects a #graphene_rect_t using the given matrix.
 	//
 	// The resulting rectangle is the axis aligned bounding rectangle capable
 	// of fully containing the projected rectangle.
 	@(link_name = "graphene_matrix_project_rect_bounds")
-	matrix_project_rect_bounds :: proc(m: ^Matrix, r: ^Rect, res: ^Rect) ---
+	matrix_project_rect_bounds_c :: proc(m: ^Matrix, r: ^Rect, res: ^Rect) ---
 	// Adds a rotation transformation to @m, using the given @angle
 	// and @axis vector.
 	//
@@ -951,7 +951,7 @@ foreign lib {
 	// This function can be used to convert between a #graphene_matrix_t
 	// and an affine matrix type from other libraries.
 	@(link_name = "graphene_matrix_to_2d")
-	matrix_to_2d :: proc(m: ^Matrix, xx: ^c.double, yx: ^c.double, xy: ^c.double, yy: ^c.double, x_0: ^c.double, y_0: ^c.double) -> b32 ---
+	matrix_to_2d_c :: proc(m: ^Matrix, xx: ^c.double, yx: ^c.double, xy: ^c.double, yy: ^c.double, x_0: ^c.double, y_0: ^c.double) -> b32 ---
 	// Converts a #graphene_matrix_t to an array of floating point
 	// values.
 	@(link_name = "graphene_matrix_to_float")
@@ -963,13 +963,13 @@ foreign lib {
 	//
 	// See also: graphene_matrix_transform_point()
 	@(link_name = "graphene_matrix_transform_bounds")
-	matrix_transform_bounds :: proc(m: ^Matrix, r: ^Rect, res: ^Rect) ---
+	matrix_transform_bounds_c :: proc(m: ^Matrix, r: ^Rect, res: ^Rect) ---
 	// Transforms the vertices of a #graphene_box_t using the given matrix @m.
 	//
 	// The result is the axis aligned bounding box containing the transformed
 	// vertices.
 	@(link_name = "graphene_matrix_transform_box")
-	matrix_transform_box :: proc(m: ^Matrix, b: ^Box, res: ^Box) ---
+	matrix_transform_box_c :: proc(m: ^Matrix, b: ^Box, res: ^Box) ---
 	// Transforms the given #graphene_point_t using the matrix @m.
 	//
 	// Unlike graphene_matrix_transform_vec3(), this function will take into
@@ -978,7 +978,7 @@ foreign lib {
 	//
 	// See also: graphene_simd4x4f_point3_mul()
 	@(link_name = "graphene_matrix_transform_point")
-	matrix_transform_point :: proc(m: ^Matrix, p: ^Point, res: ^Point) ---
+	matrix_transform_point_c :: proc(m: ^Matrix, p: ^Point, res: ^Point) ---
 	// Transforms the given #graphene_point3d_t using the matrix @m.
 	//
 	// Unlike graphene_matrix_transform_vec3(), this function will take into
@@ -987,21 +987,21 @@ foreign lib {
 	//
 	// See also: graphene_simd4x4f_point3_mul()
 	@(link_name = "graphene_matrix_transform_point3d")
-	matrix_transform_point3d :: proc(m: ^Matrix, p: ^Point3D, res: ^Point3D) ---
+	matrix_transform_point3d_c :: proc(m: ^Matrix, p: ^Point3D, res: ^Point3D) ---
 	// Transform a #graphene_ray_t using the given matrix @m.
 	@(link_name = "graphene_matrix_transform_ray")
-	matrix_transform_ray :: proc(m: ^Matrix, r: ^Ray, res: ^Ray) ---
+	matrix_transform_ray_c :: proc(m: ^Matrix, r: ^Ray, res: ^Ray) ---
 	// Transforms each corner of a #graphene_rect_t using the given matrix @m.
 	//
 	// The result is a coplanar quadrilateral.
 	//
 	// See also: graphene_matrix_transform_point()
 	@(link_name = "graphene_matrix_transform_rect")
-	matrix_transform_rect :: proc(m: ^Matrix, r: ^Rect, res: ^Quad) ---
+	matrix_transform_rect_c :: proc(m: ^Matrix, r: ^Rect, res: ^Quad) ---
 	// Transforms a #graphene_sphere_t using the given matrix @m. The
 	// result is the bounding sphere containing the transformed sphere.
 	@(link_name = "graphene_matrix_transform_sphere")
-	matrix_transform_sphere :: proc(m: ^Matrix, s: ^Sphere, res: ^Sphere) ---
+	matrix_transform_sphere_c :: proc(m: ^Matrix, s: ^Sphere, res: ^Sphere) ---
 	// Transforms the given #graphene_vec3_t using the matrix @m.
 	//
 	// This function will multiply the X, Y, and Z row vectors of the matrix @m
@@ -1010,12 +1010,12 @@ foreign lib {
 	//
 	// See also: graphene_simd4x4f_vec3_mul()
 	@(link_name = "graphene_matrix_transform_vec3")
-	matrix_transform_vec3 :: proc(m: ^Matrix, v: ^Vec3, res: ^Vec3) ---
+	matrix_transform_vec3_c :: proc(m: ^Matrix, v: ^Vec3, res: ^Vec3) ---
 	// Transforms the given #graphene_vec4_t using the matrix @m.
 	//
 	// See also: graphene_simd4x4f_vec4_mul()
 	@(link_name = "graphene_matrix_transform_vec4")
-	matrix_transform_vec4 :: proc(m: ^Matrix, v: ^Vec4, res: ^Vec4) ---
+	matrix_transform_vec4_c :: proc(m: ^Matrix, v: ^Vec4, res: ^Vec4) ---
 	// Adds a translation transformation to @m using the coordinates
 	// of the given #graphene_point3d_t.
 	//
@@ -1025,19 +1025,19 @@ foreign lib {
 	matrix_translate :: proc(m: ^Matrix, pos: ^Point3D) ---
 	// Transposes the given matrix.
 	@(link_name = "graphene_matrix_transpose")
-	matrix_transpose :: proc(m: ^Matrix, res: ^Matrix) ---
+	matrix_transpose_c :: proc(m: ^Matrix, res: ^Matrix) ---
 	// Unprojects the given @point using the @projection matrix and
 	// a @modelview matrix.
 	@(link_name = "graphene_matrix_unproject_point3d")
-	matrix_unproject_point3d :: proc(projection: ^Matrix, modelview: ^Matrix, point: ^Point3D, res: ^Point3D) ---
+	matrix_unproject_point3d_c :: proc(projection: ^Matrix, modelview: ^Matrix, point: ^Point3D, res: ^Point3D) ---
 	// Undoes the transformation on the corners of a #graphene_rect_t using the
 	// given matrix, within the given axis aligned rectangular @bounds.
 	@(link_name = "graphene_matrix_untransform_bounds")
-	matrix_untransform_bounds :: proc(m: ^Matrix, r: ^Rect, bounds: ^Rect, res: ^Rect) ---
+	matrix_untransform_bounds_c :: proc(m: ^Matrix, r: ^Rect, bounds: ^Rect, res: ^Rect) ---
 	// Undoes the transformation of a #graphene_point_t using the
 	// given matrix, within the given axis aligned rectangular @bounds.
 	@(link_name = "graphene_matrix_untransform_point")
-	matrix_untransform_point :: proc(m: ^Matrix, p: ^Point, bounds: ^Rect, res: ^Point) -> b32 ---
+	matrix_untransform_point_c :: proc(m: ^Matrix, p: ^Point, bounds: ^Rect, res: ^Point) -> b32 ---
 	@(link_name = "graphene_plane_get_type")
 	plane_get_type :: proc() -> c.size_t ---
 	// Allocates a new #graphene_plane_t structure.
@@ -1062,7 +1062,7 @@ foreign lib {
 	// Retrieves the normal vector pointing towards the origin of the
 	// given #graphene_plane_t.
 	@(link_name = "graphene_plane_get_normal")
-	plane_get_normal :: proc(p: ^Plane, normal: ^Vec3) ---
+	plane_get_normal_c :: proc(p: ^Plane, normal: ^Vec3) ---
 	// Initializes the given #graphene_plane_t using the given @normal vector
 	// and @constant values.
 	@(link_name = "graphene_plane_init")
@@ -1089,11 +1089,11 @@ foreign lib {
 	// Negates the normal vector and constant of a #graphene_plane_t, effectively
 	// mirroring the plane across the origin.
 	@(link_name = "graphene_plane_negate")
-	plane_negate :: proc(p: ^Plane, res: ^Plane) ---
+	plane_negate_c :: proc(p: ^Plane, res: ^Plane) ---
 	// Normalizes the vector of the given #graphene_plane_t,
 	// and adjusts the constant accordingly.
 	@(link_name = "graphene_plane_normalize")
-	plane_normalize :: proc(p: ^Plane, res: ^Plane) ---
+	plane_normalize_c :: proc(p: ^Plane, res: ^Plane) ---
 	// Transforms a #graphene_plane_t @p using the given @matrix
 	// and @normal_matrix.
 	//
@@ -1103,7 +1103,7 @@ foreign lib {
 	// the normal matrix beforehand to avoid incurring in the cost of
 	// recomputing it every time.
 	@(link_name = "graphene_plane_transform")
-	plane_transform :: proc(p: ^Plane, matrix_: ^Matrix, normal_matrix: ^Matrix, res: ^Plane) ---
+	plane_transform_c :: proc(p: ^Plane, matrix_: ^Matrix, normal_matrix: ^Matrix, res: ^Plane) ---
 	@(link_name = "graphene_point_get_type")
 	point_get_type :: proc() -> c.size_t ---
 	// Allocates a new #graphene_point_t structure.
@@ -1131,7 +1131,7 @@ foreign lib {
 	point_alloc :: proc() -> ^Point ---
 	// Computes the distance between @a and @b.
 	@(link_name = "graphene_point_distance")
-	point_distance :: proc(a: ^Point, b: ^Point, d_x: ^c.float, d_y: ^c.float) -> c.float ---
+	point_distance_c :: proc(a: ^Point, b: ^Point, d_x: ^c.float, d_y: ^c.float) -> c.float ---
 	// Checks if the two points @a and @b point to the same
 	// coordinates.
 	//
@@ -1157,7 +1157,7 @@ foreign lib {
 	// Linearly interpolates the coordinates of @a and @b using the
 	// given @factor.
 	@(link_name = "graphene_point_interpolate")
-	point_interpolate :: proc(a: ^Point, b: ^Point, factor: c.double, res: ^Point) ---
+	point_interpolate_c :: proc(a: ^Point, b: ^Point, factor: c.double, res: ^Point) ---
 	// Checks whether the two points @a and @b are within
 	// the threshold of @epsilon.
 	@(link_name = "graphene_point_near")
@@ -1165,7 +1165,7 @@ foreign lib {
 	// Stores the coordinates of the given #graphene_point_t into a
 	// #graphene_vec2_t.
 	@(link_name = "graphene_point_to_vec2")
-	point_to_vec2 :: proc(p: ^Point, v: ^Vec2) ---
+	point_to_vec2_c :: proc(p: ^Point, v: ^Vec2) ---
 	@(link_name = "graphene_point3d_get_type")
 	point3d_get_type :: proc() -> c.size_t ---
 	// Allocates a #graphene_point3d_t structure.
@@ -1174,10 +1174,10 @@ foreign lib {
 	point3d_alloc :: proc() -> ^Point3D ---
 	// Computes the cross product of the two given #graphene_point3d_t.
 	@(link_name = "graphene_point3d_cross")
-	point3d_cross :: proc(a: ^Point3D, b: ^Point3D, res: ^Point3D) ---
+	point3d_cross_c :: proc(a: ^Point3D, b: ^Point3D, res: ^Point3D) ---
 	// Computes the distance between the two given #graphene_point3d_t.
 	@(link_name = "graphene_point3d_distance")
-	point3d_distance :: proc(a: ^Point3D, b: ^Point3D, delta: ^Vec3) -> c.float ---
+	point3d_distance_c :: proc(a: ^Point3D, b: ^Point3D, delta: ^Vec3) -> c.float ---
 	// Computes the dot product of the two given #graphene_point3d_t.
 	@(link_name = "graphene_point3d_dot")
 	point3d_dot :: proc(a: ^Point3D, b: ^Point3D) -> c.float ---
@@ -1201,7 +1201,7 @@ foreign lib {
 	// Linearly interpolates each component of @a and @b using the
 	// provided @factor, and places the result in @res.
 	@(link_name = "graphene_point3d_interpolate")
-	point3d_interpolate :: proc(a: ^Point3D, b: ^Point3D, factor: c.double, res: ^Point3D) ---
+	point3d_interpolate_c :: proc(a: ^Point3D, b: ^Point3D, factor: c.double, res: ^Point3D) ---
 	// Computes the length of the vector represented by the
 	// coordinates of the given #graphene_point3d_t.
 	@(link_name = "graphene_point3d_length")
@@ -1213,22 +1213,22 @@ foreign lib {
 	// Computes the normalization of the vector represented by the
 	// coordinates of the given #graphene_point3d_t.
 	@(link_name = "graphene_point3d_normalize")
-	point3d_normalize :: proc(p: ^Point3D, res: ^Point3D) ---
+	point3d_normalize_c :: proc(p: ^Point3D, res: ^Point3D) ---
 	// Normalizes the coordinates of a #graphene_point3d_t using the
 	// given viewport and clipping planes.
 	//
 	// The coordinates of the resulting #graphene_point3d_t will be
 	// in the [ -1, 1 ] range.
 	@(link_name = "graphene_point3d_normalize_viewport")
-	point3d_normalize_viewport :: proc(p: ^Point3D, viewport: ^Rect, z_near: c.float, z_far: c.float, res: ^Point3D) ---
+	point3d_normalize_viewport_c :: proc(p: ^Point3D, viewport: ^Rect, z_near: c.float, z_far: c.float, res: ^Point3D) ---
 	// Scales the coordinates of the given #graphene_point3d_t by
 	// the given @factor.
 	@(link_name = "graphene_point3d_scale")
-	point3d_scale :: proc(p: ^Point3D, factor: c.float, res: ^Point3D) ---
+	point3d_scale_c :: proc(p: ^Point3D, factor: c.float, res: ^Point3D) ---
 	// Stores the coordinates of a #graphene_point3d_t into a
 	// #graphene_vec3_t.
 	@(link_name = "graphene_point3d_to_vec3")
-	point3d_to_vec3 :: proc(p: ^Point3D, v: ^Vec3) ---
+	point3d_to_vec3_c :: proc(p: ^Point3D, v: ^Vec3) ---
 	@(link_name = "graphene_quad_get_type")
 	quad_get_type :: proc() -> c.size_t ---
 	// Allocates a new #graphene_quad_t instance.
@@ -1239,7 +1239,7 @@ foreign lib {
 	quad_alloc :: proc() -> ^Quad ---
 	// Computes the bounding rectangle of @q and places it into @r.
 	@(link_name = "graphene_quad_bounds")
-	quad_bounds :: proc(q: ^Quad, r: ^Rect) ---
+	quad_bounds_c :: proc(q: ^Quad, r: ^Rect) ---
 	// Checks if the given #graphene_quad_t contains the given #graphene_point_t.
 	@(link_name = "graphene_quad_contains")
 	quad_contains :: proc(q: ^Quad, p: ^Point) -> b32 ---
@@ -1269,7 +1269,7 @@ foreign lib {
 	quaternion_alloc :: proc() -> ^Quaternion ---
 	// Adds two #graphene_quaternion_t @a and @b.
 	@(link_name = "graphene_quaternion_add")
-	quaternion_add :: proc(a: ^Quaternion, b: ^Quaternion, res: ^Quaternion) ---
+	quaternion_add_c :: proc(a: ^Quaternion, b: ^Quaternion, res: ^Quaternion) ---
 	// Computes the dot product of two #graphene_quaternion_t.
 	@(link_name = "graphene_quaternion_dot")
 	quaternion_dot :: proc(a: ^Quaternion, b: ^Quaternion) -> c.float ---
@@ -1320,43 +1320,43 @@ foreign lib {
 	// Inverts a #graphene_quaternion_t, and returns the conjugate
 	// quaternion of @q.
 	@(link_name = "graphene_quaternion_invert")
-	quaternion_invert :: proc(q: ^Quaternion, res: ^Quaternion) ---
+	quaternion_invert_c :: proc(q: ^Quaternion, res: ^Quaternion) ---
 	// Multiplies two #graphene_quaternion_t @a and @b.
 	@(link_name = "graphene_quaternion_multiply")
-	quaternion_multiply :: proc(a: ^Quaternion, b: ^Quaternion, res: ^Quaternion) ---
+	quaternion_multiply_c :: proc(a: ^Quaternion, b: ^Quaternion, res: ^Quaternion) ---
 	// Normalizes a #graphene_quaternion_t.
 	@(link_name = "graphene_quaternion_normalize")
-	quaternion_normalize :: proc(q: ^Quaternion, res: ^Quaternion) ---
+	quaternion_normalize_c :: proc(q: ^Quaternion, res: ^Quaternion) ---
 	// Scales all the elements of a #graphene_quaternion_t @q using
 	// the given scalar factor.
 	@(link_name = "graphene_quaternion_scale")
-	quaternion_scale :: proc(q: ^Quaternion, factor: c.float, res: ^Quaternion) ---
+	quaternion_scale_c :: proc(q: ^Quaternion, factor: c.float, res: ^Quaternion) ---
 	// Interpolates between the two given quaternions using a spherical
 	// linear interpolation, or [SLERP](http://en.wikipedia.org/wiki/Slerp),
 	// using the given interpolation @factor.
 	@(link_name = "graphene_quaternion_slerp")
-	quaternion_slerp :: proc(a: ^Quaternion, b: ^Quaternion, factor: c.float, res: ^Quaternion) ---
+	quaternion_slerp_c :: proc(a: ^Quaternion, b: ^Quaternion, factor: c.float, res: ^Quaternion) ---
 	// Converts a quaternion into an @angle, @axis pair.
 	@(link_name = "graphene_quaternion_to_angle_vec3")
-	quaternion_to_angle_vec3 :: proc(q: ^Quaternion, angle: ^c.float, axis: ^Vec3) ---
+	quaternion_to_angle_vec3_c :: proc(q: ^Quaternion, angle: ^c.float, axis: ^Vec3) ---
 	// Converts a #graphene_quaternion_t to its corresponding rotations
 	// on the [Euler angles](http://en.wikipedia.org/wiki/Euler_angles)
 	// on each axis.
 	@(link_name = "graphene_quaternion_to_angles")
-	quaternion_to_angles :: proc(q: ^Quaternion, deg_x: ^c.float, deg_y: ^c.float, deg_z: ^c.float) ---
+	quaternion_to_angles_c :: proc(q: ^Quaternion, deg_x: ^c.float, deg_y: ^c.float, deg_z: ^c.float) ---
 	// Converts a quaternion into a transformation matrix expressing
 	// the rotation defined by the #graphene_quaternion_t.
 	@(link_name = "graphene_quaternion_to_matrix")
-	quaternion_to_matrix :: proc(q: ^Quaternion, m: ^Matrix) ---
+	quaternion_to_matrix_c :: proc(q: ^Quaternion, m: ^Matrix) ---
 	// Converts a #graphene_quaternion_t to its corresponding rotations
 	// on the [Euler angles](http://en.wikipedia.org/wiki/Euler_angles)
 	// on each axis.
 	@(link_name = "graphene_quaternion_to_radians")
-	quaternion_to_radians :: proc(q: ^Quaternion, rad_x: ^c.float, rad_y: ^c.float, rad_z: ^c.float) ---
+	quaternion_to_radians_c :: proc(q: ^Quaternion, rad_x: ^c.float, rad_y: ^c.float, rad_z: ^c.float) ---
 	// Copies the components of a #graphene_quaternion_t into a
 	// #graphene_vec4_t.
 	@(link_name = "graphene_quaternion_to_vec4")
-	quaternion_to_vec4 :: proc(q: ^Quaternion, res: ^Vec4) ---
+	quaternion_to_vec4_c :: proc(q: ^Quaternion, res: ^Vec4) ---
 	@(link_name = "graphene_ray_get_type")
 	ray_get_type :: proc() -> c.size_t ---
 	// Allocates a new #graphene_ray_t structure.
@@ -1374,10 +1374,10 @@ foreign lib {
 	// Computes the point on the given #graphene_ray_t that is closest to the
 	// given point @p.
 	@(link_name = "graphene_ray_get_closest_point_to_point")
-	ray_get_closest_point_to_point :: proc(r: ^Ray, p: ^Point3D, res: ^Point3D) ---
+	ray_get_closest_point_to_point_c :: proc(r: ^Ray, p: ^Point3D, res: ^Point3D) ---
 	// Retrieves the direction of the given #graphene_ray_t.
 	@(link_name = "graphene_ray_get_direction")
-	ray_get_direction :: proc(r: ^Ray, direction: ^Vec3) ---
+	ray_get_direction_c :: proc(r: ^Ray, direction: ^Vec3) ---
 	// Computes the distance of the origin of the given #graphene_ray_t from the
 	// given plane.
 	//
@@ -1394,11 +1394,11 @@ foreign lib {
 	ray_get_distance_to_point :: proc(r: ^Ray, p: ^Point3D) -> c.float ---
 	// Retrieves the origin of the given #graphene_ray_t.
 	@(link_name = "graphene_ray_get_origin")
-	ray_get_origin :: proc(r: ^Ray, origin: ^Point3D) ---
+	ray_get_origin_c :: proc(r: ^Ray, origin: ^Point3D) ---
 	// Retrieves the coordinates of a point at the distance @t along the
 	// given #graphene_ray_t.
 	@(link_name = "graphene_ray_get_position_at")
-	ray_get_position_at :: proc(r: ^Ray, t: c.float, position: ^Point3D) ---
+	ray_get_position_at_c :: proc(r: ^Ray, t: c.float, position: ^Point3D) ---
 	// Initializes the given #graphene_ray_t using the given @origin
 	// and @direction values.
 	@(link_name = "graphene_ray_init")
@@ -1413,15 +1413,15 @@ foreign lib {
 	// Intersects the given #graphene_ray_t @r with the given
 	// #graphene_box_t @b.
 	@(link_name = "graphene_ray_intersect_box")
-	ray_intersect_box :: proc(r: ^Ray, b: ^Box, t_out: ^c.float) -> RayIntersectionKind ---
+	ray_intersect_box_c :: proc(r: ^Ray, b: ^Box, t_out: ^c.float) -> RayIntersectionKind ---
 	// Intersects the given #graphene_ray_t @r with the given
 	// #graphene_sphere_t @s.
 	@(link_name = "graphene_ray_intersect_sphere")
-	ray_intersect_sphere :: proc(r: ^Ray, s: ^Sphere, t_out: ^c.float) -> RayIntersectionKind ---
+	ray_intersect_sphere_c :: proc(r: ^Ray, s: ^Sphere, t_out: ^c.float) -> RayIntersectionKind ---
 	// Intersects the given #graphene_ray_t @r with the given
 	// #graphene_triangle_t @t.
 	@(link_name = "graphene_ray_intersect_triangle")
-	ray_intersect_triangle :: proc(r: ^Ray, t: ^Triangle, t_out: ^c.float) -> RayIntersectionKind ---
+	ray_intersect_triangle_c :: proc(r: ^Ray, t: ^Triangle, t_out: ^c.float) -> RayIntersectionKind ---
 	// Checks whether the given #graphene_ray_t @r intersects the
 	// given #graphene_box_t @b.
 	//
@@ -1454,7 +1454,7 @@ foreign lib {
 	rect_equal :: proc(a: ^Rect, b: ^Rect) -> b32 ---
 	// Expands a #graphene_rect_t to contain the given #graphene_point_t.
 	@(link_name = "graphene_rect_expand")
-	rect_expand :: proc(r: ^Rect, p: ^Point, res: ^Rect) ---
+	rect_expand_c :: proc(r: ^Rect, p: ^Point, res: ^Rect) ---
 	// Frees the resources allocated by graphene_rect_alloc().
 	@(link_name = "graphene_rect_free")
 	rect_free :: proc(r: ^Rect) ---
@@ -1463,22 +1463,22 @@ foreign lib {
 	rect_get_area :: proc(r: ^Rect) -> c.float ---
 	// Retrieves the coordinates of the bottom-left corner of the given rectangle.
 	@(link_name = "graphene_rect_get_bottom_left")
-	rect_get_bottom_left :: proc(r: ^Rect, p: ^Point) ---
+	rect_get_bottom_left_c :: proc(r: ^Rect, p: ^Point) ---
 	// Retrieves the coordinates of the bottom-right corner of the given rectangle.
 	@(link_name = "graphene_rect_get_bottom_right")
-	rect_get_bottom_right :: proc(r: ^Rect, p: ^Point) ---
+	rect_get_bottom_right_c :: proc(r: ^Rect, p: ^Point) ---
 	// Retrieves the coordinates of the center of the given rectangle.
 	@(link_name = "graphene_rect_get_center")
-	rect_get_center :: proc(r: ^Rect, p: ^Point) ---
+	rect_get_center_c :: proc(r: ^Rect, p: ^Point) ---
 	// Retrieves the normalized height of the given rectangle.
 	@(link_name = "graphene_rect_get_height")
 	rect_get_height :: proc(r: ^Rect) -> c.float ---
 	// Retrieves the coordinates of the top-left corner of the given rectangle.
 	@(link_name = "graphene_rect_get_top_left")
-	rect_get_top_left :: proc(r: ^Rect, p: ^Point) ---
+	rect_get_top_left_c :: proc(r: ^Rect, p: ^Point) ---
 	// Retrieves the coordinates of the top-right corner of the given rectangle.
 	@(link_name = "graphene_rect_get_top_right")
-	rect_get_top_right :: proc(r: ^Rect, p: ^Point) ---
+	rect_get_top_right_c :: proc(r: ^Rect, p: ^Point) ---
 	// Computes the four vertices of a #graphene_rect_t.
 	@(link_name = "graphene_rect_get_vertices")
 	rect_get_vertices :: proc(r: ^Rect, vertices: ^[4]Vec2) ---
@@ -1536,11 +1536,11 @@ foreign lib {
 	// If the size of the resulting inset rectangle has a negative width or
 	// height then the size will be set to zero.
 	@(link_name = "graphene_rect_inset_r")
-	rect_inset_r :: proc(r: ^Rect, d_x: c.float, d_y: c.float, res: ^Rect) ---
+	rect_inset_r_c :: proc(r: ^Rect, d_x: c.float, d_y: c.float, res: ^Rect) ---
 	// Linearly interpolates the origin and size of the two given
 	// rectangles.
 	@(link_name = "graphene_rect_interpolate")
-	rect_interpolate :: proc(a: ^Rect, b: ^Rect, factor: c.double, res: ^Rect) ---
+	rect_interpolate_c :: proc(a: ^Rect, b: ^Rect, factor: c.double, res: ^Rect) ---
 	// Computes the intersection of the two given rectangles.
 	//
 	// ![](rectangle-intersection.png)
@@ -1550,7 +1550,7 @@ foreign lib {
 	// If the two rectangles do not intersect, @res will contain
 	// a degenerate rectangle with origin in (0, 0) and a size of 0.
 	@(link_name = "graphene_rect_intersection")
-	rect_intersection :: proc(a: ^Rect, b: ^Rect, res: ^Rect) -> b32 ---
+	rect_intersection_c :: proc(a: ^Rect, b: ^Rect, res: ^Rect) -> b32 ---
 	// Normalizes the passed rectangle.
 	//
 	// This function ensures that the size of the rectangle is made of
@@ -1564,7 +1564,7 @@ foreign lib {
 	// positive values, and that the origin is in the top-left corner
 	// of the rectangle.
 	@(link_name = "graphene_rect_normalize_r")
-	rect_normalize_r :: proc(r: ^Rect, res: ^Rect) ---
+	rect_normalize_r_c :: proc(r: ^Rect, res: ^Rect) ---
 	// Offsets the origin by @d_x and @d_y.
 	//
 	// The size of the rectangle is unchanged.
@@ -1574,7 +1574,7 @@ foreign lib {
 	//
 	// The size of the rectangle is left unchanged.
 	@(link_name = "graphene_rect_offset_r")
-	rect_offset_r :: proc(r: ^Rect, d_x: c.float, d_y: c.float, res: ^Rect) ---
+	rect_offset_r_c :: proc(r: ^Rect, d_x: c.float, d_y: c.float, res: ^Rect) ---
 	// Rounds the origin and size of the given rectangle to
 	// their nearest integer values; the rounding is guaranteed
 	// to be large enough to have an area bigger or equal to the
@@ -1585,7 +1585,7 @@ foreign lib {
 	// This function is the equivalent of calling `floor` on
 	// the coordinates of the origin, and `ceil` on the size.
 	@(link_name = "graphene_rect_round")
-	rect_round :: proc(r: ^Rect, res: ^Rect) ---
+	rect_round_c :: proc(r: ^Rect, res: ^Rect) ---
 	// Rounds the origin of the given rectangle to its nearest
 	// integer value and and recompute the size so that the
 	// rectangle is large enough to contain all the conrners
@@ -1608,7 +1608,7 @@ foreign lib {
 	// by a move in the anti-origin, leaving the corners of the
 	// original rectangle outside the rounded one.
 	@(link_name = "graphene_rect_round_extents")
-	rect_round_extents :: proc(r: ^Rect, res: ^Rect) ---
+	rect_round_extents_c :: proc(r: ^Rect, res: ^Rect) ---
 	// Rounds the origin and the size of the given rectangle to
 	// their nearest integer values; the rounding is guaranteed
 	// to be large enough to contain the original rectangle.
@@ -1617,14 +1617,14 @@ foreign lib {
 	// Scales the size and origin of a rectangle horizontaly by @s_h,
 	// and vertically by @s_v. The result @res is normalized.
 	@(link_name = "graphene_rect_scale")
-	rect_scale :: proc(r: ^Rect, s_h: c.float, s_v: c.float, res: ^Rect) ---
+	rect_scale_c :: proc(r: ^Rect, s_h: c.float, s_v: c.float, res: ^Rect) ---
 	// Computes the union of the two given rectangles.
 	//
 	// ![](rectangle-union.png)
 	//
 	// The union in the image above is the blue outline.
 	@(link_name = "graphene_rect_union")
-	rect_union :: proc(a: ^Rect, b: ^Rect, res: ^Rect) ---
+	rect_union_c :: proc(a: ^Rect, b: ^Rect, res: ^Rect) ---
 	@(link_name = "graphene_size_get_type")
 	size_get_type :: proc() -> c.size_t ---
 	// Allocates a new #graphene_size_t.
@@ -1649,10 +1649,10 @@ foreign lib {
 	// Linearly interpolates the two given #graphene_size_t using the given
 	// interpolation @factor.
 	@(link_name = "graphene_size_interpolate")
-	size_interpolate :: proc(a: ^Size, b: ^Size, factor: c.double, res: ^Size) ---
+	size_interpolate_c :: proc(a: ^Size, b: ^Size, factor: c.double, res: ^Size) ---
 	// Scales the components of a #graphene_size_t using the given @factor.
 	@(link_name = "graphene_size_scale")
-	size_scale :: proc(s: ^Size, factor: c.float, res: ^Size) ---
+	size_scale_c :: proc(s: ^Size, factor: c.float, res: ^Size) ---
 	@(link_name = "graphene_sphere_get_type")
 	sphere_get_type :: proc() -> c.size_t ---
 	// Allocates a new #graphene_sphere_t.
@@ -1678,10 +1678,10 @@ foreign lib {
 	// Computes the bounding box capable of containing the
 	// given #graphene_sphere_t.
 	@(link_name = "graphene_sphere_get_bounding_box")
-	sphere_get_bounding_box :: proc(s: ^Sphere, box: ^Box) ---
+	sphere_get_bounding_box_c :: proc(s: ^Sphere, box: ^Box) ---
 	// Retrieves the coordinates of the center of a #graphene_sphere_t.
 	@(link_name = "graphene_sphere_get_center")
-	sphere_get_center :: proc(s: ^Sphere, center: ^Point3D) ---
+	sphere_get_center_c :: proc(s: ^Sphere, center: ^Point3D) ---
 	// Retrieves the radius of a #graphene_sphere_t.
 	@(link_name = "graphene_sphere_get_radius")
 	sphere_get_radius :: proc(s: ^Sphere) -> c.float ---
@@ -1708,7 +1708,7 @@ foreign lib {
 	// Translates the center of the given #graphene_sphere_t using the @point
 	// coordinates as the delta of the translation.
 	@(link_name = "graphene_sphere_translate")
-	sphere_translate :: proc(s: ^Sphere, point: ^Point3D, res: ^Sphere) ---
+	sphere_translate_c :: proc(s: ^Sphere, point: ^Point3D, res: ^Sphere) ---
 	@(link_name = "graphene_triangle_get_type")
 	triangle_get_type :: proc() -> c.size_t ---
 	// Allocates a new #graphene_triangle_t.
@@ -1746,26 +1746,26 @@ foreign lib {
 	//  - `res.x = u`
 	//  - `res.y = v`
 	@(link_name = "graphene_triangle_get_barycoords")
-	triangle_get_barycoords :: proc(t: ^Triangle, p: ^Point3D, res: ^Vec2) -> b32 ---
+	triangle_get_barycoords_c :: proc(t: ^Triangle, p: ^Point3D, res: ^Vec2) -> b32 ---
 	// Computes the bounding box of the given #graphene_triangle_t.
 	@(link_name = "graphene_triangle_get_bounding_box")
-	triangle_get_bounding_box :: proc(t: ^Triangle, res: ^Box) ---
+	triangle_get_bounding_box_c :: proc(t: ^Triangle, res: ^Box) ---
 	// Computes the coordinates of the midpoint of the given #graphene_triangle_t.
 	//
 	// The midpoint G is the [centroid](https://en.wikipedia.org/wiki/Centroid#Triangle_centroid)
 	// of the triangle, i.e. the intersection of its medians.
 	@(link_name = "graphene_triangle_get_midpoint")
-	triangle_get_midpoint :: proc(t: ^Triangle, res: ^Point3D) ---
+	triangle_get_midpoint_c :: proc(t: ^Triangle, res: ^Point3D) ---
 	// Computes the normal vector of the given #graphene_triangle_t.
 	@(link_name = "graphene_triangle_get_normal")
-	triangle_get_normal :: proc(t: ^Triangle, res: ^Vec3) ---
+	triangle_get_normal_c :: proc(t: ^Triangle, res: ^Vec3) ---
 	// Computes the plane based on the vertices of the given #graphene_triangle_t.
 	@(link_name = "graphene_triangle_get_plane")
-	triangle_get_plane :: proc(t: ^Triangle, res: ^Plane) ---
+	triangle_get_plane_c :: proc(t: ^Triangle, res: ^Plane) ---
 	// Retrieves the three vertices of the given #graphene_triangle_t and returns
 	// their coordinates as #graphene_point3d_t.
 	@(link_name = "graphene_triangle_get_points")
-	triangle_get_points :: proc(t: ^Triangle, a: ^Point3D, b: ^Point3D, c_: ^Point3D) ---
+	triangle_get_points_c :: proc(t: ^Triangle, a: ^Point3D, b: ^Point3D, c_: ^Point3D) ---
 	// Computes the UV coordinates of the given point @p.
 	//
 	// The point @p must lie on the same plane as the triangle @t; if the point
@@ -1779,10 +1779,10 @@ foreign lib {
 	//
 	// See also: graphene_triangle_get_barycoords()
 	@(link_name = "graphene_triangle_get_uv")
-	triangle_get_uv :: proc(t: ^Triangle, p: ^Point3D, uv_a: ^Vec2, uv_b: ^Vec2, uv_c: ^Vec2, res: ^Vec2) -> b32 ---
+	triangle_get_uv_c :: proc(t: ^Triangle, p: ^Point3D, uv_a: ^Vec2, uv_b: ^Vec2, uv_c: ^Vec2, res: ^Vec2) -> b32 ---
 	// Retrieves the three vertices of the given #graphene_triangle_t.
 	@(link_name = "graphene_triangle_get_vertices")
-	triangle_get_vertices :: proc(t: ^Triangle, a: ^Vec3, b: ^Vec3, c_: ^Vec3) ---
+	triangle_get_vertices_c :: proc(t: ^Triangle, a: ^Vec3, b: ^Vec3, c_: ^Vec3) ---
 	// Initializes a #graphene_triangle_t using the three given arrays
 	// of floating point values, each representing the coordinates of
 	// a point in 3D space.
@@ -1807,12 +1807,12 @@ foreign lib {
 	// Adds each component of the two passed vectors and places
 	// each result into the components of @res.
 	@(link_name = "graphene_vec2_add")
-	vec2_add :: proc(a: ^Vec2, b: ^Vec2, res: ^Vec2) ---
+	vec2_add_c :: proc(a: ^Vec2, b: ^Vec2, res: ^Vec2) ---
 	// Divides each component of the first operand @a by the corresponding
 	// component of the second operand @b, and places the results into the
 	// vector @res.
 	@(link_name = "graphene_vec2_divide")
-	vec2_divide :: proc(a: ^Vec2, b: ^Vec2, res: ^Vec2) ---
+	vec2_divide_c :: proc(a: ^Vec2, b: ^Vec2, res: ^Vec2) ---
 	// Computes the dot product of the two given vectors.
 	@(link_name = "graphene_vec2_dot")
 	vec2_dot :: proc(a: ^Vec2, b: ^Vec2) -> c.float ---
@@ -1841,40 +1841,40 @@ foreign lib {
 	vec2_init_from_vec2 :: proc(v: ^Vec2, src: ^Vec2) -> ^Vec2 ---
 	// Linearly interpolates @v1 and @v2 using the given @factor.
 	@(link_name = "graphene_vec2_interpolate")
-	vec2_interpolate :: proc(v1: ^Vec2, v2: ^Vec2, factor: c.double, res: ^Vec2) ---
+	vec2_interpolate_c :: proc(v1: ^Vec2, v2: ^Vec2, factor: c.double, res: ^Vec2) ---
 	// Computes the length of the given vector.
 	@(link_name = "graphene_vec2_length")
 	vec2_length :: proc(v: ^Vec2) -> c.float ---
 	// Compares the two given vectors and places the maximum
 	// values of each component into @res.
 	@(link_name = "graphene_vec2_max")
-	vec2_max :: proc(a: ^Vec2, b: ^Vec2, res: ^Vec2) ---
+	vec2_max_c :: proc(a: ^Vec2, b: ^Vec2, res: ^Vec2) ---
 	// Compares the two given vectors and places the minimum
 	// values of each component into @res.
 	@(link_name = "graphene_vec2_min")
-	vec2_min :: proc(a: ^Vec2, b: ^Vec2, res: ^Vec2) ---
+	vec2_min_c :: proc(a: ^Vec2, b: ^Vec2, res: ^Vec2) ---
 	// Multiplies each component of the two passed vectors and places
 	// each result into the components of @res.
 	@(link_name = "graphene_vec2_multiply")
-	vec2_multiply :: proc(a: ^Vec2, b: ^Vec2, res: ^Vec2) ---
+	vec2_multiply_c :: proc(a: ^Vec2, b: ^Vec2, res: ^Vec2) ---
 	// Compares the two given #graphene_vec2_t vectors and checks
 	// whether their values are within the given @epsilon.
 	@(link_name = "graphene_vec2_near")
 	vec2_near :: proc(v1: ^Vec2, v2: ^Vec2, epsilon: c.float) -> b32 ---
 	// Negates the given #graphene_vec2_t.
 	@(link_name = "graphene_vec2_negate")
-	vec2_negate :: proc(v: ^Vec2, res: ^Vec2) ---
+	vec2_negate_c :: proc(v: ^Vec2, res: ^Vec2) ---
 	// Computes the normalized vector for the given vector @v.
 	@(link_name = "graphene_vec2_normalize")
-	vec2_normalize :: proc(v: ^Vec2, res: ^Vec2) ---
+	vec2_normalize_c :: proc(v: ^Vec2, res: ^Vec2) ---
 	// Multiplies all components of the given vector with the given scalar @factor.
 	@(link_name = "graphene_vec2_scale")
-	vec2_scale :: proc(v: ^Vec2, factor: c.float, res: ^Vec2) ---
+	vec2_scale_c :: proc(v: ^Vec2, factor: c.float, res: ^Vec2) ---
 	// Subtracts from each component of the first operand @a the
 	// corresponding component of the second operand @b and places
 	// each result into the components of @res.
 	@(link_name = "graphene_vec2_subtract")
-	vec2_subtract :: proc(a: ^Vec2, b: ^Vec2, res: ^Vec2) ---
+	vec2_subtract_c :: proc(a: ^Vec2, b: ^Vec2, res: ^Vec2) ---
 	// Stores the components of @v into an array.
 	@(link_name = "graphene_vec2_to_float")
 	vec2_to_float :: proc(v: ^Vec2, dest: ^[2]c.float) ---
@@ -1890,15 +1890,15 @@ foreign lib {
 	vec3_alloc :: proc() -> ^Vec3 ---
 	// Adds each component of the two given vectors.
 	@(link_name = "graphene_vec3_add")
-	vec3_add :: proc(a: ^Vec3, b: ^Vec3, res: ^Vec3) ---
+	vec3_add_c :: proc(a: ^Vec3, b: ^Vec3, res: ^Vec3) ---
 	// Computes the cross product of the two given vectors.
 	@(link_name = "graphene_vec3_cross")
-	vec3_cross :: proc(a: ^Vec3, b: ^Vec3, res: ^Vec3) ---
+	vec3_cross_c :: proc(a: ^Vec3, b: ^Vec3, res: ^Vec3) ---
 	// Divides each component of the first operand @a by the corresponding
 	// component of the second operand @b, and places the results into the
 	// vector @res.
 	@(link_name = "graphene_vec3_divide")
-	vec3_divide :: proc(a: ^Vec3, b: ^Vec3, res: ^Vec3) ---
+	vec3_divide_c :: proc(a: ^Vec3, b: ^Vec3, res: ^Vec3) ---
 	// Computes the dot product of the two given vectors.
 	@(link_name = "graphene_vec3_dot")
 	vec3_dot :: proc(a: ^Vec3, b: ^Vec3) -> c.float ---
@@ -1914,23 +1914,23 @@ foreign lib {
 	// Creates a #graphene_vec2_t that contains the first and second
 	// components of the given #graphene_vec3_t.
 	@(link_name = "graphene_vec3_get_xy")
-	vec3_get_xy :: proc(v: ^Vec3, res: ^Vec2) ---
+	vec3_get_xy_c :: proc(v: ^Vec3, res: ^Vec2) ---
 	// Creates a #graphene_vec3_t that contains the first two components of
 	// the given #graphene_vec3_t, and the third component set to 0.
 	@(link_name = "graphene_vec3_get_xy0")
-	vec3_get_xy0 :: proc(v: ^Vec3, res: ^Vec3) ---
+	vec3_get_xy0_c :: proc(v: ^Vec3, res: ^Vec3) ---
 	// Converts a #graphene_vec3_t in a #graphene_vec4_t using 0.0
 	// as the value for the fourth component of the resulting vector.
 	@(link_name = "graphene_vec3_get_xyz0")
-	vec3_get_xyz0 :: proc(v: ^Vec3, res: ^Vec4) ---
+	vec3_get_xyz0_c :: proc(v: ^Vec3, res: ^Vec4) ---
 	// Converts a #graphene_vec3_t in a #graphene_vec4_t using 1.0
 	// as the value for the fourth component of the resulting vector.
 	@(link_name = "graphene_vec3_get_xyz1")
-	vec3_get_xyz1 :: proc(v: ^Vec3, res: ^Vec4) ---
+	vec3_get_xyz1_c :: proc(v: ^Vec3, res: ^Vec4) ---
 	// Converts a #graphene_vec3_t in a #graphene_vec4_t using @w as
 	// the value of the fourth component of the resulting vector.
 	@(link_name = "graphene_vec3_get_xyzw")
-	vec3_get_xyzw :: proc(v: ^Vec3, w: c.float, res: ^Vec4) ---
+	vec3_get_xyzw_c :: proc(v: ^Vec3, w: c.float, res: ^Vec4) ---
 	// Retrieves the second component of the given vector @v.
 	@(link_name = "graphene_vec3_get_y")
 	vec3_get_y :: proc(v: ^Vec3) -> c.float ---
@@ -1951,39 +1951,39 @@ foreign lib {
 	vec3_init_from_vec3 :: proc(v: ^Vec3, src: ^Vec3) -> ^Vec3 ---
 	// Linearly interpolates @v1 and @v2 using the given @factor.
 	@(link_name = "graphene_vec3_interpolate")
-	vec3_interpolate :: proc(v1: ^Vec3, v2: ^Vec3, factor: c.double, res: ^Vec3) ---
+	vec3_interpolate_c :: proc(v1: ^Vec3, v2: ^Vec3, factor: c.double, res: ^Vec3) ---
 	// Retrieves the length of the given vector @v.
 	@(link_name = "graphene_vec3_length")
 	vec3_length :: proc(v: ^Vec3) -> c.float ---
 	// Compares each component of the two given vectors and creates a
 	// vector that contains the maximum values.
 	@(link_name = "graphene_vec3_max")
-	vec3_max :: proc(a: ^Vec3, b: ^Vec3, res: ^Vec3) ---
+	vec3_max_c :: proc(a: ^Vec3, b: ^Vec3, res: ^Vec3) ---
 	// Compares each component of the two given vectors and creates a
 	// vector that contains the minimum values.
 	@(link_name = "graphene_vec3_min")
-	vec3_min :: proc(a: ^Vec3, b: ^Vec3, res: ^Vec3) ---
+	vec3_min_c :: proc(a: ^Vec3, b: ^Vec3, res: ^Vec3) ---
 	// Multiplies each component of the two given vectors.
 	@(link_name = "graphene_vec3_multiply")
-	vec3_multiply :: proc(a: ^Vec3, b: ^Vec3, res: ^Vec3) ---
+	vec3_multiply_c :: proc(a: ^Vec3, b: ^Vec3, res: ^Vec3) ---
 	// Compares the two given #graphene_vec3_t vectors and checks
 	// whether their values are within the given @epsilon.
 	@(link_name = "graphene_vec3_near")
 	vec3_near :: proc(v1: ^Vec3, v2: ^Vec3, epsilon: c.float) -> b32 ---
 	// Negates the given #graphene_vec3_t.
 	@(link_name = "graphene_vec3_negate")
-	vec3_negate :: proc(v: ^Vec3, res: ^Vec3) ---
+	vec3_negate_c :: proc(v: ^Vec3, res: ^Vec3) ---
 	// Normalizes the given #graphene_vec3_t.
 	@(link_name = "graphene_vec3_normalize")
-	vec3_normalize :: proc(v: ^Vec3, res: ^Vec3) ---
+	vec3_normalize_c :: proc(v: ^Vec3, res: ^Vec3) ---
 	// Multiplies all components of the given vector with the given scalar @factor.
 	@(link_name = "graphene_vec3_scale")
-	vec3_scale :: proc(v: ^Vec3, factor: c.float, res: ^Vec3) ---
+	vec3_scale_c :: proc(v: ^Vec3, factor: c.float, res: ^Vec3) ---
 	// Subtracts from each component of the first operand @a the
 	// corresponding component of the second operand @b and places
 	// each result into the components of @res.
 	@(link_name = "graphene_vec3_subtract")
-	vec3_subtract :: proc(a: ^Vec3, b: ^Vec3, res: ^Vec3) ---
+	vec3_subtract_c :: proc(a: ^Vec3, b: ^Vec3, res: ^Vec3) ---
 	// Copies the components of a #graphene_vec3_t into the given array.
 	@(link_name = "graphene_vec3_to_float")
 	vec3_to_float :: proc(v: ^Vec3, dest: ^[3]c.float) ---
@@ -1999,12 +1999,12 @@ foreign lib {
 	vec4_alloc :: proc() -> ^Vec4 ---
 	// Adds each component of the two given vectors.
 	@(link_name = "graphene_vec4_add")
-	vec4_add :: proc(a: ^Vec4, b: ^Vec4, res: ^Vec4) ---
+	vec4_add_c :: proc(a: ^Vec4, b: ^Vec4, res: ^Vec4) ---
 	// Divides each component of the first operand @a by the corresponding
 	// component of the second operand @b, and places the results into the
 	// vector @res.
 	@(link_name = "graphene_vec4_divide")
-	vec4_divide :: proc(a: ^Vec4, b: ^Vec4, res: ^Vec4) ---
+	vec4_divide_c :: proc(a: ^Vec4, b: ^Vec4, res: ^Vec4) ---
 	// Computes the dot product of the two given vectors.
 	@(link_name = "graphene_vec4_dot")
 	vec4_dot :: proc(a: ^Vec4, b: ^Vec4) -> c.float ---
@@ -2023,11 +2023,11 @@ foreign lib {
 	// Creates a #graphene_vec2_t that contains the first two components
 	// of the given #graphene_vec4_t.
 	@(link_name = "graphene_vec4_get_xy")
-	vec4_get_xy :: proc(v: ^Vec4, res: ^Vec2) ---
+	vec4_get_xy_c :: proc(v: ^Vec4, res: ^Vec2) ---
 	// Creates a #graphene_vec3_t that contains the first three components
 	// of the given #graphene_vec4_t.
 	@(link_name = "graphene_vec4_get_xyz")
-	vec4_get_xyz :: proc(v: ^Vec4, res: ^Vec3) ---
+	vec4_get_xyz_c :: proc(v: ^Vec4, res: ^Vec3) ---
 	// Retrieves the value of the second component of the given #graphene_vec4_t.
 	@(link_name = "graphene_vec4_get_y")
 	vec4_get_y :: proc(v: ^Vec4) -> c.float ---
@@ -2056,45 +2056,117 @@ foreign lib {
 	vec4_init_from_vec4 :: proc(v: ^Vec4, src: ^Vec4) -> ^Vec4 ---
 	// Linearly interpolates @v1 and @v2 using the given @factor.
 	@(link_name = "graphene_vec4_interpolate")
-	vec4_interpolate :: proc(v1: ^Vec4, v2: ^Vec4, factor: c.double, res: ^Vec4) ---
+	vec4_interpolate_c :: proc(v1: ^Vec4, v2: ^Vec4, factor: c.double, res: ^Vec4) ---
 	// Computes the length of the given #graphene_vec4_t.
 	@(link_name = "graphene_vec4_length")
 	vec4_length :: proc(v: ^Vec4) -> c.float ---
 	// Compares each component of the two given vectors and creates a
 	// vector that contains the maximum values.
 	@(link_name = "graphene_vec4_max")
-	vec4_max :: proc(a: ^Vec4, b: ^Vec4, res: ^Vec4) ---
+	vec4_max_c :: proc(a: ^Vec4, b: ^Vec4, res: ^Vec4) ---
 	// Compares each component of the two given vectors and creates a
 	// vector that contains the minimum values.
 	@(link_name = "graphene_vec4_min")
-	vec4_min :: proc(a: ^Vec4, b: ^Vec4, res: ^Vec4) ---
+	vec4_min_c :: proc(a: ^Vec4, b: ^Vec4, res: ^Vec4) ---
 	// Multiplies each component of the two given vectors.
 	@(link_name = "graphene_vec4_multiply")
-	vec4_multiply :: proc(a: ^Vec4, b: ^Vec4, res: ^Vec4) ---
+	vec4_multiply_c :: proc(a: ^Vec4, b: ^Vec4, res: ^Vec4) ---
 	// Compares the two given #graphene_vec4_t vectors and checks
 	// whether their values are within the given @epsilon.
 	@(link_name = "graphene_vec4_near")
 	vec4_near :: proc(v1: ^Vec4, v2: ^Vec4, epsilon: c.float) -> b32 ---
 	// Negates the given #graphene_vec4_t.
 	@(link_name = "graphene_vec4_negate")
-	vec4_negate :: proc(v: ^Vec4, res: ^Vec4) ---
+	vec4_negate_c :: proc(v: ^Vec4, res: ^Vec4) ---
 	// Normalizes the given #graphene_vec4_t.
 	@(link_name = "graphene_vec4_normalize")
-	vec4_normalize :: proc(v: ^Vec4, res: ^Vec4) ---
+	vec4_normalize_c :: proc(v: ^Vec4, res: ^Vec4) ---
 	// Multiplies all components of the given vector with the given scalar @factor.
 	@(link_name = "graphene_vec4_scale")
-	vec4_scale :: proc(v: ^Vec4, factor: c.float, res: ^Vec4) ---
+	vec4_scale_c :: proc(v: ^Vec4, factor: c.float, res: ^Vec4) ---
 	// Subtracts from each component of the first operand @a the
 	// corresponding component of the second operand @b and places
 	// each result into the components of @res.
 	@(link_name = "graphene_vec4_subtract")
-	vec4_subtract :: proc(a: ^Vec4, b: ^Vec4, res: ^Vec4) ---
+	vec4_subtract_c :: proc(a: ^Vec4, b: ^Vec4, res: ^Vec4) ---
 	// Stores the components of the given #graphene_vec4_t into an array
 	// of floating point values.
 	@(link_name = "graphene_vec4_to_float")
 	vec4_to_float :: proc(v: ^Vec4, dest: ^[4]c.float) ---
 }
 
+box_expand_vals :: proc(box: ^Box, point: ^Point3D) -> Box {
+	out_res: Box
+	box_expand_c(box, point, &out_res)
+	return out_res
+}
+box_expand :: proc {
+	box_expand_c,
+	box_expand_vals,
+}
+box_expand_scalar_vals :: proc(box: ^Box, scalar: c.float) -> Box {
+	out_res: Box
+	box_expand_scalar_c(box, scalar, &out_res)
+	return out_res
+}
+box_expand_scalar :: proc {
+	box_expand_scalar_c,
+	box_expand_scalar_vals,
+}
+box_expand_vec3_vals :: proc(box: ^Box, vec: ^Vec3) -> Box {
+	out_res: Box
+	box_expand_vec3_c(box, vec, &out_res)
+	return out_res
+}
+box_expand_vec3 :: proc {
+	box_expand_vec3_c,
+	box_expand_vec3_vals,
+}
+box_get_bounding_sphere_vals :: proc(box: ^Box) -> Sphere {
+	out_sphere: Sphere
+	box_get_bounding_sphere_c(box, &out_sphere)
+	return out_sphere
+}
+box_get_bounding_sphere :: proc {
+	box_get_bounding_sphere_c,
+	box_get_bounding_sphere_vals,
+}
+box_get_center_vals :: proc(box: ^Box) -> Point3D {
+	out_center: Point3D
+	box_get_center_c(box, &out_center)
+	return out_center
+}
+box_get_center :: proc {
+	box_get_center_c,
+	box_get_center_vals,
+}
+box_get_max_vals :: proc(box: ^Box) -> Point3D {
+	out_max_: Point3D
+	box_get_max_c(box, &out_max_)
+	return out_max_
+}
+box_get_max :: proc {
+	box_get_max_c,
+	box_get_max_vals,
+}
+box_get_min_vals :: proc(box: ^Box) -> Point3D {
+	out_min_: Point3D
+	box_get_min_c(box, &out_min_)
+	return out_min_
+}
+box_get_min :: proc {
+	box_get_min_c,
+	box_get_min_vals,
+}
+box_get_size_vals :: proc(box: ^Box) -> Vec3 {
+	out_size: Vec3
+	box_get_size_c(box, &out_size)
+	return out_size
+}
+box_get_size :: proc {
+	box_get_size_c,
+	box_get_size_vals,
+}
 box_init_from_points_slice :: proc(box: ^Box, points: []Point3D) -> ^Box {
 	return box_init_from_points_c(box, c.uint(len(points)), raw_data(points))
 }
@@ -2109,6 +2181,785 @@ box_init_from_vectors :: proc {
 	box_init_from_vectors_c,
 	box_init_from_vectors_slice,
 }
+box_intersection_vals :: proc(a: ^Box, b: ^Box) -> (Box, bool) {
+	out_res: Box
+	res := box_intersection_c(a, b, &out_res)
+	return out_res, bool(res)
+}
+box_intersection :: proc {
+	box_intersection_c,
+	box_intersection_vals,
+}
+box_union_vals :: proc(a: ^Box, b: ^Box) -> Box {
+	out_res: Box
+	box_union_c(a, b, &out_res)
+	return out_res
+}
+box_union :: proc {
+	box_union_c,
+	box_union_vals,
+}
+euler_reorder_vals :: proc(e: ^Euler, order: EulerOrder) -> Euler {
+	out_res: Euler
+	euler_reorder_c(e, order, &out_res)
+	return out_res
+}
+euler_reorder :: proc {
+	euler_reorder_c,
+	euler_reorder_vals,
+}
+euler_to_matrix_vals :: proc(e: ^Euler) -> Matrix {
+	out_res: Matrix
+	euler_to_matrix_c(e, &out_res)
+	return out_res
+}
+euler_to_matrix :: proc {
+	euler_to_matrix_c,
+	euler_to_matrix_vals,
+}
+euler_to_quaternion_vals :: proc(e: ^Euler) -> Quaternion {
+	out_res: Quaternion
+	euler_to_quaternion_c(e, &out_res)
+	return out_res
+}
+euler_to_quaternion :: proc {
+	euler_to_quaternion_c,
+	euler_to_quaternion_vals,
+}
+euler_to_vec3_vals :: proc(e: ^Euler) -> Vec3 {
+	out_res: Vec3
+	euler_to_vec3_c(e, &out_res)
+	return out_res
+}
+euler_to_vec3 :: proc {
+	euler_to_vec3_c,
+	euler_to_vec3_vals,
+}
+matrix_decompose_vals :: proc(m: ^Matrix) -> (Vec3, Vec3, Quaternion, Vec3, Vec4, bool) {
+	out_translate: Vec3
+	out_scale: Vec3
+	out_rotate: Quaternion
+	out_shear: Vec3
+	out_perspective: Vec4
+	res := matrix_decompose_c(
+		m,
+		&out_translate,
+		&out_scale,
+		&out_rotate,
+		&out_shear,
+		&out_perspective,
+	)
+	return out_translate, out_scale, out_rotate, out_shear, out_perspective, bool(res)
+}
+matrix_decompose :: proc {
+	matrix_decompose_c,
+	matrix_decompose_vals,
+}
+matrix_get_row_vals :: proc(m: ^Matrix, index_: c.uint) -> Vec4 {
+	out_res: Vec4
+	matrix_get_row_c(m, index_, &out_res)
+	return out_res
+}
+matrix_get_row :: proc {
+	matrix_get_row_c,
+	matrix_get_row_vals,
+}
+matrix_interpolate_vals :: proc(a: ^Matrix, b: ^Matrix, factor: c.double) -> Matrix {
+	out_res: Matrix
+	matrix_interpolate_c(a, b, factor, &out_res)
+	return out_res
+}
+matrix_interpolate :: proc {
+	matrix_interpolate_c,
+	matrix_interpolate_vals,
+}
+matrix_inverse_vals :: proc(m: ^Matrix) -> (Matrix, bool) {
+	out_res: Matrix
+	res := matrix_inverse_c(m, &out_res)
+	return out_res, bool(res)
+}
+matrix_inverse :: proc {
+	matrix_inverse_c,
+	matrix_inverse_vals,
+}
+matrix_multiply_vals :: proc(a: ^Matrix, b: ^Matrix) -> Matrix {
+	out_res: Matrix
+	matrix_multiply_c(a, b, &out_res)
+	return out_res
+}
+matrix_multiply :: proc {
+	matrix_multiply_c,
+	matrix_multiply_vals,
+}
+matrix_normalize_vals :: proc(m: ^Matrix) -> Matrix {
+	out_res: Matrix
+	matrix_normalize_c(m, &out_res)
+	return out_res
+}
+matrix_normalize :: proc {
+	matrix_normalize_c,
+	matrix_normalize_vals,
+}
+matrix_perspective_vals :: proc(m: ^Matrix, depth: c.float) -> Matrix {
+	out_res: Matrix
+	matrix_perspective_c(m, depth, &out_res)
+	return out_res
+}
+matrix_perspective :: proc {
+	matrix_perspective_c,
+	matrix_perspective_vals,
+}
+matrix_project_point_vals :: proc(m: ^Matrix, p: ^Point) -> Point {
+	out_res: Point
+	matrix_project_point_c(m, p, &out_res)
+	return out_res
+}
+matrix_project_point :: proc {
+	matrix_project_point_c,
+	matrix_project_point_vals,
+}
+matrix_project_rect_vals :: proc(m: ^Matrix, r: ^Rect) -> Quad {
+	out_res: Quad
+	matrix_project_rect_c(m, r, &out_res)
+	return out_res
+}
+matrix_project_rect :: proc {
+	matrix_project_rect_c,
+	matrix_project_rect_vals,
+}
+matrix_project_rect_bounds_vals :: proc(m: ^Matrix, r: ^Rect) -> Rect {
+	out_res: Rect
+	matrix_project_rect_bounds_c(m, r, &out_res)
+	return out_res
+}
+matrix_project_rect_bounds :: proc {
+	matrix_project_rect_bounds_c,
+	matrix_project_rect_bounds_vals,
+}
+matrix_to_2d_vals :: proc(
+	m: ^Matrix,
+) -> (
+	c.double,
+	c.double,
+	c.double,
+	c.double,
+	c.double,
+	c.double,
+	bool,
+) {
+	out_xx: c.double
+	out_yx: c.double
+	out_xy: c.double
+	out_yy: c.double
+	out_x_0: c.double
+	out_y_0: c.double
+	res := matrix_to_2d_c(m, &out_xx, &out_yx, &out_xy, &out_yy, &out_x_0, &out_y_0)
+	return out_xx, out_yx, out_xy, out_yy, out_x_0, out_y_0, bool(res)
+}
+matrix_to_2d :: proc {
+	matrix_to_2d_c,
+	matrix_to_2d_vals,
+}
+matrix_transform_bounds_vals :: proc(m: ^Matrix, r: ^Rect) -> Rect {
+	out_res: Rect
+	matrix_transform_bounds_c(m, r, &out_res)
+	return out_res
+}
+matrix_transform_bounds :: proc {
+	matrix_transform_bounds_c,
+	matrix_transform_bounds_vals,
+}
+matrix_transform_box_vals :: proc(m: ^Matrix, b: ^Box) -> Box {
+	out_res: Box
+	matrix_transform_box_c(m, b, &out_res)
+	return out_res
+}
+matrix_transform_box :: proc {
+	matrix_transform_box_c,
+	matrix_transform_box_vals,
+}
+matrix_transform_point_vals :: proc(m: ^Matrix, p: ^Point) -> Point {
+	out_res: Point
+	matrix_transform_point_c(m, p, &out_res)
+	return out_res
+}
+matrix_transform_point :: proc {
+	matrix_transform_point_c,
+	matrix_transform_point_vals,
+}
+matrix_transform_point3d_vals :: proc(m: ^Matrix, p: ^Point3D) -> Point3D {
+	out_res: Point3D
+	matrix_transform_point3d_c(m, p, &out_res)
+	return out_res
+}
+matrix_transform_point3d :: proc {
+	matrix_transform_point3d_c,
+	matrix_transform_point3d_vals,
+}
+matrix_transform_ray_vals :: proc(m: ^Matrix, r: ^Ray) -> Ray {
+	out_res: Ray
+	matrix_transform_ray_c(m, r, &out_res)
+	return out_res
+}
+matrix_transform_ray :: proc {
+	matrix_transform_ray_c,
+	matrix_transform_ray_vals,
+}
+matrix_transform_rect_vals :: proc(m: ^Matrix, r: ^Rect) -> Quad {
+	out_res: Quad
+	matrix_transform_rect_c(m, r, &out_res)
+	return out_res
+}
+matrix_transform_rect :: proc {
+	matrix_transform_rect_c,
+	matrix_transform_rect_vals,
+}
+matrix_transform_sphere_vals :: proc(m: ^Matrix, s: ^Sphere) -> Sphere {
+	out_res: Sphere
+	matrix_transform_sphere_c(m, s, &out_res)
+	return out_res
+}
+matrix_transform_sphere :: proc {
+	matrix_transform_sphere_c,
+	matrix_transform_sphere_vals,
+}
+matrix_transform_vec3_vals :: proc(m: ^Matrix, v: ^Vec3) -> Vec3 {
+	out_res: Vec3
+	matrix_transform_vec3_c(m, v, &out_res)
+	return out_res
+}
+matrix_transform_vec3 :: proc {
+	matrix_transform_vec3_c,
+	matrix_transform_vec3_vals,
+}
+matrix_transform_vec4_vals :: proc(m: ^Matrix, v: ^Vec4) -> Vec4 {
+	out_res: Vec4
+	matrix_transform_vec4_c(m, v, &out_res)
+	return out_res
+}
+matrix_transform_vec4 :: proc {
+	matrix_transform_vec4_c,
+	matrix_transform_vec4_vals,
+}
+matrix_transpose_vals :: proc(m: ^Matrix) -> Matrix {
+	out_res: Matrix
+	matrix_transpose_c(m, &out_res)
+	return out_res
+}
+matrix_transpose :: proc {
+	matrix_transpose_c,
+	matrix_transpose_vals,
+}
+matrix_unproject_point3d_vals :: proc(
+	projection: ^Matrix,
+	modelview: ^Matrix,
+	point: ^Point3D,
+) -> Point3D {
+	out_res: Point3D
+	matrix_unproject_point3d_c(projection, modelview, point, &out_res)
+	return out_res
+}
+matrix_unproject_point3d :: proc {
+	matrix_unproject_point3d_c,
+	matrix_unproject_point3d_vals,
+}
+matrix_untransform_bounds_vals :: proc(m: ^Matrix, r: ^Rect, bounds: ^Rect) -> Rect {
+	out_res: Rect
+	matrix_untransform_bounds_c(m, r, bounds, &out_res)
+	return out_res
+}
+matrix_untransform_bounds :: proc {
+	matrix_untransform_bounds_c,
+	matrix_untransform_bounds_vals,
+}
+matrix_untransform_point_vals :: proc(m: ^Matrix, p: ^Point, bounds: ^Rect) -> (Point, bool) {
+	out_res: Point
+	res := matrix_untransform_point_c(m, p, bounds, &out_res)
+	return out_res, bool(res)
+}
+matrix_untransform_point :: proc {
+	matrix_untransform_point_c,
+	matrix_untransform_point_vals,
+}
+plane_get_normal_vals :: proc(p: ^Plane) -> Vec3 {
+	out_normal: Vec3
+	plane_get_normal_c(p, &out_normal)
+	return out_normal
+}
+plane_get_normal :: proc {
+	plane_get_normal_c,
+	plane_get_normal_vals,
+}
+plane_negate_vals :: proc(p: ^Plane) -> Plane {
+	out_res: Plane
+	plane_negate_c(p, &out_res)
+	return out_res
+}
+plane_negate :: proc {
+	plane_negate_c,
+	plane_negate_vals,
+}
+plane_normalize_vals :: proc(p: ^Plane) -> Plane {
+	out_res: Plane
+	plane_normalize_c(p, &out_res)
+	return out_res
+}
+plane_normalize :: proc {
+	plane_normalize_c,
+	plane_normalize_vals,
+}
+plane_transform_vals :: proc(p: ^Plane, matrix_: ^Matrix, normal_matrix: ^Matrix) -> Plane {
+	out_res: Plane
+	plane_transform_c(p, matrix_, normal_matrix, &out_res)
+	return out_res
+}
+plane_transform :: proc {
+	plane_transform_c,
+	plane_transform_vals,
+}
+point_distance_vals :: proc(a: ^Point, b: ^Point) -> (c.float, c.float, c.float) {
+	out_d_x: c.float
+	out_d_y: c.float
+	res := point_distance_c(a, b, &out_d_x, &out_d_y)
+	return res, out_d_x, out_d_y
+}
+point_distance :: proc {
+	point_distance_c,
+	point_distance_vals,
+}
+point_interpolate_vals :: proc(a: ^Point, b: ^Point, factor: c.double) -> Point {
+	out_res: Point
+	point_interpolate_c(a, b, factor, &out_res)
+	return out_res
+}
+point_interpolate :: proc {
+	point_interpolate_c,
+	point_interpolate_vals,
+}
+point_to_vec2_vals :: proc(p: ^Point) -> Vec2 {
+	out_v: Vec2
+	point_to_vec2_c(p, &out_v)
+	return out_v
+}
+point_to_vec2 :: proc {
+	point_to_vec2_c,
+	point_to_vec2_vals,
+}
+point3d_cross_vals :: proc(a: ^Point3D, b: ^Point3D) -> Point3D {
+	out_res: Point3D
+	point3d_cross_c(a, b, &out_res)
+	return out_res
+}
+point3d_cross :: proc {
+	point3d_cross_c,
+	point3d_cross_vals,
+}
+point3d_distance_vals :: proc(a: ^Point3D, b: ^Point3D) -> (c.float, Vec3) {
+	out_delta: Vec3
+	res := point3d_distance_c(a, b, &out_delta)
+	return res, out_delta
+}
+point3d_distance :: proc {
+	point3d_distance_c,
+	point3d_distance_vals,
+}
+point3d_interpolate_vals :: proc(a: ^Point3D, b: ^Point3D, factor: c.double) -> Point3D {
+	out_res: Point3D
+	point3d_interpolate_c(a, b, factor, &out_res)
+	return out_res
+}
+point3d_interpolate :: proc {
+	point3d_interpolate_c,
+	point3d_interpolate_vals,
+}
+point3d_normalize_vals :: proc(p: ^Point3D) -> Point3D {
+	out_res: Point3D
+	point3d_normalize_c(p, &out_res)
+	return out_res
+}
+point3d_normalize :: proc {
+	point3d_normalize_c,
+	point3d_normalize_vals,
+}
+point3d_normalize_viewport_vals :: proc(
+	p: ^Point3D,
+	viewport: ^Rect,
+	z_near: c.float,
+	z_far: c.float,
+) -> Point3D {
+	out_res: Point3D
+	point3d_normalize_viewport_c(p, viewport, z_near, z_far, &out_res)
+	return out_res
+}
+point3d_normalize_viewport :: proc {
+	point3d_normalize_viewport_c,
+	point3d_normalize_viewport_vals,
+}
+point3d_scale_vals :: proc(p: ^Point3D, factor: c.float) -> Point3D {
+	out_res: Point3D
+	point3d_scale_c(p, factor, &out_res)
+	return out_res
+}
+point3d_scale :: proc {
+	point3d_scale_c,
+	point3d_scale_vals,
+}
+point3d_to_vec3_vals :: proc(p: ^Point3D) -> Vec3 {
+	out_v: Vec3
+	point3d_to_vec3_c(p, &out_v)
+	return out_v
+}
+point3d_to_vec3 :: proc {
+	point3d_to_vec3_c,
+	point3d_to_vec3_vals,
+}
+quad_bounds_vals :: proc(q: ^Quad) -> Rect {
+	out_r: Rect
+	quad_bounds_c(q, &out_r)
+	return out_r
+}
+quad_bounds :: proc {
+	quad_bounds_c,
+	quad_bounds_vals,
+}
+quaternion_add_vals :: proc(a: ^Quaternion, b: ^Quaternion) -> Quaternion {
+	out_res: Quaternion
+	quaternion_add_c(a, b, &out_res)
+	return out_res
+}
+quaternion_add :: proc {
+	quaternion_add_c,
+	quaternion_add_vals,
+}
+quaternion_invert_vals :: proc(q: ^Quaternion) -> Quaternion {
+	out_res: Quaternion
+	quaternion_invert_c(q, &out_res)
+	return out_res
+}
+quaternion_invert :: proc {
+	quaternion_invert_c,
+	quaternion_invert_vals,
+}
+quaternion_multiply_vals :: proc(a: ^Quaternion, b: ^Quaternion) -> Quaternion {
+	out_res: Quaternion
+	quaternion_multiply_c(a, b, &out_res)
+	return out_res
+}
+quaternion_multiply :: proc {
+	quaternion_multiply_c,
+	quaternion_multiply_vals,
+}
+quaternion_normalize_vals :: proc(q: ^Quaternion) -> Quaternion {
+	out_res: Quaternion
+	quaternion_normalize_c(q, &out_res)
+	return out_res
+}
+quaternion_normalize :: proc {
+	quaternion_normalize_c,
+	quaternion_normalize_vals,
+}
+quaternion_scale_vals :: proc(q: ^Quaternion, factor: c.float) -> Quaternion {
+	out_res: Quaternion
+	quaternion_scale_c(q, factor, &out_res)
+	return out_res
+}
+quaternion_scale :: proc {
+	quaternion_scale_c,
+	quaternion_scale_vals,
+}
+quaternion_slerp_vals :: proc(a: ^Quaternion, b: ^Quaternion, factor: c.float) -> Quaternion {
+	out_res: Quaternion
+	quaternion_slerp_c(a, b, factor, &out_res)
+	return out_res
+}
+quaternion_slerp :: proc {
+	quaternion_slerp_c,
+	quaternion_slerp_vals,
+}
+quaternion_to_angle_vec3_vals :: proc(q: ^Quaternion) -> (c.float, Vec3) {
+	out_angle: c.float
+	out_axis: Vec3
+	quaternion_to_angle_vec3_c(q, &out_angle, &out_axis)
+	return out_angle, out_axis
+}
+quaternion_to_angle_vec3 :: proc {
+	quaternion_to_angle_vec3_c,
+	quaternion_to_angle_vec3_vals,
+}
+quaternion_to_angles_vals :: proc(q: ^Quaternion) -> (c.float, c.float, c.float) {
+	out_deg_x: c.float
+	out_deg_y: c.float
+	out_deg_z: c.float
+	quaternion_to_angles_c(q, &out_deg_x, &out_deg_y, &out_deg_z)
+	return out_deg_x, out_deg_y, out_deg_z
+}
+quaternion_to_angles :: proc {
+	quaternion_to_angles_c,
+	quaternion_to_angles_vals,
+}
+quaternion_to_matrix_vals :: proc(q: ^Quaternion) -> Matrix {
+	out_m: Matrix
+	quaternion_to_matrix_c(q, &out_m)
+	return out_m
+}
+quaternion_to_matrix :: proc {
+	quaternion_to_matrix_c,
+	quaternion_to_matrix_vals,
+}
+quaternion_to_radians_vals :: proc(q: ^Quaternion) -> (c.float, c.float, c.float) {
+	out_rad_x: c.float
+	out_rad_y: c.float
+	out_rad_z: c.float
+	quaternion_to_radians_c(q, &out_rad_x, &out_rad_y, &out_rad_z)
+	return out_rad_x, out_rad_y, out_rad_z
+}
+quaternion_to_radians :: proc {
+	quaternion_to_radians_c,
+	quaternion_to_radians_vals,
+}
+quaternion_to_vec4_vals :: proc(q: ^Quaternion) -> Vec4 {
+	out_res: Vec4
+	quaternion_to_vec4_c(q, &out_res)
+	return out_res
+}
+quaternion_to_vec4 :: proc {
+	quaternion_to_vec4_c,
+	quaternion_to_vec4_vals,
+}
+ray_get_closest_point_to_point_vals :: proc(r: ^Ray, p: ^Point3D) -> Point3D {
+	out_res: Point3D
+	ray_get_closest_point_to_point_c(r, p, &out_res)
+	return out_res
+}
+ray_get_closest_point_to_point :: proc {
+	ray_get_closest_point_to_point_c,
+	ray_get_closest_point_to_point_vals,
+}
+ray_get_direction_vals :: proc(r: ^Ray) -> Vec3 {
+	out_direction: Vec3
+	ray_get_direction_c(r, &out_direction)
+	return out_direction
+}
+ray_get_direction :: proc {
+	ray_get_direction_c,
+	ray_get_direction_vals,
+}
+ray_get_origin_vals :: proc(r: ^Ray) -> Point3D {
+	out_origin: Point3D
+	ray_get_origin_c(r, &out_origin)
+	return out_origin
+}
+ray_get_origin :: proc {
+	ray_get_origin_c,
+	ray_get_origin_vals,
+}
+ray_get_position_at_vals :: proc(r: ^Ray, t: c.float) -> Point3D {
+	out_position: Point3D
+	ray_get_position_at_c(r, t, &out_position)
+	return out_position
+}
+ray_get_position_at :: proc {
+	ray_get_position_at_c,
+	ray_get_position_at_vals,
+}
+ray_intersect_box_vals :: proc(r: ^Ray, b: ^Box) -> (RayIntersectionKind, c.float) {
+	out_t_out: c.float
+	res := ray_intersect_box_c(r, b, &out_t_out)
+	return res, out_t_out
+}
+ray_intersect_box :: proc {
+	ray_intersect_box_c,
+	ray_intersect_box_vals,
+}
+ray_intersect_sphere_vals :: proc(r: ^Ray, s: ^Sphere) -> (RayIntersectionKind, c.float) {
+	out_t_out: c.float
+	res := ray_intersect_sphere_c(r, s, &out_t_out)
+	return res, out_t_out
+}
+ray_intersect_sphere :: proc {
+	ray_intersect_sphere_c,
+	ray_intersect_sphere_vals,
+}
+ray_intersect_triangle_vals :: proc(r: ^Ray, t: ^Triangle) -> (RayIntersectionKind, c.float) {
+	out_t_out: c.float
+	res := ray_intersect_triangle_c(r, t, &out_t_out)
+	return res, out_t_out
+}
+ray_intersect_triangle :: proc {
+	ray_intersect_triangle_c,
+	ray_intersect_triangle_vals,
+}
+rect_expand_vals :: proc(r: ^Rect, p: ^Point) -> Rect {
+	out_res: Rect
+	rect_expand_c(r, p, &out_res)
+	return out_res
+}
+rect_expand :: proc {
+	rect_expand_c,
+	rect_expand_vals,
+}
+rect_get_bottom_left_vals :: proc(r: ^Rect) -> Point {
+	out_p: Point
+	rect_get_bottom_left_c(r, &out_p)
+	return out_p
+}
+rect_get_bottom_left :: proc {
+	rect_get_bottom_left_c,
+	rect_get_bottom_left_vals,
+}
+rect_get_bottom_right_vals :: proc(r: ^Rect) -> Point {
+	out_p: Point
+	rect_get_bottom_right_c(r, &out_p)
+	return out_p
+}
+rect_get_bottom_right :: proc {
+	rect_get_bottom_right_c,
+	rect_get_bottom_right_vals,
+}
+rect_get_center_vals :: proc(r: ^Rect) -> Point {
+	out_p: Point
+	rect_get_center_c(r, &out_p)
+	return out_p
+}
+rect_get_center :: proc {
+	rect_get_center_c,
+	rect_get_center_vals,
+}
+rect_get_top_left_vals :: proc(r: ^Rect) -> Point {
+	out_p: Point
+	rect_get_top_left_c(r, &out_p)
+	return out_p
+}
+rect_get_top_left :: proc {
+	rect_get_top_left_c,
+	rect_get_top_left_vals,
+}
+rect_get_top_right_vals :: proc(r: ^Rect) -> Point {
+	out_p: Point
+	rect_get_top_right_c(r, &out_p)
+	return out_p
+}
+rect_get_top_right :: proc {
+	rect_get_top_right_c,
+	rect_get_top_right_vals,
+}
+rect_inset_r_vals :: proc(r: ^Rect, d_x: c.float, d_y: c.float) -> Rect {
+	out_res: Rect
+	rect_inset_r_c(r, d_x, d_y, &out_res)
+	return out_res
+}
+rect_inset_r :: proc {
+	rect_inset_r_c,
+	rect_inset_r_vals,
+}
+rect_interpolate_vals :: proc(a: ^Rect, b: ^Rect, factor: c.double) -> Rect {
+	out_res: Rect
+	rect_interpolate_c(a, b, factor, &out_res)
+	return out_res
+}
+rect_interpolate :: proc {
+	rect_interpolate_c,
+	rect_interpolate_vals,
+}
+rect_intersection_vals :: proc(a: ^Rect, b: ^Rect) -> (Rect, bool) {
+	out_res: Rect
+	res := rect_intersection_c(a, b, &out_res)
+	return out_res, bool(res)
+}
+rect_intersection :: proc {
+	rect_intersection_c,
+	rect_intersection_vals,
+}
+rect_normalize_r_vals :: proc(r: ^Rect) -> Rect {
+	out_res: Rect
+	rect_normalize_r_c(r, &out_res)
+	return out_res
+}
+rect_normalize_r :: proc {
+	rect_normalize_r_c,
+	rect_normalize_r_vals,
+}
+rect_offset_r_vals :: proc(r: ^Rect, d_x: c.float, d_y: c.float) -> Rect {
+	out_res: Rect
+	rect_offset_r_c(r, d_x, d_y, &out_res)
+	return out_res
+}
+rect_offset_r :: proc {
+	rect_offset_r_c,
+	rect_offset_r_vals,
+}
+rect_round_vals :: proc(r: ^Rect) -> Rect {
+	out_res: Rect
+	rect_round_c(r, &out_res)
+	return out_res
+}
+rect_round :: proc {
+	rect_round_c,
+	rect_round_vals,
+}
+rect_round_extents_vals :: proc(r: ^Rect) -> Rect {
+	out_res: Rect
+	rect_round_extents_c(r, &out_res)
+	return out_res
+}
+rect_round_extents :: proc {
+	rect_round_extents_c,
+	rect_round_extents_vals,
+}
+rect_scale_vals :: proc(r: ^Rect, s_h: c.float, s_v: c.float) -> Rect {
+	out_res: Rect
+	rect_scale_c(r, s_h, s_v, &out_res)
+	return out_res
+}
+rect_scale :: proc {
+	rect_scale_c,
+	rect_scale_vals,
+}
+rect_union_vals :: proc(a: ^Rect, b: ^Rect) -> Rect {
+	out_res: Rect
+	rect_union_c(a, b, &out_res)
+	return out_res
+}
+rect_union :: proc {
+	rect_union_c,
+	rect_union_vals,
+}
+size_interpolate_vals :: proc(a: ^Size, b: ^Size, factor: c.double) -> Size {
+	out_res: Size
+	size_interpolate_c(a, b, factor, &out_res)
+	return out_res
+}
+size_interpolate :: proc {
+	size_interpolate_c,
+	size_interpolate_vals,
+}
+size_scale_vals :: proc(s: ^Size, factor: c.float) -> Size {
+	out_res: Size
+	size_scale_c(s, factor, &out_res)
+	return out_res
+}
+size_scale :: proc {
+	size_scale_c,
+	size_scale_vals,
+}
+sphere_get_bounding_box_vals :: proc(s: ^Sphere) -> Box {
+	out_box: Box
+	sphere_get_bounding_box_c(s, &out_box)
+	return out_box
+}
+sphere_get_bounding_box :: proc {
+	sphere_get_bounding_box_c,
+	sphere_get_bounding_box_vals,
+}
+sphere_get_center_vals :: proc(s: ^Sphere) -> Point3D {
+	out_center: Point3D
+	sphere_get_center_c(s, &out_center)
+	return out_center
+}
+sphere_get_center :: proc {
+	sphere_get_center_c,
+	sphere_get_center_vals,
+}
 sphere_init_from_points_slice :: proc(s: ^Sphere, points: []Point3D, center: ^Point3D) -> ^Sphere {
 	return sphere_init_from_points_c(s, c.uint(len(points)), raw_data(points), center)
 }
@@ -2122,4 +2973,440 @@ sphere_init_from_vectors_slice :: proc(s: ^Sphere, vectors: []Vec3, center: ^Poi
 sphere_init_from_vectors :: proc {
 	sphere_init_from_vectors_c,
 	sphere_init_from_vectors_slice,
+}
+sphere_translate_vals :: proc(s: ^Sphere, point: ^Point3D) -> Sphere {
+	out_res: Sphere
+	sphere_translate_c(s, point, &out_res)
+	return out_res
+}
+sphere_translate :: proc {
+	sphere_translate_c,
+	sphere_translate_vals,
+}
+triangle_get_barycoords_vals :: proc(t: ^Triangle, p: ^Point3D) -> (Vec2, bool) {
+	out_res: Vec2
+	res := triangle_get_barycoords_c(t, p, &out_res)
+	return out_res, bool(res)
+}
+triangle_get_barycoords :: proc {
+	triangle_get_barycoords_c,
+	triangle_get_barycoords_vals,
+}
+triangle_get_bounding_box_vals :: proc(t: ^Triangle) -> Box {
+	out_res: Box
+	triangle_get_bounding_box_c(t, &out_res)
+	return out_res
+}
+triangle_get_bounding_box :: proc {
+	triangle_get_bounding_box_c,
+	triangle_get_bounding_box_vals,
+}
+triangle_get_midpoint_vals :: proc(t: ^Triangle) -> Point3D {
+	out_res: Point3D
+	triangle_get_midpoint_c(t, &out_res)
+	return out_res
+}
+triangle_get_midpoint :: proc {
+	triangle_get_midpoint_c,
+	triangle_get_midpoint_vals,
+}
+triangle_get_normal_vals :: proc(t: ^Triangle) -> Vec3 {
+	out_res: Vec3
+	triangle_get_normal_c(t, &out_res)
+	return out_res
+}
+triangle_get_normal :: proc {
+	triangle_get_normal_c,
+	triangle_get_normal_vals,
+}
+triangle_get_plane_vals :: proc(t: ^Triangle) -> Plane {
+	out_res: Plane
+	triangle_get_plane_c(t, &out_res)
+	return out_res
+}
+triangle_get_plane :: proc {
+	triangle_get_plane_c,
+	triangle_get_plane_vals,
+}
+triangle_get_points_vals :: proc(t: ^Triangle) -> (Point3D, Point3D, Point3D) {
+	out_a: Point3D
+	out_b: Point3D
+	out_c_: Point3D
+	triangle_get_points_c(t, &out_a, &out_b, &out_c_)
+	return out_a, out_b, out_c_
+}
+triangle_get_points :: proc {
+	triangle_get_points_c,
+	triangle_get_points_vals,
+}
+triangle_get_uv_vals :: proc(
+	t: ^Triangle,
+	p: ^Point3D,
+	uv_a: ^Vec2,
+	uv_b: ^Vec2,
+	uv_c: ^Vec2,
+) -> (
+	Vec2,
+	bool,
+) {
+	out_res: Vec2
+	res := triangle_get_uv_c(t, p, uv_a, uv_b, uv_c, &out_res)
+	return out_res, bool(res)
+}
+triangle_get_uv :: proc {
+	triangle_get_uv_c,
+	triangle_get_uv_vals,
+}
+triangle_get_vertices_vals :: proc(t: ^Triangle) -> (Vec3, Vec3, Vec3) {
+	out_a: Vec3
+	out_b: Vec3
+	out_c_: Vec3
+	triangle_get_vertices_c(t, &out_a, &out_b, &out_c_)
+	return out_a, out_b, out_c_
+}
+triangle_get_vertices :: proc {
+	triangle_get_vertices_c,
+	triangle_get_vertices_vals,
+}
+vec2_add_vals :: proc(a: ^Vec2, b: ^Vec2) -> Vec2 {
+	out_res: Vec2
+	vec2_add_c(a, b, &out_res)
+	return out_res
+}
+vec2_add :: proc {
+	vec2_add_c,
+	vec2_add_vals,
+}
+vec2_divide_vals :: proc(a: ^Vec2, b: ^Vec2) -> Vec2 {
+	out_res: Vec2
+	vec2_divide_c(a, b, &out_res)
+	return out_res
+}
+vec2_divide :: proc {
+	vec2_divide_c,
+	vec2_divide_vals,
+}
+vec2_interpolate_vals :: proc(v1: ^Vec2, v2: ^Vec2, factor: c.double) -> Vec2 {
+	out_res: Vec2
+	vec2_interpolate_c(v1, v2, factor, &out_res)
+	return out_res
+}
+vec2_interpolate :: proc {
+	vec2_interpolate_c,
+	vec2_interpolate_vals,
+}
+vec2_max_vals :: proc(a: ^Vec2, b: ^Vec2) -> Vec2 {
+	out_res: Vec2
+	vec2_max_c(a, b, &out_res)
+	return out_res
+}
+vec2_max :: proc {
+	vec2_max_c,
+	vec2_max_vals,
+}
+vec2_min_vals :: proc(a: ^Vec2, b: ^Vec2) -> Vec2 {
+	out_res: Vec2
+	vec2_min_c(a, b, &out_res)
+	return out_res
+}
+vec2_min :: proc {
+	vec2_min_c,
+	vec2_min_vals,
+}
+vec2_multiply_vals :: proc(a: ^Vec2, b: ^Vec2) -> Vec2 {
+	out_res: Vec2
+	vec2_multiply_c(a, b, &out_res)
+	return out_res
+}
+vec2_multiply :: proc {
+	vec2_multiply_c,
+	vec2_multiply_vals,
+}
+vec2_negate_vals :: proc(v: ^Vec2) -> Vec2 {
+	out_res: Vec2
+	vec2_negate_c(v, &out_res)
+	return out_res
+}
+vec2_negate :: proc {
+	vec2_negate_c,
+	vec2_negate_vals,
+}
+vec2_normalize_vals :: proc(v: ^Vec2) -> Vec2 {
+	out_res: Vec2
+	vec2_normalize_c(v, &out_res)
+	return out_res
+}
+vec2_normalize :: proc {
+	vec2_normalize_c,
+	vec2_normalize_vals,
+}
+vec2_scale_vals :: proc(v: ^Vec2, factor: c.float) -> Vec2 {
+	out_res: Vec2
+	vec2_scale_c(v, factor, &out_res)
+	return out_res
+}
+vec2_scale :: proc {
+	vec2_scale_c,
+	vec2_scale_vals,
+}
+vec2_subtract_vals :: proc(a: ^Vec2, b: ^Vec2) -> Vec2 {
+	out_res: Vec2
+	vec2_subtract_c(a, b, &out_res)
+	return out_res
+}
+vec2_subtract :: proc {
+	vec2_subtract_c,
+	vec2_subtract_vals,
+}
+vec3_add_vals :: proc(a: ^Vec3, b: ^Vec3) -> Vec3 {
+	out_res: Vec3
+	vec3_add_c(a, b, &out_res)
+	return out_res
+}
+vec3_add :: proc {
+	vec3_add_c,
+	vec3_add_vals,
+}
+vec3_cross_vals :: proc(a: ^Vec3, b: ^Vec3) -> Vec3 {
+	out_res: Vec3
+	vec3_cross_c(a, b, &out_res)
+	return out_res
+}
+vec3_cross :: proc {
+	vec3_cross_c,
+	vec3_cross_vals,
+}
+vec3_divide_vals :: proc(a: ^Vec3, b: ^Vec3) -> Vec3 {
+	out_res: Vec3
+	vec3_divide_c(a, b, &out_res)
+	return out_res
+}
+vec3_divide :: proc {
+	vec3_divide_c,
+	vec3_divide_vals,
+}
+vec3_get_xy_vals :: proc(v: ^Vec3) -> Vec2 {
+	out_res: Vec2
+	vec3_get_xy_c(v, &out_res)
+	return out_res
+}
+vec3_get_xy :: proc {
+	vec3_get_xy_c,
+	vec3_get_xy_vals,
+}
+vec3_get_xy0_vals :: proc(v: ^Vec3) -> Vec3 {
+	out_res: Vec3
+	vec3_get_xy0_c(v, &out_res)
+	return out_res
+}
+vec3_get_xy0 :: proc {
+	vec3_get_xy0_c,
+	vec3_get_xy0_vals,
+}
+vec3_get_xyz0_vals :: proc(v: ^Vec3) -> Vec4 {
+	out_res: Vec4
+	vec3_get_xyz0_c(v, &out_res)
+	return out_res
+}
+vec3_get_xyz0 :: proc {
+	vec3_get_xyz0_c,
+	vec3_get_xyz0_vals,
+}
+vec3_get_xyz1_vals :: proc(v: ^Vec3) -> Vec4 {
+	out_res: Vec4
+	vec3_get_xyz1_c(v, &out_res)
+	return out_res
+}
+vec3_get_xyz1 :: proc {
+	vec3_get_xyz1_c,
+	vec3_get_xyz1_vals,
+}
+vec3_get_xyzw_vals :: proc(v: ^Vec3, w: c.float) -> Vec4 {
+	out_res: Vec4
+	vec3_get_xyzw_c(v, w, &out_res)
+	return out_res
+}
+vec3_get_xyzw :: proc {
+	vec3_get_xyzw_c,
+	vec3_get_xyzw_vals,
+}
+vec3_interpolate_vals :: proc(v1: ^Vec3, v2: ^Vec3, factor: c.double) -> Vec3 {
+	out_res: Vec3
+	vec3_interpolate_c(v1, v2, factor, &out_res)
+	return out_res
+}
+vec3_interpolate :: proc {
+	vec3_interpolate_c,
+	vec3_interpolate_vals,
+}
+vec3_max_vals :: proc(a: ^Vec3, b: ^Vec3) -> Vec3 {
+	out_res: Vec3
+	vec3_max_c(a, b, &out_res)
+	return out_res
+}
+vec3_max :: proc {
+	vec3_max_c,
+	vec3_max_vals,
+}
+vec3_min_vals :: proc(a: ^Vec3, b: ^Vec3) -> Vec3 {
+	out_res: Vec3
+	vec3_min_c(a, b, &out_res)
+	return out_res
+}
+vec3_min :: proc {
+	vec3_min_c,
+	vec3_min_vals,
+}
+vec3_multiply_vals :: proc(a: ^Vec3, b: ^Vec3) -> Vec3 {
+	out_res: Vec3
+	vec3_multiply_c(a, b, &out_res)
+	return out_res
+}
+vec3_multiply :: proc {
+	vec3_multiply_c,
+	vec3_multiply_vals,
+}
+vec3_negate_vals :: proc(v: ^Vec3) -> Vec3 {
+	out_res: Vec3
+	vec3_negate_c(v, &out_res)
+	return out_res
+}
+vec3_negate :: proc {
+	vec3_negate_c,
+	vec3_negate_vals,
+}
+vec3_normalize_vals :: proc(v: ^Vec3) -> Vec3 {
+	out_res: Vec3
+	vec3_normalize_c(v, &out_res)
+	return out_res
+}
+vec3_normalize :: proc {
+	vec3_normalize_c,
+	vec3_normalize_vals,
+}
+vec3_scale_vals :: proc(v: ^Vec3, factor: c.float) -> Vec3 {
+	out_res: Vec3
+	vec3_scale_c(v, factor, &out_res)
+	return out_res
+}
+vec3_scale :: proc {
+	vec3_scale_c,
+	vec3_scale_vals,
+}
+vec3_subtract_vals :: proc(a: ^Vec3, b: ^Vec3) -> Vec3 {
+	out_res: Vec3
+	vec3_subtract_c(a, b, &out_res)
+	return out_res
+}
+vec3_subtract :: proc {
+	vec3_subtract_c,
+	vec3_subtract_vals,
+}
+vec4_add_vals :: proc(a: ^Vec4, b: ^Vec4) -> Vec4 {
+	out_res: Vec4
+	vec4_add_c(a, b, &out_res)
+	return out_res
+}
+vec4_add :: proc {
+	vec4_add_c,
+	vec4_add_vals,
+}
+vec4_divide_vals :: proc(a: ^Vec4, b: ^Vec4) -> Vec4 {
+	out_res: Vec4
+	vec4_divide_c(a, b, &out_res)
+	return out_res
+}
+vec4_divide :: proc {
+	vec4_divide_c,
+	vec4_divide_vals,
+}
+vec4_get_xy_vals :: proc(v: ^Vec4) -> Vec2 {
+	out_res: Vec2
+	vec4_get_xy_c(v, &out_res)
+	return out_res
+}
+vec4_get_xy :: proc {
+	vec4_get_xy_c,
+	vec4_get_xy_vals,
+}
+vec4_get_xyz_vals :: proc(v: ^Vec4) -> Vec3 {
+	out_res: Vec3
+	vec4_get_xyz_c(v, &out_res)
+	return out_res
+}
+vec4_get_xyz :: proc {
+	vec4_get_xyz_c,
+	vec4_get_xyz_vals,
+}
+vec4_interpolate_vals :: proc(v1: ^Vec4, v2: ^Vec4, factor: c.double) -> Vec4 {
+	out_res: Vec4
+	vec4_interpolate_c(v1, v2, factor, &out_res)
+	return out_res
+}
+vec4_interpolate :: proc {
+	vec4_interpolate_c,
+	vec4_interpolate_vals,
+}
+vec4_max_vals :: proc(a: ^Vec4, b: ^Vec4) -> Vec4 {
+	out_res: Vec4
+	vec4_max_c(a, b, &out_res)
+	return out_res
+}
+vec4_max :: proc {
+	vec4_max_c,
+	vec4_max_vals,
+}
+vec4_min_vals :: proc(a: ^Vec4, b: ^Vec4) -> Vec4 {
+	out_res: Vec4
+	vec4_min_c(a, b, &out_res)
+	return out_res
+}
+vec4_min :: proc {
+	vec4_min_c,
+	vec4_min_vals,
+}
+vec4_multiply_vals :: proc(a: ^Vec4, b: ^Vec4) -> Vec4 {
+	out_res: Vec4
+	vec4_multiply_c(a, b, &out_res)
+	return out_res
+}
+vec4_multiply :: proc {
+	vec4_multiply_c,
+	vec4_multiply_vals,
+}
+vec4_negate_vals :: proc(v: ^Vec4) -> Vec4 {
+	out_res: Vec4
+	vec4_negate_c(v, &out_res)
+	return out_res
+}
+vec4_negate :: proc {
+	vec4_negate_c,
+	vec4_negate_vals,
+}
+vec4_normalize_vals :: proc(v: ^Vec4) -> Vec4 {
+	out_res: Vec4
+	vec4_normalize_c(v, &out_res)
+	return out_res
+}
+vec4_normalize :: proc {
+	vec4_normalize_c,
+	vec4_normalize_vals,
+}
+vec4_scale_vals :: proc(v: ^Vec4, factor: c.float) -> Vec4 {
+	out_res: Vec4
+	vec4_scale_c(v, factor, &out_res)
+	return out_res
+}
+vec4_scale :: proc {
+	vec4_scale_c,
+	vec4_scale_vals,
+}
+vec4_subtract_vals :: proc(a: ^Vec4, b: ^Vec4) -> Vec4 {
+	out_res: Vec4
+	vec4_subtract_c(a, b, &out_res)
+	return out_res
+}
+vec4_subtract :: proc {
+	vec4_subtract_c,
+	vec4_subtract_vals,
 }

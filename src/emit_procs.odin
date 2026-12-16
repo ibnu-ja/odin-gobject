@@ -182,6 +182,8 @@ Proc_Overload_Wrapper :: struct {
 	name:   string,
 	params: string,
 	args:   string,
+	ret:    string,
+	body:   string,
 }
 
 Proc_Overload_Group :: struct {
@@ -500,6 +502,409 @@ build_slice_wrapper :: proc(
 }
 
 @(private)
+build_throws_wrapper :: proc(
+	r: ^Resolver,
+	ns_name: string,
+	cb: Gir_Callable,
+	odin_name: string,
+	ret: string,
+	raw_name: string,
+	used: ^map[string]bool,
+) -> (
+	wrap: Proc_Overload_Wrapper,
+	ok: bool,
+) {
+	if !cb.throws {
+		return {}, false
+	}
+	err_type := "^glib.Error"
+	if ns_name == "GLib" {
+		err_type = "^Error"
+	} else {
+		if _, has_glib := r.repos["GLib"]; !has_glib {
+			return {}, false
+		}
+		if r.active_deps != nil {
+			r.active_deps["GLib"] = true
+		}
+	}
+
+	wrap_name := fmt.aprintf("%s_err", odin_name, allocator = r.allocator)
+	if used[wrap_name] {
+		return {}, false
+	}
+	used[wrap_name] = true
+
+	pb := strings.builder_make(r.allocator)
+	ab := strings.builder_make(r.allocator)
+	first := true
+	used_names := make(map[string]bool, len(cb.params) + 2, r.allocator)
+
+	if cb.instance_param != nil {
+		iname := escape_ident(cb.instance_param.name, r.allocator)
+		if len(cb.instance_param.name) == 0 {
+			iname = "self"
+		}
+		used_names[iname] = true
+		itype := resolve_type_expr(r, ns_name, cb.instance_param.type_ref, false)
+		if len(itype) == 0 {
+			itype = "rawptr"
+		}
+		fmt.sbprintf(&pb, "%s: %s", iname, itype)
+		strings.write_string(&ab, iname)
+		first = false
+	}
+
+	for p, idx in cb.params {
+		pname := escape_ident(p.name, r.allocator)
+		if len(p.name) == 0 {
+			pname = fmt.aprintf("arg%d", idx, allocator = r.allocator)
+		}
+		if used_names[pname] {
+			pname = fmt.aprintf("%s_%d", pname, idx, allocator = r.allocator)
+		}
+		used_names[pname] = true
+
+		is_out := p.direction == .Out || p.direction == .Inout
+		ptype := resolve_type_expr(r, ns_name, p.type_ref, is_out)
+		if len(ptype) == 0 {
+			ptype = "rawptr"
+		}
+		if !first {
+			strings.write_string(&pb, ", ")
+			strings.write_string(&ab, ", ")
+		}
+		first = false
+		fmt.sbprintf(&pb, "%s: %s", pname, ptype)
+		strings.write_string(&ab, pname)
+	}
+
+	if !first {
+		strings.write_string(&ab, ", ")
+	}
+	strings.write_string(&ab, "&err")
+
+	bb := strings.builder_make(r.allocator)
+	fmt.sbprintf(&bb, "\terr: %s\n", err_type)
+	ret_type := err_type
+	if len(ret) > 0 {
+		ret_type = fmt.aprintf("(%s, %s)", ret, err_type, allocator = r.allocator)
+		fmt.sbprintf(&bb, "\tres := %s(%s)\n\treturn res, err", raw_name, strings.to_string(ab))
+	} else {
+		fmt.sbprintf(&bb, "\t%s(%s)\n\treturn err", raw_name, strings.to_string(ab))
+	}
+
+	return Proc_Overload_Wrapper {
+			name = wrap_name,
+			params = strings.to_string(pb),
+			ret = ret_type,
+			body = strings.to_string(bb),
+		},
+		true
+}
+
+@(private)
+build_out_slice_wrapper :: proc(
+	r: ^Resolver,
+	ns_name: string,
+	cb: Gir_Callable,
+	odin_name: string,
+	ret: string,
+	raw_name: string,
+	used: ^map[string]bool,
+) -> (
+	wrap: Proc_Overload_Wrapper,
+	ok: bool,
+) {
+	if cb.return_value == nil || cb.return_value.type_ref == nil {
+		return {}, false
+	}
+	ret_tr := cb.return_value.type_ref
+	if !ret_tr.is_array || ret_tr.length_index < 0 || ret_tr.length_index >= len(cb.params) {
+		return {}, false
+	}
+	if !strings.has_prefix(ret, "[^]") || len(ret) <= 3 {
+		return {}, false
+	}
+	len_idx := ret_tr.length_index
+	len_param := cb.params[len_idx]
+	if len_param.direction != .Out && len_param.direction != .Inout {
+		return {}, false
+	}
+	len_ptype := resolve_type_expr(r, ns_name, len_param.type_ref, true)
+	if !strings.has_prefix(len_ptype, "^") || !is_int_type_name(len_ptype[1:]) {
+		return {}, false
+	}
+
+	wrap_name := fmt.aprintf("%s_out_slice", odin_name, allocator = r.allocator)
+	if used[wrap_name] {
+		return {}, false
+	}
+	used[wrap_name] = true
+
+	elem := ret[3:]
+	len_inner := len_ptype[1:]
+	pb := strings.builder_make(r.allocator)
+	ab := strings.builder_make(r.allocator)
+	first_p := true
+	first_a := true
+	used_names := make(map[string]bool, len(cb.params) + 2, r.allocator)
+
+	if cb.instance_param != nil {
+		iname := escape_ident(cb.instance_param.name, r.allocator)
+		if len(cb.instance_param.name) == 0 {
+			iname = "self"
+		}
+		used_names[iname] = true
+		itype := resolve_type_expr(r, ns_name, cb.instance_param.type_ref, false)
+		if len(itype) == 0 {
+			itype = "rawptr"
+		}
+		fmt.sbprintf(&pb, "%s: %s", iname, itype)
+		strings.write_string(&ab, iname)
+		first_p = false
+		first_a = false
+	}
+
+	for p, idx in cb.params {
+		pname := escape_ident(p.name, r.allocator)
+		if len(p.name) == 0 {
+			pname = fmt.aprintf("arg%d", idx, allocator = r.allocator)
+		}
+		if used_names[pname] {
+			pname = fmt.aprintf("%s_%d", pname, idx, allocator = r.allocator)
+		}
+		used_names[pname] = true
+
+		if idx == len_idx {
+			if !first_a {
+				strings.write_string(&ab, ", ")
+			}
+			first_a = false
+			strings.write_string(&ab, "&out_len")
+			continue
+		}
+
+		is_out := p.direction == .Out || p.direction == .Inout
+		ptype := resolve_type_expr(r, ns_name, p.type_ref, is_out)
+		if len(ptype) == 0 {
+			ptype = "rawptr"
+		}
+		if !first_p {
+			strings.write_string(&pb, ", ")
+		}
+		first_p = false
+		if !first_a {
+			strings.write_string(&ab, ", ")
+		}
+		first_a = false
+		fmt.sbprintf(&pb, "%s: %s", pname, ptype)
+		strings.write_string(&ab, pname)
+	}
+
+	if cb.throws {
+		if !first_p {
+			strings.write_string(&pb, ", ")
+		}
+		if !first_a {
+			strings.write_string(&ab, ", ")
+		}
+		if ns_name == "GLib" {
+			strings.write_string(&pb, "error_: ^^Error")
+		} else if _, has_glib := r.repos["GLib"]; has_glib {
+			if r.active_deps != nil {
+				r.active_deps["GLib"] = true
+			}
+			strings.write_string(&pb, "error_: ^^glib.Error")
+		} else {
+			strings.write_string(&pb, "error_: ^rawptr")
+		}
+		strings.write_string(&ab, "error_")
+	}
+
+	bb := strings.builder_make(r.allocator)
+	fmt.sbprintf(&bb, "\tout_len: %s\n", len_inner)
+	fmt.sbprintf(&bb, "\tptr := %s(%s)\n", raw_name, strings.to_string(ab))
+	strings.write_string(&bb, "\tif ptr == nil || out_len <= 0 {\n\t\treturn nil\n\t}\n")
+	strings.write_string(&bb, "\treturn ptr[:int(out_len)]")
+
+	return Proc_Overload_Wrapper {
+			name = wrap_name,
+			params = strings.to_string(pb),
+			ret = fmt.aprintf("[]%s", elem, allocator = r.allocator),
+			body = strings.to_string(bb),
+		},
+		true
+}
+
+@(private)
+build_out_params_wrapper :: proc(
+	r: ^Resolver,
+	ns_name: string,
+	cb: Gir_Callable,
+	odin_name: string,
+	ret: string,
+	raw_name: string,
+	used: ^map[string]bool,
+) -> (
+	wrap: Proc_Overload_Wrapper,
+	ok: bool,
+) {
+	if cb.throws {
+		return {}, false
+	}
+	if cb.return_value != nil &&
+	   cb.return_value.type_ref != nil &&
+	   cb.return_value.type_ref.is_array &&
+	   cb.return_value.type_ref.length_index >= 0 {
+		return {}, false
+	}
+
+	out_inners := make(map[int]string, 4, r.allocator)
+	for p, idx in cb.params {
+		if p.direction == .Inout {
+			return {}, false
+		}
+		if p.direction != .Out {
+			continue
+		}
+		if p.type_ref == nil || p.type_ref.is_array {
+			return {}, false
+		}
+		ptype := resolve_type_expr(r, ns_name, p.type_ref, true)
+		if !strings.has_prefix(ptype, "^") || len(ptype) <= 1 || ptype == "rawptr" {
+			return {}, false
+		}
+		inner := ptype[1:]
+		if inner == "rawptr" || strings.has_prefix(inner, "proc") {
+			return {}, false
+		}
+		out_inners[idx] = inner
+	}
+	if len(out_inners) == 0 {
+		return {}, false
+	}
+
+	wrap_name := fmt.aprintf("%s_vals", odin_name, allocator = r.allocator)
+	if used[wrap_name] {
+		return {}, false
+	}
+	used[wrap_name] = true
+
+	pb := strings.builder_make(r.allocator)
+	ab := strings.builder_make(r.allocator)
+	decls := strings.builder_make(r.allocator)
+	ret_types := strings.builder_make(r.allocator)
+	ret_vals := strings.builder_make(r.allocator)
+	first_p := true
+	first_a := true
+	first_r := true
+	used_names := make(map[string]bool, len(cb.params) + 2, r.allocator)
+
+	if cb.instance_param != nil {
+		iname := escape_ident(cb.instance_param.name, r.allocator)
+		if len(cb.instance_param.name) == 0 {
+			iname = "self"
+		}
+		used_names[iname] = true
+		itype := resolve_type_expr(r, ns_name, cb.instance_param.type_ref, false)
+		if len(itype) == 0 {
+			itype = "rawptr"
+		}
+		fmt.sbprintf(&pb, "%s: %s", iname, itype)
+		strings.write_string(&ab, iname)
+		first_p = false
+		first_a = false
+	}
+
+	out_count := 0
+	for p, idx in cb.params {
+		pname := escape_ident(p.name, r.allocator)
+		if len(p.name) == 0 {
+			pname = fmt.aprintf("arg%d", idx, allocator = r.allocator)
+		}
+		if used_names[pname] {
+			pname = fmt.aprintf("%s_%d", pname, idx, allocator = r.allocator)
+		}
+		used_names[pname] = true
+
+		if inner, is_out := out_inners[idx]; is_out {
+			vname := fmt.aprintf("out_%s", pname, allocator = r.allocator)
+			fmt.sbprintf(&decls, "\t%s: %s\n", vname, inner)
+			if !first_a {
+				strings.write_string(&ab, ", ")
+			}
+			first_a = false
+			fmt.sbprintf(&ab, "&%s", vname)
+			if !first_r {
+				strings.write_string(&ret_types, ", ")
+				strings.write_string(&ret_vals, ", ")
+			}
+			first_r = false
+			strings.write_string(&ret_types, inner)
+			strings.write_string(&ret_vals, vname)
+			out_count += 1
+			continue
+		}
+
+		ptype := resolve_type_expr(r, ns_name, p.type_ref, false)
+		if len(ptype) == 0 {
+			ptype = "rawptr"
+		}
+		if !first_p {
+			strings.write_string(&pb, ", ")
+		}
+		first_p = false
+		if !first_a {
+			strings.write_string(&ab, ", ")
+		}
+		first_a = false
+		fmt.sbprintf(&pb, "%s: %s", pname, ptype)
+		strings.write_string(&ab, pname)
+	}
+
+	bb := strings.builder_make(r.allocator)
+	strings.write_string(&bb, strings.to_string(decls))
+
+	ret_str := ""
+	if len(ret) > 0 {
+		if ret == "b32" {
+			fmt.sbprintf(&bb, "\tres := %s(%s)\n", raw_name, strings.to_string(ab))
+			fmt.sbprintf(&ret_types, ", bool")
+			fmt.sbprintf(&ret_vals, ", bool(res)")
+			ret_str = fmt.aprintf("(%s)", strings.to_string(ret_types), allocator = r.allocator)
+		} else {
+			fmt.sbprintf(&bb, "\tres := %s(%s)\n", raw_name, strings.to_string(ab))
+			ret_str = fmt.aprintf("(%s, %s)", ret, strings.to_string(ret_types), allocator = r.allocator)
+			fmt.sbprintf(&bb, "\treturn res, %s", strings.to_string(ret_vals))
+			return Proc_Overload_Wrapper {
+					name = wrap_name,
+					params = strings.to_string(pb),
+					ret = ret_str,
+					body = strings.to_string(bb),
+				},
+				true
+		}
+	} else {
+		fmt.sbprintf(&bb, "\t%s(%s)\n", raw_name, strings.to_string(ab))
+		if out_count > 1 {
+			ret_str = fmt.aprintf("(%s)", strings.to_string(ret_types), allocator = r.allocator)
+		} else {
+			ret_str = strings.to_string(ret_types)
+		}
+	}
+	fmt.sbprintf(&bb, "\treturn %s", strings.to_string(ret_vals))
+
+	return Proc_Overload_Wrapper {
+			name = wrap_name,
+			params = strings.to_string(pb),
+			ret = ret_str,
+			body = strings.to_string(bb),
+		},
+		true
+}
+
+@(private)
 build_proc_overload_group :: proc(
 	r: ^Resolver,
 	ns_name: string,
@@ -521,12 +926,21 @@ build_proc_overload_group :: proc(
 		return {}, false
 	}
 
-	wrappers := make([dynamic]Proc_Overload_Wrapper, 0, 2, r.allocator)
+	wrappers := make([dynamic]Proc_Overload_Wrapper, 0, 5, r.allocator)
 	if sw, sok := build_cstrv_wrapper(r, ns_name, cb, odin_name, used); sok {
 		append(&wrappers, sw)
 	}
 	if lv, lok := build_slice_wrapper(r, ns_name, cb, odin_name, used); lok {
 		append(&wrappers, lv)
+	}
+	if tw, tok := build_throws_wrapper(r, ns_name, cb, odin_name, ret, raw_name, used); tok {
+		append(&wrappers, tw)
+	}
+	if os, ook := build_out_slice_wrapper(r, ns_name, cb, odin_name, ret, raw_name, used); ook {
+		append(&wrappers, os)
+	}
+	if ov, vok := build_out_params_wrapper(r, ns_name, cb, odin_name, ret, raw_name, used); vok {
+		append(&wrappers, ov)
 	}
 	if len(wrappers) == 0 {
 		return {}, false
@@ -542,6 +956,55 @@ build_proc_overload_group :: proc(
 		true
 }
 
+@(private)
+is_ancestor_class :: proc(
+	r: ^Resolver,
+	ns_name: string,
+	child_class_name: string,
+	ret_tr: ^Gir_Type_Ref,
+) -> bool {
+	if ret_tr == nil || ret_tr.is_array || len(ret_tr.name) == 0 {
+		return false
+	}
+	ret_ns := ns_name
+	ret_name := ret_tr.name
+	if dot := strings.index_byte(ret_name, '.'); dot >= 0 {
+		ret_ns = ret_name[:dot]
+		ret_name = ret_name[dot + 1:]
+	}
+
+	cur_ns := ns_name
+	cur_name := child_class_name
+	for _ in 0 ..< 32 {
+		repo, ok := r.repos[cur_ns]
+		if !ok {
+			return false
+		}
+		found_parent := ""
+		for cl in repo.namespace.classes {
+			if cl.name == cur_name {
+				found_parent = cl.parent
+				break
+			}
+		}
+		if len(found_parent) == 0 {
+			return false
+		}
+		p_ns := cur_ns
+		p_name := found_parent
+		if dot := strings.index_byte(p_name, '.'); dot >= 0 {
+			p_ns = p_name[:dot]
+			p_name = p_name[dot + 1:]
+		}
+		if p_ns == ret_ns && p_name == ret_name {
+			return true
+		}
+		cur_ns = p_ns
+		cur_name = p_name
+	}
+	return false
+}
+
 emit_callable_decl :: proc(
 	w: ^Writer,
 	r: ^Resolver,
@@ -550,6 +1013,8 @@ emit_callable_decl :: proc(
 	used: ^map[string]bool,
 	seen_links: ^map[string]bool,
 	overloads: ^[dynamic]Proc_Overload_Group = nil,
+	owner_class_name := "",
+	owner_type := "",
 ) {
 	if len(cb.c_identifier) == 0 || !cb.introspectable {
 		return
@@ -580,6 +1045,11 @@ emit_callable_decl :: proc(
 	}
 	params := format_param_list(r, ns.name, cb)
 	ret := format_return_type(r, ns.name, cb.return_value)
+	if cb.kind == .Constructor && len(owner_class_name) > 0 && cb.return_value != nil {
+		if is_ancestor_class(r, ns.name, owner_class_name, cb.return_value.type_ref) {
+			ret = fmt.aprintf("^%s", owner_type, allocator = r.allocator)
+		}
+	}
 	decl_name := odin_name
 	if overloads != nil {
 		if grp, ok := build_proc_overload_group(r, ns.name, cb, odin_name, ret, used); ok {
@@ -685,8 +1155,9 @@ emit_namespace_procs :: proc(
 	}
 	for cl in ns.classes {
 		emit_get_type_decl(w, r, ns, cl.glib_get_type, used, &seen_links, get_type_map)
+		owner_type := escape_ident(cl.name, r.allocator)
 		for cb in cl.constructors {
-			emit_callable_decl(w, r, ns, cb, used, &seen_links, &overloads)
+			emit_callable_decl(w, r, ns, cb, used, &seen_links, &overloads, cl.name, owner_type)
 		}
 		for cb in cl.methods {
 			emit_callable_decl(w, r, ns, cb, used, &seen_links, &overloads)
@@ -711,12 +1182,21 @@ emit_namespace_procs :: proc(
 
 	for grp in overloads {
 		for wr in grp.wrappers {
-			if len(grp.ret) > 0 {
-				writer_linef(w, "%s :: proc(%s) -> %s {{", wr.name, wr.params, grp.ret)
-				writer_linef(w, "	return %s(%s)", grp.raw_name, wr.args)
+			wret := wr.ret if len(wr.ret) > 0 else grp.ret
+			if len(wret) > 0 {
+				writer_linef(w, "%s :: proc(%s) -> %s {{", wr.name, wr.params, wret)
+				if len(wr.body) > 0 {
+					writer_line(w, wr.body)
+				} else {
+					writer_linef(w, "	return %s(%s)", grp.raw_name, wr.args)
+				}
 			} else {
 				writer_linef(w, "%s :: proc(%s) {{", wr.name, wr.params)
-				writer_linef(w, "	%s(%s)", grp.raw_name, wr.args)
+				if len(wr.body) > 0 {
+					writer_line(w, wr.body)
+				} else {
+					writer_linef(w, "	%s(%s)", grp.raw_name, wr.args)
+				}
 			}
 			writer_line(w, "}")
 		}

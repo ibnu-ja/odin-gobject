@@ -1510,7 +1510,9 @@ _Value__data__union :: struct #raw_union {
 // and target properties, instead of relying on the last reference on the
 // binding, source, and target instances to drop.
 // parent: Object
-Binding :: struct {}
+Binding :: struct {
+	using _: Object,
+}
 
 // `GBindingGroup` can be used to bind multiple properties
 // from an object collectively.
@@ -1520,7 +1522,9 @@ Binding :: struct {}
 // bidirectionally and are connected when the source object is set
 // with [method@GObject.BindingGroup.set_source].
 // parent: Object
-BindingGroup :: struct {}
+BindingGroup :: struct {
+	using _: Object,
+}
 
 // A type for objects that have an initially floating reference.
 //
@@ -1528,9 +1532,9 @@ BindingGroup :: struct {}
 // implementation and should never be accessed directly.
 // parent: Object
 InitiallyUnowned :: struct {
-	g_type_instance: TypeInstance,
-	ref_count:       c.uint,
-	qdata:           ^glib.Data,
+	using _:                    TypeInstance,
+	ref_count_InitiallyUnowned: c.uint,
+	qdata_InitiallyUnowned:     ^glib.Data,
 }
 
 // The base object type.
@@ -1595,45 +1599,45 @@ ParamSpec :: struct {
 // parent: ParamSpec
 ParamSpecBoolean :: struct {
 	// private #GParamSpec portion
-	parent_instance: ParamSpec,
+	using _:       ParamSpec,
 	// default value for the property specified
-	default_value:   b32,
+	default_value: b32,
 }
 
 // A #GParamSpec derived structure that contains the meta data for boxed properties.
 // parent: ParamSpec
 ParamSpecBoxed :: struct {
 	// private #GParamSpec portion
-	parent_instance: ParamSpec,
+	using _: ParamSpec,
 }
 
 // A #GParamSpec derived structure that contains the meta data for character properties.
 // parent: ParamSpec
 ParamSpecChar :: struct {
 	// private #GParamSpec portion
-	parent_instance: ParamSpec,
+	using _:       ParamSpec,
 	// minimum value for the property specified
-	minimum:         i8,
+	minimum:       i8,
 	// maximum value for the property specified
-	maximum:         i8,
+	maximum:       i8,
 	// default value for the property specified
-	default_value:   i8,
+	default_value: i8,
 }
 
 // A #GParamSpec derived structure that contains the meta data for double properties.
 // parent: ParamSpec
 ParamSpecDouble :: struct {
 	// private #GParamSpec portion
-	parent_instance: ParamSpec,
+	using _:       ParamSpec,
 	// minimum value for the property specified
-	minimum:         c.double,
+	minimum:       c.double,
 	// maximum value for the property specified
-	maximum:         c.double,
+	maximum:       c.double,
 	// default value for the property specified
-	default_value:   c.double,
+	default_value: c.double,
 	// values closer than @epsilon will be considered identical
 	//  by g_param_values_cmp(); the default value is 1e-90.
-	epsilon:         c.double,
+	epsilon:       c.double,
 }
 
 // A #GParamSpec derived structure that contains the meta data for enum
@@ -1641,11 +1645,11 @@ ParamSpecDouble :: struct {
 // parent: ParamSpec
 ParamSpecEnum :: struct {
 	// private #GParamSpec portion
-	parent_instance: ParamSpec,
+	using _:       ParamSpec,
 	// the #GEnumClass for the enum
-	enum_class:      ^EnumClass,
+	enum_class:    ^EnumClass,
 	// default value for the property specified
-	default_value:   c.int,
+	default_value: c.int,
 }
 
 // A #GParamSpec derived structure that contains the meta data for flags
@@ -1653,82 +1657,82 @@ ParamSpecEnum :: struct {
 // parent: ParamSpec
 ParamSpecFlags :: struct {
 	// private #GParamSpec portion
-	parent_instance: ParamSpec,
+	using _:       ParamSpec,
 	// the #GFlagsClass for the flags
-	flags_class:     ^FlagsClass,
+	flags_class:   ^FlagsClass,
 	// default value for the property specified
-	default_value:   c.uint,
+	default_value: c.uint,
 }
 
 // A #GParamSpec derived structure that contains the meta data for float properties.
 // parent: ParamSpec
 ParamSpecFloat :: struct {
 	// private #GParamSpec portion
-	parent_instance: ParamSpec,
+	using _:       ParamSpec,
 	// minimum value for the property specified
-	minimum:         c.float,
+	minimum:       c.float,
 	// maximum value for the property specified
-	maximum:         c.float,
+	maximum:       c.float,
 	// default value for the property specified
-	default_value:   c.float,
+	default_value: c.float,
 	// values closer than @epsilon will be considered identical
 	//  by g_param_values_cmp(); the default value is 1e-30.
-	epsilon:         c.float,
+	epsilon:       c.float,
 }
 
 // A #GParamSpec derived structure that contains the meta data for #GType properties.
 // parent: ParamSpec
 ParamSpecGType :: struct {
 	// private #GParamSpec portion
-	parent_instance: ParamSpec,
+	using _:   ParamSpec,
 	// a #GType whose subtypes can occur as values
-	is_a_type:       c.size_t,
+	is_a_type: c.size_t,
 }
 
 // A #GParamSpec derived structure that contains the meta data for integer properties.
 // parent: ParamSpec
 ParamSpecInt :: struct {
 	// private #GParamSpec portion
-	parent_instance: ParamSpec,
+	using _:       ParamSpec,
 	// minimum value for the property specified
-	minimum:         c.int,
+	minimum:       c.int,
 	// maximum value for the property specified
-	maximum:         c.int,
+	maximum:       c.int,
 	// default value for the property specified
-	default_value:   c.int,
+	default_value: c.int,
 }
 
 // A #GParamSpec derived structure that contains the meta data for 64bit integer properties.
 // parent: ParamSpec
 ParamSpecInt64 :: struct {
 	// private #GParamSpec portion
-	parent_instance: ParamSpec,
+	using _:       ParamSpec,
 	// minimum value for the property specified
-	minimum:         i64,
+	minimum:       i64,
 	// maximum value for the property specified
-	maximum:         i64,
+	maximum:       i64,
 	// default value for the property specified
-	default_value:   i64,
+	default_value: i64,
 }
 
 // A #GParamSpec derived structure that contains the meta data for long integer properties.
 // parent: ParamSpec
 ParamSpecLong :: struct {
 	// private #GParamSpec portion
-	parent_instance: ParamSpec,
+	using _:       ParamSpec,
 	// minimum value for the property specified
-	minimum:         c.long,
+	minimum:       c.long,
 	// maximum value for the property specified
-	maximum:         c.long,
+	maximum:       c.long,
 	// default value for the property specified
-	default_value:   c.long,
+	default_value: c.long,
 }
 
 // A #GParamSpec derived structure that contains the meta data for object properties.
 // parent: ParamSpec
 ParamSpecObject :: struct {
 	// private #GParamSpec portion
-	parent_instance: ParamSpec,
+	using _: ParamSpec,
 }
 
 // A #GParamSpec derived structure that redirects operations to
@@ -1744,8 +1748,8 @@ ParamSpecObject :: struct {
 // unless you are implementing a new base type similar to GObject.
 // parent: ParamSpec
 ParamSpecOverride :: struct {
-	parent_instance: ParamSpec,
-	overridden:      ^ParamSpec,
+	using _:    ParamSpec,
+	overridden: ^ParamSpec,
 }
 
 // A #GParamSpec derived structure that contains the meta data for %G_TYPE_PARAM
@@ -1753,14 +1757,14 @@ ParamSpecOverride :: struct {
 // parent: ParamSpec
 ParamSpecParam :: struct {
 	// private #GParamSpec portion
-	parent_instance: ParamSpec,
+	using _: ParamSpec,
 }
 
 // A #GParamSpec derived structure that contains the meta data for pointer properties.
 // parent: ParamSpec
 ParamSpecPointer :: struct {
 	// private #GParamSpec portion
-	parent_instance: ParamSpec,
+	using _: ParamSpec,
 }
 
 // A #GParamSpec derived structure that contains the meta data for string
@@ -1768,16 +1772,16 @@ ParamSpecPointer :: struct {
 // parent: ParamSpec
 ParamSpecString :: struct {
 	// private #GParamSpec portion
-	parent_instance: ParamSpec,
+	using _:       ParamSpec,
 	// default value for the property specified
-	default_value:   cstring,
+	default_value: cstring,
 	// a string containing the allowed values for the first byte
-	cset_first:      cstring,
+	cset_first:    cstring,
 	// a string containing the allowed values for the subsequent bytes
-	cset_nth:        cstring,
+	cset_nth:      cstring,
 	// the replacement byte for bytes which don't match @cset_first or @cset_nth.
-	substitutor:     c.char,
-	_bits_0:         bit_field u32 {
+	substitutor:   c.char,
+	_bits_0:       bit_field u32 {
 		null_fold_if_empty: u32 | 1,
 		ensure_non_null:    u32 | 1,
 	},
@@ -1787,68 +1791,68 @@ ParamSpecString :: struct {
 // parent: ParamSpec
 ParamSpecUChar :: struct {
 	// private #GParamSpec portion
-	parent_instance: ParamSpec,
+	using _:       ParamSpec,
 	// minimum value for the property specified
-	minimum:         u8,
+	minimum:       u8,
 	// maximum value for the property specified
-	maximum:         u8,
+	maximum:       u8,
 	// default value for the property specified
-	default_value:   u8,
+	default_value: u8,
 }
 
 // A #GParamSpec derived structure that contains the meta data for unsigned integer properties.
 // parent: ParamSpec
 ParamSpecUInt :: struct {
 	// private #GParamSpec portion
-	parent_instance: ParamSpec,
+	using _:       ParamSpec,
 	// minimum value for the property specified
-	minimum:         c.uint,
+	minimum:       c.uint,
 	// maximum value for the property specified
-	maximum:         c.uint,
+	maximum:       c.uint,
 	// default value for the property specified
-	default_value:   c.uint,
+	default_value: c.uint,
 }
 
 // A #GParamSpec derived structure that contains the meta data for unsigned 64bit integer properties.
 // parent: ParamSpec
 ParamSpecUInt64 :: struct {
 	// private #GParamSpec portion
-	parent_instance: ParamSpec,
+	using _:       ParamSpec,
 	// minimum value for the property specified
-	minimum:         u64,
+	minimum:       u64,
 	// maximum value for the property specified
-	maximum:         u64,
+	maximum:       u64,
 	// default value for the property specified
-	default_value:   u64,
+	default_value: u64,
 }
 
 // A #GParamSpec derived structure that contains the meta data for unsigned long integer properties.
 // parent: ParamSpec
 ParamSpecULong :: struct {
 	// private #GParamSpec portion
-	parent_instance: ParamSpec,
+	using _:       ParamSpec,
 	// minimum value for the property specified
-	minimum:         c.ulong,
+	minimum:       c.ulong,
 	// maximum value for the property specified
-	maximum:         c.ulong,
+	maximum:       c.ulong,
 	// default value for the property specified
-	default_value:   c.ulong,
+	default_value: c.ulong,
 }
 
 // A #GParamSpec derived structure that contains the meta data for unichar (unsigned integer) properties.
 // parent: ParamSpec
 ParamSpecUnichar :: struct {
 	// private #GParamSpec portion
-	parent_instance: ParamSpec,
+	using _:       ParamSpec,
 	// default value for the property specified
-	default_value:   rune,
+	default_value: rune,
 }
 
 // A #GParamSpec derived structure that contains the meta data for #GValueArray properties.
 // parent: ParamSpec
 ParamSpecValueArray :: struct {
 	// private #GParamSpec portion
-	parent_instance:  ParamSpec,
+	using _:          ParamSpec,
 	// a #GParamSpec describing the elements contained in arrays of this property, may be %NULL
 	element_spec:     ^ParamSpec,
 	// if greater than 0, arrays of this property will always have this many elements
@@ -1865,12 +1869,12 @@ ParamSpecValueArray :: struct {
 // parent: ParamSpec
 ParamSpecVariant :: struct {
 	// private #GParamSpec portion
-	parent_instance: ParamSpec,
+	using _:       ParamSpec,
 	// a #GVariantType, or %NULL
-	type_:           ^glib.VariantType,
+	type_:         ^glib.VariantType,
 	// a #GVariant, or %NULL
-	default_value:   ^glib.Variant,
-	padding:         [4]rawptr,
+	default_value: ^glib.Variant,
+	padding:       [4]rawptr,
 }
 
 // `GSignalGroup` manages a collection of signals on a `GObject`.
@@ -1893,7 +1897,9 @@ ParamSpecVariant :: struct {
 // all the signals you need. When the `GtkTextView:buffer` property changes
 // all of the signals will be transitioned correctly.
 // parent: Object
-SignalGroup :: struct {}
+SignalGroup :: struct {
+	using _: Object,
+}
 
 // `GTypeModule` provides a simple implementation of the `GTypePlugin`
 // interface.
@@ -1928,7 +1934,7 @@ SignalGroup :: struct {}
 // in `GTypeModuleClass`.
 // parent: Object
 TypeModule :: struct {
-	parent_instance: Object,
+	using _:         Object,
 	use_count:       c.uint,
 	type_infos:      ^glib.SList,
 	interface_infos: ^glib.SList,
@@ -2206,7 +2212,7 @@ foreign lib {
 	// }
 	// ]|
 	@(link_name = "g_enum_complete_type_info")
-	enum_complete_type_info :: proc(g_enum_type: c.size_t, info: ^TypeInfo, const_values: [^]EnumValue) ---
+	enum_complete_type_info_c :: proc(g_enum_type: c.size_t, info: ^TypeInfo, const_values: [^]EnumValue) ---
 	// Returns the #GEnumValue for a value.
 	// return transfer: none, nullable: true
 	@(link_name = "g_enum_get_value")
@@ -2237,7 +2243,7 @@ foreign lib {
 	// function of a #GTypePlugin implementation, see the example for
 	// g_enum_complete_type_info() above.
 	@(link_name = "g_flags_complete_type_info")
-	flags_complete_type_info :: proc(g_flags_type: c.size_t, info: ^TypeInfo, const_values: [^]FlagsValue) ---
+	flags_complete_type_info_c :: proc(g_flags_type: c.size_t, info: ^TypeInfo, const_values: [^]FlagsValue) ---
 	// Returns the first #GFlagsValue which is set in @value.
 	// return transfer: none, nullable: true
 	@(link_name = "g_flags_get_first_value")
@@ -2650,7 +2656,7 @@ foreign lib {
 	// g_signal_query().
 	// return transfer: full, nullable: false
 	@(link_name = "g_signal_list_ids")
-	signal_list_ids :: proc(itype: c.size_t, n_ids: ^c.uint) -> [^]c.uint ---
+	signal_list_ids_c :: proc(itype: c.size_t, n_ids: ^c.uint) -> [^]c.uint ---
 	// Given the name of the signal and the type of object it connects to, gets
 	// the signal's identifying integer. Emitting the signal by number is
 	// somewhat faster than using the name each time.
@@ -2692,7 +2698,7 @@ foreign lib {
 	// Internal function to parse a signal name into its @signal_id
 	// and @detail quark.
 	@(link_name = "g_signal_parse_name")
-	signal_parse_name :: proc(detailed_signal: cstring, itype: c.size_t, signal_id_p: ^c.uint, detail_p: ^glib.Quark, force_detail_quark: b32) -> b32 ---
+	signal_parse_name_c :: proc(detailed_signal: cstring, itype: c.size_t, signal_id_p: ^c.uint, detail_p: ^glib.Quark, force_detail_quark: b32) -> b32 ---
 	// Queries the signal system for in-depth information about a
 	// specific signal. This function will fill in a user-provided
 	// structure to hold signal-specific information. If an invalid
@@ -2700,7 +2706,7 @@ foreign lib {
 	// is 0. All members filled into the #GSignalQuery structure should
 	// be considered constant and have to be left untouched.
 	@(link_name = "g_signal_query")
-	signal_query :: proc(signal_id: c.uint, query: ^SignalQuery) ---
+	signal_query_c :: proc(signal_id: c.uint, query: ^SignalQuery) ---
 	// Deletes an emission hook.
 	@(link_name = "g_signal_remove_emission_hook")
 	signal_remove_emission_hook :: proc(signal_id: c.uint, hook_id: c.ulong) ---
@@ -2794,7 +2800,7 @@ foreign lib {
 	// the child types of @type.
 	// return transfer: full, nullable: false
 	@(link_name = "g_type_children")
-	type_children :: proc(type_: c.size_t, n_children: ^c.uint) -> [^]c.size_t ---
+	type_children_c :: proc(type_: c.size_t, n_children: ^c.uint) -> [^]c.size_t ---
 	@(link_name = "g_type_class_adjust_private_offset")
 	type_class_adjust_private_offset :: proc(g_class: rawptr, private_size_or_offset: ^c.int) ---
 	// Retrieves the type class of the given @type.
@@ -2977,12 +2983,12 @@ foreign lib {
 	// Returns the prerequisites of an interfaces type.
 	// return transfer: full, nullable: false
 	@(link_name = "g_type_interface_prerequisites")
-	type_interface_prerequisites :: proc(interface_type: c.size_t, n_prerequisites: ^c.uint) -> [^]c.size_t ---
+	type_interface_prerequisites_c :: proc(interface_type: c.size_t, n_prerequisites: ^c.uint) -> [^]c.size_t ---
 	// Return a newly allocated and 0-terminated array of type IDs, listing
 	// the interface types that @type conforms to.
 	// return transfer: full, nullable: false
 	@(link_name = "g_type_interfaces")
-	type_interfaces :: proc(type_: c.size_t, n_interfaces: ^c.uint) -> [^]c.size_t ---
+	type_interfaces_c :: proc(type_: c.size_t, n_interfaces: ^c.uint) -> [^]c.size_t ---
 	// If @is_a_type is a derivable type, check whether @type is a
 	// descendant of @is_a_type. If @is_a_type is an interface, check
 	// whether @type conforms to it.
@@ -3028,7 +3034,7 @@ foreign lib {
 	// Since GLib 2.78, this function allows queries on dynamic types. Previously
 	// it only supported static types.
 	@(link_name = "g_type_query")
-	type_query :: proc(type_: c.size_t, query: ^TypeQuery) ---
+	type_query_c :: proc(type_: c.size_t, query: ^TypeQuery) ---
 	// Registers @type_name as the name of a new dynamic type derived from
 	// @parent_type.  The type system uses the information contained in the
 	// #GTypePlugin structure pointed to by @plugin to manage the type and its
@@ -3286,7 +3292,7 @@ foreign lib {
 	// Get an array of #GParamSpec* for all properties of a class.
 	// return transfer: container, nullable: false
 	@(link_name = "g_object_class_list_properties")
-	object_class_list_properties :: proc(oclass: ^ObjectClass, n_properties: ^c.uint) -> [^]^ParamSpec ---
+	object_class_list_properties_c :: proc(oclass: ^ObjectClass, n_properties: ^c.uint) -> [^]^ParamSpec ---
 	// Registers @property_id as referring to a property with the name
 	// @name in a parent class or in an interface implemented by @oclass.
 	// This allows this class to "override" a property implementation in
@@ -3315,7 +3321,7 @@ foreign lib {
 	// the pool.
 	// return transfer: container, nullable: false
 	@(link_name = "g_param_spec_pool_list")
-	param_spec_pool_list :: proc(pool: ^ParamSpecPool, owner_type: c.size_t, n_pspecs_p: ^c.uint) -> [^]^ParamSpec ---
+	param_spec_pool_list_c :: proc(pool: ^ParamSpecPool, owner_type: c.size_t, n_pspecs_p: ^c.uint) -> [^]^ParamSpec ---
 	// Gets an #GList of all #GParamSpecs owned by @owner_type in
 	// the pool.
 	// return transfer: container, nullable: false
@@ -4212,7 +4218,7 @@ foreign lib {
 	// already been loaded, g_type_default_interface_peek().
 	// return transfer: container, nullable: false
 	@(link_name = "g_object_interface_list_properties")
-	object_interface_list_properties :: proc(g_iface: ^TypeInterface, n_properties_p: ^c.uint) -> [^]^ParamSpec ---
+	object_interface_list_properties_c :: proc(g_iface: ^TypeInterface, n_properties_p: ^c.uint) -> [^]^ParamSpec ---
 	// Get the short description of a #GParamSpec.
 	// return transfer: none, nullable: true
 	@(link_name = "g_param_spec_get_blurb")
@@ -4424,6 +4430,120 @@ foreign lib {
 	type_plugin_use :: proc(plugin: ^TypePlugin) ---
 }
 
+enum_complete_type_info_vals :: proc(
+	g_enum_type: c.size_t,
+	const_values: [^]EnumValue,
+) -> TypeInfo {
+	out_info: TypeInfo
+	enum_complete_type_info_c(g_enum_type, &out_info, const_values)
+	return out_info
+}
+enum_complete_type_info :: proc {
+	enum_complete_type_info_c,
+	enum_complete_type_info_vals,
+}
+flags_complete_type_info_vals :: proc(
+	g_flags_type: c.size_t,
+	const_values: [^]FlagsValue,
+) -> TypeInfo {
+	out_info: TypeInfo
+	flags_complete_type_info_c(g_flags_type, &out_info, const_values)
+	return out_info
+}
+flags_complete_type_info :: proc {
+	flags_complete_type_info_c,
+	flags_complete_type_info_vals,
+}
+signal_list_ids_out_slice :: proc(itype: c.size_t) -> []c.uint {
+	out_len: c.uint
+	ptr := signal_list_ids_c(itype, &out_len)
+	if ptr == nil || out_len <= 0 {
+		return nil
+	}
+	return ptr[:int(out_len)]
+}
+signal_list_ids :: proc {
+	signal_list_ids_c,
+	signal_list_ids_out_slice,
+}
+signal_parse_name_vals :: proc(
+	detailed_signal: cstring,
+	itype: c.size_t,
+	force_detail_quark: b32,
+) -> (
+	c.uint,
+	glib.Quark,
+	bool,
+) {
+	out_signal_id_p: c.uint
+	out_detail_p: glib.Quark
+	res := signal_parse_name_c(
+		detailed_signal,
+		itype,
+		&out_signal_id_p,
+		&out_detail_p,
+		force_detail_quark,
+	)
+	return out_signal_id_p, out_detail_p, bool(res)
+}
+signal_parse_name :: proc {
+	signal_parse_name_c,
+	signal_parse_name_vals,
+}
+signal_query_vals :: proc(signal_id: c.uint) -> SignalQuery {
+	out_query: SignalQuery
+	signal_query_c(signal_id, &out_query)
+	return out_query
+}
+signal_query :: proc {
+	signal_query_c,
+	signal_query_vals,
+}
+type_children_out_slice :: proc(type_: c.size_t) -> []c.size_t {
+	out_len: c.uint
+	ptr := type_children_c(type_, &out_len)
+	if ptr == nil || out_len <= 0 {
+		return nil
+	}
+	return ptr[:int(out_len)]
+}
+type_children :: proc {
+	type_children_c,
+	type_children_out_slice,
+}
+type_interface_prerequisites_out_slice :: proc(interface_type: c.size_t) -> []c.size_t {
+	out_len: c.uint
+	ptr := type_interface_prerequisites_c(interface_type, &out_len)
+	if ptr == nil || out_len <= 0 {
+		return nil
+	}
+	return ptr[:int(out_len)]
+}
+type_interface_prerequisites :: proc {
+	type_interface_prerequisites_c,
+	type_interface_prerequisites_out_slice,
+}
+type_interfaces_out_slice :: proc(type_: c.size_t) -> []c.size_t {
+	out_len: c.uint
+	ptr := type_interfaces_c(type_, &out_len)
+	if ptr == nil || out_len <= 0 {
+		return nil
+	}
+	return ptr[:int(out_len)]
+}
+type_interfaces :: proc {
+	type_interfaces_c,
+	type_interfaces_out_slice,
+}
+type_query_vals :: proc(type_: c.size_t) -> TypeQuery {
+	out_query: TypeQuery
+	type_query_c(type_, &out_query)
+	return out_query
+}
+type_query :: proc {
+	type_query_c,
+	type_query_vals,
+}
 closure_invoke_slice :: proc(
 	closure: ^Closure,
 	return_value: ^Value,
@@ -4438,9 +4558,20 @@ closure_invoke_slice :: proc(
 		invocation_hint,
 	)
 }
+closure_invoke_vals :: proc(
+	closure: ^Closure,
+	n_param_values: c.uint,
+	param_values: [^]Value,
+	invocation_hint: rawptr,
+) -> Value {
+	out_return_value: Value
+	closure_invoke_c(closure, &out_return_value, n_param_values, param_values, invocation_hint)
+	return out_return_value
+}
 closure_invoke :: proc {
 	closure_invoke_c,
 	closure_invoke_slice,
+	closure_invoke_vals,
 }
 object_class_install_properties_slice :: proc(oclass: ^ObjectClass, pspecs: []^ParamSpec) {
 	object_class_install_properties_c(oclass, c.uint(len(pspecs)), raw_data(pspecs))
@@ -4448,6 +4579,33 @@ object_class_install_properties_slice :: proc(oclass: ^ObjectClass, pspecs: []^P
 object_class_install_properties :: proc {
 	object_class_install_properties_c,
 	object_class_install_properties_slice,
+}
+object_class_list_properties_out_slice :: proc(oclass: ^ObjectClass) -> []^ParamSpec {
+	out_len: c.uint
+	ptr := object_class_list_properties_c(oclass, &out_len)
+	if ptr == nil || out_len <= 0 {
+		return nil
+	}
+	return ptr[:int(out_len)]
+}
+object_class_list_properties :: proc {
+	object_class_list_properties_c,
+	object_class_list_properties_out_slice,
+}
+param_spec_pool_list_out_slice :: proc(
+	pool: ^ParamSpecPool,
+	owner_type: c.size_t,
+) -> []^ParamSpec {
+	out_len: c.uint
+	ptr := param_spec_pool_list_c(pool, owner_type, &out_len)
+	if ptr == nil || out_len <= 0 {
+		return nil
+	}
+	return ptr[:int(out_len)]
+}
+param_spec_pool_list :: proc {
+	param_spec_pool_list_c,
+	param_spec_pool_list_out_slice,
 }
 object_newv_slice :: proc(object_type: c.size_t, parameters: []Parameter) -> ^Object {
 	return object_newv_c(object_type, c.uint(len(parameters)), raw_data(parameters))
@@ -4468,6 +4626,18 @@ object_getv_strings :: proc(
 object_getv :: proc {
 	object_getv_c,
 	object_getv_strings,
+}
+object_interface_list_properties_out_slice :: proc(g_iface: ^TypeInterface) -> []^ParamSpec {
+	out_len: c.uint
+	ptr := object_interface_list_properties_c(g_iface, &out_len)
+	if ptr == nil || out_len <= 0 {
+		return nil
+	}
+	return ptr[:int(out_len)]
+}
+object_interface_list_properties :: proc {
+	object_interface_list_properties_c,
+	object_interface_list_properties_out_slice,
 }
 
 SIGNAL_OBJECT_NOTIFY :: "notify"
