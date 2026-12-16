@@ -41,12 +41,12 @@ Minimal GTK4 app (`main.odin`):
 ```odin
 package main
 
-import gio "gobject/bindings/gio" // or "bindings/gio"
-import gtk "gobject/bindings/gtk" // or "bindings/gtk"
-import helper "gobject/helper" // or "helper"
 import "base:runtime"
 import "core:log"
 import "core:os"
+import gio "gobject/bindings/gio" // or "bindings/gio"
+import gtk "gobject/bindings/gtk" // or "bindings/gtk"
+import helper "gobject/helper" // or "helper"
 
 App_State :: struct {
 	ctx: runtime.Context,
