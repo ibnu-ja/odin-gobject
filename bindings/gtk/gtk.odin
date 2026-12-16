@@ -18053,7 +18053,7 @@ foreign lib {
 	//
 	// This should only be used in portal implementations, apps must not call it.
 	@(link_name = "gtk_disable_portal_interfaces")
-	disable_portal_interfaces :: proc(portal_interfaces: [^]cstring) ---
+	disable_portal_interfaces_c :: proc(portal_interfaces: [^]cstring) ---
 	// Prevents GTK from using portals.
 	//
 	// This is equivalent to setting `GDK_DEBUG=no-portals` in the environment.
@@ -20513,7 +20513,7 @@ foreign lib {
 	about_dialog_new :: proc() -> ^Widget ---
 	// Creates a new section in the "Credits" page.
 	@(link_name = "gtk_about_dialog_add_credit_section")
-	about_dialog_add_credit_section :: proc(about: ^AboutDialog, section_name: cstring, people: [^]cstring) ---
+	about_dialog_add_credit_section_c :: proc(about: ^AboutDialog, section_name: cstring, people: [^]cstring) ---
 	// Returns the names of the artists which are displayed
 	// in the credits page.
 	@(link_name = "gtk_about_dialog_get_artists")
@@ -20581,11 +20581,11 @@ foreign lib {
 	// Sets the names of the artists to be displayed
 	// in the "Credits" page.
 	@(link_name = "gtk_about_dialog_set_artists")
-	about_dialog_set_artists :: proc(about: ^AboutDialog, artists: [^]cstring) ---
+	about_dialog_set_artists_c :: proc(about: ^AboutDialog, artists: [^]cstring) ---
 	// Sets the names of the authors which are displayed
 	// in the "Credits" page of the about dialog.
 	@(link_name = "gtk_about_dialog_set_authors")
-	about_dialog_set_authors :: proc(about: ^AboutDialog, authors: [^]cstring) ---
+	about_dialog_set_authors_c :: proc(about: ^AboutDialog, authors: [^]cstring) ---
 	// Sets the comments string to display in the about dialog.
 	//
 	// This should be a short string of one or two lines.
@@ -20599,7 +20599,7 @@ foreign lib {
 	// Sets the names of the documenters which are displayed
 	// in the "Credits" page.
 	@(link_name = "gtk_about_dialog_set_documenters")
-	about_dialog_set_documenters :: proc(about: ^AboutDialog, documenters: [^]cstring) ---
+	about_dialog_set_documenters_c :: proc(about: ^AboutDialog, documenters: [^]cstring) ---
 	// Sets the license information to be displayed in the
 	// about dialog.
 	//
@@ -20857,7 +20857,7 @@ foreign lib {
 	alert_dialog_get_modal :: proc(self: ^AlertDialog) -> b32 ---
 	// Sets the button labels for the alert.
 	@(link_name = "gtk_alert_dialog_set_buttons")
-	alert_dialog_set_buttons :: proc(self: ^AlertDialog, labels: [^]cstring) ---
+	alert_dialog_set_buttons_c :: proc(self: ^AlertDialog, labels: [^]cstring) ---
 	// Sets the index of the cancel button.
 	//
 	// See [property@Gtk.AlertDialog:cancel-button] for
@@ -21229,7 +21229,7 @@ foreign lib {
 	// For the @detailed_action_name, see [func@Gio.Action.parse_detailed_name]
 	// and [Gio.Action.print_detailed_name].
 	@(link_name = "gtk_application_set_accels_for_action")
-	application_set_accels_for_action :: proc(application: ^Application, detailed_action_name: cstring, accels: [^]cstring) ---
+	application_set_accels_for_action_c :: proc(application: ^Application, detailed_action_name: cstring, accels: [^]cstring) ---
 	// Sets or unsets the menubar for windows of the application.
 	//
 	// This is a menubar in the traditional sense.
@@ -21733,7 +21733,7 @@ foreign lib {
 	// its child (for instance a `GtkTreeView` that depends on its
 	// `GtkTreeModel`), you have to explicitly list all of them in @object_ids.
 	@(link_name = "gtk_builder_add_objects_from_file")
-	builder_add_objects_from_file :: proc(builder: ^Builder, filename: cstring, object_ids: [^]cstring, error_: ^^glib.Error) -> b32 ---
+	builder_add_objects_from_file_c :: proc(builder: ^Builder, filename: cstring, object_ids: [^]cstring, error_: ^^glib.Error) -> b32 ---
 	// Parses a resource file containing a UI definition, building
 	// only the requested objects and merges them with the current
 	// contents of @builder.
@@ -21746,7 +21746,7 @@ foreign lib {
 	// its child (for instance a `GtkTreeView` that depends on its
 	// `GtkTreeModel`), you have to explicitly list all of them in @object_ids.
 	@(link_name = "gtk_builder_add_objects_from_resource")
-	builder_add_objects_from_resource :: proc(builder: ^Builder, resource_path: cstring, object_ids: [^]cstring, error_: ^^glib.Error) -> b32 ---
+	builder_add_objects_from_resource_c :: proc(builder: ^Builder, resource_path: cstring, object_ids: [^]cstring, error_: ^^glib.Error) -> b32 ---
 	// Parses a string containing a UI definition, building only the
 	// requested objects and merges them with the current contents of
 	// @builder.
@@ -21758,7 +21758,7 @@ foreign lib {
 	// its child (for instance a `GtkTreeView` that depends on its
 	// `GtkTreeModel`), you have to explicitly list all of them in @object_ids.
 	@(link_name = "gtk_builder_add_objects_from_string")
-	builder_add_objects_from_string :: proc(builder: ^Builder, buffer: cstring, length: c.ssize_t, object_ids: [^]cstring, error_: ^^glib.Error) -> b32 ---
+	builder_add_objects_from_string_c :: proc(builder: ^Builder, buffer: cstring, length: c.ssize_t, object_ids: [^]cstring, error_: ^^glib.Error) -> b32 ---
 	// Creates a closure to invoke the function called @function_name.
 	//
 	// This is using the create_closure() implementation of @builder's
@@ -23927,7 +23927,7 @@ foreign lib {
 	// ```
 	// return transfer: container, nullable: false
 	@(link_name = "gtk_constraint_layout_add_constraints_from_descriptionv")
-	constraint_layout_add_constraints_from_descriptionv :: proc(layout: ^ConstraintLayout, lines: [^]cstring, n_lines: c.size_t, hspacing: c.int, vspacing: c.int, views: ^glib.HashTable, error_: ^^glib.Error) -> ^glib.List ---
+	constraint_layout_add_constraints_from_descriptionv_c :: proc(layout: ^ConstraintLayout, lines: [^]cstring, n_lines: c.size_t, hspacing: c.int, vspacing: c.int, views: ^glib.HashTable, error_: ^^glib.Error) -> ^glib.List ---
 	// Adds a guide to `layout`.
 	//
 	// A guide can be used as the source or target of constraints,
@@ -24388,7 +24388,7 @@ foreign lib {
 	// Creates a new `GtkDropDown` that is populated with
 	// the strings.
 	@(link_name = "gtk_drop_down_new_from_strings")
-	drop_down_new_from_strings :: proc(strings: [^]cstring) -> ^Widget ---
+	drop_down_new_from_strings_c :: proc(strings: [^]cstring) -> ^Widget ---
 	// Returns whether search is enabled.
 	@(link_name = "gtk_drop_down_get_enable_search")
 	drop_down_get_enable_search :: proc(self: ^DropDown) -> b32 ---
@@ -25791,7 +25791,7 @@ foreign lib {
 	// This is equivalent to calling [method@Gtk.FileFilter.add_mime_type]
 	// for all the supported mime types.
 	@(link_name = "gtk_file_filter_add_mime_types")
-	file_filter_add_mime_types :: proc(filter: ^FileFilter, mime_types: [^]cstring) ---
+	file_filter_add_mime_types_c :: proc(filter: ^FileFilter, mime_types: [^]cstring) ---
 	// Adds a rule allowing a shell style glob pattern.
 	//
 	// Note that it depends on the platform whether pattern
@@ -27789,7 +27789,7 @@ foreign lib {
 	// GtkWidgetClass.css-changed() function.
 	// return transfer: full, nullable: false
 	@(link_name = "gtk_icon_theme_lookup_icon")
-	icon_theme_lookup_icon :: proc(self: ^IconTheme, icon_name: cstring, fallbacks: [^]cstring, size: c.int, scale: c.int, direction: TextDirection, flags: IconLookupFlags) -> ^IconPaintable ---
+	icon_theme_lookup_icon_c :: proc(self: ^IconTheme, icon_name: cstring, fallbacks: [^]cstring, size: c.int, scale: c.int, direction: TextDirection, flags: IconLookupFlags) -> ^IconPaintable ---
 	// Sets the resource paths that will be looked at when
 	// looking for icons, similar to search paths.
 	//
@@ -27802,7 +27802,7 @@ foreign lib {
 	// of a subdirectory are also considered as ultimate fallback,
 	// but they are treated like unthemed icons.
 	@(link_name = "gtk_icon_theme_set_resource_path")
-	icon_theme_set_resource_path :: proc(self: ^IconTheme, path: [^]cstring) ---
+	icon_theme_set_resource_path_c :: proc(self: ^IconTheme, path: [^]cstring) ---
 	// Sets the search path for the icon theme object.
 	//
 	// When looking for an icon theme, GTK will search for a subdirectory
@@ -27819,7 +27819,7 @@ foreign lib {
 	// into the fallback icon theme, which is called hicolor,
 	// rather than directly on the icon path.)
 	@(link_name = "gtk_icon_theme_set_search_path")
-	icon_theme_set_search_path :: proc(self: ^IconTheme, path: [^]cstring) ---
+	icon_theme_set_search_path_c :: proc(self: ^IconTheme, path: [^]cstring) ---
 	// Sets the name of the icon theme that the `GtkIconTheme` object uses
 	// overriding system configuration.
 	//
@@ -32956,7 +32956,7 @@ foreign lib {
 	// The new scale button has a range between @min and @max,
 	// with a stepping of @step.
 	@(link_name = "gtk_scale_button_new")
-	scale_button_new :: proc(min_: c.double, max_: c.double, step: c.double, icons: [^]cstring) -> ^Widget ---
+	scale_button_new_c :: proc(min_: c.double, max_: c.double, step: c.double, icons: [^]cstring) -> ^Widget ---
 	// Queries a `GtkScaleButton` and returns its current state.
 	//
 	// Returns %TRUE if the scale button is pressed in and %FALSE
@@ -32994,7 +32994,7 @@ foreign lib {
 	scale_button_set_has_frame :: proc(button: ^ScaleButton, has_frame: b32) ---
 	// Sets the icons to be used by the scale button.
 	@(link_name = "gtk_scale_button_set_icons")
-	scale_button_set_icons :: proc(button: ^ScaleButton, icons: [^]cstring) ---
+	scale_button_set_icons_c :: proc(button: ^ScaleButton, icons: [^]cstring) ---
 	// Sets the current value of the scale.
 	//
 	// If the value is outside the minimum or maximum range values,
@@ -34708,7 +34708,7 @@ foreign lib {
 	// Creates a new `GtkStringList` with the given @strings.
 	// return transfer: full, nullable: false
 	@(link_name = "gtk_string_list_new")
-	string_list_new :: proc(strings: [^]cstring) -> ^StringList ---
+	string_list_new_c :: proc(strings: [^]cstring) -> ^StringList ---
 	// Appends @string to @self.
 	//
 	// The @string will be copied. See
@@ -34748,7 +34748,7 @@ foreign lib {
 	// @position + @n_removals must be less than or equal to the length
 	// of the list at the time this function is called).
 	@(link_name = "gtk_string_list_splice")
-	string_list_splice :: proc(self: ^StringList, position: c.uint, n_removals: c.uint, additions: [^]cstring) ---
+	string_list_splice_c :: proc(self: ^StringList, position: c.uint, n_removals: c.uint, additions: [^]cstring) ---
 	// Adds @string to self at the end, and takes
 	// ownership of it.
 	//
@@ -39309,7 +39309,7 @@ foreign lib {
 	widget_set_child_visible :: proc(widget: ^Widget, child_visible: b32) ---
 	// Replaces the current style classes of the widget with @classes.
 	@(link_name = "gtk_widget_set_css_classes")
-	widget_set_css_classes :: proc(widget: ^Widget, classes: [^]cstring) ---
+	widget_set_css_classes_c :: proc(widget: ^Widget, classes: [^]cstring) ---
 	// Sets the cursor to be shown when the pointer hovers over
 	// the widget.
 	//
@@ -40919,7 +40919,7 @@ foreign lib {
 	// [signal@Gtk.Dialog::response] signal handler using
 	// [method@Gtk.FileChooser.get_choice].
 	@(link_name = "gtk_file_chooser_add_choice")
-	file_chooser_add_choice :: proc(chooser: ^FileChooser, id: cstring, label: cstring, options: [^]cstring, option_labels: [^]cstring) ---
+	file_chooser_add_choice_c :: proc(chooser: ^FileChooser, id: cstring, label: cstring, options: [^]cstring, option_labels: [^]cstring) ---
 	// Adds @filter to the list of filters that the user can select between.
 	//
 	// When a filter is selected, only files that are passed by that
@@ -41741,6 +41741,314 @@ foreign lib {
 	// Emits a `GtkTreeSortable::sort-column-changed` signal on @sortable.
 	@(link_name = "gtk_tree_sortable_sort_column_changed")
 	tree_sortable_sort_column_changed :: proc(sortable: ^TreeSortable) ---
+}
+
+disable_portal_interfaces_strings :: proc(
+	portal_interfaces: []string,
+	allocator := context.temp_allocator,
+) {
+	disable_portal_interfaces_c(glib.cstrv(portal_interfaces, allocator))
+}
+disable_portal_interfaces :: proc {
+	disable_portal_interfaces_c,
+	disable_portal_interfaces_strings,
+}
+about_dialog_add_credit_section_strings :: proc(
+	about: ^AboutDialog,
+	section_name: cstring,
+	people: []string,
+	allocator := context.temp_allocator,
+) {
+	about_dialog_add_credit_section_c(about, section_name, glib.cstrv(people, allocator))
+}
+about_dialog_add_credit_section :: proc {
+	about_dialog_add_credit_section_c,
+	about_dialog_add_credit_section_strings,
+}
+about_dialog_set_artists_strings :: proc(
+	about: ^AboutDialog,
+	artists: []string,
+	allocator := context.temp_allocator,
+) {
+	about_dialog_set_artists_c(about, glib.cstrv(artists, allocator))
+}
+about_dialog_set_artists :: proc {
+	about_dialog_set_artists_c,
+	about_dialog_set_artists_strings,
+}
+about_dialog_set_authors_strings :: proc(
+	about: ^AboutDialog,
+	authors: []string,
+	allocator := context.temp_allocator,
+) {
+	about_dialog_set_authors_c(about, glib.cstrv(authors, allocator))
+}
+about_dialog_set_authors :: proc {
+	about_dialog_set_authors_c,
+	about_dialog_set_authors_strings,
+}
+about_dialog_set_documenters_strings :: proc(
+	about: ^AboutDialog,
+	documenters: []string,
+	allocator := context.temp_allocator,
+) {
+	about_dialog_set_documenters_c(about, glib.cstrv(documenters, allocator))
+}
+about_dialog_set_documenters :: proc {
+	about_dialog_set_documenters_c,
+	about_dialog_set_documenters_strings,
+}
+alert_dialog_set_buttons_strings :: proc(
+	self: ^AlertDialog,
+	labels: []string,
+	allocator := context.temp_allocator,
+) {
+	alert_dialog_set_buttons_c(self, glib.cstrv(labels, allocator))
+}
+alert_dialog_set_buttons :: proc {
+	alert_dialog_set_buttons_c,
+	alert_dialog_set_buttons_strings,
+}
+application_set_accels_for_action_strings :: proc(
+	application: ^Application,
+	detailed_action_name: cstring,
+	accels: []string,
+	allocator := context.temp_allocator,
+) {
+	application_set_accels_for_action_c(
+		application,
+		detailed_action_name,
+		glib.cstrv(accels, allocator),
+	)
+}
+application_set_accels_for_action :: proc {
+	application_set_accels_for_action_c,
+	application_set_accels_for_action_strings,
+}
+builder_add_objects_from_file_strings :: proc(
+	builder: ^Builder,
+	filename: cstring,
+	object_ids: []string,
+	error_: ^^glib.Error,
+	allocator := context.temp_allocator,
+) -> b32 {
+	return builder_add_objects_from_file_c(
+		builder,
+		filename,
+		glib.cstrv(object_ids, allocator),
+		error_,
+	)
+}
+builder_add_objects_from_file :: proc {
+	builder_add_objects_from_file_c,
+	builder_add_objects_from_file_strings,
+}
+builder_add_objects_from_resource_strings :: proc(
+	builder: ^Builder,
+	resource_path: cstring,
+	object_ids: []string,
+	error_: ^^glib.Error,
+	allocator := context.temp_allocator,
+) -> b32 {
+	return builder_add_objects_from_resource_c(
+		builder,
+		resource_path,
+		glib.cstrv(object_ids, allocator),
+		error_,
+	)
+}
+builder_add_objects_from_resource :: proc {
+	builder_add_objects_from_resource_c,
+	builder_add_objects_from_resource_strings,
+}
+builder_add_objects_from_string_strings :: proc(
+	builder: ^Builder,
+	buffer: cstring,
+	length: c.ssize_t,
+	object_ids: []string,
+	error_: ^^glib.Error,
+	allocator := context.temp_allocator,
+) -> b32 {
+	return builder_add_objects_from_string_c(
+		builder,
+		buffer,
+		length,
+		glib.cstrv(object_ids, allocator),
+		error_,
+	)
+}
+builder_add_objects_from_string :: proc {
+	builder_add_objects_from_string_c,
+	builder_add_objects_from_string_strings,
+}
+constraint_layout_add_constraints_from_descriptionv_strings :: proc(
+	layout: ^ConstraintLayout,
+	lines: []string,
+	n_lines: c.size_t,
+	hspacing: c.int,
+	vspacing: c.int,
+	views: ^glib.HashTable,
+	error_: ^^glib.Error,
+	allocator := context.temp_allocator,
+) -> ^glib.List {
+	return constraint_layout_add_constraints_from_descriptionv_c(
+		layout,
+		glib.cstrv(lines, allocator),
+		n_lines,
+		hspacing,
+		vspacing,
+		views,
+		error_,
+	)
+}
+constraint_layout_add_constraints_from_descriptionv :: proc {
+	constraint_layout_add_constraints_from_descriptionv_c,
+	constraint_layout_add_constraints_from_descriptionv_strings,
+}
+drop_down_new_from_strings_strings :: proc(
+	strings: []string,
+	allocator := context.temp_allocator,
+) -> ^Widget {
+	return drop_down_new_from_strings_c(glib.cstrv(strings, allocator))
+}
+drop_down_new_from_strings :: proc {
+	drop_down_new_from_strings_c,
+	drop_down_new_from_strings_strings,
+}
+file_filter_add_mime_types_strings :: proc(
+	filter: ^FileFilter,
+	mime_types: []string,
+	allocator := context.temp_allocator,
+) {
+	file_filter_add_mime_types_c(filter, glib.cstrv(mime_types, allocator))
+}
+file_filter_add_mime_types :: proc {
+	file_filter_add_mime_types_c,
+	file_filter_add_mime_types_strings,
+}
+icon_theme_lookup_icon_strings :: proc(
+	self: ^IconTheme,
+	icon_name: cstring,
+	fallbacks: []string,
+	size: c.int,
+	scale: c.int,
+	direction: TextDirection,
+	flags: IconLookupFlags,
+	allocator := context.temp_allocator,
+) -> ^IconPaintable {
+	return icon_theme_lookup_icon_c(
+		self,
+		icon_name,
+		glib.cstrv(fallbacks, allocator),
+		size,
+		scale,
+		direction,
+		flags,
+	)
+}
+icon_theme_lookup_icon :: proc {
+	icon_theme_lookup_icon_c,
+	icon_theme_lookup_icon_strings,
+}
+icon_theme_set_resource_path_strings :: proc(
+	self: ^IconTheme,
+	path: []string,
+	allocator := context.temp_allocator,
+) {
+	icon_theme_set_resource_path_c(self, glib.cstrv(path, allocator))
+}
+icon_theme_set_resource_path :: proc {
+	icon_theme_set_resource_path_c,
+	icon_theme_set_resource_path_strings,
+}
+icon_theme_set_search_path_strings :: proc(
+	self: ^IconTheme,
+	path: []string,
+	allocator := context.temp_allocator,
+) {
+	icon_theme_set_search_path_c(self, glib.cstrv(path, allocator))
+}
+icon_theme_set_search_path :: proc {
+	icon_theme_set_search_path_c,
+	icon_theme_set_search_path_strings,
+}
+scale_button_new_strings :: proc(
+	min_: c.double,
+	max_: c.double,
+	step: c.double,
+	icons: []string,
+	allocator := context.temp_allocator,
+) -> ^Widget {
+	return scale_button_new_c(min_, max_, step, glib.cstrv(icons, allocator))
+}
+scale_button_new :: proc {
+	scale_button_new_c,
+	scale_button_new_strings,
+}
+scale_button_set_icons_strings :: proc(
+	button: ^ScaleButton,
+	icons: []string,
+	allocator := context.temp_allocator,
+) {
+	scale_button_set_icons_c(button, glib.cstrv(icons, allocator))
+}
+scale_button_set_icons :: proc {
+	scale_button_set_icons_c,
+	scale_button_set_icons_strings,
+}
+string_list_new_strings :: proc(
+	strings: []string,
+	allocator := context.temp_allocator,
+) -> ^StringList {
+	return string_list_new_c(glib.cstrv(strings, allocator))
+}
+string_list_new :: proc {
+	string_list_new_c,
+	string_list_new_strings,
+}
+string_list_splice_strings :: proc(
+	self: ^StringList,
+	position: c.uint,
+	n_removals: c.uint,
+	additions: []string,
+	allocator := context.temp_allocator,
+) {
+	string_list_splice_c(self, position, n_removals, glib.cstrv(additions, allocator))
+}
+string_list_splice :: proc {
+	string_list_splice_c,
+	string_list_splice_strings,
+}
+widget_set_css_classes_strings :: proc(
+	widget: ^Widget,
+	classes: []string,
+	allocator := context.temp_allocator,
+) {
+	widget_set_css_classes_c(widget, glib.cstrv(classes, allocator))
+}
+widget_set_css_classes :: proc {
+	widget_set_css_classes_c,
+	widget_set_css_classes_strings,
+}
+file_chooser_add_choice_strings :: proc(
+	chooser: ^FileChooser,
+	id: cstring,
+	label: cstring,
+	options: []string,
+	option_labels: []string,
+	allocator := context.temp_allocator,
+) {
+	file_chooser_add_choice_c(
+		chooser,
+		id,
+		label,
+		glib.cstrv(options, allocator),
+		glib.cstrv(option_labels, allocator),
+	)
+}
+file_chooser_add_choice :: proc {
+	file_chooser_add_choice_c,
+	file_chooser_add_choice_strings,
 }
 
 SIGNAL_ATCONTEXT_STATE_CHANGE :: "state-change"

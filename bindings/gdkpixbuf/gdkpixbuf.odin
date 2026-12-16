@@ -997,7 +997,7 @@ foreign lib {
 	// program's C source.
 	// return transfer: full, nullable: true
 	@(link_name = "gdk_pixbuf_new_from_xpm_data")
-	pixbuf_new_from_xpm_data :: proc(data: [^]cstring) -> ^Pixbuf ---
+	pixbuf_new_from_xpm_data_c :: proc(data: [^]cstring) -> ^Pixbuf ---
 	// Takes an existing pixbuf and adds an alpha channel to it.
 	//
 	// If the existing pixbuf already had an alpha channel, the channel
@@ -1225,7 +1225,7 @@ foreign lib {
 	//
 	// See [method@GdkPixbuf.Pixbuf.save_to_buffer] for more details.
 	@(link_name = "gdk_pixbuf_save_to_bufferv")
-	pixbuf_save_to_bufferv :: proc(pixbuf: ^Pixbuf, buffer: ^[^]u8, buffer_size: ^c.size_t, type_: cstring, option_keys: [^]cstring, option_values: [^]cstring, error_: ^^glib.Error) -> b32 ---
+	pixbuf_save_to_bufferv_c :: proc(pixbuf: ^Pixbuf, buffer: ^[^]u8, buffer_size: ^c.size_t, type_: cstring, option_keys: [^]cstring, option_values: [^]cstring, error_: ^^glib.Error) -> b32 ---
 	// Vector version of `gdk_pixbuf_save_to_callback()`.
 	//
 	// Saves pixbuf to a callback in format @type, which is currently "jpeg",
@@ -1235,7 +1235,7 @@ foreign lib {
 	//
 	// See [method@GdkPixbuf.Pixbuf.save_to_callback] for more details.
 	@(link_name = "gdk_pixbuf_save_to_callbackv")
-	pixbuf_save_to_callbackv :: proc(pixbuf: ^Pixbuf, save_func: PixbufSaveFunc, user_data: rawptr, type_: cstring, option_keys: [^]cstring, option_values: [^]cstring, error_: ^^glib.Error) -> b32 ---
+	pixbuf_save_to_callbackv_c :: proc(pixbuf: ^Pixbuf, save_func: PixbufSaveFunc, user_data: rawptr, type_: cstring, option_keys: [^]cstring, option_values: [^]cstring, error_: ^^glib.Error) -> b32 ---
 	// Saves `pixbuf` to an output stream.
 	//
 	// Supported file formats are currently "jpeg", "tiff", "png", "ico" or
@@ -1243,7 +1243,7 @@ foreign lib {
 	//
 	// See [method@GdkPixbuf.Pixbuf.save_to_stream] for more details.
 	@(link_name = "gdk_pixbuf_save_to_streamv")
-	pixbuf_save_to_streamv :: proc(pixbuf: ^Pixbuf, stream: ^gio.OutputStream, type_: cstring, option_keys: [^]cstring, option_values: [^]cstring, cancellable: ^gio.Cancellable, error_: ^^glib.Error) -> b32 ---
+	pixbuf_save_to_streamv_c :: proc(pixbuf: ^Pixbuf, stream: ^gio.OutputStream, type_: cstring, option_keys: [^]cstring, option_values: [^]cstring, cancellable: ^gio.Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Saves `pixbuf` to an output stream asynchronously.
 	//
 	// For more details see gdk_pixbuf_save_to_streamv(), which is the synchronous
@@ -1254,7 +1254,7 @@ foreign lib {
 	// You can then call gdk_pixbuf_save_to_stream_finish() to get the result of
 	// the operation.
 	@(link_name = "gdk_pixbuf_save_to_streamv_async")
-	pixbuf_save_to_streamv_async :: proc(pixbuf: ^Pixbuf, stream: ^gio.OutputStream, type_: cstring, option_keys: [^]cstring, option_values: [^]cstring, cancellable: ^gio.Cancellable, callback: gio.AsyncReadyCallback, user_data: rawptr) ---
+	pixbuf_save_to_streamv_async_c :: proc(pixbuf: ^Pixbuf, stream: ^gio.OutputStream, type_: cstring, option_keys: [^]cstring, option_values: [^]cstring, cancellable: ^gio.Cancellable, callback: gio.AsyncReadyCallback, user_data: rawptr) ---
 	// Vector version of `gdk_pixbuf_save()`.
 	//
 	// Saves pixbuf to a file in `type`, which is currently "jpeg", "png", "tiff", "ico" or "bmp".
@@ -1263,7 +1263,7 @@ foreign lib {
 	//
 	// See [method@GdkPixbuf.Pixbuf.save] for more details.
 	@(link_name = "gdk_pixbuf_savev")
-	pixbuf_savev :: proc(pixbuf: ^Pixbuf, filename: cstring, type_: cstring, option_keys: [^]cstring, option_values: [^]cstring, error_: ^^glib.Error) -> b32 ---
+	pixbuf_savev_c :: proc(pixbuf: ^Pixbuf, filename: cstring, type_: cstring, option_keys: [^]cstring, option_values: [^]cstring, error_: ^^glib.Error) -> b32 ---
 	// Creates a transformation of the source image @src by scaling by
 	// @scale_x and @scale_y then translating by @offset_x and @offset_y,
 	// then renders the rectangle (@dest_x, @dest_y, @dest_width,
@@ -1683,6 +1683,137 @@ foreign lib {
 	pixbuf_simple_anim_set_loop :: proc(animation: ^PixbufSimpleAnim, loop: b32) ---
 	@(link_name = "gdk_pixbuf_simple_anim_iter_get_type")
 	pixbuf_simple_anim_iter_get_type :: proc() -> c.size_t ---
+}
+
+pixbuf_new_from_xpm_data_strings :: proc(
+	data: []string,
+	allocator := context.temp_allocator,
+) -> ^Pixbuf {
+	return pixbuf_new_from_xpm_data_c(glib.cstrv(data, allocator))
+}
+pixbuf_new_from_xpm_data :: proc {
+	pixbuf_new_from_xpm_data_c,
+	pixbuf_new_from_xpm_data_strings,
+}
+pixbuf_save_to_bufferv_strings :: proc(
+	pixbuf: ^Pixbuf,
+	buffer: ^[^]u8,
+	buffer_size: ^c.size_t,
+	type_: cstring,
+	option_keys: []string,
+	option_values: []string,
+	error_: ^^glib.Error,
+	allocator := context.temp_allocator,
+) -> b32 {
+	return pixbuf_save_to_bufferv_c(
+		pixbuf,
+		buffer,
+		buffer_size,
+		type_,
+		glib.cstrv(option_keys, allocator),
+		glib.cstrv(option_values, allocator),
+		error_,
+	)
+}
+pixbuf_save_to_bufferv :: proc {
+	pixbuf_save_to_bufferv_c,
+	pixbuf_save_to_bufferv_strings,
+}
+pixbuf_save_to_callbackv_strings :: proc(
+	pixbuf: ^Pixbuf,
+	save_func: PixbufSaveFunc,
+	user_data: rawptr,
+	type_: cstring,
+	option_keys: []string,
+	option_values: []string,
+	error_: ^^glib.Error,
+	allocator := context.temp_allocator,
+) -> b32 {
+	return pixbuf_save_to_callbackv_c(
+		pixbuf,
+		save_func,
+		user_data,
+		type_,
+		glib.cstrv(option_keys, allocator),
+		glib.cstrv(option_values, allocator),
+		error_,
+	)
+}
+pixbuf_save_to_callbackv :: proc {
+	pixbuf_save_to_callbackv_c,
+	pixbuf_save_to_callbackv_strings,
+}
+pixbuf_save_to_streamv_strings :: proc(
+	pixbuf: ^Pixbuf,
+	stream: ^gio.OutputStream,
+	type_: cstring,
+	option_keys: []string,
+	option_values: []string,
+	cancellable: ^gio.Cancellable,
+	error_: ^^glib.Error,
+	allocator := context.temp_allocator,
+) -> b32 {
+	return pixbuf_save_to_streamv_c(
+		pixbuf,
+		stream,
+		type_,
+		glib.cstrv(option_keys, allocator),
+		glib.cstrv(option_values, allocator),
+		cancellable,
+		error_,
+	)
+}
+pixbuf_save_to_streamv :: proc {
+	pixbuf_save_to_streamv_c,
+	pixbuf_save_to_streamv_strings,
+}
+pixbuf_save_to_streamv_async_strings :: proc(
+	pixbuf: ^Pixbuf,
+	stream: ^gio.OutputStream,
+	type_: cstring,
+	option_keys: []string,
+	option_values: []string,
+	cancellable: ^gio.Cancellable,
+	callback: gio.AsyncReadyCallback,
+	user_data: rawptr,
+	allocator := context.temp_allocator,
+) {
+	pixbuf_save_to_streamv_async_c(
+		pixbuf,
+		stream,
+		type_,
+		glib.cstrv(option_keys, allocator),
+		glib.cstrv(option_values, allocator),
+		cancellable,
+		callback,
+		user_data,
+	)
+}
+pixbuf_save_to_streamv_async :: proc {
+	pixbuf_save_to_streamv_async_c,
+	pixbuf_save_to_streamv_async_strings,
+}
+pixbuf_savev_strings :: proc(
+	pixbuf: ^Pixbuf,
+	filename: cstring,
+	type_: cstring,
+	option_keys: []string,
+	option_values: []string,
+	error_: ^^glib.Error,
+	allocator := context.temp_allocator,
+) -> b32 {
+	return pixbuf_savev_c(
+		pixbuf,
+		filename,
+		type_,
+		glib.cstrv(option_keys, allocator),
+		glib.cstrv(option_values, allocator),
+		error_,
+	)
+}
+pixbuf_savev :: proc {
+	pixbuf_savev_c,
+	pixbuf_savev_strings,
 }
 
 SIGNAL_PIXBUFLOADER_AREA_PREPARED :: "area-prepared"

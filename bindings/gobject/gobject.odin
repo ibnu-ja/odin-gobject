@@ -4007,7 +4007,7 @@ foreign lib {
 	// Warnings will be emitted and undefined behaviour may result if invalid
 	// properties are passed in.
 	@(link_name = "g_object_getv")
-	object_getv :: proc(object: ^Object, n_properties: c.uint, names: [^]cstring, values: [^]Value) ---
+	object_getv_c :: proc(object: ^Object, n_properties: c.uint, names: [^]cstring, values: [^]Value) ---
 	// Checks whether @object has a [floating](floating-refs.html) reference.
 	@(link_name = "g_object_is_floating")
 	object_is_floating :: proc(object: ^Object) -> b32 ---
@@ -4422,6 +4422,20 @@ foreign lib {
 	// the GObject type system itself.
 	@(link_name = "g_type_plugin_use")
 	type_plugin_use :: proc(plugin: ^TypePlugin) ---
+}
+
+object_getv_strings :: proc(
+	object: ^Object,
+	n_properties: c.uint,
+	names: []string,
+	values: [^]Value,
+	allocator := context.temp_allocator,
+) {
+	object_getv_c(object, n_properties, glib.cstrv(names, allocator), values)
+}
+object_getv :: proc {
+	object_getv_c,
+	object_getv_strings,
 }
 
 SIGNAL_OBJECT_NOTIFY :: "notify"

@@ -5376,7 +5376,7 @@ foreign lib {
 	// this, use [struct@Gdk.ContentFormatsBuilder] instead.
 	// return transfer: full, nullable: false
 	@(link_name = "gdk_content_formats_new")
-	content_formats_new :: proc(mime_types: [^]cstring, n_mime_types: c.uint) -> ^ContentFormats ---
+	content_formats_new_c :: proc(mime_types: [^]cstring, n_mime_types: c.uint) -> ^ContentFormats ---
 	// Creates a new `GdkContentFormats` for a given `GType`.
 	// return transfer: full, nullable: false
 	@(link_name = "gdk_content_formats_new_for_gtype")
@@ -6124,7 +6124,7 @@ foreign lib {
 	// The clipboard will choose the most suitable mime type from the given list
 	// to fulfill the request, preferring the ones listed first.
 	@(link_name = "gdk_clipboard_read_async")
-	clipboard_read_async :: proc(clipboard: ^Clipboard, mime_types: [^]cstring, io_priority: c.int, cancellable: ^gio.Cancellable, callback: gio.AsyncReadyCallback, user_data: rawptr) ---
+	clipboard_read_async_c :: proc(clipboard: ^Clipboard, mime_types: [^]cstring, io_priority: c.int, cancellable: ^gio.Cancellable, callback: gio.AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes an asynchronous clipboard read.
 	//
 	// See [method@Gdk.Clipboard.read_async].
@@ -7247,7 +7247,7 @@ foreign lib {
 	// Asynchronously read the dropped data from a `GdkDrop`
 	// in a format that complies with one of the mime types.
 	@(link_name = "gdk_drop_read_async")
-	drop_read_async :: proc(self: ^Drop, mime_types: [^]cstring, io_priority: c.int, cancellable: ^gio.Cancellable, callback: gio.AsyncReadyCallback, user_data: rawptr) ---
+	drop_read_async_c :: proc(self: ^Drop, mime_types: [^]cstring, io_priority: c.int, cancellable: ^gio.Cancellable, callback: gio.AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes an async drop read operation.
 	//
 	// Note that you must not use blocking read calls on the returned stream
@@ -8865,6 +8865,62 @@ foreign lib {
 	// Performs a title bar gesture.
 	@(link_name = "gdk_toplevel_titlebar_gesture")
 	toplevel_titlebar_gesture :: proc(toplevel: ^Toplevel, gesture: TitlebarGesture) -> b32 ---
+}
+
+content_formats_new_strings :: proc(
+	mime_types: []string,
+	n_mime_types: c.uint,
+	allocator := context.temp_allocator,
+) -> ^ContentFormats {
+	return content_formats_new_c(glib.cstrv(mime_types, allocator), n_mime_types)
+}
+content_formats_new :: proc {
+	content_formats_new_c,
+	content_formats_new_strings,
+}
+clipboard_read_async_strings :: proc(
+	clipboard: ^Clipboard,
+	mime_types: []string,
+	io_priority: c.int,
+	cancellable: ^gio.Cancellable,
+	callback: gio.AsyncReadyCallback,
+	user_data: rawptr,
+	allocator := context.temp_allocator,
+) {
+	clipboard_read_async_c(
+		clipboard,
+		glib.cstrv(mime_types, allocator),
+		io_priority,
+		cancellable,
+		callback,
+		user_data,
+	)
+}
+clipboard_read_async :: proc {
+	clipboard_read_async_c,
+	clipboard_read_async_strings,
+}
+drop_read_async_strings :: proc(
+	self: ^Drop,
+	mime_types: []string,
+	io_priority: c.int,
+	cancellable: ^gio.Cancellable,
+	callback: gio.AsyncReadyCallback,
+	user_data: rawptr,
+	allocator := context.temp_allocator,
+) {
+	drop_read_async_c(
+		self,
+		glib.cstrv(mime_types, allocator),
+		io_priority,
+		cancellable,
+		callback,
+		user_data,
+	)
+}
+drop_read_async :: proc {
+	drop_read_async_c,
+	drop_read_async_strings,
 }
 
 SIGNAL_CLIPBOARD_CHANGED :: "changed"

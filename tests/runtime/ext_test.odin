@@ -93,4 +93,9 @@ test_error_and_list_helpers :: proc(t: ^testing.T) {
 	testing.expect(t, glib.slist_next(nil) == nil)
 	testing.expect_value(t, glib.ptr_array_len(nil), 0)
 	testing.expect(t, glib.ptr_array_get(nil, 0) == nil)
+
+	cv := glib.cstrv([]string{"alpha", "beta"})
+	testing.expect_value(t, cv[0], cstring("alpha"))
+	testing.expect_value(t, cv[1], cstring("beta"))
+	testing.expect(t, cv[2] == nil, "cstrv must be nil-terminated")
 }

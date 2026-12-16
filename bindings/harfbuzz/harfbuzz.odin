@@ -3481,11 +3481,11 @@ foreign lib {
 	// Deserializes glyphs @buffer from textual representation in the format
 	// produced by hb_buffer_serialize_glyphs().
 	@(link_name = "hb_buffer_deserialize_glyphs")
-	buffer_deserialize_glyphs :: proc(buffer: ^buffer_t, buf: [^]cstring, buf_len: c.int, end_ptr: ^cstring, font: ^font_t, format: buffer_serialize_format_t) -> bool_t ---
+	buffer_deserialize_glyphs_c :: proc(buffer: ^buffer_t, buf: [^]cstring, buf_len: c.int, end_ptr: ^cstring, font: ^font_t, format: buffer_serialize_format_t) -> bool_t ---
 	// Deserializes Unicode @buffer from textual representation in the format
 	// produced by hb_buffer_serialize_unicode().
 	@(link_name = "hb_buffer_deserialize_unicode")
-	buffer_deserialize_unicode :: proc(buffer: ^buffer_t, buf: [^]cstring, buf_len: c.int, end_ptr: ^cstring, format: buffer_serialize_format_t) -> bool_t ---
+	buffer_deserialize_unicode_c :: proc(buffer: ^buffer_t, buf: [^]cstring, buf_len: c.int, end_ptr: ^cstring, format: buffer_serialize_format_t) -> bool_t ---
 	// If dottedcircle_glyph is (hb_codepoint_t) -1 then #HB_BUFFER_DIFF_FLAG_DOTTED_CIRCLE_PRESENT
 	// and #HB_BUFFER_DIFF_FLAG_NOTDEF_PRESENT are never returned.  This should be used by most
 	// callers if just comparing two buffers is needed.
@@ -4347,7 +4347,7 @@ foreign lib {
 	//
 	// <note>Note: @len == -1 means the name string is null-terminated.</note>
 	@(link_name = "hb_font_get_glyph_from_name")
-	font_get_glyph_from_name :: proc(font: ^font_t, name: [^]cstring, len_: c.int, glyph: ^codepoint_t) -> bool_t ---
+	font_get_glyph_from_name_c :: proc(font: ^font_t, name: [^]cstring, len_: c.int, glyph: ^codepoint_t) -> bool_t ---
 	// Fetches the advance for a glyph ID in the specified font,
 	// for horizontal text segments.
 	@(link_name = "hb_font_get_glyph_h_advance")
@@ -5891,7 +5891,7 @@ foreign lib {
 	// shapers will be used in the given order, otherwise the default shapers list
 	// will be used.
 	@(link_name = "hb_shape_full")
-	shape_full :: proc(font: ^font_t, buffer: ^buffer_t, features: [^]feature_t, num_features: c.uint, shaper_list: [^]cstring) -> bool_t ---
+	shape_full_c :: proc(font: ^font_t, buffer: ^buffer_t, features: [^]feature_t, num_features: c.uint, shaper_list: [^]cstring) -> bool_t ---
 	// Retrieves the list of shapers supported by HarfBuzz.
 	@(link_name = "hb_shape_list_shapers")
 	shape_list_shapers :: proc() -> [^]cstring ---
@@ -5899,25 +5899,25 @@ foreign lib {
 	// and @shaper_list.
 	// return transfer: full, nullable: false
 	@(link_name = "hb_shape_plan_create")
-	shape_plan_create :: proc(face: ^face_t, props: ^segment_properties_t, user_features: [^]feature_t, num_user_features: c.uint, shaper_list: [^]cstring) -> ^shape_plan_t ---
+	shape_plan_create_c :: proc(face: ^face_t, props: ^segment_properties_t, user_features: [^]feature_t, num_user_features: c.uint, shaper_list: [^]cstring) -> ^shape_plan_t ---
 	// The variable-font version of #hb_shape_plan_create.
 	// Constructs a shaping plan for a combination of @face, @user_features, @props,
 	// and @shaper_list, plus the variation-space coordinates @coords.
 	// return transfer: full, nullable: false
 	@(link_name = "hb_shape_plan_create2")
-	shape_plan_create2 :: proc(face: ^face_t, props: ^segment_properties_t, user_features: [^]feature_t, num_user_features: c.uint, coords: [^]c.int, num_coords: c.uint, shaper_list: [^]cstring) -> ^shape_plan_t ---
+	shape_plan_create2_c :: proc(face: ^face_t, props: ^segment_properties_t, user_features: [^]feature_t, num_user_features: c.uint, coords: [^]c.int, num_coords: c.uint, shaper_list: [^]cstring) -> ^shape_plan_t ---
 	// Creates a cached shaping plan suitable for reuse, for a combination
 	// of @face, @user_features, @props, and @shaper_list.
 	// return transfer: full, nullable: false
 	@(link_name = "hb_shape_plan_create_cached")
-	shape_plan_create_cached :: proc(face: ^face_t, props: ^segment_properties_t, user_features: [^]feature_t, num_user_features: c.uint, shaper_list: [^]cstring) -> ^shape_plan_t ---
+	shape_plan_create_cached_c :: proc(face: ^face_t, props: ^segment_properties_t, user_features: [^]feature_t, num_user_features: c.uint, shaper_list: [^]cstring) -> ^shape_plan_t ---
 	// The variable-font version of #hb_shape_plan_create_cached.
 	// Creates a cached shaping plan suitable for reuse, for a combination
 	// of @face, @user_features, @props, and @shaper_list, plus the
 	// variation-space coordinates @coords.
 	// return transfer: full, nullable: false
 	@(link_name = "hb_shape_plan_create_cached2")
-	shape_plan_create_cached2 :: proc(face: ^face_t, props: ^segment_properties_t, user_features: [^]feature_t, num_user_features: c.uint, coords: [^]c.int, num_coords: c.uint, shaper_list: [^]cstring) -> ^shape_plan_t ---
+	shape_plan_create_cached2_c :: proc(face: ^face_t, props: ^segment_properties_t, user_features: [^]feature_t, num_user_features: c.uint, coords: [^]c.int, num_coords: c.uint, shaper_list: [^]cstring) -> ^shape_plan_t ---
 	// Executes the given shaping plan on the specified buffer, using
 	// the given @font and @features.
 	@(link_name = "hb_shape_plan_execute")
@@ -6150,4 +6150,162 @@ foreign lib {
 	gobject_unicode_funcs_get_type :: proc() -> c.size_t ---
 	@(link_name = "hb_gobject_user_data_key_get_type")
 	gobject_user_data_key_get_type :: proc() -> c.size_t ---
+}
+
+buffer_deserialize_glyphs_strings :: proc(
+	buffer: ^buffer_t,
+	buf: []string,
+	buf_len: c.int,
+	end_ptr: ^cstring,
+	font: ^font_t,
+	format: buffer_serialize_format_t,
+	allocator := context.temp_allocator,
+) -> bool_t {
+	return buffer_deserialize_glyphs_c(
+		buffer,
+		glib.cstrv(buf, allocator),
+		buf_len,
+		end_ptr,
+		font,
+		format,
+	)
+}
+buffer_deserialize_glyphs :: proc {
+	buffer_deserialize_glyphs_c,
+	buffer_deserialize_glyphs_strings,
+}
+buffer_deserialize_unicode_strings :: proc(
+	buffer: ^buffer_t,
+	buf: []string,
+	buf_len: c.int,
+	end_ptr: ^cstring,
+	format: buffer_serialize_format_t,
+	allocator := context.temp_allocator,
+) -> bool_t {
+	return buffer_deserialize_unicode_c(
+		buffer,
+		glib.cstrv(buf, allocator),
+		buf_len,
+		end_ptr,
+		format,
+	)
+}
+buffer_deserialize_unicode :: proc {
+	buffer_deserialize_unicode_c,
+	buffer_deserialize_unicode_strings,
+}
+font_get_glyph_from_name_strings :: proc(
+	font: ^font_t,
+	name: []string,
+	len_: c.int,
+	glyph: ^codepoint_t,
+	allocator := context.temp_allocator,
+) -> bool_t {
+	return font_get_glyph_from_name_c(font, glib.cstrv(name, allocator), len_, glyph)
+}
+font_get_glyph_from_name :: proc {
+	font_get_glyph_from_name_c,
+	font_get_glyph_from_name_strings,
+}
+shape_full_strings :: proc(
+	font: ^font_t,
+	buffer: ^buffer_t,
+	features: [^]feature_t,
+	num_features: c.uint,
+	shaper_list: []string,
+	allocator := context.temp_allocator,
+) -> bool_t {
+	return shape_full_c(font, buffer, features, num_features, glib.cstrv(shaper_list, allocator))
+}
+shape_full :: proc {
+	shape_full_c,
+	shape_full_strings,
+}
+shape_plan_create_strings :: proc(
+	face: ^face_t,
+	props: ^segment_properties_t,
+	user_features: [^]feature_t,
+	num_user_features: c.uint,
+	shaper_list: []string,
+	allocator := context.temp_allocator,
+) -> ^shape_plan_t {
+	return shape_plan_create_c(
+		face,
+		props,
+		user_features,
+		num_user_features,
+		glib.cstrv(shaper_list, allocator),
+	)
+}
+shape_plan_create :: proc {
+	shape_plan_create_c,
+	shape_plan_create_strings,
+}
+shape_plan_create2_strings :: proc(
+	face: ^face_t,
+	props: ^segment_properties_t,
+	user_features: [^]feature_t,
+	num_user_features: c.uint,
+	coords: [^]c.int,
+	num_coords: c.uint,
+	shaper_list: []string,
+	allocator := context.temp_allocator,
+) -> ^shape_plan_t {
+	return shape_plan_create2_c(
+		face,
+		props,
+		user_features,
+		num_user_features,
+		coords,
+		num_coords,
+		glib.cstrv(shaper_list, allocator),
+	)
+}
+shape_plan_create2 :: proc {
+	shape_plan_create2_c,
+	shape_plan_create2_strings,
+}
+shape_plan_create_cached_strings :: proc(
+	face: ^face_t,
+	props: ^segment_properties_t,
+	user_features: [^]feature_t,
+	num_user_features: c.uint,
+	shaper_list: []string,
+	allocator := context.temp_allocator,
+) -> ^shape_plan_t {
+	return shape_plan_create_cached_c(
+		face,
+		props,
+		user_features,
+		num_user_features,
+		glib.cstrv(shaper_list, allocator),
+	)
+}
+shape_plan_create_cached :: proc {
+	shape_plan_create_cached_c,
+	shape_plan_create_cached_strings,
+}
+shape_plan_create_cached2_strings :: proc(
+	face: ^face_t,
+	props: ^segment_properties_t,
+	user_features: [^]feature_t,
+	num_user_features: c.uint,
+	coords: [^]c.int,
+	num_coords: c.uint,
+	shaper_list: []string,
+	allocator := context.temp_allocator,
+) -> ^shape_plan_t {
+	return shape_plan_create_cached2_c(
+		face,
+		props,
+		user_features,
+		num_user_features,
+		coords,
+		num_coords,
+		glib.cstrv(shaper_list, allocator),
+	)
+}
+shape_plan_create_cached2 :: proc {
+	shape_plan_create_cached2_c,
+	shape_plan_create_cached2_strings,
 }

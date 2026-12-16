@@ -5947,7 +5947,7 @@ foreign lib {
 	// * [property@AboutDialog:translator-credits]
 	// * [method@AboutDialog.add_credit_section]
 	@(link_name = "adw_about_dialog_add_acknowledgement_section")
-	about_dialog_add_acknowledgement_section :: proc(self: ^AboutDialog, name: cstring, people: [^]cstring) ---
+	about_dialog_add_acknowledgement_section_c :: proc(self: ^AboutDialog, name: cstring, people: [^]cstring) ---
 	// Adds an extra section to the Credits page.
 	//
 	// Extra sections are displayed below the standard categories.
@@ -5964,7 +5964,7 @@ foreign lib {
 	// * [property@AboutDialog:translator-credits]
 	// * [method@AboutDialog.add_acknowledgement_section]
 	@(link_name = "adw_about_dialog_add_credit_section")
-	about_dialog_add_credit_section :: proc(self: ^AboutDialog, name: cstring, people: [^]cstring) ---
+	about_dialog_add_credit_section_c :: proc(self: ^AboutDialog, name: cstring, people: [^]cstring) ---
 	// Adds an extra section to the Legal page.
 	//
 	// Extra sections will be displayed below the application's own information.
@@ -6132,7 +6132,7 @@ foreign lib {
 	// * [method@AboutDialog.add_credit_section]
 	// * [method@AboutDialog.add_acknowledgement_section]
 	@(link_name = "adw_about_dialog_set_artists")
-	about_dialog_set_artists :: proc(self: ^AboutDialog, artists: [^]cstring) ---
+	about_dialog_set_artists_c :: proc(self: ^AboutDialog, artists: [^]cstring) ---
 	// Sets the comments about the application.
 	//
 	// Comments will be shown on the Details page, above links.
@@ -6190,7 +6190,7 @@ foreign lib {
 	// * [method@AboutDialog.add_credit_section]
 	// * [method@AboutDialog.add_acknowledgement_section]
 	@(link_name = "adw_about_dialog_set_designers")
-	about_dialog_set_designers :: proc(self: ^AboutDialog, designers: [^]cstring) ---
+	about_dialog_set_designers_c :: proc(self: ^AboutDialog, designers: [^]cstring) ---
 	// Sets the developer name for @self.
 	//
 	// The developer name is displayed on the main page, under the application name.
@@ -6217,7 +6217,7 @@ foreign lib {
 	// * [method@AboutDialog.add_credit_section]
 	// * [method@AboutDialog.add_acknowledgement_section]
 	@(link_name = "adw_about_dialog_set_developers")
-	about_dialog_set_developers :: proc(self: ^AboutDialog, developers: [^]cstring) ---
+	about_dialog_set_developers_c :: proc(self: ^AboutDialog, developers: [^]cstring) ---
 	// Sets the list of documenters of the application.
 	//
 	// It will be displayed on the Credits page.
@@ -6234,7 +6234,7 @@ foreign lib {
 	// * [method@AboutDialog.add_credit_section]
 	// * [method@AboutDialog.add_acknowledgement_section]
 	@(link_name = "adw_about_dialog_set_documenters")
-	about_dialog_set_documenters :: proc(self: ^AboutDialog, documenters: [^]cstring) ---
+	about_dialog_set_documenters_c :: proc(self: ^AboutDialog, documenters: [^]cstring) ---
 	// Sets the issue tracker URL for @self.
 	//
 	// The issue tracker link is displayed on the main page.
@@ -6411,7 +6411,7 @@ foreign lib {
 	// * [property@AboutWindow:translator-credits]
 	// * [method@AboutWindow.add_credit_section]
 	@(link_name = "adw_about_window_add_acknowledgement_section")
-	about_window_add_acknowledgement_section :: proc(self: ^AboutWindow, name: cstring, people: [^]cstring) ---
+	about_window_add_acknowledgement_section_c :: proc(self: ^AboutWindow, name: cstring, people: [^]cstring) ---
 	// Adds an extra section to the Credits page.
 	//
 	// Extra sections are displayed below the standard categories.
@@ -6428,7 +6428,7 @@ foreign lib {
 	// * [property@AboutWindow:translator-credits]
 	// * [method@AboutWindow.add_acknowledgement_section]
 	@(link_name = "adw_about_window_add_credit_section")
-	about_window_add_credit_section :: proc(self: ^AboutWindow, name: cstring, people: [^]cstring) ---
+	about_window_add_credit_section_c :: proc(self: ^AboutWindow, name: cstring, people: [^]cstring) ---
 	// Adds an extra section to the Legal page.
 	//
 	// Extra sections will be displayed below the application's own information.
@@ -6570,7 +6570,7 @@ foreign lib {
 	// * [method@AboutWindow.add_credit_section]
 	// * [method@AboutWindow.add_acknowledgement_section]
 	@(link_name = "adw_about_window_set_artists")
-	about_window_set_artists :: proc(self: ^AboutWindow, artists: [^]cstring) ---
+	about_window_set_artists_c :: proc(self: ^AboutWindow, artists: [^]cstring) ---
 	// Sets the comments about the application.
 	//
 	// Comments will be shown on the Details page, above links.
@@ -6628,7 +6628,7 @@ foreign lib {
 	// * [method@AboutWindow.add_credit_section]
 	// * [method@AboutWindow.add_acknowledgement_section]
 	@(link_name = "adw_about_window_set_designers")
-	about_window_set_designers :: proc(self: ^AboutWindow, designers: [^]cstring) ---
+	about_window_set_designers_c :: proc(self: ^AboutWindow, designers: [^]cstring) ---
 	// Sets the developer name for @self.
 	//
 	// The developer name is displayed on the main page, under the application name.
@@ -6655,7 +6655,7 @@ foreign lib {
 	// * [method@AboutWindow.add_credit_section]
 	// * [method@AboutWindow.add_acknowledgement_section]
 	@(link_name = "adw_about_window_set_developers")
-	about_window_set_developers :: proc(self: ^AboutWindow, developers: [^]cstring) ---
+	about_window_set_developers_c :: proc(self: ^AboutWindow, developers: [^]cstring) ---
 	// Sets the list of documenters of the application.
 	//
 	// It will be displayed on the Credits page.
@@ -6672,7 +6672,7 @@ foreign lib {
 	// * [method@AboutWindow.add_credit_section]
 	// * [method@AboutWindow.add_acknowledgement_section]
 	@(link_name = "adw_about_window_set_documenters")
-	about_window_set_documenters :: proc(self: ^AboutWindow, documenters: [^]cstring) ---
+	about_window_set_documenters_c :: proc(self: ^AboutWindow, documenters: [^]cstring) ---
 	// Sets the issue tracker URL for @self.
 	//
 	// The issue tracker link is displayed on the main page.
@@ -7519,7 +7519,7 @@ foreign lib {
 	//
 	// This function is meant to be used by language bindings.
 	@(link_name = "adw_breakpoint_add_settersv")
-	breakpoint_add_settersv :: proc(self: ^Breakpoint, n_setters: c.int, objects: [^]^gobject.Object, names: [^]cstring, values: [^]^gobject.Value) ---
+	breakpoint_add_settersv_c :: proc(self: ^Breakpoint, n_setters: c.int, objects: [^]^gobject.Object, names: [^]cstring, values: [^]^gobject.Value) ---
 	// Gets the condition for @self.
 	// return transfer: none, nullable: true
 	@(link_name = "adw_breakpoint_get_condition")
@@ -9390,7 +9390,7 @@ foreign lib {
 	//
 	// See [method@NavigationView.replace] and [property@NavigationPage:tag].
 	@(link_name = "adw_navigation_view_replace_with_tags")
-	navigation_view_replace_with_tags :: proc(self: ^NavigationView, tags: [^]cstring, n_tags: c.int) ---
+	navigation_view_replace_with_tags_c :: proc(self: ^NavigationView, tags: [^]cstring, n_tags: c.int) ---
 	// Sets whether @self should animate page transitions.
 	//
 	// Gesture-based transitions are always animated.
@@ -13004,6 +13004,169 @@ foreign lib {
 	// @self, allowing swipes from anywhere.
 	@(link_name = "adw_swipeable_get_swipe_area")
 	swipeable_get_swipe_area :: proc(self: ^Swipeable, navigation_direction: NavigationDirection, is_drag: b32, rect: ^gdk.Rectangle) ---
+}
+
+about_dialog_add_acknowledgement_section_strings :: proc(
+	self: ^AboutDialog,
+	name: cstring,
+	people: []string,
+	allocator := context.temp_allocator,
+) {
+	about_dialog_add_acknowledgement_section_c(self, name, glib.cstrv(people, allocator))
+}
+about_dialog_add_acknowledgement_section :: proc {
+	about_dialog_add_acknowledgement_section_c,
+	about_dialog_add_acknowledgement_section_strings,
+}
+about_dialog_add_credit_section_strings :: proc(
+	self: ^AboutDialog,
+	name: cstring,
+	people: []string,
+	allocator := context.temp_allocator,
+) {
+	about_dialog_add_credit_section_c(self, name, glib.cstrv(people, allocator))
+}
+about_dialog_add_credit_section :: proc {
+	about_dialog_add_credit_section_c,
+	about_dialog_add_credit_section_strings,
+}
+about_dialog_set_artists_strings :: proc(
+	self: ^AboutDialog,
+	artists: []string,
+	allocator := context.temp_allocator,
+) {
+	about_dialog_set_artists_c(self, glib.cstrv(artists, allocator))
+}
+about_dialog_set_artists :: proc {
+	about_dialog_set_artists_c,
+	about_dialog_set_artists_strings,
+}
+about_dialog_set_designers_strings :: proc(
+	self: ^AboutDialog,
+	designers: []string,
+	allocator := context.temp_allocator,
+) {
+	about_dialog_set_designers_c(self, glib.cstrv(designers, allocator))
+}
+about_dialog_set_designers :: proc {
+	about_dialog_set_designers_c,
+	about_dialog_set_designers_strings,
+}
+about_dialog_set_developers_strings :: proc(
+	self: ^AboutDialog,
+	developers: []string,
+	allocator := context.temp_allocator,
+) {
+	about_dialog_set_developers_c(self, glib.cstrv(developers, allocator))
+}
+about_dialog_set_developers :: proc {
+	about_dialog_set_developers_c,
+	about_dialog_set_developers_strings,
+}
+about_dialog_set_documenters_strings :: proc(
+	self: ^AboutDialog,
+	documenters: []string,
+	allocator := context.temp_allocator,
+) {
+	about_dialog_set_documenters_c(self, glib.cstrv(documenters, allocator))
+}
+about_dialog_set_documenters :: proc {
+	about_dialog_set_documenters_c,
+	about_dialog_set_documenters_strings,
+}
+about_window_add_acknowledgement_section_strings :: proc(
+	self: ^AboutWindow,
+	name: cstring,
+	people: []string,
+	allocator := context.temp_allocator,
+) {
+	about_window_add_acknowledgement_section_c(self, name, glib.cstrv(people, allocator))
+}
+about_window_add_acknowledgement_section :: proc {
+	about_window_add_acknowledgement_section_c,
+	about_window_add_acknowledgement_section_strings,
+}
+about_window_add_credit_section_strings :: proc(
+	self: ^AboutWindow,
+	name: cstring,
+	people: []string,
+	allocator := context.temp_allocator,
+) {
+	about_window_add_credit_section_c(self, name, glib.cstrv(people, allocator))
+}
+about_window_add_credit_section :: proc {
+	about_window_add_credit_section_c,
+	about_window_add_credit_section_strings,
+}
+about_window_set_artists_strings :: proc(
+	self: ^AboutWindow,
+	artists: []string,
+	allocator := context.temp_allocator,
+) {
+	about_window_set_artists_c(self, glib.cstrv(artists, allocator))
+}
+about_window_set_artists :: proc {
+	about_window_set_artists_c,
+	about_window_set_artists_strings,
+}
+about_window_set_designers_strings :: proc(
+	self: ^AboutWindow,
+	designers: []string,
+	allocator := context.temp_allocator,
+) {
+	about_window_set_designers_c(self, glib.cstrv(designers, allocator))
+}
+about_window_set_designers :: proc {
+	about_window_set_designers_c,
+	about_window_set_designers_strings,
+}
+about_window_set_developers_strings :: proc(
+	self: ^AboutWindow,
+	developers: []string,
+	allocator := context.temp_allocator,
+) {
+	about_window_set_developers_c(self, glib.cstrv(developers, allocator))
+}
+about_window_set_developers :: proc {
+	about_window_set_developers_c,
+	about_window_set_developers_strings,
+}
+about_window_set_documenters_strings :: proc(
+	self: ^AboutWindow,
+	documenters: []string,
+	allocator := context.temp_allocator,
+) {
+	about_window_set_documenters_c(self, glib.cstrv(documenters, allocator))
+}
+about_window_set_documenters :: proc {
+	about_window_set_documenters_c,
+	about_window_set_documenters_strings,
+}
+breakpoint_add_settersv_strings :: proc(
+	self: ^Breakpoint,
+	n_setters: c.int,
+	objects: [^]^gobject.Object,
+	names: []string,
+	values: [^]^gobject.Value,
+	allocator := context.temp_allocator,
+) {
+	breakpoint_add_settersv_c(self, n_setters, objects, glib.cstrv(names, allocator), values)
+}
+breakpoint_add_settersv :: proc {
+	breakpoint_add_settersv_c,
+	breakpoint_add_settersv_strings,
+}
+navigation_view_replace_with_tags_strings :: proc(
+	self: ^NavigationView,
+	tags: []string,
+	n_tags: c.int,
+	allocator := context.temp_allocator,
+) {
+	navigation_view_replace_with_tags_c(self, glib.cstrv(tags, allocator), n_tags)
+}
+navigation_view_replace_with_tags :: proc {
+	navigation_view_replace_with_tags_c,
+	navigation_view_replace_with_tags_strings,
 }
 
 SIGNAL_ABOUTDIALOG_ACTIVATE_LINK :: "activate-link"

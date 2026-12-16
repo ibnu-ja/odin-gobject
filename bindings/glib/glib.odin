@@ -6863,14 +6863,14 @@ foreign lib {
 	// #GPathBuf instead.
 	// return transfer: full, nullable: false
 	@(link_name = "g_build_filenamev")
-	build_filenamev :: proc(args: [^]cstring) -> cstring ---
+	build_filenamev_c :: proc(args: [^]cstring) -> cstring ---
 	// Behaves exactly like g_build_path(), but takes the path elements
 	// as a string array, instead of variadic arguments.
 	//
 	// This function is mainly meant for language bindings.
 	// return transfer: full, nullable: false
 	@(link_name = "g_build_pathv")
-	build_pathv :: proc(separator: cstring, args: [^]cstring) -> cstring ---
+	build_pathv_c :: proc(separator: cstring, args: [^]cstring) -> cstring ---
 	// Adds the given bytes to the end of the `GByteArray`.
 	// The array will grow in size automatically if necessary.
 	@(link_name = "g_byte_array_append")
@@ -7491,17 +7491,17 @@ foreign lib {
 	// provided list @envp.
 	// return transfer: none, nullable: true
 	@(link_name = "g_environ_getenv")
-	environ_getenv :: proc(envp: [^]cstring, variable: cstring) -> cstring ---
+	environ_getenv_c :: proc(envp: [^]cstring, variable: cstring) -> cstring ---
 	// Sets the environment variable @variable in the provided list
 	// @envp to @value.
 	// return transfer: full, nullable: false
 	@(link_name = "g_environ_setenv")
-	environ_setenv :: proc(envp: [^]cstring, variable: cstring, value: cstring, overwrite: b32) -> [^]cstring ---
+	environ_setenv_c :: proc(envp: [^]cstring, variable: cstring, value: cstring, overwrite: b32) -> [^]cstring ---
 	// Removes the environment variable @variable from the provided
 	// environment @envp.
 	// return transfer: full, nullable: false
 	@(link_name = "g_environ_unsetenv")
-	environ_unsetenv :: proc(envp: [^]cstring, variable: cstring) -> [^]cstring ---
+	environ_unsetenv_c :: proc(envp: [^]cstring, variable: cstring) -> [^]cstring ---
 	// This function registers an extended #GError domain.
 	// @error_type_name will be duplicated. Otherwise does the same as
 	// g_error_domain_register_static().
@@ -10381,17 +10381,17 @@ foreign lib {
 	// process and not its identifier. Process handles and process identifiers
 	// are different concepts on Windows.
 	@(link_name = "g_spawn_async")
-	spawn_async :: proc(working_directory: cstring, argv: [^]cstring, envp: [^]cstring, flags: SpawnFlags, child_setup: SpawnChildSetupFunc, user_data: rawptr, child_pid: ^Pid, error_: ^^Error) -> b32 ---
+	spawn_async_c :: proc(working_directory: cstring, argv: [^]cstring, envp: [^]cstring, flags: SpawnFlags, child_setup: SpawnChildSetupFunc, user_data: rawptr, child_pid: ^Pid, error_: ^^Error) -> b32 ---
 	// Executes a child program asynchronously.
 	//
 	// Identical to g_spawn_async_with_pipes_and_fds() but with `n_fds` set to zero,
 	// so no FD assignments are used.
 	@(link_name = "g_spawn_async_with_fds")
-	spawn_async_with_fds :: proc(working_directory: cstring, argv: [^]cstring, envp: [^]cstring, flags: SpawnFlags, child_setup: SpawnChildSetupFunc, user_data: rawptr, child_pid: ^Pid, stdin_fd: c.int, stdout_fd: c.int, stderr_fd: c.int, error_: ^^Error) -> b32 ---
+	spawn_async_with_fds_c :: proc(working_directory: cstring, argv: [^]cstring, envp: [^]cstring, flags: SpawnFlags, child_setup: SpawnChildSetupFunc, user_data: rawptr, child_pid: ^Pid, stdin_fd: c.int, stdout_fd: c.int, stderr_fd: c.int, error_: ^^Error) -> b32 ---
 	// Identical to g_spawn_async_with_pipes_and_fds() but with `n_fds` set to zero,
 	// so no FD assignments are used.
 	@(link_name = "g_spawn_async_with_pipes")
-	spawn_async_with_pipes :: proc(working_directory: cstring, argv: [^]cstring, envp: [^]cstring, flags: SpawnFlags, child_setup: SpawnChildSetupFunc, user_data: rawptr, child_pid: ^Pid, standard_input: ^c.int, standard_output: ^c.int, standard_error: ^c.int, error_: ^^Error) -> b32 ---
+	spawn_async_with_pipes_c :: proc(working_directory: cstring, argv: [^]cstring, envp: [^]cstring, flags: SpawnFlags, child_setup: SpawnChildSetupFunc, user_data: rawptr, child_pid: ^Pid, standard_input: ^c.int, standard_output: ^c.int, standard_error: ^c.int, error_: ^^Error) -> b32 ---
 	// Executes a child program asynchronously (your program will not
 	// block waiting for the child to exit).
 	//
@@ -10587,7 +10587,7 @@ foreign lib {
 	// windows on the right screen, you may want to use #GdkAppLaunchContext,
 	// #GAppLaunchContext, or set the `DISPLAY` environment variable.
 	@(link_name = "g_spawn_async_with_pipes_and_fds")
-	spawn_async_with_pipes_and_fds :: proc(working_directory: cstring, argv: [^]cstring, envp: [^]cstring, flags: SpawnFlags, child_setup: SpawnChildSetupFunc, user_data: rawptr, stdin_fd: c.int, stdout_fd: c.int, stderr_fd: c.int, source_fds: [^]c.int, target_fds: [^]c.int, n_fds: c.size_t, child_pid_out: ^Pid, stdin_pipe_out: ^c.int, stdout_pipe_out: ^c.int, stderr_pipe_out: ^c.int, error_: ^^Error) -> b32 ---
+	spawn_async_with_pipes_and_fds_c :: proc(working_directory: cstring, argv: [^]cstring, envp: [^]cstring, flags: SpawnFlags, child_setup: SpawnChildSetupFunc, user_data: rawptr, stdin_fd: c.int, stdout_fd: c.int, stderr_fd: c.int, source_fds: [^]c.int, target_fds: [^]c.int, n_fds: c.size_t, child_pid_out: ^Pid, stdin_pipe_out: ^c.int, stdout_pipe_out: ^c.int, stderr_pipe_out: ^c.int, error_: ^^Error) -> b32 ---
 	// An old name for g_spawn_check_wait_status(), deprecated because its
 	// name is misleading.
 	//
@@ -10721,7 +10721,7 @@ foreign lib {
 	// function for full details on the other parameters and details on
 	// how these functions work on Windows.
 	@(link_name = "g_spawn_sync")
-	spawn_sync :: proc(working_directory: cstring, argv: [^]cstring, envp: [^]cstring, flags: SpawnFlags, child_setup: SpawnChildSetupFunc, user_data: rawptr, standard_output: ^[^]u8, standard_error: ^[^]u8, wait_status: ^c.int, error_: ^^Error) -> b32 ---
+	spawn_sync_c :: proc(working_directory: cstring, argv: [^]cstring, envp: [^]cstring, flags: SpawnFlags, child_setup: SpawnChildSetupFunc, user_data: rawptr, standard_output: ^[^]u8, standard_error: ^[^]u8, wait_status: ^c.int, error_: ^^Error) -> b32 ---
 	// A wrapper for the POSIX stat() function. The stat() function
 	// returns information about a file. On Windows the stat() function in
 	// the C library checks only the FAT-style READONLY attribute and does
@@ -10954,7 +10954,7 @@ foreign lib {
 	// If called on a `NULL` value, `g_strdupv()` simply returns `NULL`.
 	// return transfer: full, nullable: true
 	@(link_name = "g_strdupv")
-	strdupv :: proc(str_array: [^]cstring) -> [^]cstring ---
+	strdupv_c :: proc(str_array: [^]cstring) -> [^]cstring ---
 	// Returns a string corresponding to the given error code, e.g. "no
 	// such process".
 	//
@@ -11004,7 +11004,7 @@ foreign lib {
 	//
 	// If @str_array is `NULL`, this function simply returns.
 	@(link_name = "g_strfreev")
-	strfreev :: proc(str_array: [^]cstring) ---
+	strfreev_c :: proc(str_array: [^]cstring) ---
 	// An auxiliary function for gettext() support (see Q_()).
 	@(link_name = "g_strip_context")
 	strip_context :: proc(msgid: cstring, msgval: cstring) -> cstring ---
@@ -11016,7 +11016,7 @@ foreign lib {
 	// appear in the resulting string.
 	// return transfer: full, nullable: false
 	@(link_name = "g_strjoinv")
-	strjoinv :: proc(separator: cstring, str_array: [^]cstring) -> cstring ---
+	strjoinv_c :: proc(separator: cstring, str_array: [^]cstring) -> cstring ---
 	// Portability wrapper that calls `strlcat()` on systems which have it,
 	// and emulates it otherwise. Appends nul-terminated @src string to @dest,
 	// guaranteeing nul-termination for @dest. The total size of @dest won't
@@ -11177,7 +11177,7 @@ foreign lib {
 	// Checks if an array of strings contains the string @str according to
 	// [func@GLib.str_equal]. @strv must not be `NULL`.
 	@(link_name = "g_strv_contains")
-	strv_contains :: proc(strv: [^]cstring, str: cstring) -> b32 ---
+	strv_contains_c :: proc(strv: [^]cstring, str: cstring) -> b32 ---
 	// Checks if two arrays of strings contain exactly the same elements in
 	// exactly the same order.
 	//
@@ -11188,12 +11188,12 @@ foreign lib {
 	// Two empty arrays are considered equal. Neither @strv1 nor @strv2 may be
 	// `NULL`.
 	@(link_name = "g_strv_equal")
-	strv_equal :: proc(strv1: [^]cstring, strv2: [^]cstring) -> b32 ---
+	strv_equal_c :: proc(strv1: [^]cstring, strv2: [^]cstring) -> b32 ---
 	@(link_name = "g_strv_get_type")
 	strv_get_type :: proc() -> c.size_t ---
 	// Returns the length of an array of strings. @str_array must not be `NULL`.
 	@(link_name = "g_strv_length")
-	strv_length :: proc(str_array: [^]cstring) -> c.uint ---
+	strv_length_c :: proc(str_array: [^]cstring) -> c.uint ---
 	// Creates a new test case.
 	//
 	// This function is similar to [func@GLib.test_create_case].
@@ -11672,7 +11672,7 @@ foreign lib {
 	//   }
 	// ```
 	@(link_name = "g_test_trap_subprocess_with_envp")
-	test_trap_subprocess_with_envp :: proc(test_path: cstring, envp: [^]cstring, usec_timeout: u64, test_flags: TestSubprocessFlags) ---
+	test_trap_subprocess_with_envp_c :: proc(test_path: cstring, envp: [^]cstring, usec_timeout: u64, test_flags: TestSubprocessFlags) ---
 	@(link_name = "g_thread_error_quark")
 	thread_error_quark :: proc() -> Quark ---
 	// Terminates the current thread.
@@ -13493,7 +13493,7 @@ foreign lib {
 	//
 	// If @uri cannot be found then an item for it is created.
 	@(link_name = "g_bookmark_file_set_groups")
-	bookmark_file_set_groups :: proc(bookmark: ^BookmarkFile, uri: cstring, groups: [^]cstring, length: c.size_t) ---
+	bookmark_file_set_groups_c :: proc(bookmark: ^BookmarkFile, uri: cstring, groups: [^]cstring, length: c.size_t) ---
 	// Sets the icon for the bookmark for @uri. If @href is %NULL, unsets
 	// the currently set icon. @href can either be a full URL for the icon
 	// file or the icon name following the Icon Naming specification.
@@ -15417,7 +15417,7 @@ foreign lib {
 	// file, a [error@GLib.FileError] is returned. If there is a problem parsing the
 	// file, a [error@GLib.KeyFileError] is returned.
 	@(link_name = "g_key_file_load_from_dirs")
-	key_file_load_from_dirs :: proc(key_file: ^KeyFile, file: cstring, search_dirs: [^]cstring, full_path: ^cstring, flags: KeyFileFlags, error_: ^^Error) -> b32 ---
+	key_file_load_from_dirs_c :: proc(key_file: ^KeyFile, file: cstring, search_dirs: [^]cstring, full_path: ^cstring, flags: KeyFileFlags, error_: ^^Error) -> b32 ---
 	// Loads a key file into an empty [struct@GLib.KeyFile] structure.
 	//
 	// If the OS returns an error when opening or reading the file, a
@@ -15591,7 +15591,7 @@ foreign lib {
 	//
 	// If the translation for @key cannot be found then it is created.
 	@(link_name = "g_key_file_set_locale_string_list")
-	key_file_set_locale_string_list :: proc(key_file: ^KeyFile, group_name: cstring, key: cstring, locale: cstring, list: [^]cstring, length: c.size_t) ---
+	key_file_set_locale_string_list_c :: proc(key_file: ^KeyFile, group_name: cstring, key: cstring, locale: cstring, list: [^]cstring, length: c.size_t) ---
 	// Associates a new string value with @key under @group_name.
 	//
 	// If @key cannot be found then it is created.
@@ -15605,7 +15605,7 @@ foreign lib {
 	// If @key cannot be found then it is created.
 	// If @group_name cannot be found then it is created.
 	@(link_name = "g_key_file_set_string_list")
-	key_file_set_string_list :: proc(key_file: ^KeyFile, group_name: cstring, key: cstring, list: [^]cstring, length: c.size_t) ---
+	key_file_set_string_list_c :: proc(key_file: ^KeyFile, group_name: cstring, key: cstring, list: [^]cstring, length: c.size_t) ---
 	// Associates a new integer value with @key under @group_name.
 	//
 	// If @key cannot be found then it is created.
@@ -18764,7 +18764,7 @@ foreign lib {
 	//
 	// Since 2.70
 	@(link_name = "g_strv_builder_addv")
-	strv_builder_addv :: proc(builder: ^StrvBuilder, value: [^]cstring) ---
+	strv_builder_addv_c :: proc(builder: ^StrvBuilder, value: [^]cstring) ---
 	// Ends the builder process and returns the constructed NULL-terminated string
 	// array. The returned value should be freed with g_strfreev() when no longer
 	// needed.
@@ -19636,7 +19636,7 @@ foreign lib {
 	//
 	// If @length is -1 then @strv is %NULL-terminated.
 	@(link_name = "g_variant_new_bytestring_array")
-	variant_new_bytestring_array :: proc(strv: [^]cstring, length: c.ssize_t) -> ^Variant ---
+	variant_new_bytestring_array_c :: proc(strv: [^]cstring, length: c.ssize_t) -> ^Variant ---
 	// Creates a new dictionary entry #GVariant. @key and @value must be
 	// non-%NULL. @key must be a value of a basic type (ie: not a container).
 	//
@@ -19745,7 +19745,7 @@ foreign lib {
 	//
 	// If @length is -1 then @strv is %NULL-terminated.
 	@(link_name = "g_variant_new_objv")
-	variant_new_objv :: proc(strv: [^]cstring, length: c.ssize_t) -> ^Variant ---
+	variant_new_objv_c :: proc(strv: [^]cstring, length: c.ssize_t) -> ^Variant ---
 	// Creates a D-Bus type signature #GVariant with the contents of
 	// @string.  @string must be a valid D-Bus type signature.  Use
 	// g_variant_is_signature() if you're not sure.
@@ -19763,7 +19763,7 @@ foreign lib {
 	//
 	// If @length is -1 then @strv is %NULL-terminated.
 	@(link_name = "g_variant_new_strv")
-	variant_new_strv :: proc(strv: [^]cstring, length: c.ssize_t) -> ^Variant ---
+	variant_new_strv_c :: proc(strv: [^]cstring, length: c.ssize_t) -> ^Variant ---
 	// Creates a new tuple #GVariant out of the items in @children.  The
 	// type is determined from the types of @children.  No entry in the
 	// @children array may be %NULL.
@@ -20872,4 +20872,404 @@ foreign lib {
 	// current thread leads to undefined behaviour.
 	@(link_name = "g_mutex_unlock")
 	mutex_unlock :: proc(mutex: ^Mutex) ---
+}
+
+build_filenamev_strings :: proc(args: []string, allocator := context.temp_allocator) -> cstring {
+	return build_filenamev_c(cstrv(args, allocator))
+}
+build_filenamev :: proc {
+	build_filenamev_c,
+	build_filenamev_strings,
+}
+build_pathv_strings :: proc(
+	separator: cstring,
+	args: []string,
+	allocator := context.temp_allocator,
+) -> cstring {
+	return build_pathv_c(separator, cstrv(args, allocator))
+}
+build_pathv :: proc {
+	build_pathv_c,
+	build_pathv_strings,
+}
+environ_getenv_strings :: proc(
+	envp: []string,
+	variable: cstring,
+	allocator := context.temp_allocator,
+) -> cstring {
+	return environ_getenv_c(cstrv(envp, allocator), variable)
+}
+environ_getenv :: proc {
+	environ_getenv_c,
+	environ_getenv_strings,
+}
+environ_setenv_strings :: proc(
+	envp: []string,
+	variable: cstring,
+	value: cstring,
+	overwrite: b32,
+	allocator := context.temp_allocator,
+) -> [^]cstring {
+	return environ_setenv_c(cstrv(envp, allocator), variable, value, overwrite)
+}
+environ_setenv :: proc {
+	environ_setenv_c,
+	environ_setenv_strings,
+}
+environ_unsetenv_strings :: proc(
+	envp: []string,
+	variable: cstring,
+	allocator := context.temp_allocator,
+) -> [^]cstring {
+	return environ_unsetenv_c(cstrv(envp, allocator), variable)
+}
+environ_unsetenv :: proc {
+	environ_unsetenv_c,
+	environ_unsetenv_strings,
+}
+spawn_async_strings :: proc(
+	working_directory: cstring,
+	argv: []string,
+	envp: []string,
+	flags: SpawnFlags,
+	child_setup: SpawnChildSetupFunc,
+	user_data: rawptr,
+	child_pid: ^Pid,
+	error_: ^^Error,
+	allocator := context.temp_allocator,
+) -> b32 {
+	return spawn_async_c(
+		working_directory,
+		cstrv(argv, allocator),
+		cstrv(envp, allocator),
+		flags,
+		child_setup,
+		user_data,
+		child_pid,
+		error_,
+	)
+}
+spawn_async :: proc {
+	spawn_async_c,
+	spawn_async_strings,
+}
+spawn_async_with_fds_strings :: proc(
+	working_directory: cstring,
+	argv: []string,
+	envp: []string,
+	flags: SpawnFlags,
+	child_setup: SpawnChildSetupFunc,
+	user_data: rawptr,
+	child_pid: ^Pid,
+	stdin_fd: c.int,
+	stdout_fd: c.int,
+	stderr_fd: c.int,
+	error_: ^^Error,
+	allocator := context.temp_allocator,
+) -> b32 {
+	return spawn_async_with_fds_c(
+		working_directory,
+		cstrv(argv, allocator),
+		cstrv(envp, allocator),
+		flags,
+		child_setup,
+		user_data,
+		child_pid,
+		stdin_fd,
+		stdout_fd,
+		stderr_fd,
+		error_,
+	)
+}
+spawn_async_with_fds :: proc {
+	spawn_async_with_fds_c,
+	spawn_async_with_fds_strings,
+}
+spawn_async_with_pipes_strings :: proc(
+	working_directory: cstring,
+	argv: []string,
+	envp: []string,
+	flags: SpawnFlags,
+	child_setup: SpawnChildSetupFunc,
+	user_data: rawptr,
+	child_pid: ^Pid,
+	standard_input: ^c.int,
+	standard_output: ^c.int,
+	standard_error: ^c.int,
+	error_: ^^Error,
+	allocator := context.temp_allocator,
+) -> b32 {
+	return spawn_async_with_pipes_c(
+		working_directory,
+		cstrv(argv, allocator),
+		cstrv(envp, allocator),
+		flags,
+		child_setup,
+		user_data,
+		child_pid,
+		standard_input,
+		standard_output,
+		standard_error,
+		error_,
+	)
+}
+spawn_async_with_pipes :: proc {
+	spawn_async_with_pipes_c,
+	spawn_async_with_pipes_strings,
+}
+spawn_async_with_pipes_and_fds_strings :: proc(
+	working_directory: cstring,
+	argv: []string,
+	envp: []string,
+	flags: SpawnFlags,
+	child_setup: SpawnChildSetupFunc,
+	user_data: rawptr,
+	stdin_fd: c.int,
+	stdout_fd: c.int,
+	stderr_fd: c.int,
+	source_fds: [^]c.int,
+	target_fds: [^]c.int,
+	n_fds: c.size_t,
+	child_pid_out: ^Pid,
+	stdin_pipe_out: ^c.int,
+	stdout_pipe_out: ^c.int,
+	stderr_pipe_out: ^c.int,
+	error_: ^^Error,
+	allocator := context.temp_allocator,
+) -> b32 {
+	return spawn_async_with_pipes_and_fds_c(
+		working_directory,
+		cstrv(argv, allocator),
+		cstrv(envp, allocator),
+		flags,
+		child_setup,
+		user_data,
+		stdin_fd,
+		stdout_fd,
+		stderr_fd,
+		source_fds,
+		target_fds,
+		n_fds,
+		child_pid_out,
+		stdin_pipe_out,
+		stdout_pipe_out,
+		stderr_pipe_out,
+		error_,
+	)
+}
+spawn_async_with_pipes_and_fds :: proc {
+	spawn_async_with_pipes_and_fds_c,
+	spawn_async_with_pipes_and_fds_strings,
+}
+spawn_sync_strings :: proc(
+	working_directory: cstring,
+	argv: []string,
+	envp: []string,
+	flags: SpawnFlags,
+	child_setup: SpawnChildSetupFunc,
+	user_data: rawptr,
+	standard_output: ^[^]u8,
+	standard_error: ^[^]u8,
+	wait_status: ^c.int,
+	error_: ^^Error,
+	allocator := context.temp_allocator,
+) -> b32 {
+	return spawn_sync_c(
+		working_directory,
+		cstrv(argv, allocator),
+		cstrv(envp, allocator),
+		flags,
+		child_setup,
+		user_data,
+		standard_output,
+		standard_error,
+		wait_status,
+		error_,
+	)
+}
+spawn_sync :: proc {
+	spawn_sync_c,
+	spawn_sync_strings,
+}
+strdupv_strings :: proc(str_array: []string, allocator := context.temp_allocator) -> [^]cstring {
+	return strdupv_c(cstrv(str_array, allocator))
+}
+strdupv :: proc {
+	strdupv_c,
+	strdupv_strings,
+}
+strfreev_strings :: proc(str_array: []string, allocator := context.temp_allocator) {
+	strfreev_c(cstrv(str_array, allocator))
+}
+strfreev :: proc {
+	strfreev_c,
+	strfreev_strings,
+}
+strjoinv_strings :: proc(
+	separator: cstring,
+	str_array: []string,
+	allocator := context.temp_allocator,
+) -> cstring {
+	return strjoinv_c(separator, cstrv(str_array, allocator))
+}
+strjoinv :: proc {
+	strjoinv_c,
+	strjoinv_strings,
+}
+strv_contains_strings :: proc(
+	strv: []string,
+	str: cstring,
+	allocator := context.temp_allocator,
+) -> b32 {
+	return strv_contains_c(cstrv(strv, allocator), str)
+}
+strv_contains :: proc {
+	strv_contains_c,
+	strv_contains_strings,
+}
+strv_equal_strings :: proc(
+	strv1: []string,
+	strv2: []string,
+	allocator := context.temp_allocator,
+) -> b32 {
+	return strv_equal_c(cstrv(strv1, allocator), cstrv(strv2, allocator))
+}
+strv_equal :: proc {
+	strv_equal_c,
+	strv_equal_strings,
+}
+strv_length_strings :: proc(str_array: []string, allocator := context.temp_allocator) -> c.uint {
+	return strv_length_c(cstrv(str_array, allocator))
+}
+strv_length :: proc {
+	strv_length_c,
+	strv_length_strings,
+}
+test_trap_subprocess_with_envp_strings :: proc(
+	test_path: cstring,
+	envp: []string,
+	usec_timeout: u64,
+	test_flags: TestSubprocessFlags,
+	allocator := context.temp_allocator,
+) {
+	test_trap_subprocess_with_envp_c(test_path, cstrv(envp, allocator), usec_timeout, test_flags)
+}
+test_trap_subprocess_with_envp :: proc {
+	test_trap_subprocess_with_envp_c,
+	test_trap_subprocess_with_envp_strings,
+}
+bookmark_file_set_groups_strings :: proc(
+	bookmark: ^BookmarkFile,
+	uri: cstring,
+	groups: []string,
+	length: c.size_t,
+	allocator := context.temp_allocator,
+) {
+	bookmark_file_set_groups_c(bookmark, uri, cstrv(groups, allocator), length)
+}
+bookmark_file_set_groups :: proc {
+	bookmark_file_set_groups_c,
+	bookmark_file_set_groups_strings,
+}
+key_file_load_from_dirs_strings :: proc(
+	key_file: ^KeyFile,
+	file: cstring,
+	search_dirs: []string,
+	full_path: ^cstring,
+	flags: KeyFileFlags,
+	error_: ^^Error,
+	allocator := context.temp_allocator,
+) -> b32 {
+	return key_file_load_from_dirs_c(
+		key_file,
+		file,
+		cstrv(search_dirs, allocator),
+		full_path,
+		flags,
+		error_,
+	)
+}
+key_file_load_from_dirs :: proc {
+	key_file_load_from_dirs_c,
+	key_file_load_from_dirs_strings,
+}
+key_file_set_locale_string_list_strings :: proc(
+	key_file: ^KeyFile,
+	group_name: cstring,
+	key: cstring,
+	locale: cstring,
+	list: []string,
+	length: c.size_t,
+	allocator := context.temp_allocator,
+) {
+	key_file_set_locale_string_list_c(
+		key_file,
+		group_name,
+		key,
+		locale,
+		cstrv(list, allocator),
+		length,
+	)
+}
+key_file_set_locale_string_list :: proc {
+	key_file_set_locale_string_list_c,
+	key_file_set_locale_string_list_strings,
+}
+key_file_set_string_list_strings :: proc(
+	key_file: ^KeyFile,
+	group_name: cstring,
+	key: cstring,
+	list: []string,
+	length: c.size_t,
+	allocator := context.temp_allocator,
+) {
+	key_file_set_string_list_c(key_file, group_name, key, cstrv(list, allocator), length)
+}
+key_file_set_string_list :: proc {
+	key_file_set_string_list_c,
+	key_file_set_string_list_strings,
+}
+strv_builder_addv_strings :: proc(
+	builder: ^StrvBuilder,
+	value: []string,
+	allocator := context.temp_allocator,
+) {
+	strv_builder_addv_c(builder, cstrv(value, allocator))
+}
+strv_builder_addv :: proc {
+	strv_builder_addv_c,
+	strv_builder_addv_strings,
+}
+variant_new_bytestring_array_strings :: proc(
+	strv: []string,
+	length: c.ssize_t,
+	allocator := context.temp_allocator,
+) -> ^Variant {
+	return variant_new_bytestring_array_c(cstrv(strv, allocator), length)
+}
+variant_new_bytestring_array :: proc {
+	variant_new_bytestring_array_c,
+	variant_new_bytestring_array_strings,
+}
+variant_new_objv_strings :: proc(
+	strv: []string,
+	length: c.ssize_t,
+	allocator := context.temp_allocator,
+) -> ^Variant {
+	return variant_new_objv_c(cstrv(strv, allocator), length)
+}
+variant_new_objv :: proc {
+	variant_new_objv_c,
+	variant_new_objv_strings,
+}
+variant_new_strv_strings :: proc(
+	strv: []string,
+	length: c.ssize_t,
+	allocator := context.temp_allocator,
+) -> ^Variant {
+	return variant_new_strv_c(cstrv(strv, allocator), length)
+}
+variant_new_strv :: proc {
+	variant_new_strv_c,
+	variant_new_strv_strings,
 }

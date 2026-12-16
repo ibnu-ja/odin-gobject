@@ -6935,12 +6935,12 @@ foreign lib {
 	// Register and return a GType for the @api and associate it with
 	// @tags.
 	@(link_name = "gst_meta_api_type_register")
-	meta_api_type_register :: proc(api: cstring, tags: [^]cstring) -> c.size_t ---
+	meta_api_type_register_c :: proc(api: cstring, tags: [^]cstring) -> c.size_t ---
 	// This function sets the aggregator function for a specific API type.
 	@(link_name = "gst_meta_api_type_set_params_aggregator")
 	meta_api_type_set_params_aggregator :: proc(api: c.size_t, aggregator: AllocationMetaParamsAggregator) ---
 	@(link_name = "gst_meta_api_type_tags_contain_only")
-	meta_api_type_tags_contain_only :: proc(api: c.size_t, valid_tags: [^]cstring) -> b32 ---
+	meta_api_type_tags_contain_only_c :: proc(api: c.size_t, valid_tags: [^]cstring) -> b32 ---
 	// Recreate a #GstMeta from serialized data returned by
 	// gst_meta_serialize() and add it to @buffer.
 	//
@@ -6972,7 +6972,7 @@ foreign lib {
 	// will always be copied when the transform operation is copy, other operations
 	// are discarded, copy regions are ignored.
 	@(link_name = "gst_meta_register_custom")
-	meta_register_custom :: proc(name: cstring, tags: [^]cstring, transform_func: CustomMetaTransformFunction, user_data: rawptr, destroy_data: glib.DestroyNotify) -> ^MetaInfo ---
+	meta_register_custom_c :: proc(name: cstring, tags: [^]cstring, transform_func: CustomMetaTransformFunction, user_data: rawptr, destroy_data: glib.DestroyNotify) -> ^MetaInfo ---
 	// Simplified version of gst_meta_register_custom(), with no tags and no
 	// transform function.
 	@(link_name = "gst_meta_register_custom_simple")
@@ -7061,12 +7061,12 @@ foreign lib {
 	// @error will contain an error message if an erroneous pipeline is specified.
 	// An error does not mean that the pipeline could not be constructed.
 	@(link_name = "gst_parse_launchv")
-	parse_launchv :: proc(argv: [^]cstring, error_: ^^glib.Error) -> ^Element ---
+	parse_launchv_c :: proc(argv: [^]cstring, error_: ^^glib.Error) -> ^Element ---
 	// Create a new element based on command line syntax.
 	// @error will contain an error message if an erroneous pipeline is specified.
 	// An error does not mean that the pipeline could not be constructed.
 	@(link_name = "gst_parse_launchv_full")
-	parse_launchv_full :: proc(argv: [^]cstring, context_: ^ParseContext, flags: ParseFlags, error_: ^^glib.Error) -> ^Element ---
+	parse_launchv_full_c :: proc(argv: [^]cstring, context_: ^ParseContext, flags: ParseFlags, error_: ^^glib.Error) -> ^Element ---
 	// Get the error quark.
 	@(link_name = "gst_plugin_error_quark")
 	plugin_error_quark :: proc() -> glib.Quark ---
@@ -7084,7 +7084,7 @@ foreign lib {
 	// all the decryptors supporting one of the supplied UUIDs.
 	// return transfer: full, nullable: true
 	@(link_name = "gst_protection_filter_systems_by_available_decryptors")
-	protection_filter_systems_by_available_decryptors :: proc(system_identifiers: [^]cstring) -> [^]cstring ---
+	protection_filter_systems_by_available_decryptors_c :: proc(system_identifiers: [^]cstring) -> [^]cstring ---
 	@(link_name = "gst_protection_meta_api_get_type")
 	protection_meta_api_get_type :: proc() -> c.size_t ---
 	@(link_name = "gst_protection_meta_get_info")
@@ -7094,7 +7094,7 @@ foreign lib {
 	// element matches, the system ID of the highest ranked element is selected.
 	// return transfer: none, nullable: true
 	@(link_name = "gst_protection_select_system")
-	protection_select_system :: proc(system_identifiers: [^]cstring) -> cstring ---
+	protection_select_system_c :: proc(system_identifiers: [^]cstring) -> cstring ---
 	// Modifies a pointer to a #GstQuery to point to a different #GstQuery. This
 	// function is similar to gst_query_replace() except that it takes ownership of
 	// @new_query.
@@ -13455,7 +13455,7 @@ foreign lib {
 	device_has_classes :: proc(device: ^Device, classes: cstring) -> b32 ---
 	// Check if @factory matches all of the given classes
 	@(link_name = "gst_device_has_classesv")
-	device_has_classesv :: proc(device: ^Device, classes: [^]cstring) -> b32 ---
+	device_has_classesv_c :: proc(device: ^Device, classes: [^]cstring) -> b32 ---
 	// Tries to reconfigure an existing element to use the device. If this
 	// function fails, then one must destroy the element and create a new one
 	// using gst_device_create_element().
@@ -13646,7 +13646,7 @@ foreign lib {
 	device_provider_factory_has_classes :: proc(factory: ^DeviceProviderFactory, classes: cstring) -> b32 ---
 	// Check if @factory matches all of the given classes
 	@(link_name = "gst_device_provider_factory_has_classesv")
-	device_provider_factory_has_classesv :: proc(factory: ^DeviceProviderFactory, classes: [^]cstring) -> b32 ---
+	device_provider_factory_has_classesv_c :: proc(factory: ^DeviceProviderFactory, classes: [^]cstring) -> b32 ---
 	// Search for an device provider factory of the given name. Refs the returned
 	// device provider factory; caller is responsible for unreffing.
 	// return transfer: full, nullable: true
@@ -14269,7 +14269,7 @@ foreign lib {
 	// The supplied list of properties, will be passed at object construction.
 	// return transfer: none, nullable: true
 	@(link_name = "gst_element_factory_create_with_properties")
-	element_factory_create_with_properties :: proc(factory: ^ElementFactory, n: c.uint, names: [^]cstring, values: [^]gobject.Value) -> ^Element ---
+	element_factory_create_with_properties_c :: proc(factory: ^ElementFactory, n: c.uint, names: [^]cstring, values: [^]gobject.Value) -> ^Element ---
 	// Get the #GType for elements managed by this factory. The type can
 	// only be retrieved if the element factory is loaded, which can be
 	// assured with gst_plugin_feature_load().
@@ -14339,7 +14339,7 @@ foreign lib {
 	// The supplied list of properties, will be passed at object construction.
 	// return transfer: none, nullable: true
 	@(link_name = "gst_element_factory_make_with_properties")
-	element_factory_make_with_properties :: proc(factoryname: cstring, n: c.uint, names: [^]cstring, values: [^]gobject.Value) -> ^Element ---
+	element_factory_make_with_properties_c :: proc(factoryname: cstring, n: c.uint, names: [^]cstring, values: [^]gobject.Value) -> ^Element ---
 	@(link_name = "gst_flagset_get_type")
 	flagset_get_type :: proc() -> c.size_t ---
 	// Create a new sub-class of #GST_TYPE_FLAG_SET
@@ -14587,7 +14587,7 @@ foreign lib {
 	// MT safe. This function grabs and releases @object's LOCK for getting its
 	//          path string.
 	@(link_name = "gst_object_default_deep_notify")
-	object_default_deep_notify :: proc(object: ^gobject.Object, orig: ^Object, pspec: ^gobject.ParamSpec, excluded_props: [^]cstring) ---
+	object_default_deep_notify_c :: proc(object: ^gobject.Object, orig: ^Object, pspec: ^gobject.ParamSpec, excluded_props: [^]cstring) ---
 	// Atomically modifies a pointer to point to a new object.
 	// The reference count of @oldobj is decreased and the reference count of
 	// @newobj is increased.
@@ -15353,7 +15353,7 @@ foreign lib {
 	// codec loader which exposes elements and/or caps dependent on what external
 	// codec libraries are currently installed.
 	@(link_name = "gst_plugin_add_dependency")
-	plugin_add_dependency :: proc(plugin: ^Plugin, env_vars: [^]cstring, paths: [^]cstring, names: [^]cstring, flags: PluginDependencyFlags) ---
+	plugin_add_dependency_c :: proc(plugin: ^Plugin, env_vars: [^]cstring, paths: [^]cstring, names: [^]cstring, flags: PluginDependencyFlags) ---
 	// Make GStreamer aware of external dependencies which affect the feature
 	// set of this plugin (ie. the elements or typefinders associated with it).
 	//
@@ -16163,6 +16163,186 @@ foreign lib {
 	// Tries to set the URI of the given handler.
 	@(link_name = "gst_uri_handler_set_uri")
 	uri_handler_set_uri :: proc(handler: ^URIHandler, uri: cstring, error_: ^^glib.Error) -> b32 ---
+}
+
+meta_api_type_register_strings :: proc(
+	api: cstring,
+	tags: []string,
+	allocator := context.temp_allocator,
+) -> c.size_t {
+	return meta_api_type_register_c(api, glib.cstrv(tags, allocator))
+}
+meta_api_type_register :: proc {
+	meta_api_type_register_c,
+	meta_api_type_register_strings,
+}
+meta_api_type_tags_contain_only_strings :: proc(
+	api: c.size_t,
+	valid_tags: []string,
+	allocator := context.temp_allocator,
+) -> b32 {
+	return meta_api_type_tags_contain_only_c(api, glib.cstrv(valid_tags, allocator))
+}
+meta_api_type_tags_contain_only :: proc {
+	meta_api_type_tags_contain_only_c,
+	meta_api_type_tags_contain_only_strings,
+}
+meta_register_custom_strings :: proc(
+	name: cstring,
+	tags: []string,
+	transform_func: CustomMetaTransformFunction,
+	user_data: rawptr,
+	destroy_data: glib.DestroyNotify,
+	allocator := context.temp_allocator,
+) -> ^MetaInfo {
+	return meta_register_custom_c(
+		name,
+		glib.cstrv(tags, allocator),
+		transform_func,
+		user_data,
+		destroy_data,
+	)
+}
+meta_register_custom :: proc {
+	meta_register_custom_c,
+	meta_register_custom_strings,
+}
+parse_launchv_strings :: proc(
+	argv: []string,
+	error_: ^^glib.Error,
+	allocator := context.temp_allocator,
+) -> ^Element {
+	return parse_launchv_c(glib.cstrv(argv, allocator), error_)
+}
+parse_launchv :: proc {
+	parse_launchv_c,
+	parse_launchv_strings,
+}
+parse_launchv_full_strings :: proc(
+	argv: []string,
+	context_: ^ParseContext,
+	flags: ParseFlags,
+	error_: ^^glib.Error,
+	allocator := context.temp_allocator,
+) -> ^Element {
+	return parse_launchv_full_c(glib.cstrv(argv, allocator), context_, flags, error_)
+}
+parse_launchv_full :: proc {
+	parse_launchv_full_c,
+	parse_launchv_full_strings,
+}
+protection_filter_systems_by_available_decryptors_strings :: proc(
+	system_identifiers: []string,
+	allocator := context.temp_allocator,
+) -> [^]cstring {
+	return protection_filter_systems_by_available_decryptors_c(
+		glib.cstrv(system_identifiers, allocator),
+	)
+}
+protection_filter_systems_by_available_decryptors :: proc {
+	protection_filter_systems_by_available_decryptors_c,
+	protection_filter_systems_by_available_decryptors_strings,
+}
+protection_select_system_strings :: proc(
+	system_identifiers: []string,
+	allocator := context.temp_allocator,
+) -> cstring {
+	return protection_select_system_c(glib.cstrv(system_identifiers, allocator))
+}
+protection_select_system :: proc {
+	protection_select_system_c,
+	protection_select_system_strings,
+}
+device_has_classesv_strings :: proc(
+	device: ^Device,
+	classes: []string,
+	allocator := context.temp_allocator,
+) -> b32 {
+	return device_has_classesv_c(device, glib.cstrv(classes, allocator))
+}
+device_has_classesv :: proc {
+	device_has_classesv_c,
+	device_has_classesv_strings,
+}
+device_provider_factory_has_classesv_strings :: proc(
+	factory: ^DeviceProviderFactory,
+	classes: []string,
+	allocator := context.temp_allocator,
+) -> b32 {
+	return device_provider_factory_has_classesv_c(factory, glib.cstrv(classes, allocator))
+}
+device_provider_factory_has_classesv :: proc {
+	device_provider_factory_has_classesv_c,
+	device_provider_factory_has_classesv_strings,
+}
+element_factory_create_with_properties_strings :: proc(
+	factory: ^ElementFactory,
+	n: c.uint,
+	names: []string,
+	values: [^]gobject.Value,
+	allocator := context.temp_allocator,
+) -> ^Element {
+	return element_factory_create_with_properties_c(
+		factory,
+		n,
+		glib.cstrv(names, allocator),
+		values,
+	)
+}
+element_factory_create_with_properties :: proc {
+	element_factory_create_with_properties_c,
+	element_factory_create_with_properties_strings,
+}
+element_factory_make_with_properties_strings :: proc(
+	factoryname: cstring,
+	n: c.uint,
+	names: []string,
+	values: [^]gobject.Value,
+	allocator := context.temp_allocator,
+) -> ^Element {
+	return element_factory_make_with_properties_c(
+		factoryname,
+		n,
+		glib.cstrv(names, allocator),
+		values,
+	)
+}
+element_factory_make_with_properties :: proc {
+	element_factory_make_with_properties_c,
+	element_factory_make_with_properties_strings,
+}
+object_default_deep_notify_strings :: proc(
+	object: ^gobject.Object,
+	orig: ^Object,
+	pspec: ^gobject.ParamSpec,
+	excluded_props: []string,
+	allocator := context.temp_allocator,
+) {
+	object_default_deep_notify_c(object, orig, pspec, glib.cstrv(excluded_props, allocator))
+}
+object_default_deep_notify :: proc {
+	object_default_deep_notify_c,
+	object_default_deep_notify_strings,
+}
+plugin_add_dependency_strings :: proc(
+	plugin: ^Plugin,
+	env_vars: []string,
+	paths: []string,
+	names: []string,
+	flags: PluginDependencyFlags,
+	allocator := context.temp_allocator,
+) {
+	plugin_add_dependency_c(
+		plugin,
+		glib.cstrv(env_vars, allocator),
+		glib.cstrv(paths, allocator),
+		glib.cstrv(names, allocator),
+		flags,
+	)
+}
+plugin_add_dependency :: proc {
+	plugin_add_dependency_c,
+	plugin_add_dependency_strings,
 }
 
 SIGNAL_BIN_DEEP_ELEMENT_ADDED :: "deep-element-added"

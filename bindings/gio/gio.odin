@@ -12295,7 +12295,7 @@ foreign lib {
 	//   return g_test_run ();
 	// ]|
 	@(link_name = "g_content_type_set_mime_dirs")
-	content_type_set_mime_dirs :: proc(dirs: [^]cstring) ---
+	content_type_set_mime_dirs_c :: proc(dirs: [^]cstring) ---
 	// Gets a list of strings containing all the registered content types
 	// known to the system. The list and its data should be freed using
 	// `g_list_free_full (list, g_free)`.
@@ -12600,7 +12600,7 @@ foreign lib {
 	// followed by g_file_new_for_path() on the result.
 	// return transfer: full, nullable: false
 	@(link_name = "g_file_new_build_filenamev")
-	file_new_build_filenamev :: proc(args: [^]cstring) -> ^File ---
+	file_new_build_filenamev_c :: proc(args: [^]cstring) -> ^File ---
 	// Creates a #GFile with the given argument from the command line.
 	// The value of @arg can be either a URI, an absolute path or a
 	// relative path resolved relative to the current working directory.
@@ -14373,7 +14373,7 @@ foreign lib {
 	// control over when processes invoked via the commandline will exit and
 	// what their exit status will be.
 	@(link_name = "g_application_run")
-	application_run :: proc(application: ^Application, argc: c.int, argv: [^]cstring) -> c.int ---
+	application_run_c :: proc(application: ^Application, argc: c.int, argv: [^]cstring) -> c.int ---
 	// Sends a notification on behalf of @application to the desktop shell.
 	// There is no guarantee that the notification is displayed immediately,
 	// or even at all.
@@ -17785,7 +17785,7 @@ foreign lib {
 	//
 	// Sinze: 2.22
 	@(link_name = "g_file_info_set_attribute_stringv")
-	file_info_set_attribute_stringv :: proc(info: ^FileInfo, attribute: cstring, attr_value: [^]cstring) ---
+	file_info_set_attribute_stringv_c :: proc(info: ^FileInfo, attribute: cstring, attr_value: [^]cstring) ---
 	// Sets the @attribute to contain the given @attr_value,
 	// if possible.
 	@(link_name = "g_file_info_set_attribute_uint32")
@@ -20587,7 +20587,7 @@ foreign lib {
 	// It is a programmer error to give a @key that isn’t specified as
 	// having an `as` type in the schema for @settings (see [struct@GLib.VariantType]).
 	@(link_name = "g_settings_set_strv")
-	settings_set_strv :: proc(settings: ^Settings, key: cstring, value: [^]cstring) -> b32 ---
+	settings_set_strv_c :: proc(settings: ^Settings, key: cstring, value: [^]cstring) -> b32 ---
 	// Sets @key in @settings to @value.
 	//
 	// A convenience variant of [method@Gio.Settings.set] for 32-bit unsigned
@@ -20693,7 +20693,7 @@ foreign lib {
 	// be as long as possible (ie: the longest common prefix of all of the
 	// keys that were changed) but this is not strictly required.
 	@(link_name = "g_settings_backend_keys_changed")
-	settings_backend_keys_changed :: proc(backend: ^SettingsBackend, path: cstring, items: [^]cstring, origin_tag: rawptr) ---
+	settings_backend_keys_changed_c :: proc(backend: ^SettingsBackend, path: cstring, items: [^]cstring, origin_tag: rawptr) ---
 	// Signals that all keys below a given path may have possibly changed.
 	// Backend implementations should call this if an entire path of keys
 	// have possibly changed their values.
@@ -20949,7 +20949,7 @@ foreign lib {
 	// See #GSimpleProxyResolver:ignore-hosts for more details on how the
 	// @ignore_hosts argument is interpreted.
 	@(link_name = "g_simple_proxy_resolver_set_ignore_hosts")
-	simple_proxy_resolver_set_ignore_hosts :: proc(resolver: ^SimpleProxyResolver, ignore_hosts: [^]cstring) ---
+	simple_proxy_resolver_set_ignore_hosts_c :: proc(resolver: ^SimpleProxyResolver, ignore_hosts: [^]cstring) ---
 	// Adds a URI-scheme-specific proxy to @resolver; URIs whose scheme
 	// matches @uri_scheme (and which don't match
 	// #GSimpleProxyResolver:ignore-hosts) will be proxied via @proxy.
@@ -20966,7 +20966,7 @@ foreign lib {
 	// arguments are interpreted.
 	// return transfer: full, nullable: false
 	@(link_name = "g_simple_proxy_resolver_new")
-	simple_proxy_resolver_new :: proc(default_proxy: cstring, ignore_hosts: [^]cstring) -> ^ProxyResolver ---
+	simple_proxy_resolver_new_c :: proc(default_proxy: cstring, ignore_hosts: [^]cstring) -> ^ProxyResolver ---
 	@(link_name = "g_socket_get_type")
 	socket_get_type :: proc() -> c.size_t ---
 	// Creates a new #GSocket with the defined family, type and protocol.
@@ -22404,7 +22404,7 @@ foreign lib {
 	// The argument list is expected to be %NULL-terminated.
 	// return transfer: full, nullable: false
 	@(link_name = "g_subprocess_newv")
-	subprocess_newv :: proc(argv: [^]cstring, flags: SubprocessFlags, error_: ^^glib.Error) -> ^Subprocess ---
+	subprocess_newv_c :: proc(argv: [^]cstring, flags: SubprocessFlags, error_: ^^glib.Error) -> ^Subprocess ---
 	// Communicate with the subprocess until it terminates, and all input
 	// and output has been completed.
 	//
@@ -22665,7 +22665,7 @@ foreign lib {
 	// On UNIX, all strings in this array can be arbitrary byte strings.
 	// On Windows, they should be in UTF-8.
 	@(link_name = "g_subprocess_launcher_set_environ")
-	subprocess_launcher_set_environ :: proc(self: ^SubprocessLauncher, env: [^]cstring) ---
+	subprocess_launcher_set_environ_c :: proc(self: ^SubprocessLauncher, env: [^]cstring) ---
 	// Sets the flags on the launcher.
 	//
 	// The default flags are %G_SUBPROCESS_FLAGS_NONE.
@@ -22732,7 +22732,7 @@ foreign lib {
 	// Creates a #GSubprocess given a provided array of arguments.
 	// return transfer: full, nullable: false
 	@(link_name = "g_subprocess_launcher_spawnv")
-	subprocess_launcher_spawnv :: proc(self: ^SubprocessLauncher, argv: [^]cstring, error_: ^^glib.Error) -> ^Subprocess ---
+	subprocess_launcher_spawnv_c :: proc(self: ^SubprocessLauncher, argv: [^]cstring, error_: ^^glib.Error) -> ^Subprocess ---
 	// Transfer an arbitrary file descriptor from parent process to the
 	// child.  This function takes ownership of the @source_fd; it will be closed
 	// in the parent when @self is freed.
@@ -23223,7 +23223,7 @@ foreign lib {
 	// Creates a new themed icon for @iconnames.
 	// return transfer: full, nullable: false
 	@(link_name = "g_themed_icon_new_from_names")
-	themed_icon_new_from_names :: proc(iconnames: [^]cstring, len_: c.int) -> ^ThemedIcon ---
+	themed_icon_new_from_names_c :: proc(iconnames: [^]cstring, len_: c.int) -> ^ThemedIcon ---
 	// Creates a new themed icon for @iconname, and all the names
 	// that can be created by shortening @iconname at '-' characters.
 	//
@@ -23592,7 +23592,7 @@ foreign lib {
 	// See [IANA TLS ALPN Protocol IDs](https://www.iana.org/assignments/tls-extensiontype-values/tls-extensiontype-values.xhtml#alpn-protocol-ids)
 	// for a list of registered protocol IDs.
 	@(link_name = "g_tls_connection_set_advertised_protocols")
-	tls_connection_set_advertised_protocols :: proc(conn: ^TlsConnection, protocols: [^]cstring) ---
+	tls_connection_set_advertised_protocols_c :: proc(conn: ^TlsConnection, protocols: [^]cstring) ---
 	// This sets the certificate that @conn will present to its peer
 	// during the TLS handshake. For a #GTlsServerConnection, it is
 	// mandatory to set this, and that will normally be done at construct
@@ -25711,7 +25711,7 @@ foreign lib {
 	// See [IANA TLS ALPN Protocol IDs](https://www.iana.org/assignments/tls-extensiontype-values/tls-extensiontype-values.xhtml#alpn-protocol-ids)
 	// for a list of registered protocol IDs.
 	@(link_name = "g_dtls_connection_set_advertised_protocols")
-	dtls_connection_set_advertised_protocols :: proc(conn: ^DtlsConnection, protocols: [^]cstring) ---
+	dtls_connection_set_advertised_protocols_c :: proc(conn: ^DtlsConnection, protocols: [^]cstring) ---
 	// This sets the certificate that @conn will present to its peer
 	// during the TLS handshake. For a #GDtlsServerConnection, it is
 	// mandatory to set this, and that will normally be done at construct
@@ -28174,6 +28174,163 @@ foreign lib {
 	// Returns whether the volume should be automatically mounted.
 	@(link_name = "g_volume_should_automount")
 	volume_should_automount :: proc(volume: ^Volume) -> b32 ---
+}
+
+content_type_set_mime_dirs_strings :: proc(dirs: []string, allocator := context.temp_allocator) {
+	content_type_set_mime_dirs_c(glib.cstrv(dirs, allocator))
+}
+content_type_set_mime_dirs :: proc {
+	content_type_set_mime_dirs_c,
+	content_type_set_mime_dirs_strings,
+}
+file_new_build_filenamev_strings :: proc(
+	args: []string,
+	allocator := context.temp_allocator,
+) -> ^File {
+	return file_new_build_filenamev_c(glib.cstrv(args, allocator))
+}
+file_new_build_filenamev :: proc {
+	file_new_build_filenamev_c,
+	file_new_build_filenamev_strings,
+}
+application_run_strings :: proc(
+	application: ^Application,
+	argc: c.int,
+	argv: []string,
+	allocator := context.temp_allocator,
+) -> c.int {
+	return application_run_c(application, argc, glib.cstrv(argv, allocator))
+}
+application_run :: proc {
+	application_run_c,
+	application_run_strings,
+}
+file_info_set_attribute_stringv_strings :: proc(
+	info: ^FileInfo,
+	attribute: cstring,
+	attr_value: []string,
+	allocator := context.temp_allocator,
+) {
+	file_info_set_attribute_stringv_c(info, attribute, glib.cstrv(attr_value, allocator))
+}
+file_info_set_attribute_stringv :: proc {
+	file_info_set_attribute_stringv_c,
+	file_info_set_attribute_stringv_strings,
+}
+settings_set_strv_strings :: proc(
+	settings: ^Settings,
+	key: cstring,
+	value: []string,
+	allocator := context.temp_allocator,
+) -> b32 {
+	return settings_set_strv_c(settings, key, glib.cstrv(value, allocator))
+}
+settings_set_strv :: proc {
+	settings_set_strv_c,
+	settings_set_strv_strings,
+}
+settings_backend_keys_changed_strings :: proc(
+	backend: ^SettingsBackend,
+	path: cstring,
+	items: []string,
+	origin_tag: rawptr,
+	allocator := context.temp_allocator,
+) {
+	settings_backend_keys_changed_c(backend, path, glib.cstrv(items, allocator), origin_tag)
+}
+settings_backend_keys_changed :: proc {
+	settings_backend_keys_changed_c,
+	settings_backend_keys_changed_strings,
+}
+simple_proxy_resolver_set_ignore_hosts_strings :: proc(
+	resolver: ^SimpleProxyResolver,
+	ignore_hosts: []string,
+	allocator := context.temp_allocator,
+) {
+	simple_proxy_resolver_set_ignore_hosts_c(resolver, glib.cstrv(ignore_hosts, allocator))
+}
+simple_proxy_resolver_set_ignore_hosts :: proc {
+	simple_proxy_resolver_set_ignore_hosts_c,
+	simple_proxy_resolver_set_ignore_hosts_strings,
+}
+simple_proxy_resolver_new_strings :: proc(
+	default_proxy: cstring,
+	ignore_hosts: []string,
+	allocator := context.temp_allocator,
+) -> ^ProxyResolver {
+	return simple_proxy_resolver_new_c(default_proxy, glib.cstrv(ignore_hosts, allocator))
+}
+simple_proxy_resolver_new :: proc {
+	simple_proxy_resolver_new_c,
+	simple_proxy_resolver_new_strings,
+}
+subprocess_newv_strings :: proc(
+	argv: []string,
+	flags: SubprocessFlags,
+	error_: ^^glib.Error,
+	allocator := context.temp_allocator,
+) -> ^Subprocess {
+	return subprocess_newv_c(glib.cstrv(argv, allocator), flags, error_)
+}
+subprocess_newv :: proc {
+	subprocess_newv_c,
+	subprocess_newv_strings,
+}
+subprocess_launcher_set_environ_strings :: proc(
+	self: ^SubprocessLauncher,
+	env: []string,
+	allocator := context.temp_allocator,
+) {
+	subprocess_launcher_set_environ_c(self, glib.cstrv(env, allocator))
+}
+subprocess_launcher_set_environ :: proc {
+	subprocess_launcher_set_environ_c,
+	subprocess_launcher_set_environ_strings,
+}
+subprocess_launcher_spawnv_strings :: proc(
+	self: ^SubprocessLauncher,
+	argv: []string,
+	error_: ^^glib.Error,
+	allocator := context.temp_allocator,
+) -> ^Subprocess {
+	return subprocess_launcher_spawnv_c(self, glib.cstrv(argv, allocator), error_)
+}
+subprocess_launcher_spawnv :: proc {
+	subprocess_launcher_spawnv_c,
+	subprocess_launcher_spawnv_strings,
+}
+themed_icon_new_from_names_strings :: proc(
+	iconnames: []string,
+	len_: c.int,
+	allocator := context.temp_allocator,
+) -> ^ThemedIcon {
+	return themed_icon_new_from_names_c(glib.cstrv(iconnames, allocator), len_)
+}
+themed_icon_new_from_names :: proc {
+	themed_icon_new_from_names_c,
+	themed_icon_new_from_names_strings,
+}
+tls_connection_set_advertised_protocols_strings :: proc(
+	conn: ^TlsConnection,
+	protocols: []string,
+	allocator := context.temp_allocator,
+) {
+	tls_connection_set_advertised_protocols_c(conn, glib.cstrv(protocols, allocator))
+}
+tls_connection_set_advertised_protocols :: proc {
+	tls_connection_set_advertised_protocols_c,
+	tls_connection_set_advertised_protocols_strings,
+}
+dtls_connection_set_advertised_protocols_strings :: proc(
+	conn: ^DtlsConnection,
+	protocols: []string,
+	allocator := context.temp_allocator,
+) {
+	dtls_connection_set_advertised_protocols_c(conn, glib.cstrv(protocols, allocator))
+}
+dtls_connection_set_advertised_protocols :: proc {
+	dtls_connection_set_advertised_protocols_c,
+	dtls_connection_set_advertised_protocols_strings,
 }
 
 SIGNAL_APPINFOMONITOR_CHANGED :: "changed"

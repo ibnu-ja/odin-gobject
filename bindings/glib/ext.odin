@@ -49,6 +49,15 @@ ptr_array_get :: proc "contextless" (a: ^PtrArray, i: int) -> rawptr {
 	return ([^]rawptr)(a.pdata)[i]
 }
 
+cstrv :: proc(items: []string, allocator := context.temp_allocator) -> [^]cstring {
+	out := make([]cstring, len(items) + 1, allocator)
+	for s, i in items {
+		out[i] = strings.clone_to_cstring(s, allocator)
+	}
+	out[len(items)] = nil
+	return raw_data(out)
+}
+
 Glib_Log_Backend :: enum {
 	Default_Handler, // log_default_handler (simple, respects G_MESSAGES_DEBUG)
 	Structured, // log_structured_array (forwards CODE_FILE/CODE_LINE/CODE_FUNC to journald)
