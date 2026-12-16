@@ -106,7 +106,7 @@ emit_namespace :: proc(r: ^Resolver, ns_name: string) -> (output: string, ok: bo
 	// Signal name constants
 	emit_signal_constants(&body, r, ns, &used)
 
-	// Emit package header with exact actually-referenced imports (handles transitive deps cleanly)
+	// Emit imports for namespaces actually referenced by this file.
 	pkg := pkg_name_for_ns(ns.name, r.allocator)
 	writer_linef(&w, "package %s", pkg)
 	writer_blank(&w)
