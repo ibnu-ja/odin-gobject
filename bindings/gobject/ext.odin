@@ -1,5 +1,6 @@
 package gobject
 
+import glib "../glib"
 import "base:intrinsics"
 import "core:c"
 
@@ -36,6 +37,96 @@ register_class :: proc(
 		c.uint(size_of(Instance)),
 		instance_init,
 		flags,
+	)
+}
+
+register_type_once :: proc(
+	type_id: ^c.size_t,
+	parent_type: c.size_t,
+	type_name: cstring,
+	$Instance: typeid,
+	$Class: typeid,
+	class_init: ClassInitFunc = nil,
+	instance_init: InstanceInitFunc = nil,
+	flags: TypeFlags = {},
+) -> c.size_t {
+	if glib.once_init_enter(cast(^rawptr)type_id) {
+		gtype := register_class(
+			parent_type,
+			type_name,
+			Instance,
+			Class,
+			class_init,
+			instance_init,
+			flags,
+		)
+		glib.once_init_leave(cast(^rawptr)type_id, gtype)
+	}
+	return type_id^
+}
+
+Prop_Flags :: struct {
+	gtype: c.size_t,
+	value: c.uint,
+}
+
+Prop_Object :: struct {
+	gtype: c.size_t,
+	value: ^Object,
+}
+
+Prop_Value :: union {
+	cstring,
+	c.int,
+	bool,
+	Prop_Flags,
+	Prop_Object,
+}
+
+Prop :: struct {
+	name:  cstring,
+	value: Prop_Value,
+}
+
+flags_prop :: proc "contextless" (gtype: c.size_t, value: c.uint) -> Prop_Value {
+	return Prop_Flags{gtype = gtype, value = value}
+}
+
+object_prop :: proc "contextless" (gtype: c.size_t, value: rawptr) -> Prop_Value {
+	return Prop_Object{gtype = gtype, value = cast(^Object)value}
+}
+
+object_new_props :: proc(object_type: c.size_t, props: ..Prop) -> rawptr {
+	if len(props) == 0 {
+		return object_new_with_properties(object_type, 0, nil, nil)
+	}
+	names := make([]cstring, len(props), context.temp_allocator)
+	values := make([]Value, len(props), context.temp_allocator)
+	for p, i in props {
+		names[i] = p.name
+		switch v in p.value {
+		case cstring:
+			value_init_string(&values[i], v)
+		case c.int:
+			value_init_int(&values[i], v)
+		case bool:
+			value_init_bool(&values[i], v)
+		case Prop_Flags:
+			_ = value_init(&values[i], v.gtype)
+			value_set_flags(&values[i], v.value)
+		case Prop_Object:
+			_ = value_init(&values[i], v.gtype)
+			value_set_object(&values[i], v.value)
+		}
+	}
+	defer for i in 0 ..< len(values) {
+		value_unset(&values[i])
+	}
+	return object_new_with_properties(
+		object_type,
+		c.uint(len(props)),
+		raw_data(names),
+		raw_data(values),
 	)
 }
 

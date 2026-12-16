@@ -48,6 +48,36 @@ test_gobject_register_class_and_values :: proc(t: ^testing.T) {
 }
 
 @(test)
+test_register_type_once_and_object_new_props :: proc(t: ^testing.T) {
+	@(static) once_type: c.size_t
+	t1 := gobject.register_type_once(
+		&once_type,
+		gobject.object_get_type(),
+		"OdinGirOnceTestObj",
+		Test_Obj,
+		Test_Obj_Class,
+		nil,
+		test_obj_init,
+	)
+	t2 := gobject.register_type_once(
+		&once_type,
+		gobject.object_get_type(),
+		"OdinGirOnceTestObj",
+		Test_Obj,
+		Test_Obj_Class,
+		nil,
+		test_obj_init,
+	)
+	testing.expect(t, t1 != 0, "register_type_once returned 0")
+	testing.expect_value(t, t1, t2)
+
+	obj := cast(^Test_Obj)gobject.object_new_props(t1)
+	testing.expect(t, obj != nil, "object_new_props returned nil")
+	testing.expect_value(t, obj.value, c.int(42))
+	gobject.object_unref(gobject.as_object(obj))
+}
+
+@(test)
 test_error_and_list_helpers :: proc(t: ^testing.T) {
 	nil_err: ^glib.Error
 	testing.expect_value(t, glib.error_message(nil_err), "")
