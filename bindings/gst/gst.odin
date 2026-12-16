@@ -16166,25 +16166,90 @@ foreign lib {
 }
 
 SIGNAL_BIN_DEEP_ELEMENT_ADDED :: "deep-element-added"
+BinDeepElementAddedCallback :: #type proc "c" (
+	self: ^Bin,
+	sub_bin: Bin,
+	element: Element,
+	user_data: rawptr,
+)
 SIGNAL_BIN_DEEP_ELEMENT_REMOVED :: "deep-element-removed"
+BinDeepElementRemovedCallback :: #type proc "c" (
+	self: ^Bin,
+	sub_bin: Bin,
+	element: Element,
+	user_data: rawptr,
+)
 SIGNAL_BIN_DO_LATENCY :: "do-latency"
+BinDoLatencyCallback :: #type proc "c" (self: ^Bin, user_data: rawptr) -> b32
 SIGNAL_BIN_ELEMENT_ADDED :: "element-added"
+BinElementAddedCallback :: #type proc "c" (self: ^Bin, element: Element, user_data: rawptr)
 SIGNAL_BIN_ELEMENT_REMOVED :: "element-removed"
+BinElementRemovedCallback :: #type proc "c" (self: ^Bin, element: Element, user_data: rawptr)
 SIGNAL_BUS_MESSAGE :: "message"
+BusMessageCallback :: #type proc "c" (self: ^Bus, message: Message, user_data: rawptr)
 SIGNAL_BUS_SYNC_MESSAGE :: "sync-message"
+BusSyncMessageCallback :: #type proc "c" (self: ^Bus, message: Message, user_data: rawptr)
 SIGNAL_CLOCK_SYNCED :: "synced"
+ClockSyncedCallback :: #type proc "c" (self: ^Clock, synced: b32, user_data: rawptr)
 SIGNAL_DEVICE_REMOVED :: "removed"
+DeviceRemovedCallback :: #type proc "c" (self: ^Device, user_data: rawptr)
 SIGNAL_DEVICEPROVIDER_PROVIDER_HIDDEN :: "provider-hidden"
+DeviceProviderProviderHiddenCallback :: #type proc "c" (
+	self: ^DeviceProvider,
+	object: cstring,
+	user_data: rawptr,
+)
 SIGNAL_DEVICEPROVIDER_PROVIDER_UNHIDDEN :: "provider-unhidden"
+DeviceProviderProviderUnhiddenCallback :: #type proc "c" (
+	self: ^DeviceProvider,
+	object: cstring,
+	user_data: rawptr,
+)
 SIGNAL_ELEMENT_NO_MORE_PADS :: "no-more-pads"
+ElementNoMorePadsCallback :: #type proc "c" (self: ^Element, user_data: rawptr)
 SIGNAL_ELEMENT_PAD_ADDED :: "pad-added"
+ElementPadAddedCallback :: #type proc "c" (self: ^Element, new_pad: Pad, user_data: rawptr)
 SIGNAL_ELEMENT_PAD_REMOVED :: "pad-removed"
+ElementPadRemovedCallback :: #type proc "c" (self: ^Element, old_pad: Pad, user_data: rawptr)
 SIGNAL_OBJECT_DEEP_NOTIFY :: "deep-notify"
+ObjectDeepNotifyCallback :: #type proc "c" (
+	self: ^Object,
+	prop_object: Object,
+	prop: gobject.ParamSpec,
+	user_data: rawptr,
+)
 SIGNAL_PAD_LINKED :: "linked"
+PadLinkedCallback :: #type proc "c" (self: ^Pad, peer: Pad, user_data: rawptr)
 SIGNAL_PAD_UNLINKED :: "unlinked"
+PadUnlinkedCallback :: #type proc "c" (self: ^Pad, peer: Pad, user_data: rawptr)
 SIGNAL_PADTEMPLATE_PAD_CREATED :: "pad-created"
+PadTemplatePadCreatedCallback :: #type proc "c" (self: ^PadTemplate, pad: Pad, user_data: rawptr)
 SIGNAL_REGISTRY_FEATURE_ADDED :: "feature-added"
+RegistryFeatureAddedCallback :: #type proc "c" (
+	self: ^Registry,
+	feature: PluginFeature,
+	user_data: rawptr,
+)
 SIGNAL_REGISTRY_PLUGIN_ADDED :: "plugin-added"
+RegistryPluginAddedCallback :: #type proc "c" (self: ^Registry, plugin: Plugin, user_data: rawptr)
 SIGNAL_STREAMCOLLECTION_STREAM_NOTIFY :: "stream-notify"
+StreamCollectionStreamNotifyCallback :: #type proc "c" (
+	self: ^StreamCollection,
+	prop_stream: Stream,
+	prop: gobject.ParamSpec,
+	user_data: rawptr,
+)
 SIGNAL_CHILDPROXY_CHILD_ADDED :: "child-added"
+ChildProxyChildAddedCallback :: #type proc "c" (
+	self: ^ChildProxy,
+	object: gobject.Object,
+	name: cstring,
+	user_data: rawptr,
+)
 SIGNAL_CHILDPROXY_CHILD_REMOVED :: "child-removed"
+ChildProxyChildRemovedCallback :: #type proc "c" (
+	self: ^ChildProxy,
+	object: gobject.Object,
+	name: cstring,
+	user_data: rawptr,
+)

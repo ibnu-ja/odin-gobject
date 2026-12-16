@@ -41744,354 +41744,1571 @@ foreign lib {
 }
 
 SIGNAL_ATCONTEXT_STATE_CHANGE :: "state-change"
+ATContextStateChangeCallback :: #type proc "c" (self: ^ATContext, user_data: rawptr)
 SIGNAL_ABOUTDIALOG_ACTIVATE_LINK :: "activate-link"
+AboutDialogActivateLinkCallback :: #type proc "c" (
+	self: ^AboutDialog,
+	uri: cstring,
+	user_data: rawptr,
+) -> b32
 SIGNAL_ADJUSTMENT_CHANGED :: "changed"
+AdjustmentChangedCallback :: #type proc "c" (self: ^Adjustment, user_data: rawptr)
 SIGNAL_ADJUSTMENT_VALUE_CHANGED :: "value-changed"
+AdjustmentValueChangedCallback :: #type proc "c" (self: ^Adjustment, user_data: rawptr)
 SIGNAL_APPCHOOSERBUTTON_ACTIVATE :: "activate"
+AppChooserButtonActivateCallback :: #type proc "c" (self: ^AppChooserButton, user_data: rawptr)
 SIGNAL_APPCHOOSERBUTTON_CHANGED :: "changed"
+AppChooserButtonChangedCallback :: #type proc "c" (self: ^AppChooserButton, user_data: rawptr)
 SIGNAL_APPCHOOSERBUTTON_CUSTOM_ITEM_ACTIVATED :: "custom-item-activated"
+AppChooserButtonCustomItemActivatedCallback :: #type proc "c" (
+	self: ^AppChooserButton,
+	item_name: cstring,
+	user_data: rawptr,
+)
 SIGNAL_APPCHOOSERWIDGET_APPLICATION_ACTIVATED :: "application-activated"
+AppChooserWidgetApplicationActivatedCallback :: #type proc "c" (
+	self: ^AppChooserWidget,
+	application: gio.AppInfo,
+	user_data: rawptr,
+)
 SIGNAL_APPCHOOSERWIDGET_APPLICATION_SELECTED :: "application-selected"
+AppChooserWidgetApplicationSelectedCallback :: #type proc "c" (
+	self: ^AppChooserWidget,
+	application: gio.AppInfo,
+	user_data: rawptr,
+)
 SIGNAL_APPLICATION_QUERY_END :: "query-end"
+ApplicationQueryEndCallback :: #type proc "c" (self: ^Application, user_data: rawptr)
 SIGNAL_APPLICATION_WINDOW_ADDED :: "window-added"
+ApplicationWindowAddedCallback :: #type proc "c" (
+	self: ^Application,
+	window: Window,
+	user_data: rawptr,
+)
 SIGNAL_APPLICATION_WINDOW_REMOVED :: "window-removed"
+ApplicationWindowRemovedCallback :: #type proc "c" (
+	self: ^Application,
+	window: Window,
+	user_data: rawptr,
+)
 SIGNAL_ASSISTANT_APPLY :: "apply"
+AssistantApplyCallback :: #type proc "c" (self: ^Assistant, user_data: rawptr)
 SIGNAL_ASSISTANT_CANCEL :: "cancel"
+AssistantCancelCallback :: #type proc "c" (self: ^Assistant, user_data: rawptr)
 SIGNAL_ASSISTANT_CLOSE :: "close"
+AssistantCloseCallback :: #type proc "c" (self: ^Assistant, user_data: rawptr)
 SIGNAL_ASSISTANT_ESCAPE :: "escape"
+AssistantEscapeCallback :: #type proc "c" (self: ^Assistant, user_data: rawptr)
 SIGNAL_ASSISTANT_PREPARE :: "prepare"
+AssistantPrepareCallback :: #type proc "c" (self: ^Assistant, page: Widget, user_data: rawptr)
 SIGNAL_BUTTON_ACTIVATE :: "activate"
+ButtonActivateCallback :: #type proc "c" (self: ^Button, user_data: rawptr)
 SIGNAL_BUTTON_CLICKED :: "clicked"
+ButtonClickedCallback :: #type proc "c" (self: ^Button, user_data: rawptr)
 SIGNAL_CALENDAR_DAY_SELECTED :: "day-selected"
+CalendarDaySelectedCallback :: #type proc "c" (self: ^Calendar, user_data: rawptr)
 SIGNAL_CALENDAR_NEXT_MONTH :: "next-month"
+CalendarNextMonthCallback :: #type proc "c" (self: ^Calendar, user_data: rawptr)
 SIGNAL_CALENDAR_NEXT_YEAR :: "next-year"
+CalendarNextYearCallback :: #type proc "c" (self: ^Calendar, user_data: rawptr)
 SIGNAL_CALENDAR_PREV_MONTH :: "prev-month"
+CalendarPrevMonthCallback :: #type proc "c" (self: ^Calendar, user_data: rawptr)
 SIGNAL_CALENDAR_PREV_YEAR :: "prev-year"
+CalendarPrevYearCallback :: #type proc "c" (self: ^Calendar, user_data: rawptr)
 SIGNAL_CELLAREA_ADD_EDITABLE :: "add-editable"
+CellAreaAddEditableCallback :: #type proc "c" (
+	self: ^CellArea,
+	renderer: CellRenderer,
+	editable: CellEditable,
+	cell_area: gdk.Rectangle,
+	path: cstring,
+	user_data: rawptr,
+)
 SIGNAL_CELLAREA_APPLY_ATTRIBUTES :: "apply-attributes"
+CellAreaApplyAttributesCallback :: #type proc "c" (
+	self: ^CellArea,
+	model: TreeModel,
+	iter: TreeIter,
+	is_expander: b32,
+	is_expanded: b32,
+	user_data: rawptr,
+)
 SIGNAL_CELLAREA_FOCUS_CHANGED :: "focus-changed"
+CellAreaFocusChangedCallback :: #type proc "c" (
+	self: ^CellArea,
+	renderer: CellRenderer,
+	path: cstring,
+	user_data: rawptr,
+)
 SIGNAL_CELLAREA_REMOVE_EDITABLE :: "remove-editable"
+CellAreaRemoveEditableCallback :: #type proc "c" (
+	self: ^CellArea,
+	renderer: CellRenderer,
+	editable: CellEditable,
+	user_data: rawptr,
+)
 SIGNAL_CELLRENDERER_EDITING_CANCELED :: "editing-canceled"
+CellRendererEditingCanceledCallback :: #type proc "c" (self: ^CellRenderer, user_data: rawptr)
 SIGNAL_CELLRENDERER_EDITING_STARTED :: "editing-started"
+CellRendererEditingStartedCallback :: #type proc "c" (
+	self: ^CellRenderer,
+	editable: CellEditable,
+	path: cstring,
+	user_data: rawptr,
+)
 SIGNAL_CELLRENDERERACCEL_ACCEL_CLEARED :: "accel-cleared"
+CellRendererAccelAccelClearedCallback :: #type proc "c" (
+	self: ^CellRendererAccel,
+	path_string: cstring,
+	user_data: rawptr,
+)
 SIGNAL_CELLRENDERERACCEL_ACCEL_EDITED :: "accel-edited"
+CellRendererAccelAccelEditedCallback :: #type proc "c" (
+	self: ^CellRendererAccel,
+	path_string: cstring,
+	accel_key: c.uint,
+	accel_mods: gdk.ModifierType,
+	hardware_keycode: c.uint,
+	user_data: rawptr,
+)
 SIGNAL_CELLRENDERERCOMBO_CHANGED :: "changed"
+CellRendererComboChangedCallback :: #type proc "c" (
+	self: ^CellRendererCombo,
+	path_string: cstring,
+	new_iter: TreeIter,
+	user_data: rawptr,
+)
 SIGNAL_CELLRENDERERTEXT_EDITED :: "edited"
+CellRendererTextEditedCallback :: #type proc "c" (
+	self: ^CellRendererText,
+	path: cstring,
+	new_text: cstring,
+	user_data: rawptr,
+)
 SIGNAL_CELLRENDERERTOGGLE_TOGGLED :: "toggled"
+CellRendererToggleToggledCallback :: #type proc "c" (
+	self: ^CellRendererToggle,
+	path: cstring,
+	user_data: rawptr,
+)
 SIGNAL_CHECKBUTTON_ACTIVATE :: "activate"
+CheckButtonActivateCallback :: #type proc "c" (self: ^CheckButton, user_data: rawptr)
 SIGNAL_CHECKBUTTON_TOGGLED :: "toggled"
+CheckButtonToggledCallback :: #type proc "c" (self: ^CheckButton, user_data: rawptr)
 SIGNAL_COLORBUTTON_ACTIVATE :: "activate"
+ColorButtonActivateCallback :: #type proc "c" (self: ^ColorButton, user_data: rawptr)
 SIGNAL_COLORBUTTON_COLOR_SET :: "color-set"
+ColorButtonColorSetCallback :: #type proc "c" (self: ^ColorButton, user_data: rawptr)
 SIGNAL_COLORDIALOGBUTTON_ACTIVATE :: "activate"
+ColorDialogButtonActivateCallback :: #type proc "c" (self: ^ColorDialogButton, user_data: rawptr)
 SIGNAL_COLUMNVIEW_ACTIVATE :: "activate"
+ColumnViewActivateCallback :: #type proc "c" (
+	self: ^ColumnView,
+	position: c.uint,
+	user_data: rawptr,
+)
 SIGNAL_COMBOBOX_ACTIVATE :: "activate"
+ComboBoxActivateCallback :: #type proc "c" (self: ^ComboBox, user_data: rawptr)
 SIGNAL_COMBOBOX_CHANGED :: "changed"
+ComboBoxChangedCallback :: #type proc "c" (self: ^ComboBox, user_data: rawptr)
 SIGNAL_COMBOBOX_FORMAT_ENTRY_TEXT :: "format-entry-text"
+ComboBoxFormatEntryTextCallback :: #type proc "c" (
+	self: ^ComboBox,
+	path: cstring,
+	user_data: rawptr,
+) -> cstring
 SIGNAL_COMBOBOX_MOVE_ACTIVE :: "move-active"
+ComboBoxMoveActiveCallback :: #type proc "c" (
+	self: ^ComboBox,
+	scroll_type: ScrollType,
+	user_data: rawptr,
+)
 SIGNAL_COMBOBOX_POPDOWN :: "popdown"
+ComboBoxPopdownCallback :: #type proc "c" (self: ^ComboBox, user_data: rawptr) -> b32
 SIGNAL_COMBOBOX_POPUP :: "popup"
+ComboBoxPopupCallback :: #type proc "c" (self: ^ComboBox, user_data: rawptr)
 SIGNAL_CSSPROVIDER_PARSING_ERROR :: "parsing-error"
+CssProviderParsingErrorCallback :: #type proc "c" (
+	self: ^CssProvider,
+	section: CssSection,
+	error_: glib.Error,
+	user_data: rawptr,
+)
 SIGNAL_DIALOG_CLOSE :: "close"
+DialogCloseCallback :: #type proc "c" (self: ^Dialog, user_data: rawptr)
 SIGNAL_DIALOG_RESPONSE :: "response"
+DialogResponseCallback :: #type proc "c" (self: ^Dialog, response_id: c.int, user_data: rawptr)
 SIGNAL_DRAGSOURCE_DRAG_BEGIN :: "drag-begin"
+DragSourceDragBeginCallback :: #type proc "c" (
+	self: ^DragSource,
+	drag: gdk.Drag,
+	user_data: rawptr,
+)
 SIGNAL_DRAGSOURCE_DRAG_CANCEL :: "drag-cancel"
+DragSourceDragCancelCallback :: #type proc "c" (
+	self: ^DragSource,
+	drag: gdk.Drag,
+	reason: gdk.DragCancelReason,
+	user_data: rawptr,
+) -> b32
 SIGNAL_DRAGSOURCE_DRAG_END :: "drag-end"
+DragSourceDragEndCallback :: #type proc "c" (
+	self: ^DragSource,
+	drag: gdk.Drag,
+	delete_data: b32,
+	user_data: rawptr,
+)
 SIGNAL_DRAGSOURCE_PREPARE :: "prepare"
+DragSourcePrepareCallback :: #type proc "c" (
+	self: ^DragSource,
+	x: c.double,
+	y: c.double,
+	user_data: rawptr,
+) -> gdk.ContentProvider
 SIGNAL_DRAWINGAREA_RESIZE :: "resize"
+DrawingAreaResizeCallback :: #type proc "c" (
+	self: ^DrawingArea,
+	width: c.int,
+	height: c.int,
+	user_data: rawptr,
+)
 SIGNAL_DROPCONTROLLERMOTION_ENTER :: "enter"
+DropControllerMotionEnterCallback :: #type proc "c" (
+	self: ^DropControllerMotion,
+	x: c.double,
+	y: c.double,
+	user_data: rawptr,
+)
 SIGNAL_DROPCONTROLLERMOTION_LEAVE :: "leave"
+DropControllerMotionLeaveCallback :: #type proc "c" (
+	self: ^DropControllerMotion,
+	user_data: rawptr,
+)
 SIGNAL_DROPCONTROLLERMOTION_MOTION :: "motion"
+DropControllerMotionMotionCallback :: #type proc "c" (
+	self: ^DropControllerMotion,
+	x: c.double,
+	y: c.double,
+	user_data: rawptr,
+)
 SIGNAL_DROPDOWN_ACTIVATE :: "activate"
+DropDownActivateCallback :: #type proc "c" (self: ^DropDown, user_data: rawptr)
 SIGNAL_DROPTARGET_ACCEPT :: "accept"
+DropTargetAcceptCallback :: #type proc "c" (
+	self: ^DropTarget,
+	drop: gdk.Drop,
+	user_data: rawptr,
+) -> b32
 SIGNAL_DROPTARGET_DROP :: "drop"
+DropTargetDropCallback :: #type proc "c" (
+	self: ^DropTarget,
+	value: gobject.Value,
+	x: c.double,
+	y: c.double,
+	user_data: rawptr,
+) -> b32
 SIGNAL_DROPTARGET_ENTER :: "enter"
+DropTargetEnterCallback :: #type proc "c" (
+	self: ^DropTarget,
+	x: c.double,
+	y: c.double,
+	user_data: rawptr,
+) -> gdk.DragAction
 SIGNAL_DROPTARGET_LEAVE :: "leave"
+DropTargetLeaveCallback :: #type proc "c" (self: ^DropTarget, user_data: rawptr)
 SIGNAL_DROPTARGET_MOTION :: "motion"
+DropTargetMotionCallback :: #type proc "c" (
+	self: ^DropTarget,
+	x: c.double,
+	y: c.double,
+	user_data: rawptr,
+) -> gdk.DragAction
 SIGNAL_DROPTARGETASYNC_ACCEPT :: "accept"
+DropTargetAsyncAcceptCallback :: #type proc "c" (
+	self: ^DropTargetAsync,
+	drop: gdk.Drop,
+	user_data: rawptr,
+) -> b32
 SIGNAL_DROPTARGETASYNC_DRAG_ENTER :: "drag-enter"
+DropTargetAsyncDragEnterCallback :: #type proc "c" (
+	self: ^DropTargetAsync,
+	drop: gdk.Drop,
+	x: c.double,
+	y: c.double,
+	user_data: rawptr,
+) -> gdk.DragAction
 SIGNAL_DROPTARGETASYNC_DRAG_LEAVE :: "drag-leave"
+DropTargetAsyncDragLeaveCallback :: #type proc "c" (
+	self: ^DropTargetAsync,
+	drop: gdk.Drop,
+	user_data: rawptr,
+)
 SIGNAL_DROPTARGETASYNC_DRAG_MOTION :: "drag-motion"
+DropTargetAsyncDragMotionCallback :: #type proc "c" (
+	self: ^DropTargetAsync,
+	drop: gdk.Drop,
+	x: c.double,
+	y: c.double,
+	user_data: rawptr,
+) -> gdk.DragAction
 SIGNAL_DROPTARGETASYNC_DROP :: "drop"
+DropTargetAsyncDropCallback :: #type proc "c" (
+	self: ^DropTargetAsync,
+	drop: gdk.Drop,
+	x: c.double,
+	y: c.double,
+	user_data: rawptr,
+) -> b32
 SIGNAL_EMOJICHOOSER_EMOJI_PICKED :: "emoji-picked"
+EmojiChooserEmojiPickedCallback :: #type proc "c" (
+	self: ^EmojiChooser,
+	text: cstring,
+	user_data: rawptr,
+)
 SIGNAL_ENTRY_ACTIVATE :: "activate"
+EntryActivateCallback :: #type proc "c" (self: ^Entry, user_data: rawptr)
 SIGNAL_ENTRY_ICON_PRESS :: "icon-press"
+EntryIconPressCallback :: #type proc "c" (
+	self: ^Entry,
+	icon_pos: EntryIconPosition,
+	user_data: rawptr,
+)
 SIGNAL_ENTRY_ICON_RELEASE :: "icon-release"
+EntryIconReleaseCallback :: #type proc "c" (
+	self: ^Entry,
+	icon_pos: EntryIconPosition,
+	user_data: rawptr,
+)
 SIGNAL_ENTRYBUFFER_DELETED_TEXT :: "deleted-text"
+EntryBufferDeletedTextCallback :: #type proc "c" (
+	self: ^EntryBuffer,
+	position: c.uint,
+	n_chars: c.uint,
+	user_data: rawptr,
+)
 SIGNAL_ENTRYBUFFER_INSERTED_TEXT :: "inserted-text"
+EntryBufferInsertedTextCallback :: #type proc "c" (
+	self: ^EntryBuffer,
+	position: c.uint,
+	chars: cstring,
+	n_chars: c.uint,
+	user_data: rawptr,
+)
 SIGNAL_ENTRYCOMPLETION_CURSOR_ON_MATCH :: "cursor-on-match"
+EntryCompletionCursorOnMatchCallback :: #type proc "c" (
+	self: ^EntryCompletion,
+	model: TreeModel,
+	iter: TreeIter,
+	user_data: rawptr,
+) -> b32
 SIGNAL_ENTRYCOMPLETION_INSERT_PREFIX :: "insert-prefix"
+EntryCompletionInsertPrefixCallback :: #type proc "c" (
+	self: ^EntryCompletion,
+	prefix: cstring,
+	user_data: rawptr,
+) -> b32
 SIGNAL_ENTRYCOMPLETION_MATCH_SELECTED :: "match-selected"
+EntryCompletionMatchSelectedCallback :: #type proc "c" (
+	self: ^EntryCompletion,
+	model: TreeModel,
+	iter: TreeIter,
+	user_data: rawptr,
+) -> b32
 SIGNAL_ENTRYCOMPLETION_NO_MATCHES :: "no-matches"
+EntryCompletionNoMatchesCallback :: #type proc "c" (self: ^EntryCompletion, user_data: rawptr)
 SIGNAL_EVENTCONTROLLERFOCUS_ENTER :: "enter"
+EventControllerFocusEnterCallback :: #type proc "c" (
+	self: ^EventControllerFocus,
+	user_data: rawptr,
+)
 SIGNAL_EVENTCONTROLLERFOCUS_LEAVE :: "leave"
+EventControllerFocusLeaveCallback :: #type proc "c" (
+	self: ^EventControllerFocus,
+	user_data: rawptr,
+)
 SIGNAL_EVENTCONTROLLERKEY_IM_UPDATE :: "im-update"
+EventControllerKeyImUpdateCallback :: #type proc "c" (self: ^EventControllerKey, user_data: rawptr)
 SIGNAL_EVENTCONTROLLERKEY_KEY_PRESSED :: "key-pressed"
+EventControllerKeyKeyPressedCallback :: #type proc "c" (
+	self: ^EventControllerKey,
+	keyval: c.uint,
+	keycode: c.uint,
+	state: gdk.ModifierType,
+	user_data: rawptr,
+) -> b32
 SIGNAL_EVENTCONTROLLERKEY_KEY_RELEASED :: "key-released"
+EventControllerKeyKeyReleasedCallback :: #type proc "c" (
+	self: ^EventControllerKey,
+	keyval: c.uint,
+	keycode: c.uint,
+	state: gdk.ModifierType,
+	user_data: rawptr,
+)
 SIGNAL_EVENTCONTROLLERKEY_MODIFIERS :: "modifiers"
+EventControllerKeyModifiersCallback :: #type proc "c" (
+	self: ^EventControllerKey,
+	state: gdk.ModifierType,
+	user_data: rawptr,
+) -> b32
 SIGNAL_EVENTCONTROLLERLEGACY_EVENT :: "event"
+EventControllerLegacyEventCallback :: #type proc "c" (
+	self: ^EventControllerLegacy,
+	event: gdk.Event,
+	user_data: rawptr,
+) -> b32
 SIGNAL_EVENTCONTROLLERMOTION_ENTER :: "enter"
+EventControllerMotionEnterCallback :: #type proc "c" (
+	self: ^EventControllerMotion,
+	x: c.double,
+	y: c.double,
+	user_data: rawptr,
+)
 SIGNAL_EVENTCONTROLLERMOTION_LEAVE :: "leave"
+EventControllerMotionLeaveCallback :: #type proc "c" (
+	self: ^EventControllerMotion,
+	user_data: rawptr,
+)
 SIGNAL_EVENTCONTROLLERMOTION_MOTION :: "motion"
+EventControllerMotionMotionCallback :: #type proc "c" (
+	self: ^EventControllerMotion,
+	x: c.double,
+	y: c.double,
+	user_data: rawptr,
+)
 SIGNAL_EVENTCONTROLLERSCROLL_DECELERATE :: "decelerate"
+EventControllerScrollDecelerateCallback :: #type proc "c" (
+	self: ^EventControllerScroll,
+	vel_x: c.double,
+	vel_y: c.double,
+	user_data: rawptr,
+)
 SIGNAL_EVENTCONTROLLERSCROLL_SCROLL :: "scroll"
+EventControllerScrollScrollCallback :: #type proc "c" (
+	self: ^EventControllerScroll,
+	dx: c.double,
+	dy: c.double,
+	user_data: rawptr,
+) -> b32
 SIGNAL_EVENTCONTROLLERSCROLL_SCROLL_BEGIN :: "scroll-begin"
+EventControllerScrollScrollBeginCallback :: #type proc "c" (
+	self: ^EventControllerScroll,
+	user_data: rawptr,
+)
 SIGNAL_EVENTCONTROLLERSCROLL_SCROLL_END :: "scroll-end"
+EventControllerScrollScrollEndCallback :: #type proc "c" (
+	self: ^EventControllerScroll,
+	user_data: rawptr,
+)
 SIGNAL_EXPANDER_ACTIVATE :: "activate"
+ExpanderActivateCallback :: #type proc "c" (self: ^Expander, user_data: rawptr)
 SIGNAL_FILECHOOSERWIDGET_DESKTOP_FOLDER :: "desktop-folder"
+FileChooserWidgetDesktopFolderCallback :: #type proc "c" (
+	self: ^FileChooserWidget,
+	user_data: rawptr,
+)
 SIGNAL_FILECHOOSERWIDGET_DOWN_FOLDER :: "down-folder"
+FileChooserWidgetDownFolderCallback :: #type proc "c" (self: ^FileChooserWidget, user_data: rawptr)
 SIGNAL_FILECHOOSERWIDGET_HOME_FOLDER :: "home-folder"
+FileChooserWidgetHomeFolderCallback :: #type proc "c" (self: ^FileChooserWidget, user_data: rawptr)
 SIGNAL_FILECHOOSERWIDGET_LOCATION_POPUP :: "location-popup"
+FileChooserWidgetLocationPopupCallback :: #type proc "c" (
+	self: ^FileChooserWidget,
+	path: cstring,
+	user_data: rawptr,
+)
 SIGNAL_FILECHOOSERWIDGET_LOCATION_POPUP_ON_PASTE :: "location-popup-on-paste"
+FileChooserWidgetLocationPopupOnPasteCallback :: #type proc "c" (
+	self: ^FileChooserWidget,
+	user_data: rawptr,
+)
 SIGNAL_FILECHOOSERWIDGET_LOCATION_TOGGLE_POPUP :: "location-toggle-popup"
+FileChooserWidgetLocationTogglePopupCallback :: #type proc "c" (
+	self: ^FileChooserWidget,
+	user_data: rawptr,
+)
 SIGNAL_FILECHOOSERWIDGET_PLACES_SHORTCUT :: "places-shortcut"
+FileChooserWidgetPlacesShortcutCallback :: #type proc "c" (
+	self: ^FileChooserWidget,
+	user_data: rawptr,
+)
 SIGNAL_FILECHOOSERWIDGET_QUICK_BOOKMARK :: "quick-bookmark"
+FileChooserWidgetQuickBookmarkCallback :: #type proc "c" (
+	self: ^FileChooserWidget,
+	bookmark_index: c.int,
+	user_data: rawptr,
+)
 SIGNAL_FILECHOOSERWIDGET_RECENT_SHORTCUT :: "recent-shortcut"
+FileChooserWidgetRecentShortcutCallback :: #type proc "c" (
+	self: ^FileChooserWidget,
+	user_data: rawptr,
+)
 SIGNAL_FILECHOOSERWIDGET_SEARCH_SHORTCUT :: "search-shortcut"
+FileChooserWidgetSearchShortcutCallback :: #type proc "c" (
+	self: ^FileChooserWidget,
+	user_data: rawptr,
+)
 SIGNAL_FILECHOOSERWIDGET_SHOW_HIDDEN :: "show-hidden"
+FileChooserWidgetShowHiddenCallback :: #type proc "c" (self: ^FileChooserWidget, user_data: rawptr)
 SIGNAL_FILECHOOSERWIDGET_UP_FOLDER :: "up-folder"
+FileChooserWidgetUpFolderCallback :: #type proc "c" (self: ^FileChooserWidget, user_data: rawptr)
 SIGNAL_FILTER_CHANGED :: "changed"
+FilterChangedCallback :: #type proc "c" (self: ^Filter, change: FilterChange, user_data: rawptr)
 SIGNAL_FLOWBOX_ACTIVATE_CURSOR_CHILD :: "activate-cursor-child"
+FlowBoxActivateCursorChildCallback :: #type proc "c" (self: ^FlowBox, user_data: rawptr)
 SIGNAL_FLOWBOX_CHILD_ACTIVATED :: "child-activated"
+FlowBoxChildActivatedCallback :: #type proc "c" (
+	self: ^FlowBox,
+	child: FlowBoxChild,
+	user_data: rawptr,
+)
 SIGNAL_FLOWBOX_MOVE_CURSOR :: "move-cursor"
+FlowBoxMoveCursorCallback :: #type proc "c" (
+	self: ^FlowBox,
+	step: MovementStep,
+	count: c.int,
+	extend: b32,
+	modify: b32,
+	user_data: rawptr,
+) -> b32
 SIGNAL_FLOWBOX_SELECT_ALL :: "select-all"
+FlowBoxSelectAllCallback :: #type proc "c" (self: ^FlowBox, user_data: rawptr)
 SIGNAL_FLOWBOX_SELECTED_CHILDREN_CHANGED :: "selected-children-changed"
+FlowBoxSelectedChildrenChangedCallback :: #type proc "c" (self: ^FlowBox, user_data: rawptr)
 SIGNAL_FLOWBOX_TOGGLE_CURSOR_CHILD :: "toggle-cursor-child"
+FlowBoxToggleCursorChildCallback :: #type proc "c" (self: ^FlowBox, user_data: rawptr)
 SIGNAL_FLOWBOX_UNSELECT_ALL :: "unselect-all"
+FlowBoxUnselectAllCallback :: #type proc "c" (self: ^FlowBox, user_data: rawptr)
 SIGNAL_FLOWBOXCHILD_ACTIVATE :: "activate"
+FlowBoxChildActivateCallback :: #type proc "c" (self: ^FlowBoxChild, user_data: rawptr)
 SIGNAL_FONTBUTTON_ACTIVATE :: "activate"
+FontButtonActivateCallback :: #type proc "c" (self: ^FontButton, user_data: rawptr)
 SIGNAL_FONTBUTTON_FONT_SET :: "font-set"
+FontButtonFontSetCallback :: #type proc "c" (self: ^FontButton, user_data: rawptr)
 SIGNAL_FONTDIALOGBUTTON_ACTIVATE :: "activate"
+FontDialogButtonActivateCallback :: #type proc "c" (self: ^FontDialogButton, user_data: rawptr)
 SIGNAL_GLAREA_CREATE_CONTEXT :: "create-context"
+GLAreaCreateContextCallback :: #type proc "c" (self: ^GLArea, user_data: rawptr) -> gdk.GLContext
 SIGNAL_GLAREA_RENDER :: "render"
+GLAreaRenderCallback :: #type proc "c" (
+	self: ^GLArea,
+	context_: gdk.GLContext,
+	user_data: rawptr,
+) -> b32
 SIGNAL_GLAREA_RESIZE :: "resize"
+GLAreaResizeCallback :: #type proc "c" (
+	self: ^GLArea,
+	width: c.int,
+	height: c.int,
+	user_data: rawptr,
+)
 SIGNAL_GESTURE_BEGIN :: "begin"
+GestureBeginCallback :: #type proc "c" (
+	self: ^Gesture,
+	sequence: gdk.EventSequence,
+	user_data: rawptr,
+)
 SIGNAL_GESTURE_CANCEL :: "cancel"
+GestureCancelCallback :: #type proc "c" (
+	self: ^Gesture,
+	sequence: gdk.EventSequence,
+	user_data: rawptr,
+)
 SIGNAL_GESTURE_END :: "end"
+GestureEndCallback :: #type proc "c" (
+	self: ^Gesture,
+	sequence: gdk.EventSequence,
+	user_data: rawptr,
+)
 SIGNAL_GESTURE_SEQUENCE_STATE_CHANGED :: "sequence-state-changed"
+GestureSequenceStateChangedCallback :: #type proc "c" (
+	self: ^Gesture,
+	sequence: gdk.EventSequence,
+	state: EventSequenceState,
+	user_data: rawptr,
+)
 SIGNAL_GESTURE_UPDATE :: "update"
+GestureUpdateCallback :: #type proc "c" (
+	self: ^Gesture,
+	sequence: gdk.EventSequence,
+	user_data: rawptr,
+)
 SIGNAL_GESTURECLICK_PRESSED :: "pressed"
+GestureClickPressedCallback :: #type proc "c" (
+	self: ^GestureClick,
+	n_press: c.int,
+	x: c.double,
+	y: c.double,
+	user_data: rawptr,
+)
 SIGNAL_GESTURECLICK_RELEASED :: "released"
+GestureClickReleasedCallback :: #type proc "c" (
+	self: ^GestureClick,
+	n_press: c.int,
+	x: c.double,
+	y: c.double,
+	user_data: rawptr,
+)
 SIGNAL_GESTURECLICK_STOPPED :: "stopped"
+GestureClickStoppedCallback :: #type proc "c" (self: ^GestureClick, user_data: rawptr)
 SIGNAL_GESTURECLICK_UNPAIRED_RELEASE :: "unpaired-release"
+GestureClickUnpairedReleaseCallback :: #type proc "c" (
+	self: ^GestureClick,
+	x: c.double,
+	y: c.double,
+	button: c.uint,
+	sequence: gdk.EventSequence,
+	user_data: rawptr,
+)
 SIGNAL_GESTUREDRAG_DRAG_BEGIN :: "drag-begin"
+GestureDragDragBeginCallback :: #type proc "c" (
+	self: ^GestureDrag,
+	start_x: c.double,
+	start_y: c.double,
+	user_data: rawptr,
+)
 SIGNAL_GESTUREDRAG_DRAG_END :: "drag-end"
+GestureDragDragEndCallback :: #type proc "c" (
+	self: ^GestureDrag,
+	offset_x: c.double,
+	offset_y: c.double,
+	user_data: rawptr,
+)
 SIGNAL_GESTUREDRAG_DRAG_UPDATE :: "drag-update"
+GestureDragDragUpdateCallback :: #type proc "c" (
+	self: ^GestureDrag,
+	offset_x: c.double,
+	offset_y: c.double,
+	user_data: rawptr,
+)
 SIGNAL_GESTURELONGPRESS_CANCELLED :: "cancelled"
+GestureLongPressCancelledCallback :: #type proc "c" (self: ^GestureLongPress, user_data: rawptr)
 SIGNAL_GESTURELONGPRESS_PRESSED :: "pressed"
+GestureLongPressPressedCallback :: #type proc "c" (
+	self: ^GestureLongPress,
+	x: c.double,
+	y: c.double,
+	user_data: rawptr,
+)
 SIGNAL_GESTUREPAN_PAN :: "pan"
+GesturePanPanCallback :: #type proc "c" (
+	self: ^GesturePan,
+	direction: PanDirection,
+	offset: c.double,
+	user_data: rawptr,
+)
 SIGNAL_GESTUREROTATE_ANGLE_CHANGED :: "angle-changed"
+GestureRotateAngleChangedCallback :: #type proc "c" (
+	self: ^GestureRotate,
+	angle: c.double,
+	angle_delta: c.double,
+	user_data: rawptr,
+)
 SIGNAL_GESTURESTYLUS_DOWN :: "down"
+GestureStylusDownCallback :: #type proc "c" (
+	self: ^GestureStylus,
+	x: c.double,
+	y: c.double,
+	user_data: rawptr,
+)
 SIGNAL_GESTURESTYLUS_MOTION :: "motion"
+GestureStylusMotionCallback :: #type proc "c" (
+	self: ^GestureStylus,
+	x: c.double,
+	y: c.double,
+	user_data: rawptr,
+)
 SIGNAL_GESTURESTYLUS_PROXIMITY :: "proximity"
+GestureStylusProximityCallback :: #type proc "c" (
+	self: ^GestureStylus,
+	x: c.double,
+	y: c.double,
+	user_data: rawptr,
+)
 SIGNAL_GESTURESTYLUS_UP :: "up"
+GestureStylusUpCallback :: #type proc "c" (
+	self: ^GestureStylus,
+	x: c.double,
+	y: c.double,
+	user_data: rawptr,
+)
 SIGNAL_GESTURESWIPE_SWIPE :: "swipe"
+GestureSwipeSwipeCallback :: #type proc "c" (
+	self: ^GestureSwipe,
+	velocity_x: c.double,
+	velocity_y: c.double,
+	user_data: rawptr,
+)
 SIGNAL_GESTUREZOOM_SCALE_CHANGED :: "scale-changed"
+GestureZoomScaleChangedCallback :: #type proc "c" (
+	self: ^GestureZoom,
+	scale: c.double,
+	user_data: rawptr,
+)
 SIGNAL_GRIDVIEW_ACTIVATE :: "activate"
+GridViewActivateCallback :: #type proc "c" (self: ^GridView, position: c.uint, user_data: rawptr)
 SIGNAL_IMCONTEXT_COMMIT :: "commit"
+IMContextCommitCallback :: #type proc "c" (self: ^IMContext, str: cstring, user_data: rawptr)
 SIGNAL_IMCONTEXT_DELETE_SURROUNDING :: "delete-surrounding"
+IMContextDeleteSurroundingCallback :: #type proc "c" (
+	self: ^IMContext,
+	offset: c.int,
+	n_chars: c.int,
+	user_data: rawptr,
+) -> b32
 SIGNAL_IMCONTEXT_INVALID_COMPOSITION :: "invalid-composition"
+IMContextInvalidCompositionCallback :: #type proc "c" (
+	self: ^IMContext,
+	str: cstring,
+	user_data: rawptr,
+) -> b32
 SIGNAL_IMCONTEXT_PREEDIT_CHANGED :: "preedit-changed"
+IMContextPreeditChangedCallback :: #type proc "c" (self: ^IMContext, user_data: rawptr)
 SIGNAL_IMCONTEXT_PREEDIT_END :: "preedit-end"
+IMContextPreeditEndCallback :: #type proc "c" (self: ^IMContext, user_data: rawptr)
 SIGNAL_IMCONTEXT_PREEDIT_START :: "preedit-start"
+IMContextPreeditStartCallback :: #type proc "c" (self: ^IMContext, user_data: rawptr)
 SIGNAL_IMCONTEXT_RETRIEVE_SURROUNDING :: "retrieve-surrounding"
+IMContextRetrieveSurroundingCallback :: #type proc "c" (self: ^IMContext, user_data: rawptr) -> b32
 SIGNAL_ICONTHEME_CHANGED :: "changed"
+IconThemeChangedCallback :: #type proc "c" (self: ^IconTheme, user_data: rawptr)
 SIGNAL_ICONVIEW_ACTIVATE_CURSOR_ITEM :: "activate-cursor-item"
+IconViewActivateCursorItemCallback :: #type proc "c" (self: ^IconView, user_data: rawptr) -> b32
 SIGNAL_ICONVIEW_ITEM_ACTIVATED :: "item-activated"
+IconViewItemActivatedCallback :: #type proc "c" (
+	self: ^IconView,
+	path: TreePath,
+	user_data: rawptr,
+)
 SIGNAL_ICONVIEW_MOVE_CURSOR :: "move-cursor"
+IconViewMoveCursorCallback :: #type proc "c" (
+	self: ^IconView,
+	step: MovementStep,
+	count: c.int,
+	extend: b32,
+	modify: b32,
+	user_data: rawptr,
+) -> b32
 SIGNAL_ICONVIEW_SELECT_ALL :: "select-all"
+IconViewSelectAllCallback :: #type proc "c" (self: ^IconView, user_data: rawptr)
 SIGNAL_ICONVIEW_SELECT_CURSOR_ITEM :: "select-cursor-item"
+IconViewSelectCursorItemCallback :: #type proc "c" (self: ^IconView, user_data: rawptr)
 SIGNAL_ICONVIEW_SELECTION_CHANGED :: "selection-changed"
+IconViewSelectionChangedCallback :: #type proc "c" (self: ^IconView, user_data: rawptr)
 SIGNAL_ICONVIEW_TOGGLE_CURSOR_ITEM :: "toggle-cursor-item"
+IconViewToggleCursorItemCallback :: #type proc "c" (self: ^IconView, user_data: rawptr)
 SIGNAL_ICONVIEW_UNSELECT_ALL :: "unselect-all"
+IconViewUnselectAllCallback :: #type proc "c" (self: ^IconView, user_data: rawptr)
 SIGNAL_INFOBAR_CLOSE :: "close"
+InfoBarCloseCallback :: #type proc "c" (self: ^InfoBar, user_data: rawptr)
 SIGNAL_INFOBAR_RESPONSE :: "response"
+InfoBarResponseCallback :: #type proc "c" (self: ^InfoBar, response_id: c.int, user_data: rawptr)
 SIGNAL_LABEL_ACTIVATE_CURRENT_LINK :: "activate-current-link"
+LabelActivateCurrentLinkCallback :: #type proc "c" (self: ^Label, user_data: rawptr)
 SIGNAL_LABEL_ACTIVATE_LINK :: "activate-link"
+LabelActivateLinkCallback :: #type proc "c" (self: ^Label, uri: cstring, user_data: rawptr) -> b32
 SIGNAL_LABEL_COPY_CLIPBOARD :: "copy-clipboard"
+LabelCopyClipboardCallback :: #type proc "c" (self: ^Label, user_data: rawptr)
 SIGNAL_LABEL_MOVE_CURSOR :: "move-cursor"
+LabelMoveCursorCallback :: #type proc "c" (
+	self: ^Label,
+	step: MovementStep,
+	count: c.int,
+	extend_selection: b32,
+	user_data: rawptr,
+)
 SIGNAL_LEVELBAR_OFFSET_CHANGED :: "offset-changed"
+LevelBarOffsetChangedCallback :: #type proc "c" (self: ^LevelBar, name: cstring, user_data: rawptr)
 SIGNAL_LINKBUTTON_ACTIVATE_LINK :: "activate-link"
+LinkButtonActivateLinkCallback :: #type proc "c" (self: ^LinkButton, user_data: rawptr) -> b32
 SIGNAL_LISTBOX_ACTIVATE_CURSOR_ROW :: "activate-cursor-row"
+ListBoxActivateCursorRowCallback :: #type proc "c" (self: ^ListBox, user_data: rawptr)
 SIGNAL_LISTBOX_MOVE_CURSOR :: "move-cursor"
+ListBoxMoveCursorCallback :: #type proc "c" (
+	self: ^ListBox,
+	step: MovementStep,
+	count: c.int,
+	extend: b32,
+	modify: b32,
+	user_data: rawptr,
+)
 SIGNAL_LISTBOX_ROW_ACTIVATED :: "row-activated"
+ListBoxRowActivatedCallback :: #type proc "c" (self: ^ListBox, row: ListBoxRow, user_data: rawptr)
 SIGNAL_LISTBOX_ROW_SELECTED :: "row-selected"
+ListBoxRowSelectedCallback :: #type proc "c" (self: ^ListBox, row: ListBoxRow, user_data: rawptr)
 SIGNAL_LISTBOX_SELECT_ALL :: "select-all"
+ListBoxSelectAllCallback :: #type proc "c" (self: ^ListBox, user_data: rawptr)
 SIGNAL_LISTBOX_SELECTED_ROWS_CHANGED :: "selected-rows-changed"
+ListBoxSelectedRowsChangedCallback :: #type proc "c" (self: ^ListBox, user_data: rawptr)
 SIGNAL_LISTBOX_TOGGLE_CURSOR_ROW :: "toggle-cursor-row"
+ListBoxToggleCursorRowCallback :: #type proc "c" (self: ^ListBox, user_data: rawptr)
 SIGNAL_LISTBOX_UNSELECT_ALL :: "unselect-all"
+ListBoxUnselectAllCallback :: #type proc "c" (self: ^ListBox, user_data: rawptr)
 SIGNAL_LISTBOXROW_ACTIVATE :: "activate"
+ListBoxRowActivateCallback :: #type proc "c" (self: ^ListBoxRow, user_data: rawptr)
 SIGNAL_LISTVIEW_ACTIVATE :: "activate"
+ListViewActivateCallback :: #type proc "c" (self: ^ListView, position: c.uint, user_data: rawptr)
 SIGNAL_MENUBUTTON_ACTIVATE :: "activate"
+MenuButtonActivateCallback :: #type proc "c" (self: ^MenuButton, user_data: rawptr)
 SIGNAL_NATIVEDIALOG_RESPONSE :: "response"
+NativeDialogResponseCallback :: #type proc "c" (
+	self: ^NativeDialog,
+	response_id: c.int,
+	user_data: rawptr,
+)
 SIGNAL_NOTEBOOK_CHANGE_CURRENT_PAGE :: "change-current-page"
+NotebookChangeCurrentPageCallback :: #type proc "c" (
+	self: ^Notebook,
+	page: c.int,
+	user_data: rawptr,
+) -> b32
 SIGNAL_NOTEBOOK_CREATE_WINDOW :: "create-window"
+NotebookCreateWindowCallback :: #type proc "c" (
+	self: ^Notebook,
+	page: Widget,
+	user_data: rawptr,
+) -> Notebook
 SIGNAL_NOTEBOOK_FOCUS_TAB :: "focus-tab"
+NotebookFocusTabCallback :: #type proc "c" (
+	self: ^Notebook,
+	tab: NotebookTab,
+	user_data: rawptr,
+) -> b32
 SIGNAL_NOTEBOOK_MOVE_FOCUS_OUT :: "move-focus-out"
+NotebookMoveFocusOutCallback :: #type proc "c" (
+	self: ^Notebook,
+	direction: DirectionType,
+	user_data: rawptr,
+)
 SIGNAL_NOTEBOOK_PAGE_ADDED :: "page-added"
+NotebookPageAddedCallback :: #type proc "c" (
+	self: ^Notebook,
+	child: Widget,
+	page_num: c.uint,
+	user_data: rawptr,
+)
 SIGNAL_NOTEBOOK_PAGE_REMOVED :: "page-removed"
+NotebookPageRemovedCallback :: #type proc "c" (
+	self: ^Notebook,
+	child: Widget,
+	page_num: c.uint,
+	user_data: rawptr,
+)
 SIGNAL_NOTEBOOK_PAGE_REORDERED :: "page-reordered"
+NotebookPageReorderedCallback :: #type proc "c" (
+	self: ^Notebook,
+	child: Widget,
+	page_num: c.uint,
+	user_data: rawptr,
+)
 SIGNAL_NOTEBOOK_REORDER_TAB :: "reorder-tab"
+NotebookReorderTabCallback :: #type proc "c" (
+	self: ^Notebook,
+	direction: DirectionType,
+	move_to_last: b32,
+	user_data: rawptr,
+) -> b32
 SIGNAL_NOTEBOOK_SELECT_PAGE :: "select-page"
+NotebookSelectPageCallback :: #type proc "c" (
+	self: ^Notebook,
+	move_focus: b32,
+	user_data: rawptr,
+) -> b32
 SIGNAL_NOTEBOOK_SWITCH_PAGE :: "switch-page"
+NotebookSwitchPageCallback :: #type proc "c" (
+	self: ^Notebook,
+	page: Widget,
+	page_num: c.uint,
+	user_data: rawptr,
+)
 SIGNAL_OVERLAY_GET_CHILD_POSITION :: "get-child-position"
+OverlayGetChildPositionCallback :: #type proc "c" (
+	self: ^Overlay,
+	widget: Widget,
+	allocation: ^gdk.Rectangle,
+	user_data: rawptr,
+) -> b32
 SIGNAL_PANED_ACCEPT_POSITION :: "accept-position"
+PanedAcceptPositionCallback :: #type proc "c" (self: ^Paned, user_data: rawptr) -> b32
 SIGNAL_PANED_CANCEL_POSITION :: "cancel-position"
+PanedCancelPositionCallback :: #type proc "c" (self: ^Paned, user_data: rawptr) -> b32
 SIGNAL_PANED_CYCLE_CHILD_FOCUS :: "cycle-child-focus"
+PanedCycleChildFocusCallback :: #type proc "c" (
+	self: ^Paned,
+	reversed: b32,
+	user_data: rawptr,
+) -> b32
 SIGNAL_PANED_CYCLE_HANDLE_FOCUS :: "cycle-handle-focus"
+PanedCycleHandleFocusCallback :: #type proc "c" (
+	self: ^Paned,
+	reversed: b32,
+	user_data: rawptr,
+) -> b32
 SIGNAL_PANED_MOVE_HANDLE :: "move-handle"
+PanedMoveHandleCallback :: #type proc "c" (
+	self: ^Paned,
+	scroll_type: ScrollType,
+	user_data: rawptr,
+) -> b32
 SIGNAL_PANED_TOGGLE_HANDLE_FOCUS :: "toggle-handle-focus"
+PanedToggleHandleFocusCallback :: #type proc "c" (self: ^Paned, user_data: rawptr) -> b32
 SIGNAL_PASSWORDENTRY_ACTIVATE :: "activate"
+PasswordEntryActivateCallback :: #type proc "c" (self: ^PasswordEntry, user_data: rawptr)
 SIGNAL_POPOVER_ACTIVATE_DEFAULT :: "activate-default"
+PopoverActivateDefaultCallback :: #type proc "c" (self: ^Popover, user_data: rawptr)
 SIGNAL_POPOVER_CLOSED :: "closed"
+PopoverClosedCallback :: #type proc "c" (self: ^Popover, user_data: rawptr)
 SIGNAL_PRINTJOB_STATUS_CHANGED :: "status-changed"
+PrintJobStatusChangedCallback :: #type proc "c" (self: ^PrintJob, user_data: rawptr)
 SIGNAL_PRINTOPERATION_BEGIN_PRINT :: "begin-print"
+PrintOperationBeginPrintCallback :: #type proc "c" (
+	self: ^PrintOperation,
+	context_: PrintContext,
+	user_data: rawptr,
+)
 SIGNAL_PRINTOPERATION_CREATE_CUSTOM_WIDGET :: "create-custom-widget"
+PrintOperationCreateCustomWidgetCallback :: #type proc "c" (
+	self: ^PrintOperation,
+	user_data: rawptr,
+) -> gobject.Object
 SIGNAL_PRINTOPERATION_CUSTOM_WIDGET_APPLY :: "custom-widget-apply"
+PrintOperationCustomWidgetApplyCallback :: #type proc "c" (
+	self: ^PrintOperation,
+	widget: Widget,
+	user_data: rawptr,
+)
 SIGNAL_PRINTOPERATION_DONE :: "done"
+PrintOperationDoneCallback :: #type proc "c" (
+	self: ^PrintOperation,
+	result: PrintOperationResult,
+	user_data: rawptr,
+)
 SIGNAL_PRINTOPERATION_DRAW_PAGE :: "draw-page"
+PrintOperationDrawPageCallback :: #type proc "c" (
+	self: ^PrintOperation,
+	context_: PrintContext,
+	page_nr: c.int,
+	user_data: rawptr,
+)
 SIGNAL_PRINTOPERATION_END_PRINT :: "end-print"
+PrintOperationEndPrintCallback :: #type proc "c" (
+	self: ^PrintOperation,
+	context_: PrintContext,
+	user_data: rawptr,
+)
 SIGNAL_PRINTOPERATION_PAGINATE :: "paginate"
+PrintOperationPaginateCallback :: #type proc "c" (
+	self: ^PrintOperation,
+	context_: PrintContext,
+	user_data: rawptr,
+) -> b32
 SIGNAL_PRINTOPERATION_PREVIEW :: "preview"
+PrintOperationPreviewCallback :: #type proc "c" (
+	self: ^PrintOperation,
+	preview: PrintOperationPreview,
+	context_: PrintContext,
+	parent: Window,
+	user_data: rawptr,
+) -> b32
 SIGNAL_PRINTOPERATION_REQUEST_PAGE_SETUP :: "request-page-setup"
+PrintOperationRequestPageSetupCallback :: #type proc "c" (
+	self: ^PrintOperation,
+	context_: PrintContext,
+	page_nr: c.int,
+	setup: PageSetup,
+	user_data: rawptr,
+)
 SIGNAL_PRINTOPERATION_STATUS_CHANGED :: "status-changed"
+PrintOperationStatusChangedCallback :: #type proc "c" (self: ^PrintOperation, user_data: rawptr)
 SIGNAL_PRINTOPERATION_UPDATE_CUSTOM_WIDGET :: "update-custom-widget"
+PrintOperationUpdateCustomWidgetCallback :: #type proc "c" (
+	self: ^PrintOperation,
+	widget: Widget,
+	setup: PageSetup,
+	settings: PrintSettings,
+	user_data: rawptr,
+)
 SIGNAL_PRINTER_DETAILS_ACQUIRED :: "details-acquired"
+PrinterDetailsAcquiredCallback :: #type proc "c" (self: ^Printer, success: b32, user_data: rawptr)
 SIGNAL_RANGE_ADJUST_BOUNDS :: "adjust-bounds"
+RangeAdjustBoundsCallback :: #type proc "c" (self: ^Range, value: c.double, user_data: rawptr)
 SIGNAL_RANGE_CHANGE_VALUE :: "change-value"
+RangeChangeValueCallback :: #type proc "c" (
+	self: ^Range,
+	scroll: ScrollType,
+	value: c.double,
+	user_data: rawptr,
+) -> b32
 SIGNAL_RANGE_MOVE_SLIDER :: "move-slider"
+RangeMoveSliderCallback :: #type proc "c" (self: ^Range, step: ScrollType, user_data: rawptr)
 SIGNAL_RANGE_VALUE_CHANGED :: "value-changed"
+RangeValueChangedCallback :: #type proc "c" (self: ^Range, user_data: rawptr)
 SIGNAL_RECENTMANAGER_CHANGED :: "changed"
+RecentManagerChangedCallback :: #type proc "c" (self: ^RecentManager, user_data: rawptr)
 SIGNAL_SCALEBUTTON_POPDOWN :: "popdown"
+ScaleButtonPopdownCallback :: #type proc "c" (self: ^ScaleButton, user_data: rawptr)
 SIGNAL_SCALEBUTTON_POPUP :: "popup"
+ScaleButtonPopupCallback :: #type proc "c" (self: ^ScaleButton, user_data: rawptr)
 SIGNAL_SCALEBUTTON_VALUE_CHANGED :: "value-changed"
+ScaleButtonValueChangedCallback :: #type proc "c" (
+	self: ^ScaleButton,
+	value: c.double,
+	user_data: rawptr,
+)
 SIGNAL_SCROLLEDWINDOW_EDGE_OVERSHOT :: "edge-overshot"
+ScrolledWindowEdgeOvershotCallback :: #type proc "c" (
+	self: ^ScrolledWindow,
+	pos: PositionType,
+	user_data: rawptr,
+)
 SIGNAL_SCROLLEDWINDOW_EDGE_REACHED :: "edge-reached"
+ScrolledWindowEdgeReachedCallback :: #type proc "c" (
+	self: ^ScrolledWindow,
+	pos: PositionType,
+	user_data: rawptr,
+)
 SIGNAL_SCROLLEDWINDOW_MOVE_FOCUS_OUT :: "move-focus-out"
+ScrolledWindowMoveFocusOutCallback :: #type proc "c" (
+	self: ^ScrolledWindow,
+	direction_type: DirectionType,
+	user_data: rawptr,
+)
 SIGNAL_SCROLLEDWINDOW_SCROLL_CHILD :: "scroll-child"
+ScrolledWindowScrollChildCallback :: #type proc "c" (
+	self: ^ScrolledWindow,
+	scroll: ScrollType,
+	horizontal: b32,
+	user_data: rawptr,
+) -> b32
 SIGNAL_SEARCHENTRY_ACTIVATE :: "activate"
+SearchEntryActivateCallback :: #type proc "c" (self: ^SearchEntry, user_data: rawptr)
 SIGNAL_SEARCHENTRY_NEXT_MATCH :: "next-match"
+SearchEntryNextMatchCallback :: #type proc "c" (self: ^SearchEntry, user_data: rawptr)
 SIGNAL_SEARCHENTRY_PREVIOUS_MATCH :: "previous-match"
+SearchEntryPreviousMatchCallback :: #type proc "c" (self: ^SearchEntry, user_data: rawptr)
 SIGNAL_SEARCHENTRY_SEARCH_CHANGED :: "search-changed"
+SearchEntrySearchChangedCallback :: #type proc "c" (self: ^SearchEntry, user_data: rawptr)
 SIGNAL_SEARCHENTRY_SEARCH_STARTED :: "search-started"
+SearchEntrySearchStartedCallback :: #type proc "c" (self: ^SearchEntry, user_data: rawptr)
 SIGNAL_SEARCHENTRY_STOP_SEARCH :: "stop-search"
+SearchEntryStopSearchCallback :: #type proc "c" (self: ^SearchEntry, user_data: rawptr)
 SIGNAL_SHORTCUTSSECTION_CHANGE_CURRENT_PAGE :: "change-current-page"
+ShortcutsSectionChangeCurrentPageCallback :: #type proc "c" (
+	self: ^ShortcutsSection,
+	offset: c.int,
+	user_data: rawptr,
+) -> b32
 SIGNAL_SHORTCUTSWINDOW_CLOSE :: "close"
+ShortcutsWindowCloseCallback :: #type proc "c" (self: ^ShortcutsWindow, user_data: rawptr)
 SIGNAL_SHORTCUTSWINDOW_SEARCH :: "search"
+ShortcutsWindowSearchCallback :: #type proc "c" (self: ^ShortcutsWindow, user_data: rawptr)
 SIGNAL_SIGNALLISTITEMFACTORY_BIND :: "bind"
+SignalListItemFactoryBindCallback :: #type proc "c" (
+	self: ^SignalListItemFactory,
+	object: gobject.Object,
+	user_data: rawptr,
+)
 SIGNAL_SIGNALLISTITEMFACTORY_SETUP :: "setup"
+SignalListItemFactorySetupCallback :: #type proc "c" (
+	self: ^SignalListItemFactory,
+	object: gobject.Object,
+	user_data: rawptr,
+)
 SIGNAL_SIGNALLISTITEMFACTORY_TEARDOWN :: "teardown"
+SignalListItemFactoryTeardownCallback :: #type proc "c" (
+	self: ^SignalListItemFactory,
+	object: gobject.Object,
+	user_data: rawptr,
+)
 SIGNAL_SIGNALLISTITEMFACTORY_UNBIND :: "unbind"
+SignalListItemFactoryUnbindCallback :: #type proc "c" (
+	self: ^SignalListItemFactory,
+	object: gobject.Object,
+	user_data: rawptr,
+)
 SIGNAL_SORTER_CHANGED :: "changed"
+SorterChangedCallback :: #type proc "c" (self: ^Sorter, change: SorterChange, user_data: rawptr)
 SIGNAL_SPINBUTTON_ACTIVATE :: "activate"
+SpinButtonActivateCallback :: #type proc "c" (self: ^SpinButton, user_data: rawptr)
 SIGNAL_SPINBUTTON_CHANGE_VALUE :: "change-value"
+SpinButtonChangeValueCallback :: #type proc "c" (
+	self: ^SpinButton,
+	scroll: ScrollType,
+	user_data: rawptr,
+)
 SIGNAL_SPINBUTTON_INPUT :: "input"
+SpinButtonInputCallback :: #type proc "c" (
+	self: ^SpinButton,
+	new_value: ^c.double,
+	user_data: rawptr,
+) -> c.int
 SIGNAL_SPINBUTTON_OUTPUT :: "output"
+SpinButtonOutputCallback :: #type proc "c" (self: ^SpinButton, user_data: rawptr) -> b32
 SIGNAL_SPINBUTTON_VALUE_CHANGED :: "value-changed"
+SpinButtonValueChangedCallback :: #type proc "c" (self: ^SpinButton, user_data: rawptr)
 SIGNAL_SPINBUTTON_WRAPPED :: "wrapped"
+SpinButtonWrappedCallback :: #type proc "c" (self: ^SpinButton, user_data: rawptr)
 SIGNAL_STATUSBAR_TEXT_POPPED :: "text-popped"
+StatusbarTextPoppedCallback :: #type proc "c" (
+	self: ^Statusbar,
+	context_id: c.uint,
+	text: cstring,
+	user_data: rawptr,
+)
 SIGNAL_STATUSBAR_TEXT_PUSHED :: "text-pushed"
+StatusbarTextPushedCallback :: #type proc "c" (
+	self: ^Statusbar,
+	context_id: c.uint,
+	text: cstring,
+	user_data: rawptr,
+)
 SIGNAL_SVG_ERROR :: "error"
+SvgErrorCallback :: #type proc "c" (self: ^Svg, error_: glib.Error, user_data: rawptr)
 SIGNAL_SVGWIDGET_ACTIVATE :: "activate"
+SvgWidgetActivateCallback :: #type proc "c" (
+	self: ^SvgWidget,
+	id: cstring,
+	href: cstring,
+	user_data: rawptr,
+)
 SIGNAL_SVGWIDGET_ERROR :: "error"
+SvgWidgetErrorCallback :: #type proc "c" (self: ^SvgWidget, error_: glib.Error, user_data: rawptr)
 SIGNAL_SWITCH_ACTIVATE :: "activate"
+SwitchActivateCallback :: #type proc "c" (self: ^Switch, user_data: rawptr)
 SIGNAL_SWITCH_STATE_SET :: "state-set"
+SwitchStateSetCallback :: #type proc "c" (self: ^Switch, state: b32, user_data: rawptr) -> b32
 SIGNAL_TEXT_ACTIVATE :: "activate"
+TextActivateCallback :: #type proc "c" (self: ^Text, user_data: rawptr)
 SIGNAL_TEXT_BACKSPACE :: "backspace"
+TextBackspaceCallback :: #type proc "c" (self: ^Text, user_data: rawptr)
 SIGNAL_TEXT_COPY_CLIPBOARD :: "copy-clipboard"
+TextCopyClipboardCallback :: #type proc "c" (self: ^Text, user_data: rawptr)
 SIGNAL_TEXT_CUT_CLIPBOARD :: "cut-clipboard"
+TextCutClipboardCallback :: #type proc "c" (self: ^Text, user_data: rawptr)
 SIGNAL_TEXT_DELETE_FROM_CURSOR :: "delete-from-cursor"
+TextDeleteFromCursorCallback :: #type proc "c" (
+	self: ^Text,
+	type_: DeleteType,
+	count: c.int,
+	user_data: rawptr,
+)
 SIGNAL_TEXT_INSERT_AT_CURSOR :: "insert-at-cursor"
+TextInsertAtCursorCallback :: #type proc "c" (self: ^Text, string_: cstring, user_data: rawptr)
 SIGNAL_TEXT_INSERT_EMOJI :: "insert-emoji"
+TextInsertEmojiCallback :: #type proc "c" (self: ^Text, user_data: rawptr)
 SIGNAL_TEXT_MOVE_CURSOR :: "move-cursor"
+TextMoveCursorCallback :: #type proc "c" (
+	self: ^Text,
+	step: MovementStep,
+	count: c.int,
+	extend: b32,
+	user_data: rawptr,
+)
 SIGNAL_TEXT_PASTE_CLIPBOARD :: "paste-clipboard"
+TextPasteClipboardCallback :: #type proc "c" (self: ^Text, user_data: rawptr)
 SIGNAL_TEXT_PREEDIT_CHANGED :: "preedit-changed"
+TextPreeditChangedCallback :: #type proc "c" (self: ^Text, preedit: cstring, user_data: rawptr)
 SIGNAL_TEXT_TOGGLE_OVERWRITE :: "toggle-overwrite"
+TextToggleOverwriteCallback :: #type proc "c" (self: ^Text, user_data: rawptr)
 SIGNAL_TEXTBUFFER_APPLY_TAG :: "apply-tag"
+TextBufferApplyTagCallback :: #type proc "c" (
+	self: ^TextBuffer,
+	tag: TextTag,
+	start: TextIter,
+	end: TextIter,
+	user_data: rawptr,
+)
 SIGNAL_TEXTBUFFER_BEGIN_USER_ACTION :: "begin-user-action"
+TextBufferBeginUserActionCallback :: #type proc "c" (self: ^TextBuffer, user_data: rawptr)
 SIGNAL_TEXTBUFFER_CHANGED :: "changed"
+TextBufferChangedCallback :: #type proc "c" (self: ^TextBuffer, user_data: rawptr)
 SIGNAL_TEXTBUFFER_DELETE_RANGE :: "delete-range"
+TextBufferDeleteRangeCallback :: #type proc "c" (
+	self: ^TextBuffer,
+	start: TextIter,
+	end: TextIter,
+	user_data: rawptr,
+)
 SIGNAL_TEXTBUFFER_END_USER_ACTION :: "end-user-action"
+TextBufferEndUserActionCallback :: #type proc "c" (self: ^TextBuffer, user_data: rawptr)
 SIGNAL_TEXTBUFFER_INSERT_CHILD_ANCHOR :: "insert-child-anchor"
+TextBufferInsertChildAnchorCallback :: #type proc "c" (
+	self: ^TextBuffer,
+	location: TextIter,
+	anchor: TextChildAnchor,
+	user_data: rawptr,
+)
 SIGNAL_TEXTBUFFER_INSERT_PAINTABLE :: "insert-paintable"
+TextBufferInsertPaintableCallback :: #type proc "c" (
+	self: ^TextBuffer,
+	location: TextIter,
+	paintable: gdk.Paintable,
+	user_data: rawptr,
+)
 SIGNAL_TEXTBUFFER_INSERT_TEXT :: "insert-text"
+TextBufferInsertTextCallback :: #type proc "c" (
+	self: ^TextBuffer,
+	location: TextIter,
+	text: cstring,
+	len_: c.int,
+	user_data: rawptr,
+)
 SIGNAL_TEXTBUFFER_MARK_DELETED :: "mark-deleted"
+TextBufferMarkDeletedCallback :: #type proc "c" (
+	self: ^TextBuffer,
+	mark: TextMark,
+	user_data: rawptr,
+)
 SIGNAL_TEXTBUFFER_MARK_SET :: "mark-set"
+TextBufferMarkSetCallback :: #type proc "c" (
+	self: ^TextBuffer,
+	location: TextIter,
+	mark: TextMark,
+	user_data: rawptr,
+)
 SIGNAL_TEXTBUFFER_MODIFIED_CHANGED :: "modified-changed"
+TextBufferModifiedChangedCallback :: #type proc "c" (self: ^TextBuffer, user_data: rawptr)
 SIGNAL_TEXTBUFFER_PASTE_DONE :: "paste-done"
+TextBufferPasteDoneCallback :: #type proc "c" (
+	self: ^TextBuffer,
+	clipboard: gdk.Clipboard,
+	user_data: rawptr,
+)
 SIGNAL_TEXTBUFFER_REDO :: "redo"
+TextBufferRedoCallback :: #type proc "c" (self: ^TextBuffer, user_data: rawptr)
 SIGNAL_TEXTBUFFER_REMOVE_TAG :: "remove-tag"
+TextBufferRemoveTagCallback :: #type proc "c" (
+	self: ^TextBuffer,
+	tag: TextTag,
+	start: TextIter,
+	end: TextIter,
+	user_data: rawptr,
+)
 SIGNAL_TEXTBUFFER_UNDO :: "undo"
+TextBufferUndoCallback :: #type proc "c" (self: ^TextBuffer, user_data: rawptr)
 SIGNAL_TEXTTAGTABLE_TAG_ADDED :: "tag-added"
+TextTagTableTagAddedCallback :: #type proc "c" (
+	self: ^TextTagTable,
+	tag: TextTag,
+	user_data: rawptr,
+)
 SIGNAL_TEXTTAGTABLE_TAG_CHANGED :: "tag-changed"
+TextTagTableTagChangedCallback :: #type proc "c" (
+	self: ^TextTagTable,
+	tag: TextTag,
+	size_changed: b32,
+	user_data: rawptr,
+)
 SIGNAL_TEXTTAGTABLE_TAG_REMOVED :: "tag-removed"
+TextTagTableTagRemovedCallback :: #type proc "c" (
+	self: ^TextTagTable,
+	tag: TextTag,
+	user_data: rawptr,
+)
 SIGNAL_TEXTVIEW_BACKSPACE :: "backspace"
+TextViewBackspaceCallback :: #type proc "c" (self: ^TextView, user_data: rawptr)
 SIGNAL_TEXTVIEW_COPY_CLIPBOARD :: "copy-clipboard"
+TextViewCopyClipboardCallback :: #type proc "c" (self: ^TextView, user_data: rawptr)
 SIGNAL_TEXTVIEW_CUT_CLIPBOARD :: "cut-clipboard"
+TextViewCutClipboardCallback :: #type proc "c" (self: ^TextView, user_data: rawptr)
 SIGNAL_TEXTVIEW_DELETE_FROM_CURSOR :: "delete-from-cursor"
+TextViewDeleteFromCursorCallback :: #type proc "c" (
+	self: ^TextView,
+	type_: DeleteType,
+	count: c.int,
+	user_data: rawptr,
+)
 SIGNAL_TEXTVIEW_EXTEND_SELECTION :: "extend-selection"
+TextViewExtendSelectionCallback :: #type proc "c" (
+	self: ^TextView,
+	granularity: TextExtendSelection,
+	location: TextIter,
+	start: TextIter,
+	end: TextIter,
+	user_data: rawptr,
+) -> b32
 SIGNAL_TEXTVIEW_INSERT_AT_CURSOR :: "insert-at-cursor"
+TextViewInsertAtCursorCallback :: #type proc "c" (
+	self: ^TextView,
+	string_: cstring,
+	user_data: rawptr,
+)
 SIGNAL_TEXTVIEW_INSERT_EMOJI :: "insert-emoji"
+TextViewInsertEmojiCallback :: #type proc "c" (self: ^TextView, user_data: rawptr)
 SIGNAL_TEXTVIEW_MOVE_CURSOR :: "move-cursor"
+TextViewMoveCursorCallback :: #type proc "c" (
+	self: ^TextView,
+	step: MovementStep,
+	count: c.int,
+	extend_selection: b32,
+	user_data: rawptr,
+)
 SIGNAL_TEXTVIEW_MOVE_VIEWPORT :: "move-viewport"
+TextViewMoveViewportCallback :: #type proc "c" (
+	self: ^TextView,
+	step: ScrollStep,
+	count: c.int,
+	user_data: rawptr,
+)
 SIGNAL_TEXTVIEW_PASTE_CLIPBOARD :: "paste-clipboard"
+TextViewPasteClipboardCallback :: #type proc "c" (self: ^TextView, user_data: rawptr)
 SIGNAL_TEXTVIEW_PREEDIT_CHANGED :: "preedit-changed"
+TextViewPreeditChangedCallback :: #type proc "c" (
+	self: ^TextView,
+	preedit: cstring,
+	user_data: rawptr,
+)
 SIGNAL_TEXTVIEW_SELECT_ALL :: "select-all"
+TextViewSelectAllCallback :: #type proc "c" (self: ^TextView, select: b32, user_data: rawptr)
 SIGNAL_TEXTVIEW_SET_ANCHOR :: "set-anchor"
+TextViewSetAnchorCallback :: #type proc "c" (self: ^TextView, user_data: rawptr)
 SIGNAL_TEXTVIEW_TOGGLE_CURSOR_VISIBLE :: "toggle-cursor-visible"
+TextViewToggleCursorVisibleCallback :: #type proc "c" (self: ^TextView, user_data: rawptr)
 SIGNAL_TEXTVIEW_TOGGLE_OVERWRITE :: "toggle-overwrite"
+TextViewToggleOverwriteCallback :: #type proc "c" (self: ^TextView, user_data: rawptr)
 SIGNAL_TOGGLEBUTTON_TOGGLED :: "toggled"
+ToggleButtonToggledCallback :: #type proc "c" (self: ^ToggleButton, user_data: rawptr)
 SIGNAL_TREESELECTION_CHANGED :: "changed"
+TreeSelectionChangedCallback :: #type proc "c" (self: ^TreeSelection, user_data: rawptr)
 SIGNAL_TREEVIEW_COLUMNS_CHANGED :: "columns-changed"
+TreeViewColumnsChangedCallback :: #type proc "c" (self: ^TreeView, user_data: rawptr)
 SIGNAL_TREEVIEW_CURSOR_CHANGED :: "cursor-changed"
+TreeViewCursorChangedCallback :: #type proc "c" (self: ^TreeView, user_data: rawptr)
 SIGNAL_TREEVIEW_EXPAND_COLLAPSE_CURSOR_ROW :: "expand-collapse-cursor-row"
+TreeViewExpandCollapseCursorRowCallback :: #type proc "c" (
+	self: ^TreeView,
+	object: b32,
+	p0: b32,
+	p1: b32,
+	user_data: rawptr,
+) -> b32
 SIGNAL_TREEVIEW_MOVE_CURSOR :: "move-cursor"
+TreeViewMoveCursorCallback :: #type proc "c" (
+	self: ^TreeView,
+	step: MovementStep,
+	direction: c.int,
+	extend: b32,
+	modify: b32,
+	user_data: rawptr,
+) -> b32
 SIGNAL_TREEVIEW_ROW_ACTIVATED :: "row-activated"
+TreeViewRowActivatedCallback :: #type proc "c" (
+	self: ^TreeView,
+	path: TreePath,
+	column: TreeViewColumn,
+	user_data: rawptr,
+)
 SIGNAL_TREEVIEW_ROW_COLLAPSED :: "row-collapsed"
+TreeViewRowCollapsedCallback :: #type proc "c" (
+	self: ^TreeView,
+	iter: TreeIter,
+	path: TreePath,
+	user_data: rawptr,
+)
 SIGNAL_TREEVIEW_ROW_EXPANDED :: "row-expanded"
+TreeViewRowExpandedCallback :: #type proc "c" (
+	self: ^TreeView,
+	iter: TreeIter,
+	path: TreePath,
+	user_data: rawptr,
+)
 SIGNAL_TREEVIEW_SELECT_ALL :: "select-all"
+TreeViewSelectAllCallback :: #type proc "c" (self: ^TreeView, user_data: rawptr) -> b32
 SIGNAL_TREEVIEW_SELECT_CURSOR_PARENT :: "select-cursor-parent"
+TreeViewSelectCursorParentCallback :: #type proc "c" (self: ^TreeView, user_data: rawptr) -> b32
 SIGNAL_TREEVIEW_SELECT_CURSOR_ROW :: "select-cursor-row"
+TreeViewSelectCursorRowCallback :: #type proc "c" (
+	self: ^TreeView,
+	object: b32,
+	user_data: rawptr,
+) -> b32
 SIGNAL_TREEVIEW_START_INTERACTIVE_SEARCH :: "start-interactive-search"
+TreeViewStartInteractiveSearchCallback :: #type proc "c" (
+	self: ^TreeView,
+	user_data: rawptr,
+) -> b32
 SIGNAL_TREEVIEW_TEST_COLLAPSE_ROW :: "test-collapse-row"
+TreeViewTestCollapseRowCallback :: #type proc "c" (
+	self: ^TreeView,
+	iter: TreeIter,
+	path: TreePath,
+	user_data: rawptr,
+) -> b32
 SIGNAL_TREEVIEW_TEST_EXPAND_ROW :: "test-expand-row"
+TreeViewTestExpandRowCallback :: #type proc "c" (
+	self: ^TreeView,
+	iter: TreeIter,
+	path: TreePath,
+	user_data: rawptr,
+) -> b32
 SIGNAL_TREEVIEW_TOGGLE_CURSOR_ROW :: "toggle-cursor-row"
+TreeViewToggleCursorRowCallback :: #type proc "c" (self: ^TreeView, user_data: rawptr) -> b32
 SIGNAL_TREEVIEW_UNSELECT_ALL :: "unselect-all"
+TreeViewUnselectAllCallback :: #type proc "c" (self: ^TreeView, user_data: rawptr) -> b32
 SIGNAL_TREEVIEWCOLUMN_CLICKED :: "clicked"
+TreeViewColumnClickedCallback :: #type proc "c" (self: ^TreeViewColumn, user_data: rawptr)
 SIGNAL_WIDGET_DESTROY :: "destroy"
+WidgetDestroyCallback :: #type proc "c" (self: ^Widget, user_data: rawptr)
 SIGNAL_WIDGET_DIRECTION_CHANGED :: "direction-changed"
+WidgetDirectionChangedCallback :: #type proc "c" (
+	self: ^Widget,
+	previous_direction: TextDirection,
+	user_data: rawptr,
+)
 SIGNAL_WIDGET_HIDE :: "hide"
+WidgetHideCallback :: #type proc "c" (self: ^Widget, user_data: rawptr)
 SIGNAL_WIDGET_KEYNAV_FAILED :: "keynav-failed"
+WidgetKeynavFailedCallback :: #type proc "c" (
+	self: ^Widget,
+	direction: DirectionType,
+	user_data: rawptr,
+) -> b32
 SIGNAL_WIDGET_MAP :: "map"
+WidgetMapCallback :: #type proc "c" (self: ^Widget, user_data: rawptr)
 SIGNAL_WIDGET_MNEMONIC_ACTIVATE :: "mnemonic-activate"
+WidgetMnemonicActivateCallback :: #type proc "c" (
+	self: ^Widget,
+	group_cycling: b32,
+	user_data: rawptr,
+) -> b32
 SIGNAL_WIDGET_MOVE_FOCUS :: "move-focus"
+WidgetMoveFocusCallback :: #type proc "c" (
+	self: ^Widget,
+	direction: DirectionType,
+	user_data: rawptr,
+)
 SIGNAL_WIDGET_QUERY_TOOLTIP :: "query-tooltip"
+WidgetQueryTooltipCallback :: #type proc "c" (
+	self: ^Widget,
+	x: c.int,
+	y: c.int,
+	keyboard_mode: b32,
+	tooltip: Tooltip,
+	user_data: rawptr,
+) -> b32
 SIGNAL_WIDGET_REALIZE :: "realize"
+WidgetRealizeCallback :: #type proc "c" (self: ^Widget, user_data: rawptr)
 SIGNAL_WIDGET_SHOW :: "show"
+WidgetShowCallback :: #type proc "c" (self: ^Widget, user_data: rawptr)
 SIGNAL_WIDGET_STATE_FLAGS_CHANGED :: "state-flags-changed"
+WidgetStateFlagsChangedCallback :: #type proc "c" (
+	self: ^Widget,
+	flags: StateFlags,
+	user_data: rawptr,
+)
 SIGNAL_WIDGET_UNMAP :: "unmap"
+WidgetUnmapCallback :: #type proc "c" (self: ^Widget, user_data: rawptr)
 SIGNAL_WIDGET_UNREALIZE :: "unrealize"
+WidgetUnrealizeCallback :: #type proc "c" (self: ^Widget, user_data: rawptr)
 SIGNAL_WINDOW_ACTIVATE_DEFAULT :: "activate-default"
+WindowActivateDefaultCallback :: #type proc "c" (self: ^Window, user_data: rawptr)
 SIGNAL_WINDOW_ACTIVATE_FOCUS :: "activate-focus"
+WindowActivateFocusCallback :: #type proc "c" (self: ^Window, user_data: rawptr)
 SIGNAL_WINDOW_CLOSE_REQUEST :: "close-request"
+WindowCloseRequestCallback :: #type proc "c" (self: ^Window, user_data: rawptr) -> b32
 SIGNAL_WINDOW_ENABLE_DEBUGGING :: "enable-debugging"
+WindowEnableDebuggingCallback :: #type proc "c" (
+	self: ^Window,
+	toggle: b32,
+	user_data: rawptr,
+) -> b32
 SIGNAL_WINDOW_FORCE_CLOSE :: "force-close"
+WindowForceCloseCallback :: #type proc "c" (self: ^Window, user_data: rawptr)
 SIGNAL_WINDOW_KEYS_CHANGED :: "keys-changed"
+WindowKeysChangedCallback :: #type proc "c" (self: ^Window, user_data: rawptr)
 SIGNAL_CELLEDITABLE_EDITING_DONE :: "editing-done"
+CellEditableEditingDoneCallback :: #type proc "c" (self: ^CellEditable, user_data: rawptr)
 SIGNAL_CELLEDITABLE_REMOVE_WIDGET :: "remove-widget"
+CellEditableRemoveWidgetCallback :: #type proc "c" (self: ^CellEditable, user_data: rawptr)
 SIGNAL_COLORCHOOSER_COLOR_ACTIVATED :: "color-activated"
+ColorChooserColorActivatedCallback :: #type proc "c" (
+	self: ^ColorChooser,
+	color: gdk.RGBA,
+	user_data: rawptr,
+)
 SIGNAL_EDITABLE_CHANGED :: "changed"
+EditableChangedCallback :: #type proc "c" (self: ^Editable, user_data: rawptr)
 SIGNAL_EDITABLE_DELETE_TEXT :: "delete-text"
+EditableDeleteTextCallback :: #type proc "c" (
+	self: ^Editable,
+	start_pos: c.int,
+	end_pos: c.int,
+	user_data: rawptr,
+)
 SIGNAL_EDITABLE_INPUT_INTERCEPTED :: "input-intercepted"
+EditableInputInterceptedCallback :: #type proc "c" (self: ^Editable, user_data: rawptr)
 SIGNAL_EDITABLE_INSERT_TEXT :: "insert-text"
+EditableInsertTextCallback :: #type proc "c" (
+	self: ^Editable,
+	text: cstring,
+	length: c.int,
+	position: ^c.int,
+	user_data: rawptr,
+)
 SIGNAL_FONTCHOOSER_FONT_ACTIVATED :: "font-activated"
+FontChooserFontActivatedCallback :: #type proc "c" (
+	self: ^FontChooser,
+	fontname: cstring,
+	user_data: rawptr,
+)
 SIGNAL_PRINTOPERATIONPREVIEW_GOT_PAGE_SIZE :: "got-page-size"
+PrintOperationPreviewGotPageSizeCallback :: #type proc "c" (
+	self: ^PrintOperationPreview,
+	context_: PrintContext,
+	page_setup: PageSetup,
+	user_data: rawptr,
+)
 SIGNAL_PRINTOPERATIONPREVIEW_READY :: "ready"
+PrintOperationPreviewReadyCallback :: #type proc "c" (
+	self: ^PrintOperationPreview,
+	context_: PrintContext,
+	user_data: rawptr,
+)
 SIGNAL_SECTIONMODEL_SECTIONS_CHANGED :: "sections-changed"
+SectionModelSectionsChangedCallback :: #type proc "c" (
+	self: ^SectionModel,
+	position: c.uint,
+	n_items: c.uint,
+	user_data: rawptr,
+)
 SIGNAL_SELECTIONMODEL_SELECTION_CHANGED :: "selection-changed"
+SelectionModelSelectionChangedCallback :: #type proc "c" (
+	self: ^SelectionModel,
+	position: c.uint,
+	n_items: c.uint,
+	user_data: rawptr,
+)
 SIGNAL_STYLEPROVIDER_GTK_PRIVATE_CHANGED :: "gtk-private-changed"
+StyleProviderGtkPrivateChangedCallback :: #type proc "c" (self: ^StyleProvider, user_data: rawptr)
 SIGNAL_TREEMODEL_ROW_CHANGED :: "row-changed"
+TreeModelRowChangedCallback :: #type proc "c" (
+	self: ^TreeModel,
+	path: TreePath,
+	iter: TreeIter,
+	user_data: rawptr,
+)
 SIGNAL_TREEMODEL_ROW_DELETED :: "row-deleted"
+TreeModelRowDeletedCallback :: #type proc "c" (self: ^TreeModel, path: TreePath, user_data: rawptr)
 SIGNAL_TREEMODEL_ROW_HAS_CHILD_TOGGLED :: "row-has-child-toggled"
+TreeModelRowHasChildToggledCallback :: #type proc "c" (
+	self: ^TreeModel,
+	path: TreePath,
+	iter: TreeIter,
+	user_data: rawptr,
+)
 SIGNAL_TREEMODEL_ROW_INSERTED :: "row-inserted"
+TreeModelRowInsertedCallback :: #type proc "c" (
+	self: ^TreeModel,
+	path: TreePath,
+	iter: TreeIter,
+	user_data: rawptr,
+)
 SIGNAL_TREEMODEL_ROWS_REORDERED :: "rows-reordered"
+TreeModelRowsReorderedCallback :: #type proc "c" (
+	self: ^TreeModel,
+	path: TreePath,
+	iter: TreeIter,
+	new_order: rawptr,
+	user_data: rawptr,
+)
 SIGNAL_TREESORTABLE_SORT_COLUMN_CHANGED :: "sort-column-changed"
+TreeSortableSortColumnChangedCallback :: #type proc "c" (self: ^TreeSortable, user_data: rawptr)

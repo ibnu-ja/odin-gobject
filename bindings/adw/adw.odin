@@ -13007,57 +13007,213 @@ foreign lib {
 }
 
 SIGNAL_ABOUTDIALOG_ACTIVATE_LINK :: "activate-link"
+AboutDialogActivateLinkCallback :: #type proc "c" (
+	self: ^AboutDialog,
+	uri: cstring,
+	user_data: rawptr,
+) -> b32
 SIGNAL_ABOUTWINDOW_ACTIVATE_LINK :: "activate-link"
+AboutWindowActivateLinkCallback :: #type proc "c" (
+	self: ^AboutWindow,
+	uri: cstring,
+	user_data: rawptr,
+) -> b32
 SIGNAL_ACTIONROW_ACTIVATED :: "activated"
+ActionRowActivatedCallback :: #type proc "c" (self: ^ActionRow, user_data: rawptr)
 SIGNAL_ALERTDIALOG_RESPONSE :: "response"
+AlertDialogResponseCallback :: #type proc "c" (
+	self: ^AlertDialog,
+	response: cstring,
+	user_data: rawptr,
+)
 SIGNAL_ANIMATION_DONE :: "done"
+AnimationDoneCallback :: #type proc "c" (self: ^Animation, user_data: rawptr)
 SIGNAL_BANNER_BUTTON_CLICKED :: "button-clicked"
+BannerButtonClickedCallback :: #type proc "c" (self: ^Banner, user_data: rawptr)
 SIGNAL_BOTTOMSHEET_CLOSE_ATTEMPT :: "close-attempt"
+BottomSheetCloseAttemptCallback :: #type proc "c" (self: ^BottomSheet, user_data: rawptr)
 SIGNAL_BREAKPOINT_APPLY :: "apply"
+BreakpointApplyCallback :: #type proc "c" (self: ^Breakpoint, user_data: rawptr)
 SIGNAL_BREAKPOINT_UNAPPLY :: "unapply"
+BreakpointUnapplyCallback :: #type proc "c" (self: ^Breakpoint, user_data: rawptr)
 SIGNAL_BUTTONROW_ACTIVATED :: "activated"
+ButtonRowActivatedCallback :: #type proc "c" (self: ^ButtonRow, user_data: rawptr)
 SIGNAL_CAROUSEL_PAGE_CHANGED :: "page-changed"
+CarouselPageChangedCallback :: #type proc "c" (self: ^Carousel, index: c.uint, user_data: rawptr)
 SIGNAL_DIALOG_CLOSE_ATTEMPT :: "close-attempt"
+DialogCloseAttemptCallback :: #type proc "c" (self: ^Dialog, user_data: rawptr)
 SIGNAL_DIALOG_CLOSED :: "closed"
+DialogClosedCallback :: #type proc "c" (self: ^Dialog, user_data: rawptr)
 SIGNAL_ENTRYROW_APPLY :: "apply"
+EntryRowApplyCallback :: #type proc "c" (self: ^EntryRow, user_data: rawptr)
 SIGNAL_ENTRYROW_ENTRY_ACTIVATED :: "entry-activated"
+EntryRowEntryActivatedCallback :: #type proc "c" (self: ^EntryRow, user_data: rawptr)
 SIGNAL_MESSAGEDIALOG_RESPONSE :: "response"
+MessageDialogResponseCallback :: #type proc "c" (
+	self: ^MessageDialog,
+	response: cstring,
+	user_data: rawptr,
+)
 SIGNAL_NAVIGATIONPAGE_HIDDEN :: "hidden"
+NavigationPageHiddenCallback :: #type proc "c" (self: ^NavigationPage, user_data: rawptr)
 SIGNAL_NAVIGATIONPAGE_HIDING :: "hiding"
+NavigationPageHidingCallback :: #type proc "c" (self: ^NavigationPage, user_data: rawptr)
 SIGNAL_NAVIGATIONPAGE_SHOWING :: "showing"
+NavigationPageShowingCallback :: #type proc "c" (self: ^NavigationPage, user_data: rawptr)
 SIGNAL_NAVIGATIONPAGE_SHOWN :: "shown"
+NavigationPageShownCallback :: #type proc "c" (self: ^NavigationPage, user_data: rawptr)
 SIGNAL_NAVIGATIONVIEW_GET_NEXT_PAGE :: "get-next-page"
+NavigationViewGetNextPageCallback :: #type proc "c" (
+	self: ^NavigationView,
+	user_data: rawptr,
+) -> NavigationPage
 SIGNAL_NAVIGATIONVIEW_POPPED :: "popped"
+NavigationViewPoppedCallback :: #type proc "c" (
+	self: ^NavigationView,
+	page: NavigationPage,
+	user_data: rawptr,
+)
 SIGNAL_NAVIGATIONVIEW_PUSHED :: "pushed"
+NavigationViewPushedCallback :: #type proc "c" (self: ^NavigationView, user_data: rawptr)
 SIGNAL_NAVIGATIONVIEW_REPLACED :: "replaced"
+NavigationViewReplacedCallback :: #type proc "c" (self: ^NavigationView, user_data: rawptr)
 SIGNAL_SIDEBAR_ACTIVATED :: "activated"
+SidebarActivatedCallback :: #type proc "c" (self: ^Sidebar, index: c.uint, user_data: rawptr)
 SIGNAL_SIDEBAR_DROP :: "drop"
+SidebarDropCallback :: #type proc "c" (
+	self: ^Sidebar,
+	index: c.uint,
+	value: gobject.Value,
+	preferred_action: gdk.DragAction,
+	user_data: rawptr,
+) -> b32
 SIGNAL_SIDEBAR_DROP_ENTER :: "drop-enter"
+SidebarDropEnterCallback :: #type proc "c" (
+	self: ^Sidebar,
+	index: c.uint,
+	user_data: rawptr,
+) -> gdk.DragAction
 SIGNAL_SIDEBAR_DROP_VALUE_LOADED :: "drop-value-loaded"
+SidebarDropValueLoadedCallback :: #type proc "c" (
+	self: ^Sidebar,
+	index: c.uint,
+	value: gobject.Value,
+	user_data: rawptr,
+) -> gdk.DragAction
 SIGNAL_SIDEBAR_SETUP_MENU :: "setup-menu"
+SidebarSetupMenuCallback :: #type proc "c" (self: ^Sidebar, item: SidebarItem, user_data: rawptr)
 SIGNAL_SPINROW_INPUT :: "input"
+SpinRowInputCallback :: #type proc "c" (
+	self: ^SpinRow,
+	new_value: ^c.double,
+	user_data: rawptr,
+) -> c.int
 SIGNAL_SPINROW_OUTPUT :: "output"
+SpinRowOutputCallback :: #type proc "c" (self: ^SpinRow, user_data: rawptr) -> b32
 SIGNAL_SPINROW_WRAPPED :: "wrapped"
+SpinRowWrappedCallback :: #type proc "c" (self: ^SpinRow, user_data: rawptr)
 SIGNAL_SPLITBUTTON_ACTIVATE :: "activate"
+SplitButtonActivateCallback :: #type proc "c" (self: ^SplitButton, user_data: rawptr)
 SIGNAL_SPLITBUTTON_CLICKED :: "clicked"
+SplitButtonClickedCallback :: #type proc "c" (self: ^SplitButton, user_data: rawptr)
 SIGNAL_SWIPETRACKER_BEGIN_SWIPE :: "begin-swipe"
+SwipeTrackerBeginSwipeCallback :: #type proc "c" (self: ^SwipeTracker, user_data: rawptr)
 SIGNAL_SWIPETRACKER_END_SWIPE :: "end-swipe"
+SwipeTrackerEndSwipeCallback :: #type proc "c" (
+	self: ^SwipeTracker,
+	velocity: c.double,
+	to: c.double,
+	user_data: rawptr,
+)
 SIGNAL_SWIPETRACKER_PREPARE :: "prepare"
+SwipeTrackerPrepareCallback :: #type proc "c" (
+	self: ^SwipeTracker,
+	direction: NavigationDirection,
+	user_data: rawptr,
+)
 SIGNAL_SWIPETRACKER_UPDATE_SWIPE :: "update-swipe"
+SwipeTrackerUpdateSwipeCallback :: #type proc "c" (
+	self: ^SwipeTracker,
+	progress: c.double,
+	user_data: rawptr,
+)
 SIGNAL_TABBAR_EXTRA_DRAG_DROP :: "extra-drag-drop"
+TabBarExtraDragDropCallback :: #type proc "c" (
+	self: ^TabBar,
+	page: TabPage,
+	value: gobject.Value,
+	user_data: rawptr,
+) -> b32
 SIGNAL_TABBAR_EXTRA_DRAG_VALUE :: "extra-drag-value"
+TabBarExtraDragValueCallback :: #type proc "c" (
+	self: ^TabBar,
+	page: TabPage,
+	value: gobject.Value,
+	user_data: rawptr,
+) -> gdk.DragAction
 SIGNAL_TABBUTTON_ACTIVATE :: "activate"
+TabButtonActivateCallback :: #type proc "c" (self: ^TabButton, user_data: rawptr)
 SIGNAL_TABBUTTON_CLICKED :: "clicked"
+TabButtonClickedCallback :: #type proc "c" (self: ^TabButton, user_data: rawptr)
 SIGNAL_TABOVERVIEW_CREATE_TAB :: "create-tab"
+TabOverviewCreateTabCallback :: #type proc "c" (self: ^TabOverview, user_data: rawptr) -> TabPage
 SIGNAL_TABOVERVIEW_EXTRA_DRAG_DROP :: "extra-drag-drop"
+TabOverviewExtraDragDropCallback :: #type proc "c" (
+	self: ^TabOverview,
+	page: TabPage,
+	value: gobject.Value,
+	user_data: rawptr,
+) -> b32
 SIGNAL_TABOVERVIEW_EXTRA_DRAG_VALUE :: "extra-drag-value"
+TabOverviewExtraDragValueCallback :: #type proc "c" (
+	self: ^TabOverview,
+	page: TabPage,
+	value: gobject.Value,
+	user_data: rawptr,
+) -> gdk.DragAction
 SIGNAL_TABVIEW_CLOSE_PAGE :: "close-page"
+TabViewClosePageCallback :: #type proc "c" (
+	self: ^TabView,
+	page: TabPage,
+	user_data: rawptr,
+) -> b32
 SIGNAL_TABVIEW_CREATE_WINDOW :: "create-window"
+TabViewCreateWindowCallback :: #type proc "c" (self: ^TabView, user_data: rawptr) -> TabView
 SIGNAL_TABVIEW_INDICATOR_ACTIVATED :: "indicator-activated"
+TabViewIndicatorActivatedCallback :: #type proc "c" (
+	self: ^TabView,
+	page: TabPage,
+	user_data: rawptr,
+)
 SIGNAL_TABVIEW_PAGE_ATTACHED :: "page-attached"
+TabViewPageAttachedCallback :: #type proc "c" (
+	self: ^TabView,
+	page: TabPage,
+	position: c.int,
+	user_data: rawptr,
+)
 SIGNAL_TABVIEW_PAGE_DETACHED :: "page-detached"
+TabViewPageDetachedCallback :: #type proc "c" (
+	self: ^TabView,
+	page: TabPage,
+	position: c.int,
+	user_data: rawptr,
+)
 SIGNAL_TABVIEW_PAGE_REORDERED :: "page-reordered"
+TabViewPageReorderedCallback :: #type proc "c" (
+	self: ^TabView,
+	page: TabPage,
+	position: c.int,
+	user_data: rawptr,
+)
 SIGNAL_TABVIEW_SETUP_MENU :: "setup-menu"
+TabViewSetupMenuCallback :: #type proc "c" (self: ^TabView, page: TabPage, user_data: rawptr)
 SIGNAL_TOAST_BUTTON_CLICKED :: "button-clicked"
+ToastButtonClickedCallback :: #type proc "c" (self: ^Toast, user_data: rawptr)
 SIGNAL_TOAST_DISMISSED :: "dismissed"
+ToastDismissedCallback :: #type proc "c" (self: ^Toast, user_data: rawptr)
 SIGNAL_VIEWSWITCHERSIDEBAR_ACTIVATED :: "activated"
+ViewSwitcherSidebarActivatedCallback :: #type proc "c" (
+	self: ^ViewSwitcherSidebar,
+	user_data: rawptr,
+)

@@ -1,10 +1,61 @@
 package main
 
 import "core:fmt"
+import "core:mem"
 import "core:slice"
 import "core:strings"
 
-// Emit minimal opt-in signal name constants for classes and interfaces.
+signal_pascal_name :: proc(name: string, allocator: mem.Allocator) -> string {
+	b := strings.builder_make(allocator)
+	cap_next := true
+	for i := 0; i < len(name); i += 1 {
+		ch := name[i]
+		if ch == '-' || ch == '_' {
+			cap_next = true
+			continue
+		}
+		if cap_next && ch >= 'a' && ch <= 'z' {
+			strings.write_byte(&b, ch - ('a' - 'A'))
+		} else {
+			strings.write_byte(&b, ch)
+		}
+		cap_next = false
+	}
+	return strings.to_string(b)
+}
+
+emit_signal_callback_type :: proc(
+	w: ^Writer,
+	r: ^Resolver,
+	ns_name: string,
+	owner_name: string,
+	sig: Gir_Callable,
+	used: ^map[string]bool,
+) {
+	sig_pascal := signal_pascal_name(sig.name, r.allocator)
+	tname := fmt.aprintf("%s%sCallback", owner_name, sig_pascal, allocator = r.allocator)
+	if used[tname] {
+		return
+	}
+	used[tname] = true
+
+	pb := strings.builder_make(r.allocator)
+	fmt.sbprintf(&pb, "self: ^%s", owner_name)
+	mid := format_param_list(r, ns_name, sig)
+	if len(mid) > 0 {
+		fmt.sbprintf(&pb, ", %s", mid)
+	}
+	strings.write_string(&pb, ", user_data: rawptr")
+
+	ret := format_return_type(r, ns_name, sig.return_value)
+	if len(ret) > 0 {
+		writer_linef(w, "%s :: #type proc \"c\" (%s) -> %s", tname, strings.to_string(pb), ret)
+	} else {
+		writer_linef(w, "%s :: #type proc \"c\" (%s)", tname, strings.to_string(pb))
+	}
+}
+
+// Emit minimal opt-in signal name constants and callback types for classes and interfaces.
 emit_signal_constants :: proc(
 	w: ^Writer,
 	r: ^Resolver,
@@ -15,7 +66,8 @@ emit_signal_constants :: proc(
 		if len(cl.signals) == 0 {
 			continue
 		}
-		cl_upper := strings.to_upper(escape_ident(cl.name, r.allocator), r.allocator)
+		cl_name := escape_ident(cl.name, r.allocator)
+		cl_upper := strings.to_upper(cl_name, r.allocator)
 		for sig in cl.signals {
 			sig_upper, _ := strings.replace_all(
 				strings.to_upper(sig.name, r.allocator),
@@ -24,18 +76,19 @@ emit_signal_constants :: proc(
 				r.allocator,
 			)
 			cname := fmt.aprintf("SIGNAL_%s_%s", cl_upper, sig_upper, allocator = r.allocator)
-			if used[cname] {
-				continue
+			if !used[cname] {
+				used[cname] = true
+				writer_linef(w, `%s :: "%s"`, cname, sig.name)
 			}
-			used[cname] = true
-			writer_linef(w, `%s :: "%s"`, cname, sig.name)
+			emit_signal_callback_type(w, r, ns.name, cl_name, sig, used)
 		}
 	}
 	for iface in ns.interfaces {
 		if len(iface.signals) == 0 {
 			continue
 		}
-		if_upper := strings.to_upper(escape_ident(iface.name, r.allocator), r.allocator)
+		if_name := escape_ident(iface.name, r.allocator)
+		if_upper := strings.to_upper(if_name, r.allocator)
 		for sig in iface.signals {
 			sig_upper, _ := strings.replace_all(
 				strings.to_upper(sig.name, r.allocator),
@@ -44,11 +97,11 @@ emit_signal_constants :: proc(
 				r.allocator,
 			)
 			cname := fmt.aprintf("SIGNAL_%s_%s", if_upper, sig_upper, allocator = r.allocator)
-			if used[cname] {
-				continue
+			if !used[cname] {
+				used[cname] = true
+				writer_linef(w, `%s :: "%s"`, cname, sig.name)
 			}
-			used[cname] = true
-			writer_linef(w, `%s :: "%s"`, cname, sig.name)
+			emit_signal_callback_type(w, r, ns.name, if_name, sig, used)
 		}
 	}
 }

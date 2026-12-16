@@ -55,3 +55,4 @@ foreign lib {
 }
 
 SIGNAL_WIDGET_CLICKED :: "clicked"
+WidgetClickedCallback :: #type proc "c" (self: ^Widget, user_data: rawptr)

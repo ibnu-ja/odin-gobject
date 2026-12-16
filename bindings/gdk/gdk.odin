@@ -8868,37 +8868,97 @@ foreign lib {
 }
 
 SIGNAL_CLIPBOARD_CHANGED :: "changed"
+ClipboardChangedCallback :: #type proc "c" (self: ^Clipboard, user_data: rawptr)
 SIGNAL_CONTENTPROVIDER_CONTENT_CHANGED :: "content-changed"
+ContentProviderContentChangedCallback :: #type proc "c" (self: ^ContentProvider, user_data: rawptr)
 SIGNAL_DEVICE_CHANGED :: "changed"
+DeviceChangedCallback :: #type proc "c" (self: ^Device, user_data: rawptr)
 SIGNAL_DEVICE_TOOL_CHANGED :: "tool-changed"
+DeviceToolChangedCallback :: #type proc "c" (self: ^Device, tool: DeviceTool, user_data: rawptr)
 SIGNAL_DISPLAY_CLOSED :: "closed"
+DisplayClosedCallback :: #type proc "c" (self: ^Display, is_error: b32, user_data: rawptr)
 SIGNAL_DISPLAY_OPENED :: "opened"
+DisplayOpenedCallback :: #type proc "c" (self: ^Display, user_data: rawptr)
 SIGNAL_DISPLAY_SEAT_ADDED :: "seat-added"
+DisplaySeatAddedCallback :: #type proc "c" (self: ^Display, seat: Seat, user_data: rawptr)
 SIGNAL_DISPLAY_SEAT_REMOVED :: "seat-removed"
+DisplaySeatRemovedCallback :: #type proc "c" (self: ^Display, seat: Seat, user_data: rawptr)
 SIGNAL_DISPLAY_SETTING_CHANGED :: "setting-changed"
+DisplaySettingChangedCallback :: #type proc "c" (
+	self: ^Display,
+	setting: cstring,
+	user_data: rawptr,
+)
 SIGNAL_DISPLAYMANAGER_DISPLAY_OPENED :: "display-opened"
+DisplayManagerDisplayOpenedCallback :: #type proc "c" (
+	self: ^DisplayManager,
+	display: Display,
+	user_data: rawptr,
+)
 SIGNAL_DRAG_CANCEL :: "cancel"
+DragCancelCallback :: #type proc "c" (self: ^Drag, reason: DragCancelReason, user_data: rawptr)
 SIGNAL_DRAG_DND_FINISHED :: "dnd-finished"
+DragDndFinishedCallback :: #type proc "c" (self: ^Drag, user_data: rawptr)
 SIGNAL_DRAG_DROP_PERFORMED :: "drop-performed"
+DragDropPerformedCallback :: #type proc "c" (self: ^Drag, user_data: rawptr)
 SIGNAL_FRAMECLOCK_AFTER_PAINT :: "after-paint"
+FrameClockAfterPaintCallback :: #type proc "c" (self: ^FrameClock, user_data: rawptr)
 SIGNAL_FRAMECLOCK_BEFORE_PAINT :: "before-paint"
+FrameClockBeforePaintCallback :: #type proc "c" (self: ^FrameClock, user_data: rawptr)
 SIGNAL_FRAMECLOCK_FLUSH_EVENTS :: "flush-events"
+FrameClockFlushEventsCallback :: #type proc "c" (self: ^FrameClock, user_data: rawptr)
 SIGNAL_FRAMECLOCK_LAYOUT :: "layout"
+FrameClockLayoutCallback :: #type proc "c" (self: ^FrameClock, user_data: rawptr)
 SIGNAL_FRAMECLOCK_PAINT :: "paint"
+FrameClockPaintCallback :: #type proc "c" (self: ^FrameClock, user_data: rawptr)
 SIGNAL_FRAMECLOCK_RESUME_EVENTS :: "resume-events"
+FrameClockResumeEventsCallback :: #type proc "c" (self: ^FrameClock, user_data: rawptr)
 SIGNAL_FRAMECLOCK_UPDATE :: "update"
+FrameClockUpdateCallback :: #type proc "c" (self: ^FrameClock, user_data: rawptr)
 SIGNAL_MONITOR_INVALIDATE :: "invalidate"
+MonitorInvalidateCallback :: #type proc "c" (self: ^Monitor, user_data: rawptr)
 SIGNAL_SEAT_DEVICE_ADDED :: "device-added"
+SeatDeviceAddedCallback :: #type proc "c" (self: ^Seat, device: Device, user_data: rawptr)
 SIGNAL_SEAT_DEVICE_REMOVED :: "device-removed"
+SeatDeviceRemovedCallback :: #type proc "c" (self: ^Seat, device: Device, user_data: rawptr)
 SIGNAL_SEAT_TOOL_ADDED :: "tool-added"
+SeatToolAddedCallback :: #type proc "c" (self: ^Seat, tool: DeviceTool, user_data: rawptr)
 SIGNAL_SEAT_TOOL_REMOVED :: "tool-removed"
+SeatToolRemovedCallback :: #type proc "c" (self: ^Seat, tool: DeviceTool, user_data: rawptr)
 SIGNAL_SURFACE_ENTER_MONITOR :: "enter-monitor"
+SurfaceEnterMonitorCallback :: #type proc "c" (self: ^Surface, monitor: Monitor, user_data: rawptr)
 SIGNAL_SURFACE_EVENT :: "event"
+SurfaceEventCallback :: #type proc "c" (self: ^Surface, event: ^Event, user_data: rawptr) -> b32
 SIGNAL_SURFACE_LAYOUT :: "layout"
+SurfaceLayoutCallback :: #type proc "c" (
+	self: ^Surface,
+	width: c.int,
+	height: c.int,
+	user_data: rawptr,
+)
 SIGNAL_SURFACE_LEAVE_MONITOR :: "leave-monitor"
+SurfaceLeaveMonitorCallback :: #type proc "c" (self: ^Surface, monitor: Monitor, user_data: rawptr)
 SIGNAL_SURFACE_RENDER :: "render"
+SurfaceRenderCallback :: #type proc "c" (
+	self: ^Surface,
+	region: cairo.Region,
+	user_data: rawptr,
+) -> b32
 SIGNAL_VULKANCONTEXT_IMAGES_UPDATED :: "images-updated"
+VulkanContextImagesUpdatedCallback :: #type proc "c" (self: ^VulkanContext, user_data: rawptr)
 SIGNAL_DRAGSURFACE_COMPUTE_SIZE :: "compute-size"
+DragSurfaceComputeSizeCallback :: #type proc "c" (
+	self: ^DragSurface,
+	size: DragSurfaceSize,
+	user_data: rawptr,
+)
 SIGNAL_PAINTABLE_INVALIDATE_CONTENTS :: "invalidate-contents"
+PaintableInvalidateContentsCallback :: #type proc "c" (self: ^Paintable, user_data: rawptr)
 SIGNAL_PAINTABLE_INVALIDATE_SIZE :: "invalidate-size"
+PaintableInvalidateSizeCallback :: #type proc "c" (self: ^Paintable, user_data: rawptr)
 SIGNAL_TOPLEVEL_COMPUTE_SIZE :: "compute-size"
+ToplevelComputeSizeCallback :: #type proc "c" (
+	self: ^Toplevel,
+	size: ToplevelSize,
+	user_data: rawptr,
+)

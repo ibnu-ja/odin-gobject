@@ -1686,6 +1686,22 @@ foreign lib {
 }
 
 SIGNAL_PIXBUFLOADER_AREA_PREPARED :: "area-prepared"
+PixbufLoaderAreaPreparedCallback :: #type proc "c" (self: ^PixbufLoader, user_data: rawptr)
 SIGNAL_PIXBUFLOADER_AREA_UPDATED :: "area-updated"
+PixbufLoaderAreaUpdatedCallback :: #type proc "c" (
+	self: ^PixbufLoader,
+	x: c.int,
+	y: c.int,
+	width: c.int,
+	height: c.int,
+	user_data: rawptr,
+)
 SIGNAL_PIXBUFLOADER_CLOSED :: "closed"
+PixbufLoaderClosedCallback :: #type proc "c" (self: ^PixbufLoader, user_data: rawptr)
 SIGNAL_PIXBUFLOADER_SIZE_PREPARED :: "size-prepared"
+PixbufLoaderSizePreparedCallback :: #type proc "c" (
+	self: ^PixbufLoader,
+	width: c.int,
+	height: c.int,
+	user_data: rawptr,
+)

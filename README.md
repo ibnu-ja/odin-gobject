@@ -53,17 +53,17 @@ App_State :: struct {
 	app: ^gtk.Application,
 }
 
-on_clicked :: proc "c" (_: ^gtk.Button, user_data: rawptr) {
+on_clicked: gtk.ButtonClickedCallback : proc "c" (_: ^gtk.Button, user_data: rawptr) {
 	state := (^App_State)(user_data)
 	context = state.ctx
 	log.info("Hellope! button clicked")
 }
 
-on_activate :: proc "c" (app: ^gtk.Application, user_data: rawptr) {
+on_activate: gio.ApplicationActivateCallback : proc "c" (app: ^gio.Application, user_data: rawptr) {
 	state := (^App_State)(user_data)
 	context = state.ctx
 
-	win := gtk.application_window_new(app)
+	win := gtk.application_window_new(cast(^gtk.Application)app)
 	gtk.window_set_title(cast(^gtk.Window)win, "Hello Odin")
 	gtk.window_set_default_size(cast(^gtk.Window)win, 400, 300)
 

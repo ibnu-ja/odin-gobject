@@ -28177,81 +28177,446 @@ foreign lib {
 }
 
 SIGNAL_APPINFOMONITOR_CHANGED :: "changed"
+AppInfoMonitorChangedCallback :: #type proc "c" (self: ^AppInfoMonitor, user_data: rawptr)
 SIGNAL_APPLAUNCHCONTEXT_LAUNCH_FAILED :: "launch-failed"
+AppLaunchContextLaunchFailedCallback :: #type proc "c" (
+	self: ^AppLaunchContext,
+	startup_notify_id: cstring,
+	user_data: rawptr,
+)
 SIGNAL_APPLAUNCHCONTEXT_LAUNCH_STARTED :: "launch-started"
+AppLaunchContextLaunchStartedCallback :: #type proc "c" (
+	self: ^AppLaunchContext,
+	info: AppInfo,
+	platform_data: glib.Variant,
+	user_data: rawptr,
+)
 SIGNAL_APPLAUNCHCONTEXT_LAUNCHED :: "launched"
+AppLaunchContextLaunchedCallback :: #type proc "c" (
+	self: ^AppLaunchContext,
+	info: AppInfo,
+	platform_data: glib.Variant,
+	user_data: rawptr,
+)
 SIGNAL_APPLICATION_ACTIVATE :: "activate"
+ApplicationActivateCallback :: #type proc "c" (self: ^Application, user_data: rawptr)
 SIGNAL_APPLICATION_COMMAND_LINE :: "command-line"
+ApplicationCommandLineCallback :: #type proc "c" (
+	self: ^Application,
+	command_line: ApplicationCommandLine,
+	user_data: rawptr,
+) -> c.int
 SIGNAL_APPLICATION_HANDLE_LOCAL_OPTIONS :: "handle-local-options"
+ApplicationHandleLocalOptionsCallback :: #type proc "c" (
+	self: ^Application,
+	options: glib.VariantDict,
+	user_data: rawptr,
+) -> c.int
 SIGNAL_APPLICATION_NAME_LOST :: "name-lost"
+ApplicationNameLostCallback :: #type proc "c" (self: ^Application, user_data: rawptr) -> b32
 SIGNAL_APPLICATION_OPEN :: "open"
+ApplicationOpenCallback :: #type proc "c" (
+	self: ^Application,
+	files: [^]File,
+	n_files: c.int,
+	hint: cstring,
+	user_data: rawptr,
+)
 SIGNAL_APPLICATION_SHUTDOWN :: "shutdown"
+ApplicationShutdownCallback :: #type proc "c" (self: ^Application, user_data: rawptr)
 SIGNAL_APPLICATION_STARTUP :: "startup"
+ApplicationStartupCallback :: #type proc "c" (self: ^Application, user_data: rawptr)
 SIGNAL_CANCELLABLE_CANCELLED :: "cancelled"
+CancellableCancelledCallback :: #type proc "c" (self: ^Cancellable, user_data: rawptr)
 SIGNAL_DBUSAUTHOBSERVER_ALLOW_MECHANISM :: "allow-mechanism"
+DBusAuthObserverAllowMechanismCallback :: #type proc "c" (
+	self: ^DBusAuthObserver,
+	mechanism: cstring,
+	user_data: rawptr,
+) -> b32
 SIGNAL_DBUSAUTHOBSERVER_AUTHORIZE_AUTHENTICATED_PEER :: "authorize-authenticated-peer"
+DBusAuthObserverAuthorizeAuthenticatedPeerCallback :: #type proc "c" (
+	self: ^DBusAuthObserver,
+	stream: IOStream,
+	credentials: Credentials,
+	user_data: rawptr,
+) -> b32
 SIGNAL_DBUSCONNECTION_CLOSED :: "closed"
+DBusConnectionClosedCallback :: #type proc "c" (
+	self: ^DBusConnection,
+	remote_peer_vanished: b32,
+	error_: glib.Error,
+	user_data: rawptr,
+)
 SIGNAL_DBUSINTERFACESKELETON_G_AUTHORIZE_METHOD :: "g-authorize-method"
+DBusInterfaceSkeletonGAuthorizeMethodCallback :: #type proc "c" (
+	self: ^DBusInterfaceSkeleton,
+	invocation: DBusMethodInvocation,
+	user_data: rawptr,
+) -> b32
 SIGNAL_DBUSOBJECTMANAGERCLIENT_INTERFACE_PROXY_PROPERTIES_CHANGED :: "interface-proxy-properties-changed"
+DBusObjectManagerClientInterfaceProxyPropertiesChangedCallback :: #type proc "c" (
+	self: ^DBusObjectManagerClient,
+	object_proxy: DBusObjectProxy,
+	interface_proxy: DBusProxy,
+	changed_properties: glib.Variant,
+	invalidated_properties: [^]cstring,
+	user_data: rawptr,
+)
 SIGNAL_DBUSOBJECTMANAGERCLIENT_INTERFACE_PROXY_SIGNAL :: "interface-proxy-signal"
+DBusObjectManagerClientInterfaceProxySignalCallback :: #type proc "c" (
+	self: ^DBusObjectManagerClient,
+	object_proxy: DBusObjectProxy,
+	interface_proxy: DBusProxy,
+	sender_name: cstring,
+	signal_name: cstring,
+	parameters: glib.Variant,
+	user_data: rawptr,
+)
 SIGNAL_DBUSOBJECTSKELETON_AUTHORIZE_METHOD :: "authorize-method"
+DBusObjectSkeletonAuthorizeMethodCallback :: #type proc "c" (
+	self: ^DBusObjectSkeleton,
+	interface: DBusInterfaceSkeleton,
+	invocation: DBusMethodInvocation,
+	user_data: rawptr,
+) -> b32
 SIGNAL_DBUSPROXY_G_PROPERTIES_CHANGED :: "g-properties-changed"
+DBusProxyGPropertiesChangedCallback :: #type proc "c" (
+	self: ^DBusProxy,
+	changed_properties: glib.Variant,
+	invalidated_properties: [^]cstring,
+	user_data: rawptr,
+)
 SIGNAL_DBUSPROXY_G_SIGNAL :: "g-signal"
+DBusProxyGSignalCallback :: #type proc "c" (
+	self: ^DBusProxy,
+	sender_name: cstring,
+	signal_name: cstring,
+	parameters: glib.Variant,
+	user_data: rawptr,
+)
 SIGNAL_DBUSSERVER_NEW_CONNECTION :: "new-connection"
+DBusServerNewConnectionCallback :: #type proc "c" (
+	self: ^DBusServer,
+	connection: DBusConnection,
+	user_data: rawptr,
+) -> b32
 SIGNAL_DEBUGCONTROLLERDBUS_AUTHORIZE :: "authorize"
+DebugControllerDBusAuthorizeCallback :: #type proc "c" (
+	self: ^DebugControllerDBus,
+	invocation: DBusMethodInvocation,
+	user_data: rawptr,
+) -> b32
 SIGNAL_FILEMONITOR_CHANGED :: "changed"
+FileMonitorChangedCallback :: #type proc "c" (
+	self: ^FileMonitor,
+	file: File,
+	other_file: File,
+	event_type: FileMonitorEvent,
+	user_data: rawptr,
+)
 SIGNAL_FILENAMECOMPLETER_GOT_COMPLETION_DATA :: "got-completion-data"
+FilenameCompleterGotCompletionDataCallback :: #type proc "c" (
+	self: ^FilenameCompleter,
+	user_data: rawptr,
+)
 SIGNAL_MENUMODEL_ITEMS_CHANGED :: "items-changed"
+MenuModelItemsChangedCallback :: #type proc "c" (
+	self: ^MenuModel,
+	position: c.int,
+	removed: c.int,
+	added: c.int,
+	user_data: rawptr,
+)
 SIGNAL_MOUNTOPERATION_ABORTED :: "aborted"
+MountOperationAbortedCallback :: #type proc "c" (self: ^MountOperation, user_data: rawptr)
 SIGNAL_MOUNTOPERATION_ASK_PASSWORD :: "ask-password"
+MountOperationAskPasswordCallback :: #type proc "c" (
+	self: ^MountOperation,
+	message: cstring,
+	default_user: cstring,
+	default_domain: cstring,
+	flags: AskPasswordFlags,
+	user_data: rawptr,
+)
 SIGNAL_MOUNTOPERATION_ASK_QUESTION :: "ask-question"
+MountOperationAskQuestionCallback :: #type proc "c" (
+	self: ^MountOperation,
+	message: cstring,
+	choices: [^]cstring,
+	user_data: rawptr,
+)
 SIGNAL_MOUNTOPERATION_REPLY :: "reply"
+MountOperationReplyCallback :: #type proc "c" (
+	self: ^MountOperation,
+	result: MountOperationResult,
+	user_data: rawptr,
+)
 SIGNAL_MOUNTOPERATION_SHOW_PROCESSES :: "show-processes"
+MountOperationShowProcessesCallback :: #type proc "c" (
+	self: ^MountOperation,
+	message: cstring,
+	processes: [^]glib.Pid,
+	choices: [^]cstring,
+	user_data: rawptr,
+)
 SIGNAL_MOUNTOPERATION_SHOW_UNMOUNT_PROGRESS :: "show-unmount-progress"
+MountOperationShowUnmountProgressCallback :: #type proc "c" (
+	self: ^MountOperation,
+	message: cstring,
+	time_left: i64,
+	bytes_left: i64,
+	user_data: rawptr,
+)
 SIGNAL_RESOLVER_RELOAD :: "reload"
+ResolverReloadCallback :: #type proc "c" (self: ^Resolver, user_data: rawptr)
 SIGNAL_SETTINGS_CHANGE_EVENT :: "change-event"
+SettingsChangeEventCallback :: #type proc "c" (
+	self: ^Settings,
+	keys: [^]glib.Quark,
+	n_keys: c.int,
+	user_data: rawptr,
+) -> b32
 SIGNAL_SETTINGS_CHANGED :: "changed"
+SettingsChangedCallback :: #type proc "c" (self: ^Settings, key: cstring, user_data: rawptr)
 SIGNAL_SETTINGS_WRITABLE_CHANGE_EVENT :: "writable-change-event"
+SettingsWritableChangeEventCallback :: #type proc "c" (
+	self: ^Settings,
+	key: c.uint,
+	user_data: rawptr,
+) -> b32
 SIGNAL_SETTINGS_WRITABLE_CHANGED :: "writable-changed"
+SettingsWritableChangedCallback :: #type proc "c" (
+	self: ^Settings,
+	key: cstring,
+	user_data: rawptr,
+)
 SIGNAL_SIMPLEACTION_ACTIVATE :: "activate"
+SimpleActionActivateCallback :: #type proc "c" (
+	self: ^SimpleAction,
+	parameter: glib.Variant,
+	user_data: rawptr,
+)
 SIGNAL_SIMPLEACTION_CHANGE_STATE :: "change-state"
+SimpleActionChangeStateCallback :: #type proc "c" (
+	self: ^SimpleAction,
+	value: glib.Variant,
+	user_data: rawptr,
+)
 SIGNAL_SOCKETCLIENT_EVENT :: "event"
+SocketClientEventCallback :: #type proc "c" (
+	self: ^SocketClient,
+	event: SocketClientEvent,
+	connectable: SocketConnectable,
+	connection: IOStream,
+	user_data: rawptr,
+)
 SIGNAL_SOCKETLISTENER_EVENT :: "event"
+SocketListenerEventCallback :: #type proc "c" (
+	self: ^SocketListener,
+	event: SocketListenerEvent,
+	socket: Socket,
+	user_data: rawptr,
+)
 SIGNAL_SOCKETSERVICE_INCOMING :: "incoming"
+SocketServiceIncomingCallback :: #type proc "c" (
+	self: ^SocketService,
+	connection: SocketConnection,
+	source_object: gobject.Object,
+	user_data: rawptr,
+) -> b32
 SIGNAL_THREADEDSOCKETSERVICE_RUN :: "run"
+ThreadedSocketServiceRunCallback :: #type proc "c" (
+	self: ^ThreadedSocketService,
+	connection: SocketConnection,
+	source_object: gobject.Object,
+	user_data: rawptr,
+) -> b32
 SIGNAL_TLSCONNECTION_ACCEPT_CERTIFICATE :: "accept-certificate"
+TlsConnectionAcceptCertificateCallback :: #type proc "c" (
+	self: ^TlsConnection,
+	peer_cert: TlsCertificate,
+	errors: TlsCertificateFlags,
+	user_data: rawptr,
+) -> b32
 SIGNAL_VOLUMEMONITOR_DRIVE_CHANGED :: "drive-changed"
+VolumeMonitorDriveChangedCallback :: #type proc "c" (
+	self: ^VolumeMonitor,
+	drive: Drive,
+	user_data: rawptr,
+)
 SIGNAL_VOLUMEMONITOR_DRIVE_CONNECTED :: "drive-connected"
+VolumeMonitorDriveConnectedCallback :: #type proc "c" (
+	self: ^VolumeMonitor,
+	drive: Drive,
+	user_data: rawptr,
+)
 SIGNAL_VOLUMEMONITOR_DRIVE_DISCONNECTED :: "drive-disconnected"
+VolumeMonitorDriveDisconnectedCallback :: #type proc "c" (
+	self: ^VolumeMonitor,
+	drive: Drive,
+	user_data: rawptr,
+)
 SIGNAL_VOLUMEMONITOR_DRIVE_EJECT_BUTTON :: "drive-eject-button"
+VolumeMonitorDriveEjectButtonCallback :: #type proc "c" (
+	self: ^VolumeMonitor,
+	drive: Drive,
+	user_data: rawptr,
+)
 SIGNAL_VOLUMEMONITOR_DRIVE_STOP_BUTTON :: "drive-stop-button"
+VolumeMonitorDriveStopButtonCallback :: #type proc "c" (
+	self: ^VolumeMonitor,
+	drive: Drive,
+	user_data: rawptr,
+)
 SIGNAL_VOLUMEMONITOR_MOUNT_ADDED :: "mount-added"
+VolumeMonitorMountAddedCallback :: #type proc "c" (
+	self: ^VolumeMonitor,
+	mount: Mount,
+	user_data: rawptr,
+)
 SIGNAL_VOLUMEMONITOR_MOUNT_CHANGED :: "mount-changed"
+VolumeMonitorMountChangedCallback :: #type proc "c" (
+	self: ^VolumeMonitor,
+	mount: Mount,
+	user_data: rawptr,
+)
 SIGNAL_VOLUMEMONITOR_MOUNT_PRE_UNMOUNT :: "mount-pre-unmount"
+VolumeMonitorMountPreUnmountCallback :: #type proc "c" (
+	self: ^VolumeMonitor,
+	mount: Mount,
+	user_data: rawptr,
+)
 SIGNAL_VOLUMEMONITOR_MOUNT_REMOVED :: "mount-removed"
+VolumeMonitorMountRemovedCallback :: #type proc "c" (
+	self: ^VolumeMonitor,
+	mount: Mount,
+	user_data: rawptr,
+)
 SIGNAL_VOLUMEMONITOR_VOLUME_ADDED :: "volume-added"
+VolumeMonitorVolumeAddedCallback :: #type proc "c" (
+	self: ^VolumeMonitor,
+	volume: Volume,
+	user_data: rawptr,
+)
 SIGNAL_VOLUMEMONITOR_VOLUME_CHANGED :: "volume-changed"
+VolumeMonitorVolumeChangedCallback :: #type proc "c" (
+	self: ^VolumeMonitor,
+	volume: Volume,
+	user_data: rawptr,
+)
 SIGNAL_VOLUMEMONITOR_VOLUME_REMOVED :: "volume-removed"
+VolumeMonitorVolumeRemovedCallback :: #type proc "c" (
+	self: ^VolumeMonitor,
+	volume: Volume,
+	user_data: rawptr,
+)
 SIGNAL_ACTIONGROUP_ACTION_ADDED :: "action-added"
+ActionGroupActionAddedCallback :: #type proc "c" (
+	self: ^ActionGroup,
+	action_name: cstring,
+	user_data: rawptr,
+)
 SIGNAL_ACTIONGROUP_ACTION_ENABLED_CHANGED :: "action-enabled-changed"
+ActionGroupActionEnabledChangedCallback :: #type proc "c" (
+	self: ^ActionGroup,
+	action_name: cstring,
+	enabled: b32,
+	user_data: rawptr,
+)
 SIGNAL_ACTIONGROUP_ACTION_REMOVED :: "action-removed"
+ActionGroupActionRemovedCallback :: #type proc "c" (
+	self: ^ActionGroup,
+	action_name: cstring,
+	user_data: rawptr,
+)
 SIGNAL_ACTIONGROUP_ACTION_STATE_CHANGED :: "action-state-changed"
+ActionGroupActionStateChangedCallback :: #type proc "c" (
+	self: ^ActionGroup,
+	action_name: cstring,
+	value: glib.Variant,
+	user_data: rawptr,
+)
 SIGNAL_DBUSOBJECT_INTERFACE_ADDED :: "interface-added"
+DBusObjectInterfaceAddedCallback :: #type proc "c" (
+	self: ^DBusObject,
+	interface: DBusInterface,
+	user_data: rawptr,
+)
 SIGNAL_DBUSOBJECT_INTERFACE_REMOVED :: "interface-removed"
+DBusObjectInterfaceRemovedCallback :: #type proc "c" (
+	self: ^DBusObject,
+	interface: DBusInterface,
+	user_data: rawptr,
+)
 SIGNAL_DBUSOBJECTMANAGER_INTERFACE_ADDED :: "interface-added"
+DBusObjectManagerInterfaceAddedCallback :: #type proc "c" (
+	self: ^DBusObjectManager,
+	object: DBusObject,
+	interface: DBusInterface,
+	user_data: rawptr,
+)
 SIGNAL_DBUSOBJECTMANAGER_INTERFACE_REMOVED :: "interface-removed"
+DBusObjectManagerInterfaceRemovedCallback :: #type proc "c" (
+	self: ^DBusObjectManager,
+	object: DBusObject,
+	interface: DBusInterface,
+	user_data: rawptr,
+)
 SIGNAL_DBUSOBJECTMANAGER_OBJECT_ADDED :: "object-added"
+DBusObjectManagerObjectAddedCallback :: #type proc "c" (
+	self: ^DBusObjectManager,
+	object: DBusObject,
+	user_data: rawptr,
+)
 SIGNAL_DBUSOBJECTMANAGER_OBJECT_REMOVED :: "object-removed"
+DBusObjectManagerObjectRemovedCallback :: #type proc "c" (
+	self: ^DBusObjectManager,
+	object: DBusObject,
+	user_data: rawptr,
+)
 SIGNAL_DRIVE_CHANGED :: "changed"
+DriveChangedCallback :: #type proc "c" (self: ^Drive, user_data: rawptr)
 SIGNAL_DRIVE_DISCONNECTED :: "disconnected"
+DriveDisconnectedCallback :: #type proc "c" (self: ^Drive, user_data: rawptr)
 SIGNAL_DRIVE_EJECT_BUTTON :: "eject-button"
+DriveEjectButtonCallback :: #type proc "c" (self: ^Drive, user_data: rawptr)
 SIGNAL_DRIVE_STOP_BUTTON :: "stop-button"
+DriveStopButtonCallback :: #type proc "c" (self: ^Drive, user_data: rawptr)
 SIGNAL_DTLSCONNECTION_ACCEPT_CERTIFICATE :: "accept-certificate"
+DtlsConnectionAcceptCertificateCallback :: #type proc "c" (
+	self: ^DtlsConnection,
+	peer_cert: TlsCertificate,
+	errors: TlsCertificateFlags,
+	user_data: rawptr,
+) -> b32
 SIGNAL_LISTMODEL_ITEMS_CHANGED :: "items-changed"
+ListModelItemsChangedCallback :: #type proc "c" (
+	self: ^ListModel,
+	position: c.uint,
+	removed: c.uint,
+	added: c.uint,
+	user_data: rawptr,
+)
 SIGNAL_MEMORYMONITOR_LOW_MEMORY_WARNING :: "low-memory-warning"
+MemoryMonitorLowMemoryWarningCallback :: #type proc "c" (
+	self: ^MemoryMonitor,
+	level: MemoryMonitorWarningLevel,
+	user_data: rawptr,
+)
 SIGNAL_MOUNT_CHANGED :: "changed"
+MountChangedCallback :: #type proc "c" (self: ^Mount, user_data: rawptr)
 SIGNAL_MOUNT_PRE_UNMOUNT :: "pre-unmount"
+MountPreUnmountCallback :: #type proc "c" (self: ^Mount, user_data: rawptr)
 SIGNAL_MOUNT_UNMOUNTED :: "unmounted"
+MountUnmountedCallback :: #type proc "c" (self: ^Mount, user_data: rawptr)
 SIGNAL_NETWORKMONITOR_NETWORK_CHANGED :: "network-changed"
+NetworkMonitorNetworkChangedCallback :: #type proc "c" (
+	self: ^NetworkMonitor,
+	network_available: b32,
+	user_data: rawptr,
+)
 SIGNAL_VOLUME_CHANGED :: "changed"
+VolumeChangedCallback :: #type proc "c" (self: ^Volume, user_data: rawptr)
 SIGNAL_VOLUME_REMOVED :: "removed"
+VolumeRemovedCallback :: #type proc "c" (self: ^Volume, user_data: rawptr)

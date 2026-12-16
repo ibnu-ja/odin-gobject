@@ -4425,5 +4425,8 @@ foreign lib {
 }
 
 SIGNAL_OBJECT_NOTIFY :: "notify"
+ObjectNotifyCallback :: #type proc "c" (self: ^Object, pspec: ParamSpec, user_data: rawptr)
 SIGNAL_SIGNALGROUP_BIND :: "bind"
+SignalGroupBindCallback :: #type proc "c" (self: ^SignalGroup, instance: Object, user_data: rawptr)
 SIGNAL_SIGNALGROUP_UNBIND :: "unbind"
+SignalGroupUnbindCallback :: #type proc "c" (self: ^SignalGroup, user_data: rawptr)
