@@ -5552,7 +5552,7 @@ foreign lib {
 	// This function is meant to be used by language bindings.
 	// return transfer: full, nullable: false
 	@(link_name = "gdk_file_list_new_from_array")
-	file_list_new_from_array :: proc(files: [^]^gio.File, n_files: c.size_t) -> ^FileList ---
+	file_list_new_from_array_c :: proc(files: [^]^gio.File, n_files: c.size_t) -> ^FileList ---
 	// Creates a new files list container from a singly linked list of
 	// `GFile` instances.
 	//
@@ -6282,7 +6282,7 @@ foreign lib {
 	// ```
 	// return transfer: full, nullable: false
 	@(link_name = "gdk_content_provider_new_union")
-	content_provider_new_union :: proc(providers: [^]^ContentProvider, n_providers: c.size_t) -> ^ContentProvider ---
+	content_provider_new_union_c :: proc(providers: [^]^ContentProvider, n_providers: c.size_t) -> ^ContentProvider ---
 	// Emits the ::content-changed signal.
 	@(link_name = "gdk_content_provider_content_changed")
 	content_provider_content_changed :: proc(provider: ^ContentProvider) ---
@@ -8874,9 +8874,20 @@ content_formats_new_strings :: proc(
 ) -> ^ContentFormats {
 	return content_formats_new_c(glib.cstrv(mime_types, allocator), n_mime_types)
 }
+content_formats_new_slice :: proc(mime_types: []cstring) -> ^ContentFormats {
+	return content_formats_new_c(raw_data(mime_types), c.uint(len(mime_types)))
+}
 content_formats_new :: proc {
 	content_formats_new_c,
 	content_formats_new_strings,
+	content_formats_new_slice,
+}
+file_list_new_from_array_slice :: proc(files: []^gio.File) -> ^FileList {
+	return file_list_new_from_array_c(raw_data(files), c.size_t(len(files)))
+}
+file_list_new_from_array :: proc {
+	file_list_new_from_array_c,
+	file_list_new_from_array_slice,
 }
 clipboard_read_async_strings :: proc(
 	clipboard: ^Clipboard,
@@ -8899,6 +8910,13 @@ clipboard_read_async_strings :: proc(
 clipboard_read_async :: proc {
 	clipboard_read_async_c,
 	clipboard_read_async_strings,
+}
+content_provider_new_union_slice :: proc(providers: []^ContentProvider) -> ^ContentProvider {
+	return content_provider_new_union_c(raw_data(providers), c.size_t(len(providers)))
+}
+content_provider_new_union :: proc {
+	content_provider_new_union_c,
+	content_provider_new_union_slice,
 }
 drop_read_async_strings :: proc(
 	self: ^Drop,

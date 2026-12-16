@@ -6952,7 +6952,7 @@ foreign lib {
 	// not allow to determine that size, @consumed is set to 0.
 	// return transfer: none, nullable: true
 	@(link_name = "gst_meta_deserialize")
-	meta_deserialize :: proc(buffer: ^Buffer, data: [^]u8, size: c.size_t, consumed: ^u32) -> ^Meta ---
+	meta_deserialize_c :: proc(buffer: ^Buffer, data: [^]u8, size: c.size_t, consumed: ^u32) -> ^Meta ---
 	// Lookup a previously registered meta info structure by its implementation name
 	// @impl.
 	// return transfer: none, nullable: true
@@ -7343,7 +7343,7 @@ foreign lib {
 	util_dump_buffer :: proc(buf: ^Buffer) ---
 	// Dumps the memory block into a hex representation. Useful for debugging.
 	@(link_name = "gst_util_dump_mem")
-	util_dump_mem :: proc(mem: [^]u8, size: c.uint) ---
+	util_dump_mem_c :: proc(mem: [^]u8, size: c.uint) ---
 	// Compares the given filenames using natural ordering.
 	@(link_name = "gst_util_filename_compare")
 	util_filename_compare :: proc(a: cstring, b: cstring) -> c.int ---
@@ -7924,12 +7924,12 @@ foreign lib {
 	// Creates a new buffer of size @size and fills it with a copy of @data.
 	// return transfer: full, nullable: false
 	@(link_name = "gst_buffer_new_memdup")
-	buffer_new_memdup :: proc(data: [^]u8, size: c.size_t) -> ^Buffer ---
+	buffer_new_memdup_c :: proc(data: [^]u8, size: c.size_t) -> ^Buffer ---
 	// Creates a new buffer that wraps the given @data. The memory will be freed
 	// with g_free() and will be marked writable.
 	// return transfer: full, nullable: false
 	@(link_name = "gst_buffer_new_wrapped")
-	buffer_new_wrapped :: proc(data: [^]u8, size: c.size_t) -> ^Buffer ---
+	buffer_new_wrapped_c :: proc(data: [^]u8, size: c.size_t) -> ^Buffer ---
 	// Creates a new #GstBuffer that wraps the given @bytes. The data inside
 	// @bytes cannot be %NULL and the resulting buffer will be marked as read only.
 	// return transfer: full, nullable: false
@@ -7945,7 +7945,7 @@ foreign lib {
 	// #GST_MEMORY_FLAG_ZERO_PREFIXED and #GST_MEMORY_FLAG_ZERO_PADDED respectively.
 	// return transfer: full, nullable: false
 	@(link_name = "gst_buffer_new_wrapped_full")
-	buffer_new_wrapped_full :: proc(flags: MemoryFlags, data: [^]u8, maxsize: c.size_t, offset: c.size_t, size: c.size_t, user_data: rawptr, notify: glib.DestroyNotify) -> ^Buffer ---
+	buffer_new_wrapped_full_c :: proc(flags: MemoryFlags, data: [^]u8, maxsize: c.size_t, offset: c.size_t, size: c.size_t, user_data: rawptr, notify: glib.DestroyNotify) -> ^Buffer ---
 	// Creates and adds a #GstCustomMeta for the desired @name. @name must have
 	// been successfully registered with gst_meta_register_custom().
 	// return transfer: none, nullable: true
@@ -8020,7 +8020,7 @@ foreign lib {
 	buffer_extract_dup :: proc(buffer: ^Buffer, offset: c.size_t, size: c.size_t, dest: [^]u8, dest_size: ^c.size_t) ---
 	// Copies @size bytes from @src to @buffer at @offset.
 	@(link_name = "gst_buffer_fill")
-	buffer_fill :: proc(buffer: ^Buffer, offset: c.size_t, src: [^]u8, size: c.size_t) -> c.size_t ---
+	buffer_fill_c :: proc(buffer: ^Buffer, offset: c.size_t, src: [^]u8, size: c.size_t) -> c.size_t ---
 	// Finds the memory blocks that span @size bytes starting from @offset
 	// in @buffer.
 	//
@@ -8159,7 +8159,7 @@ foreign lib {
 	buffer_map_range :: proc(buffer: ^Buffer, idx: c.uint, length: c.int, info: ^MapInfo, flags: MapFlags) -> b32 ---
 	// Compares @size bytes starting from @offset in @buffer with the memory in @mem.
 	@(link_name = "gst_buffer_memcmp")
-	buffer_memcmp :: proc(buffer: ^Buffer, offset: c.size_t, mem: [^]u8, size: c.size_t) -> c.int ---
+	buffer_memcmp_c :: proc(buffer: ^Buffer, offset: c.size_t, mem: [^]u8, size: c.size_t) -> c.int ---
 	// Fills @buf with @size bytes with @val starting from @offset.
 	@(link_name = "gst_buffer_memset")
 	buffer_memset :: proc(buffer: ^Buffer, offset: c.size_t, val: u8, size: c.size_t) -> c.size_t ---
@@ -9833,7 +9833,7 @@ foreign lib {
 	// #GST_MEMORY_FLAG_ZERO_PREFIXED and #GST_MEMORY_FLAG_ZERO_PADDED respectively.
 	// return transfer: full, nullable: true
 	@(link_name = "gst_memory_new_wrapped")
-	memory_new_wrapped :: proc(flags: MemoryFlags, data: [^]u8, maxsize: c.size_t, offset: c.size_t, size: c.size_t, user_data: rawptr, notify: glib.DestroyNotify) -> ^Memory ---
+	memory_new_wrapped_c :: proc(flags: MemoryFlags, data: [^]u8, maxsize: c.size_t, offset: c.size_t, size: c.size_t, user_data: rawptr, notify: glib.DestroyNotify) -> ^Memory ---
 	// Return a copy of @size bytes from @mem starting from @offset. This copy is
 	// guaranteed to be writable. @size can be set to -1 to return a copy
 	// from @offset to the end of the memory region.
@@ -11332,7 +11332,7 @@ foreign lib {
 	// Set the formats query result fields in @query. The number of formats passed
 	// in the @formats array must be equal to @n_formats.
 	@(link_name = "gst_query_set_formatsv")
-	query_set_formatsv :: proc(query: ^Query, n_formats: c.int, formats: [^]Format) ---
+	query_set_formatsv_c :: proc(query: ^Query, n_formats: c.int, formats: [^]Format) ---
 	// Answer a latency query by setting the requested values in the given format.
 	@(link_name = "gst_query_set_latency")
 	query_set_latency :: proc(query: ^Query, live: b32, min_latency: ClockTime, max_latency: ClockTime) ---
@@ -13397,7 +13397,7 @@ foreign lib {
 	// This function is useful if one wants to e.g. draw a graph of the control
 	// curve or apply a control curve sample by sample.
 	@(link_name = "gst_control_binding_get_g_value_array")
-	control_binding_get_g_value_array :: proc(binding: ^ControlBinding, timestamp: ClockTime, interval: ClockTime, n_values: c.uint, values: [^]gobject.Value) -> b32 ---
+	control_binding_get_g_value_array_c :: proc(binding: ^ControlBinding, timestamp: ClockTime, interval: ClockTime, n_values: c.uint, values: [^]gobject.Value) -> b32 ---
 	// Gets the value for the given controlled property at the requested time.
 	// return transfer: full, nullable: true
 	@(link_name = "gst_control_binding_get_value")
@@ -13424,7 +13424,7 @@ foreign lib {
 	// Gets an array of values for for this #GstControlSource. Values that are
 	// undefined contain NANs.
 	@(link_name = "gst_control_source_get_value_array")
-	control_source_get_value_array :: proc(self: ^ControlSource, timestamp: ClockTime, interval: ClockTime, n_values: c.uint, values: [^]c.double) -> b32 ---
+	control_source_get_value_array_c :: proc(self: ^ControlSource, timestamp: ClockTime, interval: ClockTime, n_values: c.uint, values: [^]c.double) -> b32 ---
 	@(link_name = "gst_device_get_type")
 	device_get_type :: proc() -> c.size_t ---
 	// Creates the element with all of the required parameters set to use
@@ -14459,7 +14459,7 @@ foreign lib {
 	// This function is useful if one wants to e.g. draw a graph of the control
 	// curve or apply a control curve sample by sample.
 	@(link_name = "gst_object_get_g_value_array")
-	object_get_g_value_array :: proc(object: ^Object, property_name: cstring, timestamp: ClockTime, interval: ClockTime, n_values: c.uint, values: [^]gobject.Value) -> b32 ---
+	object_get_g_value_array_c :: proc(object: ^Object, property_name: cstring, timestamp: ClockTime, interval: ClockTime, n_values: c.uint, values: [^]gobject.Value) -> b32 ---
 	// Returns a copy of the name of @object.
 	// Caller should g_free() the return value after usage.
 	// For a nameless object, this returns %NULL, which you can safely g_free()
@@ -16187,6 +16187,13 @@ meta_api_type_tags_contain_only :: proc {
 	meta_api_type_tags_contain_only_c,
 	meta_api_type_tags_contain_only_strings,
 }
+meta_deserialize_slice :: proc(buffer: ^Buffer, data: []u8, consumed: ^u32) -> ^Meta {
+	return meta_deserialize_c(buffer, raw_data(data), c.size_t(len(data)), consumed)
+}
+meta_deserialize :: proc {
+	meta_deserialize_c,
+	meta_deserialize_slice,
+}
 meta_register_custom_strings :: proc(
 	name: cstring,
 	tags: []string,
@@ -16253,6 +16260,128 @@ protection_select_system :: proc {
 	protection_select_system_c,
 	protection_select_system_strings,
 }
+util_dump_mem_slice :: proc(mem: []u8) {
+	util_dump_mem_c(raw_data(mem), c.uint(len(mem)))
+}
+util_dump_mem :: proc {
+	util_dump_mem_c,
+	util_dump_mem_slice,
+}
+buffer_new_memdup_slice :: proc(data: []u8) -> ^Buffer {
+	return buffer_new_memdup_c(raw_data(data), c.size_t(len(data)))
+}
+buffer_new_memdup :: proc {
+	buffer_new_memdup_c,
+	buffer_new_memdup_slice,
+}
+buffer_new_wrapped_slice :: proc(data: []u8) -> ^Buffer {
+	return buffer_new_wrapped_c(raw_data(data), c.size_t(len(data)))
+}
+buffer_new_wrapped :: proc {
+	buffer_new_wrapped_c,
+	buffer_new_wrapped_slice,
+}
+buffer_new_wrapped_full_slice :: proc(
+	flags: MemoryFlags,
+	data: []u8,
+	maxsize: c.size_t,
+	offset: c.size_t,
+	user_data: rawptr,
+	notify: glib.DestroyNotify,
+) -> ^Buffer {
+	return buffer_new_wrapped_full_c(
+		flags,
+		raw_data(data),
+		maxsize,
+		offset,
+		c.size_t(len(data)),
+		user_data,
+		notify,
+	)
+}
+buffer_new_wrapped_full :: proc {
+	buffer_new_wrapped_full_c,
+	buffer_new_wrapped_full_slice,
+}
+buffer_fill_slice :: proc(buffer: ^Buffer, offset: c.size_t, src: []u8) -> c.size_t {
+	return buffer_fill_c(buffer, offset, raw_data(src), c.size_t(len(src)))
+}
+buffer_fill :: proc {
+	buffer_fill_c,
+	buffer_fill_slice,
+}
+buffer_memcmp_slice :: proc(buffer: ^Buffer, offset: c.size_t, mem: []u8) -> c.int {
+	return buffer_memcmp_c(buffer, offset, raw_data(mem), c.size_t(len(mem)))
+}
+buffer_memcmp :: proc {
+	buffer_memcmp_c,
+	buffer_memcmp_slice,
+}
+memory_new_wrapped_slice :: proc(
+	flags: MemoryFlags,
+	data: []u8,
+	maxsize: c.size_t,
+	offset: c.size_t,
+	user_data: rawptr,
+	notify: glib.DestroyNotify,
+) -> ^Memory {
+	return memory_new_wrapped_c(
+		flags,
+		raw_data(data),
+		maxsize,
+		offset,
+		c.size_t(len(data)),
+		user_data,
+		notify,
+	)
+}
+memory_new_wrapped :: proc {
+	memory_new_wrapped_c,
+	memory_new_wrapped_slice,
+}
+query_set_formatsv_slice :: proc(query: ^Query, formats: []Format) {
+	query_set_formatsv_c(query, c.int(len(formats)), raw_data(formats))
+}
+query_set_formatsv :: proc {
+	query_set_formatsv_c,
+	query_set_formatsv_slice,
+}
+control_binding_get_g_value_array_slice :: proc(
+	binding: ^ControlBinding,
+	timestamp: ClockTime,
+	interval: ClockTime,
+	values: []gobject.Value,
+) -> b32 {
+	return control_binding_get_g_value_array_c(
+		binding,
+		timestamp,
+		interval,
+		c.uint(len(values)),
+		raw_data(values),
+	)
+}
+control_binding_get_g_value_array :: proc {
+	control_binding_get_g_value_array_c,
+	control_binding_get_g_value_array_slice,
+}
+control_source_get_value_array_slice :: proc(
+	self: ^ControlSource,
+	timestamp: ClockTime,
+	interval: ClockTime,
+	values: []c.double,
+) -> b32 {
+	return control_source_get_value_array_c(
+		self,
+		timestamp,
+		interval,
+		c.uint(len(values)),
+		raw_data(values),
+	)
+}
+control_source_get_value_array :: proc {
+	control_source_get_value_array_c,
+	control_source_get_value_array_slice,
+}
 device_has_classesv_strings :: proc(
 	device: ^Device,
 	classes: []string,
@@ -16310,6 +16439,26 @@ element_factory_make_with_properties_strings :: proc(
 element_factory_make_with_properties :: proc {
 	element_factory_make_with_properties_c,
 	element_factory_make_with_properties_strings,
+}
+object_get_g_value_array_slice :: proc(
+	object: ^Object,
+	property_name: cstring,
+	timestamp: ClockTime,
+	interval: ClockTime,
+	values: []gobject.Value,
+) -> b32 {
+	return object_get_g_value_array_c(
+		object,
+		property_name,
+		timestamp,
+		interval,
+		c.uint(len(values)),
+		raw_data(values),
+	)
+}
+object_get_g_value_array :: proc {
+	object_get_g_value_array_c,
+	object_get_g_value_array_slice,
 }
 object_default_deep_notify_strings :: proc(
 	object: ^gobject.Object,

@@ -18077,7 +18077,7 @@ foreign lib {
 	// `GtkRequestedSize` struct. If all sizes reach their natural size then
 	// the remaining space is returned.
 	@(link_name = "gtk_distribute_natural_allocation")
-	distribute_natural_allocation :: proc(extra_space: c.int, n_requested_sizes: c.uint, sizes: [^]RequestedSize) -> c.int ---
+	distribute_natural_allocation_c :: proc(extra_space: c.int, n_requested_sizes: c.uint, sizes: [^]RequestedSize) -> c.int ---
 	// Gets a property of the `GtkEditable` delegate for @object.
 	//
 	// This is helper function that should be called in the `get_property`
@@ -18775,7 +18775,7 @@ foreign lib {
 	// Allocates a new list of accessible objects.
 	// return transfer: full, nullable: false
 	@(link_name = "gtk_accessible_list_new_from_array")
-	accessible_list_new_from_array :: proc(accessibles: [^]^Accessible, n_accessibles: c.size_t) -> ^AccessibleList ---
+	accessible_list_new_from_array_c :: proc(accessibles: [^]^Accessible, n_accessibles: c.size_t) -> ^AccessibleList ---
 	// Allocates a new `GtkAccessibleList`, doing a shallow copy
 	// of the passed list of accessible objects
 	// return transfer: full, nullable: false
@@ -20178,7 +20178,7 @@ foreign lib {
 	// Creates a new path with the given @indices array of @length.
 	// return transfer: full, nullable: false
 	@(link_name = "gtk_tree_path_new_from_indicesv")
-	tree_path_new_from_indicesv :: proc(indices: [^]c.int, length: c.size_t) -> ^TreePath ---
+	tree_path_new_from_indicesv_c :: proc(indices: [^]c.int, length: c.size_t) -> ^TreePath ---
 	// Creates a new `GtkTreePath` initialized to @path.
 	//
 	// @path is expected to be a colon separated list of numbers.
@@ -20904,7 +20904,7 @@ foreign lib {
 	// any of the given triggers gets triggered.
 	// return transfer: full, nullable: false
 	@(link_name = "gtk_alternative_trigger_newv")
-	alternative_trigger_newv :: proc(triggers: [^]^ShortcutTrigger, n_triggers: c.size_t) -> ^ShortcutTrigger ---
+	alternative_trigger_newv_c :: proc(triggers: [^]^ShortcutTrigger, n_triggers: c.size_t) -> ^ShortcutTrigger ---
 	// Gets the first of the two alternative triggers that may
 	// trigger @self.
 	//
@@ -22011,7 +22011,7 @@ foreign lib {
 	// `callback_func`, `user_data` and `user_destroy`.
 	// return transfer: full, nullable: false
 	@(link_name = "gtk_cclosure_expression_new")
-	cclosure_expression_new :: proc(value_type: c.size_t, marshal: gobject.ClosureMarshal, n_params: c.uint, params: [^]^Expression, callback_func: gobject.Callback, user_data: rawptr, user_destroy: gobject.ClosureNotify) -> ^CClosureExpression ---
+	cclosure_expression_new_c :: proc(value_type: c.size_t, marshal: gobject.ClosureMarshal, n_params: c.uint, params: [^]^Expression, callback_func: gobject.Callback, user_data: rawptr, user_destroy: gobject.ClosureNotify) -> ^CClosureExpression ---
 	@(link_name = "gtk_calendar_get_type")
 	calendar_get_type :: proc() -> c.size_t ---
 	// Creates a new calendar, with the current date being selected.
@@ -22951,7 +22951,7 @@ foreign lib {
 	// the `params` expressions.
 	// return transfer: full, nullable: false
 	@(link_name = "gtk_closure_expression_new")
-	closure_expression_new :: proc(value_type: c.size_t, closure: ^gobject.Closure, n_params: c.uint, params: [^]^Expression) -> ^ClosureExpression ---
+	closure_expression_new_c :: proc(value_type: c.size_t, closure: ^gobject.Closure, n_params: c.uint, params: [^]^Expression) -> ^ClosureExpression ---
 	@(link_name = "gtk_color_button_get_type")
 	color_button_get_type :: proc() -> c.size_t ---
 	// Creates a new color button.
@@ -24524,7 +24524,7 @@ foreign lib {
 	drop_target_set_actions :: proc(self: ^DropTarget, actions: gdk.DragAction) ---
 	// Sets the supported `GType`s for this drop target.
 	@(link_name = "gtk_drop_target_set_gtypes")
-	drop_target_set_gtypes :: proc(self: ^DropTarget, types: [^]c.size_t, n_types: c.size_t) ---
+	drop_target_set_gtypes_c :: proc(self: ^DropTarget, types: [^]c.size_t, n_types: c.size_t) ---
 	// Sets whether data should be preloaded on hover.
 	@(link_name = "gtk_drop_target_set_preload")
 	drop_target_set_preload :: proc(self: ^DropTarget, preload: b32) ---
@@ -29471,7 +29471,7 @@ foreign lib {
 	// This function is meant to be used by language bindings.
 	// return transfer: full, nullable: false
 	@(link_name = "gtk_list_store_newv")
-	list_store_newv :: proc(n_columns: c.int, types: [^]c.size_t) -> ^ListStore ---
+	list_store_newv_c :: proc(n_columns: c.int, types: [^]c.size_t) -> ^ListStore ---
 	// Appends a new row to @list_store.  @iter will be changed to point to this new
 	// row.  The row will be empty after this function is called.  To fill in
 	// values, you need to call gtk_list_store_set() or gtk_list_store_set_value().
@@ -29545,7 +29545,7 @@ foreign lib {
 	// This function cannot be called after a row has been added, or
 	// a method on the `GtkTreeModel` interface is called.
 	@(link_name = "gtk_list_store_set_column_types")
-	list_store_set_column_types :: proc(list_store: ^ListStore, n_columns: c.int, types: [^]c.size_t) ---
+	list_store_set_column_types_c :: proc(list_store: ^ListStore, n_columns: c.int, types: [^]c.size_t) ---
 	// Sets the data in the cell specified by @iter and @column.
 	// The type of @value must be convertible to the type of the
 	// column.
@@ -30769,7 +30769,7 @@ foreign lib {
 	//
 	// See [struct@Gtk.PadActionEntry] and [method@Gtk.PadController.set_action].
 	@(link_name = "gtk_pad_controller_set_action_entries")
-	pad_controller_set_action_entries :: proc(controller: ^PadController, entries: [^]PadActionEntry, n_entries: c.int) ---
+	pad_controller_set_action_entries_c :: proc(controller: ^PadController, entries: [^]PadActionEntry, n_entries: c.int) ---
 	@(link_name = "gtk_page_setup_get_type")
 	page_setup_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkPageSetup`.
@@ -31657,7 +31657,7 @@ foreign lib {
 	print_job_set_num_copies :: proc(job: ^PrintJob, num_copies: c.int) ---
 	// Sets the page ranges for this job.
 	@(link_name = "gtk_print_job_set_page_ranges")
-	print_job_set_page_ranges :: proc(job: ^PrintJob, ranges: [^]PageRange, n_ranges: c.int) ---
+	print_job_set_page_ranges_c :: proc(job: ^PrintJob, ranges: [^]PageRange, n_ranges: c.int) ---
 	// Sets the `GtkPageSet` setting for this job.
 	@(link_name = "gtk_print_job_set_page_set")
 	print_job_set_page_set :: proc(job: ^PrintJob, page_set: PageSet) ---
@@ -32204,7 +32204,7 @@ foreign lib {
 	print_settings_set_output_bin :: proc(settings: ^PrintSettings, output_bin: cstring) ---
 	// Sets the value of %GTK_PRINT_SETTINGS_PAGE_RANGES.
 	@(link_name = "gtk_print_settings_set_page_ranges")
-	print_settings_set_page_ranges :: proc(settings: ^PrintSettings, page_ranges: [^]PageRange, num_ranges: c.int) ---
+	print_settings_set_page_ranges_c :: proc(settings: ^PrintSettings, page_ranges: [^]PageRange, num_ranges: c.int) ---
 	// Sets the value of %GTK_PRINT_SETTINGS_PAGE_SET.
 	@(link_name = "gtk_print_settings_set_page_set")
 	print_settings_set_page_set :: proc(settings: ^PrintSettings, page_set: PageSet) ---
@@ -33802,7 +33802,7 @@ foreign lib {
 	snapshot_append_color :: proc(snapshot: ^Snapshot, color: ^gdk.RGBA, bounds: ^graphene.Rect) ---
 	// Appends a conic gradient node with the given stops to @snapshot.
 	@(link_name = "gtk_snapshot_append_conic_gradient")
-	snapshot_append_conic_gradient :: proc(snapshot: ^Snapshot, bounds: ^graphene.Rect, center: ^graphene.Point, rotation: c.float, stops: [^]gsk.ColorStop, n_stops: c.size_t) ---
+	snapshot_append_conic_gradient_c :: proc(snapshot: ^Snapshot, bounds: ^graphene.Rect, center: ^graphene.Point, rotation: c.float, stops: [^]gsk.ColorStop, n_stops: c.size_t) ---
 	// A convenience method to fill a path with a color.
 	//
 	// See [method@Gtk.Snapshot.push_fill] if you need
@@ -33824,7 +33824,7 @@ foreign lib {
 	snapshot_append_layout :: proc(snapshot: ^Snapshot, layout: ^pango.Layout, color: ^gdk.RGBA) ---
 	// Appends a linear gradient node with the given stops to @snapshot.
 	@(link_name = "gtk_snapshot_append_linear_gradient")
-	snapshot_append_linear_gradient :: proc(snapshot: ^Snapshot, bounds: ^graphene.Rect, start_point: ^graphene.Point, end_point: ^graphene.Point, stops: [^]gsk.ColorStop, n_stops: c.size_t) ---
+	snapshot_append_linear_gradient_c :: proc(snapshot: ^Snapshot, bounds: ^graphene.Rect, start_point: ^graphene.Point, end_point: ^graphene.Point, stops: [^]gsk.ColorStop, n_stops: c.size_t) ---
 	// Appends @node to the current render node of @snapshot,
 	// without changing the current node.
 	//
@@ -33841,13 +33841,13 @@ foreign lib {
 	snapshot_append_paste :: proc(snapshot: ^Snapshot, bounds: ^graphene.Rect, nth: c.size_t) ---
 	// Appends a radial gradient node with the given stops to @snapshot.
 	@(link_name = "gtk_snapshot_append_radial_gradient")
-	snapshot_append_radial_gradient :: proc(snapshot: ^Snapshot, bounds: ^graphene.Rect, center: ^graphene.Point, hradius: c.float, vradius: c.float, start: c.float, end: c.float, stops: [^]gsk.ColorStop, n_stops: c.size_t) ---
+	snapshot_append_radial_gradient_c :: proc(snapshot: ^Snapshot, bounds: ^graphene.Rect, center: ^graphene.Point, hradius: c.float, vradius: c.float, start: c.float, end: c.float, stops: [^]gsk.ColorStop, n_stops: c.size_t) ---
 	// Appends a repeating linear gradient node with the given stops to @snapshot.
 	@(link_name = "gtk_snapshot_append_repeating_linear_gradient")
-	snapshot_append_repeating_linear_gradient :: proc(snapshot: ^Snapshot, bounds: ^graphene.Rect, start_point: ^graphene.Point, end_point: ^graphene.Point, stops: [^]gsk.ColorStop, n_stops: c.size_t) ---
+	snapshot_append_repeating_linear_gradient_c :: proc(snapshot: ^Snapshot, bounds: ^graphene.Rect, start_point: ^graphene.Point, end_point: ^graphene.Point, stops: [^]gsk.ColorStop, n_stops: c.size_t) ---
 	// Appends a repeating radial gradient node with the given stops to @snapshot.
 	@(link_name = "gtk_snapshot_append_repeating_radial_gradient")
-	snapshot_append_repeating_radial_gradient :: proc(snapshot: ^Snapshot, bounds: ^graphene.Rect, center: ^graphene.Point, hradius: c.float, vradius: c.float, start: c.float, end: c.float, stops: [^]gsk.ColorStop, n_stops: c.size_t) ---
+	snapshot_append_repeating_radial_gradient_c :: proc(snapshot: ^Snapshot, bounds: ^graphene.Rect, center: ^graphene.Point, hradius: c.float, vradius: c.float, start: c.float, end: c.float, stops: [^]gsk.ColorStop, n_stops: c.size_t) ---
 	// Creates a new render node drawing the @texture
 	// into the given @bounds and appends it to the
 	// current render node of @snapshot.
@@ -34044,7 +34044,7 @@ foreign lib {
 	//
 	// The image is recorded until the next call to [method@Gtk.Snapshot.pop].
 	@(link_name = "gtk_snapshot_push_shadow")
-	snapshot_push_shadow :: proc(snapshot: ^Snapshot, shadow: [^]gsk.Shadow, n_shadows: c.size_t) ---
+	snapshot_push_shadow_c :: proc(snapshot: ^Snapshot, shadow: [^]gsk.Shadow, n_shadows: c.size_t) ---
 	// Strokes the given @path with the attributes given by @stroke and
 	// an image.
 	//
@@ -36930,7 +36930,7 @@ foreign lib {
 	// Note that gtk_tree_model_filter_set_modify_func()
 	// can only be called once for a given filter model.
 	@(link_name = "gtk_tree_model_filter_set_modify_func")
-	tree_model_filter_set_modify_func :: proc(filter: ^TreeModelFilter, n_columns: c.int, types: [^]c.size_t, func: TreeModelFilterModifyFunc, data: rawptr, destroy: glib.DestroyNotify) ---
+	tree_model_filter_set_modify_func_c :: proc(filter: ^TreeModelFilter, n_columns: c.int, types: [^]c.size_t, func: TreeModelFilterModifyFunc, data: rawptr, destroy: glib.DestroyNotify) ---
 	// Sets @column of the child_model to be the column where @filter should
 	// look for visibility information. @columns should be a column of type
 	// %G_TYPE_BOOLEAN, where %TRUE means that a row is visible, and %FALSE
@@ -37121,7 +37121,7 @@ foreign lib {
 	// This constructor is meant for language bindings.
 	// return transfer: full, nullable: false
 	@(link_name = "gtk_tree_store_newv")
-	tree_store_newv :: proc(n_columns: c.int, types: [^]c.size_t) -> ^TreeStore ---
+	tree_store_newv_c :: proc(n_columns: c.int, types: [^]c.size_t) -> ^TreeStore ---
 	// Appends a new row to @tree_store.
 	//
 	// If @parent is non-%NULL, then it will append the new row after the last
@@ -37242,7 +37242,7 @@ foreign lib {
 	// or a method on the `GtkTreeModel` interface is called on the
 	// tree store.
 	@(link_name = "gtk_tree_store_set_column_types")
-	tree_store_set_column_types :: proc(tree_store: ^TreeStore, n_columns: c.int, types: [^]c.size_t) ---
+	tree_store_set_column_types_c :: proc(tree_store: ^TreeStore, n_columns: c.int, types: [^]c.size_t) ---
 	// Sets the data in the cell specified by @iter and @column.
 	//
 	// The type of @value must be convertible to the type of the
@@ -38034,7 +38034,7 @@ foreign lib {
 	// The value type of the expressions in the array must match.
 	// return transfer: full, nullable: false
 	@(link_name = "gtk_try_expression_new")
-	try_expression_new :: proc(n_expressions: c.uint, expressions: [^]^Expression) -> ^TryExpression ---
+	try_expression_new_c :: proc(n_expressions: c.uint, expressions: [^]^Expression) -> ^TryExpression ---
 	@(link_name = "gtk_uri_launcher_get_type")
 	uri_launcher_get_type :: proc() -> c.size_t ---
 	// Creates a new `GtkUriLauncher` object.
@@ -40691,7 +40691,7 @@ foreign lib {
 	//
 	// If @colors is %NULL, removes all previously added palettes.
 	@(link_name = "gtk_color_chooser_add_palette")
-	color_chooser_add_palette :: proc(chooser: ^ColorChooser, orientation: Orientation, colors_per_line: c.int, n_colors: c.int, colors: [^]gdk.RGBA) ---
+	color_chooser_add_palette_c :: proc(chooser: ^ColorChooser, orientation: Orientation, colors_per_line: c.int, n_colors: c.int, colors: [^]gdk.RGBA) ---
 	// Gets the currently-selected color.
 	@(link_name = "gtk_color_chooser_get_rgba")
 	color_chooser_get_rgba :: proc(chooser: ^ColorChooser, color: ^gdk.RGBA) ---
@@ -41472,13 +41472,13 @@ foreign lib {
 	// If less than 5 colors are provided, GTK will pad the array with default
 	// colors.
 	@(link_name = "gtk_symbolic_paintable_snapshot_symbolic")
-	symbolic_paintable_snapshot_symbolic :: proc(paintable: ^SymbolicPaintable, snapshot: ^gdk.Snapshot, width: c.double, height: c.double, colors: [^]gdk.RGBA, n_colors: c.size_t) ---
+	symbolic_paintable_snapshot_symbolic_c :: proc(paintable: ^SymbolicPaintable, snapshot: ^gdk.Snapshot, width: c.double, height: c.double, colors: [^]gdk.RGBA, n_colors: c.size_t) ---
 	// Snapshots the paintable with the given colors and weight.
 	//
 	// If less than 5 colors are provided, GTK will pad the array with default
 	// colors.
 	@(link_name = "gtk_symbolic_paintable_snapshot_with_weight")
-	symbolic_paintable_snapshot_with_weight :: proc(paintable: ^SymbolicPaintable, snapshot: ^gdk.Snapshot, width: c.double, height: c.double, colors: [^]gdk.RGBA, n_colors: c.size_t, weight: c.double) ---
+	symbolic_paintable_snapshot_with_weight_c :: proc(paintable: ^SymbolicPaintable, snapshot: ^gdk.Snapshot, width: c.double, height: c.double, colors: [^]gdk.RGBA, n_colors: c.size_t, weight: c.double) ---
 	@(link_name = "gtk_tree_drag_dest_get_type")
 	tree_drag_dest_get_type :: proc() -> c.size_t ---
 	// Asks the `GtkTreeDragDest` to insert a row before the path @dest,
@@ -41687,7 +41687,7 @@ foreign lib {
 	// This should be called by models when their rows have been
 	// reordered.
 	@(link_name = "gtk_tree_model_rows_reordered_with_length")
-	tree_model_rows_reordered_with_length :: proc(tree_model: ^TreeModel, path: ^TreePath, iter: ^TreeIter, new_order: [^]c.int, length: c.int) ---
+	tree_model_rows_reordered_with_length_c :: proc(tree_model: ^TreeModel, path: ^TreePath, iter: ^TreeIter, new_order: [^]c.int, length: c.int) ---
 	// Lets the tree unref the node.
 	//
 	// This is an optional method for models to implement.
@@ -41753,6 +41753,27 @@ disable_portal_interfaces :: proc {
 	disable_portal_interfaces_c,
 	disable_portal_interfaces_strings,
 }
+distribute_natural_allocation_slice :: proc(extra_space: c.int, sizes: []RequestedSize) -> c.int {
+	return distribute_natural_allocation_c(extra_space, c.uint(len(sizes)), raw_data(sizes))
+}
+distribute_natural_allocation :: proc {
+	distribute_natural_allocation_c,
+	distribute_natural_allocation_slice,
+}
+accessible_list_new_from_array_slice :: proc(accessibles: []^Accessible) -> ^AccessibleList {
+	return accessible_list_new_from_array_c(raw_data(accessibles), c.size_t(len(accessibles)))
+}
+accessible_list_new_from_array :: proc {
+	accessible_list_new_from_array_c,
+	accessible_list_new_from_array_slice,
+}
+tree_path_new_from_indicesv_slice :: proc(indices: []c.int) -> ^TreePath {
+	return tree_path_new_from_indicesv_c(raw_data(indices), c.size_t(len(indices)))
+}
+tree_path_new_from_indicesv :: proc {
+	tree_path_new_from_indicesv_c,
+	tree_path_new_from_indicesv_slice,
+}
 about_dialog_add_credit_section_strings :: proc(
 	about: ^AboutDialog,
 	section_name: cstring,
@@ -41808,6 +41829,13 @@ alert_dialog_set_buttons_strings :: proc(
 alert_dialog_set_buttons :: proc {
 	alert_dialog_set_buttons_c,
 	alert_dialog_set_buttons_strings,
+}
+alternative_trigger_newv_slice :: proc(triggers: []^ShortcutTrigger) -> ^ShortcutTrigger {
+	return alternative_trigger_newv_c(raw_data(triggers), c.size_t(len(triggers)))
+}
+alternative_trigger_newv :: proc {
+	alternative_trigger_newv_c,
+	alternative_trigger_newv_slice,
 }
 application_set_accels_for_action_strings :: proc(
 	application: ^Application,
@@ -41881,6 +41909,39 @@ builder_add_objects_from_string :: proc {
 	builder_add_objects_from_string_c,
 	builder_add_objects_from_string_strings,
 }
+cclosure_expression_new_slice :: proc(
+	value_type: c.size_t,
+	marshal: gobject.ClosureMarshal,
+	params: []^Expression,
+	callback_func: gobject.Callback,
+	user_data: rawptr,
+	user_destroy: gobject.ClosureNotify,
+) -> ^CClosureExpression {
+	return cclosure_expression_new_c(
+		value_type,
+		marshal,
+		c.uint(len(params)),
+		raw_data(params),
+		callback_func,
+		user_data,
+		user_destroy,
+	)
+}
+cclosure_expression_new :: proc {
+	cclosure_expression_new_c,
+	cclosure_expression_new_slice,
+}
+closure_expression_new_slice :: proc(
+	value_type: c.size_t,
+	closure: ^gobject.Closure,
+	params: []^Expression,
+) -> ^ClosureExpression {
+	return closure_expression_new_c(value_type, closure, c.uint(len(params)), raw_data(params))
+}
+closure_expression_new :: proc {
+	closure_expression_new_c,
+	closure_expression_new_slice,
+}
 constraint_layout_add_constraints_from_descriptionv_strings :: proc(
 	layout: ^ConstraintLayout,
 	lines: []string,
@@ -41901,9 +41962,28 @@ constraint_layout_add_constraints_from_descriptionv_strings :: proc(
 		error_,
 	)
 }
+constraint_layout_add_constraints_from_descriptionv_slice :: proc(
+	layout: ^ConstraintLayout,
+	lines: []cstring,
+	hspacing: c.int,
+	vspacing: c.int,
+	views: ^glib.HashTable,
+	error_: ^^glib.Error,
+) -> ^glib.List {
+	return constraint_layout_add_constraints_from_descriptionv_c(
+		layout,
+		raw_data(lines),
+		c.size_t(len(lines)),
+		hspacing,
+		vspacing,
+		views,
+		error_,
+	)
+}
 constraint_layout_add_constraints_from_descriptionv :: proc {
 	constraint_layout_add_constraints_from_descriptionv_c,
 	constraint_layout_add_constraints_from_descriptionv_strings,
+	constraint_layout_add_constraints_from_descriptionv_slice,
 }
 drop_down_new_from_strings_strings :: proc(
 	strings: []string,
@@ -41914,6 +41994,13 @@ drop_down_new_from_strings_strings :: proc(
 drop_down_new_from_strings :: proc {
 	drop_down_new_from_strings_c,
 	drop_down_new_from_strings_strings,
+}
+drop_target_set_gtypes_slice :: proc(self: ^DropTarget, types: []c.size_t) {
+	drop_target_set_gtypes_c(self, raw_data(types), c.size_t(len(types)))
+}
+drop_target_set_gtypes :: proc {
+	drop_target_set_gtypes_c,
+	drop_target_set_gtypes_slice,
 }
 file_filter_add_mime_types_strings :: proc(
 	filter: ^FileFilter,
@@ -41972,6 +42059,44 @@ icon_theme_set_search_path :: proc {
 	icon_theme_set_search_path_c,
 	icon_theme_set_search_path_strings,
 }
+list_store_newv_slice :: proc(types: []c.size_t) -> ^ListStore {
+	return list_store_newv_c(c.int(len(types)), raw_data(types))
+}
+list_store_newv :: proc {
+	list_store_newv_c,
+	list_store_newv_slice,
+}
+list_store_set_column_types_slice :: proc(list_store: ^ListStore, types: []c.size_t) {
+	list_store_set_column_types_c(list_store, c.int(len(types)), raw_data(types))
+}
+list_store_set_column_types :: proc {
+	list_store_set_column_types_c,
+	list_store_set_column_types_slice,
+}
+pad_controller_set_action_entries_slice :: proc(
+	controller: ^PadController,
+	entries: []PadActionEntry,
+) {
+	pad_controller_set_action_entries_c(controller, raw_data(entries), c.int(len(entries)))
+}
+pad_controller_set_action_entries :: proc {
+	pad_controller_set_action_entries_c,
+	pad_controller_set_action_entries_slice,
+}
+print_job_set_page_ranges_slice :: proc(job: ^PrintJob, ranges: []PageRange) {
+	print_job_set_page_ranges_c(job, raw_data(ranges), c.int(len(ranges)))
+}
+print_job_set_page_ranges :: proc {
+	print_job_set_page_ranges_c,
+	print_job_set_page_ranges_slice,
+}
+print_settings_set_page_ranges_slice :: proc(settings: ^PrintSettings, page_ranges: []PageRange) {
+	print_settings_set_page_ranges_c(settings, raw_data(page_ranges), c.int(len(page_ranges)))
+}
+print_settings_set_page_ranges :: proc {
+	print_settings_set_page_ranges_c,
+	print_settings_set_page_ranges_slice,
+}
 scale_button_new_strings :: proc(
 	min_: c.double,
 	max_: c.double,
@@ -41996,6 +42121,125 @@ scale_button_set_icons :: proc {
 	scale_button_set_icons_c,
 	scale_button_set_icons_strings,
 }
+snapshot_append_conic_gradient_slice :: proc(
+	snapshot: ^Snapshot,
+	bounds: ^graphene.Rect,
+	center: ^graphene.Point,
+	rotation: c.float,
+	stops: []gsk.ColorStop,
+) {
+	snapshot_append_conic_gradient_c(
+		snapshot,
+		bounds,
+		center,
+		rotation,
+		raw_data(stops),
+		c.size_t(len(stops)),
+	)
+}
+snapshot_append_conic_gradient :: proc {
+	snapshot_append_conic_gradient_c,
+	snapshot_append_conic_gradient_slice,
+}
+snapshot_append_linear_gradient_slice :: proc(
+	snapshot: ^Snapshot,
+	bounds: ^graphene.Rect,
+	start_point: ^graphene.Point,
+	end_point: ^graphene.Point,
+	stops: []gsk.ColorStop,
+) {
+	snapshot_append_linear_gradient_c(
+		snapshot,
+		bounds,
+		start_point,
+		end_point,
+		raw_data(stops),
+		c.size_t(len(stops)),
+	)
+}
+snapshot_append_linear_gradient :: proc {
+	snapshot_append_linear_gradient_c,
+	snapshot_append_linear_gradient_slice,
+}
+snapshot_append_radial_gradient_slice :: proc(
+	snapshot: ^Snapshot,
+	bounds: ^graphene.Rect,
+	center: ^graphene.Point,
+	hradius: c.float,
+	vradius: c.float,
+	start: c.float,
+	end: c.float,
+	stops: []gsk.ColorStop,
+) {
+	snapshot_append_radial_gradient_c(
+		snapshot,
+		bounds,
+		center,
+		hradius,
+		vradius,
+		start,
+		end,
+		raw_data(stops),
+		c.size_t(len(stops)),
+	)
+}
+snapshot_append_radial_gradient :: proc {
+	snapshot_append_radial_gradient_c,
+	snapshot_append_radial_gradient_slice,
+}
+snapshot_append_repeating_linear_gradient_slice :: proc(
+	snapshot: ^Snapshot,
+	bounds: ^graphene.Rect,
+	start_point: ^graphene.Point,
+	end_point: ^graphene.Point,
+	stops: []gsk.ColorStop,
+) {
+	snapshot_append_repeating_linear_gradient_c(
+		snapshot,
+		bounds,
+		start_point,
+		end_point,
+		raw_data(stops),
+		c.size_t(len(stops)),
+	)
+}
+snapshot_append_repeating_linear_gradient :: proc {
+	snapshot_append_repeating_linear_gradient_c,
+	snapshot_append_repeating_linear_gradient_slice,
+}
+snapshot_append_repeating_radial_gradient_slice :: proc(
+	snapshot: ^Snapshot,
+	bounds: ^graphene.Rect,
+	center: ^graphene.Point,
+	hradius: c.float,
+	vradius: c.float,
+	start: c.float,
+	end: c.float,
+	stops: []gsk.ColorStop,
+) {
+	snapshot_append_repeating_radial_gradient_c(
+		snapshot,
+		bounds,
+		center,
+		hradius,
+		vradius,
+		start,
+		end,
+		raw_data(stops),
+		c.size_t(len(stops)),
+	)
+}
+snapshot_append_repeating_radial_gradient :: proc {
+	snapshot_append_repeating_radial_gradient_c,
+	snapshot_append_repeating_radial_gradient_slice,
+}
+snapshot_push_shadow_slice :: proc(snapshot: ^Snapshot, shadow: []gsk.Shadow) {
+	snapshot_push_shadow_c(snapshot, raw_data(shadow), c.size_t(len(shadow)))
+}
+snapshot_push_shadow :: proc {
+	snapshot_push_shadow_c,
+	snapshot_push_shadow_slice,
+}
 string_list_new_strings :: proc(
 	strings: []string,
 	allocator := context.temp_allocator,
@@ -42019,6 +42263,47 @@ string_list_splice :: proc {
 	string_list_splice_c,
 	string_list_splice_strings,
 }
+tree_model_filter_set_modify_func_slice :: proc(
+	filter: ^TreeModelFilter,
+	types: []c.size_t,
+	func: TreeModelFilterModifyFunc,
+	data: rawptr,
+	destroy: glib.DestroyNotify,
+) {
+	tree_model_filter_set_modify_func_c(
+		filter,
+		c.int(len(types)),
+		raw_data(types),
+		func,
+		data,
+		destroy,
+	)
+}
+tree_model_filter_set_modify_func :: proc {
+	tree_model_filter_set_modify_func_c,
+	tree_model_filter_set_modify_func_slice,
+}
+tree_store_newv_slice :: proc(types: []c.size_t) -> ^TreeStore {
+	return tree_store_newv_c(c.int(len(types)), raw_data(types))
+}
+tree_store_newv :: proc {
+	tree_store_newv_c,
+	tree_store_newv_slice,
+}
+tree_store_set_column_types_slice :: proc(tree_store: ^TreeStore, types: []c.size_t) {
+	tree_store_set_column_types_c(tree_store, c.int(len(types)), raw_data(types))
+}
+tree_store_set_column_types :: proc {
+	tree_store_set_column_types_c,
+	tree_store_set_column_types_slice,
+}
+try_expression_new_slice :: proc(expressions: []^Expression) -> ^TryExpression {
+	return try_expression_new_c(c.uint(len(expressions)), raw_data(expressions))
+}
+try_expression_new :: proc {
+	try_expression_new_c,
+	try_expression_new_slice,
+}
 widget_set_css_classes_strings :: proc(
 	widget: ^Widget,
 	classes: []string,
@@ -42029,6 +42314,24 @@ widget_set_css_classes_strings :: proc(
 widget_set_css_classes :: proc {
 	widget_set_css_classes_c,
 	widget_set_css_classes_strings,
+}
+color_chooser_add_palette_slice :: proc(
+	chooser: ^ColorChooser,
+	orientation: Orientation,
+	colors_per_line: c.int,
+	colors: []gdk.RGBA,
+) {
+	color_chooser_add_palette_c(
+		chooser,
+		orientation,
+		colors_per_line,
+		c.int(len(colors)),
+		raw_data(colors),
+	)
+}
+color_chooser_add_palette :: proc {
+	color_chooser_add_palette_c,
+	color_chooser_add_palette_slice,
 }
 file_chooser_add_choice_strings :: proc(
 	chooser: ^FileChooser,
@@ -42049,6 +42352,66 @@ file_chooser_add_choice_strings :: proc(
 file_chooser_add_choice :: proc {
 	file_chooser_add_choice_c,
 	file_chooser_add_choice_strings,
+}
+symbolic_paintable_snapshot_symbolic_slice :: proc(
+	paintable: ^SymbolicPaintable,
+	snapshot: ^gdk.Snapshot,
+	width: c.double,
+	height: c.double,
+	colors: []gdk.RGBA,
+) {
+	symbolic_paintable_snapshot_symbolic_c(
+		paintable,
+		snapshot,
+		width,
+		height,
+		raw_data(colors),
+		c.size_t(len(colors)),
+	)
+}
+symbolic_paintable_snapshot_symbolic :: proc {
+	symbolic_paintable_snapshot_symbolic_c,
+	symbolic_paintable_snapshot_symbolic_slice,
+}
+symbolic_paintable_snapshot_with_weight_slice :: proc(
+	paintable: ^SymbolicPaintable,
+	snapshot: ^gdk.Snapshot,
+	width: c.double,
+	height: c.double,
+	colors: []gdk.RGBA,
+	weight: c.double,
+) {
+	symbolic_paintable_snapshot_with_weight_c(
+		paintable,
+		snapshot,
+		width,
+		height,
+		raw_data(colors),
+		c.size_t(len(colors)),
+		weight,
+	)
+}
+symbolic_paintable_snapshot_with_weight :: proc {
+	symbolic_paintable_snapshot_with_weight_c,
+	symbolic_paintable_snapshot_with_weight_slice,
+}
+tree_model_rows_reordered_with_length_slice :: proc(
+	tree_model: ^TreeModel,
+	path: ^TreePath,
+	iter: ^TreeIter,
+	new_order: []c.int,
+) {
+	tree_model_rows_reordered_with_length_c(
+		tree_model,
+		path,
+		iter,
+		raw_data(new_order),
+		c.int(len(new_order)),
+	)
+}
+tree_model_rows_reordered_with_length :: proc {
+	tree_model_rows_reordered_with_length_c,
+	tree_model_rows_reordered_with_length_slice,
 }
 
 SIGNAL_ATCONTEXT_STATE_CHANGE :: "state-change"

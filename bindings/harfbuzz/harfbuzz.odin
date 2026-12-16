@@ -3428,31 +3428,31 @@ foreign lib {
 	// hb_buffer_add_utf32() can be used that takes similar input but performs
 	// sanity-check on the input.
 	@(link_name = "hb_buffer_add_codepoints")
-	buffer_add_codepoints :: proc(buffer: ^buffer_t, text: [^]codepoint_t, text_length: c.int, item_offset: c.uint, item_length: c.int) ---
+	buffer_add_codepoints_c :: proc(buffer: ^buffer_t, text: [^]codepoint_t, text_length: c.int, item_offset: c.uint, item_length: c.int) ---
 	// Similar to hb_buffer_add_codepoints(), but allows only access to first 256
 	// Unicode code points that can fit in 8-bit strings.
 	//
 	// <note>Has nothing to do with non-Unicode Latin-1 encoding.</note>
 	@(link_name = "hb_buffer_add_latin1")
-	buffer_add_latin1 :: proc(buffer: ^buffer_t, text: [^]u8, text_length: c.int, item_offset: c.uint, item_length: c.int) ---
+	buffer_add_latin1_c :: proc(buffer: ^buffer_t, text: [^]u8, text_length: c.int, item_offset: c.uint, item_length: c.int) ---
 	// See hb_buffer_add_codepoints().
 	//
 	// Replaces invalid UTF-16 characters with the @buffer replacement code point,
 	// see hb_buffer_set_replacement_codepoint().
 	@(link_name = "hb_buffer_add_utf16")
-	buffer_add_utf16 :: proc(buffer: ^buffer_t, text: [^]u16, text_length: c.int, item_offset: c.uint, item_length: c.int) ---
+	buffer_add_utf16_c :: proc(buffer: ^buffer_t, text: [^]u16, text_length: c.int, item_offset: c.uint, item_length: c.int) ---
 	// See hb_buffer_add_codepoints().
 	//
 	// Replaces invalid UTF-32 characters with the @buffer replacement code point,
 	// see hb_buffer_set_replacement_codepoint().
 	@(link_name = "hb_buffer_add_utf32")
-	buffer_add_utf32 :: proc(buffer: ^buffer_t, text: [^]u32, text_length: c.int, item_offset: c.uint, item_length: c.int) ---
+	buffer_add_utf32_c :: proc(buffer: ^buffer_t, text: [^]u32, text_length: c.int, item_offset: c.uint, item_length: c.int) ---
 	// See hb_buffer_add_codepoints().
 	//
 	// Replaces invalid UTF-8 characters with the @buffer replacement code point,
 	// see hb_buffer_set_replacement_codepoint().
 	@(link_name = "hb_buffer_add_utf8")
-	buffer_add_utf8 :: proc(buffer: ^buffer_t, text: [^]u8, text_length: c.int, item_offset: c.uint, item_length: c.int) ---
+	buffer_add_utf8_c :: proc(buffer: ^buffer_t, text: [^]u8, text_length: c.int, item_offset: c.uint, item_length: c.int) ---
 	// Check if allocating memory for the buffer succeeded.
 	@(link_name = "hb_buffer_allocation_successful")
 	buffer_allocation_successful :: proc(buffer: ^buffer_t) -> bool_t ---
@@ -3618,7 +3618,7 @@ foreign lib {
 	// @str is a valid buffer serialization format, use
 	// hb_buffer_serialize_list_formats() to get the list of supported formats.
 	@(link_name = "hb_buffer_serialize_format_from_string")
-	buffer_serialize_format_from_string :: proc(str: [^]u8, len_: c.int) -> buffer_serialize_format_t ---
+	buffer_serialize_format_from_string_c :: proc(str: [^]u8, len_: c.int) -> buffer_serialize_format_t ---
 	// Converts @format to the string corresponding it, or `NULL` if it is not a valid
 	// #hb_buffer_serialize_format_t.
 	@(link_name = "hb_buffer_serialize_format_to_string")
@@ -3863,7 +3863,7 @@ foreign lib {
 	//
 	// Unmatched strings will return #HB_DIRECTION_INVALID.
 	@(link_name = "hb_direction_from_string")
-	direction_from_string :: proc(str: [^]u8, len_: c.int) -> direction_t ---
+	direction_from_string_c :: proc(str: [^]u8, len_: c.int) -> direction_t ---
 	// Converts an #hb_direction_t to a string.
 	@(link_name = "hb_direction_to_string")
 	direction_to_string :: proc(direction: direction_t) -> cstring ---
@@ -4138,7 +4138,7 @@ foreign lib {
 	// </tgroup>
 	// </informaltable>
 	@(link_name = "hb_feature_from_string")
-	feature_from_string :: proc(str: [^]u8, len_: c.int, feature: ^feature_t) -> bool_t ---
+	feature_from_string_c :: proc(str: [^]u8, len_: c.int, feature: ^feature_t) -> bool_t ---
 	// Converts a #hb_feature_t into a `NULL`-terminated string in the format
 	// understood by hb_feature_from_string(). The client in responsible for
 	// allocating big enough size for @buf, 128 bytes is more than enough.
@@ -4500,7 +4500,7 @@ foreign lib {
 	//
 	// <note>Note: @len == -1 means the string is null-terminated.</note>
 	@(link_name = "hb_font_glyph_from_string")
-	font_glyph_from_string :: proc(font: ^font_t, s: [^]u8, len_: c.int, glyph: ^codepoint_t) -> bool_t ---
+	font_glyph_from_string_c :: proc(font: ^font_t, s: [^]u8, len_: c.int, glyph: ^codepoint_t) -> bool_t ---
 	// Fetches the name of the specified glyph ID in @font and returns
 	// it in string @s.
 	//
@@ -4657,7 +4657,7 @@ foreign lib {
 	// Axes not included in @coords will be effectively set to their
 	// default values.
 	@(link_name = "hb_font_set_var_coords_design")
-	font_set_var_coords_design :: proc(font: ^font_t, coords: [^]c.float, coords_length: c.uint) ---
+	font_set_var_coords_design_c :: proc(font: ^font_t, coords: [^]c.float, coords_length: c.uint) ---
 	// Applies a list of variation coordinates (in normalized units)
 	// to a font.
 	//
@@ -4667,7 +4667,7 @@ foreign lib {
 	//
 	// <note>Note: Coordinates should be normalized to 2.14.</note>
 	@(link_name = "hb_font_set_var_coords_normalized")
-	font_set_var_coords_normalized :: proc(font: ^font_t, coords: [^]c.int, coords_length: c.uint) ---
+	font_set_var_coords_normalized_c :: proc(font: ^font_t, coords: [^]c.int, coords_length: c.uint) ---
 	// Sets design coords of a font from a named-instance index.
 	@(link_name = "hb_font_set_var_named_instance")
 	font_set_var_named_instance :: proc(font: ^font_t, instance_index: c.uint) ---
@@ -4684,7 +4684,7 @@ foreign lib {
 	// Axes not included in @variations will be effectively set to their
 	// default values.
 	@(link_name = "hb_font_set_variations")
-	font_set_variations :: proc(font: ^font_t, variations: [^]variation_t, variations_length: c.uint) ---
+	font_set_variations_c :: proc(font: ^font_t, variations: [^]variation_t, variations_length: c.uint) ---
 	// Subtracts the origin coordinates from an (X,Y) point coordinate,
 	// in the specified glyph ID in the specified font.
 	//
@@ -4880,7 +4880,7 @@ foreign lib {
 	// Converts @str representing a BCP 47 language tag to the corresponding
 	// #hb_language_t.
 	@(link_name = "hb_language_from_string")
-	language_from_string :: proc(str: [^]u8, len_: c.int) -> language_t ---
+	language_from_string_c :: proc(str: [^]u8, len_: c.int) -> language_t ---
 	// Fetch the default language from current locale.
 	//
 	// <note>Note that the first time this function is called, it calls
@@ -5447,7 +5447,7 @@ foreign lib {
 	// input buffer under the given font and feature list. The closure is
 	// computed as a set, not as a list.
 	@(link_name = "hb_ot_shape_glyphs_closure")
-	ot_shape_glyphs_closure :: proc(font: ^font_t, buffer: ^buffer_t, features: [^]feature_t, num_features: c.uint, glyphs: ^set_t) ---
+	ot_shape_glyphs_closure_c :: proc(font: ^font_t, buffer: ^buffer_t, features: [^]feature_t, num_features: c.uint, glyphs: ^set_t) ---
 	// Computes the complete set of GSUB or GPOS lookups that are applicable
 	// under a given @shape_plan.
 	@(link_name = "hb_ot_shape_plan_collect_lookups")
@@ -5733,7 +5733,7 @@ foreign lib {
 	// corresponding #hb_script_t. Shorthand for hb_tag_from_string() then
 	// hb_script_from_iso15924_tag().
 	@(link_name = "hb_script_from_string")
-	script_from_string :: proc(str: [^]u8, len_: c.int) -> script_t ---
+	script_from_string_c :: proc(str: [^]u8, len_: c.int) -> script_t ---
 	// Fetches the #hb_direction_t of a script when it is
 	// set horizontally. All right-to-left scripts will return
 	// #HB_DIRECTION_RTL. All left-to-right scripts will return
@@ -5777,7 +5777,7 @@ foreign lib {
 	// The codepoints array must be in increasing order,
 	// with size at least @num_codepoints.
 	@(link_name = "hb_set_add_sorted_array")
-	set_add_sorted_array :: proc(set: ^set_t, sorted_codepoints: [^]codepoint_t, num_codepoints: c.uint) ---
+	set_add_sorted_array_c :: proc(set: ^set_t, sorted_codepoints: [^]codepoint_t, num_codepoints: c.uint) ---
 	// Tests whether memory allocation for a set was successful.
 	@(link_name = "hb_set_allocation_successful")
 	set_allocation_successful :: proc(set: ^set_t) -> bool_t ---
@@ -5849,7 +5849,7 @@ foreign lib {
 	// codepoints to @out, until either the set runs out of elements, or @size
 	// codepoints are written, whichever comes first.
 	@(link_name = "hb_set_next_many")
-	set_next_many :: proc(set: ^set_t, codepoint: codepoint_t, out: [^]codepoint_t, size: c.uint) -> c.uint ---
+	set_next_many_c :: proc(set: ^set_t, codepoint: codepoint_t, out: [^]codepoint_t, size: c.uint) -> c.uint ---
 	// Fetches the next consecutive range of elements in @set that
 	// are greater than current value of @last.
 	//
@@ -5886,7 +5886,7 @@ foreign lib {
 	// overlapping ranges the value of the feature with the higher index takes
 	// precedence.
 	@(link_name = "hb_shape")
-	shape :: proc(font: ^font_t, buffer: ^buffer_t, features: [^]feature_t, num_features: c.uint) ---
+	shape_c :: proc(font: ^font_t, buffer: ^buffer_t, features: [^]feature_t, num_features: c.uint) ---
 	// See hb_shape() for details. If @shaper_list is not `NULL`, the specified
 	// shapers will be used in the given order, otherwise the default shapers list
 	// will be used.
@@ -5921,7 +5921,7 @@ foreign lib {
 	// Executes the given shaping plan on the specified buffer, using
 	// the given @font and @features.
 	@(link_name = "hb_shape_plan_execute")
-	shape_plan_execute :: proc(shape_plan: ^shape_plan_t, font: ^font_t, buffer: ^buffer_t, features: [^]feature_t, num_features: c.uint) -> bool_t ---
+	shape_plan_execute_c :: proc(shape_plan: ^shape_plan_t, font: ^font_t, buffer: ^buffer_t, features: [^]feature_t, num_features: c.uint) -> bool_t ---
 	// Fetches the singleton empty shaping plan.
 	// return transfer: full, nullable: false
 	@(link_name = "hb_shape_plan_get_empty")
@@ -5939,7 +5939,7 @@ foreign lib {
 	// padded with spaces. Longer input strings will be
 	// truncated.
 	@(link_name = "hb_tag_from_string")
-	tag_from_string :: proc(str: [^]u8, len_: c.int) -> tag_t ---
+	tag_from_string_c :: proc(str: [^]u8, len_: c.int) -> tag_t ---
 	// Converts an #hb_tag_t to a string and returns it in @buf.
 	// Strings will be four characters long.
 	@(link_name = "hb_tag_to_string")
@@ -6038,7 +6038,7 @@ foreign lib {
 	// The format is a tag, optionally followed by an equals sign, followed by a
 	// number. For example `wght=500`, or `slnt=-7.5`.
 	@(link_name = "hb_variation_from_string")
-	variation_from_string :: proc(str: [^]u8, len_: c.int, variation: ^variation_t) -> bool_t ---
+	variation_from_string_c :: proc(str: [^]u8, len_: c.int, variation: ^variation_t) -> bool_t ---
 	// Converts an #hb_variation_t into a `NULL`-terminated string in the format
 	// understood by hb_variation_from_string(). The client in responsible for
 	// allocating big enough size for @buf, 128 bytes is more than enough.
@@ -6152,6 +6152,66 @@ foreign lib {
 	gobject_user_data_key_get_type :: proc() -> c.size_t ---
 }
 
+buffer_add_codepoints_slice :: proc(
+	buffer: ^buffer_t,
+	text: []codepoint_t,
+	item_offset: c.uint,
+	item_length: c.int,
+) {
+	buffer_add_codepoints_c(buffer, raw_data(text), c.int(len(text)), item_offset, item_length)
+}
+buffer_add_codepoints :: proc {
+	buffer_add_codepoints_c,
+	buffer_add_codepoints_slice,
+}
+buffer_add_latin1_slice :: proc(
+	buffer: ^buffer_t,
+	text: []u8,
+	item_offset: c.uint,
+	item_length: c.int,
+) {
+	buffer_add_latin1_c(buffer, raw_data(text), c.int(len(text)), item_offset, item_length)
+}
+buffer_add_latin1 :: proc {
+	buffer_add_latin1_c,
+	buffer_add_latin1_slice,
+}
+buffer_add_utf16_slice :: proc(
+	buffer: ^buffer_t,
+	text: []u16,
+	item_offset: c.uint,
+	item_length: c.int,
+) {
+	buffer_add_utf16_c(buffer, raw_data(text), c.int(len(text)), item_offset, item_length)
+}
+buffer_add_utf16 :: proc {
+	buffer_add_utf16_c,
+	buffer_add_utf16_slice,
+}
+buffer_add_utf32_slice :: proc(
+	buffer: ^buffer_t,
+	text: []u32,
+	item_offset: c.uint,
+	item_length: c.int,
+) {
+	buffer_add_utf32_c(buffer, raw_data(text), c.int(len(text)), item_offset, item_length)
+}
+buffer_add_utf32 :: proc {
+	buffer_add_utf32_c,
+	buffer_add_utf32_slice,
+}
+buffer_add_utf8_slice :: proc(
+	buffer: ^buffer_t,
+	text: []u8,
+	item_offset: c.uint,
+	item_length: c.int,
+) {
+	buffer_add_utf8_c(buffer, raw_data(text), c.int(len(text)), item_offset, item_length)
+}
+buffer_add_utf8 :: proc {
+	buffer_add_utf8_c,
+	buffer_add_utf8_slice,
+}
 buffer_deserialize_glyphs_strings :: proc(
 	buffer: ^buffer_t,
 	buf: []string,
@@ -6170,9 +6230,26 @@ buffer_deserialize_glyphs_strings :: proc(
 		format,
 	)
 }
+buffer_deserialize_glyphs_slice :: proc(
+	buffer: ^buffer_t,
+	buf: []cstring,
+	end_ptr: ^cstring,
+	font: ^font_t,
+	format: buffer_serialize_format_t,
+) -> bool_t {
+	return buffer_deserialize_glyphs_c(
+		buffer,
+		raw_data(buf),
+		c.int(len(buf)),
+		end_ptr,
+		font,
+		format,
+	)
+}
 buffer_deserialize_glyphs :: proc {
 	buffer_deserialize_glyphs_c,
 	buffer_deserialize_glyphs_strings,
+	buffer_deserialize_glyphs_slice,
 }
 buffer_deserialize_unicode_strings :: proc(
 	buffer: ^buffer_t,
@@ -6190,9 +6267,39 @@ buffer_deserialize_unicode_strings :: proc(
 		format,
 	)
 }
+buffer_deserialize_unicode_slice :: proc(
+	buffer: ^buffer_t,
+	buf: []cstring,
+	end_ptr: ^cstring,
+	format: buffer_serialize_format_t,
+) -> bool_t {
+	return buffer_deserialize_unicode_c(buffer, raw_data(buf), c.int(len(buf)), end_ptr, format)
+}
 buffer_deserialize_unicode :: proc {
 	buffer_deserialize_unicode_c,
 	buffer_deserialize_unicode_strings,
+	buffer_deserialize_unicode_slice,
+}
+buffer_serialize_format_from_string_slice :: proc(str: []u8) -> buffer_serialize_format_t {
+	return buffer_serialize_format_from_string_c(raw_data(str), c.int(len(str)))
+}
+buffer_serialize_format_from_string :: proc {
+	buffer_serialize_format_from_string_c,
+	buffer_serialize_format_from_string_slice,
+}
+direction_from_string_slice :: proc(str: []u8) -> direction_t {
+	return direction_from_string_c(raw_data(str), c.int(len(str)))
+}
+direction_from_string :: proc {
+	direction_from_string_c,
+	direction_from_string_slice,
+}
+feature_from_string_slice :: proc(str: []u8, feature: ^feature_t) -> bool_t {
+	return feature_from_string_c(raw_data(str), c.int(len(str)), feature)
+}
+feature_from_string :: proc {
+	feature_from_string_c,
+	feature_from_string_slice,
 }
 font_get_glyph_from_name_strings :: proc(
 	font: ^font_t,
@@ -6203,9 +6310,92 @@ font_get_glyph_from_name_strings :: proc(
 ) -> bool_t {
 	return font_get_glyph_from_name_c(font, glib.cstrv(name, allocator), len_, glyph)
 }
+font_get_glyph_from_name_slice :: proc(
+	font: ^font_t,
+	name: []cstring,
+	glyph: ^codepoint_t,
+) -> bool_t {
+	return font_get_glyph_from_name_c(font, raw_data(name), c.int(len(name)), glyph)
+}
 font_get_glyph_from_name :: proc {
 	font_get_glyph_from_name_c,
 	font_get_glyph_from_name_strings,
+	font_get_glyph_from_name_slice,
+}
+font_glyph_from_string_slice :: proc(font: ^font_t, s: []u8, glyph: ^codepoint_t) -> bool_t {
+	return font_glyph_from_string_c(font, raw_data(s), c.int(len(s)), glyph)
+}
+font_glyph_from_string :: proc {
+	font_glyph_from_string_c,
+	font_glyph_from_string_slice,
+}
+font_set_var_coords_design_slice :: proc(font: ^font_t, coords: []c.float) {
+	font_set_var_coords_design_c(font, raw_data(coords), c.uint(len(coords)))
+}
+font_set_var_coords_design :: proc {
+	font_set_var_coords_design_c,
+	font_set_var_coords_design_slice,
+}
+font_set_var_coords_normalized_slice :: proc(font: ^font_t, coords: []c.int) {
+	font_set_var_coords_normalized_c(font, raw_data(coords), c.uint(len(coords)))
+}
+font_set_var_coords_normalized :: proc {
+	font_set_var_coords_normalized_c,
+	font_set_var_coords_normalized_slice,
+}
+font_set_variations_slice :: proc(font: ^font_t, variations: []variation_t) {
+	font_set_variations_c(font, raw_data(variations), c.uint(len(variations)))
+}
+font_set_variations :: proc {
+	font_set_variations_c,
+	font_set_variations_slice,
+}
+language_from_string_slice :: proc(str: []u8) -> language_t {
+	return language_from_string_c(raw_data(str), c.int(len(str)))
+}
+language_from_string :: proc {
+	language_from_string_c,
+	language_from_string_slice,
+}
+ot_shape_glyphs_closure_slice :: proc(
+	font: ^font_t,
+	buffer: ^buffer_t,
+	features: []feature_t,
+	glyphs: ^set_t,
+) {
+	ot_shape_glyphs_closure_c(font, buffer, raw_data(features), c.uint(len(features)), glyphs)
+}
+ot_shape_glyphs_closure :: proc {
+	ot_shape_glyphs_closure_c,
+	ot_shape_glyphs_closure_slice,
+}
+script_from_string_slice :: proc(str: []u8) -> script_t {
+	return script_from_string_c(raw_data(str), c.int(len(str)))
+}
+script_from_string :: proc {
+	script_from_string_c,
+	script_from_string_slice,
+}
+set_add_sorted_array_slice :: proc(set: ^set_t, sorted_codepoints: []codepoint_t) {
+	set_add_sorted_array_c(set, raw_data(sorted_codepoints), c.uint(len(sorted_codepoints)))
+}
+set_add_sorted_array :: proc {
+	set_add_sorted_array_c,
+	set_add_sorted_array_slice,
+}
+set_next_many_slice :: proc(set: ^set_t, codepoint: codepoint_t, out: []codepoint_t) -> c.uint {
+	return set_next_many_c(set, codepoint, raw_data(out), c.uint(len(out)))
+}
+set_next_many :: proc {
+	set_next_many_c,
+	set_next_many_slice,
+}
+shape_slice :: proc(font: ^font_t, buffer: ^buffer_t, features: []feature_t) {
+	shape_c(font, buffer, raw_data(features), c.uint(len(features)))
+}
+shape :: proc {
+	shape_c,
+	shape_slice,
 }
 shape_full_strings :: proc(
 	font: ^font_t,
@@ -6217,9 +6407,18 @@ shape_full_strings :: proc(
 ) -> bool_t {
 	return shape_full_c(font, buffer, features, num_features, glib.cstrv(shaper_list, allocator))
 }
+shape_full_slice :: proc(
+	font: ^font_t,
+	buffer: ^buffer_t,
+	features: []feature_t,
+	shaper_list: [^]cstring,
+) -> bool_t {
+	return shape_full_c(font, buffer, raw_data(features), c.uint(len(features)), shaper_list)
+}
 shape_full :: proc {
 	shape_full_c,
 	shape_full_strings,
+	shape_full_slice,
 }
 shape_plan_create_strings :: proc(
 	face: ^face_t,
@@ -6237,9 +6436,24 @@ shape_plan_create_strings :: proc(
 		glib.cstrv(shaper_list, allocator),
 	)
 }
+shape_plan_create_slice :: proc(
+	face: ^face_t,
+	props: ^segment_properties_t,
+	user_features: []feature_t,
+	shaper_list: [^]cstring,
+) -> ^shape_plan_t {
+	return shape_plan_create_c(
+		face,
+		props,
+		raw_data(user_features),
+		c.uint(len(user_features)),
+		shaper_list,
+	)
+}
 shape_plan_create :: proc {
 	shape_plan_create_c,
 	shape_plan_create_strings,
+	shape_plan_create_slice,
 }
 shape_plan_create2_strings :: proc(
 	face: ^face_t,
@@ -6261,9 +6475,27 @@ shape_plan_create2_strings :: proc(
 		glib.cstrv(shaper_list, allocator),
 	)
 }
+shape_plan_create2_slice :: proc(
+	face: ^face_t,
+	props: ^segment_properties_t,
+	user_features: []feature_t,
+	coords: []c.int,
+	shaper_list: [^]cstring,
+) -> ^shape_plan_t {
+	return shape_plan_create2_c(
+		face,
+		props,
+		raw_data(user_features),
+		c.uint(len(user_features)),
+		raw_data(coords),
+		c.uint(len(coords)),
+		shaper_list,
+	)
+}
 shape_plan_create2 :: proc {
 	shape_plan_create2_c,
 	shape_plan_create2_strings,
+	shape_plan_create2_slice,
 }
 shape_plan_create_cached_strings :: proc(
 	face: ^face_t,
@@ -6281,9 +6513,24 @@ shape_plan_create_cached_strings :: proc(
 		glib.cstrv(shaper_list, allocator),
 	)
 }
+shape_plan_create_cached_slice :: proc(
+	face: ^face_t,
+	props: ^segment_properties_t,
+	user_features: []feature_t,
+	shaper_list: [^]cstring,
+) -> ^shape_plan_t {
+	return shape_plan_create_cached_c(
+		face,
+		props,
+		raw_data(user_features),
+		c.uint(len(user_features)),
+		shaper_list,
+	)
+}
 shape_plan_create_cached :: proc {
 	shape_plan_create_cached_c,
 	shape_plan_create_cached_strings,
+	shape_plan_create_cached_slice,
 }
 shape_plan_create_cached2_strings :: proc(
 	face: ^face_t,
@@ -6305,7 +6552,57 @@ shape_plan_create_cached2_strings :: proc(
 		glib.cstrv(shaper_list, allocator),
 	)
 }
+shape_plan_create_cached2_slice :: proc(
+	face: ^face_t,
+	props: ^segment_properties_t,
+	user_features: []feature_t,
+	coords: []c.int,
+	shaper_list: [^]cstring,
+) -> ^shape_plan_t {
+	return shape_plan_create_cached2_c(
+		face,
+		props,
+		raw_data(user_features),
+		c.uint(len(user_features)),
+		raw_data(coords),
+		c.uint(len(coords)),
+		shaper_list,
+	)
+}
 shape_plan_create_cached2 :: proc {
 	shape_plan_create_cached2_c,
 	shape_plan_create_cached2_strings,
+	shape_plan_create_cached2_slice,
+}
+shape_plan_execute_slice :: proc(
+	shape_plan: ^shape_plan_t,
+	font: ^font_t,
+	buffer: ^buffer_t,
+	features: []feature_t,
+) -> bool_t {
+	return shape_plan_execute_c(
+		shape_plan,
+		font,
+		buffer,
+		raw_data(features),
+		c.uint(len(features)),
+	)
+}
+shape_plan_execute :: proc {
+	shape_plan_execute_c,
+	shape_plan_execute_slice,
+}
+tag_from_string_slice :: proc(str: []u8) -> tag_t {
+	return tag_from_string_c(raw_data(str), c.int(len(str)))
+}
+tag_from_string :: proc {
+	tag_from_string_c,
+	tag_from_string_slice,
+}
+variation_from_string_slice :: proc(str: []u8, variation: ^variation_t) -> bool_t {
+	return variation_from_string_c(raw_data(str), c.int(len(str)), variation)
+}
+variation_from_string :: proc {
+	variation_from_string_c,
+	variation_from_string_slice,
 }

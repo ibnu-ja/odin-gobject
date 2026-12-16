@@ -6737,7 +6737,7 @@ foreign lib {
 	// representation.
 	// return transfer: full, nullable: false
 	@(link_name = "g_base64_encode")
-	base64_encode :: proc(data: [^]u8, len_: c.size_t) -> cstring ---
+	base64_encode_c :: proc(data: [^]u8, len_: c.size_t) -> cstring ---
 	// Flush the status from a sequence of calls to g_base64_encode_step().
 	//
 	// The output buffer must be large enough to fit all the data that will
@@ -6767,7 +6767,7 @@ foreign lib {
 	// `CR LF` sequences, so the result cannot be passed directly to SMTP
 	// or certain other protocols.
 	@(link_name = "g_base64_encode_step")
-	base64_encode_step :: proc(in_: [^]u8, len_: c.size_t, break_lines: b32, out: [^]u8, state: ^c.int, save: ^c.int) -> c.size_t ---
+	base64_encode_step_c :: proc(in_: [^]u8, len_: c.size_t, break_lines: b32, out: [^]u8, state: ^c.int, save: ^c.int) -> c.size_t ---
 	// Gets the name of the file without any leading directory
 	// components. It returns a pointer into the given file name
 	// string.
@@ -6874,7 +6874,7 @@ foreign lib {
 	// Adds the given bytes to the end of the `GByteArray`.
 	// The array will grow in size automatically if necessary.
 	@(link_name = "g_byte_array_append")
-	byte_array_append :: proc(array: [^]u8, data: [^]u8, len_: c.uint) -> [^]u8 ---
+	byte_array_append_c :: proc(array: [^]u8, data: [^]u8, len_: c.uint) -> [^]u8 ---
 	// Frees the memory allocated by the `GByteArray`. If @free_segment is
 	// true it frees the actual byte data. If the reference count of
 	// @array is greater than one, the `GByteArray` wrapper is preserved but
@@ -6908,11 +6908,11 @@ foreign lib {
 	// than `gsize`.
 	// return transfer: full, nullable: false
 	@(link_name = "g_byte_array_new_take")
-	byte_array_new_take :: proc(data: [^]u8, len_: c.size_t) -> [^]u8 ---
+	byte_array_new_take_c :: proc(data: [^]u8, len_: c.size_t) -> [^]u8 ---
 	// Adds the given data to the start of the `GByteArray`.
 	// The array will grow in size automatically if necessary.
 	@(link_name = "g_byte_array_prepend")
-	byte_array_prepend :: proc(array: [^]u8, data: [^]u8, len_: c.uint) -> [^]u8 ---
+	byte_array_prepend_c :: proc(array: [^]u8, data: [^]u8, len_: c.uint) -> [^]u8 ---
 	// Atomically increments the reference count of @array by one.
 	// This function is thread-safe and may be called from any thread.
 	// return transfer: full, nullable: false
@@ -7134,7 +7134,7 @@ foreign lib {
 	// The hexadecimal string returned will be in lower case.
 	// return transfer: full, nullable: true
 	@(link_name = "g_compute_checksum_for_data")
-	compute_checksum_for_data :: proc(checksum_type: ChecksumType, data: [^]u8, length: c.size_t) -> cstring ---
+	compute_checksum_for_data_c :: proc(checksum_type: ChecksumType, data: [^]u8, length: c.size_t) -> cstring ---
 	// Computes the checksum of a string.
 	//
 	// The hexadecimal string returned will be in lower case.
@@ -7156,13 +7156,13 @@ foreign lib {
 	// The hexadecimal string returned will be in lower case.
 	// return transfer: full, nullable: false
 	@(link_name = "g_compute_hmac_for_data")
-	compute_hmac_for_data :: proc(digest_type: ChecksumType, key: [^]u8, key_len: c.size_t, data: [^]u8, length: c.size_t) -> cstring ---
+	compute_hmac_for_data_c :: proc(digest_type: ChecksumType, key: [^]u8, key_len: c.size_t, data: [^]u8, length: c.size_t) -> cstring ---
 	// Computes the HMAC for a string.
 	//
 	// The hexadecimal string returned will be in lower case.
 	// return transfer: full, nullable: false
 	@(link_name = "g_compute_hmac_for_string")
-	compute_hmac_for_string :: proc(digest_type: ChecksumType, key: [^]u8, key_len: c.size_t, str: cstring, length: c.ssize_t) -> cstring ---
+	compute_hmac_for_string_c :: proc(digest_type: ChecksumType, key: [^]u8, key_len: c.size_t, str: cstring, length: c.ssize_t) -> cstring ---
 	// Converts a string from one character set to another.
 	//
 	// Note that you should use g_iconv() for streaming conversions.
@@ -7179,7 +7179,7 @@ foreign lib {
 	// well) on many platforms.  Consider using g_str_to_ascii() instead.
 	// return transfer: full, nullable: false
 	@(link_name = "g_convert")
-	convert :: proc(str: [^]u8, len_: c.ssize_t, to_codeset: cstring, from_codeset: cstring, bytes_read: ^c.size_t, bytes_written: ^c.size_t, error_: ^^Error) -> [^]u8 ---
+	convert_c :: proc(str: [^]u8, len_: c.ssize_t, to_codeset: cstring, from_codeset: cstring, bytes_read: ^c.size_t, bytes_written: ^c.size_t, error_: ^^Error) -> [^]u8 ---
 	@(link_name = "g_convert_error_quark")
 	convert_error_quark :: proc() -> Quark ---
 	// Converts a string from one character set to another, possibly
@@ -7201,7 +7201,7 @@ foreign lib {
 	// could combine with the base character.)
 	// return transfer: full, nullable: false
 	@(link_name = "g_convert_with_fallback")
-	convert_with_fallback :: proc(str: [^]u8, len_: c.ssize_t, to_codeset: cstring, from_codeset: cstring, fallback: cstring, bytes_read: ^c.size_t, bytes_written: ^c.size_t, error_: ^^Error) -> [^]u8 ---
+	convert_with_fallback_c :: proc(str: [^]u8, len_: c.ssize_t, to_codeset: cstring, from_codeset: cstring, fallback: cstring, bytes_read: ^c.size_t, bytes_written: ^c.size_t, error_: ^^Error) -> [^]u8 ---
 	// A wrapper for the POSIX creat() function. The creat() function is
 	// used to convert a pathname into a file descriptor, creating a file
 	// if necessary.
@@ -7256,7 +7256,7 @@ foreign lib {
 	// Before 2.80, @n_keys had to be not larger than 16.
 	// Since 2.84, performance is improved for larger number of keys.
 	@(link_name = "g_datalist_id_remove_multiple")
-	datalist_id_remove_multiple :: proc(datalist: ^^Data, keys: [^]Quark, n_keys: c.size_t) ---
+	datalist_id_remove_multiple_c :: proc(datalist: ^^Data, keys: [^]Quark, n_keys: c.size_t) ---
 	// Turns on flag values for a data list. This function is used
 	// to keep a small number of boolean flags in an object with
 	// a data list without using any additional space. It is
@@ -7600,7 +7600,7 @@ foreign lib {
 	// `G_FILE_SET_CONTENTS_CONSISTENT | G_FILE_SET_CONTENTS_ONLY_EXISTING` and
 	// `mode` set to `0666`.
 	@(link_name = "g_file_set_contents")
-	file_set_contents :: proc(filename: cstring, contents: [^]u8, length: c.ssize_t, error_: ^^Error) -> b32 ---
+	file_set_contents_c :: proc(filename: cstring, contents: [^]u8, length: c.ssize_t, error_: ^^Error) -> b32 ---
 	// Writes all of @contents to a file named @filename, with good error checking.
 	// If a file called @filename already exists it will be overwritten.
 	//
@@ -7656,7 +7656,7 @@ foreign lib {
 	// permissions from @mode. Otherwise, the permissions of the existing file will
 	// remain unchanged.
 	@(link_name = "g_file_set_contents_full")
-	file_set_contents_full :: proc(filename: cstring, contents: [^]u8, length: c.ssize_t, flags: FileSetContentsFlags, mode: c.int, error_: ^^Error) -> b32 ---
+	file_set_contents_full_c :: proc(filename: cstring, contents: [^]u8, length: c.ssize_t, flags: FileSetContentsFlags, mode: c.int, error_: ^^Error) -> b32 ---
 	// Returns %TRUE if any of the tests in the bitfield @test are
 	// %TRUE. For example, `(G_FILE_TEST_EXISTS | G_FILE_TEST_IS_DIR)`
 	// will return %TRUE if the file exists; the check whether it's a
@@ -8809,7 +8809,7 @@ foreign lib {
 	// may contain embedded nul characters.
 	// return transfer: full, nullable: false
 	@(link_name = "g_locale_to_utf8")
-	locale_to_utf8 :: proc(opsysstring: [^]u8, len_: c.ssize_t, bytes_read: ^c.size_t, bytes_written: ^c.size_t, error_: ^^Error) -> cstring ---
+	locale_to_utf8_c :: proc(opsysstring: [^]u8, len_: c.ssize_t, bytes_read: ^c.size_t, bytes_written: ^c.size_t, error_: ^^Error) -> cstring ---
 	// The default log handler set up by GLib; [func@GLib.log_set_default_handler]
 	// allows to install an alternate default log handler.
 	//
@@ -8969,7 +8969,7 @@ foreign lib {
 	// This assumes that @log_level is already present in @fields (typically as the
 	// `PRIORITY` field).
 	@(link_name = "g_log_structured_array")
-	log_structured_array :: proc(log_level: LogLevelFlags, fields: [^]LogField, n_fields: c.size_t) ---
+	log_structured_array_c :: proc(log_level: LogLevelFlags, fields: [^]LogField, n_fields: c.size_t) ---
 	// Log a message with structured data, accepting the data within a [type@GLib.Variant].
 	//
 	// This version is especially useful for use in other languages, via introspection.
@@ -9010,7 +9010,7 @@ foreign lib {
 	// determine which messages are fatal. When using a custom writer function instead it is
 	// up to the writer function to determine which log messages are fatal.
 	@(link_name = "g_log_writer_default")
-	log_writer_default :: proc(log_level: LogLevelFlags, fields: [^]LogField, n_fields: c.size_t, user_data: rawptr) -> LogWriterOutput ---
+	log_writer_default_c :: proc(log_level: LogLevelFlags, fields: [^]LogField, n_fields: c.size_t, user_data: rawptr) -> LogWriterOutput ---
 	// Reset the list of domains to be logged, that might be initially set by the
 	// `G_MESSAGES_DEBUG` or `DEBUG_INVOCATION` environment variables.
 	//
@@ -9076,7 +9076,7 @@ foreign lib {
 	// UTF-8.
 	// return transfer: full, nullable: false
 	@(link_name = "g_log_writer_format_fields")
-	log_writer_format_fields :: proc(log_level: LogLevelFlags, fields: [^]LogField, n_fields: c.size_t, use_color: b32) -> cstring ---
+	log_writer_format_fields_c :: proc(log_level: LogLevelFlags, fields: [^]LogField, n_fields: c.size_t, use_color: b32) -> cstring ---
 	// Check whether the given @output_fd file descriptor is a connection to the
 	// systemd journal, or something else (like a log file or `stdout` or
 	// `stderr`).
@@ -9100,7 +9100,7 @@ foreign lib {
 	// If GLib has been compiled without systemd support, this function is still
 	// defined, but will always return [enum@GLib.LogWriterOutput.UNHANDLED].
 	@(link_name = "g_log_writer_journald")
-	log_writer_journald :: proc(log_level: LogLevelFlags, fields: [^]LogField, n_fields: c.size_t, user_data: rawptr) -> LogWriterOutput ---
+	log_writer_journald_c :: proc(log_level: LogLevelFlags, fields: [^]LogField, n_fields: c.size_t, user_data: rawptr) -> LogWriterOutput ---
 	// Format a structured log message and print it to either `stdout` or `stderr`,
 	// depending on its log level.
 	//
@@ -9119,7 +9119,7 @@ foreign lib {
 	//
 	// This is suitable for use as a [type@GLib.LogWriterFunc].
 	@(link_name = "g_log_writer_standard_streams")
-	log_writer_standard_streams :: proc(log_level: LogLevelFlags, fields: [^]LogField, n_fields: c.size_t, user_data: rawptr) -> LogWriterOutput ---
+	log_writer_standard_streams_c :: proc(log_level: LogLevelFlags, fields: [^]LogField, n_fields: c.size_t, user_data: rawptr) -> LogWriterOutput ---
 	// Check whether the given @output_fd file descriptor supports
 	// [ANSI color escape sequences](https://en.wikipedia.org/wiki/ANSI_escape_code).
 	//
@@ -9139,7 +9139,7 @@ foreign lib {
 	// If syslog is not supported, this function is still defined, but will always
 	// return [enum@GLib.LogWriterOutput.UNHANDLED].
 	@(link_name = "g_log_writer_syslog")
-	log_writer_syslog :: proc(log_level: LogLevelFlags, fields: [^]LogField, n_fields: c.size_t, user_data: rawptr) -> LogWriterOutput ---
+	log_writer_syslog_c :: proc(log_level: LogLevelFlags, fields: [^]LogField, n_fields: c.size_t, user_data: rawptr) -> LogWriterOutput ---
 	// A wrapper for the POSIX lstat() function. The lstat() function is
 	// like stat() except that in the case of symbolic links, it returns
 	// information about the symbolic link itself and not the file that it
@@ -9561,7 +9561,7 @@ foreign lib {
 	// If @string is equal to "help", all the available keys in @keys
 	// are printed out to standard error.
 	@(link_name = "g_parse_debug_string")
-	parse_debug_string :: proc(string_: cstring, keys: [^]DebugKey, nkeys: c.uint) -> c.uint ---
+	parse_debug_string_c :: proc(string_: cstring, keys: [^]DebugKey, nkeys: c.uint) -> c.uint ---
 	// Compares two path buffers for equality and returns `TRUE`
 	// if they are equal.
 	//
@@ -11927,14 +11927,14 @@ foreign lib {
 	// A nul character (U+0000) will be added to the result after the converted text.
 	// return transfer: full, nullable: false
 	@(link_name = "g_ucs4_to_utf16")
-	ucs4_to_utf16 :: proc(str: [^]rune, len_: c.long, items_read: ^c.long, items_written: ^c.long, error_: ^^Error) -> ^u16 ---
+	ucs4_to_utf16_c :: proc(str: [^]rune, len_: c.long, items_read: ^c.long, items_written: ^c.long, error_: ^^Error) -> ^u16 ---
 	// Convert a string from a 32-bit fixed width representation as UCS-4.
 	// to UTF-8.
 	//
 	// The result will be terminated with a nul byte.
 	// return transfer: full, nullable: false
 	@(link_name = "g_ucs4_to_utf8")
-	ucs4_to_utf8 :: proc(str: [^]rune, len_: c.long, items_read: ^c.long, items_written: ^c.long, error_: ^^Error) -> cstring ---
+	ucs4_to_utf8_c :: proc(str: [^]rune, len_: c.long, items_read: ^c.long, items_written: ^c.long, error_: ^^Error) -> cstring ---
 	// Determines the break type of @c. @c should be a Unicode character
 	// (to derive a character from UTF-8 encoded text, use
 	// g_utf8_get_char()). The break type is used to find word and line
@@ -12175,7 +12175,7 @@ foreign lib {
 	// according to their combining classes.  See the Unicode
 	// manual for more information.
 	@(link_name = "g_unicode_canonical_ordering")
-	unicode_canonical_ordering :: proc(string_: [^]rune, len_: c.size_t) ---
+	unicode_canonical_ordering_c :: proc(string_: [^]rune, len_: c.size_t) ---
 	// Looks up the Unicode script for @iso15924.  ISO 15924 assigns four-letter
 	// codes to scripts.  For example, the code for Arabic is 'Arab'.
 	// This function accepts four letter codes encoded as a @guint32 in a
@@ -12260,7 +12260,7 @@ foreign lib {
 	// bytes as `%``00`.
 	// return transfer: full, nullable: false
 	@(link_name = "g_uri_escape_bytes")
-	uri_escape_bytes :: proc(unescaped: [^]u8, length: c.size_t, reserved_chars_allowed: cstring) -> cstring ---
+	uri_escape_bytes_c :: proc(unescaped: [^]u8, length: c.size_t, reserved_chars_allowed: cstring) -> cstring ---
 	// Escapes a string for use in a URI.
 	//
 	// Normally all characters that are not "unreserved" (i.e. ASCII
@@ -12471,7 +12471,7 @@ foreign lib {
 	// The result will be nul-terminated.
 	// return transfer: full, nullable: false
 	@(link_name = "g_utf16_to_ucs4")
-	utf16_to_ucs4 :: proc(str: [^]u16, len_: c.long, items_read: ^c.long, items_written: ^c.long, error_: ^^Error) -> ^rune ---
+	utf16_to_ucs4_c :: proc(str: [^]u16, len_: c.long, items_read: ^c.long, items_written: ^c.long, error_: ^^Error) -> ^rune ---
 	// Convert a string from UTF-16 to UTF-8.
 	//
 	// The result will be terminated with a nul byte.
@@ -12488,7 +12488,7 @@ foreign lib {
 	// unpaired surrogates or partial character sequences.
 	// return transfer: full, nullable: false
 	@(link_name = "g_utf16_to_utf8")
-	utf16_to_utf8 :: proc(str: [^]u16, len_: c.long, items_read: ^c.long, items_written: ^c.long, error_: ^^Error) -> cstring ---
+	utf16_to_utf8_c :: proc(str: [^]u16, len_: c.long, items_read: ^c.long, items_written: ^c.long, error_: ^^Error) -> cstring ---
 	// Converts a string into a form that is independent of case. The
 	// result will not correspond to any particular case, but can be
 	// compared for equality or ordered with the results of calling
@@ -12780,13 +12780,13 @@ foreign lib {
 	// or the network should be checked with `g_utf8_validate()` before
 	// doing anything else with it.
 	@(link_name = "g_utf8_validate")
-	utf8_validate :: proc(str: [^]u8, max_len: c.ssize_t, end: ^[^]u8) -> b32 ---
+	utf8_validate_c :: proc(str: [^]u8, max_len: c.ssize_t, end: ^[^]u8) -> b32 ---
 	// Validates UTF-8 encoded text.
 	//
 	// As with [func@GLib.utf8_validate], but @max_len must be set, and hence this
 	// function will always return `FALSE` if any of the bytes of @str are nul.
 	@(link_name = "g_utf8_validate_len")
-	utf8_validate_len :: proc(str: [^]u8, max_len: c.size_t, end: ^[^]u8) -> b32 ---
+	utf8_validate_len_c :: proc(str: [^]u8, max_len: c.size_t, end: ^[^]u8) -> b32 ---
 	// A wrapper for the POSIX utime() function. The utime() function
 	// sets the access and modification timestamps of a file.
 	//
@@ -13369,7 +13369,7 @@ foreign lib {
 	// structure.  If the object cannot be created then @error is set to a
 	// #GBookmarkFileError.
 	@(link_name = "g_bookmark_file_load_from_data")
-	bookmark_file_load_from_data :: proc(bookmark: ^BookmarkFile, data: [^]u8, length: c.size_t, error_: ^^Error) -> b32 ---
+	bookmark_file_load_from_data_c :: proc(bookmark: ^BookmarkFile, data: [^]u8, length: c.size_t, error_: ^^Error) -> b32 ---
 	// This function looks for a desktop bookmark file named @file in the
 	// paths returned from g_get_user_data_dir() and g_get_system_data_dirs(),
 	// loads the file into @bookmark and returns the file's full path in
@@ -13582,7 +13582,7 @@ foreign lib {
 	// (since GLib 2.84).
 	// return transfer: full, nullable: false
 	@(link_name = "g_bytes_new")
-	bytes_new :: proc(data: [^]u8, size: c.size_t) -> ^Bytes ---
+	bytes_new_c :: proc(data: [^]u8, size: c.size_t) -> ^Bytes ---
 	// Creates a [struct@GLib.Bytes] which is a subsection of another `GBytes`.
 	//
 	// The @offset + @length may not be longer than the size of @bytes.
@@ -13610,7 +13610,7 @@ foreign lib {
 	// @data may be `NULL` if @size is 0.
 	// return transfer: full, nullable: false
 	@(link_name = "g_bytes_new_take")
-	bytes_new_take :: proc(data: [^]u8, size: c.size_t) -> ^Bytes ---
+	bytes_new_take_c :: proc(data: [^]u8, size: c.size_t) -> ^Bytes ---
 	// Compares the two [struct@GLib.Bytes] values.
 	//
 	// This function can be used to sort `GBytes` instances in lexicographical
@@ -13791,7 +13791,7 @@ foreign lib {
 	// open, that is g_checksum_get_string() or g_checksum_get_digest() must
 	// not have been called on @checksum.
 	@(link_name = "g_checksum_update")
-	checksum_update :: proc(checksum: ^Checksum, data: [^]u8, length: c.ssize_t) ---
+	checksum_update_c :: proc(checksum: ^Checksum, data: [^]u8, length: c.ssize_t) ---
 	// Removes all items from the #GCompletion. The items are not freed, so if the
 	// memory was dynamically allocated, it should be freed after calling this
 	// function.
@@ -14894,7 +14894,7 @@ foreign lib {
 	// Support for %G_CHECKSUM_SHA384 was added in GLib 2.52.
 	// return transfer: full, nullable: true
 	@(link_name = "g_hmac_new")
-	hmac_new :: proc(digest_type: ChecksumType, key: [^]u8, key_len: c.size_t) -> ^Hmac ---
+	hmac_new_c :: proc(digest_type: ChecksumType, key: [^]u8, key_len: c.size_t) -> ^Hmac ---
 	// Copies a #GHmac. If @hmac has been closed, by calling
 	// g_hmac_get_string() or g_hmac_get_digest(), the copied
 	// HMAC will be closed as well.
@@ -14935,7 +14935,7 @@ foreign lib {
 	// The HMAC must still be open, that is g_hmac_get_string() or
 	// g_hmac_get_digest() must not have been called on @hmac.
 	@(link_name = "g_hmac_update")
-	hmac_update :: proc(hmac: ^Hmac, data: [^]u8, length: c.ssize_t) ---
+	hmac_update_c :: proc(hmac: ^Hmac, data: [^]u8, length: c.ssize_t) ---
 	// Compares the ids of two #GHook elements, returning a negative value
 	// if the second id is greater than the first.
 	@(link_name = "g_hook_compare_ids")
@@ -15530,7 +15530,7 @@ foreign lib {
 	//
 	// If @key cannot be found then it is created.
 	@(link_name = "g_key_file_set_boolean_list")
-	key_file_set_boolean_list :: proc(key_file: ^KeyFile, group_name: cstring, key: cstring, list: [^]b32, length: c.size_t) ---
+	key_file_set_boolean_list_c :: proc(key_file: ^KeyFile, group_name: cstring, key: cstring, list: [^]b32, length: c.size_t) ---
 	// Places a comment above @key from @group_name.
 	//
 	// If @key is `NULL` then @comment will be written above @group_name.
@@ -15555,7 +15555,7 @@ foreign lib {
 	//
 	// If @key cannot be found then it is created.
 	@(link_name = "g_key_file_set_double_list")
-	key_file_set_double_list :: proc(key_file: ^KeyFile, group_name: cstring, key: cstring, list: [^]c.double, length: c.size_t) ---
+	key_file_set_double_list_c :: proc(key_file: ^KeyFile, group_name: cstring, key: cstring, list: [^]c.double, length: c.size_t) ---
 	// Associates a new integer value with @key under @group_name.
 	//
 	// If @key cannot be found then it is created.
@@ -15570,7 +15570,7 @@ foreign lib {
 	//
 	// If @key cannot be found then it is created.
 	@(link_name = "g_key_file_set_integer_list")
-	key_file_set_integer_list :: proc(key_file: ^KeyFile, group_name: cstring, key: cstring, list: [^]c.int, length: c.size_t) ---
+	key_file_set_integer_list_c :: proc(key_file: ^KeyFile, group_name: cstring, key: cstring, list: [^]c.int, length: c.size_t) ---
 	// Sets the character which is used to separate values in lists.
 	//
 	// Typically `;` or `,` are used as separators. The default list separator
@@ -15678,7 +15678,7 @@ foreign lib {
 	// Since 2.76 @context can be `NULL` to use the global-default
 	// main context.
 	@(link_name = "g_main_context_check")
-	main_context_check :: proc(context_: ^MainContext, max_priority: c.int, fds: [^]PollFD, n_fds: c.int) -> b32 ---
+	main_context_check_c :: proc(context_: ^MainContext, max_priority: c.int, fds: [^]PollFD, n_fds: c.int) -> b32 ---
 	// Dispatches all pending sources.
 	//
 	// You must have successfully acquired the context with
@@ -19616,7 +19616,7 @@ foreign lib {
 	// If the @children are floating references (see g_variant_ref_sink()), the
 	// new instance takes ownership of them as if via g_variant_ref_sink().
 	@(link_name = "g_variant_new_array")
-	variant_new_array :: proc(child_type: ^VariantType, children: [^]^Variant, n_children: c.size_t) -> ^Variant ---
+	variant_new_array_c :: proc(child_type: ^VariantType, children: [^]^Variant, n_children: c.size_t) -> ^Variant ---
 	// Creates a new boolean #GVariant instance -- either %TRUE or %FALSE.
 	@(link_name = "g_variant_new_boolean")
 	variant_new_boolean :: proc(value: b32) -> ^Variant ---
@@ -19703,7 +19703,7 @@ foreign lib {
 	// the memory (since GLib 2.60) or (in older versions) fail and exit the
 	// process.
 	@(link_name = "g_variant_new_from_data")
-	variant_new_from_data :: proc(type_: ^VariantType, data: [^]u8, size: c.size_t, trusted: b32, notify: DestroyNotify, user_data: rawptr) -> ^Variant ---
+	variant_new_from_data_c :: proc(type_: ^VariantType, data: [^]u8, size: c.size_t, trusted: b32, notify: DestroyNotify, user_data: rawptr) -> ^Variant ---
 	// Creates a new handle #GVariant instance.
 	//
 	// By convention, handles are indexes into an array of file descriptors
@@ -19773,7 +19773,7 @@ foreign lib {
 	// If the @children are floating references (see g_variant_ref_sink()), the
 	// new instance takes ownership of them as if via g_variant_ref_sink().
 	@(link_name = "g_variant_new_tuple")
-	variant_new_tuple :: proc(children: [^]^Variant, n_children: c.size_t) -> ^Variant ---
+	variant_new_tuple_c :: proc(children: [^]^Variant, n_children: c.size_t) -> ^Variant ---
 	// Creates a new uint16 #GVariant instance.
 	@(link_name = "g_variant_new_uint16")
 	variant_new_uint16 :: proc(value: u16) -> ^Variant ---
@@ -20622,7 +20622,7 @@ foreign lib {
 	// It is appropriate to call [method@GLib.VariantType.free] on the return value.
 	// return transfer: full, nullable: false
 	@(link_name = "g_variant_type_new_tuple")
-	variant_type_new_tuple :: proc(items: [^]^VariantType, length: c.int) -> ^VariantType ---
+	variant_type_new_tuple_c :: proc(items: [^]^VariantType, length: c.int) -> ^VariantType ---
 	// Makes a copy of a [type@GLib.VariantType].
 	//
 	// It is appropriate to call [method@GLib.VariantType.free] on the return value.
@@ -20874,6 +20874,26 @@ foreign lib {
 	mutex_unlock :: proc(mutex: ^Mutex) ---
 }
 
+base64_encode_slice :: proc(data: []u8) -> cstring {
+	return base64_encode_c(raw_data(data), c.size_t(len(data)))
+}
+base64_encode :: proc {
+	base64_encode_c,
+	base64_encode_slice,
+}
+base64_encode_step_slice :: proc(
+	in_: []u8,
+	break_lines: b32,
+	out: [^]u8,
+	state: ^c.int,
+	save: ^c.int,
+) -> c.size_t {
+	return base64_encode_step_c(raw_data(in_), c.size_t(len(in_)), break_lines, out, state, save)
+}
+base64_encode_step :: proc {
+	base64_encode_step_c,
+	base64_encode_step_slice,
+}
 build_filenamev_strings :: proc(args: []string, allocator := context.temp_allocator) -> cstring {
 	return build_filenamev_c(cstrv(args, allocator))
 }
@@ -20891,6 +20911,112 @@ build_pathv_strings :: proc(
 build_pathv :: proc {
 	build_pathv_c,
 	build_pathv_strings,
+}
+byte_array_append_slice :: proc(array: [^]u8, data: []u8) -> [^]u8 {
+	return byte_array_append_c(array, raw_data(data), c.uint(len(data)))
+}
+byte_array_append :: proc {
+	byte_array_append_c,
+	byte_array_append_slice,
+}
+byte_array_new_take_slice :: proc(data: []u8) -> [^]u8 {
+	return byte_array_new_take_c(raw_data(data), c.size_t(len(data)))
+}
+byte_array_new_take :: proc {
+	byte_array_new_take_c,
+	byte_array_new_take_slice,
+}
+byte_array_prepend_slice :: proc(array: [^]u8, data: []u8) -> [^]u8 {
+	return byte_array_prepend_c(array, raw_data(data), c.uint(len(data)))
+}
+byte_array_prepend :: proc {
+	byte_array_prepend_c,
+	byte_array_prepend_slice,
+}
+compute_checksum_for_data_slice :: proc(checksum_type: ChecksumType, data: []u8) -> cstring {
+	return compute_checksum_for_data_c(checksum_type, raw_data(data), c.size_t(len(data)))
+}
+compute_checksum_for_data :: proc {
+	compute_checksum_for_data_c,
+	compute_checksum_for_data_slice,
+}
+compute_hmac_for_data_slice :: proc(digest_type: ChecksumType, key: []u8, data: []u8) -> cstring {
+	return compute_hmac_for_data_c(
+		digest_type,
+		raw_data(key),
+		c.size_t(len(key)),
+		raw_data(data),
+		c.size_t(len(data)),
+	)
+}
+compute_hmac_for_data :: proc {
+	compute_hmac_for_data_c,
+	compute_hmac_for_data_slice,
+}
+compute_hmac_for_string_slice :: proc(
+	digest_type: ChecksumType,
+	key: []u8,
+	str: cstring,
+	length: c.ssize_t,
+) -> cstring {
+	return compute_hmac_for_string_c(digest_type, raw_data(key), c.size_t(len(key)), str, length)
+}
+compute_hmac_for_string :: proc {
+	compute_hmac_for_string_c,
+	compute_hmac_for_string_slice,
+}
+convert_slice :: proc(
+	str: []u8,
+	to_codeset: cstring,
+	from_codeset: cstring,
+	bytes_read: ^c.size_t,
+	bytes_written: ^c.size_t,
+	error_: ^^Error,
+) -> [^]u8 {
+	return convert_c(
+		raw_data(str),
+		c.ssize_t(len(str)),
+		to_codeset,
+		from_codeset,
+		bytes_read,
+		bytes_written,
+		error_,
+	)
+}
+convert :: proc {
+	convert_c,
+	convert_slice,
+}
+convert_with_fallback_slice :: proc(
+	str: []u8,
+	to_codeset: cstring,
+	from_codeset: cstring,
+	fallback: cstring,
+	bytes_read: ^c.size_t,
+	bytes_written: ^c.size_t,
+	error_: ^^Error,
+) -> [^]u8 {
+	return convert_with_fallback_c(
+		raw_data(str),
+		c.ssize_t(len(str)),
+		to_codeset,
+		from_codeset,
+		fallback,
+		bytes_read,
+		bytes_written,
+		error_,
+	)
+}
+convert_with_fallback :: proc {
+	convert_with_fallback_c,
+	convert_with_fallback_slice,
+}
+datalist_id_remove_multiple_slice :: proc(datalist: ^^Data, keys: []Quark) {
+	datalist_id_remove_multiple_c(datalist, raw_data(keys), c.size_t(len(keys)))
+}
+datalist_id_remove_multiple :: proc {
+	datalist_id_remove_multiple_c,
+	datalist_id_remove_multiple_slice,
 }
 environ_getenv_strings :: proc(
 	envp: []string,
@@ -20926,6 +21052,130 @@ environ_unsetenv_strings :: proc(
 environ_unsetenv :: proc {
 	environ_unsetenv_c,
 	environ_unsetenv_strings,
+}
+file_set_contents_slice :: proc(filename: cstring, contents: []u8, error_: ^^Error) -> b32 {
+	return file_set_contents_c(filename, raw_data(contents), c.ssize_t(len(contents)), error_)
+}
+file_set_contents :: proc {
+	file_set_contents_c,
+	file_set_contents_slice,
+}
+file_set_contents_full_slice :: proc(
+	filename: cstring,
+	contents: []u8,
+	flags: FileSetContentsFlags,
+	mode: c.int,
+	error_: ^^Error,
+) -> b32 {
+	return file_set_contents_full_c(
+		filename,
+		raw_data(contents),
+		c.ssize_t(len(contents)),
+		flags,
+		mode,
+		error_,
+	)
+}
+file_set_contents_full :: proc {
+	file_set_contents_full_c,
+	file_set_contents_full_slice,
+}
+locale_to_utf8_slice :: proc(
+	opsysstring: []u8,
+	bytes_read: ^c.size_t,
+	bytes_written: ^c.size_t,
+	error_: ^^Error,
+) -> cstring {
+	return locale_to_utf8_c(
+		raw_data(opsysstring),
+		c.ssize_t(len(opsysstring)),
+		bytes_read,
+		bytes_written,
+		error_,
+	)
+}
+locale_to_utf8 :: proc {
+	locale_to_utf8_c,
+	locale_to_utf8_slice,
+}
+log_structured_array_slice :: proc(log_level: LogLevelFlags, fields: []LogField) {
+	log_structured_array_c(log_level, raw_data(fields), c.size_t(len(fields)))
+}
+log_structured_array :: proc {
+	log_structured_array_c,
+	log_structured_array_slice,
+}
+log_writer_default_slice :: proc(
+	log_level: LogLevelFlags,
+	fields: []LogField,
+	user_data: rawptr,
+) -> LogWriterOutput {
+	return log_writer_default_c(log_level, raw_data(fields), c.size_t(len(fields)), user_data)
+}
+log_writer_default :: proc {
+	log_writer_default_c,
+	log_writer_default_slice,
+}
+log_writer_format_fields_slice :: proc(
+	log_level: LogLevelFlags,
+	fields: []LogField,
+	use_color: b32,
+) -> cstring {
+	return log_writer_format_fields_c(
+		log_level,
+		raw_data(fields),
+		c.size_t(len(fields)),
+		use_color,
+	)
+}
+log_writer_format_fields :: proc {
+	log_writer_format_fields_c,
+	log_writer_format_fields_slice,
+}
+log_writer_journald_slice :: proc(
+	log_level: LogLevelFlags,
+	fields: []LogField,
+	user_data: rawptr,
+) -> LogWriterOutput {
+	return log_writer_journald_c(log_level, raw_data(fields), c.size_t(len(fields)), user_data)
+}
+log_writer_journald :: proc {
+	log_writer_journald_c,
+	log_writer_journald_slice,
+}
+log_writer_standard_streams_slice :: proc(
+	log_level: LogLevelFlags,
+	fields: []LogField,
+	user_data: rawptr,
+) -> LogWriterOutput {
+	return log_writer_standard_streams_c(
+		log_level,
+		raw_data(fields),
+		c.size_t(len(fields)),
+		user_data,
+	)
+}
+log_writer_standard_streams :: proc {
+	log_writer_standard_streams_c,
+	log_writer_standard_streams_slice,
+}
+log_writer_syslog_slice :: proc(
+	log_level: LogLevelFlags,
+	fields: []LogField,
+	user_data: rawptr,
+) -> LogWriterOutput {
+	return log_writer_syslog_c(log_level, raw_data(fields), c.size_t(len(fields)), user_data)
+}
+log_writer_syslog :: proc {
+	log_writer_syslog_c,
+	log_writer_syslog_slice,
+}
+parse_debug_string_slice :: proc(string_: cstring, keys: []DebugKey) -> c.uint {
+	return parse_debug_string_c(string_, raw_data(keys), c.uint(len(keys)))
+}
+parse_debug_string :: proc {
+	parse_debug_string_c,
+	parse_debug_string_slice,
 }
 spawn_async_strings :: proc(
 	working_directory: cstring,
@@ -21158,6 +21408,97 @@ test_trap_subprocess_with_envp :: proc {
 	test_trap_subprocess_with_envp_c,
 	test_trap_subprocess_with_envp_strings,
 }
+ucs4_to_utf16_slice :: proc(
+	str: []rune,
+	items_read: ^c.long,
+	items_written: ^c.long,
+	error_: ^^Error,
+) -> ^u16 {
+	return ucs4_to_utf16_c(raw_data(str), c.long(len(str)), items_read, items_written, error_)
+}
+ucs4_to_utf16 :: proc {
+	ucs4_to_utf16_c,
+	ucs4_to_utf16_slice,
+}
+ucs4_to_utf8_slice :: proc(
+	str: []rune,
+	items_read: ^c.long,
+	items_written: ^c.long,
+	error_: ^^Error,
+) -> cstring {
+	return ucs4_to_utf8_c(raw_data(str), c.long(len(str)), items_read, items_written, error_)
+}
+ucs4_to_utf8 :: proc {
+	ucs4_to_utf8_c,
+	ucs4_to_utf8_slice,
+}
+unicode_canonical_ordering_slice :: proc(string_: []rune) {
+	unicode_canonical_ordering_c(raw_data(string_), c.size_t(len(string_)))
+}
+unicode_canonical_ordering :: proc {
+	unicode_canonical_ordering_c,
+	unicode_canonical_ordering_slice,
+}
+uri_escape_bytes_slice :: proc(unescaped: []u8, reserved_chars_allowed: cstring) -> cstring {
+	return uri_escape_bytes_c(
+		raw_data(unescaped),
+		c.size_t(len(unescaped)),
+		reserved_chars_allowed,
+	)
+}
+uri_escape_bytes :: proc {
+	uri_escape_bytes_c,
+	uri_escape_bytes_slice,
+}
+utf16_to_ucs4_slice :: proc(
+	str: []u16,
+	items_read: ^c.long,
+	items_written: ^c.long,
+	error_: ^^Error,
+) -> ^rune {
+	return utf16_to_ucs4_c(raw_data(str), c.long(len(str)), items_read, items_written, error_)
+}
+utf16_to_ucs4 :: proc {
+	utf16_to_ucs4_c,
+	utf16_to_ucs4_slice,
+}
+utf16_to_utf8_slice :: proc(
+	str: []u16,
+	items_read: ^c.long,
+	items_written: ^c.long,
+	error_: ^^Error,
+) -> cstring {
+	return utf16_to_utf8_c(raw_data(str), c.long(len(str)), items_read, items_written, error_)
+}
+utf16_to_utf8 :: proc {
+	utf16_to_utf8_c,
+	utf16_to_utf8_slice,
+}
+utf8_validate_slice :: proc(str: []u8, end: ^[^]u8) -> b32 {
+	return utf8_validate_c(raw_data(str), c.ssize_t(len(str)), end)
+}
+utf8_validate :: proc {
+	utf8_validate_c,
+	utf8_validate_slice,
+}
+utf8_validate_len_slice :: proc(str: []u8, end: ^[^]u8) -> b32 {
+	return utf8_validate_len_c(raw_data(str), c.size_t(len(str)), end)
+}
+utf8_validate_len :: proc {
+	utf8_validate_len_c,
+	utf8_validate_len_slice,
+}
+bookmark_file_load_from_data_slice :: proc(
+	bookmark: ^BookmarkFile,
+	data: []u8,
+	error_: ^^Error,
+) -> b32 {
+	return bookmark_file_load_from_data_c(bookmark, raw_data(data), c.size_t(len(data)), error_)
+}
+bookmark_file_load_from_data :: proc {
+	bookmark_file_load_from_data_c,
+	bookmark_file_load_from_data_slice,
+}
 bookmark_file_set_groups_strings :: proc(
 	bookmark: ^BookmarkFile,
 	uri: cstring,
@@ -21167,9 +21508,48 @@ bookmark_file_set_groups_strings :: proc(
 ) {
 	bookmark_file_set_groups_c(bookmark, uri, cstrv(groups, allocator), length)
 }
+bookmark_file_set_groups_slice :: proc(bookmark: ^BookmarkFile, uri: cstring, groups: []cstring) {
+	bookmark_file_set_groups_c(bookmark, uri, raw_data(groups), c.size_t(len(groups)))
+}
 bookmark_file_set_groups :: proc {
 	bookmark_file_set_groups_c,
 	bookmark_file_set_groups_strings,
+	bookmark_file_set_groups_slice,
+}
+bytes_new_slice :: proc(data: []u8) -> ^Bytes {
+	return bytes_new_c(raw_data(data), c.size_t(len(data)))
+}
+bytes_new :: proc {
+	bytes_new_c,
+	bytes_new_slice,
+}
+bytes_new_take_slice :: proc(data: []u8) -> ^Bytes {
+	return bytes_new_take_c(raw_data(data), c.size_t(len(data)))
+}
+bytes_new_take :: proc {
+	bytes_new_take_c,
+	bytes_new_take_slice,
+}
+checksum_update_slice :: proc(checksum: ^Checksum, data: []u8) {
+	checksum_update_c(checksum, raw_data(data), c.ssize_t(len(data)))
+}
+checksum_update :: proc {
+	checksum_update_c,
+	checksum_update_slice,
+}
+hmac_new_slice :: proc(digest_type: ChecksumType, key: []u8) -> ^Hmac {
+	return hmac_new_c(digest_type, raw_data(key), c.size_t(len(key)))
+}
+hmac_new :: proc {
+	hmac_new_c,
+	hmac_new_slice,
+}
+hmac_update_slice :: proc(hmac: ^Hmac, data: []u8) {
+	hmac_update_c(hmac, raw_data(data), c.ssize_t(len(data)))
+}
+hmac_update :: proc {
+	hmac_update_c,
+	hmac_update_slice,
 }
 key_file_load_from_dirs_strings :: proc(
 	key_file: ^KeyFile,
@@ -21193,6 +21573,42 @@ key_file_load_from_dirs :: proc {
 	key_file_load_from_dirs_c,
 	key_file_load_from_dirs_strings,
 }
+key_file_set_boolean_list_slice :: proc(
+	key_file: ^KeyFile,
+	group_name: cstring,
+	key: cstring,
+	list: []b32,
+) {
+	key_file_set_boolean_list_c(key_file, group_name, key, raw_data(list), c.size_t(len(list)))
+}
+key_file_set_boolean_list :: proc {
+	key_file_set_boolean_list_c,
+	key_file_set_boolean_list_slice,
+}
+key_file_set_double_list_slice :: proc(
+	key_file: ^KeyFile,
+	group_name: cstring,
+	key: cstring,
+	list: []c.double,
+) {
+	key_file_set_double_list_c(key_file, group_name, key, raw_data(list), c.size_t(len(list)))
+}
+key_file_set_double_list :: proc {
+	key_file_set_double_list_c,
+	key_file_set_double_list_slice,
+}
+key_file_set_integer_list_slice :: proc(
+	key_file: ^KeyFile,
+	group_name: cstring,
+	key: cstring,
+	list: []c.int,
+) {
+	key_file_set_integer_list_c(key_file, group_name, key, raw_data(list), c.size_t(len(list)))
+}
+key_file_set_integer_list :: proc {
+	key_file_set_integer_list_c,
+	key_file_set_integer_list_slice,
+}
 key_file_set_locale_string_list_strings :: proc(
 	key_file: ^KeyFile,
 	group_name: cstring,
@@ -21211,9 +21627,26 @@ key_file_set_locale_string_list_strings :: proc(
 		length,
 	)
 }
+key_file_set_locale_string_list_slice :: proc(
+	key_file: ^KeyFile,
+	group_name: cstring,
+	key: cstring,
+	locale: cstring,
+	list: []cstring,
+) {
+	key_file_set_locale_string_list_c(
+		key_file,
+		group_name,
+		key,
+		locale,
+		raw_data(list),
+		c.size_t(len(list)),
+	)
+}
 key_file_set_locale_string_list :: proc {
 	key_file_set_locale_string_list_c,
 	key_file_set_locale_string_list_strings,
+	key_file_set_locale_string_list_slice,
 }
 key_file_set_string_list_strings :: proc(
 	key_file: ^KeyFile,
@@ -21225,9 +21658,29 @@ key_file_set_string_list_strings :: proc(
 ) {
 	key_file_set_string_list_c(key_file, group_name, key, cstrv(list, allocator), length)
 }
+key_file_set_string_list_slice :: proc(
+	key_file: ^KeyFile,
+	group_name: cstring,
+	key: cstring,
+	list: []cstring,
+) {
+	key_file_set_string_list_c(key_file, group_name, key, raw_data(list), c.size_t(len(list)))
+}
 key_file_set_string_list :: proc {
 	key_file_set_string_list_c,
 	key_file_set_string_list_strings,
+	key_file_set_string_list_slice,
+}
+main_context_check_slice :: proc(
+	context_: ^MainContext,
+	max_priority: c.int,
+	fds: []PollFD,
+) -> b32 {
+	return main_context_check_c(context_, max_priority, raw_data(fds), c.int(len(fds)))
+}
+main_context_check :: proc {
+	main_context_check_c,
+	main_context_check_slice,
 }
 strv_builder_addv_strings :: proc(
 	builder: ^StrvBuilder,
@@ -21240,6 +21693,13 @@ strv_builder_addv :: proc {
 	strv_builder_addv_c,
 	strv_builder_addv_strings,
 }
+variant_new_array_slice :: proc(child_type: ^VariantType, children: []^Variant) -> ^Variant {
+	return variant_new_array_c(child_type, raw_data(children), c.size_t(len(children)))
+}
+variant_new_array :: proc {
+	variant_new_array_c,
+	variant_new_array_slice,
+}
 variant_new_bytestring_array_strings :: proc(
 	strv: []string,
 	length: c.ssize_t,
@@ -21247,9 +21707,33 @@ variant_new_bytestring_array_strings :: proc(
 ) -> ^Variant {
 	return variant_new_bytestring_array_c(cstrv(strv, allocator), length)
 }
+variant_new_bytestring_array_slice :: proc(strv: []cstring) -> ^Variant {
+	return variant_new_bytestring_array_c(raw_data(strv), c.ssize_t(len(strv)))
+}
 variant_new_bytestring_array :: proc {
 	variant_new_bytestring_array_c,
 	variant_new_bytestring_array_strings,
+	variant_new_bytestring_array_slice,
+}
+variant_new_from_data_slice :: proc(
+	type_: ^VariantType,
+	data: []u8,
+	trusted: b32,
+	notify: DestroyNotify,
+	user_data: rawptr,
+) -> ^Variant {
+	return variant_new_from_data_c(
+		type_,
+		raw_data(data),
+		c.size_t(len(data)),
+		trusted,
+		notify,
+		user_data,
+	)
+}
+variant_new_from_data :: proc {
+	variant_new_from_data_c,
+	variant_new_from_data_slice,
 }
 variant_new_objv_strings :: proc(
 	strv: []string,
@@ -21258,9 +21742,13 @@ variant_new_objv_strings :: proc(
 ) -> ^Variant {
 	return variant_new_objv_c(cstrv(strv, allocator), length)
 }
+variant_new_objv_slice :: proc(strv: []cstring) -> ^Variant {
+	return variant_new_objv_c(raw_data(strv), c.ssize_t(len(strv)))
+}
 variant_new_objv :: proc {
 	variant_new_objv_c,
 	variant_new_objv_strings,
+	variant_new_objv_slice,
 }
 variant_new_strv_strings :: proc(
 	strv: []string,
@@ -21269,7 +21757,25 @@ variant_new_strv_strings :: proc(
 ) -> ^Variant {
 	return variant_new_strv_c(cstrv(strv, allocator), length)
 }
+variant_new_strv_slice :: proc(strv: []cstring) -> ^Variant {
+	return variant_new_strv_c(raw_data(strv), c.ssize_t(len(strv)))
+}
 variant_new_strv :: proc {
 	variant_new_strv_c,
 	variant_new_strv_strings,
+	variant_new_strv_slice,
+}
+variant_new_tuple_slice :: proc(children: []^Variant) -> ^Variant {
+	return variant_new_tuple_c(raw_data(children), c.size_t(len(children)))
+}
+variant_new_tuple :: proc {
+	variant_new_tuple_c,
+	variant_new_tuple_slice,
+}
+variant_type_new_tuple_slice :: proc(items: []^VariantType) -> ^VariantType {
+	return variant_type_new_tuple_c(raw_data(items), c.int(len(items)))
+}
+variant_type_new_tuple :: proc {
+	variant_type_new_tuple_c,
+	variant_type_new_tuple_slice,
 }

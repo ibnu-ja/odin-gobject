@@ -12242,7 +12242,7 @@ foreign lib {
 	// on the other argument.
 	// return transfer: full, nullable: false
 	@(link_name = "g_content_type_guess")
-	content_type_guess :: proc(filename: cstring, data: [^]u8, data_size: c.size_t, result_uncertain: ^b32) -> cstring ---
+	content_type_guess_c :: proc(filename: cstring, data: [^]u8, data_size: c.size_t, result_uncertain: ^b32) -> cstring ---
 	// Tries to guess the type of the tree with root @root, by
 	// looking at the files it contains. The result is an array
 	// of content types, with the best guess coming first.
@@ -12438,7 +12438,7 @@ foreign lib {
 	// While @quark_volatile has a `volatile` qualifier, this is a historical
 	// artifact and the argument passed to it should not be `volatile`.
 	@(link_name = "g_dbus_error_register_error_domain")
-	dbus_error_register_error_domain :: proc(error_domain_quark_name: cstring, quark_volatile: ^c.size_t, entries: [^]DBusErrorEntry, num_entries: c.uint) ---
+	dbus_error_register_error_domain_c :: proc(error_domain_quark_name: cstring, quark_volatile: ^c.size_t, entries: [^]DBusErrorEntry, num_entries: c.uint) ---
 	// Looks for extra information in the error message used to recover
 	// the D-Bus error name and strips it if found.
 	//
@@ -12708,7 +12708,7 @@ foreign lib {
 	// and returns %NULL, setting an error on failure.
 	// return transfer: full, nullable: false
 	@(link_name = "g_initable_newv")
-	initable_newv :: proc(object_type: c.size_t, n_parameters: c.uint, parameters: [^]gobject.Parameter, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^gobject.Object ---
+	initable_newv_c :: proc(object_type: c.size_t, n_parameters: c.uint, parameters: [^]gobject.Parameter, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^gobject.Object ---
 	// Converts `errno.h` error codes into GIO error codes.
 	//
 	// The fallback value %G_IO_ERROR_FAILED is returned for error codes not
@@ -12918,7 +12918,7 @@ foreign lib {
 	// returns %TRUE, or else the behavior is undefined. If @blocking is
 	// %TRUE, then @stream does not need to be a #GPollableInputStream.
 	@(link_name = "g_pollable_stream_read")
-	pollable_stream_read :: proc(stream: ^InputStream, buffer: [^]u8, count: c.size_t, blocking: b32, cancellable: ^Cancellable, error_: ^^glib.Error) -> c.ssize_t ---
+	pollable_stream_read_c :: proc(stream: ^InputStream, buffer: [^]u8, count: c.size_t, blocking: b32, cancellable: ^Cancellable, error_: ^^glib.Error) -> c.ssize_t ---
 	// Tries to write to @stream, as with g_output_stream_write() (if
 	// @blocking is %TRUE) or g_pollable_output_stream_write_nonblocking()
 	// (if @blocking is %FALSE). This can be used to more easily share
@@ -12930,7 +12930,7 @@ foreign lib {
 	// behavior is undefined. If @blocking is %TRUE, then @stream does not
 	// need to be a #GPollableOutputStream.
 	@(link_name = "g_pollable_stream_write")
-	pollable_stream_write :: proc(stream: ^OutputStream, buffer: [^]u8, count: c.size_t, blocking: b32, cancellable: ^Cancellable, error_: ^^glib.Error) -> c.ssize_t ---
+	pollable_stream_write_c :: proc(stream: ^OutputStream, buffer: [^]u8, count: c.size_t, blocking: b32, cancellable: ^Cancellable, error_: ^^glib.Error) -> c.ssize_t ---
 	// Tries to write @count bytes to @stream, as with
 	// g_output_stream_write_all(), but using g_pollable_stream_write()
 	// rather than g_output_stream_write().
@@ -12950,7 +12950,7 @@ foreign lib {
 	// behavior is undefined. If @blocking is %TRUE, then @stream does not
 	// need to be a #GPollableOutputStream.
 	@(link_name = "g_pollable_stream_write_all")
-	pollable_stream_write_all :: proc(stream: ^OutputStream, buffer: [^]u8, count: c.size_t, blocking: b32, bytes_written: ^c.size_t, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
+	pollable_stream_write_all_c :: proc(stream: ^OutputStream, buffer: [^]u8, count: c.size_t, blocking: b32, bytes_written: ^c.size_t, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Gets a reference to the default #GPowerProfileMonitor for the system.
 	// return transfer: full, nullable: false
 	@(link_name = "g_power_profile_monitor_dup_default")
@@ -14241,7 +14241,7 @@ foreign lib {
 	// The application must be registered before calling this function
 	// and it must have the %G_APPLICATION_HANDLES_OPEN flag set.
 	@(link_name = "g_application_open")
-	application_open :: proc(application: ^Application, files: [^]^File, n_files: c.int, hint: cstring) ---
+	application_open_c :: proc(application: ^Application, files: [^]^File, n_files: c.int, hint: cstring) ---
 	// Immediately quits the application.
 	//
 	// Upon return to the mainloop, g_application_run() will return,
@@ -14822,7 +14822,7 @@ foreign lib {
 	// Peeks in the buffered input, copying @count bytes of data from @offset bytes
 	// in the buffered input into @buffer.
 	@(link_name = "g_buffered_input_stream_peek")
-	buffered_input_stream_peek :: proc(stream: ^BufferedInputStream, buffer: [^]u8, offset: c.size_t, count: c.size_t) -> c.size_t ---
+	buffered_input_stream_peek_c :: proc(stream: ^BufferedInputStream, buffer: [^]u8, offset: c.size_t, count: c.size_t) -> c.size_t ---
 	// Returns the buffer with the currently available bytes. The returned
 	// buffer must not be modified and will become invalid when reading from
 	// the stream or filling the buffer.
@@ -16035,7 +16035,7 @@ foreign lib {
 	// headers, [error@Gio.IOErrorEnum.INVALID_ARGUMENT] will be returned.
 	// return transfer: full, nullable: false
 	@(link_name = "g_dbus_message_new_from_blob")
-	dbus_message_new_from_blob :: proc(blob: [^]u8, blob_len: c.size_t, capabilities: DBusCapabilityFlags, error_: ^^glib.Error) -> ^DBusMessage ---
+	dbus_message_new_from_blob_c :: proc(blob: [^]u8, blob_len: c.size_t, capabilities: DBusCapabilityFlags, error_: ^^glib.Error) -> ^DBusMessage ---
 	// Creates a new D-Bus message for a method call.
 	// return transfer: full, nullable: false
 	@(link_name = "g_dbus_message_new_method_call")
@@ -16308,7 +16308,7 @@ foreign lib {
 	// An error will be returned if @blob contains invalid data, or if not enough
 	// data is available to determine the size.
 	@(link_name = "g_dbus_message_bytes_needed")
-	dbus_message_bytes_needed :: proc(blob: [^]u8, blob_len: c.size_t, error_: ^^glib.Error) -> c.ssize_t ---
+	dbus_message_bytes_needed_c :: proc(blob: [^]u8, blob_len: c.size_t, error_: ^^glib.Error) -> c.ssize_t ---
 	@(link_name = "g_dbus_method_invocation_get_type")
 	dbus_method_invocation_get_type :: proc() -> c.size_t ---
 	// Gets the #GDBusConnection the method was invoked on.
@@ -18621,7 +18621,7 @@ foreign lib {
 	// @position + @n_removals must be less than or equal to the length of
 	// the list at the time this function is called).
 	@(link_name = "g_list_store_splice")
-	list_store_splice :: proc(store: ^ListStore, position: c.uint, n_removals: c.uint, additions: [^]gobject.Object, n_additions: c.uint) ---
+	list_store_splice_c :: proc(store: ^ListStore, position: c.uint, n_removals: c.uint, additions: [^]gobject.Object, n_additions: c.uint) ---
 	@(link_name = "g_memory_input_stream_get_type")
 	memory_input_stream_get_type :: proc() -> c.size_t ---
 	// Creates a new empty #GMemoryInputStream.
@@ -18635,13 +18635,13 @@ foreign lib {
 	// Creates a new #GMemoryInputStream with data in memory of a given size.
 	// return transfer: full, nullable: false
 	@(link_name = "g_memory_input_stream_new_from_data")
-	memory_input_stream_new_from_data :: proc(data: [^]u8, len_: c.ssize_t, destroy: glib.DestroyNotify) -> ^InputStream ---
+	memory_input_stream_new_from_data_c :: proc(data: [^]u8, len_: c.ssize_t, destroy: glib.DestroyNotify) -> ^InputStream ---
 	// Appends @bytes to data that can be read from the input stream.
 	@(link_name = "g_memory_input_stream_add_bytes")
 	memory_input_stream_add_bytes :: proc(stream: ^MemoryInputStream, bytes: ^glib.Bytes) ---
 	// Appends @data to data that can be read from the input stream
 	@(link_name = "g_memory_input_stream_add_data")
-	memory_input_stream_add_data :: proc(stream: ^MemoryInputStream, data: [^]u8, len_: c.ssize_t, destroy: glib.DestroyNotify) ---
+	memory_input_stream_add_data_c :: proc(stream: ^MemoryInputStream, data: [^]u8, len_: c.ssize_t, destroy: glib.DestroyNotify) ---
 	@(link_name = "g_memory_output_stream_get_type")
 	memory_output_stream_get_type :: proc() -> c.size_t ---
 	// Creates a new #GMemoryOutputStream, using g_realloc() and g_free()
@@ -19552,7 +19552,7 @@ foreign lib {
 	//
 	// On error -1 is returned and @error is set accordingly.
 	@(link_name = "g_output_stream_write")
-	output_stream_write :: proc(stream: ^OutputStream, buffer: [^]u8, count: c.size_t, cancellable: ^Cancellable, error_: ^^glib.Error) -> c.ssize_t ---
+	output_stream_write_c :: proc(stream: ^OutputStream, buffer: [^]u8, count: c.size_t, cancellable: ^Cancellable, error_: ^^glib.Error) -> c.ssize_t ---
 	// Tries to write @count bytes from @buffer into the stream. Will block
 	// during the operation.
 	//
@@ -19573,7 +19573,7 @@ foreign lib {
 	// language then you must write your own loop around
 	// g_output_stream_write().
 	@(link_name = "g_output_stream_write_all")
-	output_stream_write_all :: proc(stream: ^OutputStream, buffer: [^]u8, count: c.size_t, bytes_written: ^c.size_t, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
+	output_stream_write_all_c :: proc(stream: ^OutputStream, buffer: [^]u8, count: c.size_t, bytes_written: ^c.size_t, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Request an asynchronous write of @count bytes from @buffer into
 	// the stream. When the operation is finished @callback will be called.
 	// You can then call g_output_stream_write_all_finish() to get the result of the
@@ -19590,7 +19590,7 @@ foreign lib {
 	// Note that no copy of @buffer will be made, so it must stay valid
 	// until @callback is called.
 	@(link_name = "g_output_stream_write_all_async")
-	output_stream_write_all_async :: proc(stream: ^OutputStream, buffer: [^]u8, count: c.size_t, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
+	output_stream_write_all_async_c :: proc(stream: ^OutputStream, buffer: [^]u8, count: c.size_t, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes an asynchronous stream write operation started with
 	// g_output_stream_write_all_async().
 	//
@@ -19639,7 +19639,7 @@ foreign lib {
 	// for a #GBytes version that will automatically hold a reference to
 	// the contents (without copying) for the duration of the call.
 	@(link_name = "g_output_stream_write_async")
-	output_stream_write_async :: proc(stream: ^OutputStream, buffer: [^]u8, count: c.size_t, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
+	output_stream_write_async_c :: proc(stream: ^OutputStream, buffer: [^]u8, count: c.size_t, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// A wrapper function for g_output_stream_write() which takes a
 	// #GBytes as input.  This can be more convenient for use by language
 	// bindings or in other cases where the refcounted nature of #GBytes
@@ -19698,7 +19698,7 @@ foreign lib {
 	// are exceeded. For example, when writing to a local file on UNIX platforms,
 	// the aggregate buffer size must not exceed %G_MAXSSIZE bytes.
 	@(link_name = "g_output_stream_writev")
-	output_stream_writev :: proc(stream: ^OutputStream, vectors: [^]OutputVector, n_vectors: c.size_t, bytes_written: ^c.size_t, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
+	output_stream_writev_c :: proc(stream: ^OutputStream, vectors: [^]OutputVector, n_vectors: c.size_t, bytes_written: ^c.size_t, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Tries to write the bytes contained in the @n_vectors @vectors into the
 	// stream. Will block during the operation.
 	//
@@ -19722,7 +19722,7 @@ foreign lib {
 	// The content of the individual elements of @vectors might be changed by this
 	// function.
 	@(link_name = "g_output_stream_writev_all")
-	output_stream_writev_all :: proc(stream: ^OutputStream, vectors: [^]OutputVector, n_vectors: c.size_t, bytes_written: ^c.size_t, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
+	output_stream_writev_all_c :: proc(stream: ^OutputStream, vectors: [^]OutputVector, n_vectors: c.size_t, bytes_written: ^c.size_t, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Request an asynchronous write of the bytes contained in the @n_vectors @vectors into
 	// the stream. When the operation is finished @callback will be called.
 	// You can then call g_output_stream_writev_all_finish() to get the result of the
@@ -19740,7 +19740,7 @@ foreign lib {
 	// until @callback is called. The content of the individual elements
 	// of @vectors might be changed by this function.
 	@(link_name = "g_output_stream_writev_all_async")
-	output_stream_writev_all_async :: proc(stream: ^OutputStream, vectors: [^]OutputVector, n_vectors: c.size_t, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
+	output_stream_writev_all_async_c :: proc(stream: ^OutputStream, vectors: [^]OutputVector, n_vectors: c.size_t, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes an asynchronous stream write operation started with
 	// g_output_stream_writev_all_async().
 	//
@@ -19784,7 +19784,7 @@ foreign lib {
 	// Note that no copy of @vectors will be made, so it must stay valid
 	// until @callback is called.
 	@(link_name = "g_output_stream_writev_async")
-	output_stream_writev_async :: proc(stream: ^OutputStream, vectors: [^]OutputVector, n_vectors: c.size_t, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
+	output_stream_writev_async_c :: proc(stream: ^OutputStream, vectors: [^]OutputVector, n_vectors: c.size_t, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Finishes a stream writev operation.
 	@(link_name = "g_output_stream_writev_finish")
 	output_stream_writev_finish :: proc(stream: ^OutputStream, result: ^AsyncResult, bytes_written: ^c.size_t, error_: ^^glib.Error) -> b32 ---
@@ -20801,7 +20801,7 @@ foreign lib {
 	// A convenience function for creating multiple #GSimpleAction instances
 	// and adding them to the action group.
 	@(link_name = "g_simple_action_group_add_entries")
-	simple_action_group_add_entries :: proc(simple: ^SimpleActionGroup, entries: [^]ActionEntry, n_entries: c.int, user_data: rawptr) ---
+	simple_action_group_add_entries_c :: proc(simple: ^SimpleActionGroup, entries: [^]ActionEntry, n_entries: c.int, user_data: rawptr) ---
 	// Adds an action to the action group.
 	//
 	// If the action group already contains an action with the same name as
@@ -21460,7 +21460,7 @@ foreign lib {
 	//
 	// On error -1 is returned and @error is set accordingly.
 	@(link_name = "g_socket_receive_message")
-	socket_receive_message :: proc(socket: ^Socket, address: ^^SocketAddress, vectors: [^]InputVector, num_vectors: c.int, messages: [^]^^SocketControlMessage, num_messages: ^c.int, flags: ^c.int, cancellable: ^Cancellable, error_: ^^glib.Error) -> c.ssize_t ---
+	socket_receive_message_c :: proc(socket: ^Socket, address: ^^SocketAddress, vectors: [^]InputVector, num_vectors: c.int, messages: [^]^^SocketControlMessage, num_messages: ^c.int, flags: ^c.int, cancellable: ^Cancellable, error_: ^^glib.Error) -> c.ssize_t ---
 	// Receive multiple data messages from @socket in one go.  This is the most
 	// complicated and fully-featured version of this call. For easier use, see
 	// g_socket_receive(), g_socket_receive_from(), and g_socket_receive_message().
@@ -21510,7 +21510,7 @@ foreign lib {
 	// be returned if zero messages could be received; otherwise the number of
 	// messages successfully received before the error will be returned.
 	@(link_name = "g_socket_receive_messages")
-	socket_receive_messages :: proc(socket: ^Socket, messages: [^]InputMessage, num_messages: c.uint, flags: c.int, cancellable: ^Cancellable, error_: ^^glib.Error) -> c.int ---
+	socket_receive_messages_c :: proc(socket: ^Socket, messages: [^]InputMessage, num_messages: c.uint, flags: c.int, cancellable: ^Cancellable, error_: ^^glib.Error) -> c.int ---
 	// This behaves exactly the same as g_socket_receive(), except that
 	// the choice of blocking or non-blocking behavior is determined by
 	// the @blocking argument rather than by @socket's properties.
@@ -21531,7 +21531,7 @@ foreign lib {
 	//
 	// On error -1 is returned and @error is set accordingly.
 	@(link_name = "g_socket_send")
-	socket_send :: proc(socket: ^Socket, buffer: [^]u8, size: c.size_t, cancellable: ^Cancellable, error_: ^^glib.Error) -> c.ssize_t ---
+	socket_send_c :: proc(socket: ^Socket, buffer: [^]u8, size: c.size_t, cancellable: ^Cancellable, error_: ^^glib.Error) -> c.ssize_t ---
 	// Send data to @address on @socket.  For sending multiple messages see
 	// g_socket_send_messages(); for easier use, see
 	// g_socket_send() and g_socket_send_to().
@@ -21575,7 +21575,7 @@ foreign lib {
 	//
 	// On error -1 is returned and @error is set accordingly.
 	@(link_name = "g_socket_send_message")
-	socket_send_message :: proc(socket: ^Socket, address: ^SocketAddress, vectors: [^]OutputVector, num_vectors: c.int, messages: [^]^SocketControlMessage, num_messages: c.int, flags: c.int, cancellable: ^Cancellable, error_: ^^glib.Error) -> c.ssize_t ---
+	socket_send_message_c :: proc(socket: ^Socket, address: ^SocketAddress, vectors: [^]OutputVector, num_vectors: c.int, messages: [^]^SocketControlMessage, num_messages: c.int, flags: c.int, cancellable: ^Cancellable, error_: ^^glib.Error) -> c.ssize_t ---
 	// This behaves exactly the same as g_socket_send_message(), except that
 	// the choice of timeout behavior is determined by the @timeout_us argument
 	// rather than by @socket's properties.
@@ -21584,7 +21584,7 @@ foreign lib {
 	// if the socket is currently not writable %G_POLLABLE_RETURN_WOULD_BLOCK is
 	// returned. @bytes_written will contain 0 in both cases.
 	@(link_name = "g_socket_send_message_with_timeout")
-	socket_send_message_with_timeout :: proc(socket: ^Socket, address: ^SocketAddress, vectors: [^]OutputVector, num_vectors: c.int, messages: [^]^SocketControlMessage, num_messages: c.int, flags: c.int, timeout_us: i64, bytes_written: ^c.size_t, cancellable: ^Cancellable, error_: ^^glib.Error) -> PollableReturn ---
+	socket_send_message_with_timeout_c :: proc(socket: ^Socket, address: ^SocketAddress, vectors: [^]OutputVector, num_vectors: c.int, messages: [^]^SocketControlMessage, num_messages: c.int, flags: c.int, timeout_us: i64, bytes_written: ^c.size_t, cancellable: ^Cancellable, error_: ^^glib.Error) -> PollableReturn ---
 	// Send multiple data messages from @socket in one go.  This is the most
 	// complicated and fully-featured version of this call. For easier use, see
 	// g_socket_send(), g_socket_send_to(), and g_socket_send_message().
@@ -21620,19 +21620,19 @@ foreign lib {
 	// be returned if zero messages could be sent; otherwise the number of messages
 	// successfully sent before the error will be returned.
 	@(link_name = "g_socket_send_messages")
-	socket_send_messages :: proc(socket: ^Socket, messages: [^]OutputMessage, num_messages: c.uint, flags: c.int, cancellable: ^Cancellable, error_: ^^glib.Error) -> c.int ---
+	socket_send_messages_c :: proc(socket: ^Socket, messages: [^]OutputMessage, num_messages: c.uint, flags: c.int, cancellable: ^Cancellable, error_: ^^glib.Error) -> c.int ---
 	// Tries to send @size bytes from @buffer to @address. If @address is
 	// %NULL then the message is sent to the default receiver (set by
 	// g_socket_connect()).
 	//
 	// See g_socket_send() for additional information.
 	@(link_name = "g_socket_send_to")
-	socket_send_to :: proc(socket: ^Socket, address: ^SocketAddress, buffer: [^]u8, size: c.size_t, cancellable: ^Cancellable, error_: ^^glib.Error) -> c.ssize_t ---
+	socket_send_to_c :: proc(socket: ^Socket, address: ^SocketAddress, buffer: [^]u8, size: c.size_t, cancellable: ^Cancellable, error_: ^^glib.Error) -> c.ssize_t ---
 	// This behaves exactly the same as g_socket_send(), except that
 	// the choice of blocking or non-blocking behavior is determined by
 	// the @blocking argument rather than by @socket's properties.
 	@(link_name = "g_socket_send_with_blocking")
-	socket_send_with_blocking :: proc(socket: ^Socket, buffer: [^]u8, size: c.size_t, blocking: b32, cancellable: ^Cancellable, error_: ^^glib.Error) -> c.ssize_t ---
+	socket_send_with_blocking_c :: proc(socket: ^Socket, buffer: [^]u8, size: c.size_t, blocking: b32, cancellable: ^Cancellable, error_: ^^glib.Error) -> c.ssize_t ---
 	// Sets the blocking mode of the socket. In blocking mode
 	// all operations (which don’t take an explicit blocking parameter) block until
 	// they succeed or there is an error. In
@@ -22196,7 +22196,7 @@ foreign lib {
 	// will be returned.
 	// return transfer: full, nullable: true
 	@(link_name = "g_socket_control_message_deserialize")
-	socket_control_message_deserialize :: proc(level: c.int, type_: c.int, size: c.size_t, data: [^]u8) -> ^SocketControlMessage ---
+	socket_control_message_deserialize_c :: proc(level: c.int, type_: c.int, size: c.size_t, data: [^]u8) -> ^SocketControlMessage ---
 	@(link_name = "g_socket_listener_get_type")
 	socket_listener_get_type :: proc() -> c.size_t ---
 	// Creates a new #GSocketListener with no sockets to listen for.
@@ -23371,7 +23371,7 @@ foreign lib {
 	// Other parsing failures will error with %G_TLS_ERROR_BAD_CERTIFICATE.
 	// return transfer: full, nullable: false
 	@(link_name = "g_tls_certificate_new_from_pkcs12")
-	tls_certificate_new_from_pkcs12 :: proc(data: [^]u8, length: c.size_t, password: cstring, error_: ^^glib.Error) -> ^TlsCertificate ---
+	tls_certificate_new_from_pkcs12_c :: proc(data: [^]u8, length: c.size_t, password: cstring, error_: ^^glib.Error) -> ^TlsCertificate ---
 	// Gets the value of #GTlsCertificate:dns-names.
 	// return transfer: container, nullable: true
 	@(link_name = "g_tls_certificate_get_dns_names")
@@ -24016,7 +24016,7 @@ foreign lib {
 	// calculated automatically. (Note that the terminating nul is not
 	// considered part of the password in this case.)
 	@(link_name = "g_tls_password_set_value")
-	tls_password_set_value :: proc(password: ^TlsPassword, value: [^]u8, length: c.ssize_t) ---
+	tls_password_set_value_c :: proc(password: ^TlsPassword, value: [^]u8, length: c.ssize_t) ---
 	// Provide the value for this password.
 	//
 	// The @value will be owned by the password object, and later freed using
@@ -24027,7 +24027,7 @@ foreign lib {
 	// calculated automatically. (Note that the terminating nul is not
 	// considered part of the password in this case.)
 	@(link_name = "g_tls_password_set_value_full")
-	tls_password_set_value_full :: proc(password: ^TlsPassword, value: [^]u8, length: c.ssize_t, destroy: glib.DestroyNotify) ---
+	tls_password_set_value_full_c :: proc(password: ^TlsPassword, value: [^]u8, length: c.ssize_t, destroy: glib.DestroyNotify) ---
 	// Set a user readable translated warning. Usually this warning is a
 	// representation of the password flags returned from
 	// g_tls_password_get_flags().
@@ -24153,7 +24153,7 @@ foreign lib {
 	// If @n_fds is -1 then @fds must be terminated with -1.
 	// return transfer: full, nullable: false
 	@(link_name = "g_unix_fd_list_new_from_array")
-	unix_fd_list_new_from_array :: proc(fds: [^]c.int, n_fds: c.int) -> ^UnixFDList ---
+	unix_fd_list_new_from_array_c :: proc(fds: [^]c.int, n_fds: c.int) -> ^UnixFDList ---
 	// Adds a file descriptor to @list.
 	//
 	// The file descriptor is duplicated using `dup()`. You keep your copy
@@ -24270,7 +24270,7 @@ foreign lib {
 	// #GUnixSocketAddress for @path.
 	// return transfer: full, nullable: false
 	@(link_name = "g_unix_socket_address_new_abstract")
-	unix_socket_address_new_abstract :: proc(path: [^]c.char, path_len: c.int) -> ^SocketAddress ---
+	unix_socket_address_new_abstract_c :: proc(path: [^]c.char, path_len: c.int) -> ^SocketAddress ---
 	// Creates a new #GUnixSocketAddress of type @type with name @path.
 	//
 	// If @type is %G_UNIX_SOCKET_ADDRESS_PATH, this is equivalent to
@@ -24304,7 +24304,7 @@ foreign lib {
 	// its listening socket.
 	// return transfer: full, nullable: false
 	@(link_name = "g_unix_socket_address_new_with_type")
-	unix_socket_address_new_with_type :: proc(path: [^]c.char, path_len: c.int, type_: UnixSocketAddressType) -> ^SocketAddress ---
+	unix_socket_address_new_with_type_c :: proc(path: [^]c.char, path_len: c.int, type_: UnixSocketAddressType) -> ^SocketAddress ---
 	// Gets @address's type.
 	@(link_name = "g_unix_socket_address_get_address_type")
 	unix_socket_address_get_address_type :: proc(address: ^UnixSocketAddress) -> UnixSocketAddressType ---
@@ -24809,7 +24809,7 @@ foreign lib {
 	// }
 	// ```
 	@(link_name = "g_action_map_add_action_entries")
-	action_map_add_action_entries :: proc(action_map: ^ActionMap, entries: [^]ActionEntry, n_entries: c.int, user_data: rawptr) ---
+	action_map_add_action_entries_c :: proc(action_map: ^ActionMap, entries: [^]ActionEntry, n_entries: c.int, user_data: rawptr) ---
 	// Looks up the action with the name @action_name in @action_map.
 	//
 	// If no such action exists, returns `NULL`.
@@ -24844,7 +24844,7 @@ foreign lib {
 	// }
 	// ```
 	@(link_name = "g_action_map_remove_action_entries")
-	action_map_remove_action_entries :: proc(action_map: ^ActionMap, entries: [^]ActionEntry, n_entries: c.int) ---
+	action_map_remove_action_entries_c :: proc(action_map: ^ActionMap, entries: [^]ActionEntry, n_entries: c.int) ---
 	@(link_name = "g_app_info_get_type")
 	app_info_get_type :: proc() -> c.size_t ---
 	// Adds a content type to the application information to indicate the
@@ -25161,7 +25161,7 @@ foreign lib {
 	// to produce as much output as possible and then return an error
 	// (typically %G_IO_ERROR_PARTIAL_INPUT).
 	@(link_name = "g_converter_convert")
-	converter_convert :: proc(converter: ^Converter, inbuf: [^]u8, inbuf_size: c.size_t, outbuf: [^]u8, outbuf_size: c.size_t, flags: ConverterFlags, bytes_read: ^c.size_t, bytes_written: ^c.size_t, error_: ^^glib.Error) -> ConverterResult ---
+	converter_convert_c :: proc(converter: ^Converter, inbuf: [^]u8, inbuf_size: c.size_t, outbuf: [^]u8, outbuf_size: c.size_t, flags: ConverterFlags, bytes_read: ^c.size_t, bytes_written: ^c.size_t, error_: ^^glib.Error) -> ConverterResult ---
 	// Applies @converter to the data in @bytes.
 	// return transfer: full, nullable: false
 	@(link_name = "g_converter_convert_bytes")
@@ -25340,7 +25340,7 @@ foreign lib {
 	// @cancellable is cancelled, %G_IO_ERROR_CANCELLED is returned as with any
 	// other error.
 	@(link_name = "g_datagram_based_receive_messages")
-	datagram_based_receive_messages :: proc(datagram_based: ^DatagramBased, messages: [^]InputMessage, num_messages: c.uint, flags: c.int, timeout: i64, cancellable: ^Cancellable, error_: ^^glib.Error) -> c.int ---
+	datagram_based_receive_messages_c :: proc(datagram_based: ^DatagramBased, messages: [^]InputMessage, num_messages: c.uint, flags: c.int, timeout: i64, cancellable: ^Cancellable, error_: ^^glib.Error) -> c.int ---
 	// Send one or more data messages from @datagram_based in one go.
 	//
 	// @messages must point to an array of #GOutputMessage structs and
@@ -25383,7 +25383,7 @@ foreign lib {
 	// successfully sent before the error will be returned. If @cancellable is
 	// cancelled, %G_IO_ERROR_CANCELLED is returned as with any other error.
 	@(link_name = "g_datagram_based_send_messages")
-	datagram_based_send_messages :: proc(datagram_based: ^DatagramBased, messages: [^]OutputMessage, num_messages: c.uint, flags: c.int, timeout: i64, cancellable: ^Cancellable, error_: ^^glib.Error) -> c.int ---
+	datagram_based_send_messages_c :: proc(datagram_based: ^DatagramBased, messages: [^]OutputMessage, num_messages: c.uint, flags: c.int, timeout: i64, cancellable: ^Cancellable, error_: ^^glib.Error) -> c.int ---
 	@(link_name = "g_debug_controller_get_type")
 	debug_controller_get_type :: proc() -> c.size_t ---
 	// Get the value of #GDebugController:debug-enabled.
@@ -26949,7 +26949,7 @@ foreign lib {
 	// The returned @new_etag can be used to verify that the file hasn't
 	// changed the next time it is saved over.
 	@(link_name = "g_file_replace_contents")
-	file_replace_contents :: proc(file: ^File, contents: [^]u8, length: c.size_t, etag: cstring, make_backup: b32, flags: FileCreateFlags, new_etag: ^cstring, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
+	file_replace_contents_c :: proc(file: ^File, contents: [^]u8, length: c.size_t, etag: cstring, make_backup: b32, flags: FileCreateFlags, new_etag: ^cstring, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
 	// Starts an asynchronous replacement of @file with the given
 	// @contents of @length bytes. @etag will replace the document's
 	// current entity tag.
@@ -26970,7 +26970,7 @@ foreign lib {
 	// for a #GBytes version that will automatically hold a reference to the
 	// contents (without copying) for the duration of the call.
 	@(link_name = "g_file_replace_contents_async")
-	file_replace_contents_async :: proc(file: ^File, contents: [^]u8, length: c.size_t, etag: cstring, make_backup: b32, flags: FileCreateFlags, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
+	file_replace_contents_async_c :: proc(file: ^File, contents: [^]u8, length: c.size_t, etag: cstring, make_backup: b32, flags: FileCreateFlags, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	// Same as g_file_replace_contents_async() but takes a #GBytes input instead.
 	// This function will keep a ref on @contents until the operation is done.
 	// Unlike g_file_replace_contents_async() this allows forgetting about the
@@ -27750,7 +27750,7 @@ foreign lib {
 	// The behaviour of this method is undefined if
 	// g_pollable_output_stream_can_poll() returns %FALSE for @stream.
 	@(link_name = "g_pollable_output_stream_write_nonblocking")
-	pollable_output_stream_write_nonblocking :: proc(stream: ^PollableOutputStream, buffer: [^]u8, count: c.size_t, cancellable: ^Cancellable, error_: ^^glib.Error) -> c.ssize_t ---
+	pollable_output_stream_write_nonblocking_c :: proc(stream: ^PollableOutputStream, buffer: [^]u8, count: c.size_t, cancellable: ^Cancellable, error_: ^^glib.Error) -> c.ssize_t ---
 	// Attempts to write the bytes contained in the @n_vectors @vectors to @stream,
 	// as with g_output_stream_writev(). If @stream is not currently writable,
 	// this will immediately return %@G_POLLABLE_RETURN_WOULD_BLOCK, and you can
@@ -27771,7 +27771,7 @@ foreign lib {
 	// The behaviour of this method is undefined if
 	// g_pollable_output_stream_can_poll() returns %FALSE for @stream.
 	@(link_name = "g_pollable_output_stream_writev_nonblocking")
-	pollable_output_stream_writev_nonblocking :: proc(stream: ^PollableOutputStream, vectors: [^]OutputVector, n_vectors: c.size_t, bytes_written: ^c.size_t, cancellable: ^Cancellable, error_: ^^glib.Error) -> PollableReturn ---
+	pollable_output_stream_writev_nonblocking_c :: proc(stream: ^PollableOutputStream, vectors: [^]OutputVector, n_vectors: c.size_t, bytes_written: ^c.size_t, cancellable: ^Cancellable, error_: ^^glib.Error) -> PollableReturn ---
 	@(link_name = "g_power_profile_monitor_get_type")
 	power_profile_monitor_get_type :: proc() -> c.size_t ---
 	// Gets whether the system is in “Power Saver” mode.
@@ -28176,12 +28176,39 @@ foreign lib {
 	volume_should_automount :: proc(volume: ^Volume) -> b32 ---
 }
 
+content_type_guess_slice :: proc(
+	filename: cstring,
+	data: []u8,
+	result_uncertain: ^b32,
+) -> cstring {
+	return content_type_guess_c(filename, raw_data(data), c.size_t(len(data)), result_uncertain)
+}
+content_type_guess :: proc {
+	content_type_guess_c,
+	content_type_guess_slice,
+}
 content_type_set_mime_dirs_strings :: proc(dirs: []string, allocator := context.temp_allocator) {
 	content_type_set_mime_dirs_c(glib.cstrv(dirs, allocator))
 }
 content_type_set_mime_dirs :: proc {
 	content_type_set_mime_dirs_c,
 	content_type_set_mime_dirs_strings,
+}
+dbus_error_register_error_domain_slice :: proc(
+	error_domain_quark_name: cstring,
+	quark_volatile: ^c.size_t,
+	entries: []DBusErrorEntry,
+) {
+	dbus_error_register_error_domain_c(
+		error_domain_quark_name,
+		quark_volatile,
+		raw_data(entries),
+		c.uint(len(entries)),
+	)
+}
+dbus_error_register_error_domain :: proc {
+	dbus_error_register_error_domain_c,
+	dbus_error_register_error_domain_slice,
 }
 file_new_build_filenamev_strings :: proc(
 	args: []string,
@@ -28193,6 +28220,93 @@ file_new_build_filenamev :: proc {
 	file_new_build_filenamev_c,
 	file_new_build_filenamev_strings,
 }
+initable_newv_slice :: proc(
+	object_type: c.size_t,
+	parameters: []gobject.Parameter,
+	cancellable: ^Cancellable,
+	error_: ^^glib.Error,
+) -> ^gobject.Object {
+	return initable_newv_c(
+		object_type,
+		c.uint(len(parameters)),
+		raw_data(parameters),
+		cancellable,
+		error_,
+	)
+}
+initable_newv :: proc {
+	initable_newv_c,
+	initable_newv_slice,
+}
+pollable_stream_read_slice :: proc(
+	stream: ^InputStream,
+	buffer: []u8,
+	blocking: b32,
+	cancellable: ^Cancellable,
+	error_: ^^glib.Error,
+) -> c.ssize_t {
+	return pollable_stream_read_c(
+		stream,
+		raw_data(buffer),
+		c.size_t(len(buffer)),
+		blocking,
+		cancellable,
+		error_,
+	)
+}
+pollable_stream_read :: proc {
+	pollable_stream_read_c,
+	pollable_stream_read_slice,
+}
+pollable_stream_write_slice :: proc(
+	stream: ^OutputStream,
+	buffer: []u8,
+	blocking: b32,
+	cancellable: ^Cancellable,
+	error_: ^^glib.Error,
+) -> c.ssize_t {
+	return pollable_stream_write_c(
+		stream,
+		raw_data(buffer),
+		c.size_t(len(buffer)),
+		blocking,
+		cancellable,
+		error_,
+	)
+}
+pollable_stream_write :: proc {
+	pollable_stream_write_c,
+	pollable_stream_write_slice,
+}
+pollable_stream_write_all_slice :: proc(
+	stream: ^OutputStream,
+	buffer: []u8,
+	blocking: b32,
+	bytes_written: ^c.size_t,
+	cancellable: ^Cancellable,
+	error_: ^^glib.Error,
+) -> b32 {
+	return pollable_stream_write_all_c(
+		stream,
+		raw_data(buffer),
+		c.size_t(len(buffer)),
+		blocking,
+		bytes_written,
+		cancellable,
+		error_,
+	)
+}
+pollable_stream_write_all :: proc {
+	pollable_stream_write_all_c,
+	pollable_stream_write_all_slice,
+}
+application_open_slice :: proc(application: ^Application, files: []^File, hint: cstring) {
+	application_open_c(application, raw_data(files), c.int(len(files)), hint)
+}
+application_open :: proc {
+	application_open_c,
+	application_open_slice,
+}
 application_run_strings :: proc(
 	application: ^Application,
 	argc: c.int,
@@ -28201,9 +28315,42 @@ application_run_strings :: proc(
 ) -> c.int {
 	return application_run_c(application, argc, glib.cstrv(argv, allocator))
 }
+application_run_slice :: proc(application: ^Application, argv: []cstring) -> c.int {
+	return application_run_c(application, c.int(len(argv)), raw_data(argv))
+}
 application_run :: proc {
 	application_run_c,
 	application_run_strings,
+	application_run_slice,
+}
+buffered_input_stream_peek_slice :: proc(
+	stream: ^BufferedInputStream,
+	buffer: []u8,
+	offset: c.size_t,
+) -> c.size_t {
+	return buffered_input_stream_peek_c(stream, raw_data(buffer), offset, c.size_t(len(buffer)))
+}
+buffered_input_stream_peek :: proc {
+	buffered_input_stream_peek_c,
+	buffered_input_stream_peek_slice,
+}
+dbus_message_new_from_blob_slice :: proc(
+	blob: []u8,
+	capabilities: DBusCapabilityFlags,
+	error_: ^^glib.Error,
+) -> ^DBusMessage {
+	return dbus_message_new_from_blob_c(raw_data(blob), c.size_t(len(blob)), capabilities, error_)
+}
+dbus_message_new_from_blob :: proc {
+	dbus_message_new_from_blob_c,
+	dbus_message_new_from_blob_slice,
+}
+dbus_message_bytes_needed_slice :: proc(blob: []u8, error_: ^^glib.Error) -> c.ssize_t {
+	return dbus_message_bytes_needed_c(raw_data(blob), c.size_t(len(blob)), error_)
+}
+dbus_message_bytes_needed :: proc {
+	dbus_message_bytes_needed_c,
+	dbus_message_bytes_needed_slice,
 }
 file_info_set_attribute_stringv_strings :: proc(
 	info: ^FileInfo,
@@ -28216,6 +28363,205 @@ file_info_set_attribute_stringv_strings :: proc(
 file_info_set_attribute_stringv :: proc {
 	file_info_set_attribute_stringv_c,
 	file_info_set_attribute_stringv_strings,
+}
+list_store_splice_slice :: proc(
+	store: ^ListStore,
+	position: c.uint,
+	n_removals: c.uint,
+	additions: []gobject.Object,
+) {
+	list_store_splice_c(store, position, n_removals, raw_data(additions), c.uint(len(additions)))
+}
+list_store_splice :: proc {
+	list_store_splice_c,
+	list_store_splice_slice,
+}
+memory_input_stream_new_from_data_slice :: proc(
+	data: []u8,
+	destroy: glib.DestroyNotify,
+) -> ^InputStream {
+	return memory_input_stream_new_from_data_c(raw_data(data), c.ssize_t(len(data)), destroy)
+}
+memory_input_stream_new_from_data :: proc {
+	memory_input_stream_new_from_data_c,
+	memory_input_stream_new_from_data_slice,
+}
+memory_input_stream_add_data_slice :: proc(
+	stream: ^MemoryInputStream,
+	data: []u8,
+	destroy: glib.DestroyNotify,
+) {
+	memory_input_stream_add_data_c(stream, raw_data(data), c.ssize_t(len(data)), destroy)
+}
+memory_input_stream_add_data :: proc {
+	memory_input_stream_add_data_c,
+	memory_input_stream_add_data_slice,
+}
+output_stream_write_slice :: proc(
+	stream: ^OutputStream,
+	buffer: []u8,
+	cancellable: ^Cancellable,
+	error_: ^^glib.Error,
+) -> c.ssize_t {
+	return output_stream_write_c(
+		stream,
+		raw_data(buffer),
+		c.size_t(len(buffer)),
+		cancellable,
+		error_,
+	)
+}
+output_stream_write :: proc {
+	output_stream_write_c,
+	output_stream_write_slice,
+}
+output_stream_write_all_slice :: proc(
+	stream: ^OutputStream,
+	buffer: []u8,
+	bytes_written: ^c.size_t,
+	cancellable: ^Cancellable,
+	error_: ^^glib.Error,
+) -> b32 {
+	return output_stream_write_all_c(
+		stream,
+		raw_data(buffer),
+		c.size_t(len(buffer)),
+		bytes_written,
+		cancellable,
+		error_,
+	)
+}
+output_stream_write_all :: proc {
+	output_stream_write_all_c,
+	output_stream_write_all_slice,
+}
+output_stream_write_all_async_slice :: proc(
+	stream: ^OutputStream,
+	buffer: []u8,
+	io_priority: c.int,
+	cancellable: ^Cancellable,
+	callback: AsyncReadyCallback,
+	user_data: rawptr,
+) {
+	output_stream_write_all_async_c(
+		stream,
+		raw_data(buffer),
+		c.size_t(len(buffer)),
+		io_priority,
+		cancellable,
+		callback,
+		user_data,
+	)
+}
+output_stream_write_all_async :: proc {
+	output_stream_write_all_async_c,
+	output_stream_write_all_async_slice,
+}
+output_stream_write_async_slice :: proc(
+	stream: ^OutputStream,
+	buffer: []u8,
+	io_priority: c.int,
+	cancellable: ^Cancellable,
+	callback: AsyncReadyCallback,
+	user_data: rawptr,
+) {
+	output_stream_write_async_c(
+		stream,
+		raw_data(buffer),
+		c.size_t(len(buffer)),
+		io_priority,
+		cancellable,
+		callback,
+		user_data,
+	)
+}
+output_stream_write_async :: proc {
+	output_stream_write_async_c,
+	output_stream_write_async_slice,
+}
+output_stream_writev_slice :: proc(
+	stream: ^OutputStream,
+	vectors: []OutputVector,
+	bytes_written: ^c.size_t,
+	cancellable: ^Cancellable,
+	error_: ^^glib.Error,
+) -> b32 {
+	return output_stream_writev_c(
+		stream,
+		raw_data(vectors),
+		c.size_t(len(vectors)),
+		bytes_written,
+		cancellable,
+		error_,
+	)
+}
+output_stream_writev :: proc {
+	output_stream_writev_c,
+	output_stream_writev_slice,
+}
+output_stream_writev_all_slice :: proc(
+	stream: ^OutputStream,
+	vectors: []OutputVector,
+	bytes_written: ^c.size_t,
+	cancellable: ^Cancellable,
+	error_: ^^glib.Error,
+) -> b32 {
+	return output_stream_writev_all_c(
+		stream,
+		raw_data(vectors),
+		c.size_t(len(vectors)),
+		bytes_written,
+		cancellable,
+		error_,
+	)
+}
+output_stream_writev_all :: proc {
+	output_stream_writev_all_c,
+	output_stream_writev_all_slice,
+}
+output_stream_writev_all_async_slice :: proc(
+	stream: ^OutputStream,
+	vectors: []OutputVector,
+	io_priority: c.int,
+	cancellable: ^Cancellable,
+	callback: AsyncReadyCallback,
+	user_data: rawptr,
+) {
+	output_stream_writev_all_async_c(
+		stream,
+		raw_data(vectors),
+		c.size_t(len(vectors)),
+		io_priority,
+		cancellable,
+		callback,
+		user_data,
+	)
+}
+output_stream_writev_all_async :: proc {
+	output_stream_writev_all_async_c,
+	output_stream_writev_all_async_slice,
+}
+output_stream_writev_async_slice :: proc(
+	stream: ^OutputStream,
+	vectors: []OutputVector,
+	io_priority: c.int,
+	cancellable: ^Cancellable,
+	callback: AsyncReadyCallback,
+	user_data: rawptr,
+) {
+	output_stream_writev_async_c(
+		stream,
+		raw_data(vectors),
+		c.size_t(len(vectors)),
+		io_priority,
+		cancellable,
+		callback,
+		user_data,
+	)
+}
+output_stream_writev_async :: proc {
+	output_stream_writev_async_c,
+	output_stream_writev_async_slice,
 }
 settings_set_strv_strings :: proc(
 	settings: ^Settings,
@@ -28242,6 +28588,17 @@ settings_backend_keys_changed :: proc {
 	settings_backend_keys_changed_c,
 	settings_backend_keys_changed_strings,
 }
+simple_action_group_add_entries_slice :: proc(
+	simple: ^SimpleActionGroup,
+	entries: []ActionEntry,
+	user_data: rawptr,
+) {
+	simple_action_group_add_entries_c(simple, raw_data(entries), c.int(len(entries)), user_data)
+}
+simple_action_group_add_entries :: proc {
+	simple_action_group_add_entries_c,
+	simple_action_group_add_entries_slice,
+}
 simple_proxy_resolver_set_ignore_hosts_strings :: proc(
 	resolver: ^SimpleProxyResolver,
 	ignore_hosts: []string,
@@ -28263,6 +28620,189 @@ simple_proxy_resolver_new_strings :: proc(
 simple_proxy_resolver_new :: proc {
 	simple_proxy_resolver_new_c,
 	simple_proxy_resolver_new_strings,
+}
+socket_receive_message_slice :: proc(
+	socket: ^Socket,
+	address: ^^SocketAddress,
+	vectors: []InputVector,
+	messages: [^]^^SocketControlMessage,
+	num_messages: ^c.int,
+	flags: ^c.int,
+	cancellable: ^Cancellable,
+	error_: ^^glib.Error,
+) -> c.ssize_t {
+	return socket_receive_message_c(
+		socket,
+		address,
+		raw_data(vectors),
+		c.int(len(vectors)),
+		messages,
+		num_messages,
+		flags,
+		cancellable,
+		error_,
+	)
+}
+socket_receive_message :: proc {
+	socket_receive_message_c,
+	socket_receive_message_slice,
+}
+socket_receive_messages_slice :: proc(
+	socket: ^Socket,
+	messages: []InputMessage,
+	flags: c.int,
+	cancellable: ^Cancellable,
+	error_: ^^glib.Error,
+) -> c.int {
+	return socket_receive_messages_c(
+		socket,
+		raw_data(messages),
+		c.uint(len(messages)),
+		flags,
+		cancellable,
+		error_,
+	)
+}
+socket_receive_messages :: proc {
+	socket_receive_messages_c,
+	socket_receive_messages_slice,
+}
+socket_send_slice :: proc(
+	socket: ^Socket,
+	buffer: []u8,
+	cancellable: ^Cancellable,
+	error_: ^^glib.Error,
+) -> c.ssize_t {
+	return socket_send_c(socket, raw_data(buffer), c.size_t(len(buffer)), cancellable, error_)
+}
+socket_send :: proc {
+	socket_send_c,
+	socket_send_slice,
+}
+socket_send_message_slice :: proc(
+	socket: ^Socket,
+	address: ^SocketAddress,
+	vectors: []OutputVector,
+	messages: []^SocketControlMessage,
+	flags: c.int,
+	cancellable: ^Cancellable,
+	error_: ^^glib.Error,
+) -> c.ssize_t {
+	return socket_send_message_c(
+		socket,
+		address,
+		raw_data(vectors),
+		c.int(len(vectors)),
+		raw_data(messages),
+		c.int(len(messages)),
+		flags,
+		cancellable,
+		error_,
+	)
+}
+socket_send_message :: proc {
+	socket_send_message_c,
+	socket_send_message_slice,
+}
+socket_send_message_with_timeout_slice :: proc(
+	socket: ^Socket,
+	address: ^SocketAddress,
+	vectors: []OutputVector,
+	messages: []^SocketControlMessage,
+	flags: c.int,
+	timeout_us: i64,
+	bytes_written: ^c.size_t,
+	cancellable: ^Cancellable,
+	error_: ^^glib.Error,
+) -> PollableReturn {
+	return socket_send_message_with_timeout_c(
+		socket,
+		address,
+		raw_data(vectors),
+		c.int(len(vectors)),
+		raw_data(messages),
+		c.int(len(messages)),
+		flags,
+		timeout_us,
+		bytes_written,
+		cancellable,
+		error_,
+	)
+}
+socket_send_message_with_timeout :: proc {
+	socket_send_message_with_timeout_c,
+	socket_send_message_with_timeout_slice,
+}
+socket_send_messages_slice :: proc(
+	socket: ^Socket,
+	messages: []OutputMessage,
+	flags: c.int,
+	cancellable: ^Cancellable,
+	error_: ^^glib.Error,
+) -> c.int {
+	return socket_send_messages_c(
+		socket,
+		raw_data(messages),
+		c.uint(len(messages)),
+		flags,
+		cancellable,
+		error_,
+	)
+}
+socket_send_messages :: proc {
+	socket_send_messages_c,
+	socket_send_messages_slice,
+}
+socket_send_to_slice :: proc(
+	socket: ^Socket,
+	address: ^SocketAddress,
+	buffer: []u8,
+	cancellable: ^Cancellable,
+	error_: ^^glib.Error,
+) -> c.ssize_t {
+	return socket_send_to_c(
+		socket,
+		address,
+		raw_data(buffer),
+		c.size_t(len(buffer)),
+		cancellable,
+		error_,
+	)
+}
+socket_send_to :: proc {
+	socket_send_to_c,
+	socket_send_to_slice,
+}
+socket_send_with_blocking_slice :: proc(
+	socket: ^Socket,
+	buffer: []u8,
+	blocking: b32,
+	cancellable: ^Cancellable,
+	error_: ^^glib.Error,
+) -> c.ssize_t {
+	return socket_send_with_blocking_c(
+		socket,
+		raw_data(buffer),
+		c.size_t(len(buffer)),
+		blocking,
+		cancellable,
+		error_,
+	)
+}
+socket_send_with_blocking :: proc {
+	socket_send_with_blocking_c,
+	socket_send_with_blocking_slice,
+}
+socket_control_message_deserialize_slice :: proc(
+	level: c.int,
+	type_: c.int,
+	data: []u8,
+) -> ^SocketControlMessage {
+	return socket_control_message_deserialize_c(level, type_, c.size_t(len(data)), raw_data(data))
+}
+socket_control_message_deserialize :: proc {
+	socket_control_message_deserialize_c,
+	socket_control_message_deserialize_slice,
 }
 subprocess_newv_strings :: proc(
 	argv: []string,
@@ -28306,9 +28846,24 @@ themed_icon_new_from_names_strings :: proc(
 ) -> ^ThemedIcon {
 	return themed_icon_new_from_names_c(glib.cstrv(iconnames, allocator), len_)
 }
+themed_icon_new_from_names_slice :: proc(iconnames: []cstring) -> ^ThemedIcon {
+	return themed_icon_new_from_names_c(raw_data(iconnames), c.int(len(iconnames)))
+}
 themed_icon_new_from_names :: proc {
 	themed_icon_new_from_names_c,
 	themed_icon_new_from_names_strings,
+	themed_icon_new_from_names_slice,
+}
+tls_certificate_new_from_pkcs12_slice :: proc(
+	data: []u8,
+	password: cstring,
+	error_: ^^glib.Error,
+) -> ^TlsCertificate {
+	return tls_certificate_new_from_pkcs12_c(raw_data(data), c.size_t(len(data)), password, error_)
+}
+tls_certificate_new_from_pkcs12 :: proc {
+	tls_certificate_new_from_pkcs12_c,
+	tls_certificate_new_from_pkcs12_slice,
 }
 tls_connection_set_advertised_protocols_strings :: proc(
 	conn: ^TlsConnection,
@@ -28321,6 +28876,135 @@ tls_connection_set_advertised_protocols :: proc {
 	tls_connection_set_advertised_protocols_c,
 	tls_connection_set_advertised_protocols_strings,
 }
+tls_password_set_value_slice :: proc(password: ^TlsPassword, value: []u8) {
+	tls_password_set_value_c(password, raw_data(value), c.ssize_t(len(value)))
+}
+tls_password_set_value :: proc {
+	tls_password_set_value_c,
+	tls_password_set_value_slice,
+}
+tls_password_set_value_full_slice :: proc(
+	password: ^TlsPassword,
+	value: []u8,
+	destroy: glib.DestroyNotify,
+) {
+	tls_password_set_value_full_c(password, raw_data(value), c.ssize_t(len(value)), destroy)
+}
+tls_password_set_value_full :: proc {
+	tls_password_set_value_full_c,
+	tls_password_set_value_full_slice,
+}
+unix_fd_list_new_from_array_slice :: proc(fds: []c.int) -> ^UnixFDList {
+	return unix_fd_list_new_from_array_c(raw_data(fds), c.int(len(fds)))
+}
+unix_fd_list_new_from_array :: proc {
+	unix_fd_list_new_from_array_c,
+	unix_fd_list_new_from_array_slice,
+}
+unix_socket_address_new_abstract_slice :: proc(path: []c.char) -> ^SocketAddress {
+	return unix_socket_address_new_abstract_c(raw_data(path), c.int(len(path)))
+}
+unix_socket_address_new_abstract :: proc {
+	unix_socket_address_new_abstract_c,
+	unix_socket_address_new_abstract_slice,
+}
+unix_socket_address_new_with_type_slice :: proc(
+	path: []c.char,
+	type_: UnixSocketAddressType,
+) -> ^SocketAddress {
+	return unix_socket_address_new_with_type_c(raw_data(path), c.int(len(path)), type_)
+}
+unix_socket_address_new_with_type :: proc {
+	unix_socket_address_new_with_type_c,
+	unix_socket_address_new_with_type_slice,
+}
+action_map_add_action_entries_slice :: proc(
+	action_map: ^ActionMap,
+	entries: []ActionEntry,
+	user_data: rawptr,
+) {
+	action_map_add_action_entries_c(action_map, raw_data(entries), c.int(len(entries)), user_data)
+}
+action_map_add_action_entries :: proc {
+	action_map_add_action_entries_c,
+	action_map_add_action_entries_slice,
+}
+action_map_remove_action_entries_slice :: proc(action_map: ^ActionMap, entries: []ActionEntry) {
+	action_map_remove_action_entries_c(action_map, raw_data(entries), c.int(len(entries)))
+}
+action_map_remove_action_entries :: proc {
+	action_map_remove_action_entries_c,
+	action_map_remove_action_entries_slice,
+}
+converter_convert_slice :: proc(
+	converter: ^Converter,
+	inbuf: []u8,
+	outbuf: []u8,
+	flags: ConverterFlags,
+	bytes_read: ^c.size_t,
+	bytes_written: ^c.size_t,
+	error_: ^^glib.Error,
+) -> ConverterResult {
+	return converter_convert_c(
+		converter,
+		raw_data(inbuf),
+		c.size_t(len(inbuf)),
+		raw_data(outbuf),
+		c.size_t(len(outbuf)),
+		flags,
+		bytes_read,
+		bytes_written,
+		error_,
+	)
+}
+converter_convert :: proc {
+	converter_convert_c,
+	converter_convert_slice,
+}
+datagram_based_receive_messages_slice :: proc(
+	datagram_based: ^DatagramBased,
+	messages: []InputMessage,
+	flags: c.int,
+	timeout: i64,
+	cancellable: ^Cancellable,
+	error_: ^^glib.Error,
+) -> c.int {
+	return datagram_based_receive_messages_c(
+		datagram_based,
+		raw_data(messages),
+		c.uint(len(messages)),
+		flags,
+		timeout,
+		cancellable,
+		error_,
+	)
+}
+datagram_based_receive_messages :: proc {
+	datagram_based_receive_messages_c,
+	datagram_based_receive_messages_slice,
+}
+datagram_based_send_messages_slice :: proc(
+	datagram_based: ^DatagramBased,
+	messages: []OutputMessage,
+	flags: c.int,
+	timeout: i64,
+	cancellable: ^Cancellable,
+	error_: ^^glib.Error,
+) -> c.int {
+	return datagram_based_send_messages_c(
+		datagram_based,
+		raw_data(messages),
+		c.uint(len(messages)),
+		flags,
+		timeout,
+		cancellable,
+		error_,
+	)
+}
+datagram_based_send_messages :: proc {
+	datagram_based_send_messages_c,
+	datagram_based_send_messages_slice,
+}
 dtls_connection_set_advertised_protocols_strings :: proc(
 	conn: ^DtlsConnection,
 	protocols: []string,
@@ -28331,6 +29015,96 @@ dtls_connection_set_advertised_protocols_strings :: proc(
 dtls_connection_set_advertised_protocols :: proc {
 	dtls_connection_set_advertised_protocols_c,
 	dtls_connection_set_advertised_protocols_strings,
+}
+file_replace_contents_slice :: proc(
+	file: ^File,
+	contents: []u8,
+	etag: cstring,
+	make_backup: b32,
+	flags: FileCreateFlags,
+	new_etag: ^cstring,
+	cancellable: ^Cancellable,
+	error_: ^^glib.Error,
+) -> b32 {
+	return file_replace_contents_c(
+		file,
+		raw_data(contents),
+		c.size_t(len(contents)),
+		etag,
+		make_backup,
+		flags,
+		new_etag,
+		cancellable,
+		error_,
+	)
+}
+file_replace_contents :: proc {
+	file_replace_contents_c,
+	file_replace_contents_slice,
+}
+file_replace_contents_async_slice :: proc(
+	file: ^File,
+	contents: []u8,
+	etag: cstring,
+	make_backup: b32,
+	flags: FileCreateFlags,
+	cancellable: ^Cancellable,
+	callback: AsyncReadyCallback,
+	user_data: rawptr,
+) {
+	file_replace_contents_async_c(
+		file,
+		raw_data(contents),
+		c.size_t(len(contents)),
+		etag,
+		make_backup,
+		flags,
+		cancellable,
+		callback,
+		user_data,
+	)
+}
+file_replace_contents_async :: proc {
+	file_replace_contents_async_c,
+	file_replace_contents_async_slice,
+}
+pollable_output_stream_write_nonblocking_slice :: proc(
+	stream: ^PollableOutputStream,
+	buffer: []u8,
+	cancellable: ^Cancellable,
+	error_: ^^glib.Error,
+) -> c.ssize_t {
+	return pollable_output_stream_write_nonblocking_c(
+		stream,
+		raw_data(buffer),
+		c.size_t(len(buffer)),
+		cancellable,
+		error_,
+	)
+}
+pollable_output_stream_write_nonblocking :: proc {
+	pollable_output_stream_write_nonblocking_c,
+	pollable_output_stream_write_nonblocking_slice,
+}
+pollable_output_stream_writev_nonblocking_slice :: proc(
+	stream: ^PollableOutputStream,
+	vectors: []OutputVector,
+	bytes_written: ^c.size_t,
+	cancellable: ^Cancellable,
+	error_: ^^glib.Error,
+) -> PollableReturn {
+	return pollable_output_stream_writev_nonblocking_c(
+		stream,
+		raw_data(vectors),
+		c.size_t(len(vectors)),
+		bytes_written,
+		cancellable,
+		error_,
+	)
+}
+pollable_output_stream_writev_nonblocking :: proc {
+	pollable_output_stream_writev_nonblocking_c,
+	pollable_output_stream_writev_nonblocking_slice,
 }
 
 SIGNAL_APPINFOMONITOR_CHANGED :: "changed"

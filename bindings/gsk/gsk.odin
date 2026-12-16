@@ -1320,7 +1320,7 @@ foreign lib {
 	// </figure>
 	// return transfer: full, nullable: false
 	@(link_name = "gsk_component_transfer_new_discrete")
-	component_transfer_new_discrete :: proc(n: c.uint, values: [^]c.float) -> ^ComponentTransfer ---
+	component_transfer_new_discrete_c :: proc(n: c.uint, values: [^]c.float) -> ^ComponentTransfer ---
 	// Creates a new component transfer that applies
 	// a gamma transform.
 	//
@@ -1400,7 +1400,7 @@ foreign lib {
 	// </figure>
 	// return transfer: full, nullable: false
 	@(link_name = "gsk_component_transfer_new_table")
-	component_transfer_new_table :: proc(n: c.uint, values: [^]c.float) -> ^ComponentTransfer ---
+	component_transfer_new_table_c :: proc(n: c.uint, values: [^]c.float) -> ^ComponentTransfer ---
 	// Creates a copy of @other.
 	// return transfer: full, nullable: false
 	@(link_name = "gsk_component_transfer_copy")
@@ -2168,7 +2168,7 @@ foreign lib {
 	// You can specify a starting offset into the dash with
 	// [method@Gsk.Stroke.set_dash_offset].
 	@(link_name = "gsk_stroke_set_dash")
-	stroke_set_dash :: proc(self: ^Stroke, dash: [^]c.float, n_dash: c.size_t) ---
+	stroke_set_dash_c :: proc(self: ^Stroke, dash: [^]c.float, n_dash: c.size_t) ---
 	// Sets the offset into the dash pattern where dashing should begin.
 	//
 	// This is an offset into the length of the path, not an index into
@@ -2638,7 +2638,7 @@ foreign lib {
 	// that the gradient points up. Color stops are then added clockwise.
 	// return transfer: full, nullable: false
 	@(link_name = "gsk_conic_gradient_node_new")
-	conic_gradient_node_new :: proc(bounds: ^graphene.Rect, center: ^graphene.Point, rotation: c.float, color_stops: [^]ColorStop, n_color_stops: c.size_t) -> ^ConicGradientNode ---
+	conic_gradient_node_new_c :: proc(bounds: ^graphene.Rect, center: ^graphene.Point, rotation: c.float, color_stops: [^]ColorStop, n_color_stops: c.size_t) -> ^ConicGradientNode ---
 	// Retrieves the angle for the gradient in radians, normalized in [0, 2 * PI].
 	//
 	// The angle is starting at the top and going clockwise, as expressed
@@ -2669,7 +2669,7 @@ foreign lib {
 	// The new node will acquire a reference to each of the children.
 	// return transfer: full, nullable: false
 	@(link_name = "gsk_container_node_new")
-	container_node_new :: proc(children: [^]^RenderNode, n_children: c.uint) -> ^ContainerNode ---
+	container_node_new_c :: proc(children: [^]^RenderNode, n_children: c.uint) -> ^ContainerNode ---
 	// Gets one of the children of @container.
 	@(link_name = "gsk_container_node_get_child")
 	container_node_get_child :: proc(node: ^ContainerNode, idx: c.uint) -> ^RenderNode ---
@@ -2852,7 +2852,7 @@ foreign lib {
 	// renderer before using it.
 	// return transfer: full, nullable: false
 	@(link_name = "gsk_gl_shader_node_new")
-	gl_shader_node_new :: proc(shader: ^GLShader, bounds: ^graphene.Rect, args: ^glib.Bytes, children: [^]^RenderNode, n_children: c.uint) -> ^GLShaderNode ---
+	gl_shader_node_new_c :: proc(shader: ^GLShader, bounds: ^graphene.Rect, args: ^glib.Bytes, children: [^]^RenderNode, n_children: c.uint) -> ^GLShaderNode ---
 	// Gets args for the node.
 	@(link_name = "gsk_gl_shader_node_get_args")
 	gl_shader_node_get_args :: proc(node: ^GLShaderNode) -> ^glib.Bytes ---
@@ -2922,7 +2922,7 @@ foreign lib {
 	// points and color stops, and render that into the area given by @bounds.
 	// return transfer: full, nullable: false
 	@(link_name = "gsk_linear_gradient_node_new")
-	linear_gradient_node_new :: proc(bounds: ^graphene.Rect, start: ^graphene.Point, end: ^graphene.Point, color_stops: [^]ColorStop, n_color_stops: c.size_t) -> ^LinearGradientNode ---
+	linear_gradient_node_new_c :: proc(bounds: ^graphene.Rect, start: ^graphene.Point, end: ^graphene.Point, color_stops: [^]ColorStop, n_color_stops: c.size_t) -> ^LinearGradientNode ---
 	// Retrieves the color stops in the gradient.
 	@(link_name = "gsk_linear_gradient_node_get_color_stops")
 	linear_gradient_node_get_color_stops :: proc(node: ^LinearGradientNode, n_stops: ^c.size_t) -> [^]ColorStop ---
@@ -3028,7 +3028,7 @@ foreign lib {
 	// in horizontal orientation and by @vradius in vertical orientation.
 	// return transfer: full, nullable: false
 	@(link_name = "gsk_radial_gradient_node_new")
-	radial_gradient_node_new :: proc(bounds: ^graphene.Rect, center: ^graphene.Point, hradius: c.float, vradius: c.float, start: c.float, end: c.float, color_stops: [^]ColorStop, n_color_stops: c.size_t) -> ^RadialGradientNode ---
+	radial_gradient_node_new_c :: proc(bounds: ^graphene.Rect, center: ^graphene.Point, hradius: c.float, vradius: c.float, start: c.float, end: c.float, color_stops: [^]ColorStop, n_color_stops: c.size_t) -> ^RadialGradientNode ---
 	// Retrieves the center pointer for the gradient.
 	@(link_name = "gsk_radial_gradient_node_get_center")
 	radial_gradient_node_get_center :: proc(node: ^RadialGradientNode) -> ^graphene.Point ---
@@ -3221,7 +3221,7 @@ foreign lib {
 	// given by @bounds.
 	// return transfer: full, nullable: false
 	@(link_name = "gsk_repeating_linear_gradient_node_new")
-	repeating_linear_gradient_node_new :: proc(bounds: ^graphene.Rect, start: ^graphene.Point, end: ^graphene.Point, color_stops: [^]ColorStop, n_color_stops: c.size_t) -> ^RepeatingLinearGradientNode ---
+	repeating_linear_gradient_node_new_c :: proc(bounds: ^graphene.Rect, start: ^graphene.Point, end: ^graphene.Point, color_stops: [^]ColorStop, n_color_stops: c.size_t) -> ^RepeatingLinearGradientNode ---
 	@(link_name = "gsk_repeating_radial_gradient_node_get_type")
 	repeating_radial_gradient_node_get_type :: proc() -> c.size_t ---
 	// Creates a `GskRenderNode` that draws a repeating radial gradient.
@@ -3231,7 +3231,7 @@ foreign lib {
 	// in vertical orientation.
 	// return transfer: full, nullable: false
 	@(link_name = "gsk_repeating_radial_gradient_node_new")
-	repeating_radial_gradient_node_new :: proc(bounds: ^graphene.Rect, center: ^graphene.Point, hradius: c.float, vradius: c.float, start: c.float, end: c.float, color_stops: [^]ColorStop, n_color_stops: c.size_t) -> ^RepeatingRadialGradientNode ---
+	repeating_radial_gradient_node_new_c :: proc(bounds: ^graphene.Rect, center: ^graphene.Point, hradius: c.float, vradius: c.float, start: c.float, end: c.float, color_stops: [^]ColorStop, n_color_stops: c.size_t) -> ^RepeatingRadialGradientNode ---
 	@(link_name = "gsk_rounded_clip_node_get_type")
 	rounded_clip_node_get_type :: proc() -> c.size_t ---
 	// Creates a `GskRenderNode` that will clip the @child to the area
@@ -3254,7 +3254,7 @@ foreign lib {
 	// @shadows below it.
 	// return transfer: full, nullable: false
 	@(link_name = "gsk_shadow_node_new")
-	shadow_node_new :: proc(child: ^RenderNode, shadows: [^]Shadow, n_shadows: c.size_t) -> ^ShadowNode ---
+	shadow_node_new_c :: proc(child: ^RenderNode, shadows: [^]Shadow, n_shadows: c.size_t) -> ^ShadowNode ---
 	// Retrieves the child `GskRenderNode` of the shadow @node.
 	@(link_name = "gsk_shadow_node_get_child")
 	shadow_node_get_child :: proc(node: ^ShadowNode) -> ^RenderNode ---
@@ -3389,6 +3389,156 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name = "gsk_vulkan_renderer_new")
 	vulkan_renderer_new :: proc() -> ^Renderer ---
+}
+
+component_transfer_new_discrete_slice :: proc(values: []c.float) -> ^ComponentTransfer {
+	return component_transfer_new_discrete_c(c.uint(len(values)), raw_data(values))
+}
+component_transfer_new_discrete :: proc {
+	component_transfer_new_discrete_c,
+	component_transfer_new_discrete_slice,
+}
+component_transfer_new_table_slice :: proc(values: []c.float) -> ^ComponentTransfer {
+	return component_transfer_new_table_c(c.uint(len(values)), raw_data(values))
+}
+component_transfer_new_table :: proc {
+	component_transfer_new_table_c,
+	component_transfer_new_table_slice,
+}
+stroke_set_dash_slice :: proc(self: ^Stroke, dash: []c.float) {
+	stroke_set_dash_c(self, raw_data(dash), c.size_t(len(dash)))
+}
+stroke_set_dash :: proc {
+	stroke_set_dash_c,
+	stroke_set_dash_slice,
+}
+conic_gradient_node_new_slice :: proc(
+	bounds: ^graphene.Rect,
+	center: ^graphene.Point,
+	rotation: c.float,
+	color_stops: []ColorStop,
+) -> ^ConicGradientNode {
+	return conic_gradient_node_new_c(
+		bounds,
+		center,
+		rotation,
+		raw_data(color_stops),
+		c.size_t(len(color_stops)),
+	)
+}
+conic_gradient_node_new :: proc {
+	conic_gradient_node_new_c,
+	conic_gradient_node_new_slice,
+}
+container_node_new_slice :: proc(children: []^RenderNode) -> ^ContainerNode {
+	return container_node_new_c(raw_data(children), c.uint(len(children)))
+}
+container_node_new :: proc {
+	container_node_new_c,
+	container_node_new_slice,
+}
+gl_shader_node_new_slice :: proc(
+	shader: ^GLShader,
+	bounds: ^graphene.Rect,
+	args: ^glib.Bytes,
+	children: []^RenderNode,
+) -> ^GLShaderNode {
+	return gl_shader_node_new_c(shader, bounds, args, raw_data(children), c.uint(len(children)))
+}
+gl_shader_node_new :: proc {
+	gl_shader_node_new_c,
+	gl_shader_node_new_slice,
+}
+linear_gradient_node_new_slice :: proc(
+	bounds: ^graphene.Rect,
+	start: ^graphene.Point,
+	end: ^graphene.Point,
+	color_stops: []ColorStop,
+) -> ^LinearGradientNode {
+	return linear_gradient_node_new_c(
+		bounds,
+		start,
+		end,
+		raw_data(color_stops),
+		c.size_t(len(color_stops)),
+	)
+}
+linear_gradient_node_new :: proc {
+	linear_gradient_node_new_c,
+	linear_gradient_node_new_slice,
+}
+radial_gradient_node_new_slice :: proc(
+	bounds: ^graphene.Rect,
+	center: ^graphene.Point,
+	hradius: c.float,
+	vradius: c.float,
+	start: c.float,
+	end: c.float,
+	color_stops: []ColorStop,
+) -> ^RadialGradientNode {
+	return radial_gradient_node_new_c(
+		bounds,
+		center,
+		hradius,
+		vradius,
+		start,
+		end,
+		raw_data(color_stops),
+		c.size_t(len(color_stops)),
+	)
+}
+radial_gradient_node_new :: proc {
+	radial_gradient_node_new_c,
+	radial_gradient_node_new_slice,
+}
+repeating_linear_gradient_node_new_slice :: proc(
+	bounds: ^graphene.Rect,
+	start: ^graphene.Point,
+	end: ^graphene.Point,
+	color_stops: []ColorStop,
+) -> ^RepeatingLinearGradientNode {
+	return repeating_linear_gradient_node_new_c(
+		bounds,
+		start,
+		end,
+		raw_data(color_stops),
+		c.size_t(len(color_stops)),
+	)
+}
+repeating_linear_gradient_node_new :: proc {
+	repeating_linear_gradient_node_new_c,
+	repeating_linear_gradient_node_new_slice,
+}
+repeating_radial_gradient_node_new_slice :: proc(
+	bounds: ^graphene.Rect,
+	center: ^graphene.Point,
+	hradius: c.float,
+	vradius: c.float,
+	start: c.float,
+	end: c.float,
+	color_stops: []ColorStop,
+) -> ^RepeatingRadialGradientNode {
+	return repeating_radial_gradient_node_new_c(
+		bounds,
+		center,
+		hradius,
+		vradius,
+		start,
+		end,
+		raw_data(color_stops),
+		c.size_t(len(color_stops)),
+	)
+}
+repeating_radial_gradient_node_new :: proc {
+	repeating_radial_gradient_node_new_c,
+	repeating_radial_gradient_node_new_slice,
+}
+shadow_node_new_slice :: proc(child: ^RenderNode, shadows: []Shadow) -> ^ShadowNode {
+	return shadow_node_new_c(child, raw_data(shadows), c.size_t(len(shadows)))
+}
+shadow_node_new :: proc {
+	shadow_node_new_c,
+	shadow_node_new_slice,
 }
 
 PROP_GLSHADER_RESOURCE :: "resource"

@@ -923,7 +923,7 @@ foreign lib {
 	// addition.
 	// return transfer: full, nullable: false
 	@(link_name = "gdk_pixbuf_new_from_inline")
-	pixbuf_new_from_inline :: proc(data_length: c.int, data: [^]u8, copy_pixels: b32, error_: ^^glib.Error) -> ^Pixbuf ---
+	pixbuf_new_from_inline_c :: proc(data_length: c.int, data: [^]u8, copy_pixels: b32, error_: ^^glib.Error) -> ^Pixbuf ---
 	// Creates a new pixbuf by loading an image from an resource.
 	//
 	// The file format is detected automatically. If `NULL` is returned, then
@@ -1655,7 +1655,7 @@ foreign lib {
 	pixbuf_loader_set_size :: proc(loader: ^PixbufLoader, width: c.int, height: c.int) ---
 	// Parses the next `count` bytes in the given image buffer.
 	@(link_name = "gdk_pixbuf_loader_write")
-	pixbuf_loader_write :: proc(loader: ^PixbufLoader, buf: [^]u8, count: c.size_t, error_: ^^glib.Error) -> b32 ---
+	pixbuf_loader_write_c :: proc(loader: ^PixbufLoader, buf: [^]u8, count: c.size_t, error_: ^^glib.Error) -> b32 ---
 	// Parses the next contents of the given image buffer.
 	@(link_name = "gdk_pixbuf_loader_write_bytes")
 	pixbuf_loader_write_bytes :: proc(loader: ^PixbufLoader, buffer: ^glib.Bytes, error_: ^^glib.Error) -> b32 ---
@@ -1685,6 +1685,17 @@ foreign lib {
 	pixbuf_simple_anim_iter_get_type :: proc() -> c.size_t ---
 }
 
+pixbuf_new_from_inline_slice :: proc(
+	data: []u8,
+	copy_pixels: b32,
+	error_: ^^glib.Error,
+) -> ^Pixbuf {
+	return pixbuf_new_from_inline_c(c.int(len(data)), raw_data(data), copy_pixels, error_)
+}
+pixbuf_new_from_inline :: proc {
+	pixbuf_new_from_inline_c,
+	pixbuf_new_from_inline_slice,
+}
 pixbuf_new_from_xpm_data_strings :: proc(
 	data: []string,
 	allocator := context.temp_allocator,
@@ -1814,6 +1825,13 @@ pixbuf_savev_strings :: proc(
 pixbuf_savev :: proc {
 	pixbuf_savev_c,
 	pixbuf_savev_strings,
+}
+pixbuf_loader_write_slice :: proc(loader: ^PixbufLoader, buf: []u8, error_: ^^glib.Error) -> b32 {
+	return pixbuf_loader_write_c(loader, raw_data(buf), c.size_t(len(buf)), error_)
+}
+pixbuf_loader_write :: proc {
+	pixbuf_loader_write_c,
+	pixbuf_loader_write_slice,
 }
 
 SIGNAL_PIXBUFLOADER_AREA_PREPARED :: "area-prepared"

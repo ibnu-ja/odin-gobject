@@ -496,7 +496,7 @@ foreign lib {
 	// If @n_points is 0, the returned box is initialized with
 	// graphene_box_empty().
 	@(link_name = "graphene_box_init_from_points")
-	box_init_from_points :: proc(box: ^Box, n_points: c.uint, points: [^]Point3D) -> ^Box ---
+	box_init_from_points_c :: proc(box: ^Box, n_points: c.uint, points: [^]Point3D) -> ^Box ---
 	// Initializes the given #graphene_box_t with two vertices
 	// stored inside #graphene_vec3_t.
 	@(link_name = "graphene_box_init_from_vec3")
@@ -507,7 +507,7 @@ foreign lib {
 	// If @n_vectors is 0, the returned box is initialized with
 	// graphene_box_empty().
 	@(link_name = "graphene_box_init_from_vectors")
-	box_init_from_vectors :: proc(box: ^Box, n_vectors: c.uint, vectors: [^]Vec3) -> ^Box ---
+	box_init_from_vectors_c :: proc(box: ^Box, n_vectors: c.uint, vectors: [^]Vec3) -> ^Box ---
 	// Intersects the two given #graphene_box_t.
 	//
 	// If the two boxes do not intersect, @res will contain a degenerate box
@@ -1694,14 +1694,14 @@ foreign lib {
 	// The center of the sphere can either be specified, or will be center
 	// of the 3D volume that encompasses all @points.
 	@(link_name = "graphene_sphere_init_from_points")
-	sphere_init_from_points :: proc(s: ^Sphere, n_points: c.uint, points: [^]Point3D, center: ^Point3D) -> ^Sphere ---
+	sphere_init_from_points_c :: proc(s: ^Sphere, n_points: c.uint, points: [^]Point3D, center: ^Point3D) -> ^Sphere ---
 	// Initializes the given #graphene_sphere_t using the given array
 	// of 3D coordinates so that the sphere includes them.
 	//
 	// The center of the sphere can either be specified, or will be center
 	// of the 3D volume that encompasses all @vectors.
 	@(link_name = "graphene_sphere_init_from_vectors")
-	sphere_init_from_vectors :: proc(s: ^Sphere, n_vectors: c.uint, vectors: [^]Vec3, center: ^Point3D) -> ^Sphere ---
+	sphere_init_from_vectors_c :: proc(s: ^Sphere, n_vectors: c.uint, vectors: [^]Vec3, center: ^Point3D) -> ^Sphere ---
 	// Checks whether the sphere has a zero radius.
 	@(link_name = "graphene_sphere_is_empty")
 	sphere_is_empty :: proc(s: ^Sphere) -> b32 ---
@@ -2093,4 +2093,33 @@ foreign lib {
 	// of floating point values.
 	@(link_name = "graphene_vec4_to_float")
 	vec4_to_float :: proc(v: ^Vec4, dest: ^[4]c.float) ---
+}
+
+box_init_from_points_slice :: proc(box: ^Box, points: []Point3D) -> ^Box {
+	return box_init_from_points_c(box, c.uint(len(points)), raw_data(points))
+}
+box_init_from_points :: proc {
+	box_init_from_points_c,
+	box_init_from_points_slice,
+}
+box_init_from_vectors_slice :: proc(box: ^Box, vectors: []Vec3) -> ^Box {
+	return box_init_from_vectors_c(box, c.uint(len(vectors)), raw_data(vectors))
+}
+box_init_from_vectors :: proc {
+	box_init_from_vectors_c,
+	box_init_from_vectors_slice,
+}
+sphere_init_from_points_slice :: proc(s: ^Sphere, points: []Point3D, center: ^Point3D) -> ^Sphere {
+	return sphere_init_from_points_c(s, c.uint(len(points)), raw_data(points), center)
+}
+sphere_init_from_points :: proc {
+	sphere_init_from_points_c,
+	sphere_init_from_points_slice,
+}
+sphere_init_from_vectors_slice :: proc(s: ^Sphere, vectors: []Vec3, center: ^Point3D) -> ^Sphere {
+	return sphere_init_from_vectors_c(s, c.uint(len(vectors)), raw_data(vectors), center)
+}
+sphere_init_from_vectors :: proc {
+	sphere_init_from_vectors_c,
+	sphere_init_from_vectors_slice,
 }

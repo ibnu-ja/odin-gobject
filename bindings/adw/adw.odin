@@ -9373,7 +9373,7 @@ foreign lib {
 	//
 	// See [method@NavigationView.replace_with_tags].
 	@(link_name = "adw_navigation_view_replace")
-	navigation_view_replace :: proc(self: ^NavigationView, pages: [^]^NavigationPage, n_pages: c.int) ---
+	navigation_view_replace_c :: proc(self: ^NavigationView, pages: [^]^NavigationPage, n_pages: c.int) ---
 	// Replaces the current navigation stack with pages with the tags @tags.
 	//
 	// The last page becomes the visible page.
@@ -10115,7 +10115,7 @@ foreign lib {
 	//
 	// The [signal@Sidebar::drop] signal can be used to handle the drop.
 	@(link_name = "adw_sidebar_setup_drop_target")
-	sidebar_setup_drop_target :: proc(self: ^Sidebar, actions: gdk.DragAction, types: [^]c.size_t, n_types: c.size_t) ---
+	sidebar_setup_drop_target_c :: proc(self: ^Sidebar, actions: gdk.DragAction, types: [^]c.size_t, n_types: c.size_t) ---
 	@(link_name = "adw_sidebar_item_get_type")
 	sidebar_item_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwSidebarItem` with @title as its title.
@@ -11112,7 +11112,7 @@ foreign lib {
 	//
 	// The [signal@TabBar::extra-drag-drop] signal can be used to handle the drop.
 	@(link_name = "adw_tab_bar_setup_extra_drop_target")
-	tab_bar_setup_extra_drop_target :: proc(self: ^TabBar, actions: gdk.DragAction, types: [^]c.size_t, n_types: c.size_t) ---
+	tab_bar_setup_extra_drop_target_c :: proc(self: ^TabBar, actions: gdk.DragAction, types: [^]c.size_t, n_types: c.size_t) ---
 	@(link_name = "adw_tab_button_get_type")
 	tab_button_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwTabButton`.
@@ -11242,7 +11242,7 @@ foreign lib {
 	// The [signal@TabOverview::extra-drag-drop] signal can be used to handle the
 	// drop.
 	@(link_name = "adw_tab_overview_setup_extra_drop_target")
-	tab_overview_setup_extra_drop_target :: proc(self: ^TabOverview, actions: gdk.DragAction, types: [^]c.size_t, n_types: c.size_t) ---
+	tab_overview_setup_extra_drop_target_c :: proc(self: ^TabOverview, actions: gdk.DragAction, types: [^]c.size_t, n_types: c.size_t) ---
 	@(link_name = "adw_tab_page_get_type")
 	tab_page_get_type :: proc() -> c.size_t ---
 	// Gets the child of @self.
@@ -13156,6 +13156,13 @@ breakpoint_add_settersv :: proc {
 	breakpoint_add_settersv_c,
 	breakpoint_add_settersv_strings,
 }
+navigation_view_replace_slice :: proc(self: ^NavigationView, pages: []^NavigationPage) {
+	navigation_view_replace_c(self, raw_data(pages), c.int(len(pages)))
+}
+navigation_view_replace :: proc {
+	navigation_view_replace_c,
+	navigation_view_replace_slice,
+}
 navigation_view_replace_with_tags_strings :: proc(
 	self: ^NavigationView,
 	tags: []string,
@@ -13164,9 +13171,46 @@ navigation_view_replace_with_tags_strings :: proc(
 ) {
 	navigation_view_replace_with_tags_c(self, glib.cstrv(tags, allocator), n_tags)
 }
+navigation_view_replace_with_tags_slice :: proc(self: ^NavigationView, tags: []cstring) {
+	navigation_view_replace_with_tags_c(self, raw_data(tags), c.int(len(tags)))
+}
 navigation_view_replace_with_tags :: proc {
 	navigation_view_replace_with_tags_c,
 	navigation_view_replace_with_tags_strings,
+	navigation_view_replace_with_tags_slice,
+}
+sidebar_setup_drop_target_slice :: proc(
+	self: ^Sidebar,
+	actions: gdk.DragAction,
+	types: []c.size_t,
+) {
+	sidebar_setup_drop_target_c(self, actions, raw_data(types), c.size_t(len(types)))
+}
+sidebar_setup_drop_target :: proc {
+	sidebar_setup_drop_target_c,
+	sidebar_setup_drop_target_slice,
+}
+tab_bar_setup_extra_drop_target_slice :: proc(
+	self: ^TabBar,
+	actions: gdk.DragAction,
+	types: []c.size_t,
+) {
+	tab_bar_setup_extra_drop_target_c(self, actions, raw_data(types), c.size_t(len(types)))
+}
+tab_bar_setup_extra_drop_target :: proc {
+	tab_bar_setup_extra_drop_target_c,
+	tab_bar_setup_extra_drop_target_slice,
+}
+tab_overview_setup_extra_drop_target_slice :: proc(
+	self: ^TabOverview,
+	actions: gdk.DragAction,
+	types: []c.size_t,
+) {
+	tab_overview_setup_extra_drop_target_c(self, actions, raw_data(types), c.size_t(len(types)))
+}
+tab_overview_setup_extra_drop_target :: proc {
+	tab_overview_setup_extra_drop_target_c,
+	tab_overview_setup_extra_drop_target_slice,
 }
 
 SIGNAL_ABOUTDIALOG_ACTIVATE_LINK :: "activate-link"

@@ -178,25 +178,60 @@ callable_odin_name :: proc(
 	return escape_ident(name, r.allocator)
 }
 
-Cstrv_Overload :: struct {
-	odin_name:   string,
-	raw_name:    string,
-	wrap_name:   string,
-	wrap_params: string,
-	call_args:   string,
-	ret:         string,
+Proc_Overload_Wrapper :: struct {
+	name:   string,
+	params: string,
+	args:   string,
+}
+
+Proc_Overload_Group :: struct {
+	odin_name: string,
+	raw_name:  string,
+	ret:       string,
+	wrappers:  [dynamic]Proc_Overload_Wrapper,
 }
 
 @(private)
-build_cstrv_overload :: proc(
+is_int_type_name :: proc(t: string) -> bool {
+	switch t {
+	case "c.int",
+	     "c.uint",
+	     "c.long",
+	     "c.ulong",
+	     "c.size_t",
+	     "c.ssize_t",
+	     "c.int8_t",
+	     "c.uint8_t",
+	     "c.int16_t",
+	     "c.uint16_t",
+	     "c.int32_t",
+	     "c.uint32_t",
+	     "c.int64_t",
+	     "c.uint64_t",
+	     "i8",
+	     "u8",
+	     "i16",
+	     "u16",
+	     "i32",
+	     "u32",
+	     "i64",
+	     "u64",
+	     "int",
+	     "uint":
+		return true
+	}
+	return false
+}
+
+@(private)
+build_cstrv_wrapper :: proc(
 	r: ^Resolver,
 	ns_name: string,
 	cb: Gir_Callable,
 	odin_name: string,
-	ret: string,
 	used: ^map[string]bool,
 ) -> (
-	ov: Cstrv_Overload,
+	wrap: Proc_Overload_Wrapper,
 	ok: bool,
 ) {
 	if ns_name != "GLib" {
@@ -206,9 +241,6 @@ build_cstrv_overload :: proc(
 	}
 	has_cstrv := false
 	for p in cb.params {
-		if p.is_varargs {
-			return {}, false
-		}
 		is_out := p.direction == .Out || p.direction == .Inout
 		if !is_out && resolve_type_expr(r, ns_name, p.type_ref, false) == "[^]cstring" {
 			has_cstrv = true
@@ -218,12 +250,10 @@ build_cstrv_overload :: proc(
 		return {}, false
 	}
 
-	raw_name := fmt.aprintf("%s_c", odin_name, allocator = r.allocator)
 	wrap_name := fmt.aprintf("%s_strings", odin_name, allocator = r.allocator)
-	if used[raw_name] || used[wrap_name] {
+	if used[wrap_name] {
 		return {}, false
 	}
-	used[raw_name] = true
 	used[wrap_name] = true
 
 	cstrv_fn := "glib.cstrv"
@@ -301,13 +331,206 @@ build_cstrv_overload :: proc(
 	}
 	strings.write_string(&pb, "allocator := context.temp_allocator")
 
-	return Cstrv_Overload {
+	return Proc_Overload_Wrapper {
+			name = wrap_name,
+			params = strings.to_string(pb),
+			args = strings.to_string(ab),
+		},
+		true
+}
+
+@(private)
+build_slice_wrapper :: proc(
+	r: ^Resolver,
+	ns_name: string,
+	cb: Gir_Callable,
+	odin_name: string,
+	used: ^map[string]bool,
+) -> (
+	wrap: Proc_Overload_Wrapper,
+	ok: bool,
+) {
+	// Map array_param_idx -> len_param_idx, and track which len_param_idx are consumed.
+	arr_to_len := make(map[int]int, 4, r.allocator)
+	len_to_arr := make(map[int]int, 4, r.allocator)
+
+	for p, idx in cb.params {
+		if p.direction != .In || p.type_ref == nil || !p.type_ref.is_array {
+			continue
+		}
+		li := p.type_ref.length_index
+		if li < 0 || li >= len(cb.params) || li == idx {
+			continue
+		}
+		if _, dup := len_to_arr[li]; dup {
+			// Shared length parameter: skip this proc for simplicity.
+			return {}, false
+		}
+		lp := cb.params[li]
+		if lp.direction != .In || lp.is_varargs {
+			continue
+		}
+		ptype := resolve_type_expr(r, ns_name, p.type_ref, false)
+		ltype := resolve_type_expr(r, ns_name, lp.type_ref, false)
+		if !strings.has_prefix(ptype, "[^]") || !is_int_type_name(ltype) {
+			continue
+		}
+		arr_to_len[idx] = li
+		len_to_arr[li] = idx
+	}
+
+	if len(arr_to_len) == 0 {
+		return {}, false
+	}
+
+	wrap_name := fmt.aprintf("%s_slice", odin_name, allocator = r.allocator)
+	if used[wrap_name] {
+		return {}, false
+	}
+	used[wrap_name] = true
+
+	// Precompute Odin parameter names so len forwarding uses the exact array param name.
+	pnames := make([]string, len(cb.params), r.allocator)
+	used_names := make(map[string]bool, len(cb.params) + 2, r.allocator)
+	if cb.instance_param != nil {
+		iname := escape_ident(cb.instance_param.name, r.allocator)
+		if len(cb.instance_param.name) == 0 {
+			iname = "self"
+		}
+		used_names[iname] = true
+	}
+	for p, idx in cb.params {
+		pname := escape_ident(p.name, r.allocator)
+		if len(p.name) == 0 {
+			pname = fmt.aprintf("arg_%d", idx, allocator = r.allocator)
+		}
+		if used_names[pname] {
+			pname = fmt.aprintf("%s_%d", pname, idx, allocator = r.allocator)
+		}
+		used_names[pname] = true
+		pnames[idx] = pname
+	}
+
+	pb := strings.builder_make(r.allocator)
+	ab := strings.builder_make(r.allocator)
+	first_p := true
+	first_a := true
+
+	write_psep :: proc(pb: ^strings.Builder, first: ^bool) {
+		if !first^ {
+			strings.write_string(pb, ", ")
+		}
+		first^ = false
+	}
+	write_asep :: proc(ab: ^strings.Builder, first: ^bool) {
+		if !first^ {
+			strings.write_string(ab, ", ")
+		}
+		first^ = false
+	}
+
+	if cb.instance_param != nil {
+		iname := escape_ident(cb.instance_param.name, r.allocator)
+		if len(cb.instance_param.name) == 0 {
+			iname = "self"
+		}
+		itype := resolve_type_expr(r, ns_name, cb.instance_param.type_ref, false)
+		if len(itype) == 0 {
+			itype = "rawptr"
+		}
+		write_psep(&pb, &first_p)
+		fmt.sbprintf(&pb, "%s: %s", iname, itype)
+		write_asep(&ab, &first_a)
+		strings.write_string(&ab, iname)
+	}
+
+	for p, idx in cb.params {
+		pname := pnames[idx]
+		is_out := p.direction == .Out || p.direction == .Inout
+		ptype := resolve_type_expr(r, ns_name, p.type_ref, is_out)
+		if len(ptype) == 0 {
+			ptype = "rawptr"
+		}
+
+		if arr_idx, is_len := len_to_arr[idx]; is_len {
+			write_asep(&ab, &first_a)
+			fmt.sbprintf(&ab, "%s(len(%s))", ptype, pnames[arr_idx])
+			continue
+		}
+
+		if _, is_arr := arr_to_len[idx]; is_arr {
+			elem := ptype[3:] // strip "[^]"
+			write_psep(&pb, &first_p)
+			fmt.sbprintf(&pb, "%s: []%s", pname, elem)
+			write_asep(&ab, &first_a)
+			fmt.sbprintf(&ab, "raw_data(%s)", pname)
+			continue
+		}
+
+		write_psep(&pb, &first_p)
+		fmt.sbprintf(&pb, "%s: %s", pname, ptype)
+		write_asep(&ab, &first_a)
+		strings.write_string(&ab, pname)
+	}
+
+	if cb.throws {
+		write_psep(&pb, &first_p)
+		write_asep(&ab, &first_a)
+		if ns_name == "GLib" {
+			strings.write_string(&pb, "error_: ^^Error")
+		} else {
+			strings.write_string(&pb, "error_: ^^glib.Error")
+		}
+		strings.write_string(&ab, "error_")
+	}
+
+	return Proc_Overload_Wrapper {
+			name = wrap_name,
+			params = strings.to_string(pb),
+			args = strings.to_string(ab),
+		},
+		true
+}
+
+@(private)
+build_proc_overload_group :: proc(
+	r: ^Resolver,
+	ns_name: string,
+	cb: Gir_Callable,
+	odin_name: string,
+	ret: string,
+	used: ^map[string]bool,
+) -> (
+	grp: Proc_Overload_Group,
+	ok: bool,
+) {
+	for p in cb.params {
+		if p.is_varargs {
+			return {}, false
+		}
+	}
+	raw_name := fmt.aprintf("%s_c", odin_name, allocator = r.allocator)
+	if used[raw_name] {
+		return {}, false
+	}
+
+	wrappers := make([dynamic]Proc_Overload_Wrapper, 0, 2, r.allocator)
+	if sw, sok := build_cstrv_wrapper(r, ns_name, cb, odin_name, used); sok {
+		append(&wrappers, sw)
+	}
+	if lv, lok := build_slice_wrapper(r, ns_name, cb, odin_name, used); lok {
+		append(&wrappers, lv)
+	}
+	if len(wrappers) == 0 {
+		return {}, false
+	}
+
+	used[raw_name] = true
+	return Proc_Overload_Group {
 			odin_name = odin_name,
 			raw_name = raw_name,
-			wrap_name = wrap_name,
-			wrap_params = strings.to_string(pb),
-			call_args = strings.to_string(ab),
 			ret = ret,
+			wrappers = wrappers,
 		},
 		true
 }
@@ -319,7 +542,7 @@ emit_callable_decl :: proc(
 	cb: Gir_Callable,
 	used: ^map[string]bool,
 	seen_links: ^map[string]bool,
-	overloads: ^[dynamic]Cstrv_Overload = nil,
+	overloads: ^[dynamic]Proc_Overload_Group = nil,
 ) {
 	if len(cb.c_identifier) == 0 || !cb.introspectable {
 		return
@@ -352,9 +575,9 @@ emit_callable_decl :: proc(
 	ret := format_return_type(r, ns.name, cb.return_value)
 	decl_name := odin_name
 	if overloads != nil {
-		if ov, ok := build_cstrv_overload(r, ns.name, cb, odin_name, ret, used); ok {
-			decl_name = ov.raw_name
-			append(overloads, ov)
+		if grp, ok := build_proc_overload_group(r, ns.name, cb, odin_name, ret, used); ok {
+			decl_name = grp.raw_name
+			append(overloads, grp)
 		}
 	}
 	writer_linef(w, `@(link_name = "%s")`, cb.c_identifier)
@@ -412,7 +635,7 @@ emit_namespace_procs :: proc(
 	writer_indent(w)
 
 	seen_links := make(map[string]bool, 512, r.allocator)
-	overloads := make([dynamic]Cstrv_Overload, 0, 16, r.allocator)
+	overloads := make([dynamic]Proc_Overload_Group, 0, 16, r.allocator)
 
 	for cb in ns.functions {
 		emit_callable_decl(w, r, ns, cb, used, &seen_links, &overloads)
@@ -479,18 +702,22 @@ emit_namespace_procs :: proc(
 	writer_line(w, "}")
 	writer_blank(w)
 
-	for ov in overloads {
-		if len(ov.ret) > 0 {
-			writer_linef(w, "%s :: proc(%s) -> %s {{", ov.wrap_name, ov.wrap_params, ov.ret)
-			writer_linef(w, "	return %s(%s)", ov.raw_name, ov.call_args)
-		} else {
-			writer_linef(w, "%s :: proc(%s) {{", ov.wrap_name, ov.wrap_params)
-			writer_linef(w, "	%s(%s)", ov.raw_name, ov.call_args)
+	for grp in overloads {
+		for wr in grp.wrappers {
+			if len(grp.ret) > 0 {
+				writer_linef(w, "%s :: proc(%s) -> %s {{", wr.name, wr.params, grp.ret)
+				writer_linef(w, "	return %s(%s)", grp.raw_name, wr.args)
+			} else {
+				writer_linef(w, "%s :: proc(%s) {{", wr.name, wr.params)
+				writer_linef(w, "	%s(%s)", grp.raw_name, wr.args)
+			}
+			writer_line(w, "}")
 		}
-		writer_line(w, "}")
-		writer_linef(w, "%s :: proc {{", ov.odin_name)
-		writer_linef(w, "	%s,", ov.raw_name)
-		writer_linef(w, "	%s,", ov.wrap_name)
+		writer_linef(w, "%s :: proc {{", grp.odin_name)
+		writer_linef(w, "	%s,", grp.raw_name)
+		for wr in grp.wrappers {
+			writer_linef(w, "	%s,", wr.name)
+		}
 		writer_line(w, "}")
 	}
 	if len(overloads) > 0 {

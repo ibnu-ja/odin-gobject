@@ -4415,7 +4415,7 @@ foreign lib {
 	// back to a `PangoCoverage`.
 	// return transfer: full, nullable: true
 	@(link_name = "pango_coverage_from_bytes")
-	coverage_from_bytes :: proc(bytes: [^]u8, n_bytes: c.int) -> ^Coverage ---
+	coverage_from_bytes_c :: proc(bytes: [^]u8, n_bytes: c.int) -> ^Coverage ---
 	@(link_name = "pango_font_get_type")
 	font_get_type :: proc() -> c.size_t ---
 	// Returns a description of the font, with font size set in points.
@@ -4518,7 +4518,7 @@ foreign lib {
 	font_serialize :: proc(font: ^Font) -> ^glib.Bytes ---
 	// Frees an array of font descriptions.
 	@(link_name = "pango_font_descriptions_free")
-	font_descriptions_free :: proc(descs: [^]^FontDescription, n_descs: c.int) ---
+	font_descriptions_free_c :: proc(descs: [^]^FontDescription, n_descs: c.int) ---
 	// Loads data previously created via [method@Pango.Font.serialize].
 	//
 	// For a discussion of the supported format, see that function.
@@ -5453,6 +5453,21 @@ foreign lib {
 	// Sets the transformation matrix that will be applied when rendering.
 	@(link_name = "pango_renderer_set_matrix")
 	renderer_set_matrix :: proc(renderer: ^Renderer, matrix_: ^Matrix) ---
+}
+
+coverage_from_bytes_slice :: proc(bytes: []u8) -> ^Coverage {
+	return coverage_from_bytes_c(raw_data(bytes), c.int(len(bytes)))
+}
+coverage_from_bytes :: proc {
+	coverage_from_bytes_c,
+	coverage_from_bytes_slice,
+}
+font_descriptions_free_slice :: proc(descs: []^FontDescription) {
+	font_descriptions_free_c(raw_data(descs), c.int(len(descs)))
+}
+font_descriptions_free :: proc {
+	font_descriptions_free_c,
+	font_descriptions_free_slice,
 }
 
 PROP_FONTFAMILY_IS_MONOSPACE :: "is-monospace"

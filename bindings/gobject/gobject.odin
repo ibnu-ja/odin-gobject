@@ -3141,7 +3141,7 @@ foreign lib {
 	closure_invalidate :: proc(closure: ^Closure) ---
 	// Invokes the closure, i.e. executes the callback represented by the @closure.
 	@(link_name = "g_closure_invoke")
-	closure_invoke :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: [^]Value, invocation_hint: rawptr) ---
+	closure_invoke_c :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: [^]Value, invocation_hint: rawptr) ---
 	// Increments the reference count on a closure to force it staying
 	// alive while the caller holds a pointer to it.
 	// return transfer: full, nullable: false
@@ -3270,7 +3270,7 @@ foreign lib {
 	//  }
 	// ]|
 	@(link_name = "g_object_class_install_properties")
-	object_class_install_properties :: proc(oclass: ^ObjectClass, n_pspecs: c.uint, pspecs: [^]^ParamSpec) ---
+	object_class_install_properties_c :: proc(oclass: ^ObjectClass, n_pspecs: c.uint, pspecs: [^]^ParamSpec) ---
 	// Installs a new property.
 	//
 	// All properties should be installed during the class initializer.  It
@@ -3888,7 +3888,7 @@ foreign lib {
 	// which are not explicitly specified are set to their default values.
 	// return transfer: full, nullable: false
 	@(link_name = "g_object_newv")
-	object_newv :: proc(object_type: c.size_t, n_parameters: c.uint, parameters: [^]Parameter) -> ^Object ---
+	object_newv_c :: proc(object_type: c.size_t, n_parameters: c.uint, parameters: [^]Parameter) -> ^Object ---
 	// Creates a binding between @source_property on @source and @target_property
 	// on @target.
 	//
@@ -4424,6 +4424,38 @@ foreign lib {
 	type_plugin_use :: proc(plugin: ^TypePlugin) ---
 }
 
+closure_invoke_slice :: proc(
+	closure: ^Closure,
+	return_value: ^Value,
+	param_values: []Value,
+	invocation_hint: rawptr,
+) {
+	closure_invoke_c(
+		closure,
+		return_value,
+		c.uint(len(param_values)),
+		raw_data(param_values),
+		invocation_hint,
+	)
+}
+closure_invoke :: proc {
+	closure_invoke_c,
+	closure_invoke_slice,
+}
+object_class_install_properties_slice :: proc(oclass: ^ObjectClass, pspecs: []^ParamSpec) {
+	object_class_install_properties_c(oclass, c.uint(len(pspecs)), raw_data(pspecs))
+}
+object_class_install_properties :: proc {
+	object_class_install_properties_c,
+	object_class_install_properties_slice,
+}
+object_newv_slice :: proc(object_type: c.size_t, parameters: []Parameter) -> ^Object {
+	return object_newv_c(object_type, c.uint(len(parameters)), raw_data(parameters))
+}
+object_newv :: proc {
+	object_newv_c,
+	object_newv_slice,
+}
 object_getv_strings :: proc(
 	object: ^Object,
 	n_properties: c.uint,
