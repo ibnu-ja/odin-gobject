@@ -9,4 +9,3 @@ Bitmap :: struct {}
 Face :: distinct rawptr
 
 Library :: distinct rawptr
-

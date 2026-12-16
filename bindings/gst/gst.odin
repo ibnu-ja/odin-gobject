@@ -1,8 +1,8 @@
 package gst
 
-import "core:c"
 import glib "../glib"
 import gobject "../gobject"
+import "core:c"
 
 // Alias for #GstMapInfo to be used with g_auto():
 // ```c
@@ -1308,7 +1308,12 @@ DebugGraphDetails_Flag :: enum c.int {
 	FULL_PARAMS        = 4,
 }
 DebugGraphDetails :: bit_set[DebugGraphDetails_Flag;c.uint]
-DebugGraphDetails_ALL :: DebugGraphDetails{.MEDIA_TYPE, .CAPS_DETAILS, .NON_DEFAULT_PARAMS, .STATES}
+DebugGraphDetails_ALL :: DebugGraphDetails {
+	.MEDIA_TYPE,
+	.CAPS_DETAILS,
+	.NON_DEFAULT_PARAMS,
+	.STATES,
+}
 DebugGraphDetails_VERBOSE :: c.uint(0xffffffff)
 
 // The standard flags that an element may have.
@@ -1566,7 +1571,40 @@ MessageType_REDIRECT :: MessageType{.ERROR, .WARNING, .EXTENDED}
 MessageType_DEVICE_CHANGED :: MessageType{.EOS, .ERROR, .WARNING, .EXTENDED}
 MessageType_INSTANT_RATE_REQUEST :: MessageType{.INFO, .EXTENDED}
 MessageType_DEVICE_MONITOR_STARTED :: MessageType{.EOS, .INFO, .EXTENDED}
-MessageType_ANY :: MessageType{.EOS, .ERROR, .WARNING, .INFO, .TAG, .BUFFERING, .STATE_CHANGED, .STATE_DIRTY, .STEP_DONE, .CLOCK_PROVIDE, .CLOCK_LOST, .NEW_CLOCK, .STRUCTURE_CHANGE, .STREAM_STATUS, .APPLICATION, .ELEMENT, .SEGMENT_START, .SEGMENT_DONE, .DURATION_CHANGED, .LATENCY, .ASYNC_START, .ASYNC_DONE, .REQUEST_STATE, .STEP_START, .QOS, .PROGRESS, .TOC, .RESET_TIME, .STREAM_START, .NEED_CONTEXT, .HAVE_CONTEXT, .EXTENDED}
+MessageType_ANY :: MessageType {
+	.EOS,
+	.ERROR,
+	.WARNING,
+	.INFO,
+	.TAG,
+	.BUFFERING,
+	.STATE_CHANGED,
+	.STATE_DIRTY,
+	.STEP_DONE,
+	.CLOCK_PROVIDE,
+	.CLOCK_LOST,
+	.NEW_CLOCK,
+	.STRUCTURE_CHANGE,
+	.STREAM_STATUS,
+	.APPLICATION,
+	.ELEMENT,
+	.SEGMENT_START,
+	.SEGMENT_DONE,
+	.DURATION_CHANGED,
+	.LATENCY,
+	.ASYNC_START,
+	.ASYNC_DONE,
+	.REQUEST_STATE,
+	.STEP_START,
+	.QOS,
+	.PROGRESS,
+	.TOC,
+	.RESET_TIME,
+	.STREAM_START,
+	.NEED_CONTEXT,
+	.HAVE_CONTEXT,
+	.EXTENDED,
+}
 
 // Extra metadata flags.
 MetaFlags_Flag :: enum c.int {
@@ -1734,7 +1772,14 @@ PadProbeType_BLOCK_DOWNSTREAM :: PadProbeType{.BLOCK, .BUFFER, .BUFFER_LIST, .EV
 PadProbeType_BLOCK_UPSTREAM :: PadProbeType{.BLOCK, .EVENT_UPSTREAM}
 PadProbeType_EVENT_BOTH :: PadProbeType{.EVENT_DOWNSTREAM, .EVENT_UPSTREAM}
 PadProbeType_QUERY_BOTH :: PadProbeType{.QUERY_DOWNSTREAM, .QUERY_UPSTREAM}
-PadProbeType_ALL_BOTH :: PadProbeType{.BUFFER, .BUFFER_LIST, .EVENT_DOWNSTREAM, .EVENT_UPSTREAM, .QUERY_DOWNSTREAM, .QUERY_UPSTREAM}
+PadProbeType_ALL_BOTH :: PadProbeType {
+	.BUFFER,
+	.BUFFER_LIST,
+	.EVENT_DOWNSTREAM,
+	.EVENT_UPSTREAM,
+	.QUERY_DOWNSTREAM,
+	.QUERY_UPSTREAM,
+}
 PadProbeType_SCHEDULING :: PadProbeType{.PUSH, .PULL}
 
 // Flags for the padtemplate
@@ -2034,7 +2079,11 @@ TracerValueFlags_NONE :: TracerValueFlags{}
 
 // The aggregator function will combine the parameters from @params0 and @param1
 // and write the result back into @aggregated_params.
-AllocationMetaParamsAggregator :: #type proc "c" (aggregated_params: ^^Structure, params0: ^Structure, params1: ^Structure) -> b32
+AllocationMetaParamsAggregator :: #type proc "c" (
+	aggregated_params: ^^Structure,
+	params0: ^Structure,
+	params1: ^Structure,
+) -> b32
 
 // A function that will be called from gst_buffer_foreach_meta(). The @meta
 // field will point to a the reference of the meta.
@@ -2084,27 +2133,58 @@ CallAsyncFunc :: #type proc "c" (user_data: rawptr)
 // A function that will be called in gst_caps_filter_and_map_in_place().
 // The function may modify @features and @structure, and both will be
 // removed from the caps if %FALSE is returned.
-CapsFilterMapFunc :: #type proc "c" (features: ^CapsFeatures, structure: ^Structure, user_data: rawptr) -> b32
+CapsFilterMapFunc :: #type proc "c" (
+	features: ^CapsFeatures,
+	structure: ^Structure,
+	user_data: rawptr,
+) -> b32
 
 // A function that will be called in gst_caps_foreach(). The function may
 // not modify @features or @structure.
-CapsForeachFunc :: #type proc "c" (features: ^CapsFeatures, structure: ^Structure, user_data: rawptr) -> b32
+CapsForeachFunc :: #type proc "c" (
+	features: ^CapsFeatures,
+	structure: ^Structure,
+	user_data: rawptr,
+) -> b32
 
 // A function that will be called in gst_caps_map_in_place(). The function
 // may modify @features and @structure.
-CapsMapFunc :: #type proc "c" (features: ^CapsFeatures, structure: ^Structure, user_data: rawptr) -> b32
+CapsMapFunc :: #type proc "c" (
+	features: ^CapsFeatures,
+	structure: ^Structure,
+	user_data: rawptr,
+) -> b32
 
 // The function prototype of the callback.
-ClockCallback :: #type proc "c" (clock: ^Clock, time: ClockTime, id: ClockID, user_data: rawptr) -> b32
+ClockCallback :: #type proc "c" (
+	clock: ^Clock,
+	time: ClockTime,
+	id: ClockID,
+	user_data: rawptr,
+) -> b32
 
 // FIXME(2.0): remove, this is unused
-ControlBindingConvert :: #type proc "c" (binding: ^ControlBinding, src_value: c.double, dest_value: ^gobject.Value)
+ControlBindingConvert :: #type proc "c" (
+	binding: ^ControlBinding,
+	src_value: c.double,
+	dest_value: ^gobject.Value,
+)
 
 // Function for returning a value for a given timestamp.
-ControlSourceGetValue :: #type proc "c" (self: ^ControlSource, timestamp: ClockTime, value: ^c.double) -> b32
+ControlSourceGetValue :: #type proc "c" (
+	self: ^ControlSource,
+	timestamp: ClockTime,
+	value: ^c.double,
+) -> b32
 
 // Function for returning an array of values starting at a given timestamp.
-ControlSourceGetValueArray :: #type proc "c" (self: ^ControlSource, timestamp: ClockTime, interval: ClockTime, n_values: c.uint, values: ^c.double) -> b32
+ControlSourceGetValueArray :: #type proc "c" (
+	self: ^ControlSource,
+	timestamp: ClockTime,
+	interval: ClockTime,
+	n_values: c.uint,
+	values: ^c.double,
+) -> b32
 
 // Function called for each @meta in @buffer as a result of performing a
 // transformation that yields @transbuf. Additional @type specific transform
@@ -2113,7 +2193,14 @@ ControlSourceGetValueArray :: #type proc "c" (self: ^ControlSource, timestamp: C
 // Implementations should check the @type of the transform and parse
 // additional type specific fields in @data that should be used to update
 // the metadata on @transbuf.
-CustomMetaTransformFunction :: #type proc "c" (transbuf: ^Buffer, meta: ^CustomMeta, buffer: ^Buffer, type_: glib.Quark, data: rawptr, user_data: rawptr) -> b32
+CustomMetaTransformFunction :: #type proc "c" (
+	transbuf: ^Buffer,
+	meta: ^CustomMeta,
+	buffer: ^Buffer,
+	type_: glib.Quark,
+	data: rawptr,
+	user_data: rawptr,
+) -> b32
 
 // we define this to avoid a compiler warning regarding a cast from a function
 // pointer to a void pointer
@@ -2133,7 +2220,11 @@ ElementForeachPadFunc :: #type proc "c" (element: ^Element, pad: ^Pad, user_data
 IteratorCopyFunction :: #type proc "c" (it: ^Iterator, copy_: ^Iterator)
 
 // A function to be passed to gst_iterator_fold().
-IteratorFoldFunction :: #type proc "c" (item: ^gobject.Value, ret: ^gobject.Value, user_data: rawptr) -> b32
+IteratorFoldFunction :: #type proc "c" (
+	item: ^gobject.Value,
+	ret: ^gobject.Value,
+	user_data: rawptr,
+) -> b32
 
 // A function that is called by gst_iterator_foreach() for every element.
 IteratorForeachFunction :: #type proc "c" (item: ^gobject.Value, user_data: rawptr)
@@ -2173,7 +2264,16 @@ IteratorResyncFunction :: #type proc "c" (it: ^Iterator)
 // Function prototype for a logging function that can be registered with
 // gst_debug_add_log_function().
 // Use G_GNUC_NO_INSTRUMENT on that function.
-LogFunction :: #type proc "c" (category: ^DebugCategory, level: DebugLevel, file: cstring, function: cstring, line: c.int, object: ^gobject.Object, message: ^DebugMessage, user_data: rawptr)
+LogFunction :: #type proc "c" (
+	category: ^DebugCategory,
+	level: DebugLevel,
+	file: cstring,
+	function: cstring,
+	line: c.int,
+	object: ^gobject.Object,
+	message: ^DebugMessage,
+	user_data: rawptr,
+)
 
 // Copy @size bytes from @mem starting at @offset and return them wrapped in a
 // new GstMemory object.
@@ -2211,7 +2311,13 @@ MetaClearFunction :: #type proc "c" (buffer: ^Buffer, meta: ^Meta)
 
 // Recreate a #GstMeta from serialized data returned by
 // #GstMetaSerializeFunction and add it to @buffer.
-MetaDeserializeFunction :: #type proc "c" (info: ^MetaInfo, buffer: ^Buffer, data: ^u8, size: c.size_t, version: u8) -> ^Meta
+MetaDeserializeFunction :: #type proc "c" (
+	info: ^MetaInfo,
+	buffer: ^Buffer,
+	data: ^u8,
+	size: c.size_t,
+	version: u8,
+) -> ^Meta
 
 // Function called when @meta is freed in @buffer.
 MetaFreeFunction :: #type proc "c" (meta: ^Meta, buffer: ^Buffer)
@@ -2225,7 +2331,11 @@ MetaInitFunction :: #type proc "c" (meta: ^Meta, params: rawptr, buffer: ^Buffer
 // By default version is set to 0, it should be bumped if incompatible changes
 // are made to the format so %GstMetaDeserializeFunction can deserialize each
 // version.
-MetaSerializeFunction :: #type proc "c" (meta: ^Meta, data: ^ByteArrayInterface, version: ^u8) -> b32
+MetaSerializeFunction :: #type proc "c" (
+	meta: ^Meta,
+	data: ^ByteArrayInterface,
+	version: ^u8,
+) -> b32
 
 // Function called for each @meta in @buffer as a result of performing a
 // transformation on @transbuf. Additional @type specific transform data
@@ -2234,7 +2344,13 @@ MetaSerializeFunction :: #type proc "c" (meta: ^Meta, data: ^ByteArrayInterface,
 // Implementations should check the @type of the transform and parse
 // additional type specific fields in @data that should be used to update
 // the metadata on @transbuf.
-MetaTransformFunction :: #type proc "c" (transbuf: ^Buffer, meta: ^Meta, buffer: ^Buffer, type_: glib.Quark, data: rawptr) -> b32
+MetaTransformFunction :: #type proc "c" (
+	transbuf: ^Buffer,
+	meta: ^Meta,
+	buffer: ^Buffer,
+	type_: glib.Quark,
+	data: rawptr,
+) -> b32
 
 // Function prototype for methods to create copies of instances.
 MiniObjectCopyFunction :: #type proc "c" (obj: ^MiniObject) -> ^MiniObject
@@ -2265,7 +2381,12 @@ ObjectCallAsyncFunc :: #type proc "c" (object: ^Object, user_data: rawptr)
 PadActivateFunction :: #type proc "c" (pad: ^Pad, parent: ^Object) -> b32
 
 // The prototype of the push and pull activate functions.
-PadActivateModeFunction :: #type proc "c" (pad: ^Pad, parent: ^Object, mode: PadMode, active: b32) -> b32
+PadActivateModeFunction :: #type proc "c" (
+	pad: ^Pad,
+	parent: ^Object,
+	mode: PadMode,
+	active: b32,
+) -> b32
 
 // A function that will be called on sinkpads when chaining buffers.
 // The function typically processes the data contained in the buffer and
@@ -2287,7 +2408,11 @@ PadChainFunction :: #type proc "c" (pad: ^Pad, parent: ^Object, buffer: ^Buffer)
 //
 // When a chainlist function detects an error in the data stream, it must
 // post an error on the bus and return an appropriate #GstFlowReturn value.
-PadChainListFunction :: #type proc "c" (pad: ^Pad, parent: ^Object, list: ^BufferList) -> FlowReturn
+PadChainListFunction :: #type proc "c" (
+	pad: ^Pad,
+	parent: ^Object,
+	list: ^BufferList,
+) -> FlowReturn
 
 // Function signature to handle an event for the pad.
 //
@@ -2336,7 +2461,13 @@ PadForwardFunction :: #type proc "c" (pad: ^Pad, user_data: rawptr) -> b32
 // When this function is called with a -1 @length, a buffer with a default
 // optimal length is returned in @buffer. The length might depend on the value
 // of @offset.
-PadGetRangeFunction :: #type proc "c" (pad: ^Pad, parent: ^Object, offset: u64, length: c.uint, buffer: ^^Buffer) -> FlowReturn
+PadGetRangeFunction :: #type proc "c" (
+	pad: ^Pad,
+	parent: ^Object,
+	offset: u64,
+	length: c.uint,
+	buffer: ^^Buffer,
+) -> FlowReturn
 
 // The signature of the internal pad link iterator function.
 PadIterIntLinkFunction :: #type proc "c" (pad: ^Pad, parent: ^Object) -> ^Iterator
@@ -2348,7 +2479,11 @@ PadLinkFunction :: #type proc "c" (pad: ^Pad, parent: ^Object, peer: ^Pad) -> Pa
 // blocking type.
 //
 // The callback is allowed to modify the data pointer in @info.
-PadProbeCallback :: #type proc "c" (pad: ^Pad, info: ^PadProbeInfo, user_data: rawptr) -> PadProbeReturn
+PadProbeCallback :: #type proc "c" (
+	pad: ^Pad,
+	info: ^PadProbeInfo,
+	user_data: rawptr,
+) -> PadProbeReturn
 
 // The signature of the query function.
 PadQueryFunction :: #type proc "c" (pad: ^Pad, parent: ^Object, query: ^Query) -> b32
@@ -2362,7 +2497,11 @@ PadQueryFunction :: #type proc "c" (pad: ^Pad, parent: ^Object, query: ^Query) -
 // @event can be replaced by assigning a new reference to it.
 // This function is responsible for unreffing the old event when
 // removing or modifying.
-PadStickyEventsForeachFunction :: #type proc "c" (pad: ^Pad, event: ^^Event, user_data: rawptr) -> b32
+PadStickyEventsForeachFunction :: #type proc "c" (
+	pad: ^Pad,
+	event: ^^Event,
+	user_data: rawptr,
+) -> b32
 
 // Function signature to handle a unlinking the pad prom its peer.
 //
@@ -2396,28 +2535,52 @@ PromiseChangeFunc :: #type proc "c" (promise: ^Promise, user_data: rawptr)
 // A function that will be called in gst_structure_filter_and_map_in_place().
 // The function may modify @value, and the value will be removed from
 // the structure if %FALSE is returned.
-StructureFilterMapFunc :: #type proc "c" (field_id: glib.Quark, value: ^gobject.Value, user_data: rawptr) -> b32
+StructureFilterMapFunc :: #type proc "c" (
+	field_id: glib.Quark,
+	value: ^gobject.Value,
+	user_data: rawptr,
+) -> b32
 
 // A function that will be called in gst_structure_filter_and_map_in_place_id_str().
 // The function may modify @value, and the value will be removed from the
 // structure if %FALSE is returned.
-StructureFilterMapIdStrFunc :: #type proc "c" (fieldname: ^IdStr, value: ^gobject.Value, user_data: rawptr) -> b32
+StructureFilterMapIdStrFunc :: #type proc "c" (
+	fieldname: ^IdStr,
+	value: ^gobject.Value,
+	user_data: rawptr,
+) -> b32
 
 // A function that will be called in gst_structure_foreach(). The function may
 // not modify @value.
-StructureForeachFunc :: #type proc "c" (field_id: glib.Quark, value: ^gobject.Value, user_data: rawptr) -> b32
+StructureForeachFunc :: #type proc "c" (
+	field_id: glib.Quark,
+	value: ^gobject.Value,
+	user_data: rawptr,
+) -> b32
 
 // A function that will be called in gst_structure_foreach_id_str(). The
 // function may not modify @value.
-StructureForeachIdStrFunc :: #type proc "c" (fieldname: ^IdStr, value: ^gobject.Value, user_data: rawptr) -> b32
+StructureForeachIdStrFunc :: #type proc "c" (
+	fieldname: ^IdStr,
+	value: ^gobject.Value,
+	user_data: rawptr,
+) -> b32
 
 // A function that will be called in gst_structure_map_in_place(). The function
 // may modify @value.
-StructureMapFunc :: #type proc "c" (field_id: glib.Quark, value: ^gobject.Value, user_data: rawptr) -> b32
+StructureMapFunc :: #type proc "c" (
+	field_id: glib.Quark,
+	value: ^gobject.Value,
+	user_data: rawptr,
+) -> b32
 
 // A function that will be called in gst_structure_map_in_place_id_str(). The
 // function may modify @value.
-StructureMapIdStrFunc :: #type proc "c" (fieldname: ^IdStr, value: ^gobject.Value, user_data: rawptr) -> b32
+StructureMapIdStrFunc :: #type proc "c" (
+	fieldname: ^IdStr,
+	value: ^gobject.Value,
+	user_data: rawptr,
+) -> b32
 
 // A function that will be called in gst_tag_list_foreach(). The function may
 // not modify the tag list.
@@ -2447,7 +2610,11 @@ ValueCompareFunc :: #type proc "c" (value1: ^gobject.Value, value2: ^gobject.Val
 ValueDeserializeFunc :: #type proc "c" (dest: ^gobject.Value, s: cstring) -> b32
 
 // Used by gst_value_deserialize_with_pspec() to parse a non-binary form into the #GValue.
-ValueDeserializeWithPSpecFunc :: #type proc "c" (dest: ^gobject.Value, s: cstring, pspec: ^gobject.ParamSpec) -> b32
+ValueDeserializeWithPSpecFunc :: #type proc "c" (
+	dest: ^gobject.Value,
+	s: cstring,
+	pspec: ^gobject.ParamSpec,
+) -> b32
 
 // Used by gst_value_hash() to calculate a hash of @value.
 ValueHashFunc :: #type proc "c" (value: ^gobject.Value, res: ^c.uint) -> b32
@@ -2460,24 +2627,28 @@ ValueSerializeFunc :: #type proc "c" (value1: ^gobject.Value) -> cstring
 // Parameters to control the allocation of memory
 AllocationParams :: struct {
 	// flags to control allocation
-	flags: MemoryFlags,
+	flags:         MemoryFlags,
 	// the desired alignment of the memory
-	align: c.size_t,
+	align:         c.size_t,
 	// the desired prefix
-	prefix: c.size_t,
+	prefix:        c.size_t,
 	// the desired padding
-	padding: c.size_t,
+	padding:       c.size_t,
 	_gst_reserved: [4]rawptr,
 }
 
 // The #GstAllocator is used to create new memory.
 AllocatorClass :: struct {
 	// Object parent class
-	object_class: ObjectClass,
+	object_class:  ObjectClass,
 	// implementation that acquires memory
-	alloc: #type proc "c" (allocator: ^Allocator, size: c.size_t, params: ^AllocationParams) -> ^Memory,
+	alloc:         #type proc "c" (
+		allocator: ^Allocator,
+		size: c.size_t,
+		params: ^AllocationParams,
+	) -> ^Memory,
 	// implementation that releases memory
-	free: #type proc "c" (allocator: ^Allocator, memory: ^Memory),
+	free:          #type proc "c" (allocator: ^Allocator, memory: ^Memory),
 	_gst_reserved: [4]rawptr,
 }
 
@@ -2500,17 +2671,17 @@ AtomicQueue :: struct {}
 // #GstBin::deep-element-added signal is emitted on all parents.
 BinClass :: struct {
 	// bin parent class
-	parent_class: ElementClass,
-	pool: ^glib.ThreadPool,
-	element_added: #type proc "c" (bin: ^Bin, child: ^Element),
-	element_removed: #type proc "c" (bin: ^Bin, child: ^Element),
-	add_element: #type proc "c" (bin: ^Bin, element: ^Element) -> b32,
-	remove_element: #type proc "c" (bin: ^Bin, element: ^Element) -> b32,
-	handle_message: #type proc "c" (bin: ^Bin, message: ^Message),
-	do_latency: #type proc "c" (bin: ^Bin) -> b32,
-	deep_element_added: #type proc "c" (bin: ^Bin, sub_bin: ^Bin, child: ^Element),
+	parent_class:         ElementClass,
+	pool:                 ^glib.ThreadPool,
+	element_added:        #type proc "c" (bin: ^Bin, child: ^Element),
+	element_removed:      #type proc "c" (bin: ^Bin, child: ^Element),
+	add_element:          #type proc "c" (bin: ^Bin, element: ^Element) -> b32,
+	remove_element:       #type proc "c" (bin: ^Bin, element: ^Element) -> b32,
+	handle_message:       #type proc "c" (bin: ^Bin, message: ^Message),
+	do_latency:           #type proc "c" (bin: ^Bin) -> b32,
+	deep_element_added:   #type proc "c" (bin: ^Bin, sub_bin: ^Bin, child: ^Element),
 	deep_element_removed: #type proc "c" (bin: ^Bin, sub_bin: ^Bin, child: ^Element),
-	_gst_reserved: [2]rawptr,
+	_gst_reserved:        [2]rawptr,
 }
 
 BinPrivate :: struct {}
@@ -2608,27 +2779,27 @@ Buffer :: struct {
 	// the parent structure
 	mini_object: MiniObject,
 	// pointer to the pool owner of the buffer
-	pool: ^BufferPool,
+	pool:        ^BufferPool,
 	// presentation timestamp of the buffer, can be #GST_CLOCK_TIME_NONE when the
 	//     pts is not known or relevant. The pts contains the timestamp when the
 	//     media should be presented to the user.
-	pts: ClockTime,
+	pts:         ClockTime,
 	// decoding timestamp of the buffer, can be #GST_CLOCK_TIME_NONE when the
 	//     dts is not known or relevant. The dts contains the timestamp when the
 	//     media should be processed.
-	dts: ClockTime,
+	dts:         ClockTime,
 	// duration in time of the buffer data, can be #GST_CLOCK_TIME_NONE
 	//     when the duration is not known or relevant.
-	duration: ClockTime,
+	duration:    ClockTime,
 	// a media specific offset for the buffer data.
 	//     For video frames, this is the frame number of this buffer.
 	//     For audio samples, this is the offset of the first sample in this buffer.
 	//     For file data or compressed data this is the byte offset of the first
 	//       byte in this buffer.
-	offset: u64,
+	offset:      u64,
 	// the last offset contained in this buffer. It has the same
 	//     format as @offset.
-	offset_end: u64,
+	offset_end:  u64,
 }
 
 // Buffer lists are an object containing a list of buffers.
@@ -2649,32 +2820,40 @@ BufferList :: struct {}
 // return.
 BufferPoolAcquireParams :: struct {
 	// the format of @start and @stop
-	format: Format,
+	format:        Format,
 	// the start position
-	start: i64,
+	start:         i64,
 	// the stop position
-	stop: i64,
+	stop:          i64,
 	// additional flags
-	flags: BufferPoolAcquireFlags,
+	flags:         BufferPoolAcquireFlags,
 	_gst_reserved: [4]rawptr,
 }
 
 // The #GstBufferPool class.
 BufferPoolClass :: struct {
 	// Object parent class
-	object_class: ObjectClass,
-	get_options: #type proc "c" (pool: ^BufferPool) -> [^]cstring,
-	set_config: #type proc "c" (pool: ^BufferPool, config: ^Structure) -> b32,
-	start: #type proc "c" (pool: ^BufferPool) -> b32,
-	stop: #type proc "c" (pool: ^BufferPool) -> b32,
-	acquire_buffer: #type proc "c" (pool: ^BufferPool, buffer: ^^Buffer, params: ^BufferPoolAcquireParams) -> FlowReturn,
-	alloc_buffer: #type proc "c" (pool: ^BufferPool, buffer: ^^Buffer, params: ^BufferPoolAcquireParams) -> FlowReturn,
-	reset_buffer: #type proc "c" (pool: ^BufferPool, buffer: ^Buffer),
+	object_class:   ObjectClass,
+	get_options:    #type proc "c" (pool: ^BufferPool) -> [^]cstring,
+	set_config:     #type proc "c" (pool: ^BufferPool, config: ^Structure) -> b32,
+	start:          #type proc "c" (pool: ^BufferPool) -> b32,
+	stop:           #type proc "c" (pool: ^BufferPool) -> b32,
+	acquire_buffer: #type proc "c" (
+		pool: ^BufferPool,
+		buffer: ^^Buffer,
+		params: ^BufferPoolAcquireParams,
+	) -> FlowReturn,
+	alloc_buffer:   #type proc "c" (
+		pool: ^BufferPool,
+		buffer: ^^Buffer,
+		params: ^BufferPoolAcquireParams,
+	) -> FlowReturn,
+	reset_buffer:   #type proc "c" (pool: ^BufferPool, buffer: ^Buffer),
 	release_buffer: #type proc "c" (pool: ^BufferPool, buffer: ^Buffer),
-	free_buffer: #type proc "c" (pool: ^BufferPool, buffer: ^Buffer),
-	flush_start: #type proc "c" (pool: ^BufferPool),
-	flush_stop: #type proc "c" (pool: ^BufferPool),
-	_gst_reserved: [2]rawptr,
+	free_buffer:    #type proc "c" (pool: ^BufferPool, buffer: ^Buffer),
+	flush_start:    #type proc "c" (pool: ^BufferPool),
+	flush_stop:     #type proc "c" (pool: ^BufferPool),
+	_gst_reserved:  [2]rawptr,
 }
 
 BufferPoolPrivate :: struct {}
@@ -2682,9 +2861,9 @@ BufferPoolPrivate :: struct {}
 // GStreamer bus class.
 BusClass :: struct {
 	// the parent class structure
-	parent_class: ObjectClass,
-	message: #type proc "c" (bus: ^Bus, message: ^Message),
-	sync_message: #type proc "c" (bus: ^Bus, message: ^Message),
+	parent_class:  ObjectClass,
+	message:       #type proc "c" (bus: ^Bus, message: ^Message),
+	sync_message:  #type proc "c" (bus: ^Bus, message: ^Message),
 	_gst_reserved: [4]rawptr,
 }
 
@@ -2699,11 +2878,11 @@ BusPrivate :: struct {}
 // array cannot grow.
 ByteArrayInterface :: struct {
 	// A pointer to an array of bytes.
-	data: ^u8,
+	data:          ^u8,
 	// Number of bytes in @data.
-	len_: c.size_t,
+	len_:          c.size_t,
 	// Reallocate @data.
-	resize: #type proc "c" (self: ^ByteArrayInterface, length: c.size_t) -> b32,
+	resize:        #type proc "c" (self: ^ByteArrayInterface, length: c.size_t) -> b32,
 	_gst_reserved: [4]rawptr,
 }
 
@@ -2770,32 +2949,48 @@ CapsFeatures :: struct {}
 // #GstChildProxy interface.
 ChildProxyInterface :: struct {
 	// parent interface type.
-	parent: gobject.TypeInterface,
+	parent:             gobject.TypeInterface,
 	// Fetch a child object by name
-	get_child_by_name: #type proc "c" (parent: ^ChildProxy, name: cstring) -> ^gobject.Object,
+	get_child_by_name:  #type proc "c" (parent: ^ChildProxy, name: cstring) -> ^gobject.Object,
 	// Fetch a child object by index
 	get_child_by_index: #type proc "c" (parent: ^ChildProxy, index: c.uint) -> ^gobject.Object,
 	// Get the number of children in @parent
 	get_children_count: #type proc "c" (parent: ^ChildProxy) -> c.uint,
 	// Called when @child is added to @parent
-	child_added: #type proc "c" (parent: ^ChildProxy, child: ^gobject.Object, name: cstring),
+	child_added:        #type proc "c" (
+		parent: ^ChildProxy,
+		child: ^gobject.Object,
+		name: cstring,
+	),
 	// Called when @child is removed from @parent
-	child_removed: #type proc "c" (parent: ^ChildProxy, child: ^gobject.Object, name: cstring),
-	_gst_reserved: [4]rawptr,
+	child_removed:      #type proc "c" (
+		parent: ^ChildProxy,
+		child: ^gobject.Object,
+		name: cstring,
+	),
+	_gst_reserved:      [4]rawptr,
 }
 
 // GStreamer clock class. Override the vmethods to implement the clock
 // functionality.
 ClockClass :: struct {
 	// the parent class structure
-	parent_class: ObjectClass,
-	change_resolution: #type proc "c" (clock: ^Clock, old_resolution: ClockTime, new_resolution: ClockTime) -> ClockTime,
-	get_resolution: #type proc "c" (clock: ^Clock) -> ClockTime,
+	parent_class:      ObjectClass,
+	change_resolution: #type proc "c" (
+		clock: ^Clock,
+		old_resolution: ClockTime,
+		new_resolution: ClockTime,
+	) -> ClockTime,
+	get_resolution:    #type proc "c" (clock: ^Clock) -> ClockTime,
 	get_internal_time: #type proc "c" (clock: ^Clock) -> ClockTime,
-	wait: #type proc "c" (clock: ^Clock, entry: ^ClockEntry, jitter: ^ClockTimeDiff) -> ClockReturn,
-	wait_async: #type proc "c" (clock: ^Clock, entry: ^ClockEntry) -> ClockReturn,
-	unschedule: #type proc "c" (clock: ^Clock, entry: ^ClockEntry),
-	_gst_reserved: [4]rawptr,
+	wait:              #type proc "c" (
+		clock: ^Clock,
+		entry: ^ClockEntry,
+		jitter: ^ClockTimeDiff,
+	) -> ClockReturn,
+	wait_async:        #type proc "c" (clock: ^Clock, entry: ^ClockEntry) -> ClockReturn,
+	unschedule:        #type proc "c" (clock: ^Clock, entry: ^ClockEntry),
+	_gst_reserved:     [4]rawptr,
 }
 
 // All pending timeouts or periodic notifies are converted into
@@ -2804,17 +2999,17 @@ ClockClass :: struct {
 // not be extended or allocated using a custom allocator.
 ClockEntry :: struct {
 	// reference counter (read-only)
-	refcount: c.int,
-	clock: ^Clock,
-	type_: ClockEntryType,
-	time: ClockTime,
-	interval: ClockTime,
-	status: ClockReturn,
-	func: ClockCallback,
-	user_data: rawptr,
-	destroy_data: glib.DestroyNotify,
-	unscheduled: b32,
-	woken_up: b32,
+	refcount:      c.int,
+	clock:         ^Clock,
+	type_:         ClockEntryType,
+	time:          ClockTime,
+	interval:      ClockTime,
+	status:        ClockReturn,
+	func:          ClockCallback,
+	user_data:     rawptr,
+	destroy_data:  glib.DestroyNotify,
+	unscheduled:   b32,
+	woken_up:      b32,
 	_gst_reserved: [4]rawptr,
 }
 
@@ -2854,12 +3049,32 @@ Context :: struct {}
 // The class structure of #GstControlBinding.
 ControlBindingClass :: struct {
 	// Parent class
-	parent_class: ObjectClass,
-	sync_values: #type proc "c" (binding: ^ControlBinding, object: ^Object, timestamp: ClockTime, last_sync: ClockTime) -> b32,
-	get_value: #type proc "c" (binding: ^ControlBinding, timestamp: ClockTime) -> ^gobject.Value,
-	get_value_array: #type proc "c" (binding: ^ControlBinding, timestamp: ClockTime, interval: ClockTime, n_values: c.uint, values: [^]rawptr) -> b32,
-	get_g_value_array: #type proc "c" (binding: ^ControlBinding, timestamp: ClockTime, interval: ClockTime, n_values: c.uint, values: [^]gobject.Value) -> b32,
-	_gst_reserved: [4]rawptr,
+	parent_class:      ObjectClass,
+	sync_values:       #type proc "c" (
+		binding: ^ControlBinding,
+		object: ^Object,
+		timestamp: ClockTime,
+		last_sync: ClockTime,
+	) -> b32,
+	get_value:         #type proc "c" (
+		binding: ^ControlBinding,
+		timestamp: ClockTime,
+	) -> ^gobject.Value,
+	get_value_array:   #type proc "c" (
+		binding: ^ControlBinding,
+		timestamp: ClockTime,
+		interval: ClockTime,
+		n_values: c.uint,
+		values: [^]rawptr,
+	) -> b32,
+	get_g_value_array: #type proc "c" (
+		binding: ^ControlBinding,
+		timestamp: ClockTime,
+		interval: ClockTime,
+		n_values: c.uint,
+		values: [^]gobject.Value,
+	) -> b32,
+	_gst_reserved:     [4]rawptr,
 }
 
 ControlBindingPrivate :: struct {}
@@ -2867,7 +3082,7 @@ ControlBindingPrivate :: struct {}
 // The class structure of #GstControlSource.
 ControlSourceClass :: struct {
 	// Parent class
-	parent_class: ObjectClass,
+	parent_class:  ObjectClass,
 	_gst_reserved: [4]rawptr,
 }
 
@@ -2879,7 +3094,7 @@ ControlSourceClass :: struct {
 // fields that cannot be serialized, see %GST_SERIALIZE_FLAG_STRICT.
 CustomMeta :: struct {
 	// parent #GstMeta
-	meta: Meta,
+	meta:      Meta,
 	// #GstStructure containing custom metadata.
 	structure: ^Structure,
 }
@@ -2897,9 +3112,9 @@ DateTime :: struct {}
 // This is the struct that describes the categories. Once initialized with
 // #GST_DEBUG_CATEGORY_INIT, its values can't be changed anymore.
 DebugCategory :: struct {
-	threshold: c.int,
-	color: c.uint,
-	name: cstring,
+	threshold:   c.int,
+	color:       c.uint,
+	name:        cstring,
 	description: cstring,
 }
 
@@ -2908,21 +3123,21 @@ DebugMessage :: struct {}
 // The class structure for a #GstDevice object.
 DeviceClass :: struct {
 	// The parent #GstObjectClass structure.
-	parent_class: ObjectClass,
+	parent_class:        ObjectClass,
 	// Creates the fully configured element to access this device.
 	//  Subclasses need to override this and return a new element.
-	create_element: #type proc "c" (device: ^Device, name: cstring) -> ^Element,
+	create_element:      #type proc "c" (device: ^Device, name: cstring) -> ^Element,
 	// This only needs to be implemented by subclasses if the
 	//  element can be reconfigured to use a different device. See the documentation
 	//  for gst_device_reconfigure_element().
 	reconfigure_element: #type proc "c" (device: ^Device, element: ^Element) -> b32,
-	_gst_reserved: [4]rawptr,
+	_gst_reserved:       [4]rawptr,
 }
 
 // Opaque device monitor class structure.
 DeviceMonitorClass :: struct {
 	// the parent #GstObjectClass structure
-	parent_class: ObjectClass,
+	parent_class:  ObjectClass,
 	_gst_reserved: [4]rawptr,
 }
 
@@ -2933,21 +3148,21 @@ DevicePrivate :: struct {}
 // The structure of the base #GstDeviceProviderClass
 DeviceProviderClass :: struct {
 	// the parent #GstObjectClass structure
-	parent_class: ObjectClass,
+	parent_class:  ObjectClass,
 	// a pointer to the #GstDeviceProviderFactory that creates this
 	//  provider
-	factory: ^DeviceProviderFactory,
+	factory:       ^DeviceProviderFactory,
 	// Returns a list of devices that are currently available.
 	//  This should never block. The devices should not have a parent and should
 	//  be floating.
-	probe: #type proc "c" (provider: ^DeviceProvider) -> ^glib.List,
+	probe:         #type proc "c" (provider: ^DeviceProvider) -> ^glib.List,
 	// Starts monitoring for new devices. Only subclasses that can know
 	//  that devices have been added or remove need to implement this method.
-	start: #type proc "c" (provider: ^DeviceProvider) -> b32,
+	start:         #type proc "c" (provider: ^DeviceProvider) -> b32,
 	// Stops monitoring for new devices. Only subclasses that implement
 	//  the start() method need to implement this method.
-	stop: #type proc "c" (provider: ^DeviceProvider),
-	metadata: rawptr,
+	stop:          #type proc "c" (provider: ^DeviceProvider),
+	metadata:      rawptr,
 	_gst_reserved: [4]rawptr,
 }
 
@@ -2962,48 +3177,66 @@ DynamicTypeFactoryClass :: struct {}
 // functionality.
 ElementClass :: struct {
 	// the parent class structure
-	parent_class: ObjectClass,
+	parent_class:     ObjectClass,
 	// metadata for elements of this class
-	metadata: rawptr,
+	metadata:         rawptr,
 	// the #GstElementFactory that creates these elements
-	elementfactory: ^ElementFactory,
+	elementfactory:   ^ElementFactory,
 	// a #GList of #GstPadTemplate
-	padtemplates: ^glib.List,
+	padtemplates:     ^glib.List,
 	// the number of padtemplates
-	numpadtemplates: c.int,
+	numpadtemplates:  c.int,
 	// changed whenever the padtemplates change
 	pad_templ_cookie: u32,
-	pad_added: #type proc "c" (element: ^Element, pad: ^Pad),
-	pad_removed: #type proc "c" (element: ^Element, pad: ^Pad),
-	no_more_pads: #type proc "c" (element: ^Element),
+	pad_added:        #type proc "c" (element: ^Element, pad: ^Pad),
+	pad_removed:      #type proc "c" (element: ^Element, pad: ^Pad),
+	no_more_pads:     #type proc "c" (element: ^Element),
 	// called when a new pad is requested
-	request_new_pad: #type proc "c" (element: ^Element, templ: ^PadTemplate, name: cstring, caps: ^Caps) -> ^Pad,
+	request_new_pad:  #type proc "c" (
+		element: ^Element,
+		templ: ^PadTemplate,
+		name: cstring,
+		caps: ^Caps,
+	) -> ^Pad,
 	// called when a request pad is to be released
-	release_pad: #type proc "c" (element: ^Element, pad: ^Pad),
+	release_pad:      #type proc "c" (element: ^Element, pad: ^Pad),
 	// get the state of the element
-	get_state: #type proc "c" (element: ^Element, state: ^State, pending: ^State, timeout: ClockTime) -> StateChangeReturn,
+	get_state:        #type proc "c" (
+		element: ^Element,
+		state: ^State,
+		pending: ^State,
+		timeout: ClockTime,
+	) -> StateChangeReturn,
 	// set a new state on the element
-	set_state: #type proc "c" (element: ^Element, state: State) -> StateChangeReturn,
+	set_state:        #type proc "c" (element: ^Element, state: State) -> StateChangeReturn,
 	// called by @set_state to perform an incremental state change
-	change_state: #type proc "c" (element: ^Element, transition: StateChange) -> StateChangeReturn,
+	change_state:     #type proc "c" (
+		element: ^Element,
+		transition: StateChange,
+	) -> StateChangeReturn,
 	// called immediately after a new state was set.
-	state_changed: #type proc "c" (element: ^Element, oldstate: State, newstate: State, pending: State),
+	state_changed:    #type proc "c" (
+		element: ^Element,
+		oldstate: State,
+		newstate: State,
+		pending: State,
+	),
 	// set a #GstBus on the element
-	set_bus: #type proc "c" (element: ^Element, bus: ^Bus),
+	set_bus:          #type proc "c" (element: ^Element, bus: ^Bus),
 	// gets the #GstClock provided by the element
-	provide_clock: #type proc "c" (element: ^Element) -> ^Clock,
+	provide_clock:    #type proc "c" (element: ^Element) -> ^Clock,
 	// set the #GstClock on the element
-	set_clock: #type proc "c" (element: ^Element, clock: ^Clock) -> b32,
+	set_clock:        #type proc "c" (element: ^Element, clock: ^Clock) -> b32,
 	// send a #GstEvent to the element
-	send_event: #type proc "c" (element: ^Element, event: ^Event) -> b32,
+	send_event:       #type proc "c" (element: ^Element, event: ^Event) -> b32,
 	// perform a #GstQuery on the element
-	query: #type proc "c" (element: ^Element, query: ^Query) -> b32,
+	query:            #type proc "c" (element: ^Element, query: ^Query) -> b32,
 	// called when a message is posted on the element. Chain up to
 	//                the parent class' handler to have it posted on the bus.
-	post_message: #type proc "c" (element: ^Element, message: ^Message) -> b32,
+	post_message:     #type proc "c" (element: ^Element, message: ^Message) -> b32,
 	// set a #GstContext on the element
-	set_context: #type proc "c" (element: ^Element, context_: ^Context),
-	_gst_reserved: [18]rawptr,
+	set_context:      #type proc "c" (element: ^Element, context_: ^Context),
+	_gst_reserved:    [18]rawptr,
 }
 
 ElementFactoryClass :: struct {}
@@ -3053,27 +3286,27 @@ Event :: struct {
 	// the parent structure
 	mini_object: MiniObject,
 	// the #GstEventType of the event
-	type_: EventType,
+	type_:       EventType,
 	// the timestamp of the event
-	timestamp: u64,
+	timestamp:   u64,
 	// the sequence number of the event
-	seqnum: u32,
+	seqnum:      u32,
 }
 
 // A format definition
 FormatDefinition :: struct {
 	// The unique id of this format
-	value: Format,
+	value:       Format,
 	// A short nick of the format
-	nick: cstring,
+	nick:        cstring,
 	// A longer description of the format
 	description: cstring,
 	// A quark for the nick
-	quark: glib.Quark,
+	quark:       glib.Quark,
 }
 
 GhostPadClass :: struct {
-	parent_class: ProxyPadClass,
+	parent_class:  ProxyPadClass,
 	_gst_reserved: [4]rawptr,
 }
 
@@ -3138,28 +3371,28 @@ IdStr :: struct {
 // ]|
 Iterator :: struct {
 	// The function to copy the iterator
-	copy_: IteratorCopyFunction,
+	copy_:         IteratorCopyFunction,
 	// The function to get the next item in the iterator
-	next: IteratorNextFunction,
+	next:          IteratorNextFunction,
 	// The function to be called for each item retrieved
-	item: IteratorItemFunction,
+	item:          IteratorItemFunction,
 	// The function to call when a resync is needed.
-	resync: IteratorResyncFunction,
+	resync:        IteratorResyncFunction,
 	// The function to call when the iterator is freed
-	free: IteratorFreeFunction,
+	free:          IteratorFreeFunction,
 	// The iterator that is currently pushed with gst_iterator_push()
-	pushed: ^Iterator,
+	pushed:        ^Iterator,
 	// The type of the object that this iterator will return
-	type_: c.size_t,
+	type_:         c.size_t,
 	// The lock protecting the data structure and the cookie.
-	lock: ^glib.Mutex,
+	lock:          ^glib.Mutex,
 	// The cookie; the value of the master_cookie when this iterator was
 	//          created.
-	cookie: u32,
+	cookie:        u32,
 	// A pointer to the master cookie.
 	master_cookie: ^u32,
 	// the size of the iterator
-	size: c.uint,
+	size:          c.uint,
 	_gst_reserved: [4]rawptr,
 }
 
@@ -3224,18 +3457,18 @@ LogContextBuilder :: struct {}
 // #GstBufferMapInfo and #GstMemoryMapInfo can be used in that case.
 MapInfo :: struct {
 	// a pointer to the mapped memory
-	memory: ^Memory,
+	memory:        ^Memory,
 	// flags used when mapping the memory
-	flags: MapFlags,
+	flags:         MapFlags,
 	// a pointer to the mapped data
-	data: [^]u8,
+	data:          [^]u8,
 	// the valid size in @data
-	size: c.size_t,
+	size:          c.size_t,
 	// the maximum bytes in @data
-	maxsize: c.size_t,
+	maxsize:       c.size_t,
 	// extra private user_data that the implementation of the memory
 	//             can use to store extra info.
-	user_data: [4]rawptr,
+	user_data:     [4]rawptr,
 	_gst_reserved: [4]rawptr,
 }
 
@@ -3279,17 +3512,17 @@ Memory :: struct {
 	// parent structure
 	mini_object: MiniObject,
 	// pointer to the #GstAllocator
-	allocator: ^Allocator,
+	allocator:   ^Allocator,
 	// parent memory block
-	parent: ^Memory,
+	parent:      ^Memory,
 	// the maximum size allocated
-	maxsize: c.size_t,
+	maxsize:     c.size_t,
 	// the alignment of the memory
-	align: c.size_t,
+	align:       c.size_t,
 	// the offset where valid data starts
-	offset: c.size_t,
+	offset:      c.size_t,
 	// the size of valid data
-	size: c.size_t,
+	size:        c.size_t,
 }
 
 // Messages are implemented as a subclass of #GstMiniObject with a generic
@@ -3311,15 +3544,15 @@ Message :: struct {
 	// the parent structure
 	mini_object: MiniObject,
 	// the #GstMessageType of the message
-	type_: MessageType,
+	type_:       MessageType,
 	// the timestamp of the message
-	timestamp: u64,
+	timestamp:   u64,
 	// the src of the message
-	src: ^Object,
+	src:         ^Object,
 	// the sequence number of the message
-	seqnum: u32,
-	lock: glib.Mutex,
-	cond: glib.Cond,
+	seqnum:      u32,
+	lock:        glib.Mutex,
+	cond:        glib.Cond,
 }
 
 // The #GstMeta structure should be included as the first member of a #GstBuffer
@@ -3345,7 +3578,7 @@ Meta :: struct {
 	// extra flags for the metadata
 	flags: MetaFlags,
 	// pointer to the #GstMetaInfo
-	info: ^MetaInfo,
+	info:  ^MetaInfo,
 }
 
 MetaFactoryClass :: struct {}
@@ -3354,27 +3587,27 @@ MetaFactoryClass :: struct {}
 // structure.
 MetaInfo :: struct {
 	// tag identifying the metadata structure and api
-	api: c.size_t,
+	api:              c.size_t,
 	// type identifying the implementor of the api
-	type_: c.size_t,
+	type_:            c.size_t,
 	// size of the metadata
-	size: c.size_t,
+	size:             c.size_t,
 	// function for initializing the metadata
-	init_func: MetaInitFunction,
+	init_func:        MetaInitFunction,
 	// function for freeing the metadata
-	free_func: MetaFreeFunction,
+	free_func:        MetaFreeFunction,
 	// function for transforming the metadata
-	transform_func: MetaTransformFunction,
+	transform_func:   MetaTransformFunction,
 	// Function for serializing the metadata, or %NULL if not supported by this
 	// meta.
-	serialize_func: MetaSerializeFunction,
+	serialize_func:   MetaSerializeFunction,
 	// Function for deserializing the metadata, or %NULL if not supported by this
 	// meta.
 	deserialize_func: MetaDeserializeFunction,
 	// Function for clearing the metadata, or %NULL if not supported by this
 	// meta. This is called by the buffer pool when a buffer is returned for
 	// pooled metas.
-	clear_func: MetaClearFunction,
+	clear_func:       MetaClearFunction,
 }
 
 // Extra data passed to a "gst-copy" transform #GstMetaTransformFunction.
@@ -3384,7 +3617,7 @@ MetaTransformCopy :: struct {
 	// the offset to copy, 0 if @region is %FALSE, otherwise > 0
 	offset: c.size_t,
 	// the size to copy, -1 or the buffer size when @region is %FALSE
-	size: c.size_t,
+	size:   c.size_t,
 }
 
 // #GstMiniObject is a simple structure that can be used to implement refcounted
@@ -3415,38 +3648,42 @@ MetaTransformCopy :: struct {
 // and gst_mini_object_weak_unref() respectively.
 MiniObject :: struct {
 	// the GType of the object
-	type_: c.size_t,
+	type_:        c.size_t,
 	// atomic refcount
-	refcount: c.int,
+	refcount:     c.int,
 	// atomic state of the locks
-	lockstate: c.int,
+	lockstate:    c.int,
 	// extra flags.
-	flags: c.uint,
+	flags:        c.uint,
 	// a copy function
-	copy_: MiniObjectCopyFunction,
+	copy_:        MiniObjectCopyFunction,
 	// a dispose function
-	dispose: MiniObjectDisposeFunction,
+	dispose:      MiniObjectDisposeFunction,
 	// the free function
-	free: MiniObjectFreeFunction,
-	priv_uint: c.uint,
+	free:         MiniObjectFreeFunction,
+	priv_uint:    c.uint,
 	priv_pointer: rawptr,
 }
 
 // GStreamer base object class.
 ObjectClass :: struct {
 	// parent
-	parent_class: gobject.InitiallyUnownedClass,
+	parent_class:          gobject.InitiallyUnownedClass,
 	// separator used by gst_object_get_path_string()
 	path_string_separator: cstring,
 	// default signal handler
-	deep_notify: #type proc "c" (object: ^Object, orig: ^Object, pspec: ^gobject.ParamSpec),
-	_gst_reserved: [4]rawptr,
+	deep_notify:           #type proc "c" (
+		object: ^Object,
+		orig: ^Object,
+		pspec: ^gobject.ParamSpec,
+	),
+	_gst_reserved:         [4]rawptr,
 }
 
 PadClass :: struct {
-	parent_class: ObjectClass,
-	linked: #type proc "c" (pad: ^Pad, peer: ^Pad),
-	unlinked: #type proc "c" (pad: ^Pad, peer: ^Pad),
+	parent_class:  ObjectClass,
+	linked:        #type proc "c" (pad: ^Pad, peer: ^Pad),
+	unlinked:      #type proc "c" (pad: ^Pad, peer: ^Pad),
 	_gst_reserved: [4]rawptr,
 }
 
@@ -3455,29 +3692,29 @@ PadPrivate :: struct {}
 // Info passed in the #GstPadProbeCallback.
 PadProbeInfo :: struct {
 	// the current probe type
-	type_: PadProbeType,
+	type_:  PadProbeType,
 	// the id of the probe
-	id: c.ulong,
+	id:     c.ulong,
 	// type specific data, check the @type field to know the
 	//    datatype.  This field can be %NULL.
-	data: rawptr,
+	data:   rawptr,
 	// offset of pull probe, this field is valid when @type contains
 	//    #GST_PAD_PROBE_TYPE_PULL
 	offset: u64,
 	// size of pull probe, this field is valid when @type contains
 	//    #GST_PAD_PROBE_TYPE_PULL
-	size: c.uint,
-	ABI: struct #raw_union {
+	size:   c.uint,
+	ABI:    struct #raw_union {
 		_gst_reserved: [4]rawptr,
-		abi: struct {
+		abi:           struct {
 			flow_ret: FlowReturn,
 		},
 	},
 }
 
 PadTemplateClass :: struct {
-	parent_class: ObjectClass,
-	pad_created: #type proc "c" (templ: ^PadTemplate, pad: ^Pad),
+	parent_class:  ObjectClass,
+	pad_created:   #type proc "c" (templ: ^PadTemplate, pad: ^Pad),
 	_gst_reserved: [4]rawptr,
 }
 
@@ -3486,7 +3723,7 @@ ParamSpecArray :: struct {
 	// super class
 	parent_instance: gobject.ParamSpec,
 	// the #GParamSpec of the type of values in the array
-	element_spec: ^gobject.ParamSpec,
+	element_spec:    ^gobject.ParamSpec,
 }
 
 // A GParamSpec derived structure that contains the meta data for fractional
@@ -3495,17 +3732,17 @@ ParamSpecFraction :: struct {
 	// super class
 	parent_instance: gobject.ParamSpec,
 	// minimal numerator
-	min_num: c.int,
+	min_num:         c.int,
 	// minimal denominator
-	min_den: c.int,
+	min_den:         c.int,
 	// maximal numerator
-	max_num: c.int,
+	max_num:         c.int,
 	// maximal denominator
-	max_den: c.int,
+	max_den:         c.int,
 	// default numerator
-	def_num: c.int,
+	def_num:         c.int,
 	// default denominator
-	def_den: c.int,
+	def_den:         c.int,
 }
 
 // The #GstParentBufferMeta is a #GstMeta which can be attached to a #GstBuffer
@@ -3527,7 +3764,7 @@ ParentBufferMeta :: struct {
 ParseContext :: struct {}
 
 PipelineClass :: struct {
-	parent_class: BinClass,
+	parent_class:  BinClass,
 	_gst_reserved: [4]rawptr,
 }
 
@@ -3542,25 +3779,25 @@ PluginClass :: struct {}
 // BSD, MIT/X11, Proprietary, unknown.
 PluginDesc :: struct {
 	// the major version number of core that plugin was compiled for
-	major_version: c.int,
+	major_version:    c.int,
 	// the minor version number of core that plugin was compiled for
-	minor_version: c.int,
+	minor_version:    c.int,
 	// a unique name of the plugin
-	name: cstring,
+	name:             cstring,
 	// description of plugin
-	description: cstring,
+	description:      cstring,
 	// pointer to the init function of this plugin.
-	plugin_init: PluginInitFunc,
+	plugin_init:      PluginInitFunc,
 	// version of the plugin
-	version: cstring,
+	version:          cstring,
 	// effective license of plugin
-	license: cstring,
+	license:          cstring,
 	// source module plugin belongs to
-	source: cstring,
+	source:           cstring,
 	// shipped package plugin belongs to
-	package_: cstring,
+	package_:         cstring,
 	// URL to provider of plugin
-	origin: cstring,
+	origin:           cstring,
 	// date time string in ISO 8601
 	//     format (or rather, a subset thereof), or %NULL. Allowed are the
 	//     following formats: "YYYY-MM-DD" and "YYY-MM-DDTHH:MMZ" (with
@@ -3568,7 +3805,7 @@ PluginDesc :: struct {
 	//     should be set via the GST_PACKAGE_RELEASE_DATETIME
 	//     preprocessor macro.
 	release_datetime: cstring,
-	_gst_reserved: [4]rawptr,
+	_gst_reserved:    [4]rawptr,
 }
 
 PluginFeatureClass :: struct {}
@@ -3601,31 +3838,45 @@ Poll :: struct {}
 // A file descriptor object.
 PollFD :: struct {
 	// a file descriptor
-	fd: c.int,
+	fd:  c.int,
 	idx: c.int,
 }
 
 // #GstPreset interface.
 PresetInterface :: struct {
 	// parent interface type.
-	parent: gobject.TypeInterface,
+	parent:             gobject.TypeInterface,
 	// virtual method to get list of presets
-	get_preset_names: #type proc "c" (preset: ^Preset) -> [^]cstring,
+	get_preset_names:   #type proc "c" (preset: ^Preset) -> [^]cstring,
 	// virtual methods to get properties that are persistent
 	get_property_names: #type proc "c" (preset: ^Preset) -> [^]cstring,
 	// virtual methods to load a preset into properties
-	load_preset: #type proc "c" (preset: ^Preset, name: cstring) -> b32,
+	load_preset:        #type proc "c" (preset: ^Preset, name: cstring) -> b32,
 	// virtual methods to save properties into a preset
-	save_preset: #type proc "c" (preset: ^Preset, name: cstring) -> b32,
+	save_preset:        #type proc "c" (preset: ^Preset, name: cstring) -> b32,
 	// virtual methods to rename a preset
-	rename_preset: #type proc "c" (preset: ^Preset, old_name: cstring, new_name: cstring) -> b32,
+	rename_preset:      #type proc "c" (
+		preset: ^Preset,
+		old_name: cstring,
+		new_name: cstring,
+	) -> b32,
 	// virtual methods to remove a preset
-	delete_preset: #type proc "c" (preset: ^Preset, name: cstring) -> b32,
+	delete_preset:      #type proc "c" (preset: ^Preset, name: cstring) -> b32,
 	// virtual methods to set textual meta data to a preset
-	set_meta: #type proc "c" (preset: ^Preset, name: cstring, tag: cstring, value: cstring) -> b32,
+	set_meta:           #type proc "c" (
+		preset: ^Preset,
+		name: cstring,
+		tag: cstring,
+		value: cstring,
+	) -> b32,
 	// virtual methods to get textual meta data from a preset
-	get_meta: #type proc "c" (preset: ^Preset, name: cstring, tag: cstring, value: ^cstring) -> b32,
-	_gst_reserved: [4]rawptr,
+	get_meta:           #type proc "c" (
+		preset: ^Preset,
+		name: cstring,
+		tag: cstring,
+		value: ^cstring,
+	) -> b32,
+	_gst_reserved:      [4]rawptr,
 }
 
 // The #GstPromise object implements the container for values that may
@@ -3696,7 +3947,7 @@ ProtectionMeta :: struct {
 }
 
 ProxyPadClass :: struct {
-	parent_class: PadClass,
+	parent_class:  PadClass,
 	_gst_reserved: [1]rawptr,
 }
 
@@ -3729,7 +3980,7 @@ Query :: struct {
 	// The parent #GstMiniObject type
 	mini_object: MiniObject,
 	// the #GstQueryType
-	type_: QueryType,
+	type_:       QueryType,
 }
 
 // #GstReferenceTimestampMeta can be used to attach alternative timestamps and
@@ -3762,15 +4013,15 @@ Query :: struct {
 // Interpretation of the fields of @info depends on the @reference.
 ReferenceTimestampMeta :: struct {
 	// the parent #GstMeta structure
-	parent: Meta,
+	parent:    Meta,
 	// identifier for the timestamp reference.
 	reference: ^Caps,
 	// timestamp
 	timestamp: ClockTime,
 	// duration, or %GST_CLOCK_TIME_NONE
-	duration: ClockTime,
+	duration:  ClockTime,
 	// Additional information about the timestamp.
-	info: ^Structure,
+	info:      ^Structure,
 }
 
 RegistryClass :: struct {
@@ -3831,7 +4082,7 @@ Sample :: struct {}
 // info to stream time (which is always between 0 and the duration of the stream).
 Segment :: struct {
 	// flags for this segment
-	flags: SegmentFlags,
+	flags:         SegmentFlags,
 	// the playback rate of the segment is set in response to a seek
 	//                event and, without any seek, the value should be `1.0`. This
 	//                value is used by elements that synchronize buffer [running
@@ -3843,7 +4094,7 @@ Segment :: struct {
 	//                lower than `0.0`, the playback happens in reverse, and the
 	//                [stream-time](additional/design/synchronisation.md#stream-time)
 	//                is going backward. The `rate` value should never be `0.0`.
-	rate: c.double,
+	rate:          c.double,
 	// The applied rate is the rate that has been applied to the stream.
 	//                The effective/resulting playback rate of a stream is
 	//                `rate * applied_rate`.
@@ -3856,34 +4107,34 @@ Segment :: struct {
 	//                the segment it pushed downstream. Also #scaletempo applies the
 	//                input segment rate to the stream and outputs a segment with
 	//                rate=1.0 and applied_rate=<inputsegment.rate>.
-	applied_rate: c.double,
+	applied_rate:  c.double,
 	// the unit used for all of the segment's values.
-	format: Format,
+	format:        Format,
 	// the running time (plus elapsed time, see offset) of the
 	//                segment [start](GstSegment.start) ([stop](GstSegment.stop) if
 	//                rate < 0.0).
-	base: u64,
+	base:          u64,
 	// the offset expresses the elapsed time (in buffer timestamps)
 	//                before a seek with its start (stop if rate < 0.0) seek type
 	//                set to #GST_SEEK_TYPE_NONE, the value is set to the position
 	//                of the segment at the time of the seek.
-	offset: u64,
+	offset:        u64,
 	// the start time of the segment (in buffer timestamps)
 	//                [(PTS)](GstBuffer.pts), that is the timestamp of the first
 	//                buffer to output inside the segment (last one during
 	//                reverse playback). For example decoders will
 	//                [clip](gst_segment_clip) out the buffers before the start
 	//                time.
-	start: u64,
+	start:         u64,
 	// the stop time of the segment (in buffer timestamps)
 	//                [(PTS)](GstBuffer.pts), that is the timestamp of the last
 	//                buffer to output inside the segment (first one during
 	//                reverse playback). For example decoders will
 	//                [clip](gst_segment_clip) out buffers after the stop time.
-	stop: u64,
+	stop:          u64,
 	// the stream time of the segment [start](GstSegment.start)
 	//                ([stop](GstSegment.stop) if rate < 0.0).
-	time: u64,
+	time:          u64,
 	// the buffer timestamp position in the segment is supposed to be
 	//                updated by elements such as sources, demuxers or parsers to
 	//                track progress by setting it to the last pushed buffer' end time
@@ -3891,20 +4142,20 @@ Segment :: struct {
 	//                specific segment. The position is used when reconfiguring the
 	//                segment with #gst_segment_do_seek when the seek is only
 	//                updating the segment (see [offset](GstSegment.offset)).
-	position: u64,
+	position:      u64,
 	// the duration of the segment is the maximum absolute difference
 	//                between #GstSegment.start and #GstSegment.stop if stop is not
 	//                set, otherwise it should be the difference between those
 	//                two values. This should be set by elements that know the
 	//                overall stream duration (like demuxers) and will be used when
 	//                seeking with #GST_SEEK_TYPE_END.
-	duration: u64,
+	duration:      u64,
 	_gst_reserved: [4]rawptr,
 }
 
 // The #GstSharedTaskPoolClass object.
 SharedTaskPoolClass :: struct {
-	parent_class: TaskPoolClass,
+	parent_class:  TaskPoolClass,
 	_gst_reserved: [4]rawptr,
 }
 
@@ -3915,9 +4166,9 @@ SharedTaskPoolPrivate :: struct {}
 // instantiate a #GstCaps.
 StaticCaps :: struct {
 	// the cached #GstCaps
-	caps: ^Caps,
+	caps:          ^Caps,
 	// a string describing a caps
-	string_: cstring,
+	string_:       cstring,
 	_gst_reserved: [4]rawptr,
 }
 
@@ -3926,26 +4177,30 @@ StaticPadTemplate :: struct {
 	// the name of the template
 	name_template: cstring,
 	// the direction of the template
-	direction: PadDirection,
+	direction:     PadDirection,
 	// the presence of the template
-	presence: PadPresence,
+	presence:      PadPresence,
 	// the caps of the template.
-	static_caps: StaticCaps,
+	static_caps:   StaticCaps,
 }
 
 // GstStream class structure
 StreamClass :: struct {
 	// the parent class structure
-	parent_class: ObjectClass,
+	parent_class:  ObjectClass,
 	_gst_reserved: [4]rawptr,
 }
 
 // GstStreamCollection class structure
 StreamCollectionClass :: struct {
 	// the parent class structure
-	parent_class: ObjectClass,
+	parent_class:  ObjectClass,
 	// default signal handler for the stream-notify signal
-	stream_notify: #type proc "c" (collection: ^StreamCollection, stream: ^Stream, pspec: ^gobject.ParamSpec),
+	stream_notify: #type proc "c" (
+		collection: ^StreamCollection,
+		stream: ^Stream,
+		pspec: ^gobject.ParamSpec,
+	),
 	_gst_reserved: [4]rawptr,
 }
 
@@ -4063,11 +4318,11 @@ StreamPrivate :: struct {}
 Structure :: struct {
 	// the GType of a structure
 	type_: c.size_t,
-	name: glib.Quark,
+	name:  glib.Quark,
 }
 
 SystemClockClass :: struct {
-	parent_class: ClockClass,
+	parent_class:  ClockClass,
 	_gst_reserved: [4]rawptr,
 }
 
@@ -4089,25 +4344,30 @@ TagSetterInterface :: struct {
 }
 
 TaskClass :: struct {
-	parent_class: ObjectClass,
-	pool: ^TaskPool,
+	parent_class:  ObjectClass,
+	pool:          ^TaskPool,
 	_gst_reserved: [4]rawptr,
 }
 
 // The #GstTaskPoolClass object.
 TaskPoolClass :: struct {
 	// the parent class structure
-	parent_class: ObjectClass,
+	parent_class:   ObjectClass,
 	// prepare the threadpool
-	prepare: #type proc "c" (pool: ^TaskPool, error_: ^^glib.Error),
+	prepare:        #type proc "c" (pool: ^TaskPool, error_: ^^glib.Error),
 	// make sure all threads are stopped
-	cleanup: #type proc "c" (pool: ^TaskPool),
+	cleanup:        #type proc "c" (pool: ^TaskPool),
 	// start a new thread
-	push: #type proc "c" (pool: ^TaskPool, func: TaskPoolFunction, user_data: rawptr, error_: ^^glib.Error) -> rawptr,
+	push:           #type proc "c" (
+		pool: ^TaskPool,
+		func: TaskPoolFunction,
+		user_data: rawptr,
+		error_: ^^glib.Error,
+	) -> rawptr,
 	// join a thread
-	join: #type proc "c" (pool: ^TaskPool, id: rawptr),
+	join:           #type proc "c" (pool: ^TaskPool, id: rawptr),
 	dispose_handle: #type proc "c" (pool: ^TaskPool, id: rawptr),
-	_gst_reserved: [3]rawptr,
+	_gst_reserved:  [3]rawptr,
 }
 
 TaskPrivate :: struct {}
@@ -4117,7 +4377,7 @@ TimedValue :: struct {
 	// timestamp of the value change
 	timestamp: ClockTime,
 	// the corresponding value
-	value: c.double,
+	value:     c.double,
 }
 
 // #GstToc functions are used to create/free #GstToc and #GstTocEntry structures.
@@ -4176,7 +4436,7 @@ TocSetterInterface :: struct {
 }
 
 TracerClass :: struct {
-	parent_class: ObjectClass,
+	parent_class:  ObjectClass,
 	_gst_reserved: [4]rawptr,
 }
 
@@ -4190,13 +4450,13 @@ TracerRecordClass :: struct {}
 // stream.
 TypeFind :: struct {
 	// Method to peek data.
-	peek: #type proc "c" (data: rawptr, offset: i64, size: c.uint) -> ^u8,
+	peek:          #type proc "c" (data: rawptr, offset: i64, size: c.uint) -> ^u8,
 	// Method to suggest #GstCaps with a given probability.
-	suggest: #type proc "c" (data: rawptr, probability: c.uint, caps: ^Caps),
+	suggest:       #type proc "c" (data: rawptr, probability: c.uint, caps: ^Caps),
 	// The data used by the caller of the typefinding function.
-	data: rawptr,
+	data:          rawptr,
 	// Returns the length of current data.
-	get_length: #type proc "c" (data: rawptr) -> u64,
+	get_length:    #type proc "c" (data: rawptr) -> u64,
 	_gst_reserved: [4]rawptr,
 }
 
@@ -4205,15 +4465,19 @@ TypeFindFactoryClass :: struct {}
 // Any #GstElement using this interface should implement these methods.
 URIHandlerInterface :: struct {
 	// The parent interface type
-	parent: gobject.TypeInterface,
+	parent:        gobject.TypeInterface,
 	// Method to tell whether the element handles source or sink URI.
-	get_type: #type proc "c" (type_: c.size_t) -> URIType,
+	get_type:      #type proc "c" (type_: c.size_t) -> URIType,
 	// Method to return the list of protocols handled by the element.
 	get_protocols: #type proc "c" (type_: c.size_t) -> [^]cstring,
 	// Method to return the URI currently handled by the element.
-	get_uri: #type proc "c" (handler: ^URIHandler) -> cstring,
+	get_uri:       #type proc "c" (handler: ^URIHandler) -> cstring,
 	// Method to set a new URI.
-	set_uri: #type proc "c" (handler: ^URIHandler, uri: cstring, error_: ^^glib.Error) -> b32,
+	set_uri:       #type proc "c" (
+		handler: ^URIHandler,
+		uri: cstring,
+		error_: ^^glib.Error,
+	) -> b32,
 }
 
 // A #GstUri object can be used to parse and split a URI string into its
@@ -4224,18 +4488,18 @@ Uri :: struct {}
 // VTable for the #GValue @type.
 ValueTable :: struct {
 	// a #GType
-	type_: c.size_t,
+	type_:                  c.size_t,
 	// a #GstValueCompareFunc
-	compare: ValueCompareFunc,
+	compare:                ValueCompareFunc,
 	// a #GstValueSerializeFunc
-	serialize: ValueSerializeFunc,
+	serialize:              ValueSerializeFunc,
 	// a #GstValueDeserializeFunc
-	deserialize: ValueDeserializeFunc,
+	deserialize:            ValueDeserializeFunc,
 	// a #GstValueDeserializeWithPSpecFunc
 	deserialize_with_pspec: ValueDeserializeWithPSpecFunc,
 	// a #GstValueHashFunc
-	hash: ValueHashFunc,
-	_gst_reserved: [2]rawptr,
+	hash:                   ValueHashFunc,
+	_gst_reserved:          [2]rawptr,
 }
 
 // #GstVecDeque is an object that provides standard double-ended queue (deque)
@@ -4256,26 +4520,26 @@ VecDeque :: struct {}
 // allocated elsewhere.
 // parent: Object
 Allocator :: struct {
-	object: Object,
-	mem_type: cstring,
+	object:         Object,
+	mem_type:       cstring,
 	// the implementation of the GstMemoryMapFunction
-	mem_map: MemoryMapFunction,
+	mem_map:        MemoryMapFunction,
 	// the implementation of the GstMemoryUnmapFunction
-	mem_unmap: MemoryUnmapFunction,
+	mem_unmap:      MemoryUnmapFunction,
 	// the implementation of the GstMemoryCopyFunction
-	mem_copy: MemoryCopyFunction,
+	mem_copy:       MemoryCopyFunction,
 	// the implementation of the GstMemoryShareFunction
-	mem_share: MemoryShareFunction,
+	mem_share:      MemoryShareFunction,
 	// the implementation of the GstMemoryIsSpanFunction
-	mem_is_span: MemoryIsSpanFunction,
+	mem_is_span:    MemoryIsSpanFunction,
 	// the implementation of the GstMemoryMapFullFunction.
 	//      Will be used instead of @mem_map if present. (Since: 1.6)
-	mem_map_full: MemoryMapFullFunction,
+	mem_map_full:   MemoryMapFullFunction,
 	// the implementation of the GstMemoryUnmapFullFunction.
 	//      Will be used instead of @mem_unmap if present. (Since: 1.6)
 	mem_unmap_full: MemoryUnmapFullFunction,
-	_gst_reserved: [2]rawptr,
-	priv: ^AllocatorPrivate,
+	_gst_reserved:  [2]rawptr,
+	priv:           ^AllocatorPrivate,
 }
 
 // #GstBin is an element that can contain other #GstElement, allowing them to be
@@ -4384,29 +4648,29 @@ Allocator :: struct {
 // handler will return %TRUE.
 // parent: Element
 Bin :: struct {
-	element: Element,
+	element:         Element,
 	// the number of children in this bin
-	numchildren: c.int,
+	numchildren:     c.int,
 	// the list of children in this bin
-	children: ^glib.List,
+	children:        ^glib.List,
 	// updated whenever @children changes
 	children_cookie: u32,
 	// internal bus for handling child messages
-	child_bus: ^Bus,
+	child_bus:       ^Bus,
 	// queued and cached messages
-	messages: ^glib.List,
+	messages:        ^glib.List,
 	// the bin is currently calculating its state
-	polling: b32,
+	polling:         b32,
 	// the bin needs to recalculate its state (deprecated)
-	state_dirty: b32,
+	state_dirty:     b32,
 	// the bin needs to select a new clock
-	clock_dirty: b32,
+	clock_dirty:     b32,
 	// the last clock selected
-	provided_clock: ^Clock,
+	provided_clock:  ^Clock,
 	// the element that provided @provided_clock
-	clock_provider: ^Element,
-	priv: ^BinPrivate,
-	_gst_reserved: [4]rawptr,
+	clock_provider:  ^Element,
+	priv:            ^BinPrivate,
+	_gst_reserved:   [4]rawptr,
 }
 
 // A fundamental type that describes a 64-bit bitmask
@@ -4449,10 +4713,10 @@ Bitmask :: struct {}
 // parent: Object
 BufferPool :: struct {
 	// the parent structure
-	object: Object,
+	object:        Object,
 	// whether the pool is currently gathering back outstanding buffers
-	flushing: c.int,
-	priv: ^BufferPoolPrivate,
+	flushing:      c.int,
+	priv:          ^BufferPoolPrivate,
 	_gst_reserved: [4]rawptr,
 }
 
@@ -4498,8 +4762,8 @@ BufferPool :: struct {
 // parent: Object
 Bus :: struct {
 	// the parent structure
-	object: Object,
-	priv: ^BusPrivate,
+	object:        Object,
+	priv:          ^BusPrivate,
 	_gst_reserved: [4]rawptr,
 }
 
@@ -4578,8 +4842,8 @@ Bus :: struct {
 // parent: Object
 Clock :: struct {
 	// the parent structure
-	object: Object,
-	priv: ^ClockPrivate,
+	object:        Object,
+	priv:          ^ClockPrivate,
 	_gst_reserved: [4]rawptr,
 }
 
@@ -4590,15 +4854,15 @@ Clock :: struct {
 // parent: Object
 ControlBinding :: struct {
 	// the parent structure
-	parent: Object,
+	parent:   Object,
 	// name of the property of this binding
-	name: cstring,
+	name:     cstring,
 	// #GParamSpec for this property
-	pspec: ^gobject.ParamSpec,
-	object: ^Object,
+	pspec:    ^gobject.ParamSpec,
+	object:   ^Object,
 	disabled: b32,
-	ABI: struct #raw_union {
-		abi: struct {
+	ABI:      struct #raw_union {
+		abi:           struct {
 			priv: ^ControlBindingPrivate,
 		},
 		_gst_reserved: [4]rawptr,
@@ -4621,12 +4885,12 @@ ControlBinding :: struct {
 // parent: Object
 ControlSource :: struct {
 	// the parent structure
-	parent: Object,
+	parent:          Object,
 	// Function for returning a value for a given timestamp
-	get_value: ControlSourceGetValue,
+	get_value:       ControlSourceGetValue,
 	// Function for returning a values array for a given timestamp
 	get_value_array: ControlSourceGetValueArray,
-	_gst_reserved: [4]rawptr,
+	_gst_reserved:   [4]rawptr,
 }
 
 // #GstDevice are objects representing a device, they contain
@@ -4638,8 +4902,8 @@ ControlSource :: struct {
 // parent: Object
 Device :: struct {
 	// The parent #GstObject structure.
-	parent: Object,
-	priv: ^DevicePrivate,
+	parent:        Object,
+	priv:          ^DevicePrivate,
 	_gst_reserved: [4]rawptr,
 }
 
@@ -4707,8 +4971,8 @@ Device :: struct {
 // parent: Object
 DeviceMonitor :: struct {
 	// the parent #GstObject structure
-	parent: Object,
-	priv: ^DeviceMonitorPrivate,
+	parent:        Object,
+	priv:          ^DeviceMonitorPrivate,
 	_gst_reserved: [4]rawptr,
 }
 
@@ -4724,10 +4988,10 @@ DeviceMonitor :: struct {
 // parent: Object
 DeviceProvider :: struct {
 	// The parent #GstObject
-	parent: Object,
+	parent:        Object,
 	// a #GList of the #GstDevice objects
-	devices: ^glib.List,
-	priv: ^DeviceProviderPrivate,
+	devices:       ^glib.List,
+	priv:          ^DeviceProviderPrivate,
 	_gst_reserved: [4]rawptr,
 }
 
@@ -4818,54 +5082,54 @@ DynamicTypeFactory :: struct {}
 // specific situations.
 // parent: Object
 Element :: struct {
-	object: Object,
+	object:        Object,
 	// Used to serialize execution of gst_element_set_state()
-	state_lock: glib.RecMutex,
+	state_lock:    glib.RecMutex,
 	// Used to signal completion of a state change
-	state_cond: glib.Cond,
+	state_cond:    glib.Cond,
 	// Used to detect concurrent execution of
 	// gst_element_set_state() and gst_element_get_state()
-	state_cookie: u32,
+	state_cookie:  u32,
 	// the target state of an element as set by the application
-	target_state: State,
+	target_state:  State,
 	// the current state of an element
 	current_state: State,
 	// the next state of an element, can be #GST_STATE_VOID_PENDING if
 	// the element is in the correct state.
-	next_state: State,
+	next_state:    State,
 	// the final state the element should go to, can be
 	// #GST_STATE_VOID_PENDING if the element is in the correct state
 	pending_state: State,
 	// the last return value of an element state change
-	last_return: StateChangeReturn,
+	last_return:   StateChangeReturn,
 	// the bus of the element. This bus is provided to the element by the
 	// parent element or the application. A #GstPipeline has a bus of its own.
-	bus: ^Bus,
+	bus:           ^Bus,
 	// the clock of the element. This clock is usually provided to the
 	// element by the toplevel #GstPipeline.
-	clock: ^Clock,
+	clock:         ^Clock,
 	// the time of the clock right before the element is set to
 	// PLAYING. Subtracting @base_time from the current clock time in the PLAYING
 	// state will yield the running_time against the clock.
-	base_time: ClockTimeDiff,
+	base_time:     ClockTimeDiff,
 	// the running_time of the last PAUSED state
-	start_time: ClockTime,
+	start_time:    ClockTime,
 	// number of pads of the element, includes both source and sink pads.
-	numpads: u16,
+	numpads:       u16,
 	// list of pads
-	pads: ^glib.List,
+	pads:          ^glib.List,
 	// number of source pads of the element.
-	numsrcpads: u16,
+	numsrcpads:    u16,
 	// list of source pads
-	srcpads: ^glib.List,
+	srcpads:       ^glib.List,
 	// number of sink pads of the element.
-	numsinkpads: u16,
+	numsinkpads:   u16,
 	// list of sink pads
-	sinkpads: ^glib.List,
+	sinkpads:      ^glib.List,
 	// updated whenever the a pad is added or removed
-	pads_cookie: u32,
+	pads_cookie:   u32,
 	// list of contexts
-	contexts: ^glib.List,
+	contexts:      ^glib.List,
 	_gst_reserved: [3]rawptr,
 }
 
@@ -4923,7 +5187,7 @@ FractionRange :: struct {}
 // Note that GhostPads add overhead to the data processing of a pipeline.
 // parent: ProxyPad
 GhostPad :: struct {
-	pad: ProxyPad,
+	pad:  ProxyPad,
 	priv: ^GhostPadPrivate,
 }
 
@@ -5005,19 +5269,19 @@ MetaFactory :: struct {}
 //   * start your pipeline
 // parent: GObject.InitiallyUnowned
 Object :: struct {
-	object: gobject.InitiallyUnowned,
+	object:           gobject.InitiallyUnowned,
 	// object LOCK
-	lock: glib.Mutex,
+	lock:             glib.Mutex,
 	// The name of the object
-	name: cstring,
+	name:             cstring,
 	// this object's parent, weak ref
-	parent: ^Object,
+	parent:           ^Object,
 	// flags for this object
-	flags: u32,
+	flags:            u32,
 	control_bindings: ^glib.List,
-	control_rate: u64,
-	last_sync: u64,
-	_gst_reserved: rawptr,
+	control_rate:     u64,
+	last_sync:        u64,
+	_gst_reserved:    rawptr,
 }
 
 // A #GstElement is linked to other elements via "pads", which are extremely
@@ -5081,58 +5345,58 @@ Object :: struct {
 // respectively.
 // parent: Object
 Pad :: struct {
-	object: Object,
+	object:             Object,
 	// private data owned by the parent element
-	element_private: rawptr,
+	element_private:    rawptr,
 	// padtemplate for this pad
-	padtemplate: ^PadTemplate,
+	padtemplate:        ^PadTemplate,
 	// the direction of the pad, cannot change after creating
 	//             the pad.
-	direction: PadDirection,
-	stream_rec_lock: glib.RecMutex,
-	task: ^Task,
-	block_cond: glib.Cond,
-	probes: glib.HookList,
-	mode: PadMode,
-	activatefunc: PadActivateFunction,
-	activatedata: rawptr,
-	activatenotify: glib.DestroyNotify,
-	activatemodefunc: PadActivateModeFunction,
-	activatemodedata: rawptr,
+	direction:          PadDirection,
+	stream_rec_lock:    glib.RecMutex,
+	task:               ^Task,
+	block_cond:         glib.Cond,
+	probes:             glib.HookList,
+	mode:               PadMode,
+	activatefunc:       PadActivateFunction,
+	activatedata:       rawptr,
+	activatenotify:     glib.DestroyNotify,
+	activatemodefunc:   PadActivateModeFunction,
+	activatemodedata:   rawptr,
 	activatemodenotify: glib.DestroyNotify,
-	peer: ^Pad,
-	linkfunc: PadLinkFunction,
-	linkdata: rawptr,
-	linknotify: glib.DestroyNotify,
-	unlinkfunc: PadUnlinkFunction,
-	unlinkdata: rawptr,
-	unlinknotify: glib.DestroyNotify,
-	chainfunc: PadChainFunction,
-	chaindata: rawptr,
-	chainnotify: glib.DestroyNotify,
-	chainlistfunc: PadChainListFunction,
-	chainlistdata: rawptr,
-	chainlistnotify: glib.DestroyNotify,
-	getrangefunc: PadGetRangeFunction,
-	getrangedata: rawptr,
-	getrangenotify: glib.DestroyNotify,
-	eventfunc: PadEventFunction,
-	eventdata: rawptr,
-	eventnotify: glib.DestroyNotify,
-	offset: i64,
-	queryfunc: PadQueryFunction,
-	querydata: rawptr,
-	querynotify: glib.DestroyNotify,
-	iterintlinkfunc: PadIterIntLinkFunction,
-	iterintlinkdata: rawptr,
-	iterintlinknotify: glib.DestroyNotify,
-	num_probes: c.int,
-	num_blocked: c.int,
-	priv: ^PadPrivate,
-	ABI: struct #raw_union {
+	peer:               ^Pad,
+	linkfunc:           PadLinkFunction,
+	linkdata:           rawptr,
+	linknotify:         glib.DestroyNotify,
+	unlinkfunc:         PadUnlinkFunction,
+	unlinkdata:         rawptr,
+	unlinknotify:       glib.DestroyNotify,
+	chainfunc:          PadChainFunction,
+	chaindata:          rawptr,
+	chainnotify:        glib.DestroyNotify,
+	chainlistfunc:      PadChainListFunction,
+	chainlistdata:      rawptr,
+	chainlistnotify:    glib.DestroyNotify,
+	getrangefunc:       PadGetRangeFunction,
+	getrangedata:       rawptr,
+	getrangenotify:     glib.DestroyNotify,
+	eventfunc:          PadEventFunction,
+	eventdata:          rawptr,
+	eventnotify:        glib.DestroyNotify,
+	offset:             i64,
+	queryfunc:          PadQueryFunction,
+	querydata:          rawptr,
+	querynotify:        glib.DestroyNotify,
+	iterintlinkfunc:    PadIterIntLinkFunction,
+	iterintlinkdata:    rawptr,
+	iterintlinknotify:  glib.DestroyNotify,
+	num_probes:         c.int,
+	num_blocked:        c.int,
+	priv:               ^PadPrivate,
+	ABI:                struct #raw_union {
 		_gst_reserved: [4]rawptr,
-		abi: struct {
-			last_flowret: FlowReturn,
+		abi:           struct {
+			last_flowret:  FlowReturn,
 			eventfullfunc: PadEventFullFunction,
 		},
 	},
@@ -5200,15 +5464,15 @@ Pad :: struct {
 // ]|
 // parent: Object
 PadTemplate :: struct {
-	object: Object,
+	object:        Object,
 	name_template: cstring,
-	direction: PadDirection,
-	presence: PadPresence,
-	caps: ^Caps,
-	ABI: struct #raw_union {
+	direction:     PadDirection,
+	presence:      PadPresence,
+	caps:          ^Caps,
+	ABI:           struct #raw_union {
 		_gst_reserved: [4]rawptr,
-		abi: struct {
-			gtype: c.size_t,
+		abi:           struct {
+			gtype:              c.size_t,
 			documentation_caps: ^Caps,
 		},
 	},
@@ -5275,19 +5539,19 @@ ParamFraction :: struct {}
 // gst_element_set_start_time() method.
 // parent: Bin
 Pipeline :: struct {
-	bin: Bin,
+	bin:           Bin,
 	// The fixed clock of the pipeline, used when
 	//               GST_PIPELINE_FLAG_FIXED_CLOCK is set.
-	fixed_clock: ^Clock,
+	fixed_clock:   ^Clock,
 	// The stream time of the pipeline. A better name for this
 	//         property would be the running_time, the total time spent in the
 	//         PLAYING state without being flushed. (deprecated, use the start_time
 	//         on GstElement).
-	stream_time: ClockTime,
+	stream_time:   ClockTime,
 	// Extra delay added to base_time to compensate for computing delays
 	//         when setting elements to PLAYING.
-	delay: ClockTime,
-	priv: ^PipelinePrivate,
+	delay:         ClockTime,
+	priv:          ^PipelinePrivate,
 	_gst_reserved: [4]rawptr,
 }
 
@@ -5319,7 +5583,7 @@ PluginFeature :: struct {}
 
 // parent: Pad
 ProxyPad :: struct {
-	pad: Pad,
+	pad:  Pad,
 	priv: ^ProxyPadPrivate,
 }
 
@@ -5384,14 +5648,14 @@ ProxyPad :: struct {
 // parent: Object
 Registry :: struct {
 	object: Object,
-	priv: ^RegistryPrivate,
+	priv:   ^RegistryPrivate,
 }
 
 // The #GstSharedTaskPool object.
 // parent: TaskPool
 SharedTaskPool :: struct {
-	parent: TaskPool,
-	priv: ^SharedTaskPoolPrivate,
+	parent:        TaskPool,
+	priv:          ^SharedTaskPoolPrivate,
 	_gst_reserved: [4]rawptr,
 }
 
@@ -5409,10 +5673,10 @@ SharedTaskPool :: struct {
 // pertinent to streams of data).
 // parent: Object
 Stream :: struct {
-	object: Object,
+	object:        Object,
 	// The Stream Identifier for this #GstStream
-	stream_id: cstring,
-	priv: ^StreamPrivate,
+	stream_id:     cstring,
+	priv:          ^StreamPrivate,
 	_gst_reserved: [4]rawptr,
 }
 
@@ -5434,9 +5698,9 @@ Stream :: struct {
 // #GST_EVENT_SELECT_STREAMS event on a pipeline, bin or element.
 // parent: Object
 StreamCollection :: struct {
-	object: Object,
-	upstream_id: cstring,
-	priv: ^StreamCollectionPrivate,
+	object:        Object,
+	upstream_id:   cstring,
+	priv:          ^StreamCollectionPrivate,
 	_gst_reserved: [4]rawptr,
 }
 
@@ -5451,8 +5715,8 @@ StreamCollection :: struct {
 // wait operations.
 // parent: Clock
 SystemClock :: struct {
-	clock: Clock,
-	priv: ^SystemClockPrivate,
+	clock:         Clock,
+	priv:          ^SystemClockPrivate,
 	_gst_reserved: [4]rawptr,
 }
 
@@ -5497,23 +5761,23 @@ SystemClock :: struct {
 // no effect on the thread name.
 // parent: Object
 Task :: struct {
-	object: Object,
+	object:        Object,
 	// the state of the task
-	state: TaskState,
+	state:         TaskState,
 	// used to pause/resume the task
-	cond: glib.Cond,
+	cond:          glib.Cond,
 	// The lock taken when iterating the task function
-	lock: ^glib.RecMutex,
+	lock:          ^glib.RecMutex,
 	// the function executed by this task
-	func: TaskFunction,
+	func:          TaskFunction,
 	// user_data passed to the task function
-	user_data: rawptr,
+	user_data:     rawptr,
 	// GDestroyNotify for @user_data
-	notify: glib.DestroyNotify,
+	notify:        glib.DestroyNotify,
 	// a flag indicating that the task is running
-	running: b32,
-	thread: ^glib.Thread,
-	priv: ^TaskPrivate,
+	running:       b32,
+	thread:        ^glib.Thread,
+	priv:          ^TaskPrivate,
 	_gst_reserved: [4]rawptr,
 }
 
@@ -5523,8 +5787,8 @@ Task :: struct {
 // Subclasses can be made to create custom threads.
 // parent: Object
 TaskPool :: struct {
-	object: Object,
-	pool: ^glib.ThreadPool,
+	object:        Object,
+	pool:          ^glib.ThreadPool,
 	_gst_reserved: [4]rawptr,
 }
 
@@ -5534,8 +5798,8 @@ TaskPool :: struct {
 // contextual data, which they must not modify.
 // parent: Object
 Tracer :: struct {
-	parent: Object,
-	priv: ^TracerPrivate,
+	parent:        Object,
+	priv:          ^TracerPrivate,
 	_gst_reserved: [4]rawptr,
 }
 

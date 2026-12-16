@@ -1,9 +1,9 @@
 package pango
 
-import "core:c"
 import glib "../glib"
 import gobject "../gobject"
 import harfbuzz "../harfbuzz"
+import "core:c"
 
 // A `PangoGlyph` represents a single glyph in the output form of a string.
 Glyph :: u32
@@ -953,21 +953,21 @@ Analysis :: struct {
 	// unused, reserved
 	shape_engine: rawptr,
 	// unused, reserved
-	lang_engine: rawptr,
+	lang_engine:  rawptr,
 	// the font for this segment.
-	font: ^Font,
+	font:         ^Font,
 	// the bidirectional level for this segment.
-	level: u8,
+	level:        u8,
 	// the glyph orientation for this segment (A `PangoGravity`).
-	gravity: u8,
+	gravity:      u8,
 	// boolean flags for this segment (Since: 1.16).
-	flags: u8,
+	flags:        u8,
 	// the detected script for this segment (A `PangoScript`) (Since: 1.18).
-	script: u8,
+	script:       u8,
 	// the detected language for this segment.
-	language: ^Language,
+	language:     ^Language,
 	// extra attributes for this segment.
-	extra_attrs: ^glib.SList,
+	extra_attrs:  ^glib.SList,
 }
 
 // The `PangoAttrClass` structure stores the type and operations for
@@ -977,23 +977,23 @@ Analysis :: struct {
 // one should use the wrapper functions provided for `PangoAttribute`.
 AttrClass :: struct {
 	// the type ID for this attribute
-	type_: AttrType,
+	type_:   AttrType,
 	// function to duplicate an attribute of this type
 	//   (see [method@Pango.Attribute.copy])
-	copy_: #type proc "c" (attr: ^Attribute) -> ^Attribute,
+	copy_:   #type proc "c" (attr: ^Attribute) -> ^Attribute,
 	// function to free an attribute of this type
 	//   (see [method@Pango.Attribute.destroy])
 	destroy: #type proc "c" (attr: ^Attribute),
 	// function to check two attributes of this type for equality
 	//   (see [method@Pango.Attribute.equal])
-	equal: #type proc "c" (attr1: ^Attribute, attr2: ^Attribute) -> b32,
+	equal:   #type proc "c" (attr1: ^Attribute, attr2: ^Attribute) -> b32,
 }
 
 // The `PangoAttrColor` structure is used to represent attributes that
 // are colors.
 AttrColor :: struct {
 	// the common portion of the attribute
-	attr: Attribute,
+	attr:  Attribute,
 	// the `PangoColor` which is the value of the attribute
 	color: Color,
 }
@@ -1002,7 +1002,7 @@ AttrColor :: struct {
 // a float or double value.
 AttrFloat :: struct {
 	// the common portion of the attribute
-	attr: Attribute,
+	attr:  Attribute,
 	// the value of the attribute
 	value: c.double,
 }
@@ -1020,7 +1020,7 @@ AttrFontDesc :: struct {
 // font features as an attribute.
 AttrFontFeatures :: struct {
 	// the common portion of the attribute
-	attr: Attribute,
+	attr:     Attribute,
 	// the features, as a string in CSS syntax
 	features: cstring,
 }
@@ -1029,7 +1029,7 @@ AttrFontFeatures :: struct {
 // an integer or enumeration value.
 AttrInt :: struct {
 	// the common portion of the attribute
-	attr: Attribute,
+	attr:  Attribute,
 	// the value of the attribute
 	value: c.int,
 }
@@ -1047,7 +1047,7 @@ AttrIterator :: struct {}
 // are languages.
 AttrLanguage :: struct {
 	// the common portion of the attribute
-	attr: Attribute,
+	attr:  Attribute,
 	// the `PangoLanguage` which is the value of the attribute
 	value: ^Language,
 }
@@ -1069,15 +1069,15 @@ AttrList :: struct {}
 // impose shape restrictions.
 AttrShape :: struct {
 	// the common portion of the attribute
-	attr: Attribute,
+	attr:         Attribute,
 	// the ink rectangle to restrict to
-	ink_rect: Rectangle,
+	ink_rect:     Rectangle,
 	// the logical rectangle to restrict to
 	logical_rect: Rectangle,
 	// user data set (see [func@Pango.AttrShape.new_with_data])
-	data: rawptr,
+	data:         rawptr,
 	// copy function for the user data
-	copy_func: AttrDataCopyFunc,
+	copy_func:    AttrDataCopyFunc,
 	// destroy function for the user data
 	destroy_func: glib.DestroyNotify,
 }
@@ -1086,10 +1086,10 @@ AttrShape :: struct {
 // set font size.
 AttrSize :: struct {
 	// the common portion of the attribute
-	attr: Attribute,
+	attr:    Attribute,
 	// size of font, in units of 1/%PANGO_SCALE of a point (for
 	//   %PANGO_ATTR_SIZE) or of a device unit (for %PANGO_ATTR_ABSOLUTE_SIZE)
-	size: c.int,
+	size:    c.int,
 	_bits_0: bit_field u32 {
 		absolute: u32 | 1,
 	},
@@ -1099,7 +1099,7 @@ AttrSize :: struct {
 // a string value.
 AttrString :: struct {
 	// the common portion of the attribute
-	attr: Attribute,
+	attr:  Attribute,
 	// the string which is the value of the attribute
 	value: cstring,
 }
@@ -1114,37 +1114,47 @@ AttrString :: struct {
 // will have an all-inclusive range of [0,%G_MAXUINT].
 Attribute :: struct {
 	// the class structure holding information about the type of the attribute
-	klass: ^AttrClass,
+	klass:       ^AttrClass,
 	// the start index of the range (in bytes).
 	start_index: c.uint,
 	// end index of the range (in bytes). The character at this index
 	//   is not included in the range.
-	end_index: c.uint,
+	end_index:   c.uint,
 }
 
 // The `PangoColor` structure is used to
 // represent a color in an uncalibrated RGB color-space.
 Color :: struct {
 	// value of red component
-	red: u16,
+	red:   u16,
 	// value of green component
 	green: u16,
 	// value of blue component
-	blue: u16,
+	blue:  u16,
 }
 
 ContextClass :: struct {}
 
 FontClass :: struct {
-	parent_class: gobject.ObjectClass,
-	describe: #type proc "c" (font: ^Font) -> ^FontDescription,
-	get_coverage: #type proc "c" (font: ^Font, language: ^Language) -> ^Coverage,
-	get_glyph_extents: #type proc "c" (font: ^Font, glyph: Glyph, ink_rect: ^Rectangle, logical_rect: ^Rectangle),
-	get_metrics: #type proc "c" (font: ^Font, language: ^Language) -> ^FontMetrics,
-	get_font_map: #type proc "c" (font: ^Font) -> ^FontMap,
+	parent_class:      gobject.ObjectClass,
+	describe:          #type proc "c" (font: ^Font) -> ^FontDescription,
+	get_coverage:      #type proc "c" (font: ^Font, language: ^Language) -> ^Coverage,
+	get_glyph_extents: #type proc "c" (
+		font: ^Font,
+		glyph: Glyph,
+		ink_rect: ^Rectangle,
+		logical_rect: ^Rectangle,
+	),
+	get_metrics:       #type proc "c" (font: ^Font, language: ^Language) -> ^FontMetrics,
+	get_font_map:      #type proc "c" (font: ^Font) -> ^FontMap,
 	describe_absolute: #type proc "c" (font: ^Font) -> ^FontDescription,
-	get_features: #type proc "c" (font: ^Font, features: [^]harfbuzz.feature_t, len_: c.uint, num_features: ^c.uint),
-	create_hb_font: #type proc "c" (font: ^Font) -> ^harfbuzz.font_t,
+	get_features:      #type proc "c" (
+		font: ^Font,
+		features: [^]harfbuzz.feature_t,
+		len_: c.uint,
+		num_features: ^c.uint,
+	),
+	create_hb_font:    #type proc "c" (font: ^Font) -> ^harfbuzz.font_t,
 }
 
 // A `PangoFontDescription` describes a font in an implementation-independent
@@ -1156,23 +1166,23 @@ FontClass :: struct {
 FontDescription :: struct {}
 
 FontFaceClass :: struct {
-	parent_class: gobject.ObjectClass,
-	get_face_name: #type proc "c" (face: ^FontFace) -> cstring,
-	describe: #type proc "c" (face: ^FontFace) -> ^FontDescription,
-	list_sizes: #type proc "c" (face: ^FontFace, sizes: [^]^c.int, n_sizes: ^c.int),
-	is_synthesized: #type proc "c" (face: ^FontFace) -> b32,
-	get_family: #type proc "c" (face: ^FontFace) -> ^FontFamily,
+	parent_class:     gobject.ObjectClass,
+	get_face_name:    #type proc "c" (face: ^FontFace) -> cstring,
+	describe:         #type proc "c" (face: ^FontFace) -> ^FontDescription,
+	list_sizes:       #type proc "c" (face: ^FontFace, sizes: [^]^c.int, n_sizes: ^c.int),
+	is_synthesized:   #type proc "c" (face: ^FontFace) -> b32,
+	get_family:       #type proc "c" (face: ^FontFace) -> ^FontFamily,
 	_pango_reserved3: #type proc "c" (),
 	_pango_reserved4: #type proc "c" (),
 }
 
 FontFamilyClass :: struct {
-	parent_class: gobject.ObjectClass,
-	list_faces: #type proc "c" (family: ^FontFamily, faces: [^]^^FontFace, n_faces: ^c.int),
-	get_name: #type proc "c" (family: ^FontFamily) -> cstring,
-	is_monospace: #type proc "c" (family: ^FontFamily) -> b32,
-	is_variable: #type proc "c" (family: ^FontFamily) -> b32,
-	get_face: #type proc "c" (family: ^FontFamily, name: cstring) -> ^FontFace,
+	parent_class:     gobject.ObjectClass,
+	list_faces:       #type proc "c" (family: ^FontFamily, faces: [^]^^FontFace, n_faces: ^c.int),
+	get_name:         #type proc "c" (family: ^FontFamily) -> cstring,
+	is_monospace:     #type proc "c" (family: ^FontFamily) -> b32,
+	is_variable:      #type proc "c" (family: ^FontFamily) -> b32,
+	get_face:         #type proc "c" (family: ^FontFamily, name: cstring) -> ^FontFace,
 	_pango_reserved2: #type proc "c" (),
 }
 
@@ -1180,26 +1190,39 @@ FontFamilyClass :: struct {
 // a particular `PangoFontMap` implementation.
 FontMapClass :: struct {
 	// parent `GObjectClass`
-	parent_class: gobject.ObjectClass,
+	parent_class:      gobject.ObjectClass,
 	// a function to load a font with a given description. See
 	// pango_font_map_load_font().
-	load_font: #type proc "c" (fontmap: ^FontMap, context_: ^Context, desc: ^FontDescription) -> ^Font,
+	load_font:         #type proc "c" (
+		fontmap: ^FontMap,
+		context_: ^Context,
+		desc: ^FontDescription,
+	) -> ^Font,
 	// A function to list available font families. See
 	// pango_font_map_list_families().
-	list_families: #type proc "c" (fontmap: ^FontMap, families: [^]^^FontFamily, n_families: ^c.int),
+	list_families:     #type proc "c" (
+		fontmap: ^FontMap,
+		families: [^]^^FontFamily,
+		n_families: ^c.int,
+	),
 	// a function to load a fontset with a given given description
 	// suitable for a particular language. See pango_font_map_load_fontset().
-	load_fontset: #type proc "c" (fontmap: ^FontMap, context_: ^Context, desc: ^FontDescription, language: ^Language) -> ^Fontset,
+	load_fontset:      #type proc "c" (
+		fontmap: ^FontMap,
+		context_: ^Context,
+		desc: ^FontDescription,
+		language: ^Language,
+	) -> ^Fontset,
 	// the type of rendering-system-dependent engines that
 	// can handle fonts of this fonts loaded with this fontmap.
 	shape_engine_type: cstring,
 	// a function to get the serial number of the fontmap.
 	// See pango_font_map_get_serial().
-	get_serial: #type proc "c" (fontmap: ^FontMap) -> c.uint,
+	get_serial:        #type proc "c" (fontmap: ^FontMap) -> c.uint,
 	// See pango_font_map_changed()
-	changed: #type proc "c" (fontmap: ^FontMap),
-	get_family: #type proc "c" (fontmap: ^FontMap, name: cstring) -> ^FontFamily,
-	get_face: #type proc "c" (fontmap: ^FontMap, font: ^Font) -> ^FontFace,
+	changed:           #type proc "c" (fontmap: ^FontMap),
+	get_family:        #type proc "c" (fontmap: ^FontMap, name: cstring) -> ^FontFamily,
+	get_face:          #type proc "c" (fontmap: ^FontMap, font: ^Font) -> ^FontFace,
 }
 
 // A `PangoFontMetrics` structure holds the overall metric information
@@ -1217,15 +1240,15 @@ FontMapClass :: struct {
 //   <img alt="Font metrics" src="fontmetrics-light.png">
 // </picture>
 FontMetrics :: struct {
-	ref_count: c.uint,
-	ascent: c.int,
-	descent: c.int,
-	height: c.int,
-	approximate_char_width: c.int,
+	ref_count:               c.uint,
+	ascent:                  c.int,
+	descent:                 c.int,
+	height:                  c.int,
+	approximate_char_width:  c.int,
 	approximate_digit_width: c.int,
-	underline_position: c.int,
-	underline_thickness: c.int,
-	strikethrough_position: c.int,
+	underline_position:      c.int,
+	underline_thickness:     c.int,
+	strikethrough_position:  c.int,
 	strikethrough_thickness: c.int,
 }
 
@@ -1233,18 +1256,18 @@ FontMetrics :: struct {
 // a particular `PangoFontset` implementation.
 FontsetClass :: struct {
 	// parent `GObjectClass`
-	parent_class: gobject.ObjectClass,
+	parent_class:     gobject.ObjectClass,
 	// a function to get the font in the fontset that contains the
 	//   best glyph for the given Unicode character; see [method@Pango.Fontset.get_font]
-	get_font: #type proc "c" (fontset: ^Fontset, wc: c.uint) -> ^Font,
+	get_font:         #type proc "c" (fontset: ^Fontset, wc: c.uint) -> ^Font,
 	// a function to get overall metric information for the fonts
 	//   in the fontset; see [method@Pango.Fontset.get_metrics]
-	get_metrics: #type proc "c" (fontset: ^Fontset) -> ^FontMetrics,
+	get_metrics:      #type proc "c" (fontset: ^Fontset) -> ^FontMetrics,
 	// a function to get the language of the fontset.
-	get_language: #type proc "c" (fontset: ^Fontset) -> ^Language,
+	get_language:     #type proc "c" (fontset: ^Fontset) -> ^Language,
 	// a function to loop over the fonts in the fontset. See
 	//   [method@Pango.Fontset.foreach]
-	foreach: #type proc "c" (fontset: ^Fontset, func: FontsetForeachFunc, data: rawptr),
+	foreach:          #type proc "c" (fontset: ^Fontset, func: FontsetForeachFunc, data: rawptr),
 	_pango_reserved1: #type proc "c" (),
 	_pango_reserved2: #type proc "c" (),
 	_pango_reserved3: #type proc "c" (),
@@ -1270,7 +1293,7 @@ FontsetSimpleClass :: struct {}
 // 4. Render the next glyph
 GlyphGeometry :: struct {
 	// the logical width to use for the the character.
-	width: GlyphUnit,
+	width:    GlyphUnit,
 	// horizontal offset from nominal character position.
 	x_offset: GlyphUnit,
 	// vertical offset from nominal character position.
@@ -1281,11 +1304,11 @@ GlyphGeometry :: struct {
 // positioning information and visual attributes.
 GlyphInfo :: struct {
 	// the glyph itself.
-	glyph: Glyph,
+	glyph:    Glyph,
 	// the positional information about the glyph.
 	geometry: GlyphGeometry,
 	// the visual attributes of the glyph.
-	attr: GlyphVisAttr,
+	attr:     GlyphVisAttr,
 }
 
 // A `PangoGlyphItem` is a pair of a `PangoItem` and the glyphs
@@ -1296,18 +1319,18 @@ GlyphInfo :: struct {
 // each of which contains a list of `PangoGlyphItem`.
 GlyphItem :: struct {
 	// corresponding `PangoItem`
-	item: ^Item,
+	item:           ^Item,
 	// corresponding `PangoGlyphString`
-	glyphs: ^GlyphString,
+	glyphs:         ^GlyphString,
 	// shift of the baseline, relative to the baseline
 	//   of the containing line. Positive values shift upwards
-	y_offset: c.int,
+	y_offset:       c.int,
 	// horizontal displacement to apply before the
 	//   glyph item. Positive values shift right
 	start_x_offset: c.int,
 	// horizontal displacement to apply after th
 	//   glyph item. Positive values shift right
-	end_x_offset: c.int,
+	end_x_offset:   c.int,
 }
 
 // A `PangoGlyphItemIter` is an iterator over the clusters in a
@@ -1351,14 +1374,14 @@ GlyphItem :: struct {
 //
 // None of the members of a `PangoGlyphItemIter` should be modified manually.
 GlyphItemIter :: struct {
-	glyph_item: ^GlyphItem,
-	text: cstring,
+	glyph_item:  ^GlyphItem,
+	text:        cstring,
 	start_glyph: c.int,
 	start_index: c.int,
-	start_char: c.int,
-	end_glyph: c.int,
-	end_index: c.int,
-	end_char: c.int,
+	start_char:  c.int,
+	end_glyph:   c.int,
+	end_index:   c.int,
+	end_char:    c.int,
 }
 
 // A `PangoGlyphString` is used to store strings of glyphs with geometry
@@ -1368,13 +1391,13 @@ GlyphItemIter :: struct {
 // which simplifies memory management.
 GlyphString :: struct {
 	// number of glyphs in this glyph string
-	num_glyphs: c.int,
+	num_glyphs:   c.int,
 	// array of glyph information
-	glyphs: [^]GlyphInfo,
+	glyphs:       [^]GlyphInfo,
 	// logical cluster info, indexed by the byte index
 	//   within the text corresponding to the glyph string
 	log_clusters: ^c.int,
-	space: c.int,
+	space:        c.int,
 }
 
 // A `PangoGlyphVisAttr` structure communicates information between
@@ -1390,7 +1413,7 @@ GlyphString :: struct {
 GlyphVisAttr :: struct {
 	_bits_0: bit_field u32 {
 		is_cluster_start: u32 | 1,
-		is_color: u32 | 1,
+		is_color:         u32 | 1,
 	},
 }
 
@@ -1400,13 +1423,13 @@ GlyphVisAttr :: struct {
 // with [func@itemize].
 Item :: struct {
 	// byte offset of the start of this item in text.
-	offset: c.int,
+	offset:    c.int,
 	// length of this item in bytes.
-	length: c.int,
+	length:    c.int,
 	// number of Unicode characters in the item.
 	num_chars: c.int,
 	// analysis results for the item.
-	analysis: Analysis,
+	analysis:  Analysis,
 }
 
 // The `PangoLanguage` structure is used to
@@ -1434,17 +1457,17 @@ LayoutIter :: struct {}
 // attributes, or settings of the parent `PangoLayout` are modified.
 LayoutLine :: struct {
 	// the layout this line belongs to, might be %NULL
-	layout: ^Layout,
+	layout:      ^Layout,
 	// start of line as byte index into layout->text
 	start_index: c.int,
 	// length of line in bytes
-	length: c.int,
+	length:      c.int,
 	// list of runs in the
 	//   line, from left to right
-	runs: ^glib.SList,
-	_bits_0: bit_field u32 {
+	runs:        ^glib.SList,
+	_bits_0:     bit_field u32 {
 		is_paragraph_start: u32 | 1,
-		resolved_dir: u32 | 3,
+		resolved_dir:       u32 | 3,
 	},
 }
 
@@ -1452,22 +1475,22 @@ LayoutLine :: struct {
 // single character.
 LogAttr :: struct {
 	_bits_0: bit_field u32 {
-		is_line_break: u32 | 1,
-		is_mandatory_break: u32 | 1,
-		is_char_break: u32 | 1,
-		is_white: u32 | 1,
-		is_cursor_position: u32 | 1,
-		is_word_start: u32 | 1,
-		is_word_end: u32 | 1,
-		is_sentence_boundary: u32 | 1,
-		is_sentence_start: u32 | 1,
-		is_sentence_end: u32 | 1,
+		is_line_break:               u32 | 1,
+		is_mandatory_break:          u32 | 1,
+		is_char_break:               u32 | 1,
+		is_white:                    u32 | 1,
+		is_cursor_position:          u32 | 1,
+		is_word_start:               u32 | 1,
+		is_word_end:                 u32 | 1,
+		is_sentence_boundary:        u32 | 1,
+		is_sentence_start:           u32 | 1,
+		is_sentence_end:             u32 | 1,
 		backspace_deletes_character: u32 | 1,
-		is_expandable_space: u32 | 1,
-		is_word_boundary: u32 | 1,
-		break_inserts_hyphen: u32 | 1,
-		break_removes_preceding: u32 | 1,
-		reserved: u32 | 17,
+		is_expandable_space:         u32 | 1,
+		is_word_boundary:            u32 | 1,
+		break_inserts_hyphen:        u32 | 1,
+		break_removes_preceding:     u32 | 1,
+		reserved:                    u32 | 17,
 	},
 }
 
@@ -1502,11 +1525,11 @@ Matrix :: struct {
 // [method@Pango.Font.get_glyph_extents].)
 Rectangle :: struct {
 	// X coordinate of the left side of the rectangle.
-	x: c.int,
+	x:      c.int,
 	// Y coordinate of the the top side of the rectangle.
-	y: c.int,
+	y:      c.int,
 	// width of the rectangle.
-	width: c.int,
+	width:  c.int,
 	// height of the rectangle.
 	height: c.int,
 }
@@ -1534,37 +1557,82 @@ Rectangle :: struct {
 // - draw_glyph_item
 // - draw_glyph
 RendererClass :: struct {
-	parent_class: gobject.ObjectClass,
+	parent_class:         gobject.ObjectClass,
 	// draws a `PangoGlyphString`
-	draw_glyphs: #type proc "c" (renderer: ^Renderer, font: ^Font, glyphs: ^GlyphString, x: c.int, y: c.int),
+	draw_glyphs:          #type proc "c" (
+		renderer: ^Renderer,
+		font: ^Font,
+		glyphs: ^GlyphString,
+		x: c.int,
+		y: c.int,
+	),
 	// draws a rectangle
-	draw_rectangle: #type proc "c" (renderer: ^Renderer, part: RenderPart, x: c.int, y: c.int, width: c.int, height: c.int),
+	draw_rectangle:       #type proc "c" (
+		renderer: ^Renderer,
+		part: RenderPart,
+		x: c.int,
+		y: c.int,
+		width: c.int,
+		height: c.int,
+	),
 	// draws a squiggly line that approximately
 	// covers the given rectangle in the style of an underline used to
 	// indicate a spelling error.
-	draw_error_underline: #type proc "c" (renderer: ^Renderer, x: c.int, y: c.int, width: c.int, height: c.int),
+	draw_error_underline: #type proc "c" (
+		renderer: ^Renderer,
+		x: c.int,
+		y: c.int,
+		width: c.int,
+		height: c.int,
+	),
 	// draw content for a glyph shaped with `PangoAttrShape`
 	//   @x, @y are the coordinates of the left edge of the baseline,
 	//   in user coordinates.
-	draw_shape: #type proc "c" (renderer: ^Renderer, attr: ^AttrShape, x: c.int, y: c.int),
+	draw_shape:           #type proc "c" (
+		renderer: ^Renderer,
+		attr: ^AttrShape,
+		x: c.int,
+		y: c.int,
+	),
 	// draws a trapezoidal filled area
-	draw_trapezoid: #type proc "c" (renderer: ^Renderer, part: RenderPart, y1_: c.double, x11: c.double, x21: c.double, y2: c.double, x12: c.double, x22: c.double),
+	draw_trapezoid:       #type proc "c" (
+		renderer: ^Renderer,
+		part: RenderPart,
+		y1_: c.double,
+		x11: c.double,
+		x21: c.double,
+		y2: c.double,
+		x12: c.double,
+		x22: c.double,
+	),
 	// draws a single glyph
-	draw_glyph: #type proc "c" (renderer: ^Renderer, font: ^Font, glyph: Glyph, x: c.double, y: c.double),
+	draw_glyph:           #type proc "c" (
+		renderer: ^Renderer,
+		font: ^Font,
+		glyph: Glyph,
+		x: c.double,
+		y: c.double,
+	),
 	// do renderer specific processing when rendering
 	//  attributes change
-	part_changed: #type proc "c" (renderer: ^Renderer, part: RenderPart),
+	part_changed:         #type proc "c" (renderer: ^Renderer, part: RenderPart),
 	// Do renderer-specific initialization before drawing
-	begin: #type proc "c" (renderer: ^Renderer),
+	begin:                #type proc "c" (renderer: ^Renderer),
 	// Do renderer-specific cleanup after drawing
-	end: #type proc "c" (renderer: ^Renderer),
+	end:                  #type proc "c" (renderer: ^Renderer),
 	// updates the renderer for a new run
-	prepare_run: #type proc "c" (renderer: ^Renderer, run: ^LayoutRun),
+	prepare_run:          #type proc "c" (renderer: ^Renderer, run: ^LayoutRun),
 	// draws a `PangoGlyphItem`
-	draw_glyph_item: #type proc "c" (renderer: ^Renderer, text: cstring, glyph_item: ^GlyphItem, x: c.int, y: c.int),
-	_pango_reserved2: #type proc "c" (),
-	_pango_reserved3: #type proc "c" (),
-	_pango_reserved4: #type proc "c" (),
+	draw_glyph_item:      #type proc "c" (
+		renderer: ^Renderer,
+		text: cstring,
+		glyph_item: ^GlyphItem,
+		x: c.int,
+		y: c.int,
+	),
+	_pango_reserved2:     #type proc "c" (),
+	_pango_reserved3:     #type proc "c" (),
+	_pango_reserved4:     #type proc "c" (),
 }
 
 RendererPrivate :: struct {}
@@ -1705,14 +1773,14 @@ Layout :: struct {}
 // parent: GObject.Object
 Renderer :: struct {
 	parent_instance: gobject.Object,
-	underline: Underline,
-	strikethrough: b32,
-	active_count: c.int,
+	underline:       Underline,
+	strikethrough:   b32,
+	active_count:    c.int,
 	// the current transformation matrix for
 	//   the Renderer; may be %NULL, which should be treated the
 	//   same as the identity matrix.
-	matrix_: ^Matrix,
-	priv: ^RendererPrivate,
+	matrix_:         ^Matrix,
+	priv:            ^RendererPrivate,
 }
 
 // Whether the segment should be shifted to center around the baseline.
@@ -5670,4 +5738,3 @@ foreign lib {
 	@(link_name = "pango_renderer_set_matrix")
 	renderer_set_matrix :: proc(renderer: ^Renderer, matrix_: ^Matrix) ---
 }
-

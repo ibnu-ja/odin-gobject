@@ -1,12 +1,12 @@
 package gsk
 
-import "core:c"
+import cairo "../cairo"
+import gdk "../gdk"
 import glib "../glib"
 import gobject "../gobject"
-import gdk "../gdk"
 import graphene "../graphene"
 import pango "../pango"
-import cairo "../cairo"
+import "core:c"
 
 // The ways a rectangle can be snapped to a grid.
 RectSnap :: c.uint
@@ -489,7 +489,12 @@ PathForeachFlags_ONLY_LINES :: PathForeachFlags{}
 
 // Type of callback that is called when an error occurs
 // during node deserialization.
-ParseErrorFunc :: #type proc "c" (start: ^ParseLocation, end: ^ParseLocation, error_: ^glib.Error, user_data: rawptr)
+ParseErrorFunc :: #type proc "c" (
+	start: ^ParseLocation,
+	end: ^ParseLocation,
+	error_: ^glib.Error,
+	user_data: rawptr,
+)
 
 // Type of the callback to iterate through the operations of a path.
 //
@@ -500,11 +505,24 @@ ParseErrorFunc :: #type proc "c" (start: ^ParseLocation, end: ^ParseLocation, er
 //
 // Each contour of the path starts with a @GSK_PATH_MOVE operation.
 // Closed contours end with a @GSK_PATH_CLOSE operation.
-PathForeachFunc :: #type proc "c" (op: PathOperation, pts: [^]graphene.Point, n_pts: c.size_t, weight: c.float, user_data: rawptr) -> b32
+PathForeachFunc :: #type proc "c" (
+	op: PathOperation,
+	pts: [^]graphene.Point,
+	n_pts: c.size_t,
+	weight: c.float,
+	user_data: rawptr,
+) -> b32
 
 // Prototype of the callback to iterate through the
 // intersections of two paths.
-PathIntersectionFunc :: #type proc "c" (path1: ^Path, point1: ^PathPoint, path2: ^Path, point2: ^PathPoint, kind: PathIntersection, user_data: rawptr) -> b32
+PathIntersectionFunc :: #type proc "c" (
+	path1: ^Path,
+	point1: ^PathPoint,
+	path2: ^Path,
+	point2: ^PathPoint,
+	kind: PathIntersection,
+	user_data: rawptr,
+) -> b32
 
 // A function that filters fonts.
 //
@@ -514,7 +532,11 @@ PathIntersectionFunc :: #type proc "c" (path1: ^Path, point1: ^PathPoint, path2:
 //
 // It is valid for the function to return the passed in font if
 // the font shuld not be modified.
-RenderReplayFontFilter :: #type proc "c" (replay: ^RenderReplay, font: ^pango.Font, user_data: rawptr) -> ^pango.Font
+RenderReplayFontFilter :: #type proc "c" (
+	replay: ^RenderReplay,
+	font: ^pango.Font,
+	user_data: rawptr,
+) -> ^pango.Font
 
 // A function to replay a node.
 //
@@ -525,7 +547,11 @@ RenderReplayFontFilter :: #type proc "c" (replay: ^RenderReplay, font: ^pango.Fo
 // If you do not want to do any handling yourself, call
 // [method@Gsk.RenderReplay.default] to use the default handler
 // that calls your function on the children of the node.
-RenderReplayNodeFilter :: #type proc "c" (replay: ^RenderReplay, node: ^RenderNode, user_data: rawptr) -> ^RenderNode
+RenderReplayNodeFilter :: #type proc "c" (
+	replay: ^RenderReplay,
+	node: ^RenderNode,
+	user_data: rawptr,
+) -> ^RenderNode
 
 // A function that filters textures.
 //
@@ -535,7 +561,11 @@ RenderReplayNodeFilter :: #type proc "c" (replay: ^RenderReplay, node: ^RenderNo
 //
 // It is valid for the function to return the passed in texture if
 // the texture shuld not be modified.
-RenderReplayTextureFilter :: #type proc "c" (replay: ^RenderReplay, texture: ^gdk.Texture, user_data: rawptr) -> ^gdk.Texture
+RenderReplayTextureFilter :: #type proc "c" (
+	replay: ^RenderReplay,
+	texture: ^gdk.Texture,
+	user_data: rawptr,
+) -> ^gdk.Texture
 
 BroadwayRendererClass :: struct {}
 
@@ -546,7 +576,7 @@ ColorStop :: struct {
 	// the offset of the color stop
 	offset: c.float,
 	// the color at the given offset
-	color: gdk.RGBA,
+	color:  gdk.RGBA,
 }
 
 // Specifies a transfer function for a color component to be applied
@@ -568,11 +598,11 @@ GLShaderClass :: struct {
 // A location in a parse buffer.
 ParseLocation :: struct {
 	// the offset of the location in the parse buffer, as bytes
-	bytes: c.size_t,
+	bytes:      c.size_t,
 	// the offset of the location in the parse buffer, as characters
-	chars: c.size_t,
+	chars:      c.size_t,
 	// the line of the location in the parse buffer
-	lines: c.size_t,
+	lines:      c.size_t,
 	// the position in the line, as bytes
 	line_bytes: c.size_t,
 	// the position in the line, as characters
@@ -665,12 +695,12 @@ PathMeasure :: struct {}
 // as long as the `GskPathPoint` is used.
 PathPoint :: struct {
 	_field_0: struct #raw_union {
-		_field_0: struct {
+		_field_0:  struct {
 			contour: c.size_t,
-			idx: c.size_t,
-			t: c.float,
+			idx:     c.size_t,
+			t:       c.float,
 		},
-		padding: [8]rawptr,
+		padding:   [8]rawptr,
 		alignment: graphene.Vec4,
 	},
 }
@@ -787,11 +817,11 @@ ShaderArgsBuilder :: struct {}
 // The shadow parameters in a shadow node.
 Shadow :: struct {
 	// the color of the shadow
-	color: gdk.RGBA,
+	color:  gdk.RGBA,
 	// the horizontal offset of the shadow
-	dx: c.float,
+	dx:     c.float,
 	// the vertical offset of the shadow
-	dy: c.float,
+	dy:     c.float,
 	// the radius of the shadow
 	radius: c.float,
 }
@@ -3405,4 +3435,3 @@ foreign lib {
 	@(link_name = "gsk_vulkan_renderer_new")
 	vulkan_renderer_new :: proc() -> ^Renderer ---
 }
-

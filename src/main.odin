@@ -2,6 +2,7 @@ package main
 
 import "core:flags"
 import "core:fmt"
+import "core:mem"
 import vmem "core:mem/virtual"
 import "core:os"
 import "core:strings"
@@ -30,8 +31,35 @@ Options :: struct {
 	gir_dir:       [dynamic]string `args:"name=gir-dir" usage:"Directory to search for .gir files (repeatable; default: ext/gir-files/linux)."`,
 	out:           string `args:"name=out" usage:"Output directory for generated packages (default: bindings)."`,
 	list_defaults: bool `args:"name=list-defaults" usage:"Print the default target list and exit."`,
+	no_fmt:        bool `args:"name=no-fmt" usage:"Skip running odinfmt on generated files."`,
 	version:       bool `args:"name=version" usage:"Print version and exit."`,
 	overflow:      [dynamic]string `usage:"Target GIR namespaces in Name-Version format."`,
+}
+
+check_odinfmt :: proc(alloc: mem.Allocator) -> bool {
+	state, _, _, err := os.process_exec(
+		os.Process_Desc{command = []string{"odinfmt", "-help"}},
+		alloc,
+	)
+	return err == nil && state.exited
+}
+
+format_file :: proc(path: string, alloc: mem.Allocator) {
+	state, _, stderr, err := os.process_exec(
+		os.Process_Desc{command = []string{"odinfmt", "-w", path}},
+		alloc,
+	)
+	if err != nil {
+		fmt.eprintf("warning: failed to run odinfmt on %s: %v\n", path, err)
+		return
+	}
+	if !state.success {
+		fmt.eprintf(
+			"warning: odinfmt failed on %s: %s\n",
+			path,
+			strings.trim_space(string(stderr)),
+		)
+	}
 }
 
 main :: proc() {
@@ -93,6 +121,12 @@ main :: proc() {
 
 	_ = os.make_directory(out_dir)
 
+	run_fmt := !opt.no_fmt
+	if run_fmt && !check_odinfmt(alloc) {
+		fmt.eprintln("warning: odinfmt not found; skipping formatting")
+		run_fmt = false
+	}
+
 	generated := 0
 	for ns_name in r.topo_order {
 		code, ok := emit_namespace(&r, ns_name)
@@ -108,6 +142,9 @@ main :: proc() {
 			fmt.eprintf("error: failed to write %s\n", out_path)
 			os.exit(1)
 		}
+		if run_fmt {
+			format_file(out_path, alloc)
+		}
 		generated += 1
 		fmt.printf("generated %s (%d bytes)\n", out_path, len(code))
 
@@ -117,6 +154,9 @@ main :: proc() {
 			if rerr == nil {
 				dst := fmt.aprintf("%s/cairo_core.odin", pkg_dir, allocator = alloc)
 				_ = os.write_entire_file(dst, override_bytes)
+				if run_fmt {
+					format_file(dst, alloc)
+				}
 			}
 		}
 	}

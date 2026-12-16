@@ -2525,7 +2525,12 @@ IOFunc :: #type proc "c" (source: ^IOChannel, condition: IOCondition, data: rawp
 //
 // This is not used if structured logging is enabled; see
 // [Using Structured Logging](logging.html#using-structured-logging).
-LogFunc :: #type proc "c" (log_domain: cstring, log_level: LogLevelFlags, message: cstring, user_data: rawptr)
+LogFunc :: #type proc "c" (
+	log_domain: cstring,
+	log_level: LogLevelFlags,
+	message: cstring,
+	user_data: rawptr,
+)
 
 // Writer function for log entries. A log entry is a collection of one or more
 // #GLogFields, using the standard [field names from journal
@@ -2545,7 +2550,12 @@ LogFunc :: #type proc "c" (log_domain: cstring, log_level: LogLevelFlags, messag
 // send messages to a remote logging server and there is a network error), it
 // should return %G_LOG_WRITER_UNHANDLED. This allows writer functions to be
 // chained and fall back to simpler handlers in case of failure.
-LogWriterFunc :: #type proc "c" (log_level: LogLevelFlags, fields: [^]LogField, n_fields: c.size_t, user_data: rawptr) -> LogWriterOutput
+LogWriterFunc :: #type proc "c" (
+	log_level: LogLevelFlags,
+	fields: [^]LogField,
+	n_fields: c.size_t,
+	user_data: rawptr,
+) -> LogWriterOutput
 
 // Specifies the type of function passed to g_node_children_foreach().
 // The function is called with each child node, together with the user
@@ -2560,13 +2570,28 @@ NodeTraverseFunc :: #type proc "c" (node: ^Node, data: rawptr) -> b32
 
 // The type of function to be passed as callback for %G_OPTION_ARG_CALLBACK
 // options.
-OptionArgFunc :: #type proc "c" (option_name: cstring, value: cstring, data: rawptr, error_: ^^Error) -> b32
+OptionArgFunc :: #type proc "c" (
+	option_name: cstring,
+	value: cstring,
+	data: rawptr,
+	error_: ^^Error,
+) -> b32
 
 // The type of function to be used as callback when a parse error occurs.
-OptionErrorFunc :: #type proc "c" (context_: ^OptionContext, group: ^OptionGroup, data: rawptr, error_: ^^Error)
+OptionErrorFunc :: #type proc "c" (
+	context_: ^OptionContext,
+	group: ^OptionGroup,
+	data: rawptr,
+	error_: ^^Error,
+)
 
 // The type of function that can be called before and after parsing.
-OptionParseFunc :: #type proc "c" (context_: ^OptionContext, group: ^OptionGroup, data: rawptr, error_: ^^Error) -> b32
+OptionParseFunc :: #type proc "c" (
+	context_: ^OptionContext,
+	group: ^OptionGroup,
+	data: rawptr,
+	error_: ^^Error,
+) -> b32
 
 // Specifies the type of function passed to g_main_context_set_poll_func().
 // The semantics of the function should match those of the poll() system call.
@@ -2584,7 +2609,11 @@ PrintFunc :: #type proc "c" (string_: cstring)
 //
 // Use [method@GLib.MatchInfo.get_regex] and [method@GLib.MatchInfo.get_string]
 // if you need the regex object itself, or the matched string.
-RegexEvalCallback :: #type proc "c" (match_info: ^MatchInfo, result: ^String, user_data: rawptr) -> b32
+RegexEvalCallback :: #type proc "c" (
+	match_info: ^MatchInfo,
+	result: ^String,
+	user_data: rawptr,
+) -> b32
 
 // Specifies the type of the message handler function.
 ScannerMsgFunc :: #type proc "c" (scanner: ^Scanner, message: cstring, error_: b32)
@@ -2592,7 +2621,11 @@ ScannerMsgFunc :: #type proc "c" (scanner: ^Scanner, message: cstring, error_: b
 // A #GSequenceIterCompareFunc is a function used to compare iterators.
 // It must return zero if the iterators compare equal, a negative value
 // if @a comes before @b, and a positive value if @b comes before @a.
-SequenceIterCompareFunc :: #type proc "c" (a: ^SequenceIter, b: ^SequenceIter, data: rawptr) -> c.int
+SequenceIterCompareFunc :: #type proc "c" (
+	a: ^SequenceIter,
+	b: ^SequenceIter,
+	data: rawptr,
+) -> c.int
 
 // Dispose function for @source. See [method@GLib.Source.set_dispose_function]
 // for details.
@@ -2633,7 +2666,11 @@ SourceFuncsCheckFunc :: #type proc "c" (source: ^Source) -> b32
 // additional parameters are needed for this type of event source. The
 // return value of the dispatch function should be [const@GLib.SOURCE_REMOVE]
 // if the source should be removed or [const@GLib.SOURCE_CONTINUE] to keep it.
-SourceFuncsDispatchFunc :: #type proc "c" (source: ^Source, callback: SourceFunc, user_data: rawptr) -> b32
+SourceFuncsDispatchFunc :: #type proc "c" (
+	source: ^Source,
+	callback: SourceFunc,
+	user_data: rawptr,
+) -> b32
 
 // Finalizes the source.
 //
@@ -2718,7 +2755,12 @@ TestFixtureFunc :: #type proc "c" (fixture: rawptr, user_data: rawptr)
 TestFunc :: #type proc "c" ()
 
 // Specifies the prototype of fatal log handler functions.
-TestLogFatalFunc :: #type proc "c" (log_domain: cstring, log_level: LogLevelFlags, message: cstring, user_data: rawptr) -> b32
+TestLogFatalFunc :: #type proc "c" (
+	log_domain: cstring,
+	log_level: LogLevelFlags,
+	message: cstring,
+	user_data: rawptr,
+) -> b32
 
 // Specifies the type of the @func functions passed to g_thread_new()
 // or g_thread_try_new().
@@ -2890,15 +2932,15 @@ Checksum :: struct {}
 // used and not very actively maintained.
 Completion :: struct {
 	// list of target items (strings or data structures).
-	items: ^List,
+	items:        ^List,
 	// function which is called to get the string associated with a
 	//        target item. It is %NULL if the target items are strings.
-	func: CompletionFunc,
+	func:         CompletionFunc,
 	// the last prefix passed to g_completion_complete() or
 	//          g_completion_complete_utf8().
-	prefix: cstring,
+	prefix:       cstring,
 	// the list of items which begin with @prefix.
-	cache: ^List,
+	cache:        ^List,
 	// The function to use when comparing strings.  Use
 	//                g_completion_set_compare() to modify this function.
 	strncmp_func: CompletionStrncmpFunc,
@@ -3024,10 +3066,10 @@ Date :: struct {
 	},
 	_bits_1: bit_field u32 {
 		julian: u32 | 1,
-		dmy: u32 | 1,
-		day: u32 | 6,
-		month: u32 | 4,
-		year: u32 | 16,
+		dmy:    u32 | 1,
+		day:    u32 | 6,
+		month:  u32 | 4,
+		year:   u32 | 16,
 	},
 }
 
@@ -3062,7 +3104,7 @@ DateTime :: struct {}
 // Used in g_parse_debug_string().
 DebugKey :: struct {
 	// the string
-	key: cstring,
+	key:   cstring,
 	// the flag
 	value: c.uint,
 }
@@ -3074,9 +3116,9 @@ Dir :: struct {}
 // an error that has occurred.
 Error :: struct {
 	// error domain, e.g. %G_FILE_ERROR
-	domain: Quark,
+	domain:  Quark,
 	// error code, e.g. %G_FILE_ERROR_NOENT
-	code: c.int,
+	code:    c.int,
 	// human-readable informative error message
 	message: cstring,
 }
@@ -3122,43 +3164,43 @@ Hmac :: struct {}
 // The #GHook struct represents a single hook function in a #GHookList.
 Hook :: struct {
 	// data which is passed to func when this hook is invoked
-	data: rawptr,
+	data:      rawptr,
 	// pointer to the next hook in the list
-	next: ^Hook,
+	next:      ^Hook,
 	// pointer to the previous hook in the list
-	prev: ^Hook,
+	prev:      ^Hook,
 	// the reference count of this hook
 	ref_count: c.uint,
 	// the id of this hook, which is unique within its list
-	hook_id: c.ulong,
+	hook_id:   c.ulong,
 	// flags which are set for this hook. See #GHookFlagMask for
 	//     predefined flags
-	flags: c.uint,
+	flags:     c.uint,
 	// the function to call when this hook is invoked. The possible
 	//     signatures for this function are #GHookFunc and #GHookCheckFunc
-	func: rawptr,
+	func:      rawptr,
 	// the default @finalize_hook function of a #GHookList calls
 	//     this member of the hook that is being finalized
-	destroy: DestroyNotify,
+	destroy:   DestroyNotify,
 }
 
 // The #GHookList struct represents a list of hook functions.
 HookList :: struct {
 	// the next free #GHook id
-	seq_id: c.ulong,
-	_bits_0: bit_field u32 {
+	seq_id:        c.ulong,
+	_bits_0:       bit_field u32 {
 		hook_size: u32 | 16,
-		is_setup: u32 | 1,
+		is_setup:  u32 | 1,
 	},
 	// the first #GHook element in the list
-	hooks: ^Hook,
+	hooks:         ^Hook,
 	// unused
-	dummy3: rawptr,
+	dummy3:        rawptr,
 	// the function to call to finalize a #GHook element.
 	//     The default behaviour is to call the hooks @destroy function
 	finalize_hook: HookFinalizeFunc,
 	// unused
-	dummy: [2]rawptr,
+	dummy:         [2]rawptr,
 }
 
 // The GIConv struct wraps an iconv() conversion descriptor. It contains
@@ -3202,28 +3244,28 @@ IConv :: struct {}
 // [method@GLib.IOChannel.read], [method@GLib.IOChannel.write], and
 // [method@GLib.IOChannel.seek] on the same channel.
 IOChannel :: struct {
-	ref_count: c.int,
-	funcs: ^IOFuncs,
-	encoding: cstring,
-	read_cd: IConv,
-	write_cd: IConv,
-	line_term: cstring,
-	line_term_len: c.uint,
-	buf_size: c.size_t,
-	read_buf: ^String,
-	encoded_read_buf: ^String,
-	write_buf: ^String,
+	ref_count:         c.int,
+	funcs:             ^IOFuncs,
+	encoding:          cstring,
+	read_cd:           IConv,
+	write_cd:          IConv,
+	line_term:         cstring,
+	line_term_len:     c.uint,
+	buf_size:          c.size_t,
+	read_buf:          ^String,
+	encoded_read_buf:  ^String,
+	write_buf:         ^String,
 	partial_write_buf: [6]c.char,
-	_bits_0: bit_field u32 {
-		use_buffer: u32 | 1,
-		do_encode: u32 | 1,
+	_bits_0:           bit_field u32 {
+		use_buffer:     u32 | 1,
+		do_encode:      u32 | 1,
 		close_on_unref: u32 | 1,
-		is_readable: u32 | 1,
-		is_writeable: u32 | 1,
-		is_seekable: u32 | 1,
+		is_readable:    u32 | 1,
+		is_writeable:   u32 | 1,
+		is_seekable:    u32 | 1,
 	},
-	reserved1: rawptr,
-	reserved2: rawptr,
+	reserved1:         rawptr,
+	reserved2:         rawptr,
 }
 
 // A table of functions used to handle different types of #GIOChannel
@@ -3233,18 +3275,35 @@ IOFuncs :: struct {
 	//           various functions such as g_io_channel_read_chars() to
 	//           read raw bytes from the channel.  Encoding and buffering
 	//           issues are dealt with at a higher level.
-	io_read: #type proc "c" (channel: ^IOChannel, buf: cstring, count: c.size_t, bytes_read: ^c.size_t, error_: ^^Error) -> IOStatus,
+	io_read:         #type proc "c" (
+		channel: ^IOChannel,
+		buf: cstring,
+		count: c.size_t,
+		bytes_read: ^c.size_t,
+		error_: ^^Error,
+	) -> IOStatus,
 	// writes raw bytes to the channel.  This is called from
 	//            various functions such as g_io_channel_write_chars() to
 	//            write raw bytes to the channel.  Encoding and buffering
 	//            issues are dealt with at a higher level.
-	io_write: #type proc "c" (channel: ^IOChannel, buf: cstring, count: c.size_t, bytes_written: ^c.size_t, error_: ^^Error) -> IOStatus,
+	io_write:        #type proc "c" (
+		channel: ^IOChannel,
+		buf: cstring,
+		count: c.size_t,
+		bytes_written: ^c.size_t,
+		error_: ^^Error,
+	) -> IOStatus,
 	// seeks the channel.  This is called from
 	//           g_io_channel_seek() on channels that support it.
-	io_seek: #type proc "c" (channel: ^IOChannel, offset: i64, type_: SeekType, error_: ^^Error) -> IOStatus,
+	io_seek:         #type proc "c" (
+		channel: ^IOChannel,
+		offset: i64,
+		type_: SeekType,
+		error_: ^^Error,
+	) -> IOStatus,
 	// closes the channel.  This is called from
 	//            g_io_channel_close() after flushing the buffers.
-	io_close: #type proc "c" (channel: ^IOChannel, error_: ^^Error) -> IOStatus,
+	io_close:        #type proc "c" (channel: ^IOChannel, error_: ^^Error) -> IOStatus,
 	// creates a watch on the channel.  This call
 	//                   corresponds directly to g_io_create_watch().
 	io_create_watch: #type proc "c" (channel: ^IOChannel, condition: IOCondition) -> ^Source,
@@ -3254,17 +3313,21 @@ IOFuncs :: struct {
 	//           structure itself.  The channel buffers have been flushed
 	//           and possibly @io_close has been called by the time this
 	//           function is called.
-	io_free: #type proc "c" (channel: ^IOChannel),
+	io_free:         #type proc "c" (channel: ^IOChannel),
 	// sets the #GIOFlags on the channel.  This is called
 	//                from g_io_channel_set_flags() with all flags except
 	//                for %G_IO_FLAG_APPEND and %G_IO_FLAG_NONBLOCK masked
 	//                out.
-	io_set_flags: #type proc "c" (channel: ^IOChannel, flags: IOFlags, error_: ^^Error) -> IOStatus,
+	io_set_flags:    #type proc "c" (
+		channel: ^IOChannel,
+		flags: IOFlags,
+		error_: ^^Error,
+	) -> IOStatus,
 	// gets the #GIOFlags for the channel.  This function
 	//                need only return the %G_IO_FLAG_APPEND and
 	//                %G_IO_FLAG_NONBLOCK flags; g_io_channel_get_flags()
 	//                automatically adds the others as appropriate.
-	io_get_flags: #type proc "c" (channel: ^IOChannel) -> IOFlags,
+	io_get_flags:    #type proc "c" (channel: ^IOChannel) -> IOFlags,
 }
 
 // `GKeyFile` parses .ini-like config files.
@@ -3423,9 +3486,9 @@ List :: struct {
 // value.
 LogField :: struct {
 	// field name (UTF-8 string)
-	key: cstring,
+	key:    cstring,
 	// field value (arbitrary bytes)
-	value: rawptr,
+	value:  rawptr,
 	// length of @value, in bytes, or -1 if it is nul-terminated
 	length: c.ssize_t,
 }
@@ -3465,25 +3528,53 @@ MarkupParser :: struct {
 	// Callback to invoke when the opening tag of an element
 	//     is seen. The callback's @attribute_names and @attribute_values parameters
 	//     are %NULL-terminated.
-	start_element: #type proc "c" (context_: ^MarkupParseContext, element_name: cstring, attribute_names: ^cstring, attribute_values: ^cstring, user_data: rawptr, error_: ^^Error),
+	start_element: #type proc "c" (
+		context_: ^MarkupParseContext,
+		element_name: cstring,
+		attribute_names: ^cstring,
+		attribute_values: ^cstring,
+		user_data: rawptr,
+		error_: ^^Error,
+	),
 	// Callback to invoke when the closing tag of an element
 	//     is seen. Note that this is also called for empty tags like
 	//     `<empty/>`.
-	end_element: #type proc "c" (context_: ^MarkupParseContext, element_name: cstring, user_data: rawptr, error_: ^^Error),
+	end_element:   #type proc "c" (
+		context_: ^MarkupParseContext,
+		element_name: cstring,
+		user_data: rawptr,
+		error_: ^^Error,
+	),
 	// Callback to invoke when some text is seen (text is always
 	//     inside an element). Note that the text of an element may be spread
 	//     over multiple calls of this function. If the
 	//     %G_MARKUP_TREAT_CDATA_AS_TEXT flag is set, this function is also
 	//     called for the content of CDATA marked sections.
-	text: #type proc "c" (context_: ^MarkupParseContext, text: cstring, text_len: c.size_t, user_data: rawptr, error_: ^^Error),
+	text:          #type proc "c" (
+		context_: ^MarkupParseContext,
+		text: cstring,
+		text_len: c.size_t,
+		user_data: rawptr,
+		error_: ^^Error,
+	),
 	// Callback to invoke for comments, processing instructions
 	//     and doctype declarations; if you're re-writing the parsed document,
 	//     write the passthrough text back out in the same position. If the
 	//     %G_MARKUP_TREAT_CDATA_AS_TEXT flag is not set, this function is also
 	//     called for CDATA marked sections.
-	passthrough: #type proc "c" (context_: ^MarkupParseContext, passthrough_text: cstring, text_len: c.size_t, user_data: rawptr, error_: ^^Error),
+	passthrough:   #type proc "c" (
+		context_: ^MarkupParseContext,
+		passthrough_text: cstring,
+		text_len: c.size_t,
+		user_data: rawptr,
+		error_: ^^Error,
+	),
 	// Callback to invoke when an error occurs.
-	error_: #type proc "c" (context_: ^MarkupParseContext, error_: ^Error, user_data: rawptr),
+	error_:        #type proc "c" (
+		context_: ^MarkupParseContext,
+		error_: ^Error,
+		user_data: rawptr,
+	),
 }
 
 // An opaque struct used to return information about matches to a
@@ -3499,15 +3590,15 @@ MemChunk :: struct {}
 // This functions related to this has been deprecated in 2.46, and no longer work.
 MemVTable :: struct {
 	// function to use for allocating memory.
-	malloc: #type proc "c" (n_bytes: c.size_t) -> rawptr,
+	malloc:      #type proc "c" (n_bytes: c.size_t) -> rawptr,
 	// function to use for reallocating memory.
-	realloc: #type proc "c" (mem: rawptr, n_bytes: c.size_t) -> rawptr,
+	realloc:     #type proc "c" (mem: rawptr, n_bytes: c.size_t) -> rawptr,
 	// function to use to free memory.
-	free: #type proc "c" (mem: rawptr),
+	free:        #type proc "c" (mem: rawptr),
 	// function to use for allocating zero-filled memory.
-	calloc: #type proc "c" (n_blocks: c.size_t, n_block_bytes: c.size_t) -> rawptr,
+	calloc:      #type proc "c" (n_blocks: c.size_t, n_block_bytes: c.size_t) -> rawptr,
 	// function to use for allocating memory without a default error handler.
-	try_malloc: #type proc "c" (n_bytes: c.size_t) -> rawptr,
+	try_malloc:  #type proc "c" (n_bytes: c.size_t) -> rawptr,
 	// function to use for reallocating memory without a default error handler.
 	try_realloc: #type proc "c" (mem: rawptr, n_bytes: c.size_t) -> rawptr,
 }
@@ -3515,15 +3606,15 @@ MemVTable :: struct {
 // The #GNode struct represents one node in a [n-ary tree](data-structures.html#n-ary-trees).
 Node :: struct {
 	// contains the actual data of the node.
-	data: rawptr,
+	data:     rawptr,
 	// points to the node's next sibling (a sibling is another
 	//        #GNode with the same parent).
-	next: ^Node,
+	next:     ^Node,
 	// points to the node's previous sibling.
-	prev: ^Node,
+	prev:     ^Node,
 	// points to the parent of the #GNode, or is %NULL if the
 	//          #GNode is the root of the tree.
-	parent: ^Node,
+	parent:   ^Node,
 	// points to the first child of the #GNode.  The other
 	//            children are accessed by using the @next pointer of each
 	//            child.
@@ -3568,26 +3659,26 @@ OptionEntry :: struct {
 	//     long name. To resolve conflicts if multiple option groups contain
 	//     the same long name, it is also possible to specify the option as
 	//     `--groupname-long_name`.
-	long_name: cstring,
+	long_name:       cstring,
 	// If an option has a short name, it can be specified
 	//     `-short_name` in a commandline. @short_name must be  a printable
 	//     ASCII character different from '-', or zero if the option has no
 	//     short name.
-	short_name: c.char,
+	short_name:      c.char,
 	// Flags from #GOptionFlags
-	flags: c.int,
+	flags:           c.int,
 	// The type of the option, as a #GOptionArg
-	arg: OptionArg,
+	arg:             OptionArg,
 	// If the @arg type is %G_OPTION_ARG_CALLBACK, then @arg_data
 	//     must point to a #GOptionArgFunc callback function, which will be
 	//     called to handle the extra argument. Otherwise, @arg_data is a
 	//     pointer to a location to store the value, the required type of
 	//     the location depends on the @arg type:
-	arg_data: rawptr,
+	arg_data:        rawptr,
 	// the description for the option in `--help`
 	//     output. The @description is translated using the @translate_func
 	//     of the group, see g_option_group_set_translation_domain().
-	description: cstring,
+	description:     cstring,
 	// The placeholder to use for the extra argument parsed
 	//     by the option in `--help` output. The @arg_description is translated
 	//     using the @translate_func of the group, see
@@ -3660,12 +3751,12 @@ PatternSpec :: struct {}
 // occurred.
 PollFD :: struct {
 	// the file descriptor to poll (or a HANDLE on Win32)
-	fd: c.int,
+	fd:      c.int,
 	// a bitwise combination from #GIOCondition, specifying which
 	//     events should be polled for. Typically for reading from a file
 	//     descriptor you would use %G_IO_IN | %G_IO_HUP | %G_IO_ERR, and
 	//     for writing you would use %G_IO_OUT | %G_IO_ERR.
-	events: c.ushort,
+	events:  c.ushort,
 	// a bitwise combination of flags from #GIOCondition, returned
 	//     from the poll() function to indicate which events occurred.
 	revents: c.ushort,
@@ -3689,7 +3780,7 @@ PollFD :: struct {
 // The #GPrivate structure should be considered opaque.  It should only
 // be accessed via the g_private_ functions.
 Private :: struct {
-	p: rawptr,
+	p:      rawptr,
 	notify: DestroyNotify,
 	future: [2]rawptr,
 }
@@ -3700,16 +3791,16 @@ PtrArray :: struct {
 	//     array grows
 	pdata: ^rawptr,
 	// the number of pointers in the array
-	len_: c.uint,
+	len_:  c.uint,
 }
 
 // Contains the public fields of a
 // [Queue](data-structures.html#double-ended-queues).
 Queue :: struct {
 	// a pointer to the first element of the queue
-	head: ^List,
+	head:   ^List,
 	// a pointer to the last element of the queue
-	tail: ^List,
+	tail:   ^List,
 	// the number of elements in the queue
 	length: c.uint,
 }
@@ -4001,41 +4092,41 @@ SList :: struct {
 // is declared by #GScannerMsgFunc.
 Scanner :: struct {
 	// unused
-	user_data: rawptr,
+	user_data:        rawptr,
 	// unused
 	max_parse_errors: c.uint,
 	// g_scanner_error() increments this field
-	parse_errors: c.uint,
+	parse_errors:     c.uint,
 	// name of input stream, featured by the default message handler
-	input_name: cstring,
+	input_name:       cstring,
 	// quarked data
-	qdata: ^Data,
+	qdata:            ^Data,
 	// link into the scanner configuration
-	config: ^ScannerConfig,
+	config:           ^ScannerConfig,
 	// token parsed by the last g_scanner_get_next_token()
-	token: TokenType,
+	token:            TokenType,
 	// value of the last token from g_scanner_get_next_token()
-	value: TokenValue,
+	value:            TokenValue,
 	// line number of the last token from g_scanner_get_next_token()
-	line: c.uint,
+	line:             c.uint,
 	// char number of the last token from g_scanner_get_next_token()
-	position: c.uint,
+	position:         c.uint,
 	// token parsed by the last g_scanner_peek_next_token()
-	next_token: TokenType,
+	next_token:       TokenType,
 	// value of the last token from g_scanner_peek_next_token()
-	next_value: TokenValue,
+	next_value:       TokenValue,
 	// line number of the last token from g_scanner_peek_next_token()
-	next_line: c.uint,
+	next_line:        c.uint,
 	// char number of the last token from g_scanner_peek_next_token()
-	next_position: c.uint,
-	symbol_table: ^HashTable,
-	input_fd: c.int,
-	text: cstring,
-	text_end: cstring,
-	buffer: cstring,
-	scope_id: c.uint,
+	next_position:    c.uint,
+	symbol_table:     ^HashTable,
+	input_fd:         c.int,
+	text:             cstring,
+	text_end:         cstring,
+	buffer:           cstring,
+	scope_id:         c.uint,
 	// handler function for _warn and _error
-	msg_handler: ScannerMsgFunc,
+	msg_handler:      ScannerMsgFunc,
 }
 
 // Specifies the #GScanner parser configuration. Most settings can
@@ -4045,7 +4136,7 @@ ScannerConfig :: struct {
 	// specifies which characters should be skipped
 	//     by the scanner (the default is the whitespace characters: space,
 	//     tab, carriage-return and line-feed).
-	cset_skip_characters: cstring,
+	cset_skip_characters:  cstring,
 	// specifies the characters which can start
 	//     identifiers (the default is %G_CSET_a_2_z, "_", and %G_CSET_A_2_Z).
 	cset_identifier_first: cstring,
@@ -4053,37 +4144,37 @@ ScannerConfig :: struct {
 	//     in identifiers, after the first character (the default is
 	//     %G_CSET_a_2_z, "_0123456789", %G_CSET_A_2_Z, %G_CSET_LATINS,
 	//     %G_CSET_LATINC).
-	cset_identifier_nth: cstring,
+	cset_identifier_nth:   cstring,
 	// specifies the characters at the start and
 	//     end of single-line comments. The default is "#\n" which means
 	//     that single-line comments start with a '#' and continue until
 	//     a '\n' (end of line).
-	cpair_comment_single: cstring,
-	_bits_0: bit_field u32 {
-		case_sensitive: u32 | 1,
-		skip_comment_multi: u32 | 1,
-		skip_comment_single: u32 | 1,
-		scan_comment_multi: u32 | 1,
-		scan_identifier: u32 | 1,
+	cpair_comment_single:  cstring,
+	_bits_0:               bit_field u32 {
+		case_sensitive:        u32 | 1,
+		skip_comment_multi:    u32 | 1,
+		skip_comment_single:   u32 | 1,
+		scan_comment_multi:    u32 | 1,
+		scan_identifier:       u32 | 1,
 		scan_identifier_1char: u32 | 1,
-		scan_identifier_NULL: u32 | 1,
-		scan_symbols: u32 | 1,
-		scan_binary: u32 | 1,
-		scan_octal: u32 | 1,
-		scan_float: u32 | 1,
-		scan_hex: u32 | 1,
-		scan_hex_dollar: u32 | 1,
-		scan_string_sq: u32 | 1,
-		scan_string_dq: u32 | 1,
-		numbers_2_int: u32 | 1,
-		int_2_float: u32 | 1,
-		identifier_2_string: u32 | 1,
-		char_2_token: u32 | 1,
-		symbol_2_token: u32 | 1,
-		scope_0_fallback: u32 | 1,
-		store_int64: u32 | 1,
+		scan_identifier_NULL:  u32 | 1,
+		scan_symbols:          u32 | 1,
+		scan_binary:           u32 | 1,
+		scan_octal:            u32 | 1,
+		scan_float:            u32 | 1,
+		scan_hex:              u32 | 1,
+		scan_hex_dollar:       u32 | 1,
+		scan_string_sq:        u32 | 1,
+		scan_string_dq:        u32 | 1,
+		numbers_2_int:         u32 | 1,
+		int_2_float:           u32 | 1,
+		identifier_2_string:   u32 | 1,
+		char_2_token:          u32 | 1,
+		symbol_2_token:        u32 | 1,
+		scope_0_fallback:      u32 | 1,
+		store_int64:           u32 | 1,
 	},
-	padding_dummy: c.uint,
+	padding_dummy:         c.uint,
 }
 
 // The #GSequence struct is an opaque data type representing a
@@ -4097,31 +4188,31 @@ SequenceIter :: struct {}
 // The `GSource` struct is an opaque data type
 // representing an event source.
 Source :: struct {
-	callback_data: rawptr,
+	callback_data:  rawptr,
 	callback_funcs: ^SourceCallbackFuncs,
-	source_funcs: ^SourceFuncs,
-	ref_count: c.uint,
-	context_: ^MainContext,
-	priority: c.int,
-	flags: c.uint,
-	source_id: c.uint,
-	poll_fds: ^SList,
-	prev: ^Source,
-	next: ^Source,
-	name: cstring,
-	priv: ^SourcePrivate,
+	source_funcs:   ^SourceFuncs,
+	ref_count:      c.uint,
+	context_:       ^MainContext,
+	priority:       c.int,
+	flags:          c.uint,
+	source_id:      c.uint,
+	poll_fds:       ^SList,
+	prev:           ^Source,
+	next:           ^Source,
+	name:           cstring,
+	priv:           ^SourcePrivate,
 }
 
 // The `GSourceCallbackFuncs` struct contains
 // functions for managing callback objects.
 SourceCallbackFuncs :: struct {
 	// Called when a reference is added to the callback object
-	ref: #type proc "c" (cb_data: rawptr),
+	ref:   #type proc "c" (cb_data: rawptr),
 	// Called when a reference to the callback object is dropped
 	unref: #type proc "c" (cb_data: rawptr),
 	// Called to extract the callback function and data from the
 	//     callback object.
-	get: #type proc "c" (cb_data: rawptr, source: ^Source, func: ^SourceFunc, data: ^rawptr),
+	get:   #type proc "c" (cb_data: rawptr, source: ^Source, func: ^SourceFunc, data: ^rawptr),
 }
 
 // The `GSourceFuncs` struct contains a table of
@@ -4156,14 +4247,14 @@ SourceFuncs :: struct {
 	//     %FALSE with a timeout of -1.  If @prepare returns a
 	//     timeout and the source also has a ready time set, then the
 	//     lower of the two will be used.
-	prepare: SourceFuncsPrepareFunc,
+	prepare:          SourceFuncsPrepareFunc,
 	// Called after all the file descriptors are polled. The
 	//     source should return %TRUE if it is ready to be dispatched. Note that
 	//     some time may have passed since the previous prepare function was called,
 	//     so the source should be checked again here.  Since 2.36 this may
 	//     be %NULL, in which case the effect is as if the function always returns
 	//     %FALSE.
-	check: SourceFuncsCheckFunc,
+	check:            SourceFuncsCheckFunc,
 	// Called to dispatch the event source, after it has returned
 	//     %TRUE in either its @prepare or its @check function, or if a ready time
 	//     has been reached. The @dispatch function receives a callback function and
@@ -4174,16 +4265,16 @@ SourceFuncs :: struct {
 	//     The return value of the @dispatch function should be
 	//     [const@GLib.SOURCE_REMOVE] if the source should be removed or
 	//     [const@GLib.SOURCE_CONTINUE] to keep it.
-	dispatch: SourceFuncsDispatchFunc,
+	dispatch:         SourceFuncsDispatchFunc,
 	// Called when the source is finalized. At this point,
 	//     the source will have been destroyed, had its callback cleared, and have
 	//     been removed from its [struct@GLib.MainContext], but it will still have
 	//     its final reference count, so methods can be called on it from within
 	//     this function. This may be %NULL, in which case the effect is as if the
 	//     function does nothing and returns.
-	finalize: SourceFuncsFinalizeFunc,
+	finalize:         SourceFuncsFinalizeFunc,
 	closure_callback: SourceFunc,
-	closure_marshal: SourceDummyMarshal,
+	closure_marshal:  SourceDummyMarshal,
 }
 
 SourcePrivate :: struct {}
@@ -4346,12 +4437,12 @@ StaticPrivate :: struct {
 // [struct@StaticRWLock]. The above example most probably would fare better with a
 // [struct@StaticMutex].
 StaticRWLock :: struct {
-	mutex: StaticMutex,
-	read_cond: ^Cond,
-	write_cond: ^Cond,
-	read_counter: c.uint,
-	have_writer: b32,
-	want_to_read: c.uint,
+	mutex:         StaticMutex,
+	read_cond:     ^Cond,
+	write_cond:    ^Cond,
+	read_counter:  c.uint,
+	have_writer:   b32,
+	want_to_read:  c.uint,
 	want_to_write: c.uint,
 }
 
@@ -4391,10 +4482,10 @@ String :: struct {
 	// points to the character data. It may move as text is added.
 	//   The @str field is null-terminated and so
 	//   can be used as an ordinary C string.
-	str: cstring,
+	str:           cstring,
 	// contains the length of the string, not including the
 	//   terminating nul byte.
-	len_: c.size_t,
+	len_:          c.size_t,
 	// the number of bytes that can be stored in the
 	//   string before it needs to be reallocated. May be larger than @len.
 	allocated_len: c.size_t,
@@ -4445,11 +4536,11 @@ TestCase :: struct {}
 
 TestConfig :: struct {
 	test_initialized: b32,
-	test_quick: b32,
-	test_perf: b32,
-	test_verbose: b32,
-	test_quiet: b32,
-	test_undefined: b32,
+	test_quick:       b32,
+	test_perf:        b32,
+	test_verbose:     b32,
+	test_quiet:       b32,
+	test_undefined:   b32,
 }
 
 TestLogBuffer :: struct {
@@ -4458,11 +4549,11 @@ TestLogBuffer :: struct {
 }
 
 TestLogMsg :: struct {
-	log_type: TestLogType,
+	log_type:  TestLogType,
 	n_strings: c.uint,
-	strings: ^cstring,
-	n_nums: c.uint,
-	nums: rawptr,
+	strings:   ^cstring,
+	n_nums:    c.uint,
+	nums:      rawptr,
 }
 
 // An opaque structure representing a test suite.
@@ -4482,8 +4573,8 @@ TestSuite :: struct {}
 // The structure is opaque -- none of its fields may be directly
 // accessed.
 Thread :: struct {
-	func: ThreadFunc,
-	data: rawptr,
+	func:     ThreadFunc,
+	data:     rawptr,
 	joinable: b32,
 	priority: ThreadPriority,
 }
@@ -4492,49 +4583,58 @@ Thread :: struct {
 // to initialize the thread system.
 ThreadFunctions :: struct {
 	// virtual function pointer for g_mutex_new()
-	mutex_new: #type proc "c" () -> ^Mutex,
+	mutex_new:           #type proc "c" () -> ^Mutex,
 	// virtual function pointer for g_mutex_lock()
-	mutex_lock: #type proc "c" (mutex: ^Mutex),
+	mutex_lock:          #type proc "c" (mutex: ^Mutex),
 	// virtual function pointer for g_mutex_trylock()
-	mutex_trylock: #type proc "c" (mutex: ^Mutex) -> b32,
+	mutex_trylock:       #type proc "c" (mutex: ^Mutex) -> b32,
 	// virtual function pointer for g_mutex_unlock()
-	mutex_unlock: #type proc "c" (mutex: ^Mutex),
+	mutex_unlock:        #type proc "c" (mutex: ^Mutex),
 	// virtual function pointer for g_mutex_free()
-	mutex_free: #type proc "c" (mutex: ^Mutex),
+	mutex_free:          #type proc "c" (mutex: ^Mutex),
 	// virtual function pointer for g_cond_new()
-	cond_new: #type proc "c" () -> ^Cond,
+	cond_new:            #type proc "c" () -> ^Cond,
 	// virtual function pointer for g_cond_signal()
-	cond_signal: #type proc "c" (cond: ^Cond),
+	cond_signal:         #type proc "c" (cond: ^Cond),
 	// virtual function pointer for g_cond_broadcast()
-	cond_broadcast: #type proc "c" (cond: ^Cond),
+	cond_broadcast:      #type proc "c" (cond: ^Cond),
 	// virtual function pointer for g_cond_wait()
-	cond_wait: #type proc "c" (cond: ^Cond, mutex: ^Mutex),
+	cond_wait:           #type proc "c" (cond: ^Cond, mutex: ^Mutex),
 	// virtual function pointer for g_cond_timed_wait()
-	cond_timed_wait: #type proc "c" (cond: ^Cond, mutex: ^Mutex, end_time: ^TimeVal) -> b32,
+	cond_timed_wait:     #type proc "c" (cond: ^Cond, mutex: ^Mutex, end_time: ^TimeVal) -> b32,
 	// virtual function pointer for g_cond_free()
-	cond_free: #type proc "c" (cond: ^Cond),
+	cond_free:           #type proc "c" (cond: ^Cond),
 	// virtual function pointer for g_private_new()
-	private_new: #type proc "c" (destructor: DestroyNotify) -> ^Private,
+	private_new:         #type proc "c" (destructor: DestroyNotify) -> ^Private,
 	// virtual function pointer for g_private_get()
-	private_get: #type proc "c" (private_key: ^Private) -> rawptr,
+	private_get:         #type proc "c" (private_key: ^Private) -> rawptr,
 	// virtual function pointer for g_private_set()
-	private_set: #type proc "c" (private_key: ^Private, data: rawptr),
+	private_set:         #type proc "c" (private_key: ^Private, data: rawptr),
 	// virtual function pointer for g_thread_create()
-	thread_create: #type proc "c" (func: ThreadFunc, data: rawptr, stack_size: c.ulong, joinable: b32, bound: b32, priority: ThreadPriority, thread: rawptr, error_: ^^Error),
+	thread_create:       #type proc "c" (
+		func: ThreadFunc,
+		data: rawptr,
+		stack_size: c.ulong,
+		joinable: b32,
+		bound: b32,
+		priority: ThreadPriority,
+		thread: rawptr,
+		error_: ^^Error,
+	),
 	// virtual function pointer for g_thread_yield()
-	thread_yield: #type proc "c" (),
+	thread_yield:        #type proc "c" (),
 	// virtual function pointer for g_thread_join()
-	thread_join: #type proc "c" (thread: rawptr),
+	thread_join:         #type proc "c" (thread: rawptr),
 	// virtual function pointer for g_thread_exit()
-	thread_exit: #type proc "c" (),
+	thread_exit:         #type proc "c" (),
 	// virtual function pointer for
 	//                       g_thread_set_priority()
 	thread_set_priority: #type proc "c" (thread: rawptr, priority: ThreadPriority),
 	// virtual function pointer for g_thread_self()
-	thread_self: #type proc "c" (thread: rawptr),
+	thread_self:         #type proc "c" (thread: rawptr),
 	// used internally by recursive mutex locks and by some
 	//                assertion checks
-	thread_equal: #type proc "c" (thread1: rawptr, thread2: rawptr) -> b32,
+	thread_equal:        #type proc "c" (thread1: rawptr, thread2: rawptr) -> b32,
 }
 
 // The `GThreadPool` struct represents a thread pool.
@@ -4565,7 +4665,7 @@ ThreadFunctions :: struct {
 // can be stopped by calling [func@GLib.ThreadPool.stop_unused_threads].
 ThreadPool :: struct {
 	// the function to execute in the threads of this pool
-	func: Func,
+	func:      Func,
 	// the user data for the threads of this pool
 	user_data: rawptr,
 	// are all threads exclusive to this pool
@@ -4584,7 +4684,7 @@ ThreadPool :: struct {
 // problem.
 TimeVal :: struct {
 	// seconds
-	tv_sec: c.long,
+	tv_sec:  c.long,
 	// microseconds
 	tv_usec: c.long,
 }
@@ -5097,8 +5197,8 @@ VariantBuilder :: struct {
 	u: struct #raw_union {
 		s: struct {
 			partial_magic: c.size_t,
-			type_: ^VariantType,
-			y: [14]rawptr,
+			type_:         ^VariantType,
+			y:             [14]rawptr,
 		},
 		x: [16]rawptr,
 	},
@@ -5196,9 +5296,9 @@ VariantBuilder :: struct {
 VariantDict :: struct {
 	u: struct #raw_union {
 		s: struct {
-			asv: ^Variant,
+			asv:           ^Variant,
 			partial_magic: c.size_t,
-			y: [14]rawptr,
+			y:             [14]rawptr,
 		},
 		x: [16]rawptr,
 	},
@@ -5383,14 +5483,14 @@ VariantType :: struct {}
 DoubleIEEE754 :: struct #raw_union {
 	// the double value
 	v_double: c.double,
-	mpn: struct {
+	mpn:      struct {
 		_bits_0: bit_field u32 {
 			mantissa_low: u32 | 32,
 		},
 		_bits_1: bit_field u32 {
-			mantissa_high: u32 | 20,
+			mantissa_high:   u32 | 20,
 			biased_exponent: u32 | 11,
-			sign: u32 | 1,
+			sign:            u32 | 1,
 		},
 	},
 }
@@ -5402,11 +5502,11 @@ DoubleIEEE754 :: struct #raw_union {
 FloatIEEE754 :: struct #raw_union {
 	// the double value
 	v_float: c.float,
-	mpn: struct {
+	mpn:     struct {
 		_bits_0: bit_field u32 {
-			mantissa: u32 | 23,
+			mantissa:        u32 | 23,
 			biased_exponent: u32 | 8,
-			sign: u32 | 1,
+			sign:            u32 | 1,
 		},
 	},
 }
@@ -5463,29 +5563,29 @@ Mutex :: struct #raw_union {
 // A union holding the value of the token.
 TokenValue :: struct #raw_union {
 	// token symbol value
-	v_symbol: rawptr,
+	v_symbol:     rawptr,
 	// token identifier value
 	v_identifier: cstring,
 	// token binary integer value
-	v_binary: c.ulong,
+	v_binary:     c.ulong,
 	// octal integer value
-	v_octal: c.ulong,
+	v_octal:      c.ulong,
 	// integer value
-	v_int: c.ulong,
+	v_int:        c.ulong,
 	// 64-bit integer value
-	v_int64: u64,
+	v_int64:      u64,
 	// floating point value
-	v_float: c.double,
+	v_float:      c.double,
 	// hex integer value
-	v_hex: c.ulong,
+	v_hex:        c.ulong,
 	// string value
-	v_string: cstring,
+	v_string:     cstring,
 	// comment value
-	v_comment: cstring,
+	v_comment:    cstring,
 	// character value
-	v_char: u8,
+	v_char:       u8,
 	// error value
-	v_error: c.uint,
+	v_error:      c.uint,
 }
 
 ALLOCATOR_LIST :: 1
@@ -5964,10 +6064,7 @@ macro__has_attribute___noreturn__ :: 0
 macro__has_attribute_ifunc :: 0
 macro__has_attribute_no_sanitize_address :: 0
 
-foreign import lib {
-	"system:gobject-2.0",
-	"system:glib-2.0",
-}
+foreign import lib {"system:gobject-2.0", "system:glib-2.0"}
 
 foreign lib {
 	// A wrapper for the POSIX access() function. This function is used to
@@ -22046,4 +22143,3 @@ foreign lib {
 	@(link_name = "g_mutex_unlock")
 	mutex_unlock :: proc(mutex: ^Mutex) ---
 }
-

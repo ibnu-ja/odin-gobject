@@ -1,12 +1,12 @@
 package gdk
 
-import "core:c"
-import glib "../glib"
-import gobject "../gobject"
+import cairo "../cairo"
 import gdkpixbuf "../gdkpixbuf"
 import gio "../gio"
+import glib "../glib"
+import gobject "../gobject"
 import pango "../pango"
-import cairo "../cairo"
+import "core:c"
 
 // Defines how device axes are interpreted by GTK.
 //
@@ -1410,7 +1410,16 @@ ContentSerializeFunc :: #type proc "c" (serializer: ^ContentSerializer)
 //
 // This function may fail and return `NULL`, in which case
 // the fallback cursor will be used.
-CursorGetTextureCallback :: #type proc "c" (cursor: ^Cursor, cursor_size: c.int, scale: c.double, width: ^c.int, height: ^c.int, hotspot_x: ^c.int, hotspot_y: ^c.int, data: rawptr) -> ^Texture
+CursorGetTextureCallback :: #type proc "c" (
+	cursor: ^Cursor,
+	cursor_size: c.int,
+	scale: c.double,
+	width: ^c.int,
+	height: ^c.int,
+	hotspot_x: ^c.int,
+	hotspot_y: ^c.int,
+	data: rawptr,
+) -> ^Texture
 
 AppLaunchContextClass :: struct {}
 
@@ -1473,17 +1482,33 @@ ContentFormatsBuilder :: struct {}
 
 // Class structure for `GdkContentProvider`.
 ContentProviderClass :: struct {
-	parent_class: gobject.ObjectClass,
+	parent_class:           gobject.ObjectClass,
 	// Signal class closure for `GdkContentProvider::content-changed`
-	content_changed: #type proc "c" (provider: ^ContentProvider),
-	attach_clipboard: #type proc "c" (provider: ^ContentProvider, clipboard: ^Clipboard),
-	detach_clipboard: #type proc "c" (provider: ^ContentProvider, clipboard: ^Clipboard),
-	ref_formats: #type proc "c" (provider: ^ContentProvider) -> ^ContentFormats,
-	ref_storable_formats: #type proc "c" (provider: ^ContentProvider) -> ^ContentFormats,
-	write_mime_type_async: #type proc "c" (provider: ^ContentProvider, mime_type: cstring, stream: ^gio.OutputStream, io_priority: c.int, cancellable: ^gio.Cancellable, callback: gio.AsyncReadyCallback, user_data: rawptr),
-	write_mime_type_finish: #type proc "c" (provider: ^ContentProvider, result: ^gio.AsyncResult, error_: ^^glib.Error) -> b32,
-	get_value: #type proc "c" (provider: ^ContentProvider, value: ^gobject.Value, error_: ^^glib.Error) -> b32,
-	padding: [8]rawptr,
+	content_changed:        #type proc "c" (provider: ^ContentProvider),
+	attach_clipboard:       #type proc "c" (provider: ^ContentProvider, clipboard: ^Clipboard),
+	detach_clipboard:       #type proc "c" (provider: ^ContentProvider, clipboard: ^Clipboard),
+	ref_formats:            #type proc "c" (provider: ^ContentProvider) -> ^ContentFormats,
+	ref_storable_formats:   #type proc "c" (provider: ^ContentProvider) -> ^ContentFormats,
+	write_mime_type_async:  #type proc "c" (
+		provider: ^ContentProvider,
+		mime_type: cstring,
+		stream: ^gio.OutputStream,
+		io_priority: c.int,
+		cancellable: ^gio.Cancellable,
+		callback: gio.AsyncReadyCallback,
+		user_data: rawptr,
+	),
+	write_mime_type_finish: #type proc "c" (
+		provider: ^ContentProvider,
+		result: ^gio.AsyncResult,
+		error_: ^^glib.Error,
+	) -> b32,
+	get_value:              #type proc "c" (
+		provider: ^ContentProvider,
+		value: ^gobject.Value,
+		error_: ^^glib.Error,
+	) -> b32,
+	padding:                [8]rawptr,
 }
 
 ContentSerializerClass :: struct {
@@ -1575,14 +1600,14 @@ KeymapKey :: struct {
 	//   for two different languages. In group 0, a key might have two English
 	//   characters, and in group 1 it might have two Hebrew characters. The Hebrew
 	//   characters will be printed on the key next to the English characters.
-	group: c.int,
+	group:   c.int,
 	// indicates which symbol on the key will be used, in a vertical direction.
 	//   So on a standard US keyboard, the key with the number “1” on it also has the
 	//   exclamation point ("!") character on it. The level indicates whether to use
 	//   the “1” or the “!” symbol. The letter keys are considered to have a lowercase
 	//   letter at level 0, and an uppercase letter at level 1, though only the
 	//   uppercase letter is printed.
-	level: c.int,
+	level:   c.int,
 }
 
 MemoryTextureBuilderClass :: struct {}
@@ -1601,27 +1626,32 @@ MonitorClass :: struct {}
 // image is not dynamic as the default implementation returns no flags and
 // that will make the implementation likely quite slow.
 PaintableInterface :: struct {
-	g_iface: gobject.TypeInterface,
+	g_iface:                    gobject.TypeInterface,
 	// Snapshot the paintable. The given @width and @height are
 	//   guaranteed to be larger than 0.0. The resulting snapshot must modify
 	//   only the area in the rectangle from (0,0) to (width, height).
 	//   This is the only function that must be implemented for this interface.
-	snapshot: #type proc "c" (paintable: ^Paintable, snapshot: ^Snapshot, width: c.double, height: c.double),
+	snapshot:                   #type proc "c" (
+		paintable: ^Paintable,
+		snapshot: ^Snapshot,
+		width: c.double,
+		height: c.double,
+	),
 	// return a `GdkPaintable` that does not change over
 	//   time. This means the `GDK_PAINTABLE_STATIC_SIZE` and
 	//   `GDK_PAINTABLE_STATIC_CONTENTS` flag are set.
-	get_current_image: #type proc "c" (paintable: ^Paintable) -> ^Paintable,
+	get_current_image:          #type proc "c" (paintable: ^Paintable) -> ^Paintable,
 	// Get the flags for this instance. See [flags@Gdk.PaintableFlags]
 	//   for details.
-	get_flags: #type proc "c" (paintable: ^Paintable) -> PaintableFlags,
+	get_flags:                  #type proc "c" (paintable: ^Paintable) -> PaintableFlags,
 	// The preferred width for this object to be
 	//   snapshot at or 0 if none. This is purely a hint. The object must still
 	//   be able to render at any size.
-	get_intrinsic_width: #type proc "c" (paintable: ^Paintable) -> c.int,
+	get_intrinsic_width:        #type proc "c" (paintable: ^Paintable) -> c.int,
 	// The preferred height for this object to be
 	//   snapshot at or 0 if none. This is purely a hint. The object must still
 	//   be able to render at any size.
-	get_intrinsic_height: #type proc "c" (paintable: ^Paintable) -> c.int,
+	get_intrinsic_height:       #type proc "c" (paintable: ^Paintable) -> c.int,
 	// The preferred aspect ratio for this object
 	//   or 0 if none. If both [vfunc@Gdk.Paintable.get_intrinsic_width]
 	//   and [vfunc@Gdk.Paintable.get_intrinsic_height] return non-zero
@@ -1676,11 +1706,11 @@ PopupLayout :: struct {}
 // be clamped to this range when drawing.
 RGBA :: struct {
 	// The intensity of the red channel from 0.0 to 1.0 inclusive
-	red: c.float,
+	red:   c.float,
 	// The intensity of the green channel from 0.0 to 1.0 inclusive
 	green: c.float,
 	// The intensity of the blue channel from 0.0 to 1.0 inclusive
-	blue: c.float,
+	blue:  c.float,
 	// The opacity of the color from 0.0 for completely translucent to
 	//   1.0 for opaque
 	alpha: c.float,
@@ -1703,11 +1733,11 @@ RGBA :: struct {
 // volumes in 2D and 3D.
 Rectangle :: struct {
 	// the x coordinate of the top left corner
-	x: c.int,
+	x:      c.int,
 	// the y coordinate of the top left corner
-	y: c.int,
+	y:      c.int,
 	// the width of the rectangle
-	width: c.int,
+	width:  c.int,
 	// the height of the rectangle
 	height: c.int,
 }
@@ -1739,11 +1769,11 @@ TextureDownloader :: struct {}
 // the [enum@Gdk.AxisUse] enumerations as indices.
 TimeCoord :: struct {
 	// The timestamp for this event
-	time: u32,
+	time:  u32,
 	// Flags indicating what axes are present, see [flags@Gdk.AxisFlags]
 	flags: AxisFlags,
 	// axis values, indexed by [enum@Gdk.AxisUse]
-	axes: [12]c.double,
+	axes:  [12]c.double,
 }
 
 ToplevelInterface :: struct {}

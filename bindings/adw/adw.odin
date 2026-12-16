@@ -1,12 +1,12 @@
 package adw
 
-import "core:c"
-import glib "../glib"
-import gobject "../gobject"
 import gdk "../gdk"
 import gio "../gio"
+import glib "../glib"
+import gobject "../gobject"
 import gtk "../gtk"
 import pango "../pango"
+import "core:c"
 
 // Describes the available system accent colors.
 AccentColor :: enum c.int {
@@ -516,21 +516,46 @@ TabViewShortcuts_Flag :: enum c.int {
 }
 TabViewShortcuts :: bit_set[TabViewShortcuts_Flag;c.uint]
 TabViewShortcuts_NONE :: TabViewShortcuts{}
-TabViewShortcuts_ALL_SHORTCUTS :: TabViewShortcuts{.CONTROL_TAB, .CONTROL_SHIFT_TAB, .CONTROL_PAGE_UP, .CONTROL_PAGE_DOWN, .CONTROL_HOME, .CONTROL_END, .CONTROL_SHIFT_PAGE_UP, .CONTROL_SHIFT_PAGE_DOWN, .CONTROL_SHIFT_HOME, .CONTROL_SHIFT_END, .ALT_DIGITS, .ALT_ZERO}
+TabViewShortcuts_ALL_SHORTCUTS :: TabViewShortcuts {
+	.CONTROL_TAB,
+	.CONTROL_SHIFT_TAB,
+	.CONTROL_PAGE_UP,
+	.CONTROL_PAGE_DOWN,
+	.CONTROL_HOME,
+	.CONTROL_END,
+	.CONTROL_SHIFT_PAGE_UP,
+	.CONTROL_SHIFT_PAGE_DOWN,
+	.CONTROL_SHIFT_HOME,
+	.CONTROL_SHIFT_END,
+	.ALT_DIGITS,
+	.ALT_ZERO,
+}
 
 // Prototype for animation targets based on user callbacks.
 AnimationTargetFunc :: #type proc "c" (value: c.double, user_data: rawptr)
 
 // Prototype for mapping properties to CSS classes for a [class@CssClassBinding].
-CssClassBindingMapToClassFunc :: #type proc "c" (self: ^CssClassBinding, property_value: ^gobject.Value, user_data: rawptr) -> b32
+CssClassBindingMapToClassFunc :: #type proc "c" (
+	self: ^CssClassBinding,
+	property_value: ^gobject.Value,
+	user_data: rawptr,
+) -> b32
 
 // Prototype for mapping CSS classes to properties for a [class@CssClassBinding].
-CssClassBindingMapToPropertyFunc :: #type proc "c" (self: ^CssClassBinding, class_applied: b32, property_value: ^gobject.Value, user_data: rawptr)
+CssClassBindingMapToPropertyFunc :: #type proc "c" (
+	self: ^CssClassBinding,
+	class_applied: b32,
+	property_value: ^gobject.Value,
+	user_data: rawptr,
+)
 
 // Called for sidebars that are bound to a [iface@Gio.ListModel] with
 // [method@SidebarSection.bind_model] for each
 // item that gets added to the model.
-SidebarSectionCreateItemFunc :: #type proc "c" (item: ^gobject.Object, user_data: rawptr) -> ^SidebarItem
+SidebarSectionCreateItemFunc :: #type proc "c" (
+	item: ^gobject.Object,
+	user_data: rawptr,
+) -> ^SidebarItem
 
 AboutDialogClass :: struct {
 	parent_class: DialogClass,
@@ -544,14 +569,14 @@ ActionRowClass :: struct {
 	// The parent class
 	parent_class: PreferencesRowClass,
 	// Activates the row to trigger its main action.
-	activate: #type proc "c" (self: ^ActionRow),
-	padding: [4]rawptr,
+	activate:     #type proc "c" (self: ^ActionRow),
+	padding:      [4]rawptr,
 }
 
 AlertDialogClass :: struct {
 	parent_class: DialogClass,
-	response: #type proc "c" (self: ^AlertDialog, response: cstring),
-	padding: [4]rawptr,
+	response:     #type proc "c" (self: ^AlertDialog, response: cstring),
+	padding:      [4]rawptr,
 }
 
 AnimationClass :: struct {}
@@ -561,12 +586,12 @@ AnimationTargetClass :: struct {}
 ApplicationClass :: struct {
 	// The parent class
 	parent_class: gtk.ApplicationClass,
-	padding: [4]rawptr,
+	padding:      [4]rawptr,
 }
 
 ApplicationWindowClass :: struct {
 	parent_class: gtk.ApplicationWindowClass,
-	padding: [4]rawptr,
+	padding:      [4]rawptr,
 }
 
 AvatarClass :: struct {
@@ -587,7 +612,7 @@ BottomSheetClass :: struct {
 
 BreakpointBinClass :: struct {
 	parent_class: gtk.WidgetClass,
-	padding: [4]rawptr,
+	padding:      [4]rawptr,
 }
 
 BreakpointClass :: struct {
@@ -634,7 +659,7 @@ ClampScrollableClass :: struct {
 ComboRowClass :: struct {
 	// The parent class
 	parent_class: ActionRowClass,
-	padding: [4]rawptr,
+	padding:      [4]rawptr,
 }
 
 CssClassBindingClass :: struct {
@@ -642,10 +667,10 @@ CssClassBindingClass :: struct {
 }
 
 DialogClass :: struct {
-	parent_class: gtk.WidgetClass,
+	parent_class:  gtk.WidgetClass,
 	close_attempt: #type proc "c" (dialog: ^Dialog),
-	closed: #type proc "c" (dialog: ^Dialog),
-	padding: [4]rawptr,
+	closed:        #type proc "c" (dialog: ^Dialog),
+	padding:       [4]rawptr,
 }
 
 EntryRowClass :: struct {
@@ -664,7 +689,7 @@ EnumListModelClass :: struct {
 ExpanderRowClass :: struct {
 	// The parent class
 	parent_class: PreferencesRowClass,
-	padding: [4]rawptr,
+	padding:      [4]rawptr,
 }
 
 FlapClass :: struct {
@@ -697,8 +722,8 @@ LeafletPageClass :: struct {
 
 MessageDialogClass :: struct {
 	parent_class: gtk.WindowClass,
-	response: #type proc "c" (self: ^MessageDialog, response: cstring),
-	padding: [4]rawptr,
+	response:     #type proc "c" (self: ^MessageDialog, response: cstring),
+	padding:      [4]rawptr,
 }
 
 MultiLayoutViewClass :: struct {
@@ -707,11 +732,11 @@ MultiLayoutViewClass :: struct {
 
 NavigationPageClass :: struct {
 	parent_class: gtk.WidgetClass,
-	showing: #type proc "c" (self: ^NavigationPage),
-	shown: #type proc "c" (self: ^NavigationPage),
-	hiding: #type proc "c" (self: ^NavigationPage),
-	hidden: #type proc "c" (self: ^NavigationPage),
-	padding: [8]rawptr,
+	showing:      #type proc "c" (self: ^NavigationPage),
+	shown:        #type proc "c" (self: ^NavigationPage),
+	hiding:       #type proc "c" (self: ^NavigationPage),
+	hidden:       #type proc "c" (self: ^NavigationPage),
+	padding:      [8]rawptr,
 }
 
 NavigationSplitViewClass :: struct {
@@ -735,31 +760,31 @@ PasswordEntryRowClass :: struct {
 PreferencesDialogClass :: struct {
 	// The parent class
 	parent_class: DialogClass,
-	padding: [4]rawptr,
+	padding:      [4]rawptr,
 }
 
 PreferencesGroupClass :: struct {
 	// The parent class
 	parent_class: gtk.WidgetClass,
-	padding: [4]rawptr,
+	padding:      [4]rawptr,
 }
 
 PreferencesPageClass :: struct {
 	// The parent class
 	parent_class: gtk.WidgetClass,
-	padding: [4]rawptr,
+	padding:      [4]rawptr,
 }
 
 PreferencesRowClass :: struct {
 	// The parent class
 	parent_class: gtk.ListBoxRowClass,
-	padding: [4]rawptr,
+	padding:      [4]rawptr,
 }
 
 PreferencesWindowClass :: struct {
 	// The parent class
 	parent_class: WindowClass,
-	padding: [4]rawptr,
+	padding:      [4]rawptr,
 }
 
 PropertyAnimationTargetClass :: struct {}
@@ -787,7 +812,7 @@ SidebarClass :: struct {
 SidebarItemClass :: struct {
 	// The parent class
 	parent_class: gobject.ObjectClass,
-	padding: [4]rawptr,
+	padding:      [4]rawptr,
 }
 
 SidebarSectionClass :: struct {
@@ -867,18 +892,23 @@ SwipeTrackerClass :: struct {
 // An interface for swipeable widgets.
 SwipeableInterface :: struct {
 	// The parent interface.
-	parent: gobject.TypeInterface,
+	parent:              gobject.TypeInterface,
 	// Gets the swipe distance.
-	get_distance: #type proc "c" (self: ^Swipeable) -> c.double,
+	get_distance:        #type proc "c" (self: ^Swipeable) -> c.double,
 	// Gets the snap points.
-	get_snap_points: #type proc "c" (self: ^Swipeable, n_snap_points: ^c.int) -> [^]c.double,
+	get_snap_points:     #type proc "c" (self: ^Swipeable, n_snap_points: ^c.int) -> [^]c.double,
 	// Gets the current progress.
-	get_progress: #type proc "c" (self: ^Swipeable) -> c.double,
+	get_progress:        #type proc "c" (self: ^Swipeable) -> c.double,
 	// Gets the cancel progress.
 	get_cancel_progress: #type proc "c" (self: ^Swipeable) -> c.double,
 	// Gets the swipeable rectangle.
-	get_swipe_area: #type proc "c" (self: ^Swipeable, navigation_direction: NavigationDirection, is_drag: b32, rect: ^gdk.Rectangle),
-	padding: [4]rawptr,
+	get_swipe_area:      #type proc "c" (
+		self: ^Swipeable,
+		navigation_direction: NavigationDirection,
+		is_drag: b32,
+		rect: ^gdk.Rectangle,
+	),
+	padding:             [4]rawptr,
 }
 
 SwitchRowClass :: struct {
@@ -957,7 +987,7 @@ ViewSwitcherTitleClass :: struct {
 
 WindowClass :: struct {
 	parent_class: gtk.WindowClass,
-	padding: [4]rawptr,
+	padding:      [4]rawptr,
 }
 
 WindowTitleClass :: struct {

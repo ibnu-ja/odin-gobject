@@ -1,13 +1,18 @@
 package pangocairo
 
-import "core:c"
+import cairo "../cairo"
 import glib "../glib"
 import pango "../pango"
-import cairo "../cairo"
+import "core:c"
 
 // Function type for rendering attributes of type %PANGO_ATTR_SHAPE
 // with Pango's Cairo renderer.
-ShapeRendererFunc :: #type proc "c" (cr: ^cairo.Context, attr: ^pango.AttrShape, do_path: b32, data: rawptr)
+ShapeRendererFunc :: #type proc "c" (
+	cr: ^cairo.Context,
+	attr: ^pango.AttrShape,
+	do_path: b32,
+	data: rawptr,
+)
 
 // `PangoCairoFont` is an interface exported by fonts for
 // use with Cairo.
@@ -311,4 +316,3 @@ foreign lib {
 	@(link_name = "pango_cairo_font_map_new_for_font_type")
 	pango_cairo_font_map_new_for_font_type :: proc(fonttype: cairo.FontType) -> ^pango.FontMap ---
 }
-

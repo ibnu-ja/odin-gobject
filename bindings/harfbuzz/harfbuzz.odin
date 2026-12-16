@@ -1,8 +1,8 @@
 package harfbuzz
 
-import "core:c"
-import glib "../glib"
 import freetype2 "../freetype2"
+import glib "../glib"
+import "core:c"
 
 // Data type for booleans.
 bool_t :: c.int
@@ -1957,7 +1957,16 @@ buffer_flags_t_Flag :: enum c.int {
 }
 buffer_flags_t :: bit_set[buffer_flags_t_Flag;c.uint]
 buffer_flags_t_DEFAULT :: buffer_flags_t{}
-buffer_flags_t_DEFINED :: buffer_flags_t{.BOT, .EOT, .PRESERVE_DEFAULT_IGNORABLES, .REMOVE_DEFAULT_IGNORABLES, .DO_NOT_INSERT_DOTTED_CIRCLE, .VERIFY, .PRODUCE_UNSAFE_TO_CONCAT, .PRODUCE_SAFE_TO_INSERT_TATWEEL}
+buffer_flags_t_DEFINED :: buffer_flags_t {
+	.BOT,
+	.EOT,
+	.PRESERVE_DEFAULT_IGNORABLES,
+	.REMOVE_DEFAULT_IGNORABLES,
+	.DO_NOT_INSERT_DOTTED_CIRCLE,
+	.VERIFY,
+	.PRODUCE_UNSAFE_TO_CONCAT,
+	.PRODUCE_SAFE_TO_INSERT_TATWEEL,
+}
 
 // Flags that control what glyph information are serialized in hb_buffer_serialize_glyphs().
 buffer_serialize_flags_t_Flag :: enum c.int {
@@ -1982,7 +1991,14 @@ buffer_serialize_flags_t_Flag :: enum c.int {
 }
 buffer_serialize_flags_t :: bit_set[buffer_serialize_flags_t_Flag;c.uint]
 buffer_serialize_flags_t_DEFAULT :: buffer_serialize_flags_t{}
-buffer_serialize_flags_t_DEFINED :: buffer_serialize_flags_t{.NO_CLUSTERS, .NO_POSITIONS, .NO_GLYPH_NAMES, .GLYPH_EXTENTS, .GLYPH_FLAGS, .NO_ADVANCES}
+buffer_serialize_flags_t_DEFINED :: buffer_serialize_flags_t {
+	.NO_CLUSTERS,
+	.NO_POSITIONS,
+	.NO_GLYPH_NAMES,
+	.GLYPH_EXTENTS,
+	.GLYPH_FLAGS,
+	.NO_ADVANCES,
+}
 
 // Flags for #hb_glyph_info_t.
 glyph_flags_t_Flag :: enum c.int {
@@ -2069,7 +2085,11 @@ glyph_flags_t_Flag :: enum c.int {
 	SAFE_TO_INSERT_TATWEEL = 2,
 }
 glyph_flags_t :: bit_set[glyph_flags_t_Flag;c.uint]
-glyph_flags_t_DEFINED :: glyph_flags_t{.UNSAFE_TO_BREAK, .UNSAFE_TO_CONCAT, .SAFE_TO_INSERT_TATWEEL}
+glyph_flags_t_DEFINED :: glyph_flags_t {
+	.UNSAFE_TO_BREAK,
+	.UNSAFE_TO_CONCAT,
+	.SAFE_TO_INSERT_TATWEEL,
+}
 
 // Flags that describe the properties of color palette.
 ot_color_palette_flags_t_Flag :: enum c.int {
@@ -2103,137 +2123,337 @@ ot_var_axis_flags_t :: bit_set[ot_var_axis_flags_t_Flag;c.uint]
 // message describing what step of the shaping process will be performed.
 // Returning `false` from this method will skip this shaping step and move to
 // the next one.
-buffer_message_func_t :: #type proc "c" (buffer: ^buffer_t, font: ^font_t, message: cstring, user_data: ^rawptr) -> bool_t
+buffer_message_func_t :: #type proc "c" (
+	buffer: ^buffer_t,
+	font: ^font_t,
+	message: cstring,
+	user_data: ^rawptr,
+) -> bool_t
 
 // A virtual method for the #hb_color_line_t to fetch color stops.
-color_line_get_color_stops_func_t :: #type proc "c" (color_line: ^color_line_t, color_line_data: ^rawptr, start: c.uint, count: ^c.uint, color_stops: [^]color_stop_t, user_data: ^rawptr) -> c.uint
+color_line_get_color_stops_func_t :: #type proc "c" (
+	color_line: ^color_line_t,
+	color_line_data: ^rawptr,
+	start: c.uint,
+	count: ^c.uint,
+	color_stops: [^]color_stop_t,
+	user_data: ^rawptr,
+) -> c.uint
 
 // A virtual method for the @hb_color_line_t to fetches the extend mode.
-color_line_get_extend_func_t :: #type proc "c" (color_line: ^color_line_t, color_line_data: ^rawptr, user_data: ^rawptr) -> paint_extend_t
+color_line_get_extend_func_t :: #type proc "c" (
+	color_line: ^color_line_t,
+	color_line_data: ^rawptr,
+	user_data: ^rawptr,
+) -> paint_extend_t
 
 // A virtual method for destroy user-data callbacks.
 destroy_func_t :: #type proc "c" (user_data: ^rawptr)
 
 // A virtual method for the #hb_draw_funcs_t to perform a "close-path" draw
 // operation.
-draw_close_path_func_t :: #type proc "c" (dfuncs: ^draw_funcs_t, draw_data: ^rawptr, st: ^draw_state_t, user_data: ^rawptr)
+draw_close_path_func_t :: #type proc "c" (
+	dfuncs: ^draw_funcs_t,
+	draw_data: ^rawptr,
+	st: ^draw_state_t,
+	user_data: ^rawptr,
+)
 
 // A virtual method for the #hb_draw_funcs_t to perform a "cubic-to" draw
 // operation.
-draw_cubic_to_func_t :: #type proc "c" (dfuncs: ^draw_funcs_t, draw_data: ^rawptr, st: ^draw_state_t, control1_x: c.float, control1_y: c.float, control2_x: c.float, control2_y: c.float, to_x: c.float, to_y: c.float, user_data: ^rawptr)
+draw_cubic_to_func_t :: #type proc "c" (
+	dfuncs: ^draw_funcs_t,
+	draw_data: ^rawptr,
+	st: ^draw_state_t,
+	control1_x: c.float,
+	control1_y: c.float,
+	control2_x: c.float,
+	control2_y: c.float,
+	to_x: c.float,
+	to_y: c.float,
+	user_data: ^rawptr,
+)
 
 // A virtual method for the #hb_draw_funcs_t to perform a "line-to" draw
 // operation.
-draw_line_to_func_t :: #type proc "c" (dfuncs: ^draw_funcs_t, draw_data: ^rawptr, st: ^draw_state_t, to_x: c.float, to_y: c.float, user_data: ^rawptr)
+draw_line_to_func_t :: #type proc "c" (
+	dfuncs: ^draw_funcs_t,
+	draw_data: ^rawptr,
+	st: ^draw_state_t,
+	to_x: c.float,
+	to_y: c.float,
+	user_data: ^rawptr,
+)
 
 // A virtual method for the #hb_draw_funcs_t to perform a "move-to" draw
 // operation.
-draw_move_to_func_t :: #type proc "c" (dfuncs: ^draw_funcs_t, draw_data: ^rawptr, st: ^draw_state_t, to_x: c.float, to_y: c.float, user_data: ^rawptr)
+draw_move_to_func_t :: #type proc "c" (
+	dfuncs: ^draw_funcs_t,
+	draw_data: ^rawptr,
+	st: ^draw_state_t,
+	to_x: c.float,
+	to_y: c.float,
+	user_data: ^rawptr,
+)
 
 // A virtual method for the #hb_draw_funcs_t to perform a "quadratic-to" draw
 // operation.
-draw_quadratic_to_func_t :: #type proc "c" (dfuncs: ^draw_funcs_t, draw_data: ^rawptr, st: ^draw_state_t, control_x: c.float, control_y: c.float, to_x: c.float, to_y: c.float, user_data: ^rawptr)
+draw_quadratic_to_func_t :: #type proc "c" (
+	dfuncs: ^draw_funcs_t,
+	draw_data: ^rawptr,
+	st: ^draw_state_t,
+	control_x: c.float,
+	control_y: c.float,
+	to_x: c.float,
+	to_y: c.float,
+	user_data: ^rawptr,
+)
 
 // A virtual method for the #hb_font_funcs_t of an #hb_font_t object.
-font_draw_glyph_func_t :: #type proc "c" (font: ^font_t, font_data: ^rawptr, glyph: codepoint_t, draw_funcs: ^draw_funcs_t, draw_data: ^rawptr, user_data: ^rawptr)
+font_draw_glyph_func_t :: #type proc "c" (
+	font: ^font_t,
+	font_data: ^rawptr,
+	glyph: codepoint_t,
+	draw_funcs: ^draw_funcs_t,
+	draw_data: ^rawptr,
+	user_data: ^rawptr,
+)
 
 // A virtual method for the #hb_font_funcs_t of an #hb_font_t object.
-font_draw_glyph_or_fail_func_t :: #type proc "c" (font: ^font_t, font_data: ^rawptr, glyph: codepoint_t, draw_funcs: ^draw_funcs_t, draw_data: ^rawptr, user_data: ^rawptr) -> bool_t
+font_draw_glyph_or_fail_func_t :: #type proc "c" (
+	font: ^font_t,
+	font_data: ^rawptr,
+	glyph: codepoint_t,
+	draw_funcs: ^draw_funcs_t,
+	draw_data: ^rawptr,
+	user_data: ^rawptr,
+) -> bool_t
 
 // This method should retrieve the extents for a font.
-font_get_font_extents_func_t :: #type proc "c" (font: ^font_t, font_data: ^rawptr, extents: ^font_extents_t, user_data: ^rawptr) -> bool_t
+font_get_font_extents_func_t :: #type proc "c" (
+	font: ^font_t,
+	font_data: ^rawptr,
+	extents: ^font_extents_t,
+	user_data: ^rawptr,
+) -> bool_t
 
 // A virtual method for the #hb_font_funcs_t of an #hb_font_t object.
 //
 // This method should retrieve the advance for a specified glyph. The
 // method must return an #hb_position_t.
-font_get_glyph_advance_func_t :: #type proc "c" (font: ^font_t, font_data: ^rawptr, glyph: codepoint_t, user_data: ^rawptr) -> position_t
+font_get_glyph_advance_func_t :: #type proc "c" (
+	font: ^font_t,
+	font_data: ^rawptr,
+	glyph: codepoint_t,
+	user_data: ^rawptr,
+) -> position_t
 
 // A virtual method for the #hb_font_funcs_t of an #hb_font_t object.
 //
 // This method should retrieve the advances for a sequence of glyphs.
-font_get_glyph_advances_func_t :: #type proc "c" (font: ^font_t, font_data: ^rawptr, count: c.uint, first_glyph: ^codepoint_t, glyph_stride: c.uint, first_advance: ^position_t, advance_stride: c.uint, user_data: ^rawptr)
+font_get_glyph_advances_func_t :: #type proc "c" (
+	font: ^font_t,
+	font_data: ^rawptr,
+	count: c.uint,
+	first_glyph: ^codepoint_t,
+	glyph_stride: c.uint,
+	first_advance: ^position_t,
+	advance_stride: c.uint,
+	user_data: ^rawptr,
+)
 
 // A virtual method for the #hb_font_funcs_t of an #hb_font_t object.
 //
 // This method should retrieve the (X,Y) coordinates (in scaled units) for a
 // specified contour point in a glyph. Each coordinate must be returned as
 // an #hb_position_t output parameter.
-font_get_glyph_contour_point_func_t :: #type proc "c" (font: ^font_t, font_data: ^rawptr, glyph: codepoint_t, point_index: c.uint, x: ^position_t, y: ^position_t, user_data: ^rawptr) -> bool_t
+font_get_glyph_contour_point_func_t :: #type proc "c" (
+	font: ^font_t,
+	font_data: ^rawptr,
+	glyph: codepoint_t,
+	point_index: c.uint,
+	x: ^position_t,
+	y: ^position_t,
+	user_data: ^rawptr,
+) -> bool_t
 
 // A virtual method for the #hb_font_funcs_t of an #hb_font_t object.
 //
 // This method should retrieve the extents for a specified glyph. Extents must be
 // returned in an #hb_glyph_extents output parameter.
-font_get_glyph_extents_func_t :: #type proc "c" (font: ^font_t, font_data: ^rawptr, glyph: codepoint_t, extents: ^glyph_extents_t, user_data: ^rawptr) -> bool_t
+font_get_glyph_extents_func_t :: #type proc "c" (
+	font: ^font_t,
+	font_data: ^rawptr,
+	glyph: codepoint_t,
+	extents: ^glyph_extents_t,
+	user_data: ^rawptr,
+) -> bool_t
 
 // A virtual method for the #hb_font_funcs_t of an #hb_font_t object.
 //
 // This method should retrieve the glyph ID that corresponds to a glyph-name
 // string.
-font_get_glyph_from_name_func_t :: #type proc "c" (font: ^font_t, font_data: ^rawptr, name: [^]cstring, len_: c.int, glyph: ^codepoint_t, user_data: ^rawptr) -> bool_t
+font_get_glyph_from_name_func_t :: #type proc "c" (
+	font: ^font_t,
+	font_data: ^rawptr,
+	name: [^]cstring,
+	len_: c.int,
+	glyph: ^codepoint_t,
+	user_data: ^rawptr,
+) -> bool_t
 
 // A virtual method for the #hb_font_funcs_t of an #hb_font_t object.
 //
 // This method should retrieve the glyph ID for a specified Unicode code point
 // font, with an optional variation selector.
-font_get_glyph_func_t :: #type proc "c" (font: ^font_t, font_data: ^rawptr, unicode: codepoint_t, variation_selector: codepoint_t, glyph: ^codepoint_t, user_data: ^rawptr) -> bool_t
+font_get_glyph_func_t :: #type proc "c" (
+	font: ^font_t,
+	font_data: ^rawptr,
+	unicode: codepoint_t,
+	variation_selector: codepoint_t,
+	glyph: ^codepoint_t,
+	user_data: ^rawptr,
+) -> bool_t
 
 // This method should retrieve the kerning-adjustment value for a glyph-pair in
 // the specified font, for horizontal text segments.
-font_get_glyph_kerning_func_t :: #type proc "c" (font: ^font_t, font_data: ^rawptr, first_glyph: codepoint_t, second_glyph: codepoint_t, user_data: ^rawptr) -> position_t
+font_get_glyph_kerning_func_t :: #type proc "c" (
+	font: ^font_t,
+	font_data: ^rawptr,
+	first_glyph: codepoint_t,
+	second_glyph: codepoint_t,
+	user_data: ^rawptr,
+) -> position_t
 
 // A virtual method for the #hb_font_funcs_t of an #hb_font_t object.
 //
 // This method should retrieve the glyph name that corresponds to a
 // glyph ID. The name should be returned in a string output parameter.
-font_get_glyph_name_func_t :: #type proc "c" (font: ^font_t, font_data: ^rawptr, glyph: codepoint_t, name: [^]cstring, size: ^c.uint, user_data: ^rawptr) -> bool_t
+font_get_glyph_name_func_t :: #type proc "c" (
+	font: ^font_t,
+	font_data: ^rawptr,
+	glyph: codepoint_t,
+	name: [^]cstring,
+	size: ^c.uint,
+	user_data: ^rawptr,
+) -> bool_t
 
 // A virtual method for the #hb_font_funcs_t of an #hb_font_t object.
 //
 // This method should retrieve the (X,Y) coordinates (in scaled units) of the
 // origin for a glyph. Each coordinate must be returned in an #hb_position_t
 // output parameter.
-font_get_glyph_origin_func_t :: #type proc "c" (font: ^font_t, font_data: ^rawptr, glyph: codepoint_t, x: ^position_t, y: ^position_t, user_data: ^rawptr) -> bool_t
+font_get_glyph_origin_func_t :: #type proc "c" (
+	font: ^font_t,
+	font_data: ^rawptr,
+	glyph: codepoint_t,
+	x: ^position_t,
+	y: ^position_t,
+	user_data: ^rawptr,
+) -> bool_t
 
 // A virtual method for the #hb_font_funcs_t of an #hb_font_t object.
 //
 // This method should retrieve the (X,Y) coordinates (in scaled units) of the
 // origin for each requested glyph. Each coordinate value must be returned in
 // an #hb_position_t in the two output parameters.
-font_get_glyph_origins_func_t :: #type proc "c" (font: ^font_t, font_data: ^rawptr, count: c.uint, first_glyph: ^codepoint_t, glyph_stride: c.uint, first_x: ^position_t, x_stride: c.uint, first_y: ^position_t, y_stride: c.uint, user_data: ^rawptr) -> bool_t
+font_get_glyph_origins_func_t :: #type proc "c" (
+	font: ^font_t,
+	font_data: ^rawptr,
+	count: c.uint,
+	first_glyph: ^codepoint_t,
+	glyph_stride: c.uint,
+	first_x: ^position_t,
+	x_stride: c.uint,
+	first_y: ^position_t,
+	y_stride: c.uint,
+	user_data: ^rawptr,
+) -> bool_t
 
 // A virtual method for the #hb_font_funcs_t of an #hb_font_t object.
-font_get_glyph_shape_func_t :: #type proc "c" (font: ^font_t, font_data: ^rawptr, glyph: codepoint_t, draw_funcs: ^draw_funcs_t, draw_data: ^rawptr, user_data: ^rawptr)
+font_get_glyph_shape_func_t :: #type proc "c" (
+	font: ^font_t,
+	font_data: ^rawptr,
+	glyph: codepoint_t,
+	draw_funcs: ^draw_funcs_t,
+	draw_data: ^rawptr,
+	user_data: ^rawptr,
+)
 
 // A virtual method for the #hb_font_funcs_t of an #hb_font_t object.
 //
 // This method should retrieve the nominal glyph ID for a specified Unicode code
 // point. Glyph IDs must be returned in a #hb_codepoint_t output parameter.
-font_get_nominal_glyph_func_t :: #type proc "c" (font: ^font_t, font_data: ^rawptr, unicode: codepoint_t, glyph: ^codepoint_t, user_data: ^rawptr) -> bool_t
+font_get_nominal_glyph_func_t :: #type proc "c" (
+	font: ^font_t,
+	font_data: ^rawptr,
+	unicode: codepoint_t,
+	glyph: ^codepoint_t,
+	user_data: ^rawptr,
+) -> bool_t
 
 // A virtual method for the #hb_font_funcs_t of an #hb_font_t object.
 //
 // This method should retrieve the nominal glyph IDs for a sequence of
 // Unicode code points. Glyph IDs must be returned in a #hb_codepoint_t
 // output parameter.
-font_get_nominal_glyphs_func_t :: #type proc "c" (font: ^font_t, font_data: ^rawptr, count: c.uint, first_unicode: ^codepoint_t, unicode_stride: c.uint, first_glyph: ^codepoint_t, glyph_stride: c.uint, user_data: ^rawptr) -> c.uint
+font_get_nominal_glyphs_func_t :: #type proc "c" (
+	font: ^font_t,
+	font_data: ^rawptr,
+	count: c.uint,
+	first_unicode: ^codepoint_t,
+	unicode_stride: c.uint,
+	first_glyph: ^codepoint_t,
+	glyph_stride: c.uint,
+	user_data: ^rawptr,
+) -> c.uint
 
 // A virtual method for the #hb_font_funcs_t of an #hb_font_t object.
 //
 // This method should retrieve the glyph ID for a specified Unicode code point
 // followed by a specified Variation Selector code point. Glyph IDs must be
 // returned in a #hb_codepoint_t output parameter.
-font_get_variation_glyph_func_t :: #type proc "c" (font: ^font_t, font_data: ^rawptr, unicode: codepoint_t, variation_selector: codepoint_t, glyph: ^codepoint_t, user_data: ^rawptr) -> bool_t
+font_get_variation_glyph_func_t :: #type proc "c" (
+	font: ^font_t,
+	font_data: ^rawptr,
+	unicode: codepoint_t,
+	variation_selector: codepoint_t,
+	glyph: ^codepoint_t,
+	user_data: ^rawptr,
+) -> bool_t
 
 // A virtual method for the #hb_font_funcs_t of an #hb_font_t object.
-font_paint_glyph_func_t :: #type proc "c" (font: ^font_t, font_data: ^rawptr, glyph: codepoint_t, paint_funcs: ^paint_funcs_t, paint_data: ^rawptr, palette_index: c.uint, foreground: color_t, user_data: ^rawptr) -> bool_t
+font_paint_glyph_func_t :: #type proc "c" (
+	font: ^font_t,
+	font_data: ^rawptr,
+	glyph: codepoint_t,
+	paint_funcs: ^paint_funcs_t,
+	paint_data: ^rawptr,
+	palette_index: c.uint,
+	foreground: color_t,
+	user_data: ^rawptr,
+) -> bool_t
 
 // A virtual method for the #hb_font_funcs_t of an #hb_font_t object.
-font_paint_glyph_or_fail_func_t :: #type proc "c" (font: ^font_t, font_data: ^rawptr, glyph: codepoint_t, paint_funcs: ^paint_funcs_t, paint_data: ^rawptr, palette_index: c.uint, foreground: color_t, user_data: ^rawptr) -> bool_t
+font_paint_glyph_or_fail_func_t :: #type proc "c" (
+	font: ^font_t,
+	font_data: ^rawptr,
+	glyph: codepoint_t,
+	paint_funcs: ^paint_funcs_t,
+	paint_data: ^rawptr,
+	palette_index: c.uint,
+	foreground: color_t,
+	user_data: ^rawptr,
+) -> bool_t
 
 // Callback function for hb_face_get_table_tags().
-get_table_tags_func_t :: #type proc "c" (face: ^face_t, start_offset: c.uint, table_count: ^c.uint, table_tags: [^]tag_t, user_data: ^rawptr) -> c.uint
+get_table_tags_func_t :: #type proc "c" (
+	face: ^face_t,
+	start_offset: c.uint,
+	table_count: ^c.uint,
+	table_tags: [^]tag_t,
+	user_data: ^rawptr,
+) -> c.uint
 
 // A virtual method for the #hb_paint_funcs_t to paint a
 // color everywhere within the current clip.
@@ -2254,10 +2474,22 @@ get_table_tags_func_t :: #type proc "c" (face: ^face_t, start_offset: c.uint, ta
 // should pass a fully-opaque foreground color to
 // hb_font_paint_glyph(), so that the alpha in @color
 // reflects only the paint-tree contribution.
-paint_color_func_t :: #type proc "c" (funcs: ^paint_funcs_t, paint_data: ^rawptr, is_foreground: bool_t, color: color_t, user_data: ^rawptr)
+paint_color_func_t :: #type proc "c" (
+	funcs: ^paint_funcs_t,
+	paint_data: ^rawptr,
+	is_foreground: bool_t,
+	color: color_t,
+	user_data: ^rawptr,
+)
 
 // A virtual method for the #hb_paint_funcs_t to render a color glyph by glyph index.
-paint_color_glyph_func_t :: #type proc "c" (funcs: ^paint_funcs_t, paint_data: ^rawptr, glyph: codepoint_t, font: ^font_t, user_data: ^rawptr) -> bool_t
+paint_color_glyph_func_t :: #type proc "c" (
+	funcs: ^paint_funcs_t,
+	paint_data: ^rawptr,
+	glyph: codepoint_t,
+	font: ^font_t,
+	user_data: ^rawptr,
+) -> bool_t
 
 // A virtual method for #hb_paint_funcs_t to fetch a custom palette override
 // color for @color_index.
@@ -2269,13 +2501,27 @@ paint_color_glyph_func_t :: #type proc "c" (funcs: ^paint_funcs_t, paint_data: ^
 // This function might be called multiple times, but the custom palette is
 // expected to remain unchanged for the duration of one
 // hb_font_paint_glyph() call.
-paint_custom_palette_color_func_t :: #type proc "c" (funcs: ^paint_funcs_t, paint_data: ^rawptr, color_index: c.uint, color: ^color_t, user_data: ^rawptr) -> bool_t
+paint_custom_palette_color_func_t :: #type proc "c" (
+	funcs: ^paint_funcs_t,
+	paint_data: ^rawptr,
+	color_index: c.uint,
+	color: ^color_t,
+	user_data: ^rawptr,
+) -> bool_t
 
 // A virtual method for the #hb_paint_funcs_t to fill a glyph's shape with
 // a solid color. If not implemented, a sequence of "push-clip-glyph",
 // "color", "pop-clip" paint operations, in that order, will be emitted
 // instead.
-paint_fill_glyph_func_t :: #type proc "c" (funcs: ^paint_funcs_t, paint_data: ^rawptr, glyph: codepoint_t, font: ^font_t, is_foreground: bool_t, color: color_t, user_data: ^rawptr)
+paint_fill_glyph_func_t :: #type proc "c" (
+	funcs: ^paint_funcs_t,
+	paint_data: ^rawptr,
+	glyph: codepoint_t,
+	font: ^font_t,
+	is_foreground: bool_t,
+	color: color_t,
+	user_data: ^rawptr,
+)
 
 // A virtual method for the #hb_paint_funcs_t to paint a glyph image.
 //
@@ -2286,7 +2532,17 @@ paint_fill_glyph_func_t :: #type proc "c" (funcs: ^paint_funcs_t, paint_data: ^r
 //
 // The image dimensions and glyph extents are provided if available,
 // and should be used to size and position the image.
-paint_image_func_t :: #type proc "c" (funcs: ^paint_funcs_t, paint_data: ^rawptr, image: ^blob_t, width: c.uint, height: c.uint, format: tag_t, slant: c.float, extents: ^glyph_extents_t, user_data: ^rawptr) -> bool_t
+paint_image_func_t :: #type proc "c" (
+	funcs: ^paint_funcs_t,
+	paint_data: ^rawptr,
+	image: ^blob_t,
+	width: c.uint,
+	height: c.uint,
+	format: tag_t,
+	slant: c.float,
+	extents: ^glyph_extents_t,
+	user_data: ^rawptr,
+) -> bool_t
 
 // A virtual method for the #hb_paint_funcs_t to paint a linear
 // gradient everywhere within the current clip.
@@ -2300,13 +2556,28 @@ paint_image_func_t :: #type proc "c" (funcs: ^paint_funcs_t, paint_data: ^rawptr
 // See the OpenType spec [COLR](https://learn.microsoft.com/en-us/typography/opentype/spec/colr)
 // section for details on how the points define the direction
 // of the gradient, and how to interpret the @color_line.
-paint_linear_gradient_func_t :: #type proc "c" (funcs: ^paint_funcs_t, paint_data: ^rawptr, color_line: ^color_line_t, x0: c.float, y0: c.float, x1: c.float, y1: c.float, x2: c.float, y2: c.float, user_data: ^rawptr)
+paint_linear_gradient_func_t :: #type proc "c" (
+	funcs: ^paint_funcs_t,
+	paint_data: ^rawptr,
+	color_line: ^color_line_t,
+	x0: c.float,
+	y0: c.float,
+	x1: c.float,
+	y1: c.float,
+	x2: c.float,
+	y2: c.float,
+	user_data: ^rawptr,
+)
 
 // A virtual method for the #hb_paint_funcs_t to undo
 // the effect of a prior call to the #hb_paint_funcs_push_clip_glyph_func_t,
 // #hb_paint_funcs_push_clip_rectangle_func_t, or
 // #hb_paint_funcs_push_clip_path_end_func_t vfuncs.
-paint_pop_clip_func_t :: #type proc "c" (funcs: ^paint_funcs_t, paint_data: ^rawptr, user_data: ^rawptr)
+paint_pop_clip_func_t :: #type proc "c" (
+	funcs: ^paint_funcs_t,
+	paint_data: ^rawptr,
+	user_data: ^rawptr,
+)
 
 // A virtual method for the #hb_paint_funcs_t to undo
 // the effect of a prior call to the #hb_paint_funcs_push_group_func_t
@@ -2315,12 +2586,21 @@ paint_pop_clip_func_t :: #type proc "c" (funcs: ^paint_funcs_t, paint_data: ^raw
 // This call stops the redirection to the intermediate surface,
 // and then composites it on the previous surface, using the
 // compositing mode passed to this call.
-paint_pop_group_func_t :: #type proc "c" (funcs: ^paint_funcs_t, paint_data: ^rawptr, mode: paint_composite_mode_t, user_data: ^rawptr)
+paint_pop_group_func_t :: #type proc "c" (
+	funcs: ^paint_funcs_t,
+	paint_data: ^rawptr,
+	mode: paint_composite_mode_t,
+	user_data: ^rawptr,
+)
 
 // A virtual method for the #hb_paint_funcs_t to undo
 // the effect of a prior call to the #hb_paint_funcs_push_transform_func_t
 // vfunc.
-paint_pop_transform_func_t :: #type proc "c" (funcs: ^paint_funcs_t, paint_data: ^rawptr, user_data: ^rawptr)
+paint_pop_transform_func_t :: #type proc "c" (
+	funcs: ^paint_funcs_t,
+	paint_data: ^rawptr,
+	user_data: ^rawptr,
+)
 
 // A virtual method for the #hb_paint_funcs_t to clip
 // subsequent paint calls to the outline of a glyph.
@@ -2333,14 +2613,24 @@ paint_pop_transform_func_t :: #type proc "c" (funcs: ^paint_funcs_t, paint_data:
 // This clip is applied in addition to the current clip,
 // and remains in effect until a matching call to
 // the #hb_paint_funcs_pop_clip_func_t vfunc.
-paint_push_clip_glyph_func_t :: #type proc "c" (funcs: ^paint_funcs_t, paint_data: ^rawptr, glyph: codepoint_t, font: ^font_t, user_data: ^rawptr)
+paint_push_clip_glyph_func_t :: #type proc "c" (
+	funcs: ^paint_funcs_t,
+	paint_data: ^rawptr,
+	glyph: codepoint_t,
+	font: ^font_t,
+	user_data: ^rawptr,
+)
 
 // A virtual method for the #hb_paint_funcs_t to close the
 // clip path started by the #hb_paint_push_clip_path_start_func_t
 // vfunc.  The emitted path is now active as a clip; subsequent
 // paint ops are masked by it until a matching
 // #hb_paint_pop_clip_func_t call.
-paint_push_clip_path_end_func_t :: #type proc "c" (funcs: ^paint_funcs_t, paint_data: ^rawptr, user_data: ^rawptr)
+paint_push_clip_path_end_func_t :: #type proc "c" (
+	funcs: ^paint_funcs_t,
+	paint_data: ^rawptr,
+	user_data: ^rawptr,
+)
 
 // A virtual method for the #hb_paint_funcs_t to begin clipping
 // to an arbitrary path.  The backend returns an
@@ -2351,7 +2641,12 @@ paint_push_clip_path_end_func_t :: #type proc "c" (funcs: ^paint_funcs_t, paint_
 // #hb_paint_push_clip_path_end_func_t call; no other paint
 // calls should be made in between.  The clip remains
 // in effect until a later #hb_paint_pop_clip_func_t call.
-paint_push_clip_path_start_func_t :: #type proc "c" (funcs: ^paint_funcs_t, paint_data: ^rawptr, draw_data: ^^rawptr, user_data: ^rawptr) -> ^draw_funcs_t
+paint_push_clip_path_start_func_t :: #type proc "c" (
+	funcs: ^paint_funcs_t,
+	paint_data: ^rawptr,
+	draw_data: ^^rawptr,
+	user_data: ^rawptr,
+) -> ^draw_funcs_t
 
 // A virtual method for the #hb_paint_funcs_t to clip
 // subsequent paint calls to a rectangle.
@@ -2362,7 +2657,15 @@ paint_push_clip_path_start_func_t :: #type proc "c" (funcs: ^paint_funcs_t, pain
 // This clip is applied in addition to the current clip,
 // and remains in effect until a matching call to
 // the #hb_paint_funcs_pop_clip_func_t vfunc.
-paint_push_clip_rectangle_func_t :: #type proc "c" (funcs: ^paint_funcs_t, paint_data: ^rawptr, xmin: c.float, ymin: c.float, xmax: c.float, ymax: c.float, user_data: ^rawptr)
+paint_push_clip_rectangle_func_t :: #type proc "c" (
+	funcs: ^paint_funcs_t,
+	paint_data: ^rawptr,
+	xmin: c.float,
+	ymin: c.float,
+	xmax: c.float,
+	ymax: c.float,
+	user_data: ^rawptr,
+)
 
 // A virtual method for the #hb_paint_funcs_t to use
 // an intermediate surface for subsequent paint calls,
@@ -2371,7 +2674,12 @@ paint_push_clip_rectangle_func_t :: #type proc "c" (funcs: ^paint_funcs_t, paint
 // This is like #hb_paint_push_group_func_t, but the
 // compositing mode is provided at push time. By default
 // this calls #hb_paint_push_group_func_t.
-paint_push_group_for_func_t :: #type proc "c" (funcs: ^paint_funcs_t, paint_data: ^rawptr, mode: paint_composite_mode_t, user_data: ^rawptr)
+paint_push_group_for_func_t :: #type proc "c" (
+	funcs: ^paint_funcs_t,
+	paint_data: ^rawptr,
+	mode: paint_composite_mode_t,
+	user_data: ^rawptr,
+)
 
 // A virtual method for the #hb_paint_funcs_t to use
 // an intermediate surface for subsequent paint calls.
@@ -2379,7 +2687,11 @@ paint_push_group_for_func_t :: #type proc "c" (funcs: ^paint_funcs_t, paint_data
 // The drawing will be redirected to an intermediate surface
 // until a matching call to the #hb_paint_funcs_pop_group_func_t
 // vfunc.
-paint_push_group_func_t :: #type proc "c" (funcs: ^paint_funcs_t, paint_data: ^rawptr, user_data: ^rawptr)
+paint_push_group_func_t :: #type proc "c" (
+	funcs: ^paint_funcs_t,
+	paint_data: ^rawptr,
+	user_data: ^rawptr,
+)
 
 // A virtual method for the #hb_paint_funcs_t to apply
 // a transform to subsequent paint calls.
@@ -2387,7 +2699,17 @@ paint_push_group_func_t :: #type proc "c" (funcs: ^paint_funcs_t, paint_data: ^r
 // This transform is applied after the current transform,
 // and remains in effect until a matching call to
 // the #hb_paint_funcs_pop_transform_func_t vfunc.
-paint_push_transform_func_t :: #type proc "c" (funcs: ^paint_funcs_t, paint_data: ^rawptr, xx: c.float, yx: c.float, xy: c.float, yy: c.float, dx: c.float, dy: c.float, user_data: ^rawptr)
+paint_push_transform_func_t :: #type proc "c" (
+	funcs: ^paint_funcs_t,
+	paint_data: ^rawptr,
+	xx: c.float,
+	yx: c.float,
+	xy: c.float,
+	yy: c.float,
+	dx: c.float,
+	dy: c.float,
+	user_data: ^rawptr,
+)
 
 // A virtual method for the #hb_paint_funcs_t to paint a radial
 // gradient everywhere within the current clip.
@@ -2401,7 +2723,18 @@ paint_push_transform_func_t :: #type proc "c" (funcs: ^paint_funcs_t, paint_data
 // See the OpenType spec [COLR](https://learn.microsoft.com/en-us/typography/opentype/spec/colr)
 // section for details on how the points define the direction
 // of the gradient, and how to interpret the @color_line.
-paint_radial_gradient_func_t :: #type proc "c" (funcs: ^paint_funcs_t, paint_data: ^rawptr, color_line: ^color_line_t, x0: c.float, y0: c.float, r0: c.float, x1: c.float, y1: c.float, r1: c.float, user_data: ^rawptr)
+paint_radial_gradient_func_t :: #type proc "c" (
+	funcs: ^paint_funcs_t,
+	paint_data: ^rawptr,
+	color_line: ^color_line_t,
+	x0: c.float,
+	y0: c.float,
+	r0: c.float,
+	x1: c.float,
+	y1: c.float,
+	r1: c.float,
+	user_data: ^rawptr,
+)
 
 // A virtual method for the #hb_paint_funcs_t to paint a sweep
 // gradient everywhere within the current clip.
@@ -2415,11 +2748,26 @@ paint_radial_gradient_func_t :: #type proc "c" (funcs: ^paint_funcs_t, paint_dat
 // See the OpenType spec [COLR](https://learn.microsoft.com/en-us/typography/opentype/spec/colr)
 // section for details on how the points define the direction
 // of the gradient, and how to interpret the @color_line.
-paint_sweep_gradient_func_t :: #type proc "c" (funcs: ^paint_funcs_t, paint_data: ^rawptr, color_line: ^color_line_t, x0: c.float, y0: c.float, start_angle: c.float, end_angle: c.float, user_data: ^rawptr)
+paint_sweep_gradient_func_t :: #type proc "c" (
+	funcs: ^paint_funcs_t,
+	paint_data: ^rawptr,
+	color_line: ^color_line_t,
+	x0: c.float,
+	y0: c.float,
+	start_angle: c.float,
+	end_angle: c.float,
+	user_data: ^rawptr,
+)
 
 // Callback invoked once per (a0, a1) sector of a sweep
 // gradient tiling.  See hb_paint_sweep_gradient_tiles().
-paint_sweep_gradient_tile_func_t :: #type proc "c" (a0: c.float, c0: color_t, a1: c.float, c1: color_t, user_data: ^rawptr)
+paint_sweep_gradient_tile_func_t :: #type proc "c" (
+	a0: c.float,
+	c0: color_t,
+	a1: c.float,
+	c1: color_t,
+	user_data: ^rawptr,
+)
 
 // Callback function for hb_face_create_for_tables(). The @tag is the tag of the
 // table to reference, and the special tag #HB_TAG_NONE is used to reference the
@@ -2432,7 +2780,11 @@ reference_table_func_t :: #type proc "c" (face: ^face_t, tag: tag_t, user_data: 
 //
 // This method should retrieve the Canonical Combining Class (ccc)
 // property for a specified Unicode code point.
-unicode_combining_class_func_t :: #type proc "c" (ufuncs: ^unicode_funcs_t, unicode: codepoint_t, user_data: ^rawptr) -> unicode_combining_class_t
+unicode_combining_class_func_t :: #type proc "c" (
+	ufuncs: ^unicode_funcs_t,
+	unicode: codepoint_t,
+	user_data: ^rawptr,
+) -> unicode_combining_class_t
 
 // A virtual method for the #hb_unicode_funcs_t structure.
 //
@@ -2441,7 +2793,13 @@ unicode_combining_class_func_t :: #type proc "c" (ufuncs: ^unicode_funcs_t, unic
 // point in a #hb_codepoint_t output parameter (if successful).
 // The method must return an #hb_bool_t indicating the success
 // of the composition.
-unicode_compose_func_t :: #type proc "c" (ufuncs: ^unicode_funcs_t, a: codepoint_t, b: codepoint_t, ab: ^codepoint_t, user_data: ^rawptr) -> bool_t
+unicode_compose_func_t :: #type proc "c" (
+	ufuncs: ^unicode_funcs_t,
+	a: codepoint_t,
+	b: codepoint_t,
+	ab: ^codepoint_t,
+	user_data: ^rawptr,
+) -> bool_t
 
 // Fully decompose @u to its Unicode compatibility decomposition. The codepoints of the decomposition will be written to @decomposed.
 // The complete length of the decomposition will be returned.
@@ -2451,7 +2809,12 @@ unicode_compose_func_t :: #type proc "c" (ufuncs: ^unicode_funcs_t, a: codepoint
 // The Unicode standard guarantees that a buffer of length #HB_UNICODE_MAX_DECOMPOSITION_LEN codepoints will always be sufficient for any
 // compatibility decomposition plus an terminating value of 0.  Consequently, @decompose must be allocated by the caller to be at least this length.  Implementations
 // of this function type must ensure that they do not write past the provided array.
-unicode_decompose_compatibility_func_t :: #type proc "c" (ufuncs: ^unicode_funcs_t, u: codepoint_t, decomposed: ^codepoint_t, user_data: ^rawptr) -> c.uint
+unicode_decompose_compatibility_func_t :: #type proc "c" (
+	ufuncs: ^unicode_funcs_t,
+	u: codepoint_t,
+	decomposed: ^codepoint_t,
+	user_data: ^rawptr,
+) -> c.uint
 
 // A virtual method for the #hb_unicode_funcs_t structure.
 //
@@ -2459,16 +2822,30 @@ unicode_decompose_compatibility_func_t :: #type proc "c" (ufuncs: ^unicode_funcs
 // returning the two decomposed code points in #hb_codepoint_t
 // output parameters (if successful). The method must return an
 // #hb_bool_t indicating the success of the composition.
-unicode_decompose_func_t :: #type proc "c" (ufuncs: ^unicode_funcs_t, ab: codepoint_t, a: ^codepoint_t, b: ^codepoint_t, user_data: ^rawptr) -> bool_t
+unicode_decompose_func_t :: #type proc "c" (
+	ufuncs: ^unicode_funcs_t,
+	ab: codepoint_t,
+	a: ^codepoint_t,
+	b: ^codepoint_t,
+	user_data: ^rawptr,
+) -> bool_t
 
 // A virtual method for the #hb_unicode_funcs_t structure.
-unicode_eastasian_width_func_t :: #type proc "c" (ufuncs: ^unicode_funcs_t, unicode: codepoint_t, user_data: ^rawptr) -> c.uint
+unicode_eastasian_width_func_t :: #type proc "c" (
+	ufuncs: ^unicode_funcs_t,
+	unicode: codepoint_t,
+	user_data: ^rawptr,
+) -> c.uint
 
 // A virtual method for the #hb_unicode_funcs_t structure.
 //
 // This method should retrieve the General Category property for
 // a specified Unicode code point.
-unicode_general_category_func_t :: #type proc "c" (ufuncs: ^unicode_funcs_t, unicode: codepoint_t, user_data: ^rawptr) -> unicode_general_category_t
+unicode_general_category_func_t :: #type proc "c" (
+	ufuncs: ^unicode_funcs_t,
+	unicode: codepoint_t,
+	user_data: ^rawptr,
+) -> unicode_general_category_t
 
 // A virtual method for the #hb_unicode_funcs_t structure.
 //
@@ -2478,22 +2855,30 @@ unicode_general_category_func_t :: #type proc "c" (ufuncs: ^unicode_funcs_t, uni
 // <note>Note: If a code point does not have a specified
 // Bi-Directional Mirroring Glyph defined, the method should
 // return the original code point.</note>
-unicode_mirroring_func_t :: #type proc "c" (ufuncs: ^unicode_funcs_t, unicode: codepoint_t, user_data: ^rawptr) -> codepoint_t
+unicode_mirroring_func_t :: #type proc "c" (
+	ufuncs: ^unicode_funcs_t,
+	unicode: codepoint_t,
+	user_data: ^rawptr,
+) -> codepoint_t
 
 // A virtual method for the #hb_unicode_funcs_t structure.
 //
 // This method should retrieve the Script property for a
 // specified Unicode code point.
-unicode_script_func_t :: #type proc "c" (ufuncs: ^unicode_funcs_t, unicode: codepoint_t, user_data: ^rawptr) -> script_t
+unicode_script_func_t :: #type proc "c" (
+	ufuncs: ^unicode_funcs_t,
+	unicode: codepoint_t,
+	user_data: ^rawptr,
+) -> script_t
 
 // Structure representing a setting for an #hb_aat_layout_feature_type_t.
 aat_layout_feature_selector_info_t :: struct {
 	// The selector's name identifier
-	name_id: ot_name_id_t,
+	name_id:  ot_name_id_t,
 	// The value to turn the selector on
-	enable: aat_layout_feature_selector_t,
+	enable:   aat_layout_feature_selector_t,
 	// The value to turn the selector off
-	disable: aat_layout_feature_selector_t,
+	disable:  aat_layout_feature_selector_t,
 	reserved: c.uint,
 }
 
@@ -2508,19 +2893,19 @@ buffer_t :: struct {}
 
 // A struct containing color information for a gradient.
 color_line_t :: struct {
-	data: ^rawptr,
-	get_color_stops: color_line_get_color_stops_func_t,
+	data:                      ^rawptr,
+	get_color_stops:           color_line_get_color_stops_func_t,
 	get_color_stops_user_data: ^rawptr,
-	get_extend: color_line_get_extend_func_t,
-	get_extend_user_data: ^rawptr,
-	reserved0: ^rawptr,
-	reserved1: ^rawptr,
-	reserved2: ^rawptr,
-	reserved3: ^rawptr,
-	reserved5: ^rawptr,
-	reserved6: ^rawptr,
-	reserved7: ^rawptr,
-	reserved8: ^rawptr,
+	get_extend:                color_line_get_extend_func_t,
+	get_extend_user_data:      ^rawptr,
+	reserved0:                 ^rawptr,
+	reserved1:                 ^rawptr,
+	reserved2:                 ^rawptr,
+	reserved3:                 ^rawptr,
+	reserved5:                 ^rawptr,
+	reserved6:                 ^rawptr,
+	reserved7:                 ^rawptr,
+	reserved8:                 ^rawptr,
 }
 
 // Information about a color stop on a color line.
@@ -2537,11 +2922,11 @@ color_line_t :: struct {
 // section for details.
 color_stop_t :: struct {
 	// the offset of the color stop
-	offset: c.float,
+	offset:        c.float,
 	// whether the color is the foreground
 	is_foreground: bool_t,
 	// the color, unpremultiplied
-	color: color_t,
+	color:         color_t,
 }
 
 // Glyph draw callbacks.
@@ -2555,22 +2940,22 @@ draw_funcs_t :: struct {}
 // Current drawing state.
 draw_state_t :: struct {
 	// Whether there is an open path
-	path_open: bool_t,
+	path_open:    bool_t,
 	// X component of the start of current path
 	path_start_x: c.float,
 	// Y component of the start of current path
 	path_start_y: c.float,
 	// X component of current point
-	current_x: c.float,
+	current_x:    c.float,
 	// Y component of current point
-	current_y: c.float,
-	reserved1: var_num_t,
-	reserved2: var_num_t,
-	reserved3: var_num_t,
-	reserved4: var_num_t,
-	reserved5: var_num_t,
-	reserved6: var_num_t,
-	reserved7: var_num_t,
+	current_y:    c.float,
+	reserved1:    var_num_t,
+	reserved2:    var_num_t,
+	reserved3:    var_num_t,
+	reserved4:    var_num_t,
+	reserved5:    var_num_t,
+	reserved6:    var_num_t,
+	reserved7:    var_num_t,
 }
 
 // Data type for holding font faces.
@@ -2583,7 +2968,7 @@ face_t :: struct {}
 // specifies that the feature always applies to the entire buffer.
 feature_t :: struct {
 	// The #hb_tag_t tag of the feature
-	tag: tag_t,
+	tag:   tag_t,
 	// The value of the feature. 0 disables the feature, non-zero (usually
 	// 1) enables the feature.  For features implemented as lookup type 3 (like
 	// 'salt') the @value is a one based index into the alternates.
@@ -2591,7 +2976,7 @@ feature_t :: struct {
 	// the cluster to start applying this feature setting (inclusive).
 	start: c.uint,
 	// the cluster to end applying this feature setting (exclusive).
-	end: c.uint,
+	end:   c.uint,
 }
 
 // Font-wide extent values, measured in scaled units.
@@ -2600,11 +2985,11 @@ feature_t :: struct {
 // negative, in coordinate systems that grow up.
 font_extents_t :: struct {
 	// The height of typographic ascenders.
-	ascender: position_t,
+	ascender:  position_t,
 	// The depth of typographic descenders.
 	descender: position_t,
 	// The suggested line-spacing gap.
-	line_gap: position_t,
+	line_gap:  position_t,
 	reserved9: position_t,
 	reserved8: position_t,
 	reserved7: position_t,
@@ -2638,9 +3023,9 @@ glyph_extents_t :: struct {
 	// Distance from the top extremum of the glyph to the y-origin.
 	y_bearing: position_t,
 	// Distance from the left extremum of the glyph to the right extremum.
-	width: position_t,
+	width:     position_t,
 	// Distance from the top extremum of the glyph to the bottom extremum.
-	height: position_t,
+	height:    position_t,
 }
 
 // The #hb_glyph_info_t is the structure that holds information about the
@@ -2649,7 +3034,7 @@ glyph_info_t :: struct {
 	// either a Unicode code point (before shaping) or a glyph index
 	//             (after shaping).
 	codepoint: codepoint_t,
-	mask: mask_t,
+	mask:      mask_t,
 	// the index of the character in the original text that corresponds
 	//           to this #hb_glyph_info_t, or whatever the client passes to
 	//           hb_buffer_add(). More than one #hb_glyph_info_t can have the same
@@ -2661,9 +3046,9 @@ glyph_info_t :: struct {
 	//           (e.g. combining marks have the same cluster as their bases)
 	//           even if they are separate glyphs, hb_buffer_set_cluster_level()
 	//           allow selecting more fine-grained cluster handling.
-	cluster: u32,
-	var1: var_int_t,
-	var2: var_int_t,
+	cluster:   u32,
+	var1:      var_int_t,
+	var2:      var_int_t,
 }
 
 // The #hb_glyph_position_t is the structure that holds the positions of the
@@ -2678,11 +3063,11 @@ glyph_position_t :: struct {
 	y_advance: position_t,
 	// how much the glyph moves on the X-axis before drawing it, this
 	//            should not affect how much the line advances.
-	x_offset: position_t,
+	x_offset:  position_t,
 	// how much the glyph moves on the Y-axis before drawing it, this
 	//            should not affect how much the line advances.
-	y_offset: position_t,
-	var: var_int_t,
+	y_offset:  position_t,
+	var:       var_int_t,
 }
 
 // Data type for languages. Each #hb_language_t corresponds to a BCP 47
@@ -2699,7 +3084,7 @@ map_t :: struct {}
 // be used.
 ot_color_layer_t :: struct {
 	// the glyph ID of the layer
-	glyph: codepoint_t,
+	glyph:       codepoint_t,
 	// the palette color index of the layer
 	color_index: c.uint,
 }
@@ -2709,21 +3094,21 @@ ot_color_layer_t :: struct {
 // on the fly from parts.
 ot_math_glyph_part_t :: struct {
 	// The glyph index of the variant part
-	glyph: codepoint_t,
+	glyph:                  codepoint_t,
 	// The length of the connector on the starting side of the variant part
 	start_connector_length: position_t,
 	// The length of the connector on the ending side of the variant part
-	end_connector_length: position_t,
+	end_connector_length:   position_t,
 	// The total advance of the part
-	full_advance: position_t,
+	full_advance:           position_t,
 	// #hb_ot_math_glyph_part_flags_t flags for the part
-	flags: ot_math_glyph_part_flags_t,
+	flags:                  ot_math_glyph_part_flags_t,
 }
 
 // Data type to hold math-variant information for a glyph.
 ot_math_glyph_variant_t :: struct {
 	// The glyph index of the variant
-	glyph: codepoint_t,
+	glyph:   codepoint_t,
 	// The advance width of the variant
 	advance: position_t,
 }
@@ -2733,14 +3118,14 @@ ot_math_kern_entry_t :: struct {
 	// The maximum height at which this entry should be used
 	max_correction_height: position_t,
 	// The kern value of the entry
-	kern_value: position_t,
+	kern_value:            position_t,
 }
 
 // Structure representing a name ID in a particular language.
 ot_name_entry_t :: struct {
 	// name ID
-	name_id: ot_name_id_t,
-	var: var_int_t,
+	name_id:  ot_name_id_t,
+	var:      var_int_t,
 	// language
 	language: language_t,
 }
@@ -2753,34 +3138,34 @@ ot_name_entry_t :: struct {
 // #HB_OT_VAR_AXIS_FLAG_HIDDEN.</note>
 ot_var_axis_info_t :: struct {
 	// Index of the axis in the variation-axis array
-	axis_index: c.uint,
+	axis_index:    c.uint,
 	// The #hb_tag_t tag identifying the design variation of the axis
-	tag: tag_t,
+	tag:           tag_t,
 	// The `name` table Name ID that provides display names for the axis
-	name_id: ot_name_id_t,
+	name_id:       ot_name_id_t,
 	// The #hb_ot_var_axis_flags_t flags for the axis
-	flags: ot_var_axis_flags_t,
+	flags:         ot_var_axis_flags_t,
 	// The minimum value on the variation axis that the font covers
-	min_value: c.float,
+	min_value:     c.float,
 	// The position on the variation axis corresponding to the font's defaults
 	default_value: c.float,
 	// The maximum value on the variation axis that the font covers
-	max_value: c.float,
-	reserved: c.uint,
+	max_value:     c.float,
+	reserved:      c.uint,
 }
 
 // Use #hb_ot_var_axis_info_t instead.
 ot_var_axis_t :: struct {
 	// axis tag
-	tag: tag_t,
+	tag:           tag_t,
 	// axis name identifier
-	name_id: ot_name_id_t,
+	name_id:       ot_name_id_t,
 	// minimum value of the axis
-	min_value: c.float,
+	min_value:     c.float,
 	// default value of the axis
 	default_value: c.float,
 	// maximum value of the axis
-	max_value: c.float,
+	max_value:     c.float,
 }
 
 // Glyph paint callbacks.
@@ -2812,9 +3197,9 @@ segment_properties_t :: struct {
 	// the #hb_direction_t of the buffer, see hb_buffer_set_direction().
 	direction: direction_t,
 	// the #hb_script_t of the buffer, see hb_buffer_set_script().
-	script: script_t,
+	script:    script_t,
 	// the #hb_language_t of the buffer, see hb_buffer_set_language().
-	language: language_t,
+	language:  language_t,
 	reserved1: ^rawptr,
 	reserved2: ^rawptr,
 }
@@ -2856,7 +3241,7 @@ user_data_key_t :: struct {
 // [OpenType Axis Tag Registry](https://docs.microsoft.com/en-us/typography/opentype/spec/dvaraxisreg).
 variation_t :: struct {
 	// The #hb_tag_t tag of the variation-axis name
-	tag: tag_t,
+	tag:   tag_t,
 	// The value of the variation axis
 	value: c.float,
 }
@@ -2866,18 +3251,18 @@ var_int_t :: struct #raw_union {
 	i32_: i32,
 	u16_: [2]u16,
 	i16_: [2]i16,
-	u8_: [4]u8,
-	i8_: [4]i8,
+	u8_:  [4]u8,
+	i8_:  [4]i8,
 }
 
 var_num_t :: struct #raw_union {
-	f: c.float,
+	f:    c.float,
 	u32_: u32,
 	i32_: i32,
 	u16_: [2]u16,
 	i16_: [2]i16,
-	u8_: [4]u8,
-	i8_: [4]i8,
+	u8_:  [4]u8,
+	i8_:  [4]i8,
 }
 
 // Used when getting or setting AAT feature selectors. Indicates that
@@ -2927,10 +3312,7 @@ VERSION_MICRO :: 1
 VERSION_MINOR :: 3
 VERSION_STRING :: "14.3.1"
 
-foreign import lib {
-	"system:harfbuzz-gobject",
-	"system:harfbuzz",
-}
+foreign import lib {"system:harfbuzz-gobject", "system:harfbuzz"}
 
 foreign lib {
 	// Fetches the name identifier of the specified feature type in the face's `name` table.
@@ -5787,4 +6169,3 @@ foreign lib {
 	@(link_name = "hb_variation_to_string")
 	hb_variation_to_string :: proc(variation: ^variation_t, buf: [^]cstring, size: ^c.uint) ---
 }
-

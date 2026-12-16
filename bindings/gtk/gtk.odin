@@ -1,15 +1,15 @@
 package gtk
 
-import "core:c"
-import glib "../glib"
-import gobject "../gobject"
+import cairo "../cairo"
 import gdk "../gdk"
 import gdkpixbuf "../gdkpixbuf"
 import gio "../gio"
+import glib "../glib"
+import gobject "../gobject"
 import graphene "../graphene"
 import gsk "../gsk"
 import pango "../pango"
-import cairo "../cairo"
+import "core:c"
 
 // The rectangle representing the area allocated for a widget by its parent.
 Allocation :: gdk.Rectangle
@@ -2843,7 +2843,12 @@ AssistantPageFunc :: #type proc "c" (current_page: c.int, data: rawptr) -> c.int
 // The type of the callback functions used for iterating over the
 // cell renderers and their allocated areas inside a `GtkCellArea`,
 // see gtk_cell_area_foreach_alloc().
-CellAllocCallback :: #type proc "c" (renderer: ^CellRenderer, cell_area: ^gdk.Rectangle, cell_background: ^gdk.Rectangle, data: rawptr) -> b32
+CellAllocCallback :: #type proc "c" (
+	renderer: ^CellRenderer,
+	cell_area: ^gdk.Rectangle,
+	cell_background: ^gdk.Rectangle,
+	data: rawptr,
+) -> b32
 
 // The type of the callback functions used for iterating over
 // the cell renderers of a `GtkCellArea`, see gtk_cell_area_foreach().
@@ -2851,10 +2856,21 @@ CellCallback :: #type proc "c" (renderer: ^CellRenderer, data: rawptr) -> b32
 
 // A function which should set the value of @cell_layout’s cell renderer(s)
 // as appropriate.
-CellLayoutDataFunc :: #type proc "c" (cell_layout: ^CellLayout, cell: ^CellRenderer, tree_model: ^TreeModel, iter: ^TreeIter, data: rawptr)
+CellLayoutDataFunc :: #type proc "c" (
+	cell_layout: ^CellLayout,
+	cell: ^CellRenderer,
+	tree_model: ^TreeModel,
+	iter: ^TreeIter,
+	data: rawptr,
+)
 
 // A function to be used by `GtkCustomLayout` to allocate a widget.
-CustomAllocateFunc :: #type proc "c" (widget: ^Widget, width: c.int, height: c.int, baseline: c.int)
+CustomAllocateFunc :: #type proc "c" (
+	widget: ^Widget,
+	width: c.int,
+	height: c.int,
+	baseline: c.int,
+)
 
 // User function that is called to determine if the @item should be matched.
 //
@@ -2863,7 +2879,15 @@ CustomAllocateFunc :: #type proc "c" (widget: ^Widget, width: c.int, height: c.i
 CustomFilterFunc :: #type proc "c" (item: ^gobject.Object, user_data: rawptr) -> b32
 
 // A function to be used by `GtkCustomLayout` to measure a widget.
-CustomMeasureFunc :: #type proc "c" (widget: ^Widget, orientation: Orientation, for_size: c.int, minimum: ^c.int, natural: ^c.int, minimum_baseline: ^c.int, natural_baseline: ^c.int)
+CustomMeasureFunc :: #type proc "c" (
+	widget: ^Widget,
+	orientation: Orientation,
+	for_size: c.int,
+	minimum: ^c.int,
+	natural: ^c.int,
+	minimum_baseline: ^c.int,
+	natural_baseline: ^c.int,
+)
 
 // Queries a widget for its preferred size request mode.
 CustomRequestModeFunc :: #type proc "c" (widget: ^Widget) -> SizeRequestMode
@@ -2872,7 +2896,13 @@ CustomRequestModeFunc :: #type proc "c" (widget: ^Widget) -> SizeRequestMode
 //
 // This function should exclusively redraw the contents of the drawing area
 // and must not call any widget functions that cause changes.
-DrawingAreaDrawFunc :: #type proc "c" (drawing_area: ^DrawingArea, cr: ^cairo.Context, width: c.int, height: c.int, user_data: rawptr)
+DrawingAreaDrawFunc :: #type proc "c" (
+	drawing_area: ^DrawingArea,
+	cr: ^cairo.Context,
+	width: c.int,
+	height: c.int,
+	user_data: rawptr,
+)
 
 // A function which decides whether the row indicated by @iter matches
 // a given @key, and should be displayed as a possible completion for @key.
@@ -2881,7 +2911,12 @@ DrawingAreaDrawFunc :: #type proc "c" (drawing_area: ^DrawingArea, cr: ^cairo.Co
 // and g_utf8_casefold()). If this is not appropriate, match functions
 // have access to the unmodified key via
 // `gtk_editable_get_text (GTK_EDITABLE (gtk_entry_completion_get_entry ()))`.
-EntryCompletionMatchFunc :: #type proc "c" (completion: ^EntryCompletion, key: cstring, iter: ^TreeIter, user_data: rawptr) -> b32
+EntryCompletionMatchFunc :: #type proc "c" (
+	completion: ^EntryCompletion,
+	key: cstring,
+	iter: ^TreeIter,
+	user_data: rawptr,
+) -> b32
 
 // Callback called by gtk_expression_watch() when the
 // expression value changes.
@@ -2905,13 +2940,21 @@ FlowBoxForeachFunc :: #type proc "c" (box: ^FlowBox, child: ^FlowBoxChild, user_
 
 // A function to compare two children to determine which
 // should come first.
-FlowBoxSortFunc :: #type proc "c" (child1: ^FlowBoxChild, child2: ^FlowBoxChild, user_data: rawptr) -> c.int
+FlowBoxSortFunc :: #type proc "c" (
+	child1: ^FlowBoxChild,
+	child2: ^FlowBoxChild,
+	user_data: rawptr,
+) -> c.int
 
 // The type of function that is used for deciding what fonts get
 // shown in a `GtkFontChooser`.
 //
 // See [method@Gtk.FontChooser.set_filter_func].
-FontFilterFunc :: #type proc "c" (family: ^pango.FontFamily, face: ^pango.FontFace, data: rawptr) -> b32
+FontFilterFunc :: #type proc "c" (
+	family: ^pango.FontFamily,
+	face: ^pango.FontFace,
+	data: rawptr,
+) -> b32
 
 // A function used by gtk_icon_view_selected_foreach() to map all
 // selected rows.
@@ -2936,14 +2979,22 @@ ListBoxFilterFunc :: #type proc "c" (row: ^ListBoxRow, user_data: rawptr) -> b32
 ListBoxForeachFunc :: #type proc "c" (box: ^ListBox, row: ^ListBoxRow, user_data: rawptr)
 
 // Compare two rows to determine which should be first.
-ListBoxSortFunc :: #type proc "c" (row1: ^ListBoxRow, row2: ^ListBoxRow, user_data: rawptr) -> c.int
+ListBoxSortFunc :: #type proc "c" (
+	row1: ^ListBoxRow,
+	row2: ^ListBoxRow,
+	user_data: rawptr,
+) -> c.int
 
 // Whenever @row changes or which row is before @row changes this
 // is called, which lets you update the header on @row.
 //
 // You may remove or set a new one via [method@Gtk.ListBoxRow.set_header]
 // or just change the state of the current header widget.
-ListBoxUpdateHeaderFunc :: #type proc "c" (row: ^ListBoxRow, before: ^ListBoxRow, user_data: rawptr)
+ListBoxUpdateHeaderFunc :: #type proc "c" (
+	row: ^ListBoxRow,
+	before: ^ListBoxRow,
+	user_data: rawptr,
+)
 
 // User function that is called to map an @item of the original model to
 // an item expected by the map model.
@@ -2970,7 +3021,11 @@ PageSetupDoneFunc :: #type proc "c" (page_setup: ^PageSetup, data: rawptr)
 // The type of callback that is passed to gtk_print_job_send().
 //
 // It is called when the print job has been completely sent.
-PrintJobCompleteFunc :: #type proc "c" (print_job: ^PrintJob, user_data: rawptr, error_: ^glib.Error)
+PrintJobCompleteFunc :: #type proc "c" (
+	print_job: ^PrintJob,
+	user_data: rawptr,
+	error_: ^glib.Error,
+)
 
 // Function called by [method@Gtk.PrintSettings.foreach] on every key/value pair
 // inside a [class@Gtk.PrintSettings].
@@ -2985,7 +3040,11 @@ PrinterFunc :: #type proc "c" (printer: ^Printer, data: rawptr) -> b32
 // Function that formats the value of a scale.
 //
 // See [method@Gtk.Scale.set_format_value_func].
-ScaleFormatValueFunc :: #type proc "c" (scale: ^Scale, value: c.double, user_data: rawptr) -> cstring
+ScaleFormatValueFunc :: #type proc "c" (
+	scale: ^Scale,
+	value: c.double,
+	user_data: rawptr,
+) -> cstring
 
 // Type for shortcuts based on user callbacks.
 ShortcutFunc :: #type proc "c" (widget: ^Widget, args: ^glib.Variant, user_data: rawptr) -> b32
@@ -3022,7 +3081,13 @@ ShortcutFunc :: #type proc "c" (widget: ^Widget, args: ^glib.Variant, user_data:
 // zero to denote that the delete-range has already been committed to the
 // underlying B-Tree. You may no longer retrieve the text that has been
 // deleted from the [class@Gtk.TextBuffer].
-TextBufferCommitNotify :: #type proc "c" (buffer: ^TextBuffer, flags: TextBufferNotifyFlags, position: c.uint, length: c.uint, user_data: rawptr)
+TextBufferCommitNotify :: #type proc "c" (
+	buffer: ^TextBuffer,
+	flags: TextBufferNotifyFlags,
+	position: c.uint,
+	length: c.uint,
+	user_data: rawptr,
+)
 
 // The predicate function used by gtk_text_iter_forward_find_char() and
 // gtk_text_iter_backward_find_char().
@@ -3035,7 +3100,11 @@ TextTagTableForeach :: #type proc "c" (tag: ^TextTag, data: rawptr)
 // Callback type for adding a function to update animations.
 //
 // See [method@Gtk.Widget.add_tick_callback].
-TickCallback :: #type proc "c" (widget: ^Widget, frame_clock: ^gdk.FrameClock, user_data: rawptr) -> b32
+TickCallback :: #type proc "c" (
+	widget: ^Widget,
+	frame_clock: ^gdk.FrameClock,
+	user_data: rawptr,
+) -> b32
 
 // A function to set the properties of a cell instead of just using the
 // straight mapping between the cell and the model.
@@ -3045,7 +3114,13 @@ TickCallback :: #type proc "c" (widget: ^Widget, frame_clock: ^gdk.FrameClock, u
 // the “text” attribute of “cell” by converting it to its written equivalent.
 //
 // See also: gtk_tree_view_column_set_cell_data_func()
-TreeCellDataFunc :: #type proc "c" (tree_column: ^TreeViewColumn, cell: ^CellRenderer, tree_model: ^TreeModel, iter: ^TreeIter, data: rawptr)
+TreeCellDataFunc :: #type proc "c" (
+	tree_column: ^TreeViewColumn,
+	cell: ^CellRenderer,
+	tree_model: ^TreeModel,
+	iter: ^TreeIter,
+	data: rawptr,
+)
 
 // A GtkTreeIterCompareFunc should return a negative integer, zero, or a positive
 // integer if @a sorts before @b, @a sorts with @b, or @a sorts after @b
@@ -3059,7 +3134,12 @@ TreeCellDataFunc :: #type proc "c" (tree_column: ^TreeViewColumn, cell: ^CellRen
 // For example, if @model is a product catalogue, then a compare function
 // for the “price” column could be one which returns
 // `price_of(@a) - price_of(@b)`.
-TreeIterCompareFunc :: #type proc "c" (model: ^TreeModel, a: ^TreeIter, b: ^TreeIter, user_data: rawptr) -> c.int
+TreeIterCompareFunc :: #type proc "c" (
+	model: ^TreeModel,
+	a: ^TreeIter,
+	b: ^TreeIter,
+	user_data: rawptr,
+) -> c.int
 
 // Prototype of the function called to create new child models when
 // gtk_tree_list_row_set_expanded() is called.
@@ -3068,7 +3148,10 @@ TreeIterCompareFunc :: #type proc "c" (model: ^TreeModel, a: ^TreeIter, b: ^Tree
 // a leaf node and will never have children. If it does not have children but
 // may get children later, it should return an empty model that is filled once
 // children arrive.
-TreeListModelCreateModelFunc :: #type proc "c" (item: ^gobject.Object, user_data: rawptr) -> ^gio.ListModel
+TreeListModelCreateModelFunc :: #type proc "c" (
+	item: ^gobject.Object,
+	user_data: rawptr,
+) -> ^gio.ListModel
 
 // A function which calculates display values from raw values in the model.
 // It must fill @value with the display value for the column @column in the
@@ -3076,18 +3159,38 @@ TreeListModelCreateModelFunc :: #type proc "c" (item: ^gobject.Object, user_data
 //
 // Since this function is called for each data access, it’s not a
 // particularly efficient operation.
-TreeModelFilterModifyFunc :: #type proc "c" (model: ^TreeModel, iter: ^TreeIter, value: ^gobject.Value, column: c.int, data: rawptr)
+TreeModelFilterModifyFunc :: #type proc "c" (
+	model: ^TreeModel,
+	iter: ^TreeIter,
+	value: ^gobject.Value,
+	column: c.int,
+	data: rawptr,
+)
 
 // A function which decides whether the row indicated by @iter is visible.
-TreeModelFilterVisibleFunc :: #type proc "c" (model: ^TreeModel, iter: ^TreeIter, data: rawptr) -> b32
+TreeModelFilterVisibleFunc :: #type proc "c" (
+	model: ^TreeModel,
+	iter: ^TreeIter,
+	data: rawptr,
+) -> b32
 
 // Type of the callback passed to gtk_tree_model_foreach() to
 // iterate over the rows in a tree model.
-TreeModelForeachFunc :: #type proc "c" (model: ^TreeModel, path: ^TreePath, iter: ^TreeIter, data: rawptr) -> b32
+TreeModelForeachFunc :: #type proc "c" (
+	model: ^TreeModel,
+	path: ^TreePath,
+	iter: ^TreeIter,
+	data: rawptr,
+) -> b32
 
 // A function used by gtk_tree_selection_selected_foreach() to map all
 // selected rows.  It will be called on every selected row in the view.
-TreeSelectionForeachFunc :: #type proc "c" (model: ^TreeModel, path: ^TreePath, iter: ^TreeIter, data: rawptr)
+TreeSelectionForeachFunc :: #type proc "c" (
+	model: ^TreeModel,
+	path: ^TreePath,
+	iter: ^TreeIter,
+	data: rawptr,
+)
 
 // A function used by gtk_tree_selection_set_select_function() to filter
 // whether or not a row may be selected. It is called whenever a row's
@@ -3095,7 +3198,13 @@ TreeSelectionForeachFunc :: #type proc "c" (model: ^TreeModel, path: ^TreePath, 
 //
 // A return value of %TRUE indicates to @selection that it is okay to
 // change the selection.
-TreeSelectionFunc :: #type proc "c" (selection: ^TreeSelection, model: ^TreeModel, path: ^TreePath, path_currently_selected: b32, data: rawptr) -> b32
+TreeSelectionFunc :: #type proc "c" (
+	selection: ^TreeSelection,
+	model: ^TreeModel,
+	path: ^TreePath,
+	path_currently_selected: b32,
+	data: rawptr,
+) -> b32
 
 // Function type for determining whether @column can be dropped in a
 // particular spot (as determined by @prev_column and @next_column).  In
@@ -3105,7 +3214,13 @@ TreeSelectionFunc :: #type proc "c" (selection: ^TreeSelection, model: ^TreeMode
 // spot.  Please note that returning %TRUE does not actually indicate that
 // the column drop was made, but is meant only to indicate a possible drop
 // spot to the user.
-TreeViewColumnDropFunc :: #type proc "c" (tree_view: ^TreeView, column: ^TreeViewColumn, prev_column: ^TreeViewColumn, next_column: ^TreeViewColumn, data: rawptr) -> b32
+TreeViewColumnDropFunc :: #type proc "c" (
+	tree_view: ^TreeView,
+	column: ^TreeViewColumn,
+	prev_column: ^TreeViewColumn,
+	next_column: ^TreeViewColumn,
+	data: rawptr,
+) -> b32
 
 // Function used for gtk_tree_view_map_expanded_rows().
 TreeViewMappingFunc :: #type proc "c" (tree_view: ^TreeView, path: ^TreePath, user_data: rawptr)
@@ -3114,19 +3229,33 @@ TreeViewMappingFunc :: #type proc "c" (tree_view: ^TreeView, path: ^TreePath, us
 // be rendered as a separator. A common way to implement this is to have a
 // boolean column in the model, whose values the `GtkTreeViewRowSeparatorFunc`
 // returns.
-TreeViewRowSeparatorFunc :: #type proc "c" (model: ^TreeModel, iter: ^TreeIter, data: rawptr) -> b32
+TreeViewRowSeparatorFunc :: #type proc "c" (
+	model: ^TreeModel,
+	iter: ^TreeIter,
+	data: rawptr,
+) -> b32
 
 // A function used for checking whether a row in @model matches
 // a search key string entered by the user. Note the return value
 // is reversed from what you would normally expect, though it
 // has some similarity to strcmp() returning 0 for equal strings.
-TreeViewSearchEqualFunc :: #type proc "c" (model: ^TreeModel, column: c.int, key: cstring, iter: ^TreeIter, search_data: rawptr) -> b32
+TreeViewSearchEqualFunc :: #type proc "c" (
+	model: ^TreeModel,
+	column: c.int,
+	key: cstring,
+	iter: ^TreeIter,
+	search_data: rawptr,
+) -> b32
 
 // The type of the callback functions used for activating
 // actions installed with [method@Gtk.WidgetClass.install_action].
 //
 // The @parameter must match the @parameter_type of the action.
-WidgetActionActivateFunc :: #type proc "c" (widget: ^Widget, action_name: cstring, parameter: ^glib.Variant)
+WidgetActionActivateFunc :: #type proc "c" (
+	widget: ^Widget,
+	action_name: cstring,
+	parameter: ^glib.Variant,
+)
 
 ATContextClass :: struct {}
 
@@ -3136,65 +3265,115 @@ AccessibleHyperlinkClass :: struct {
 
 // The interface vtable for accessible objects containing links.
 AccessibleHypertextInterface :: struct {
-	g_iface: gobject.TypeInterface,
+	g_iface:     gobject.TypeInterface,
 	get_n_links: #type proc "c" (self: ^AccessibleHypertext) -> c.uint,
-	get_link: #type proc "c" (self: ^AccessibleHypertext, index: c.uint) -> ^AccessibleHyperlink,
+	get_link:    #type proc "c" (
+		self: ^AccessibleHypertext,
+		index: c.uint,
+	) -> ^AccessibleHyperlink,
 	get_link_at: #type proc "c" (self: ^AccessibleHypertext, offset: c.uint) -> c.uint,
 }
 
 // The common interface for accessible objects.
 AccessibleInterface :: struct {
-	g_iface: gobject.TypeInterface,
+	g_iface:                     gobject.TypeInterface,
 	// retrieve the platform-specific accessibility context
 	//   for the accessible implementation
-	get_at_context: #type proc "c" (self: ^Accessible) -> ^ATContext,
+	get_at_context:              #type proc "c" (self: ^Accessible) -> ^ATContext,
 	// retrieve the accessible state
-	get_platform_state: #type proc "c" (self: ^Accessible, state: AccessiblePlatformState) -> b32,
-	get_accessible_parent: #type proc "c" (self: ^Accessible) -> ^Accessible,
-	get_first_accessible_child: #type proc "c" (self: ^Accessible) -> ^Accessible,
+	get_platform_state:          #type proc "c" (
+		self: ^Accessible,
+		state: AccessiblePlatformState,
+	) -> b32,
+	get_accessible_parent:       #type proc "c" (self: ^Accessible) -> ^Accessible,
+	get_first_accessible_child:  #type proc "c" (self: ^Accessible) -> ^Accessible,
 	get_next_accessible_sibling: #type proc "c" (self: ^Accessible) -> ^Accessible,
-	get_bounds: #type proc "c" (self: ^Accessible, x: ^c.int, y: ^c.int, width: ^c.int, height: ^c.int) -> b32,
-	get_accessible_id: #type proc "c" (self: ^Accessible) -> cstring,
+	get_bounds:                  #type proc "c" (
+		self: ^Accessible,
+		x: ^c.int,
+		y: ^c.int,
+		width: ^c.int,
+		height: ^c.int,
+	) -> b32,
+	get_accessible_id:           #type proc "c" (self: ^Accessible) -> cstring,
 }
 
 // Wraps a list of references to [iface@Gtk.Accessible] objects.
 AccessibleList :: struct {}
 
 AccessibleRangeInterface :: struct {
-	g_iface: gobject.TypeInterface,
+	g_iface:           gobject.TypeInterface,
 	set_current_value: #type proc "c" (self: ^AccessibleRange, value: c.double) -> b32,
 }
 
 // The interface vtable for accessible objects containing text.
 AccessibleTextInterface :: struct {
-	g_iface: gobject.TypeInterface,
-	get_contents: #type proc "c" (self: ^AccessibleText, start: c.uint, end: c.uint) -> ^glib.Bytes,
-	get_contents_at: #type proc "c" (self: ^AccessibleText, offset: c.uint, granularity: AccessibleTextGranularity, start: ^c.uint, end: ^c.uint) -> ^glib.Bytes,
-	get_caret_position: #type proc "c" (self: ^AccessibleText) -> c.uint,
-	get_selection: #type proc "c" (self: ^AccessibleText, n_ranges: ^c.size_t, ranges: [^]^AccessibleTextRange) -> b32,
-	get_attributes: #type proc "c" (self: ^AccessibleText, offset: c.uint, n_ranges: ^c.size_t, ranges: [^]^AccessibleTextRange, attribute_names: ^[^]^cstring, attribute_values: ^[^]^cstring) -> b32,
-	get_default_attributes: #type proc "c" (self: ^AccessibleText, attribute_names: ^[^]^cstring, attribute_values: ^[^]^cstring),
-	get_extents: #type proc "c" (self: ^AccessibleText, start: c.uint, end: c.uint, extents: ^graphene.Rect) -> b32,
-	get_offset: #type proc "c" (self: ^AccessibleText, point: ^graphene.Point, offset: ^c.uint) -> b32,
-	set_caret_position: #type proc "c" (self: ^AccessibleText, offset: c.uint) -> b32,
-	set_selection: #type proc "c" (self: ^AccessibleText, i: c.size_t, range: ^AccessibleTextRange) -> b32,
+	g_iface:                gobject.TypeInterface,
+	get_contents:           #type proc "c" (
+		self: ^AccessibleText,
+		start: c.uint,
+		end: c.uint,
+	) -> ^glib.Bytes,
+	get_contents_at:        #type proc "c" (
+		self: ^AccessibleText,
+		offset: c.uint,
+		granularity: AccessibleTextGranularity,
+		start: ^c.uint,
+		end: ^c.uint,
+	) -> ^glib.Bytes,
+	get_caret_position:     #type proc "c" (self: ^AccessibleText) -> c.uint,
+	get_selection:          #type proc "c" (
+		self: ^AccessibleText,
+		n_ranges: ^c.size_t,
+		ranges: [^]^AccessibleTextRange,
+	) -> b32,
+	get_attributes:         #type proc "c" (
+		self: ^AccessibleText,
+		offset: c.uint,
+		n_ranges: ^c.size_t,
+		ranges: [^]^AccessibleTextRange,
+		attribute_names: ^[^]^cstring,
+		attribute_values: ^[^]^cstring,
+	) -> b32,
+	get_default_attributes: #type proc "c" (
+		self: ^AccessibleText,
+		attribute_names: ^[^]^cstring,
+		attribute_values: ^[^]^cstring,
+	),
+	get_extents:            #type proc "c" (
+		self: ^AccessibleText,
+		start: c.uint,
+		end: c.uint,
+		extents: ^graphene.Rect,
+	) -> b32,
+	get_offset:             #type proc "c" (
+		self: ^AccessibleText,
+		point: ^graphene.Point,
+		offset: ^c.uint,
+	) -> b32,
+	set_caret_position:     #type proc "c" (self: ^AccessibleText, offset: c.uint) -> b32,
+	set_selection:          #type proc "c" (
+		self: ^AccessibleText,
+		i: c.size_t,
+		range: ^AccessibleTextRange,
+	) -> b32,
 }
 
 // A range inside the text of an accessible object.
 AccessibleTextRange :: struct {
 	// the start of the range, in characters
-	start: c.size_t,
+	start:  c.size_t,
 	// the length of the range, in characters
 	length: c.size_t,
 }
 
 // The interface vtable for `GtkActionable`.
 ActionableInterface :: struct {
-	g_iface: gobject.TypeInterface,
+	g_iface:                 gobject.TypeInterface,
 	// virtual function for [method@Actionable.get_action_name]
-	get_action_name: #type proc "c" (actionable: ^Actionable) -> cstring,
+	get_action_name:         #type proc "c" (actionable: ^Actionable) -> cstring,
 	// virtual function for [method@Actionable.set_action_name]
-	set_action_name: #type proc "c" (actionable: ^Actionable, action_name: cstring),
+	set_action_name:         #type proc "c" (actionable: ^Actionable, action_name: cstring),
 	// virtual function for [method@Actionable.get_action_target_value]
 	get_action_target_value: #type proc "c" (actionable: ^Actionable) -> ^glib.Variant,
 	// virtual function for [method@Actionable.set_action_target_value]
@@ -3204,9 +3383,9 @@ ActionableInterface :: struct {
 ActivateActionClass :: struct {}
 
 AdjustmentClass :: struct {
-	parent_class: gobject.InitiallyUnownedClass,
-	changed: #type proc "c" (adjustment: ^Adjustment),
-	value_changed: #type proc "c" (adjustment: ^Adjustment),
+	parent_class:   gobject.InitiallyUnownedClass,
+	changed:        #type proc "c" (adjustment: ^Adjustment),
+	value_changed:  #type proc "c" (adjustment: ^Adjustment),
 	_gtk_reserved1: #type proc "c" (),
 	_gtk_reserved2: #type proc "c" (),
 	_gtk_reserved3: #type proc "c" (),
@@ -3223,21 +3402,21 @@ AnyFilterClass :: struct {}
 
 ApplicationClass :: struct {
 	// The parent class.
-	parent_class: gio.ApplicationClass,
+	parent_class:   gio.ApplicationClass,
 	// Signal emitted when a `GtkWindow` is added to
 	//    application through gtk_application_add_window().
-	window_added: #type proc "c" (application: ^Application, window: ^Window),
+	window_added:   #type proc "c" (application: ^Application, window: ^Window),
 	// Signal emitted when a `GtkWindow` is removed from
 	//    application, either as a side-effect of being destroyed or
 	//    explicitly through gtk_application_remove_window().
 	window_removed: #type proc "c" (application: ^Application, window: ^Window),
-	padding: [8]rawptr,
+	padding:        [8]rawptr,
 }
 
 ApplicationWindowClass :: struct {
 	// The parent class.
 	parent_class: WindowClass,
-	padding: [8]rawptr,
+	padding:      [8]rawptr,
 }
 
 BinLayoutClass :: struct {
@@ -3285,11 +3464,11 @@ BoolFilterClass :: struct {
 // Each side can have a different width.
 Border :: struct {
 	// The width of the left border
-	left: i16,
+	left:   i16,
 	// The width of the right border
-	right: i16,
+	right:  i16,
 	// The width of the top border
-	top: i16,
+	top:    i16,
 	// The width of the bottom border
 	bottom: i16,
 }
@@ -3297,7 +3476,7 @@ Border :: struct {
 BoxClass :: struct {
 	// The parent class.
 	parent_class: WidgetClass,
-	padding: [8]rawptr,
+	padding:      [8]rawptr,
 }
 
 BoxLayoutClass :: struct {
@@ -3308,57 +3487,94 @@ BoxLayoutClass :: struct {
 // a `GtkBuilder` UI definition.
 BuildableIface :: struct {
 	// the parent class
-	g_iface: gobject.TypeInterface,
+	g_iface:                gobject.TypeInterface,
 	// Stores the id attribute given in the `GtkBuilder` UI definition.
 	//   `GtkWidget` stores the name as object data. Implement this method if your
 	//   object has some notion of “ID” and it makes sense to map the XML id
 	//   attribute to it.
-	set_id: #type proc "c" (buildable: ^Buildable, id: cstring),
+	set_id:                 #type proc "c" (buildable: ^Buildable, id: cstring),
 	// The getter corresponding to @set_id. Implement this
 	//   if you implement @set_id.
-	get_id: #type proc "c" (buildable: ^Buildable) -> cstring,
+	get_id:                 #type proc "c" (buildable: ^Buildable) -> cstring,
 	// Adds a child. The @type parameter can be used to
 	//   differentiate the kind of child. `GtkWidget` implements this
 	//   to add event controllers to the widget, `GtkNotebook` uses
 	//   the @type to distinguish between page labels (of type "page-label")
 	//   and normal children.
-	add_child: #type proc "c" (buildable: ^Buildable, builder: ^Builder, child: ^gobject.Object, type_: cstring),
+	add_child:              #type proc "c" (
+		buildable: ^Buildable,
+		builder: ^Builder,
+		child: ^gobject.Object,
+		type_: cstring,
+	),
 	// Sets a property of a buildable object.
 	//  It is normally not necessary to implement this, g_object_set_property()
 	//  is used by default. `GtkWindow` implements this to delay showing itself
 	//  (i.e. setting the [property@Gtk.Widget:visible] property) until the whole
 	//  interface is created.
-	set_buildable_property: #type proc "c" (buildable: ^Buildable, builder: ^Builder, name: cstring, value: ^gobject.Value),
+	set_buildable_property: #type proc "c" (
+		buildable: ^Buildable,
+		builder: ^Builder,
+		name: cstring,
+		value: ^gobject.Value,
+	),
 	// Constructs a child of a buildable that has been
 	//  specified as “constructor” in the UI definition. This can be used to
 	//  reference a widget created in a `<ui>` tag which is outside
 	//  of the normal GtkBuilder UI definition hierarchy.  A reference to the
 	//  constructed object is returned and becomes owned by the caller.
-	construct_child: #type proc "c" (buildable: ^Buildable, builder: ^Builder, name: cstring) -> ^gobject.Object,
+	construct_child:        #type proc "c" (
+		buildable: ^Buildable,
+		builder: ^Builder,
+		name: cstring,
+	) -> ^gobject.Object,
 	// Implement this if the buildable needs to parse
 	//  content below `<child>`. To handle an element, the implementation
 	//  must fill in the @parser and @user_data and return %TRUE.
 	//  `GtkWidget` implements this to parse accessible attributes specified
 	//  in `<accessibility>` elements.
 	//  Note that @user_data must be freed in @custom_tag_end or @custom_finished.
-	custom_tag_start: #type proc "c" (buildable: ^Buildable, builder: ^Builder, child: ^gobject.Object, tagname: cstring, parser: ^BuildableParser, data: ^rawptr) -> b32,
+	custom_tag_start:       #type proc "c" (
+		buildable: ^Buildable,
+		builder: ^Builder,
+		child: ^gobject.Object,
+		tagname: cstring,
+		parser: ^BuildableParser,
+		data: ^rawptr,
+	) -> b32,
 	// Called for the end tag of each custom element that is
 	//  handled by the buildable (see @custom_tag_start).
-	custom_tag_end: #type proc "c" (buildable: ^Buildable, builder: ^Builder, child: ^gobject.Object, tagname: cstring, data: rawptr),
+	custom_tag_end:         #type proc "c" (
+		buildable: ^Buildable,
+		builder: ^Builder,
+		child: ^gobject.Object,
+		tagname: cstring,
+		data: rawptr,
+	),
 	// Called for each custom tag handled by the buildable
 	//  when the builder finishes parsing (see @custom_tag_start)
-	custom_finished: #type proc "c" (buildable: ^Buildable, builder: ^Builder, child: ^gobject.Object, tagname: cstring, data: rawptr),
+	custom_finished:        #type proc "c" (
+		buildable: ^Buildable,
+		builder: ^Builder,
+		child: ^gobject.Object,
+		tagname: cstring,
+		data: rawptr,
+	),
 	// Called when a builder finishes the parsing
 	//  of a UI definition. It is normally not necessary to implement this,
 	//  unless you need to perform special cleanup actions. `GtkWindow` sets
 	//  the `GtkWidget:visible` property here.
-	parser_finished: #type proc "c" (buildable: ^Buildable, builder: ^Builder),
+	parser_finished:        #type proc "c" (buildable: ^Buildable, builder: ^Builder),
 	// Returns an internal child of a buildable.
 	//  `GtkDialog` implements this to give access to its @vbox, making
 	//  it possible to add children to the vbox in a UI definition.
 	//  Implement this if the buildable has internal children that may
 	//  need to be accessed from a UI definition.
-	get_internal_child: #type proc "c" (buildable: ^Buildable, builder: ^Builder, childname: cstring) -> ^gobject.Object,
+	get_internal_child:     #type proc "c" (
+		buildable: ^Buildable,
+		builder: ^Builder,
+		childname: cstring,
+	) -> ^gobject.Object,
 }
 
 // Provides context for parsing GtkBuilder UI files.
@@ -3369,14 +3585,36 @@ BuildableParseContext :: struct {}
 // A sub-parser for `GtkBuildable` implementations.
 BuildableParser :: struct {
 	// function called for open elements
-	start_element: #type proc "c" (context_: ^BuildableParseContext, element_name: cstring, attribute_names: ^cstring, attribute_values: ^cstring, user_data: rawptr, error_: ^^glib.Error),
+	start_element: #type proc "c" (
+		context_: ^BuildableParseContext,
+		element_name: cstring,
+		attribute_names: ^cstring,
+		attribute_values: ^cstring,
+		user_data: rawptr,
+		error_: ^^glib.Error,
+	),
 	// function called for close elements
-	end_element: #type proc "c" (context_: ^BuildableParseContext, element_name: cstring, user_data: rawptr, error_: ^^glib.Error),
+	end_element:   #type proc "c" (
+		context_: ^BuildableParseContext,
+		element_name: cstring,
+		user_data: rawptr,
+		error_: ^^glib.Error,
+	),
 	// function called for character data
-	text: #type proc "c" (context_: ^BuildableParseContext, text: cstring, text_len: c.size_t, user_data: rawptr, error_: ^^glib.Error),
+	text:          #type proc "c" (
+		context_: ^BuildableParseContext,
+		text: cstring,
+		text_len: c.size_t,
+		user_data: rawptr,
+		error_: ^^glib.Error,
+	),
 	// function called on error
-	error_: #type proc "c" (context_: ^BuildableParseContext, error_: ^glib.Error, user_data: rawptr),
-	padding: [4]rawptr,
+	error_:        #type proc "c" (
+		context_: ^BuildableParseContext,
+		error_: ^glib.Error,
+		user_data: rawptr,
+	),
+	padding:       [4]rawptr,
 }
 
 BuilderCScopeClass :: struct {
@@ -3391,37 +3629,52 @@ BuilderListItemFactoryClass :: struct {}
 // Default implementations for each function do exist, but they usually just fail,
 // so it is suggested that implementations implement all of them.
 BuilderScopeInterface :: struct {
-	g_iface: gobject.TypeInterface,
+	g_iface:                gobject.TypeInterface,
 	// Try to lookup a `GType` via the its name. See
 	//   gtk_builder_get_type_from_name() for more details.
 	//   The C implementation will use g_type_from_name() and if that fails try to guess the
 	//   correct function name for registering the type and then use dlsym() to load it.
 	//   The default implementation just tries g_type_from_name() and otherwise fails.
-	get_type_from_name: #type proc "c" (self: ^BuilderScope, builder: ^Builder, type_name: cstring) -> c.size_t,
+	get_type_from_name:     #type proc "c" (
+		self: ^BuilderScope,
+		builder: ^Builder,
+		type_name: cstring,
+	) -> c.size_t,
 	// Try to lookup a `GType` via the given function name, specified
 	//   explicitly in a GtkBuilder file, like via the "type-func" attribute in the `<object>` tag.
 	//   This function is very rarely used.
 	//   The C implementation will use dlsym() and call the resulting function as a `GTypeFunc`.
 	//   The default implementation will fail and just return %G_TYPE_INVALID.
-	get_type_from_function: #type proc "c" (self: ^BuilderScope, builder: ^Builder, function_name: cstring) -> c.size_t,
+	get_type_from_function: #type proc "c" (
+		self: ^BuilderScope,
+		builder: ^Builder,
+		function_name: cstring,
+	) -> c.size_t,
 	// Create a closure with the given arguments. See gtk_builder_create_closure()
 	//   for more details on those.
 	//   The C implementation will try to use dlsym() to locate the function name and then
 	//   g_cclosure_new() to create a closure for the symbol.
 	//   The default implementation just fails and returns %NULL.
-	create_closure: #type proc "c" (self: ^BuilderScope, builder: ^Builder, function_name: cstring, flags: BuilderClosureFlags, object: ^gobject.Object, error_: ^^glib.Error) -> ^gobject.Closure,
+	create_closure:         #type proc "c" (
+		self: ^BuilderScope,
+		builder: ^Builder,
+		function_name: cstring,
+		flags: BuilderClosureFlags,
+		object: ^gobject.Object,
+		error_: ^^glib.Error,
+	) -> ^gobject.Closure,
 }
 
 ButtonClass :: struct {
 	// The parent class.
 	parent_class: WidgetClass,
 	// Signal emitted when the button has been activated (pressed and released).
-	clicked: #type proc "c" (button: ^Button),
+	clicked:      #type proc "c" (button: ^Button),
 	// Signal that causes the button to animate press then
 	//    release. Applications should never connect to this signal, but use
 	//    the @clicked signal.
-	activate: #type proc "c" (button: ^Button),
-	padding: [8]rawptr,
+	activate:     #type proc "c" (button: ^Button),
+	padding:      [8]rawptr,
 }
 
 ButtonPrivate :: struct {}
@@ -3429,48 +3682,91 @@ ButtonPrivate :: struct {}
 CallbackActionClass :: struct {}
 
 CellAreaClass :: struct {
-	parent_class: gobject.InitiallyUnownedClass,
+	parent_class:                   gobject.InitiallyUnownedClass,
 	// adds a `GtkCellRenderer` to the area.
-	add: #type proc "c" (area: ^CellArea, renderer: ^CellRenderer),
+	add:                            #type proc "c" (area: ^CellArea, renderer: ^CellRenderer),
 	// removes a `GtkCellRenderer` from the area.
-	remove: #type proc "c" (area: ^CellArea, renderer: ^CellRenderer),
+	remove:                         #type proc "c" (area: ^CellArea, renderer: ^CellRenderer),
 	// calls the `GtkCellCallback` function on every `GtkCellRenderer` in
 	//   the area with the provided user data until the callback returns %TRUE.
-	foreach: #type proc "c" (area: ^CellArea, callback: CellCallback, callback_data: rawptr),
+	foreach:                        #type proc "c" (
+		area: ^CellArea,
+		callback: CellCallback,
+		callback_data: rawptr,
+	),
 	// Calls the `GtkCellAllocCallback` function on every
 	//   `GtkCellRenderer` in the area with the allocated area for the cell
 	//   and the provided user data until the callback returns %TRUE.
-	foreach_alloc: #type proc "c" (area: ^CellArea, context_: ^CellAreaContext, widget: ^Widget, cell_area: ^gdk.Rectangle, background_area: ^gdk.Rectangle, callback: CellAllocCallback, callback_data: rawptr),
+	foreach_alloc:                  #type proc "c" (
+		area: ^CellArea,
+		context_: ^CellAreaContext,
+		widget: ^Widget,
+		cell_area: ^gdk.Rectangle,
+		background_area: ^gdk.Rectangle,
+		callback: CellAllocCallback,
+		callback_data: rawptr,
+	),
 	// Handle an event in the area, this is generally used to activate
 	//   a cell at the event location for button events but can also be used
 	//   to generically pass events to `GtkWidget`s drawn onto the area.
-	event: #type proc "c" (area: ^CellArea, context_: ^CellAreaContext, widget: ^Widget, event: ^gdk.Event, cell_area: ^gdk.Rectangle, flags: CellRendererState) -> c.int,
+	event:                          #type proc "c" (
+		area: ^CellArea,
+		context_: ^CellAreaContext,
+		widget: ^Widget,
+		event: ^gdk.Event,
+		cell_area: ^gdk.Rectangle,
+		flags: CellRendererState,
+	) -> c.int,
 	// Actually snapshot the area’s cells to the specified rectangle,
 	//   @background_area should be correctly distributed to the cells
 	//   corresponding background areas.
-	snapshot: #type proc "c" (area: ^CellArea, context_: ^CellAreaContext, widget: ^Widget, snapshot: ^Snapshot, background_area: ^gdk.Rectangle, cell_area: ^gdk.Rectangle, flags: CellRendererState, paint_focus: b32),
+	snapshot:                       #type proc "c" (
+		area: ^CellArea,
+		context_: ^CellAreaContext,
+		widget: ^Widget,
+		snapshot: ^Snapshot,
+		background_area: ^gdk.Rectangle,
+		cell_area: ^gdk.Rectangle,
+		flags: CellRendererState,
+		paint_focus: b32,
+	),
 	// Apply the cell attributes to the cells. This is
 	//   implemented as a signal and generally `GtkCellArea` subclasses don't
 	//   need to implement it since it is handled by the base class.
-	apply_attributes: #type proc "c" (area: ^CellArea, tree_model: ^TreeModel, iter: ^TreeIter, is_expander: b32, is_expanded: b32),
+	apply_attributes:               #type proc "c" (
+		area: ^CellArea,
+		tree_model: ^TreeModel,
+		iter: ^TreeIter,
+		is_expander: b32,
+		is_expanded: b32,
+	),
 	// Creates and returns a class specific `GtkCellAreaContext`
 	//   to store cell alignment and allocation details for a said `GtkCellArea`
 	//   class.
-	create_context: #type proc "c" (area: ^CellArea) -> ^CellAreaContext,
+	create_context:                 #type proc "c" (area: ^CellArea) -> ^CellAreaContext,
 	// Creates a new `GtkCellAreaContext` in the same state as
 	//   the passed @context with any cell alignment data and allocations intact.
-	copy_context: #type proc "c" (area: ^CellArea, context_: ^CellAreaContext) -> ^CellAreaContext,
+	copy_context:                   #type proc "c" (
+		area: ^CellArea,
+		context_: ^CellAreaContext,
+	) -> ^CellAreaContext,
 	// This allows an area to tell its layouting widget whether
 	//   it prefers to be allocated in %GTK_SIZE_REQUEST_HEIGHT_FOR_WIDTH or
 	//   %GTK_SIZE_REQUEST_WIDTH_FOR_HEIGHT mode.
-	get_request_mode: #type proc "c" (area: ^CellArea) -> SizeRequestMode,
+	get_request_mode:               #type proc "c" (area: ^CellArea) -> SizeRequestMode,
 	// Calculates the minimum and natural width of the
 	//   areas cells with the current attributes applied while considering
 	//   the particular layouting details of the said `GtkCellArea`. While
 	//   requests are performed over a series of rows, alignments and overall
 	//   minimum and natural sizes should be stored in the corresponding
 	//   `GtkCellAreaContext`.
-	get_preferred_width: #type proc "c" (area: ^CellArea, context_: ^CellAreaContext, widget: ^Widget, minimum_width: ^c.int, natural_width: ^c.int),
+	get_preferred_width:            #type proc "c" (
+		area: ^CellArea,
+		context_: ^CellAreaContext,
+		widget: ^Widget,
+		minimum_width: ^c.int,
+		natural_width: ^c.int,
+	),
 	// Calculates the minimum and natural height
 	//   for the area if the passed @context would be allocated the given width.
 	//   When implementing this virtual method it is safe to assume that @context
@@ -3479,25 +3775,57 @@ CellAreaClass :: struct {
 	//   at `GtkCellAreaClass.get_preferred_width()` time. This virtual method
 	//   should also store any necessary alignments of cell heights for the
 	//   case that the context is allocated a height.
-	get_preferred_height_for_width: #type proc "c" (area: ^CellArea, context_: ^CellAreaContext, widget: ^Widget, width: c.int, minimum_height: ^c.int, natural_height: ^c.int),
+	get_preferred_height_for_width: #type proc "c" (
+		area: ^CellArea,
+		context_: ^CellAreaContext,
+		widget: ^Widget,
+		width: c.int,
+		minimum_height: ^c.int,
+		natural_height: ^c.int,
+	),
 	// Calculates the minimum and natural height of the
 	//   areas cells with the current attributes applied. Essentially this is
 	//   the same as `GtkCellAreaClass.get_preferred_width()` only for areas
 	//   that are being requested as %GTK_SIZE_REQUEST_WIDTH_FOR_HEIGHT.
-	get_preferred_height: #type proc "c" (area: ^CellArea, context_: ^CellAreaContext, widget: ^Widget, minimum_height: ^c.int, natural_height: ^c.int),
+	get_preferred_height:           #type proc "c" (
+		area: ^CellArea,
+		context_: ^CellAreaContext,
+		widget: ^Widget,
+		minimum_height: ^c.int,
+		natural_height: ^c.int,
+	),
 	// Calculates the minimum and natural width
 	//   for the area if the passed @context would be allocated the given
 	//   height. The same as `GtkCellAreaClass.get_preferred_height_for_width()`
 	//   only for handling requests in the %GTK_SIZE_REQUEST_WIDTH_FOR_HEIGHT
 	//   mode.
-	get_preferred_width_for_height: #type proc "c" (area: ^CellArea, context_: ^CellAreaContext, widget: ^Widget, height: c.int, minimum_width: ^c.int, natural_width: ^c.int),
+	get_preferred_width_for_height: #type proc "c" (
+		area: ^CellArea,
+		context_: ^CellAreaContext,
+		widget: ^Widget,
+		height: c.int,
+		minimum_width: ^c.int,
+		natural_width: ^c.int,
+	),
 	// This should be implemented to handle changes in child
 	//   cell properties for a given `GtkCellRenderer` that were previously
 	//   installed on the `GtkCellAreaClass` with gtk_cell_area_class_install_cell_property().
-	set_cell_property: #type proc "c" (area: ^CellArea, renderer: ^CellRenderer, property_id: c.uint, value: ^gobject.Value, pspec: ^gobject.ParamSpec),
+	set_cell_property:              #type proc "c" (
+		area: ^CellArea,
+		renderer: ^CellRenderer,
+		property_id: c.uint,
+		value: ^gobject.Value,
+		pspec: ^gobject.ParamSpec,
+	),
 	// This should be implemented to report the values of
 	//   child cell properties for a given child `GtkCellRenderer`.
-	get_cell_property: #type proc "c" (area: ^CellArea, renderer: ^CellRenderer, property_id: c.uint, value: ^gobject.Value, pspec: ^gobject.ParamSpec),
+	get_cell_property:              #type proc "c" (
+		area: ^CellArea,
+		renderer: ^CellRenderer,
+		property_id: c.uint,
+		value: ^gobject.Value,
+		pspec: ^gobject.ParamSpec,
+	),
 	// This virtual method should be implemented to navigate focus from
 	//   cell to cell inside the `GtkCellArea`. The `GtkCellArea` should move
 	//   focus from cell to cell inside the area and return %FALSE if focus
@@ -3506,45 +3834,69 @@ CellAreaClass :: struct {
 	//   Focus should not be given to cells that are actually “focus siblings”
 	//   of other sibling cells (see gtk_cell_area_get_focus_from_sibling()).
 	//   Focus is set by calling gtk_cell_area_set_focus_cell().
-	focus: #type proc "c" (area: ^CellArea, direction: DirectionType) -> b32,
+	focus:                          #type proc "c" (
+		area: ^CellArea,
+		direction: DirectionType,
+	) -> b32,
 	// Returns whether the `GtkCellArea` can respond to
 	//   `GtkCellAreaClass.activate()`, usually this does not need to be
 	//   implemented since the base class takes care of this however it can
 	//   be enhanced if the `GtkCellArea` subclass can handle activation in
 	//   other ways than activating its `GtkCellRenderers`.
-	is_activatable: #type proc "c" (area: ^CellArea) -> b32,
+	is_activatable:                 #type proc "c" (area: ^CellArea) -> b32,
 	// This is called when the layouting widget rendering the
 	//   `GtkCellArea` activates the focus cell (see gtk_cell_area_get_focus_cell()).
-	activate: #type proc "c" (area: ^CellArea, context_: ^CellAreaContext, widget: ^Widget, cell_area: ^gdk.Rectangle, flags: CellRendererState, edit_only: b32) -> b32,
-	padding: [8]rawptr,
+	activate:                       #type proc "c" (
+		area: ^CellArea,
+		context_: ^CellAreaContext,
+		widget: ^Widget,
+		cell_area: ^gdk.Rectangle,
+		flags: CellRendererState,
+		edit_only: b32,
+	) -> b32,
+	padding:                        [8]rawptr,
 }
 
 CellAreaContextClass :: struct {
-	parent_class: gobject.ObjectClass,
+	parent_class:                   gobject.ObjectClass,
 	// This tells the context that an allocation width or height
 	//   (or both) have been decided for a group of rows. The context should
 	//   store any allocations for internally aligned cells at this point so
 	//   that they dont need to be recalculated at gtk_cell_area_render() time.
-	allocate: #type proc "c" (context_: ^CellAreaContext, width: c.int, height: c.int),
+	allocate:                       #type proc "c" (
+		context_: ^CellAreaContext,
+		width: c.int,
+		height: c.int,
+	),
 	// Clear any previously stored information about requested and
 	//   allocated sizes for the context.
-	reset: #type proc "c" (context_: ^CellAreaContext),
+	reset:                          #type proc "c" (context_: ^CellAreaContext),
 	// Returns the aligned height for the given
 	//   width that context must store while collecting sizes for it’s rows.
-	get_preferred_height_for_width: #type proc "c" (context_: ^CellAreaContext, width: c.int, minimum_height: ^c.int, natural_height: ^c.int),
+	get_preferred_height_for_width: #type proc "c" (
+		context_: ^CellAreaContext,
+		width: c.int,
+		minimum_height: ^c.int,
+		natural_height: ^c.int,
+	),
 	// Returns the aligned width for the given
 	//   height that context must store while collecting sizes for it’s rows.
-	get_preferred_width_for_height: #type proc "c" (context_: ^CellAreaContext, height: c.int, minimum_width: ^c.int, natural_width: ^c.int),
-	padding: [8]rawptr,
+	get_preferred_width_for_height: #type proc "c" (
+		context_: ^CellAreaContext,
+		height: c.int,
+		minimum_width: ^c.int,
+		natural_width: ^c.int,
+	),
+	padding:                        [8]rawptr,
 }
 
 CellAreaContextPrivate :: struct {}
 
 CellEditableIface :: struct {
-	g_iface: gobject.TypeInterface,
+	g_iface:       gobject.TypeInterface,
 	// Signal is a sign for the cell renderer to update its
 	//    value from the cell_editable.
-	editing_done: #type proc "c" (cell_editable: ^CellEditable),
+	editing_done:  #type proc "c" (cell_editable: ^CellEditable),
 	// Signal is meant to indicate that the cell is
 	//    finished editing, and the widget may now be destroyed.
 	remove_widget: #type proc "c" (cell_editable: ^CellEditable),
@@ -3553,60 +3905,138 @@ CellEditableIface :: struct {
 }
 
 CellLayoutIface :: struct {
-	g_iface: gobject.TypeInterface,
+	g_iface:            gobject.TypeInterface,
 	// Packs the cell into the beginning of cell_layout.
-	pack_start: #type proc "c" (cell_layout: ^CellLayout, cell: ^CellRenderer, expand: b32),
+	pack_start:         #type proc "c" (
+		cell_layout: ^CellLayout,
+		cell: ^CellRenderer,
+		expand: b32,
+	),
 	// Adds the cell to the end of cell_layout.
-	pack_end: #type proc "c" (cell_layout: ^CellLayout, cell: ^CellRenderer, expand: b32),
+	pack_end:           #type proc "c" (
+		cell_layout: ^CellLayout,
+		cell: ^CellRenderer,
+		expand: b32,
+	),
 	// Unsets all the mappings on all renderers on cell_layout and
 	//    removes all renderers from cell_layout.
-	clear: #type proc "c" (cell_layout: ^CellLayout),
+	clear:              #type proc "c" (cell_layout: ^CellLayout),
 	// Adds an attribute mapping to the list in
 	//    cell_layout.
-	add_attribute: #type proc "c" (cell_layout: ^CellLayout, cell: ^CellRenderer, attribute: cstring, column: c.int),
+	add_attribute:      #type proc "c" (
+		cell_layout: ^CellLayout,
+		cell: ^CellRenderer,
+		attribute: cstring,
+		column: c.int,
+	),
 	// Sets the `GtkCellLayout`DataFunc to use for
 	//    cell_layout.
-	set_cell_data_func: #type proc "c" (cell_layout: ^CellLayout, cell: ^CellRenderer, func: CellLayoutDataFunc, func_data: rawptr, destroy: glib.DestroyNotify),
+	set_cell_data_func: #type proc "c" (
+		cell_layout: ^CellLayout,
+		cell: ^CellRenderer,
+		func: CellLayoutDataFunc,
+		func_data: rawptr,
+		destroy: glib.DestroyNotify,
+	),
 	// Clears all existing attributes previously set
 	//    with gtk_cell_layout_set_attributes().
-	clear_attributes: #type proc "c" (cell_layout: ^CellLayout, cell: ^CellRenderer),
+	clear_attributes:   #type proc "c" (cell_layout: ^CellLayout, cell: ^CellRenderer),
 	// Re-inserts cell at position.
-	reorder: #type proc "c" (cell_layout: ^CellLayout, cell: ^CellRenderer, position: c.int),
+	reorder:            #type proc "c" (
+		cell_layout: ^CellLayout,
+		cell: ^CellRenderer,
+		position: c.int,
+	),
 	// Get the cell renderers which have been added to
 	//    cell_layout.
-	get_cells: #type proc "c" (cell_layout: ^CellLayout) -> ^glib.List,
+	get_cells:          #type proc "c" (cell_layout: ^CellLayout) -> ^glib.List,
 	// Get the underlying `GtkCellArea` which might be
 	//    cell_layout if called on a `GtkCellArea` or might be NULL if no
 	//    `GtkCellArea` is used by cell_layout.
-	get_area: #type proc "c" (cell_layout: ^CellLayout) -> ^CellArea,
+	get_area:           #type proc "c" (cell_layout: ^CellLayout) -> ^CellArea,
 }
 
 CellRendererClass :: struct {
-	parent_class: gobject.InitiallyUnownedClass,
+	parent_class:                   gobject.InitiallyUnownedClass,
 	// Called to gets whether the cell renderer prefers
 	//    a height-for-width layout or a width-for-height layout.
-	get_request_mode: #type proc "c" (cell: ^CellRenderer) -> SizeRequestMode,
+	get_request_mode:               #type proc "c" (cell: ^CellRenderer) -> SizeRequestMode,
 	// Called to get a renderer’s natural width.
-	get_preferred_width: #type proc "c" (cell: ^CellRenderer, widget: ^Widget, minimum_size: ^c.int, natural_size: ^c.int),
+	get_preferred_width:            #type proc "c" (
+		cell: ^CellRenderer,
+		widget: ^Widget,
+		minimum_size: ^c.int,
+		natural_size: ^c.int,
+	),
 	// Called to get a renderer’s natural height for width.
-	get_preferred_height_for_width: #type proc "c" (cell: ^CellRenderer, widget: ^Widget, width: c.int, minimum_height: ^c.int, natural_height: ^c.int),
+	get_preferred_height_for_width: #type proc "c" (
+		cell: ^CellRenderer,
+		widget: ^Widget,
+		width: c.int,
+		minimum_height: ^c.int,
+		natural_height: ^c.int,
+	),
 	// Called to get a renderer’s natural height.
-	get_preferred_height: #type proc "c" (cell: ^CellRenderer, widget: ^Widget, minimum_size: ^c.int, natural_size: ^c.int),
+	get_preferred_height:           #type proc "c" (
+		cell: ^CellRenderer,
+		widget: ^Widget,
+		minimum_size: ^c.int,
+		natural_size: ^c.int,
+	),
 	// Called to get a renderer’s natural width for height.
-	get_preferred_width_for_height: #type proc "c" (cell: ^CellRenderer, widget: ^Widget, height: c.int, minimum_width: ^c.int, natural_width: ^c.int),
+	get_preferred_width_for_height: #type proc "c" (
+		cell: ^CellRenderer,
+		widget: ^Widget,
+		height: c.int,
+		minimum_width: ^c.int,
+		natural_width: ^c.int,
+	),
 	// Called to get the aligned area used by @cell inside @cell_area.
-	get_aligned_area: #type proc "c" (cell: ^CellRenderer, widget: ^Widget, flags: CellRendererState, cell_area: ^gdk.Rectangle, aligned_area: ^gdk.Rectangle),
+	get_aligned_area:               #type proc "c" (
+		cell: ^CellRenderer,
+		widget: ^Widget,
+		flags: CellRendererState,
+		cell_area: ^gdk.Rectangle,
+		aligned_area: ^gdk.Rectangle,
+	),
 	// Called to snapshot the content of the `GtkCellRenderer`.
-	snapshot: #type proc "c" (cell: ^CellRenderer, snapshot: ^Snapshot, widget: ^Widget, background_area: ^gdk.Rectangle, cell_area: ^gdk.Rectangle, flags: CellRendererState),
+	snapshot:                       #type proc "c" (
+		cell: ^CellRenderer,
+		snapshot: ^Snapshot,
+		widget: ^Widget,
+		background_area: ^gdk.Rectangle,
+		cell_area: ^gdk.Rectangle,
+		flags: CellRendererState,
+	),
 	// Called to activate the content of the `GtkCellRenderer`.
-	activate: #type proc "c" (cell: ^CellRenderer, event: ^gdk.Event, widget: ^Widget, path: cstring, background_area: ^gdk.Rectangle, cell_area: ^gdk.Rectangle, flags: CellRendererState) -> b32,
+	activate:                       #type proc "c" (
+		cell: ^CellRenderer,
+		event: ^gdk.Event,
+		widget: ^Widget,
+		path: cstring,
+		background_area: ^gdk.Rectangle,
+		cell_area: ^gdk.Rectangle,
+		flags: CellRendererState,
+	) -> b32,
 	// Called to initiate editing the content of the `GtkCellRenderer`.
-	start_editing: #type proc "c" (cell: ^CellRenderer, event: ^gdk.Event, widget: ^Widget, path: cstring, background_area: ^gdk.Rectangle, cell_area: ^gdk.Rectangle, flags: CellRendererState) -> ^CellEditable,
+	start_editing:                  #type proc "c" (
+		cell: ^CellRenderer,
+		event: ^gdk.Event,
+		widget: ^Widget,
+		path: cstring,
+		background_area: ^gdk.Rectangle,
+		cell_area: ^gdk.Rectangle,
+		flags: CellRendererState,
+	) -> ^CellEditable,
 	// Signal gets emitted when the user cancels the process of editing a cell.
-	editing_canceled: #type proc "c" (cell: ^CellRenderer),
+	editing_canceled:               #type proc "c" (cell: ^CellRenderer),
 	// Signal gets emitted when a cell starts to be edited.
-	editing_started: #type proc "c" (cell: ^CellRenderer, editable: ^CellEditable, path: cstring),
-	padding: [8]rawptr,
+	editing_started:                #type proc "c" (
+		cell: ^CellRenderer,
+		editable: ^CellEditable,
+		path: cstring,
+	),
+	padding:                        [8]rawptr,
 }
 
 CellRendererClassPrivate :: struct {}
@@ -3615,8 +4045,12 @@ CellRendererPrivate :: struct {}
 
 CellRendererTextClass :: struct {
 	parent_class: CellRendererClass,
-	edited: #type proc "c" (cell_renderer_text: ^CellRendererText, path: cstring, new_text: cstring),
-	padding: [8]rawptr,
+	edited:       #type proc "c" (
+		cell_renderer_text: ^CellRendererText,
+		path: cstring,
+		new_text: cstring,
+	),
+	padding:      [8]rawptr,
 }
 
 CenterBoxClass :: struct {}
@@ -3627,18 +4061,24 @@ CenterLayoutClass :: struct {
 
 CheckButtonClass :: struct {
 	parent_class: WidgetClass,
-	toggled: #type proc "c" (check_button: ^CheckButton),
-	activate: #type proc "c" (check_button: ^CheckButton),
-	padding: [7]rawptr,
+	toggled:      #type proc "c" (check_button: ^CheckButton),
+	activate:     #type proc "c" (check_button: ^CheckButton),
+	padding:      [7]rawptr,
 }
 
 ColorChooserInterface :: struct {
-	base_interface: gobject.TypeInterface,
-	get_rgba: #type proc "c" (chooser: ^ColorChooser, color: ^gdk.RGBA),
-	set_rgba: #type proc "c" (chooser: ^ColorChooser, color: ^gdk.RGBA),
-	add_palette: #type proc "c" (chooser: ^ColorChooser, orientation: Orientation, colors_per_line: c.int, n_colors: c.int, colors: [^]gdk.RGBA),
+	base_interface:  gobject.TypeInterface,
+	get_rgba:        #type proc "c" (chooser: ^ColorChooser, color: ^gdk.RGBA),
+	set_rgba:        #type proc "c" (chooser: ^ColorChooser, color: ^gdk.RGBA),
+	add_palette:     #type proc "c" (
+		chooser: ^ColorChooser,
+		orientation: Orientation,
+		colors_per_line: c.int,
+		n_colors: c.int,
+		colors: [^]gdk.RGBA,
+	),
 	color_activated: #type proc "c" (chooser: ^ColorChooser, color: ^gdk.RGBA),
-	padding: [12]rawptr,
+	padding:         [12]rawptr,
 }
 
 ColorDialogButtonClass :: struct {
@@ -3663,14 +4103,14 @@ ColumnViewSorterClass :: struct {
 
 ComboBoxClass :: struct {
 	// The parent class.
-	parent_class: WidgetClass,
+	parent_class:      WidgetClass,
 	// Signal is emitted when the active item is changed.
-	changed: #type proc "c" (combo_box: ^ComboBox),
+	changed:           #type proc "c" (combo_box: ^ComboBox),
 	// Signal which allows you to change how the text
 	//    displayed in a combo box’s entry is displayed.
 	format_entry_text: #type proc "c" (combo_box: ^ComboBox, path: cstring) -> cstring,
-	activate: #type proc "c" (combo_box: ^ComboBox),
-	padding: [7]rawptr,
+	activate:          #type proc "c" (combo_box: ^ComboBox),
+	padding:           [7]rawptr,
 }
 
 ConstraintClass :: struct {
@@ -3693,9 +4133,9 @@ ConstraintTargetInterface :: struct {}
 
 // Points at a location inside a CSS stream.
 CssLocation :: struct {
-	bytes: c.size_t,
-	chars: c.size_t,
-	lines: c.size_t,
+	bytes:      c.size_t,
+	chars:      c.size_t,
+	lines:      c.size_t,
 	line_bytes: c.size_t,
 	line_chars: c.size_t,
 }
@@ -3729,10 +4169,10 @@ DialogClass :: struct {
 	// The parent class.
 	parent_class: WindowClass,
 	// Signal emitted when an action widget is activated.
-	response: #type proc "c" (dialog: ^Dialog, response_id: c.int),
+	response:     #type proc "c" (dialog: ^Dialog, response_id: c.int),
 	// Signal emitted when the user uses a keybinding to close the dialog.
-	close: #type proc "c" (dialog: ^Dialog),
-	padding: [8]rawptr,
+	close:        #type proc "c" (dialog: ^Dialog),
+	padding:      [8]rawptr,
 }
 
 DirectoryListClass :: struct {
@@ -3747,8 +4187,8 @@ DragSourceClass :: struct {}
 
 DrawingAreaClass :: struct {
 	parent_class: WidgetClass,
-	resize: #type proc "c" (area: ^DrawingArea, width: c.int, height: c.int),
-	padding: [8]rawptr,
+	resize:       #type proc "c" (area: ^DrawingArea, width: c.int, height: c.int),
+	padding:      [8]rawptr,
 }
 
 DropControllerMotionClass :: struct {}
@@ -3762,17 +4202,31 @@ DropTargetAsyncClass :: struct {}
 DropTargetClass :: struct {}
 
 EditableInterface :: struct {
-	base_iface: gobject.TypeInterface,
-	insert_text: #type proc "c" (editable: ^Editable, text: cstring, length: c.int, position: ^c.int),
-	delete_text: #type proc "c" (editable: ^Editable, start_pos: c.int, end_pos: c.int),
-	changed: #type proc "c" (editable: ^Editable),
-	get_text: #type proc "c" (editable: ^Editable) -> cstring,
-	do_insert_text: #type proc "c" (editable: ^Editable, text: cstring, length: c.int, position: ^c.int),
-	do_delete_text: #type proc "c" (editable: ^Editable, start_pos: c.int, end_pos: c.int),
-	get_selection_bounds: #type proc "c" (editable: ^Editable, start_pos: ^c.int, end_pos: ^c.int) -> b32,
+	base_iface:           gobject.TypeInterface,
+	insert_text:          #type proc "c" (
+		editable: ^Editable,
+		text: cstring,
+		length: c.int,
+		position: ^c.int,
+	),
+	delete_text:          #type proc "c" (editable: ^Editable, start_pos: c.int, end_pos: c.int),
+	changed:              #type proc "c" (editable: ^Editable),
+	get_text:             #type proc "c" (editable: ^Editable) -> cstring,
+	do_insert_text:       #type proc "c" (
+		editable: ^Editable,
+		text: cstring,
+		length: c.int,
+		position: ^c.int,
+	),
+	do_delete_text:       #type proc "c" (editable: ^Editable, start_pos: c.int, end_pos: c.int),
+	get_selection_bounds: #type proc "c" (
+		editable: ^Editable,
+		start_pos: ^c.int,
+		end_pos: ^c.int,
+	) -> b32,
 	set_selection_bounds: #type proc "c" (editable: ^Editable, start_pos: c.int, end_pos: c.int),
-	get_delegate: #type proc "c" (editable: ^Editable) -> ^Editable,
-	get_complete_text: #type proc "c" (editable: ^Editable) -> cstring,
+	get_delegate:         #type proc "c" (editable: ^Editable) -> ^Editable,
+	get_complete_text:    #type proc "c" (editable: ^Editable) -> cstring,
 }
 
 EditableLabelClass :: struct {
@@ -3782,13 +4236,27 @@ EditableLabelClass :: struct {
 EmojiChooserClass :: struct {}
 
 EntryBufferClass :: struct {
-	parent_class: gobject.ObjectClass,
-	inserted_text: #type proc "c" (buffer: ^EntryBuffer, position: c.uint, chars: cstring, n_chars: c.uint),
-	deleted_text: #type proc "c" (buffer: ^EntryBuffer, position: c.uint, n_chars: c.uint),
-	get_text: #type proc "c" (buffer: ^EntryBuffer, n_bytes: ^c.size_t) -> cstring,
-	get_length: #type proc "c" (buffer: ^EntryBuffer) -> c.uint,
-	insert_text: #type proc "c" (buffer: ^EntryBuffer, position: c.uint, chars: cstring, n_chars: c.uint) -> c.uint,
-	delete_text: #type proc "c" (buffer: ^EntryBuffer, position: c.uint, n_chars: c.uint) -> c.uint,
+	parent_class:   gobject.ObjectClass,
+	inserted_text:  #type proc "c" (
+		buffer: ^EntryBuffer,
+		position: c.uint,
+		chars: cstring,
+		n_chars: c.uint,
+	),
+	deleted_text:   #type proc "c" (buffer: ^EntryBuffer, position: c.uint, n_chars: c.uint),
+	get_text:       #type proc "c" (buffer: ^EntryBuffer, n_bytes: ^c.size_t) -> cstring,
+	get_length:     #type proc "c" (buffer: ^EntryBuffer) -> c.uint,
+	insert_text:    #type proc "c" (
+		buffer: ^EntryBuffer,
+		position: c.uint,
+		chars: cstring,
+		n_chars: c.uint,
+	) -> c.uint,
+	delete_text:    #type proc "c" (
+		buffer: ^EntryBuffer,
+		position: c.uint,
+		n_chars: c.uint,
+	) -> c.uint,
 	_gtk_reserved1: #type proc "c" (),
 	_gtk_reserved2: #type proc "c" (),
 	_gtk_reserved3: #type proc "c" (),
@@ -3809,8 +4277,8 @@ EntryClass :: struct {
 	parent_class: WidgetClass,
 	// Class handler for the `GtkEntry::activate` signal. The default
 	//   implementation activates the gtk.activate-default action.
-	activate: #type proc "c" (entry: ^Entry),
-	padding: [8]rawptr,
+	activate:     #type proc "c" (entry: ^Entry),
+	padding:      [8]rawptr,
 }
 
 EnumListClass :: struct {
@@ -3854,8 +4322,8 @@ FileLauncherClass :: struct {
 }
 
 FilterClass :: struct {
-	parent_class: gobject.ObjectClass,
-	match: #type proc "c" (self: ^Filter, item: ^gobject.Object) -> b32,
+	parent_class:   gobject.ObjectClass,
+	match:          #type proc "c" (self: ^Filter, item: ^gobject.Object) -> b32,
 	get_strictness: #type proc "c" (self: ^Filter) -> FilterMatch,
 	_gtk_reserved1: #type proc "c" (),
 	_gtk_reserved2: #type proc "c" (),
@@ -3873,7 +4341,7 @@ FilterListModelClass :: struct {
 
 FixedClass :: struct {
 	parent_class: WidgetClass,
-	padding: [8]rawptr,
+	padding:      [8]rawptr,
 }
 
 FixedLayoutChildClass :: struct {
@@ -3890,20 +4358,25 @@ FlattenListModelClass :: struct {
 
 FlowBoxChildClass :: struct {
 	parent_class: WidgetClass,
-	activate: #type proc "c" (child: ^FlowBoxChild),
-	padding: [8]rawptr,
+	activate:     #type proc "c" (child: ^FlowBoxChild),
+	padding:      [8]rawptr,
 }
 
 FontChooserIface :: struct {
-	base_iface: gobject.TypeInterface,
+	base_iface:      gobject.TypeInterface,
 	get_font_family: #type proc "c" (fontchooser: ^FontChooser) -> ^pango.FontFamily,
-	get_font_face: #type proc "c" (fontchooser: ^FontChooser) -> ^pango.FontFace,
-	get_font_size: #type proc "c" (fontchooser: ^FontChooser) -> c.int,
-	set_filter_func: #type proc "c" (fontchooser: ^FontChooser, filter: FontFilterFunc, user_data: rawptr, destroy: glib.DestroyNotify),
-	font_activated: #type proc "c" (chooser: ^FontChooser, fontname: cstring),
-	set_font_map: #type proc "c" (fontchooser: ^FontChooser, fontmap: ^pango.FontMap),
-	get_font_map: #type proc "c" (fontchooser: ^FontChooser) -> ^pango.FontMap,
-	padding: [10]rawptr,
+	get_font_face:   #type proc "c" (fontchooser: ^FontChooser) -> ^pango.FontFace,
+	get_font_size:   #type proc "c" (fontchooser: ^FontChooser) -> c.int,
+	set_filter_func: #type proc "c" (
+		fontchooser: ^FontChooser,
+		filter: FontFilterFunc,
+		user_data: rawptr,
+		destroy: glib.DestroyNotify,
+	),
+	font_activated:  #type proc "c" (chooser: ^FontChooser, fontname: cstring),
+	set_font_map:    #type proc "c" (fontchooser: ^FontChooser, fontmap: ^pango.FontMap),
+	get_font_map:    #type proc "c" (fontchooser: ^FontChooser) -> ^pango.FontMap,
+	padding:         [10]rawptr,
 }
 
 FontDialogButtonClass :: struct {
@@ -3916,21 +4389,21 @@ FontDialogClass :: struct {
 
 FrameClass :: struct {
 	// The parent class.
-	parent_class: WidgetClass,
+	parent_class:             WidgetClass,
 	compute_child_allocation: #type proc "c" (frame: ^Frame, allocation: ^Allocation),
-	padding: [8]rawptr,
+	padding:                  [8]rawptr,
 }
 
 // The `GtkGLAreaClass` structure contains only private data.
 GLAreaClass :: struct {
-	parent_class: WidgetClass,
+	parent_class:   WidgetClass,
 	// class closure for the `GtkGLArea::render` signal
-	render: #type proc "c" (area: ^GLArea, context_: ^gdk.GLContext) -> b32,
+	render:         #type proc "c" (area: ^GLArea, context_: ^gdk.GLContext) -> b32,
 	// class closeure for the `GtkGLArea::resize` signal
-	resize: #type proc "c" (area: ^GLArea, width: c.int, height: c.int),
+	resize:         #type proc "c" (area: ^GLArea, width: c.int, height: c.int),
 	// class closure for the `GtkGLArea::create-context` signal
 	create_context: #type proc "c" (area: ^GLArea) -> ^gdk.GLContext,
-	_padding: [8]rawptr,
+	_padding:       [8]rawptr,
 }
 
 GestureClass :: struct {}
@@ -3960,7 +4433,7 @@ GraphicsOffloadClass :: struct {
 GridClass :: struct {
 	// The parent class.
 	parent_class: WidgetClass,
-	padding: [8]rawptr,
+	padding:      [8]rawptr,
 }
 
 GridLayoutChildClass :: struct {
@@ -3974,33 +4447,42 @@ GridLayoutClass :: struct {
 GridViewClass :: struct {}
 
 IMContextClass :: struct {
-	parent_class: gobject.ObjectClass,
+	parent_class:                   gobject.ObjectClass,
 	// Default handler of the [signal@Gtk.IMContext::preedit-start] signal.
-	preedit_start: #type proc "c" (context_: ^IMContext),
+	preedit_start:                  #type proc "c" (context_: ^IMContext),
 	// Default handler of the [signal@Gtk.IMContext::preedit-end] signal.
-	preedit_end: #type proc "c" (context_: ^IMContext),
+	preedit_end:                    #type proc "c" (context_: ^IMContext),
 	// Default handler of the [signal@Gtk.IMContext::preedit-changed]
 	//   signal.
-	preedit_changed: #type proc "c" (context_: ^IMContext),
+	preedit_changed:                #type proc "c" (context_: ^IMContext),
 	// Default handler of the [signal@Gtk.IMContext::commit] signal.
-	commit: #type proc "c" (context_: ^IMContext, str: cstring),
+	commit:                         #type proc "c" (context_: ^IMContext, str: cstring),
 	// Default handler of the
 	//   [signal@Gtk.IMContext::retrieve-surrounding] signal.
-	retrieve_surrounding: #type proc "c" (context_: ^IMContext) -> b32,
+	retrieve_surrounding:           #type proc "c" (context_: ^IMContext) -> b32,
 	// Default handler of the
 	//   [signal@Gtk.IMContext::delete-surrounding] signal.
-	delete_surrounding: #type proc "c" (context_: ^IMContext, offset: c.int, n_chars: c.int) -> b32,
+	delete_surrounding:             #type proc "c" (
+		context_: ^IMContext,
+		offset: c.int,
+		n_chars: c.int,
+	) -> b32,
 	// Called via [method@Gtk.IMContext.set_client_widget] when
 	//   the text input widget attached to the IM context changes. Override this
 	//   to keep track of the current text input widget, for instance for the purpose of
 	//   positioning a status display of your input method.
-	set_client_widget: #type proc "c" (context_: ^IMContext, widget: ^Widget),
+	set_client_widget:              #type proc "c" (context_: ^IMContext, widget: ^Widget),
 	// Called via [method@Gtk.IMContext.get_preedit_string]
 	//   to retrieve the text currently being preedited for display at the cursor
 	//   position. Any input method which composes complex characters or any
 	//   other compositions from multiple sequential key presses should override
 	//   this method to provide feedback.
-	get_preedit_string: #type proc "c" (context_: ^IMContext, str: ^cstring, attrs: ^^pango.AttrList, cursor_pos: ^c.int),
+	get_preedit_string:             #type proc "c" (
+		context_: ^IMContext,
+		str: ^cstring,
+		attrs: ^^pango.AttrList,
+		cursor_pos: ^c.int,
+	),
 	// Called via [method@Gtk.IMContext.filter_keypress] on every
 	//   key press or release event. Every non-trivial input method needs to
 	//   override this in order to implement the mapping from key events to text.
@@ -4011,40 +4493,52 @@ IMContextClass :: struct {
 	//   returned to indicate that the event wasn’t handled by the input method.
 	//   If a builtin mapping exists for the key, it is used to produce a
 	//   character.
-	filter_keypress: #type proc "c" (context_: ^IMContext, event: ^gdk.Event) -> b32,
+	filter_keypress:                #type proc "c" (
+		context_: ^IMContext,
+		event: ^gdk.Event,
+	) -> b32,
 	// Called via [method@Gtk.IMContext.focus_in] when the input widget
 	//   has gained focus. May be overridden to keep track of the current focus.
-	focus_in: #type proc "c" (context_: ^IMContext),
+	focus_in:                       #type proc "c" (context_: ^IMContext),
 	// Called via [method@Gtk.IMContext.focus_out] when the input widget
 	//   has lost focus. May be overridden to keep track of the current focus.
-	focus_out: #type proc "c" (context_: ^IMContext),
+	focus_out:                      #type proc "c" (context_: ^IMContext),
 	// Called via [method@Gtk.IMContext.reset] to signal a change such as a
 	//   change in cursor position. An input method that implements preediting
 	//   should override this method to clear the preedit state on reset.
-	reset: #type proc "c" (context_: ^IMContext),
+	reset:                          #type proc "c" (context_: ^IMContext),
 	// Called via [method@Gtk.IMContext.set_cursor_location]
 	//   to inform the input method of the current cursor location relative to
 	//   the client window. May be overridden to implement the display of popup
 	//   windows at the cursor position.
-	set_cursor_location: #type proc "c" (context_: ^IMContext, area: ^gdk.Rectangle),
+	set_cursor_location:            #type proc "c" (context_: ^IMContext, area: ^gdk.Rectangle),
 	// Called via [method@Gtk.IMContext.set_use_preedit] to control
 	//   the use of the preedit string. Override this to display feedback by some
 	//   other means if turned off.
-	set_use_preedit: #type proc "c" (context_: ^IMContext, use_preedit: b32),
+	set_use_preedit:                #type proc "c" (context_: ^IMContext, use_preedit: b32),
 	// Called via [method@Gtk.IMContext.set_surrounding] in
 	//   response to [signal@Gtk.IMContext::retrieve-surrounding] signal to update
 	//   the input method’s idea of the context around the cursor. It is not necessary
 	//   to override this method even with input methods which implement
 	//   context-dependent behavior. The base implementation is sufficient for
 	//   [method@Gtk.IMContext.get_surrounding] to work.
-	set_surrounding: #type proc "c" (context_: ^IMContext, text: cstring, len_: c.int, cursor_index: c.int),
+	set_surrounding:                #type proc "c" (
+		context_: ^IMContext,
+		text: cstring,
+		len_: c.int,
+		cursor_index: c.int,
+	),
 	// Called via [method@Gtk.IMContext.get_surrounding] to update
 	//   the context around the cursor location. It is not necessary to override this
 	//   method even with input methods which implement context-dependent behavior.
 	//   The base implementation emits [signal@Gtk.IMContext::retrieve-surrounding]
 	//   and records the context received by the subsequent invocation of
 	//   [vfunc@Gtk.IMContext.get_surrounding].
-	get_surrounding: #type proc "c" (context_: ^IMContext, text: ^cstring, cursor_index: ^c.int) -> b32,
+	get_surrounding:                #type proc "c" (
+		context_: ^IMContext,
+		text: ^cstring,
+		cursor_index: ^c.int,
+	) -> b32,
 	// Called via
 	//   [method@Gtk.IMContext.set_surrounding_with_selection] in response to the
 	//   [signal@Gtk.IMContext::retrieve-surrounding] signal to update the input
@@ -4052,7 +4546,13 @@ IMContextClass :: struct {
 	//   override this method even with input methods which implement
 	//   context-dependent behavior. The base implementation is sufficient for
 	//   [method@Gtk.IMContext.get_surrounding] to work.
-	set_surrounding_with_selection: #type proc "c" (context_: ^IMContext, text: cstring, len_: c.int, cursor_index: c.int, anchor_index: c.int),
+	set_surrounding_with_selection: #type proc "c" (
+		context_: ^IMContext,
+		text: cstring,
+		len_: c.int,
+		cursor_index: c.int,
+		anchor_index: c.int,
+	),
 	// Called via
 	//   [method@Gtk.IMContext.get_surrounding_with_selection] to update the
 	//   context around the cursor location. It is not necessary to override
@@ -4060,14 +4560,22 @@ IMContextClass :: struct {
 	//   behavior. The base implementation emits
 	//   [signal@Gtk.IMContext::retrieve-surrounding] and records the context
 	//   received by the subsequent invocation of [vfunc@Gtk.IMContext.get_surrounding].
-	get_surrounding_with_selection: #type proc "c" (context_: ^IMContext, text: ^cstring, cursor_index: ^c.int, anchor_index: ^c.int) -> b32,
-	activate_osk: #type proc "c" (context_: ^IMContext),
-	activate_osk_with_event: #type proc "c" (context_: ^IMContext, event: ^gdk.Event) -> b32,
+	get_surrounding_with_selection: #type proc "c" (
+		context_: ^IMContext,
+		text: ^cstring,
+		cursor_index: ^c.int,
+		anchor_index: ^c.int,
+	) -> b32,
+	activate_osk:                   #type proc "c" (context_: ^IMContext),
+	activate_osk_with_event:        #type proc "c" (
+		context_: ^IMContext,
+		event: ^gdk.Event,
+	) -> b32,
 	// Default handler of the
 	//   [signal@Gtk.IMContext::invalid-composition] signal. Since: 4.22
-	invalid_composition: #type proc "c" (context_: ^IMContext, str: cstring) -> b32,
-	_gtk_reserved3: #type proc "c" (),
-	_gtk_reserved4: #type proc "c" (),
+	invalid_composition:            #type proc "c" (context_: ^IMContext, str: cstring) -> b32,
+	_gtk_reserved3:                 #type proc "c" (),
+	_gtk_reserved4:                 #type proc "c" (),
 }
 
 IMContextSimpleClass :: struct {
@@ -4077,7 +4585,7 @@ IMContextSimpleClass :: struct {
 IMContextSimplePrivate :: struct {}
 
 IMMulticontextClass :: struct {
-	parent_class: IMContextClass,
+	parent_class:   IMContextClass,
 	_gtk_reserved1: #type proc "c" (),
 	_gtk_reserved2: #type proc "c" (),
 	_gtk_reserved3: #type proc "c" (),
@@ -4104,29 +4612,51 @@ LayoutChildClass :: struct {
 // should only be accessed through the provided API, or when subclassing
 // `GtkLayoutManager`.
 LayoutManagerClass :: struct {
-	parent_class: gobject.ObjectClass,
+	parent_class:        gobject.ObjectClass,
 	// a virtual function, used to return the preferred
 	//   request mode for the layout manager; for instance, "width for height"
 	//   or "height for width"; see `GtkSizeRequestMode`
-	get_request_mode: #type proc "c" (manager: ^LayoutManager, widget: ^Widget) -> SizeRequestMode,
+	get_request_mode:    #type proc "c" (
+		manager: ^LayoutManager,
+		widget: ^Widget,
+	) -> SizeRequestMode,
 	// a virtual function, used to measure the minimum and preferred
 	//   sizes of the widget using the layout manager for a given orientation
-	measure: #type proc "c" (manager: ^LayoutManager, widget: ^Widget, orientation: Orientation, for_size: c.int, minimum: ^c.int, natural: ^c.int, minimum_baseline: ^c.int, natural_baseline: ^c.int),
+	measure:             #type proc "c" (
+		manager: ^LayoutManager,
+		widget: ^Widget,
+		orientation: Orientation,
+		for_size: c.int,
+		minimum: ^c.int,
+		natural: ^c.int,
+		minimum_baseline: ^c.int,
+		natural_baseline: ^c.int,
+	),
 	// a virtual function, used to allocate the size of the widget
 	//   using the layout manager
-	allocate: #type proc "c" (manager: ^LayoutManager, widget: ^Widget, width: c.int, height: c.int, baseline: c.int),
+	allocate:            #type proc "c" (
+		manager: ^LayoutManager,
+		widget: ^Widget,
+		width: c.int,
+		height: c.int,
+		baseline: c.int,
+	),
 	// the type of `GtkLayoutChild` used by this layout manager
-	layout_child_type: c.size_t,
+	layout_child_type:   c.size_t,
 	// a virtual function, used to create a `GtkLayoutChild`
 	//   meta object for the layout properties
-	create_layout_child: #type proc "c" (manager: ^LayoutManager, widget: ^Widget, for_child: ^Widget) -> ^LayoutChild,
+	create_layout_child: #type proc "c" (
+		manager: ^LayoutManager,
+		widget: ^Widget,
+		for_child: ^Widget,
+	) -> ^LayoutChild,
 	// a virtual function, called when the widget using the layout
 	//   manager is attached to a `GtkRoot`
-	root: #type proc "c" (manager: ^LayoutManager),
+	root:                #type proc "c" (manager: ^LayoutManager),
 	// a virtual function, called when the widget using the layout
 	//   manager is detached from a `GtkRoot`
-	unroot: #type proc "c" (manager: ^LayoutManager),
-	_padding: [16]rawptr,
+	unroot:              #type proc "c" (manager: ^LayoutManager),
+	_padding:            [16]rawptr,
 }
 
 ListBaseClass :: struct {}
@@ -4134,8 +4664,8 @@ ListBaseClass :: struct {}
 ListBoxRowClass :: struct {
 	// The parent class.
 	parent_class: WidgetClass,
-	activate: #type proc "c" (row: ^ListBoxRow),
-	padding: [8]rawptr,
+	activate:     #type proc "c" (row: ^ListBoxRow),
+	padding:      [8]rawptr,
 }
 
 ListHeaderClass :: struct {}
@@ -4146,7 +4676,7 @@ ListItemFactoryClass :: struct {}
 
 ListStoreClass :: struct {
 	parent_class: gobject.ObjectClass,
-	padding: [8]rawptr,
+	padding:      [8]rawptr,
 }
 
 ListStorePrivate :: struct {}
@@ -4162,9 +4692,9 @@ MediaControlsClass :: struct {
 }
 
 MediaFileClass :: struct {
-	parent_class: MediaStreamClass,
-	open: #type proc "c" (self: ^MediaFile),
-	close: #type proc "c" (self: ^MediaFile),
+	parent_class:   MediaStreamClass,
+	open:           #type proc "c" (self: ^MediaFile),
+	close:          #type proc "c" (self: ^MediaFile),
 	_gtk_reserved1: #type proc "c" (),
 	_gtk_reserved2: #type proc "c" (),
 	_gtk_reserved3: #type proc "c" (),
@@ -4172,13 +4702,13 @@ MediaFileClass :: struct {
 }
 
 MediaStreamClass :: struct {
-	parent_class: gobject.ObjectClass,
-	play: #type proc "c" (self: ^MediaStream) -> b32,
-	pause: #type proc "c" (self: ^MediaStream),
-	seek: #type proc "c" (self: ^MediaStream, timestamp: i64),
-	update_audio: #type proc "c" (self: ^MediaStream, muted: b32, volume: c.double),
-	realize: #type proc "c" (self: ^MediaStream, surface: ^gdk.Surface),
-	unrealize: #type proc "c" (self: ^MediaStream, surface: ^gdk.Surface),
+	parent_class:   gobject.ObjectClass,
+	play:           #type proc "c" (self: ^MediaStream) -> b32,
+	pause:          #type proc "c" (self: ^MediaStream),
+	seek:           #type proc "c" (self: ^MediaStream, timestamp: i64),
+	update_audio:   #type proc "c" (self: ^MediaStream, muted: b32, volume: c.double),
+	realize:        #type proc "c" (self: ^MediaStream, surface: ^gdk.Surface),
+	unrealize:      #type proc "c" (self: ^MediaStream, surface: ^gdk.Surface),
 	_gtk_reserved1: #type proc "c" (),
 	_gtk_reserved2: #type proc "c" (),
 	_gtk_reserved3: #type proc "c" (),
@@ -4197,7 +4727,7 @@ MnemonicTriggerClass :: struct {}
 
 MountOperationClass :: struct {
 	// The parent class.
-	parent_class: gio.MountOperationClass,
+	parent_class:   gio.MountOperationClass,
 	_gtk_reserved1: #type proc "c" (),
 	_gtk_reserved2: #type proc "c" (),
 	_gtk_reserved3: #type proc "c" (),
@@ -4220,11 +4750,11 @@ NamedActionClass :: struct {}
 
 // Class structure for `GtkNativeDialog`.
 NativeDialogClass :: struct {
-	parent_class: gobject.ObjectClass,
+	parent_class:   gobject.ObjectClass,
 	// class handler for the `GtkNativeDialog::response` signal
-	response: #type proc "c" (self: ^NativeDialog, response_id: c.int),
-	show: #type proc "c" (self: ^NativeDialog),
-	hide: #type proc "c" (self: ^NativeDialog),
+	response:       #type proc "c" (self: ^NativeDialog, response_id: c.int),
+	show:           #type proc "c" (self: ^NativeDialog),
+	hide:           #type proc "c" (self: ^NativeDialog),
 	_gtk_reserved1: #type proc "c" (),
 	_gtk_reserved2: #type proc "c" (),
 	_gtk_reserved3: #type proc "c" (),
@@ -4260,15 +4790,15 @@ OverlayLayoutClass :: struct {
 // Struct defining a pad action entry.
 PadActionEntry :: struct {
 	// the type of pad feature that will trigger this action entry.
-	type_: PadActionType,
+	type_:       PadActionType,
 	// the 0-indexed button/ring/strip/dial number that will trigger this action
 	//   entry.
-	index: c.int,
+	index:       c.int,
 	// the mode that will trigger this action entry, or -1 for all modes.
-	mode: c.int,
+	mode:        c.int,
 	// Human readable description of this action entry, this string should
 	//   be deemed user-visible.
-	label: cstring,
+	label:       cstring,
 	// action name that will be activated in the `GActionGroup`.
 	action_name: cstring,
 }
@@ -4282,7 +4812,7 @@ PageRange :: struct {
 	// start of page range.
 	start: c.int,
 	// end of page range.
-	end: c.int,
+	end:   c.int,
 }
 
 // `GtkPaperSize` handles paper sizes.
@@ -4313,10 +4843,10 @@ PopoverBinClass :: struct {
 }
 
 PopoverClass :: struct {
-	parent_class: WidgetClass,
-	closed: #type proc "c" (popover: ^Popover),
+	parent_class:     WidgetClass,
+	closed:           #type proc "c" (popover: ^Popover),
 	activate_default: #type proc "c" (popover: ^Popover),
-	reserved: [8]rawptr,
+	reserved:         [8]rawptr,
 }
 
 // A print backend.
@@ -4328,46 +4858,75 @@ PrintDialogClass :: struct {
 
 PrintOperationClass :: struct {
 	// The parent class.
-	parent_class: gobject.ObjectClass,
+	parent_class:         gobject.ObjectClass,
 	// Signal emitted when the print operation run has finished
 	//    doing everything required for printing.
-	done: #type proc "c" (operation: ^PrintOperation, result: PrintOperationResult),
+	done:                 #type proc "c" (
+		operation: ^PrintOperation,
+		result: PrintOperationResult,
+	),
 	// Signal emitted after the user has finished changing
 	//    print settings in the dialog, before the actual rendering starts.
-	begin_print: #type proc "c" (operation: ^PrintOperation, context_: ^PrintContext),
+	begin_print:          #type proc "c" (operation: ^PrintOperation, context_: ^PrintContext),
 	// Signal emitted after the “begin-print” signal, but
 	//    before the actual rendering starts.
-	paginate: #type proc "c" (operation: ^PrintOperation, context_: ^PrintContext) -> b32,
+	paginate:             #type proc "c" (
+		operation: ^PrintOperation,
+		context_: ^PrintContext,
+	) -> b32,
 	// Emitted once for every page that is printed,
 	//    to give the application a chance to modify the page setup.
-	request_page_setup: #type proc "c" (operation: ^PrintOperation, context_: ^PrintContext, page_nr: c.int, setup: ^PageSetup),
+	request_page_setup:   #type proc "c" (
+		operation: ^PrintOperation,
+		context_: ^PrintContext,
+		page_nr: c.int,
+		setup: ^PageSetup,
+	),
 	// Signal emitted for every page that is printed.
-	draw_page: #type proc "c" (operation: ^PrintOperation, context_: ^PrintContext, page_nr: c.int),
+	draw_page:            #type proc "c" (
+		operation: ^PrintOperation,
+		context_: ^PrintContext,
+		page_nr: c.int,
+	),
 	// Signal emitted after all pages have been rendered.
-	end_print: #type proc "c" (operation: ^PrintOperation, context_: ^PrintContext),
+	end_print:            #type proc "c" (operation: ^PrintOperation, context_: ^PrintContext),
 	// Emitted at between the various phases of the print
 	//    operation.
-	status_changed: #type proc "c" (operation: ^PrintOperation),
+	status_changed:       #type proc "c" (operation: ^PrintOperation),
 	// Signal emitted when displaying the print dialog.
 	create_custom_widget: #type proc "c" (operation: ^PrintOperation) -> ^Widget,
 	// Signal emitted right before “begin-print” if
 	//    you added a custom widget in the “create-custom-widget” handler.
-	custom_widget_apply: #type proc "c" (operation: ^PrintOperation, widget: ^Widget),
+	custom_widget_apply:  #type proc "c" (operation: ^PrintOperation, widget: ^Widget),
 	// Signal emitted when a preview is requested from the
 	//    native dialog.
-	preview: #type proc "c" (operation: ^PrintOperation, preview: ^PrintOperationPreview, context_: ^PrintContext, parent: ^Window) -> b32,
+	preview:              #type proc "c" (
+		operation: ^PrintOperation,
+		preview: ^PrintOperationPreview,
+		context_: ^PrintContext,
+		parent: ^Window,
+	) -> b32,
 	// Emitted after change of selected printer.
-	update_custom_widget: #type proc "c" (operation: ^PrintOperation, widget: ^Widget, setup: ^PageSetup, settings: ^PrintSettings),
-	padding: [8]rawptr,
+	update_custom_widget: #type proc "c" (
+		operation: ^PrintOperation,
+		widget: ^Widget,
+		setup: ^PageSetup,
+		settings: ^PrintSettings,
+	),
+	padding:              [8]rawptr,
 }
 
 PrintOperationPreviewIface :: struct {
-	g_iface: gobject.TypeInterface,
-	ready: #type proc "c" (preview: ^PrintOperationPreview, context_: ^PrintContext),
-	got_page_size: #type proc "c" (preview: ^PrintOperationPreview, context_: ^PrintContext, page_setup: ^PageSetup),
-	render_page: #type proc "c" (preview: ^PrintOperationPreview, page_nr: c.int),
-	is_selected: #type proc "c" (preview: ^PrintOperationPreview, page_nr: c.int) -> b32,
-	end_preview: #type proc "c" (preview: ^PrintOperationPreview),
+	g_iface:        gobject.TypeInterface,
+	ready:          #type proc "c" (preview: ^PrintOperationPreview, context_: ^PrintContext),
+	got_page_size:  #type proc "c" (
+		preview: ^PrintOperationPreview,
+		context_: ^PrintContext,
+		page_setup: ^PageSetup,
+	),
+	render_page:    #type proc "c" (preview: ^PrintOperationPreview, page_nr: c.int),
+	is_selected:    #type proc "c" (preview: ^PrintOperationPreview, page_nr: c.int) -> b32,
+	end_preview:    #type proc "c" (preview: ^PrintOperationPreview),
 	_gtk_reserved1: #type proc "c" (),
 	_gtk_reserved2: #type proc "c" (),
 	_gtk_reserved3: #type proc "c" (),
@@ -4392,13 +4951,17 @@ PrintOperationPrivate :: struct {}
 PrintSetup :: struct {}
 
 RangeClass :: struct {
-	parent_class: WidgetClass,
-	value_changed: #type proc "c" (range: ^Range),
-	adjust_bounds: #type proc "c" (range: ^Range, new_value: c.double),
-	move_slider: #type proc "c" (range: ^Range, scroll: ScrollType),
+	parent_class:     WidgetClass,
+	value_changed:    #type proc "c" (range: ^Range),
+	adjust_bounds:    #type proc "c" (range: ^Range, new_value: c.double),
+	move_slider:      #type proc "c" (range: ^Range, scroll: ScrollType),
 	get_range_border: #type proc "c" (range: ^Range, border_: ^Border),
-	change_value: #type proc "c" (range: ^Range, scroll: ScrollType, new_value: c.double) -> b32,
-	padding: [8]rawptr,
+	change_value:     #type proc "c" (
+		range: ^Range,
+		scroll: ScrollType,
+		new_value: c.double,
+	) -> b32,
+	padding:          [8]rawptr,
 }
 
 // Meta-data to be passed to gtk_recent_manager_add_full() when
@@ -4409,23 +4972,23 @@ RecentData :: struct {
 	display_name: cstring,
 	// a UTF-8 encoded string, containing a short description of
 	//   the resource, or %NULL;
-	description: cstring,
+	description:  cstring,
 	// the MIME type of the resource;
-	mime_type: cstring,
+	mime_type:    cstring,
 	// the name of the application that is registering this recently
 	//   used resource;
-	app_name: cstring,
+	app_name:     cstring,
 	// command line used to launch this resource; may contain the
 	//   “\%f” and “\%u” escape characters which will be expanded
 	//   to the resource file path and URI respectively when the command line
 	//   is retrieved;
-	app_exec: cstring,
+	app_exec:     cstring,
 	// a vector of strings containing
 	//   groups names;
-	groups: [^]cstring,
+	groups:       [^]cstring,
 	// whether this resource should be displayed only by the
 	//   applications that have registered it or not.
-	is_private: b32,
+	is_private:   b32,
 }
 
 // Contains the metadata associated with an item in the
@@ -4435,7 +4998,7 @@ RecentInfo :: struct {}
 // `GtkRecentManagerClass` contains only private data.
 RecentManagerClass :: struct {
 	parent_class: gobject.ObjectClass,
-	changed: #type proc "c" (manager: ^RecentManager),
+	changed:      #type proc "c" (manager: ^RecentManager),
 	_gtk_recent1: #type proc "c" (),
 	_gtk_recent2: #type proc "c" (),
 	_gtk_recent3: #type proc "c" (),
@@ -4450,7 +5013,7 @@ RecentManagerPrivate :: struct {}
 // a natural size for children. See [func@distribute_natural_allocation].
 RequestedSize :: struct {
 	// A client pointer
-	data: rawptr,
+	data:         rawptr,
 	// The minimum size needed for allocation in a given orientation
 	minimum_size: c.int,
 	// The natural size for allocation in a given orientation
@@ -4463,7 +5026,7 @@ RequestedSize :: struct {
 // for more information.
 Requisition :: struct {
 	// the widget’s desired width
-	width: c.int,
+	width:  c.int,
 	// the widget’s desired height
 	height: c.int,
 }
@@ -4471,15 +5034,15 @@ Requisition :: struct {
 RootInterface :: struct {}
 
 ScaleButtonClass :: struct {
-	parent_class: WidgetClass,
+	parent_class:  WidgetClass,
 	value_changed: #type proc "c" (button: ^ScaleButton, value: c.double),
-	padding: [8]rawptr,
+	padding:       [8]rawptr,
 }
 
 ScaleClass :: struct {
-	parent_class: RangeClass,
+	parent_class:       RangeClass,
 	get_layout_offsets: #type proc "c" (scale: ^Scale, x: ^c.int, y: ^c.int),
-	padding: [8]rawptr,
+	padding:            [8]rawptr,
 }
 
 // Provides detailed information on how a scroll operation should be performed.
@@ -4497,11 +5060,16 @@ ScrollableInterface :: struct {
 // No function must be implemented, but unless `GtkSectionModel::get_section()`
 // is implemented, the whole model will just be a single section.
 SectionModelInterface :: struct {
-	g_iface: gobject.TypeInterface,
+	g_iface:     gobject.TypeInterface,
 	// Return the section that covers the given position. If
 	//   the position is outside the number of items, returns a single range from
 	//   n_items to G_MAXUINT
-	get_section: #type proc "c" (self: ^SectionModel, position: c.uint, out_start: ^c.uint, out_end: ^c.uint),
+	get_section: #type proc "c" (
+		self: ^SectionModel,
+		position: c.uint,
+		out_start: ^c.uint,
+		out_end: ^c.uint,
+	),
 }
 
 SelectionFilterModelClass :: struct {
@@ -4521,36 +5089,57 @@ SelectionFilterModelClass :: struct {
 // so it is sufficient to implement just that function for full selection
 // support.
 SelectionModelInterface :: struct {
-	g_iface: gobject.TypeInterface,
+	g_iface:                gobject.TypeInterface,
 	// Return if the item at the given position is selected.
-	is_selected: #type proc "c" (model: ^SelectionModel, position: c.uint) -> b32,
+	is_selected:            #type proc "c" (model: ^SelectionModel, position: c.uint) -> b32,
 	// Return a bitset with all currently selected
 	//   items in the given range. By default, this function will call
 	//   `GtkSelectionModel::is_selected()` on all items in the given range.
-	get_selection_in_range: #type proc "c" (model: ^SelectionModel, position: c.uint, n_items: c.uint) -> ^Bitset,
+	get_selection_in_range: #type proc "c" (
+		model: ^SelectionModel,
+		position: c.uint,
+		n_items: c.uint,
+	) -> ^Bitset,
 	// Select the item in the given position. If the operation
 	//   is known to fail, return %FALSE.
-	select_item: #type proc "c" (model: ^SelectionModel, position: c.uint, unselect_rest: b32) -> b32,
+	select_item:            #type proc "c" (
+		model: ^SelectionModel,
+		position: c.uint,
+		unselect_rest: b32,
+	) -> b32,
 	// Unselect the item in the given position. If the
 	//   operation is known to fail, return %FALSE.
-	unselect_item: #type proc "c" (model: ^SelectionModel, position: c.uint) -> b32,
+	unselect_item:          #type proc "c" (model: ^SelectionModel, position: c.uint) -> b32,
 	// Select all items in the given range. If the operation
 	//   is unsupported or known to fail for all items, return %FALSE.
-	select_range: #type proc "c" (model: ^SelectionModel, position: c.uint, n_items: c.uint, unselect_rest: b32) -> b32,
+	select_range:           #type proc "c" (
+		model: ^SelectionModel,
+		position: c.uint,
+		n_items: c.uint,
+		unselect_rest: b32,
+	) -> b32,
 	// Unselect all items in the given range. If the
 	//   operation is unsupported or known to fail for all items, return
 	//   %FALSE.
-	unselect_range: #type proc "c" (model: ^SelectionModel, position: c.uint, n_items: c.uint) -> b32,
+	unselect_range:         #type proc "c" (
+		model: ^SelectionModel,
+		position: c.uint,
+		n_items: c.uint,
+	) -> b32,
 	// Select all items in the model. If the operation is
 	//   unsupported or known to fail for all items, return %FALSE.
-	select_all: #type proc "c" (model: ^SelectionModel) -> b32,
+	select_all:             #type proc "c" (model: ^SelectionModel) -> b32,
 	// Unselect all items in the model. If the operation is
 	//   unsupported or known to fail for all items, return %FALSE.
-	unselect_all: #type proc "c" (model: ^SelectionModel) -> b32,
+	unselect_all:           #type proc "c" (model: ^SelectionModel) -> b32,
 	// Set selection state of all items in mask to selected.
 	//   See gtk_selection_model_set_selection() for a detailed explanation
 	//   of this function.
-	set_selection: #type proc "c" (model: ^SelectionModel, selected: ^Bitset, mask: ^Bitset) -> b32,
+	set_selection:          #type proc "c" (
+		model: ^SelectionModel,
+		selected: ^Bitset,
+		mask: ^Bitset,
+	) -> b32,
 }
 
 ShortcutActionClass :: struct {}
@@ -4569,9 +5158,9 @@ ShortcutLabelClass :: struct {}
 // Note that no function is mandatory to implement, the default implementation
 // will work fine.
 ShortcutManagerInterface :: struct {
-	g_iface: gobject.TypeInterface,
+	g_iface:           gobject.TypeInterface,
 	// Add a `GtkShortcutController` to be managed.
-	add_controller: #type proc "c" (self: ^ShortcutManager, controller: ^ShortcutController),
+	add_controller:    #type proc "c" (self: ^ShortcutManager, controller: ^ShortcutController),
 	// Remove a `GtkShortcutController` that had previously
 	//   been added
 	remove_controller: #type proc "c" (self: ^ShortcutManager, controller: ^ShortcutController),
@@ -4605,12 +5194,16 @@ SortListModelClass :: struct {
 
 // The virtual table for `GtkSorter`.
 SorterClass :: struct {
-	parent_class: gobject.ObjectClass,
+	parent_class:   gobject.ObjectClass,
 	// Compare two items. See gtk_sorter_compare() for details.
-	compare: #type proc "c" (self: ^Sorter, item1: ^gobject.Object, item2: ^gobject.Object) -> Ordering,
+	compare:        #type proc "c" (
+		self: ^Sorter,
+		item1: ^gobject.Object,
+		item2: ^gobject.Object,
+	) -> Ordering,
 	// Get the `GtkSorderOrder` that applies to the current sorter.
 	//   If unimplemented, it returns %GTK_SORTER_ORDER_PARTIAL.
-	get_order: #type proc "c" (self: ^Sorter) -> SorterOrder,
+	get_order:      #type proc "c" (self: ^Sorter) -> SorterOrder,
 	_gtk_reserved1: #type proc "c" (),
 	_gtk_reserved2: #type proc "c" (),
 	_gtk_reserved3: #type proc "c" (),
@@ -4638,8 +5231,8 @@ StringSorterClass :: struct {
 }
 
 StyleContextClass :: struct {
-	parent_class: gobject.ObjectClass,
-	changed: #type proc "c" (context_: ^StyleContext),
+	parent_class:   gobject.ObjectClass,
+	changed:        #type proc "c" (context_: ^StyleContext),
 	_gtk_reserved1: #type proc "c" (),
 	_gtk_reserved2: #type proc "c" (),
 	_gtk_reserved3: #type proc "c" (),
@@ -4658,9 +5251,9 @@ SvgLocation :: struct {
 	// the byte index in document. If unknown, this will
 	//   be zero (which is also a valid value, but only if all
 	//   three values are zero)
-	bytes: c.size_t,
+	bytes:      c.size_t,
 	// the line index in the document, 0-based
-	lines: c.size_t,
+	lines:      c.size_t,
 	// the char index in the line, 0-based
 	line_chars: c.size_t,
 }
@@ -4672,61 +5265,103 @@ SvgWidgetClass :: struct {
 // The list of virtual functions for the `GtkSymbolicPaintable` interface.
 // No function must be implemented, default implementations exist for each one.
 SymbolicPaintableInterface :: struct {
-	g_iface: gobject.TypeInterface,
+	g_iface:              gobject.TypeInterface,
 	// Snapshot the paintable using the given colors.
 	//   See `GtkSymbolicPaintable::snapshot_symbolic()` for details.
 	//   If this function is not implemented, [vfunc@Gdk.Paintable.snapshot]
 	//   will be called.
-	snapshot_symbolic: #type proc "c" (paintable: ^SymbolicPaintable, snapshot: ^gdk.Snapshot, width: c.double, height: c.double, colors: [^]gdk.RGBA, n_colors: c.size_t),
+	snapshot_symbolic:    #type proc "c" (
+		paintable: ^SymbolicPaintable,
+		snapshot: ^gdk.Snapshot,
+		width: c.double,
+		height: c.double,
+		colors: [^]gdk.RGBA,
+		n_colors: c.size_t,
+	),
 	// Like @snapshot_symbolic, but additionally takes
 	//   a font weight argument. Since: 4.22
-	snapshot_with_weight: #type proc "c" (paintable: ^SymbolicPaintable, snapshot: ^gdk.Snapshot, width: c.double, height: c.double, colors: [^]gdk.RGBA, n_colors: c.size_t, weight: c.double),
+	snapshot_with_weight: #type proc "c" (
+		paintable: ^SymbolicPaintable,
+		snapshot: ^gdk.Snapshot,
+		width: c.double,
+		height: c.double,
+		colors: [^]gdk.RGBA,
+		n_colors: c.size_t,
+		weight: c.double,
+	),
 }
 
 // The class structure for `GtkTextBuffer`.
 TextBufferClass :: struct {
 	// The object class structure needs to be the first.
-	parent_class: gobject.ObjectClass,
+	parent_class:        gobject.ObjectClass,
 	// The class handler for the `GtkTextBuffer::insert-text` signal.
-	insert_text: #type proc "c" (buffer: ^TextBuffer, pos: ^TextIter, new_text: cstring, new_text_length: c.int),
+	insert_text:         #type proc "c" (
+		buffer: ^TextBuffer,
+		pos: ^TextIter,
+		new_text: cstring,
+		new_text_length: c.int,
+	),
 	// The class handler for the `GtkTextBuffer::insert-paintable` signal.
-	insert_paintable: #type proc "c" (buffer: ^TextBuffer, iter: ^TextIter, paintable: ^gdk.Paintable),
+	insert_paintable:    #type proc "c" (
+		buffer: ^TextBuffer,
+		iter: ^TextIter,
+		paintable: ^gdk.Paintable,
+	),
 	// The class handler for the `GtkTextBuffer::insert-child-anchor` signal.
-	insert_child_anchor: #type proc "c" (buffer: ^TextBuffer, iter: ^TextIter, anchor: ^TextChildAnchor),
+	insert_child_anchor: #type proc "c" (
+		buffer: ^TextBuffer,
+		iter: ^TextIter,
+		anchor: ^TextChildAnchor,
+	),
 	// The class handler for the `GtkTextBuffer::delete-range` signal.
-	delete_range: #type proc "c" (buffer: ^TextBuffer, start: ^TextIter, end: ^TextIter),
+	delete_range:        #type proc "c" (buffer: ^TextBuffer, start: ^TextIter, end: ^TextIter),
 	// The class handler for the `GtkTextBuffer::changed` signal.
-	changed: #type proc "c" (buffer: ^TextBuffer),
+	changed:             #type proc "c" (buffer: ^TextBuffer),
 	// The class handler for the `GtkTextBuffer::modified-changed` signal.
-	modified_changed: #type proc "c" (buffer: ^TextBuffer),
+	modified_changed:    #type proc "c" (buffer: ^TextBuffer),
 	// The class handler for the `GtkTextBuffer::mark-set` signal.
-	mark_set: #type proc "c" (buffer: ^TextBuffer, location: ^TextIter, mark: ^TextMark),
+	mark_set:            #type proc "c" (
+		buffer: ^TextBuffer,
+		location: ^TextIter,
+		mark: ^TextMark,
+	),
 	// The class handler for the `GtkTextBuffer::mark-deleted` signal.
-	mark_deleted: #type proc "c" (buffer: ^TextBuffer, mark: ^TextMark),
+	mark_deleted:        #type proc "c" (buffer: ^TextBuffer, mark: ^TextMark),
 	// The class handler for the `GtkTextBuffer::apply-tag` signal.
-	apply_tag: #type proc "c" (buffer: ^TextBuffer, tag: ^TextTag, start: ^TextIter, end: ^TextIter),
+	apply_tag:           #type proc "c" (
+		buffer: ^TextBuffer,
+		tag: ^TextTag,
+		start: ^TextIter,
+		end: ^TextIter,
+	),
 	// The class handler for the `GtkTextBuffer::remove-tag` signal.
-	remove_tag: #type proc "c" (buffer: ^TextBuffer, tag: ^TextTag, start: ^TextIter, end: ^TextIter),
+	remove_tag:          #type proc "c" (
+		buffer: ^TextBuffer,
+		tag: ^TextTag,
+		start: ^TextIter,
+		end: ^TextIter,
+	),
 	// The class handler for the `GtkTextBuffer::begin-user-action` signal.
-	begin_user_action: #type proc "c" (buffer: ^TextBuffer),
+	begin_user_action:   #type proc "c" (buffer: ^TextBuffer),
 	// The class handler for the `GtkTextBuffer::end-user-action` signal.
-	end_user_action: #type proc "c" (buffer: ^TextBuffer),
+	end_user_action:     #type proc "c" (buffer: ^TextBuffer),
 	// The class handler for the `GtkTextBuffer::paste-done` signal.
-	paste_done: #type proc "c" (buffer: ^TextBuffer, clipboard: ^gdk.Clipboard),
+	paste_done:          #type proc "c" (buffer: ^TextBuffer, clipboard: ^gdk.Clipboard),
 	// The class handler for the `GtkTextBuffer::undo` signal
-	undo: #type proc "c" (buffer: ^TextBuffer),
+	undo:                #type proc "c" (buffer: ^TextBuffer),
 	// The class handler for the `GtkTextBuffer::redo` signal
-	redo: #type proc "c" (buffer: ^TextBuffer),
-	_gtk_reserved1: #type proc "c" (),
-	_gtk_reserved2: #type proc "c" (),
-	_gtk_reserved3: #type proc "c" (),
-	_gtk_reserved4: #type proc "c" (),
+	redo:                #type proc "c" (buffer: ^TextBuffer),
+	_gtk_reserved1:      #type proc "c" (),
+	_gtk_reserved2:      #type proc "c" (),
+	_gtk_reserved3:      #type proc "c" (),
+	_gtk_reserved4:      #type proc "c" (),
 }
 
 TextBufferPrivate :: struct {}
 
 TextChildAnchorClass :: struct {
-	parent_class: gobject.ObjectClass,
+	parent_class:   gobject.ObjectClass,
 	_gtk_reserved1: #type proc "c" (),
 	_gtk_reserved2: #type proc "c" (),
 	_gtk_reserved3: #type proc "c" (),
@@ -4740,15 +5375,15 @@ TextChildAnchorClass :: struct {
 // which gives an overview of all the objects and data types
 // related to the text widget and how they work together.
 TextIter :: struct {
-	dummy1: rawptr,
-	dummy2: rawptr,
-	dummy3: c.int,
-	dummy4: c.int,
-	dummy5: c.int,
-	dummy6: c.int,
-	dummy7: c.int,
-	dummy8: c.int,
-	dummy9: rawptr,
+	dummy1:  rawptr,
+	dummy2:  rawptr,
+	dummy3:  c.int,
+	dummy4:  c.int,
+	dummy5:  c.int,
+	dummy6:  c.int,
+	dummy7:  c.int,
+	dummy8:  c.int,
+	dummy9:  rawptr,
 	dummy10: rawptr,
 	dummy11: c.int,
 	dummy12: c.int,
@@ -4758,90 +5393,116 @@ TextIter :: struct {
 
 TextMarkClass :: struct {
 	parent_class: gobject.ObjectClass,
-	padding: [8]rawptr,
+	padding:      [8]rawptr,
 }
 
 TextTagClass :: struct {
 	parent_class: gobject.ObjectClass,
-	padding: [8]rawptr,
+	padding:      [8]rawptr,
 }
 
 TextTagPrivate :: struct {}
 
 TextViewClass :: struct {
 	// The object class structure needs to be the first
-	parent_class: WidgetClass,
+	parent_class:       WidgetClass,
 	// The class handler for the `GtkTextView::move-cursor`
 	//   keybinding signal.
-	move_cursor: #type proc "c" (text_view: ^TextView, step: MovementStep, count: c.int, extend_selection: b32),
+	move_cursor:        #type proc "c" (
+		text_view: ^TextView,
+		step: MovementStep,
+		count: c.int,
+		extend_selection: b32,
+	),
 	// The class handler for the `GtkTextView::set-anchor`
 	//   keybinding signal.
-	set_anchor: #type proc "c" (text_view: ^TextView),
+	set_anchor:         #type proc "c" (text_view: ^TextView),
 	// The class handler for the `GtkTextView::insert-at-cursor`
 	//   keybinding signal.
-	insert_at_cursor: #type proc "c" (text_view: ^TextView, str: cstring),
+	insert_at_cursor:   #type proc "c" (text_view: ^TextView, str: cstring),
 	// The class handler for the `GtkTextView::delete-from-cursor`
 	//   keybinding signal.
 	delete_from_cursor: #type proc "c" (text_view: ^TextView, type_: DeleteType, count: c.int),
 	// The class handler for the `GtkTextView::backspace`
 	//   keybinding signal.
-	backspace: #type proc "c" (text_view: ^TextView),
+	backspace:          #type proc "c" (text_view: ^TextView),
 	// The class handler for the `GtkTextView::cut-clipboard`
 	//   keybinding signal
-	cut_clipboard: #type proc "c" (text_view: ^TextView),
+	cut_clipboard:      #type proc "c" (text_view: ^TextView),
 	// The class handler for the `GtkTextView::copy-clipboard`
 	//   keybinding signal.
-	copy_clipboard: #type proc "c" (text_view: ^TextView),
+	copy_clipboard:     #type proc "c" (text_view: ^TextView),
 	// The class handler for the `GtkTextView::paste-clipboard`
 	//   keybinding signal.
-	paste_clipboard: #type proc "c" (text_view: ^TextView),
+	paste_clipboard:    #type proc "c" (text_view: ^TextView),
 	// The class handler for the `GtkTextView::toggle-overwrite`
 	//   keybinding signal.
-	toggle_overwrite: #type proc "c" (text_view: ^TextView),
+	toggle_overwrite:   #type proc "c" (text_view: ^TextView),
 	// The create_buffer vfunc is called to create a `GtkTextBuffer`
 	//   for the text view. The default implementation is to just call
 	//   gtk_text_buffer_new().
-	create_buffer: #type proc "c" (text_view: ^TextView) -> ^TextBuffer,
+	create_buffer:      #type proc "c" (text_view: ^TextView) -> ^TextBuffer,
 	// The snapshot_layer vfunc is called before and after the text
 	//   view is drawing its own text. Applications can override this vfunc
 	//   in a subclass to draw customized content underneath or above the
 	//   text. In the %GTK_TEXT_VIEW_LAYER_BELOW_TEXT and %GTK_TEXT_VIEW_LAYER_ABOVE_TEXT
 	//   layers the drawing is done in the buffer coordinate space.
-	snapshot_layer: #type proc "c" (text_view: ^TextView, layer: TextViewLayer, snapshot: ^Snapshot),
+	snapshot_layer:     #type proc "c" (
+		text_view: ^TextView,
+		layer: TextViewLayer,
+		snapshot: ^Snapshot,
+	),
 	// The class handler for the `GtkTextView::extend-selection` signal.
-	extend_selection: #type proc "c" (text_view: ^TextView, granularity: TextExtendSelection, location: ^TextIter, start: ^TextIter, end: ^TextIter) -> b32,
+	extend_selection:   #type proc "c" (
+		text_view: ^TextView,
+		granularity: TextExtendSelection,
+		location: ^TextIter,
+		start: ^TextIter,
+		end: ^TextIter,
+	) -> b32,
 	// The class handler for the `GtkTextView::insert-emoji` signal.
-	insert_emoji: #type proc "c" (text_view: ^TextView),
-	padding: [8]rawptr,
+	insert_emoji:       #type proc "c" (text_view: ^TextView),
+	padding:            [8]rawptr,
 }
 
 TextViewPrivate :: struct {}
 
 ToggleButtonClass :: struct {
 	parent_class: ButtonClass,
-	toggled: #type proc "c" (toggle_button: ^ToggleButton),
-	padding: [8]rawptr,
+	toggled:      #type proc "c" (toggle_button: ^ToggleButton),
+	padding:      [8]rawptr,
 }
 
 TreeDragDestIface :: struct {
-	g_iface: gobject.TypeInterface,
+	g_iface:            gobject.TypeInterface,
 	// Asks the `GtkTreeDragDest` to insert a row
 	//    before the path dest, deriving the contents of the row from
 	//    selection_data.
-	drag_data_received: #type proc "c" (drag_dest: ^TreeDragDest, dest: ^TreePath, value: ^gobject.Value) -> b32,
+	drag_data_received: #type proc "c" (
+		drag_dest: ^TreeDragDest,
+		dest: ^TreePath,
+		value: ^gobject.Value,
+	) -> b32,
 	// Determines whether a drop is possible before
 	//    the given dest_path, at the same depth as dest_path.
-	row_drop_possible: #type proc "c" (drag_dest: ^TreeDragDest, dest_path: ^TreePath, value: ^gobject.Value) -> b32,
+	row_drop_possible:  #type proc "c" (
+		drag_dest: ^TreeDragDest,
+		dest_path: ^TreePath,
+		value: ^gobject.Value,
+	) -> b32,
 }
 
 TreeDragSourceIface :: struct {
-	g_iface: gobject.TypeInterface,
+	g_iface:          gobject.TypeInterface,
 	// Asks the `GtkTreeDragSource` whether a particular
 	//    row can be used as the source of a DND operation.
-	row_draggable: #type proc "c" (drag_source: ^TreeDragSource, path: ^TreePath) -> b32,
+	row_draggable:    #type proc "c" (drag_source: ^TreeDragSource, path: ^TreePath) -> b32,
 	// Asks the `GtkTreeDragSource` to fill in
 	//    selection_data with a representation of the row at path.
-	drag_data_get: #type proc "c" (drag_source: ^TreeDragSource, path: ^TreePath) -> ^gdk.ContentProvider,
+	drag_data_get:    #type proc "c" (
+		drag_source: ^TreeDragSource,
+		path: ^TreePath,
+	) -> ^gdk.ContentProvider,
 	// Asks the `GtkTreeDragSource` to delete the row at
 	//    path, because it was moved somewhere else via drag-and-drop.
 	drag_data_delete: #type proc "c" (drag_source: ^TreeDragSource, path: ^TreePath) -> b32,
@@ -4858,9 +5519,9 @@ TreeExpanderClass :: struct {
 // members.
 TreeIter :: struct {
 	// a unique stamp to catch invalid iterators
-	stamp: c.int,
+	stamp:      c.int,
 	// model-specific data
-	user_data: rawptr,
+	user_data:  rawptr,
 	// model-specific data
 	user_data2: rawptr,
 	// model-specific data
@@ -4881,66 +5542,115 @@ TreeListRowSorterClass :: struct {
 
 TreeModelFilterClass :: struct {
 	parent_class: gobject.ObjectClass,
-	visible: #type proc "c" (self: ^TreeModelFilter, child_model: ^TreeModel, iter: ^TreeIter) -> b32,
-	modify: #type proc "c" (self: ^TreeModelFilter, child_model: ^TreeModel, iter: ^TreeIter, value: ^gobject.Value, column: c.int),
-	padding: [8]rawptr,
+	visible:      #type proc "c" (
+		self: ^TreeModelFilter,
+		child_model: ^TreeModel,
+		iter: ^TreeIter,
+	) -> b32,
+	modify:       #type proc "c" (
+		self: ^TreeModelFilter,
+		child_model: ^TreeModel,
+		iter: ^TreeIter,
+		value: ^gobject.Value,
+		column: c.int,
+	),
+	padding:      [8]rawptr,
 }
 
 TreeModelFilterPrivate :: struct {}
 
 TreeModelIface :: struct {
-	g_iface: gobject.TypeInterface,
+	g_iface:               gobject.TypeInterface,
 	// Signal emitted when a row in the model has changed.
-	row_changed: #type proc "c" (tree_model: ^TreeModel, path: ^TreePath, iter: ^TreeIter),
+	row_changed:           #type proc "c" (
+		tree_model: ^TreeModel,
+		path: ^TreePath,
+		iter: ^TreeIter,
+	),
 	// Signal emitted when a new row has been inserted in
 	//    the model.
-	row_inserted: #type proc "c" (tree_model: ^TreeModel, path: ^TreePath, iter: ^TreeIter),
+	row_inserted:          #type proc "c" (
+		tree_model: ^TreeModel,
+		path: ^TreePath,
+		iter: ^TreeIter,
+	),
 	// Signal emitted when a row has gotten the
 	//    first child row or lost its last child row.
-	row_has_child_toggled: #type proc "c" (tree_model: ^TreeModel, path: ^TreePath, iter: ^TreeIter),
+	row_has_child_toggled: #type proc "c" (
+		tree_model: ^TreeModel,
+		path: ^TreePath,
+		iter: ^TreeIter,
+	),
 	// Signal emitted when a row has been deleted.
-	row_deleted: #type proc "c" (tree_model: ^TreeModel, path: ^TreePath),
+	row_deleted:           #type proc "c" (tree_model: ^TreeModel, path: ^TreePath),
 	// Signal emitted when the children of a node in the
 	//    GtkTreeModel have been reordered.
-	rows_reordered: #type proc "c" (tree_model: ^TreeModel, path: ^TreePath, iter: ^TreeIter, new_order: ^c.int),
+	rows_reordered:        #type proc "c" (
+		tree_model: ^TreeModel,
+		path: ^TreePath,
+		iter: ^TreeIter,
+		new_order: ^c.int,
+	),
 	// Get `GtkTreeModelFlags` supported by this interface.
-	get_flags: #type proc "c" (tree_model: ^TreeModel) -> TreeModelFlags,
+	get_flags:             #type proc "c" (tree_model: ^TreeModel) -> TreeModelFlags,
 	// Get the number of columns supported by the model.
-	get_n_columns: #type proc "c" (tree_model: ^TreeModel) -> c.int,
+	get_n_columns:         #type proc "c" (tree_model: ^TreeModel) -> c.int,
 	// Get the type of the column.
-	get_column_type: #type proc "c" (tree_model: ^TreeModel, index_: c.int) -> c.size_t,
+	get_column_type:       #type proc "c" (tree_model: ^TreeModel, index_: c.int) -> c.size_t,
 	// Sets iter to a valid iterator pointing to path.
-	get_iter: #type proc "c" (tree_model: ^TreeModel, iter: ^TreeIter, path: ^TreePath) -> b32,
+	get_iter:              #type proc "c" (
+		tree_model: ^TreeModel,
+		iter: ^TreeIter,
+		path: ^TreePath,
+	) -> b32,
 	// Gets a newly-created `GtkTreePath` referenced by iter.
-	get_path: #type proc "c" (tree_model: ^TreeModel, iter: ^TreeIter) -> ^TreePath,
+	get_path:              #type proc "c" (tree_model: ^TreeModel, iter: ^TreeIter) -> ^TreePath,
 	// Initializes and sets value to that at column.
-	get_value: #type proc "c" (tree_model: ^TreeModel, iter: ^TreeIter, column: c.int, value: ^gobject.Value),
+	get_value:             #type proc "c" (
+		tree_model: ^TreeModel,
+		iter: ^TreeIter,
+		column: c.int,
+		value: ^gobject.Value,
+	),
 	// Sets iter to point to the node following it at the
 	//    current level.
-	iter_next: #type proc "c" (tree_model: ^TreeModel, iter: ^TreeIter) -> b32,
+	iter_next:             #type proc "c" (tree_model: ^TreeModel, iter: ^TreeIter) -> b32,
 	// Sets iter to point to the previous node at the
 	//    current level.
-	iter_previous: #type proc "c" (tree_model: ^TreeModel, iter: ^TreeIter) -> b32,
+	iter_previous:         #type proc "c" (tree_model: ^TreeModel, iter: ^TreeIter) -> b32,
 	// Sets iter to point to the first child of parent.
-	iter_children: #type proc "c" (tree_model: ^TreeModel, iter: ^TreeIter, parent: ^TreeIter) -> b32,
+	iter_children:         #type proc "c" (
+		tree_model: ^TreeModel,
+		iter: ^TreeIter,
+		parent: ^TreeIter,
+	) -> b32,
 	// %TRUE if iter has children, %FALSE otherwise.
-	iter_has_child: #type proc "c" (tree_model: ^TreeModel, iter: ^TreeIter) -> b32,
+	iter_has_child:        #type proc "c" (tree_model: ^TreeModel, iter: ^TreeIter) -> b32,
 	// Gets the number of children that iter has.
-	iter_n_children: #type proc "c" (tree_model: ^TreeModel, iter: ^TreeIter) -> c.int,
+	iter_n_children:       #type proc "c" (tree_model: ^TreeModel, iter: ^TreeIter) -> c.int,
 	// Sets iter to be the child of parent, using the
 	//    given index.
-	iter_nth_child: #type proc "c" (tree_model: ^TreeModel, iter: ^TreeIter, parent: ^TreeIter, n: c.int) -> b32,
+	iter_nth_child:        #type proc "c" (
+		tree_model: ^TreeModel,
+		iter: ^TreeIter,
+		parent: ^TreeIter,
+		n: c.int,
+	) -> b32,
 	// Sets iter to be the parent of child.
-	iter_parent: #type proc "c" (tree_model: ^TreeModel, iter: ^TreeIter, child: ^TreeIter) -> b32,
+	iter_parent:           #type proc "c" (
+		tree_model: ^TreeModel,
+		iter: ^TreeIter,
+		child: ^TreeIter,
+	) -> b32,
 	// Lets the tree ref the node.
-	ref_node: #type proc "c" (tree_model: ^TreeModel, iter: ^TreeIter),
+	ref_node:              #type proc "c" (tree_model: ^TreeModel, iter: ^TreeIter),
 	// Lets the tree unref the node.
-	unref_node: #type proc "c" (tree_model: ^TreeModel, iter: ^TreeIter),
+	unref_node:            #type proc "c" (tree_model: ^TreeModel, iter: ^TreeIter),
 }
 
 TreeModelSortClass :: struct {
 	parent_class: gobject.ObjectClass,
-	padding: [8]rawptr,
+	padding:      [8]rawptr,
 }
 
 TreeModelSortPrivate :: struct {}
@@ -4954,22 +5664,41 @@ TreePath :: struct {}
 TreeRowReference :: struct {}
 
 TreeSortableIface :: struct {
-	g_iface: gobject.TypeInterface,
+	g_iface:               gobject.TypeInterface,
 	// Signal emitted when the sort column or sort
 	//    order of sortable is changed.
-	sort_column_changed: #type proc "c" (sortable: ^TreeSortable),
+	sort_column_changed:   #type proc "c" (sortable: ^TreeSortable),
 	// Fills in sort_column_id and order with the
 	//    current sort column and the order.
-	get_sort_column_id: #type proc "c" (sortable: ^TreeSortable, sort_column_id: ^c.int, order: ^SortType) -> b32,
+	get_sort_column_id:    #type proc "c" (
+		sortable: ^TreeSortable,
+		sort_column_id: ^c.int,
+		order: ^SortType,
+	) -> b32,
 	// Sets the current sort column to be
 	//    sort_column_id.
-	set_sort_column_id: #type proc "c" (sortable: ^TreeSortable, sort_column_id: c.int, order: SortType),
+	set_sort_column_id:    #type proc "c" (
+		sortable: ^TreeSortable,
+		sort_column_id: c.int,
+		order: SortType,
+	),
 	// Sets the comparison function used when sorting to
 	//    be sort_func.
-	set_sort_func: #type proc "c" (sortable: ^TreeSortable, sort_column_id: c.int, sort_func: TreeIterCompareFunc, user_data: rawptr, destroy: glib.DestroyNotify),
+	set_sort_func:         #type proc "c" (
+		sortable: ^TreeSortable,
+		sort_column_id: c.int,
+		sort_func: TreeIterCompareFunc,
+		user_data: rawptr,
+		destroy: glib.DestroyNotify,
+	),
 	// Sets the default comparison function used
 	//    when sorting to be sort_func.
-	set_default_sort_func: #type proc "c" (sortable: ^TreeSortable, sort_func: TreeIterCompareFunc, user_data: rawptr, destroy: glib.DestroyNotify),
+	set_default_sort_func: #type proc "c" (
+		sortable: ^TreeSortable,
+		sort_func: TreeIterCompareFunc,
+		user_data: rawptr,
+		destroy: glib.DestroyNotify,
+	),
 	// %TRUE if the model has a default sort
 	// function.
 	has_default_sort_func: #type proc "c" (sortable: ^TreeSortable) -> b32,
@@ -4977,29 +5706,60 @@ TreeSortableIface :: struct {
 
 TreeStoreClass :: struct {
 	parent_class: gobject.ObjectClass,
-	padding: [8]rawptr,
+	padding:      [8]rawptr,
 }
 
 TreeStorePrivate :: struct {}
 
 TreeViewClass :: struct {
-	parent_class: WidgetClass,
-	row_activated: #type proc "c" (tree_view: ^TreeView, path: ^TreePath, column: ^TreeViewColumn),
-	test_expand_row: #type proc "c" (tree_view: ^TreeView, iter: ^TreeIter, path: ^TreePath) -> b32,
-	test_collapse_row: #type proc "c" (tree_view: ^TreeView, iter: ^TreeIter, path: ^TreePath) -> b32,
-	row_expanded: #type proc "c" (tree_view: ^TreeView, iter: ^TreeIter, path: ^TreePath),
-	row_collapsed: #type proc "c" (tree_view: ^TreeView, iter: ^TreeIter, path: ^TreePath),
-	columns_changed: #type proc "c" (tree_view: ^TreeView),
-	cursor_changed: #type proc "c" (tree_view: ^TreeView),
-	move_cursor: #type proc "c" (tree_view: ^TreeView, step: MovementStep, count: c.int, extend: b32, modify: b32) -> b32,
-	select_all: #type proc "c" (tree_view: ^TreeView) -> b32,
-	unselect_all: #type proc "c" (tree_view: ^TreeView) -> b32,
-	select_cursor_row: #type proc "c" (tree_view: ^TreeView, start_editing: b32) -> b32,
-	toggle_cursor_row: #type proc "c" (tree_view: ^TreeView) -> b32,
-	expand_collapse_cursor_row: #type proc "c" (tree_view: ^TreeView, logical: b32, expand: b32, open_all: b32) -> b32,
-	select_cursor_parent: #type proc "c" (tree_view: ^TreeView) -> b32,
-	start_interactive_search: #type proc "c" (tree_view: ^TreeView) -> b32,
-	_reserved: [16]rawptr,
+	parent_class:               WidgetClass,
+	row_activated:              #type proc "c" (
+		tree_view: ^TreeView,
+		path: ^TreePath,
+		column: ^TreeViewColumn,
+	),
+	test_expand_row:            #type proc "c" (
+		tree_view: ^TreeView,
+		iter: ^TreeIter,
+		path: ^TreePath,
+	) -> b32,
+	test_collapse_row:          #type proc "c" (
+		tree_view: ^TreeView,
+		iter: ^TreeIter,
+		path: ^TreePath,
+	) -> b32,
+	row_expanded:               #type proc "c" (
+		tree_view: ^TreeView,
+		iter: ^TreeIter,
+		path: ^TreePath,
+	),
+	row_collapsed:              #type proc "c" (
+		tree_view: ^TreeView,
+		iter: ^TreeIter,
+		path: ^TreePath,
+	),
+	columns_changed:            #type proc "c" (tree_view: ^TreeView),
+	cursor_changed:             #type proc "c" (tree_view: ^TreeView),
+	move_cursor:                #type proc "c" (
+		tree_view: ^TreeView,
+		step: MovementStep,
+		count: c.int,
+		extend: b32,
+		modify: b32,
+	) -> b32,
+	select_all:                 #type proc "c" (tree_view: ^TreeView) -> b32,
+	unselect_all:               #type proc "c" (tree_view: ^TreeView) -> b32,
+	select_cursor_row:          #type proc "c" (tree_view: ^TreeView, start_editing: b32) -> b32,
+	toggle_cursor_row:          #type proc "c" (tree_view: ^TreeView) -> b32,
+	expand_collapse_cursor_row: #type proc "c" (
+		tree_view: ^TreeView,
+		logical: b32,
+		expand: b32,
+		open_all: b32,
+	) -> b32,
+	select_cursor_parent:       #type proc "c" (tree_view: ^TreeView) -> b32,
+	start_interactive_search:   #type proc "c" (tree_view: ^TreeView) -> b32,
+	_reserved:                  [16]rawptr,
 }
 
 UriLauncherClass :: struct {
@@ -5015,44 +5775,49 @@ WidgetClass :: struct {
 	//   element in the widget class structure in order for the class mechanism
 	//   to work correctly. This allows a GtkWidgetClass pointer to be cast to
 	//   a GObjectClass pointer.
-	parent_class: gobject.InitiallyUnownedClass,
+	parent_class:           gobject.InitiallyUnownedClass,
 	// Signal emitted when widget is shown
-	show: #type proc "c" (widget: ^Widget),
+	show:                   #type proc "c" (widget: ^Widget),
 	// Signal emitted when widget is hidden.
-	hide: #type proc "c" (widget: ^Widget),
+	hide:                   #type proc "c" (widget: ^Widget),
 	// Signal emitted when widget is going to be mapped, that is
 	//   when the widget is visible (which is controlled with
 	//   gtk_widget_set_visible()) and all its parents up to the toplevel
 	//   widget are also visible.
-	map_: #type proc "c" (widget: ^Widget),
+	map_:                   #type proc "c" (widget: ^Widget),
 	// Signal emitted when widget is going to be unmapped, which
 	//   means that either it or any of its parents up to the toplevel
 	//   widget have been set as hidden.
-	unmap: #type proc "c" (widget: ^Widget),
+	unmap:                  #type proc "c" (widget: ^Widget),
 	// Signal emitted when widget is associated with a
 	//   `GdkSurface`, which means that gtk_widget_realize() has been called or
 	//   the widget has been mapped (that is, it is going to be drawn).
-	realize: #type proc "c" (widget: ^Widget),
+	realize:                #type proc "c" (widget: ^Widget),
 	// Signal emitted when the GdkSurface associated with
 	//   widget is destroyed, which means that gtk_widget_unrealize() has
 	//   been called or the widget has been unmapped (that is, it is going
 	//   to be hidden).
-	unrealize: #type proc "c" (widget: ^Widget),
+	unrealize:              #type proc "c" (widget: ^Widget),
 	// Called when the widget gets added to a `GtkRoot` widget. Must
 	//   chain up
-	root: #type proc "c" (widget: ^Widget),
+	root:                   #type proc "c" (widget: ^Widget),
 	// Called when the widget is about to be removed from its
 	//   `GtkRoot` widget. Must chain up
-	unroot: #type proc "c" (widget: ^Widget),
+	unroot:                 #type proc "c" (widget: ^Widget),
 	// Called to set the allocation, if the widget does
 	//   not have a layout manager.
-	size_allocate: #type proc "c" (widget: ^Widget, width: c.int, height: c.int, baseline: c.int),
+	size_allocate:          #type proc "c" (
+		widget: ^Widget,
+		width: c.int,
+		height: c.int,
+		baseline: c.int,
+	),
 	// Signal emitted when the widget state changes,
 	//   see gtk_widget_get_state_flags().
-	state_flags_changed: #type proc "c" (widget: ^Widget, previous_state_flags: StateFlags),
+	state_flags_changed:    #type proc "c" (widget: ^Widget, previous_state_flags: StateFlags),
 	// Signal emitted when the text direction of a
 	//   widget changes.
-	direction_changed: #type proc "c" (widget: ^Widget, previous_direction: TextDirection),
+	direction_changed:      #type proc "c" (widget: ^Widget, previous_direction: TextDirection),
 	// Called to get the request mode, if the widget
 	//   does not have a layout manager.
 	//   This allows a widget to tell its parent container whether
@@ -5068,47 +5833,61 @@ WidgetClass :: struct {
 	//   which trades height-for-width or width-for-height must respond properly
 	//   to a for_size value >= -1 passed to `GtkWidgetClass.measure`, for both
 	//   possible orientations.
-	get_request_mode: #type proc "c" (widget: ^Widget) -> SizeRequestMode,
+	get_request_mode:       #type proc "c" (widget: ^Widget) -> SizeRequestMode,
 	// Called to obtain the minimum and natural size of the widget,
 	//   if the widget does not have a layout manager.
 	//   Depending on the orientation parameter, the passed for_size can be
 	//   interpreted as width or height. A widget will never be allocated less
 	//   than its minimum size.
-	measure: #type proc "c" (widget: ^Widget, orientation: Orientation, for_size: c.int, minimum: ^c.int, natural: ^c.int, minimum_baseline: ^c.int, natural_baseline: ^c.int),
+	measure:                #type proc "c" (
+		widget: ^Widget,
+		orientation: Orientation,
+		for_size: c.int,
+		minimum: ^c.int,
+		natural: ^c.int,
+		minimum_baseline: ^c.int,
+		natural_baseline: ^c.int,
+	),
 	// Activates the @widget if @group_cycling is
 	//   %FALSE, and just grabs the focus if @group_cycling is %TRUE.
-	mnemonic_activate: #type proc "c" (widget: ^Widget, group_cycling: b32) -> b32,
+	mnemonic_activate:      #type proc "c" (widget: ^Widget, group_cycling: b32) -> b32,
 	// Causes @widget to have the keyboard focus for the
 	//   `GtkWindow` it’s inside.
-	grab_focus: #type proc "c" (widget: ^Widget) -> b32,
+	grab_focus:             #type proc "c" (widget: ^Widget) -> b32,
 	// Vfunc for gtk_widget_child_focus()
-	focus: #type proc "c" (widget: ^Widget, direction: DirectionType) -> b32,
+	focus:                  #type proc "c" (widget: ^Widget, direction: DirectionType) -> b32,
 	// Sets the focused child of a widget. Must chain up
-	set_focus_child: #type proc "c" (widget: ^Widget, child: ^Widget),
+	set_focus_child:        #type proc "c" (widget: ^Widget, child: ^Widget),
 	// Signal emitted when a change of focus is requested
-	move_focus: #type proc "c" (widget: ^Widget, direction: DirectionType),
+	move_focus:             #type proc "c" (widget: ^Widget, direction: DirectionType),
 	// Signal emitted if keyboard navigation fails.
-	keynav_failed: #type proc "c" (widget: ^Widget, direction: DirectionType) -> b32,
+	keynav_failed:          #type proc "c" (widget: ^Widget, direction: DirectionType) -> b32,
 	// Signal emitted when “has-tooltip” is %TRUE and the
 	//   hover timeout has expired with the cursor hovering “above”
 	//   widget; or emitted when widget got focus in keyboard mode.
-	query_tooltip: #type proc "c" (widget: ^Widget, x: c.int, y: c.int, keyboard_tooltip: b32, tooltip: ^Tooltip) -> b32,
+	query_tooltip:          #type proc "c" (
+		widget: ^Widget,
+		x: c.int,
+		y: c.int,
+		keyboard_tooltip: b32,
+		tooltip: ^Tooltip,
+	) -> b32,
 	// Computes whether a container should give this
 	//   widget extra space when possible.
-	compute_expand: #type proc "c" (widget: ^Widget, hexpand_p: ^b32, vexpand_p: ^b32),
+	compute_expand:         #type proc "c" (widget: ^Widget, hexpand_p: ^b32, vexpand_p: ^b32),
 	// Vfunc called when the CSS used by widget was changed. Widgets
 	//   should then discard their caches that depend on CSS and queue resizes or
 	//   redraws accordingly. The default implementation will take care of this for
 	//   all the default CSS properties, so implementations must chain up.
-	css_changed: #type proc "c" (widget: ^Widget, change: ^CssStyleChange),
+	css_changed:            #type proc "c" (widget: ^Widget, change: ^CssStyleChange),
 	// Emitted when a system setting was changed. Must chain up.
 	system_setting_changed: #type proc "c" (widget: ^Widget, settings: SystemSetting),
 	// Vfunc called when a new snapshot of the widget has to be taken.
-	snapshot: #type proc "c" (widget: ^Widget, snapshot: ^Snapshot),
+	snapshot:               #type proc "c" (widget: ^Widget, snapshot: ^Snapshot),
 	// Vfunc for gtk_widget_contains().
-	contains: #type proc "c" (widget: ^Widget, x: c.double, y: c.double) -> b32,
-	priv: ^WidgetClassPrivate,
-	padding: [8]rawptr,
+	contains:               #type proc "c" (widget: ^Widget, x: c.double, y: c.double) -> b32,
+	priv:                   ^WidgetClassPrivate,
+	padding:                [8]rawptr,
 }
 
 WidgetClassPrivate :: struct {}
@@ -5121,20 +5900,20 @@ WidgetPrivate :: struct {}
 
 WindowClass :: struct {
 	// The parent class.
-	parent_class: WidgetClass,
+	parent_class:     WidgetClass,
 	// Activates the current focused widget within the window.
-	activate_focus: #type proc "c" (window: ^Window),
+	activate_focus:   #type proc "c" (window: ^Window),
 	// Activates the default widget for the window.
 	activate_default: #type proc "c" (window: ^Window),
 	// Signal gets emitted when the set of accelerators or
 	//   mnemonics that are associated with window changes.
-	keys_changed: #type proc "c" (window: ^Window),
+	keys_changed:     #type proc "c" (window: ^Window),
 	// Class handler for the `GtkWindow::enable-debugging`
 	//   keybinding signal.
 	enable_debugging: #type proc "c" (window: ^Window, toggle: b32) -> b32,
-	close_request: #type proc "c" (window: ^Window) -> b32,
-	force_close: #type proc "c" (window: ^Window),
-	padding: [7]rawptr,
+	close_request:    #type proc "c" (window: ^Window) -> b32,
+	force_close:      #type proc "c" (window: ^Window),
+	padding:          [7]rawptr,
 }
 
 WindowControlsClass :: struct {
@@ -5142,7 +5921,7 @@ WindowControlsClass :: struct {
 }
 
 WindowGroupClass :: struct {
-	parent_class: gobject.ObjectClass,
+	parent_class:   gobject.ObjectClass,
 	_gtk_reserved1: #type proc "c" (),
 	_gtk_reserved2: #type proc "c" (),
 	_gtk_reserved3: #type proc "c" (),
@@ -6639,7 +7418,7 @@ CellAreaContext :: struct {
 // parent: GObject.InitiallyUnowned
 CellRenderer :: struct {
 	parent_instance: gobject.InitiallyUnowned,
-	priv: ^CellRendererPrivate,
+	priv:            ^CellRendererPrivate,
 }
 
 // Renders a keyboard accelerator in a cell
@@ -10134,7 +10913,7 @@ IMContext :: struct {
 // parent: IMContext
 IMContextSimple :: struct {
 	object: IMContext,
-	priv: ^IMContextSimplePrivate,
+	priv:   ^IMContextSimplePrivate,
 }
 
 // Supports switching between multiple input methods.
@@ -10145,7 +10924,7 @@ IMContextSimple :: struct {
 // parent: IMContext
 IMMulticontext :: struct {
 	object: IMContext,
-	priv: ^IMMulticontextPrivate,
+	priv:   ^IMMulticontextPrivate,
 }
 
 // Contains information found when looking up an icon in `GtkIconTheme`
@@ -11147,7 +11926,7 @@ ListItemFactory :: struct {}
 // parent: GObject.Object
 ListStore :: struct {
 	parent: gobject.Object,
-	priv: ^ListStorePrivate,
+	priv:   ^ListStorePrivate,
 }
 
 // Presents a large dynamic list of items.
@@ -11548,7 +12327,7 @@ MnemonicTrigger :: struct {}
 // parent: Gio.MountOperation
 MountOperation :: struct {
 	parent_instance: gio.MountOperation,
-	priv: ^MountOperationPrivate,
+	priv:            ^MountOperationPrivate,
 }
 
 // Base class for filters that combine multiple filters.
@@ -12545,7 +13324,7 @@ PrintJob :: struct {}
 // parent: GObject.Object
 PrintOperation :: struct {
 	parent_instance: gobject.Object,
-	priv: ^PrintOperationPrivate,
+	priv:            ^PrintOperationPrivate,
 }
 
 // Collects the settings of a print dialog in a system-independent way.
@@ -12771,7 +13550,7 @@ Range :: struct {
 // parent: GObject.Object
 RecentManager :: struct {
 	parent_instance: gobject.Object,
-	priv: ^RecentManagerPrivate,
+	priv:            ^RecentManagerPrivate,
 }
 
 // Animates the transition of its child from invisible to visible.
@@ -14481,7 +15260,7 @@ Text :: struct {
 // parent: GObject.Object
 TextBuffer :: struct {
 	parent_instance: gobject.Object,
-	priv: ^TextBufferPrivate,
+	priv:            ^TextBufferPrivate,
 }
 
 // Marks a spot in a `GtkTextBuffer` where child widgets can be “anchored”.
@@ -14490,7 +15269,7 @@ TextBuffer :: struct {
 // parent: GObject.Object
 TextChildAnchor :: struct {
 	parent_instance: gobject.Object,
-	segment: rawptr,
+	segment:         rawptr,
 }
 
 // Marks a position in a `GtkTextbuffer` that is preserved
@@ -14529,7 +15308,7 @@ TextChildAnchor :: struct {
 // parent: GObject.Object
 TextMark :: struct {
 	parent_instance: gobject.Object,
-	segment: rawptr,
+	segment:         rawptr,
 }
 
 // Can be applied to text contained in a `GtkTextBuffer`.
@@ -14553,7 +15332,7 @@ TextMark :: struct {
 // parent: GObject.Object
 TextTag :: struct {
 	parent_instance: gobject.Object,
-	priv: ^TextTagPrivate,
+	priv:            ^TextTagPrivate,
 }
 
 // Collects the tags in a `GtkTextBuffer`.
@@ -14673,7 +15452,7 @@ TextTagTable :: struct {}
 // parent: Widget
 TextView :: struct {
 	parent_instance: Widget,
-	priv: ^TextViewPrivate,
+	priv:            ^TextViewPrivate,
 }
 
 // Shows a button which remains “pressed-in” when clicked.
@@ -14969,7 +15748,7 @@ TreeListRowSorter :: struct {}
 // parent: GObject.Object
 TreeModelFilter :: struct {
 	parent: gobject.Object,
-	priv: ^TreeModelFilterPrivate,
+	priv:   ^TreeModelFilterPrivate,
 }
 
 // A GtkTreeModel which makes an underlying tree model sortable
@@ -15071,7 +15850,7 @@ TreeModelFilter :: struct {
 // parent: GObject.Object
 TreeModelSort :: struct {
 	parent: gobject.Object,
-	priv: ^TreeModelSortPrivate,
+	priv:   ^TreeModelSortPrivate,
 }
 
 // The selection object for GtkTreeView
@@ -15136,7 +15915,7 @@ TreeSelection :: struct {}
 // parent: GObject.Object
 TreeStore :: struct {
 	parent: gobject.Object,
-	priv: ^TreeStorePrivate,
+	priv:   ^TreeStorePrivate,
 }
 
 // A widget for displaying both trees and lists
@@ -15739,7 +16518,7 @@ VolumeButton :: struct {
 // parent: GObject.InitiallyUnowned
 Widget :: struct {
 	parent_instance: gobject.InitiallyUnowned,
-	priv: ^WidgetPrivate,
+	priv:            ^WidgetPrivate,
 }
 
 // A `GdkPaintable` that displays the contents of a widget.
@@ -15918,7 +16697,7 @@ WindowControls :: struct {}
 // parent: GObject.Object
 WindowGroup :: struct {
 	parent_instance: gobject.Object,
-	priv: ^WindowGroupPrivate,
+	priv:            ^WindowGroupPrivate,
 }
 
 // Implements titlebar functionality for a window.

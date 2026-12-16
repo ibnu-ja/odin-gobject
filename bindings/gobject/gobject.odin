@@ -1,7 +1,7 @@
 package gobject
 
-import "core:c"
 import glib "../glib"
+import "core:c"
 
 // This is the signature of marshaller functions, required to marshall
 // arrays of parameter values to signal emissions into C language callback
@@ -256,7 +256,12 @@ BaseInitFunc :: #type proc "c" (g_class: ^TypeClass)
 // @target_property on the @target object. If this is the
 // @transform_from function of a %G_BINDING_BIDIRECTIONAL binding,
 // then those roles are reversed.
-BindingTransformFunc :: #type proc "c" (binding: ^Binding, from_value: ^Value, to_value: ^Value, user_data: rawptr) -> b32
+BindingTransformFunc :: #type proc "c" (
+	binding: ^Binding,
+	from_value: ^Value,
+	to_value: ^Value,
+	user_data: rawptr,
+) -> b32
 
 // This function is provided by the user and should produce a copy
 // of the passed in boxed structure.
@@ -387,7 +392,14 @@ ClassFinalizeFunc :: #type proc "c" (g_class: ^TypeClass, class_data: rawptr)
 ClassInitFunc :: #type proc "c" (g_class: ^TypeClass, class_data: rawptr)
 
 // The type used for marshaller functions.
-ClosureMarshal :: #type proc "c" (closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: [^]Value, invocation_hint: rawptr, marshal_data: rawptr)
+ClosureMarshal :: #type proc "c" (
+	closure: ^Closure,
+	return_value: ^Value,
+	n_param_values: c.uint,
+	param_values: [^]Value,
+	invocation_hint: rawptr,
+	marshal_data: rawptr,
+)
 
 // The type used for the various notification callbacks which can be registered
 // on closures.
@@ -428,10 +440,20 @@ InterfaceInitFunc :: #type proc "c" (g_iface: ^TypeInterface, iface_data: rawptr
 ObjectFinalizeFunc :: #type proc "c" (object: ^Object)
 
 // The type of the @get_property function of #GObjectClass.
-ObjectGetPropertyFunc :: #type proc "c" (object: ^Object, property_id: c.uint, value: ^Value, pspec: ^ParamSpec)
+ObjectGetPropertyFunc :: #type proc "c" (
+	object: ^Object,
+	property_id: c.uint,
+	value: ^Value,
+	pspec: ^ParamSpec,
+)
 
 // The type of the @set_property function of #GObjectClass.
-ObjectSetPropertyFunc :: #type proc "c" (object: ^Object, property_id: c.uint, value: ^Value, pspec: ^ParamSpec)
+ObjectSetPropertyFunc :: #type proc "c" (
+	object: ^Object,
+	property_id: c.uint,
+	value: ^Value,
+	pspec: ^ParamSpec,
+)
 
 // The signal accumulator is a special callback function that can be used
 // to collect return values of the various callbacks that are called
@@ -441,7 +463,12 @@ ObjectSetPropertyFunc :: #type proc "c" (object: ^Object, property_id: c.uint, v
 // left %NULL, no accumulation of callback return values is performed.
 // The return value of signal emissions is then the value returned by the
 // last callback.
-SignalAccumulator :: #type proc "c" (ihint: ^SignalInvocationHint, return_accu: ^Value, handler_return: ^Value, data: rawptr) -> b32
+SignalAccumulator :: #type proc "c" (
+	ihint: ^SignalInvocationHint,
+	return_accu: ^Value,
+	handler_return: ^Value,
+	data: rawptr,
+) -> b32
 
 // A simple function pointer to get invoked when the signal is emitted.
 //
@@ -449,7 +476,12 @@ SignalAccumulator :: #type proc "c" (ihint: ^SignalInvocationHint, return_accu: 
 // trap all emissions of that signal, from any object.
 //
 // You may not attach these to signals created with the %G_SIGNAL_NO_HOOKS flag.
-SignalEmissionHook :: #type proc "c" (ihint: ^SignalInvocationHint, n_param_values: c.uint, param_values: [^]Value, data: rawptr) -> b32
+SignalEmissionHook :: #type proc "c" (
+	ihint: ^SignalInvocationHint,
+	n_param_values: c.uint,
+	param_values: [^]Value,
+	data: rawptr,
+) -> b32
 
 // A callback function used for notification when the state
 // of a toggle reference changes.
@@ -475,10 +507,20 @@ TypeClassCacheFunc :: #type proc "c" (cache_data: rawptr, g_class: ^TypeClass) -
 TypeInterfaceCheckFunc :: #type proc "c" (check_data: rawptr, g_iface: ^TypeInterface)
 
 // The type of the @complete_interface_info function of #GTypePluginClass.
-TypePluginCompleteInterfaceInfo :: #type proc "c" (plugin: ^TypePlugin, instance_type: c.size_t, interface_type: c.size_t, info: ^InterfaceInfo)
+TypePluginCompleteInterfaceInfo :: #type proc "c" (
+	plugin: ^TypePlugin,
+	instance_type: c.size_t,
+	interface_type: c.size_t,
+	info: ^InterfaceInfo,
+)
 
 // The type of the @complete_type_info function of #GTypePluginClass.
-TypePluginCompleteTypeInfo :: #type proc "c" (plugin: ^TypePlugin, g_type: c.size_t, info: ^TypeInfo, value_table: ^TypeValueTable)
+TypePluginCompleteTypeInfo :: #type proc "c" (
+	plugin: ^TypePlugin,
+	g_type: c.size_t,
+	info: ^TypeInfo,
+	value_table: ^TypeValueTable,
+)
 
 // The type of the @unuse_plugin function of #GTypePluginClass.
 TypePluginUnuse :: #type proc "c" (plugin: ^TypePlugin)
@@ -558,7 +600,12 @@ TypePluginUse :: #type proc "c" (plugin: ^TypePlugin)
 // to return a correctly setup @value for error returns, simply because
 // any non-`NULL` return is considered a fatal programming error, and
 // further program behaviour is undefined.
-TypeValueCollectFunc :: #type proc "c" (value: ^Value, n_collect_values: c.uint, collect_values: [^]TypeCValue, collect_flags: c.uint) -> cstring
+TypeValueCollectFunc :: #type proc "c" (
+	value: ^Value,
+	n_collect_values: c.uint,
+	collect_values: [^]TypeCValue,
+	collect_flags: c.uint,
+) -> cstring
 
 // Copies the content of a #GValue into another.
 //
@@ -642,7 +689,12 @@ TypeValueInitFunc :: #type proc "c" (value: ^Value)
 //
 // return NULL;
 // ]|
-TypeValueLCopyFunc :: #type proc "c" (value: ^Value, n_collect_values: c.uint, collect_values: [^]TypeCValue, collect_flags: c.uint) -> cstring
+TypeValueLCopyFunc :: #type proc "c" (
+	value: ^Value,
+	n_collect_values: c.uint,
+	collect_values: [^]TypeCValue,
+	collect_flags: c.uint,
+) -> cstring
 
 // If the value contents fit into a pointer, such as objects or strings,
 // return this pointer, so the caller can peek at the current contents.
@@ -657,7 +709,15 @@ TypeValuePeekPointerFunc :: #type proc "c" (value: ^Value) -> rawptr
 // This is the signature of va_list marshaller functions, an optional
 // marshaller that can be used in some situations to avoid
 // marshalling the signal argument into GValues.
-VaClosureMarshal :: #type proc "c" (closure: ^Closure, return_value: ^Value, instance: ^TypeInstance, args: rawptr, marshal_data: rawptr, n_params: c.int, param_types: [^]c.size_t)
+VaClosureMarshal :: #type proc "c" (
+	closure: ^Closure,
+	return_value: ^Value,
+	instance: ^TypeInstance,
+	args: rawptr,
+	marshal_data: rawptr,
+	n_params: c.int,
+	param_types: [^]c.size_t,
+)
 
 // The type of value transformation functions which can be registered with
 // [func@GObject.Value.register_transform_func].
@@ -681,7 +741,7 @@ WeakNotify :: #type proc "c" (data: rawptr, where_the_object_was: ^Object)
 // A #GCClosure is a specialization of #GClosure for C function callbacks.
 CClosure :: struct {
 	// the #GClosure
-	closure: Closure,
+	closure:  Closure,
 	// the callback function
 	callback: rawptr,
 }
@@ -731,25 +791,32 @@ CClosure :: struct {
 // - [method@Closure.invalidate] and invalidation notifiers allow callbacks to be
 //   automatically removed when the objects they point to go away.
 Closure :: struct {
-	_bits_0: bit_field u32 {
-		ref_count: u32 | 15,
+	_bits_0:   bit_field u32 {
+		ref_count:          u32 | 15,
 		meta_marshal_nouse: u32 | 1,
-		n_guards: u32 | 1,
-		n_fnotifiers: u32 | 2,
-		n_inotifiers: u32 | 8,
-		in_inotify: u32 | 1,
-		floating: u32 | 1,
-		derivative_flag: u32 | 1,
-		in_marshal: u32 | 1,
-		is_invalid: u32 | 1,
+		n_guards:           u32 | 1,
+		n_fnotifiers:       u32 | 2,
+		n_inotifiers:       u32 | 8,
+		in_inotify:         u32 | 1,
+		floating:           u32 | 1,
+		derivative_flag:    u32 | 1,
+		in_marshal:         u32 | 1,
+		is_invalid:         u32 | 1,
 	},
-	marshal: #type proc "c" (closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr),
-	data: rawptr,
+	marshal:   #type proc "c" (
+		closure: ^Closure,
+		return_value: ^Value,
+		n_param_values: c.uint,
+		param_values: ^Value,
+		invocation_hint: rawptr,
+		marshal_data: rawptr,
+	),
+	data:      rawptr,
 	notifiers: ^ClosureNotifyData,
 }
 
 ClosureNotifyData :: struct {
-	data: rawptr,
+	data:   rawptr,
 	notify: ClosureNotify,
 }
 
@@ -759,21 +826,21 @@ EnumClass :: struct {
 	// the parent class
 	g_type_class: TypeClass,
 	// the smallest possible value.
-	minimum: c.int,
+	minimum:      c.int,
 	// the largest possible value.
-	maximum: c.int,
+	maximum:      c.int,
 	// the number of possible values.
-	n_values: c.uint,
+	n_values:     c.uint,
 	// an array of #GEnumValue structs describing the
 	//  individual values.
-	values: [^]EnumValue,
+	values:       [^]EnumValue,
 }
 
 // A structure which contains a single enum value, its name, and its
 // nickname.
 EnumValue :: struct {
 	// the enum value
-	value: c.int,
+	value:      c.int,
 	// the name of the value
 	value_name: cstring,
 	// the nickname of the value
@@ -786,19 +853,19 @@ FlagsClass :: struct {
 	// the parent class
 	g_type_class: TypeClass,
 	// a mask covering all possible values.
-	mask: c.uint,
+	mask:         c.uint,
 	// the number of possible values.
-	n_values: c.uint,
+	n_values:     c.uint,
 	// an array of #GFlagsValue structs describing the
 	//  individual values.
-	values: [^]FlagsValue,
+	values:       [^]FlagsValue,
 }
 
 // A structure which contains a single flags value, its name, and its
 // nickname.
 FlagsValue :: struct {
 	// the flags value
-	value: c.uint,
+	value:      c.uint,
 	// the name of the value
 	value_name: cstring,
 	// the nickname of the value
@@ -808,39 +875,57 @@ FlagsValue :: struct {
 // The class structure for the GInitiallyUnowned type.
 InitiallyUnownedClass :: struct {
 	// the parent class
-	g_type_class: TypeClass,
-	construct_properties: ^glib.SList,
+	g_type_class:                TypeClass,
+	construct_properties:        ^glib.SList,
 	// the @constructor function is called by g_object_new () to
 	//  complete the object initialization after all the construction properties are
 	//  set. The first thing a @constructor implementation must do is chain up to the
 	//  @constructor of the parent class. Overriding @constructor should be rarely
 	//  needed, e.g. to handle construct properties, or to implement singletons.
-	constructor: #type proc "c" (type_: c.size_t, n_construct_properties: c.uint, construct_properties: ^ObjectConstructParam) -> ^Object,
+	constructor:                 #type proc "c" (
+		type_: c.size_t,
+		n_construct_properties: c.uint,
+		construct_properties: ^ObjectConstructParam,
+	) -> ^Object,
 	// the generic setter for all properties of this type. Should be
 	//  overridden for every type with properties. If implementations of
 	//  @set_property don't emit property change notification explicitly, this will
 	//  be done implicitly by the type system. However, if the notify signal is
 	//  emitted explicitly, the type system will not emit it a second time.
-	set_property: #type proc "c" (object: ^Object, property_id: c.uint, value: ^Value, pspec: ^ParamSpec),
+	set_property:                #type proc "c" (
+		object: ^Object,
+		property_id: c.uint,
+		value: ^Value,
+		pspec: ^ParamSpec,
+	),
 	// the generic getter for all properties of this type. Should be
 	//  overridden for every type with properties.
-	get_property: #type proc "c" (object: ^Object, property_id: c.uint, value: ^Value, pspec: ^ParamSpec),
+	get_property:                #type proc "c" (
+		object: ^Object,
+		property_id: c.uint,
+		value: ^Value,
+		pspec: ^ParamSpec,
+	),
 	// the @dispose function is supposed to drop all references to other
 	//  objects, but keep the instance otherwise intact, so that client method
 	//  invocations still work. It may be run multiple times (due to reference
 	//  loops). Before returning, @dispose should chain up to the @dispose method
 	//  of the parent class.
-	dispose: #type proc "c" (object: ^Object),
+	dispose:                     #type proc "c" (object: ^Object),
 	// instance finalization function, should finish the finalization of
 	//  the instance begun in @dispose and chain up to the @finalize method of the
 	//  parent class.
-	finalize: #type proc "c" (object: ^Object),
+	finalize:                    #type proc "c" (object: ^Object),
 	// emits property change notification for a bunch
 	//  of properties. Overriding @dispatch_properties_changed should be rarely
 	//  needed.
-	dispatch_properties_changed: #type proc "c" (object: ^Object, n_pspecs: c.uint, pspecs: ^^ParamSpec),
+	dispatch_properties_changed: #type proc "c" (
+		object: ^Object,
+		n_pspecs: c.uint,
+		pspecs: ^^ParamSpec,
+	),
 	// the class closure for the notify signal
-	notify: #type proc "c" (object: ^Object, pspec: ^ParamSpec),
+	notify:                      #type proc "c" (object: ^Object, pspec: ^ParamSpec),
 	// the @constructed function is called by g_object_new() as the
 	//  final step of the object creation process.  At the point of the call, all
 	//  construction properties have been set on the object.  The purpose of this
@@ -848,23 +933,23 @@ InitiallyUnownedClass :: struct {
 	//  after construction properties have been set.  @constructed implementors
 	//  should chain up to the @constructed call of their parent class to allow it
 	//  to complete its initialisation.
-	constructed: #type proc "c" (object: ^Object),
-	flags: c.size_t,
-	n_construct_properties: c.size_t,
-	pspecs: rawptr,
-	n_pspecs: c.size_t,
-	pdummy: [3]rawptr,
+	constructed:                 #type proc "c" (object: ^Object),
+	flags:                       c.size_t,
+	n_construct_properties:      c.size_t,
+	pspecs:                      rawptr,
+	n_pspecs:                    c.size_t,
+	pdummy:                      [3]rawptr,
 }
 
 // A structure that provides information to the type system which is
 // used specifically for managing interface types.
 InterfaceInfo :: struct {
 	// location of the interface initialization function
-	interface_init: InterfaceInitFunc,
+	interface_init:     InterfaceInitFunc,
 	// location of the interface finalization function
 	interface_finalize: InterfaceFinalizeFunc,
 	// user-supplied data passed to the interface init/finalize functions
-	interface_data: rawptr,
+	interface_data:     rawptr,
 }
 
 // The class structure for the GObject type.
@@ -895,39 +980,57 @@ InterfaceInfo :: struct {
 // ]|
 ObjectClass :: struct {
 	// the parent class
-	g_type_class: TypeClass,
-	construct_properties: ^glib.SList,
+	g_type_class:                TypeClass,
+	construct_properties:        ^glib.SList,
 	// the @constructor function is called by g_object_new () to
 	//  complete the object initialization after all the construction properties are
 	//  set. The first thing a @constructor implementation must do is chain up to the
 	//  @constructor of the parent class. Overriding @constructor should be rarely
 	//  needed, e.g. to handle construct properties, or to implement singletons.
-	constructor: #type proc "c" (type_: c.size_t, n_construct_properties: c.uint, construct_properties: ^ObjectConstructParam) -> ^Object,
+	constructor:                 #type proc "c" (
+		type_: c.size_t,
+		n_construct_properties: c.uint,
+		construct_properties: ^ObjectConstructParam,
+	) -> ^Object,
 	// the generic setter for all properties of this type. Should be
 	//  overridden for every type with properties. If implementations of
 	//  @set_property don't emit property change notification explicitly, this will
 	//  be done implicitly by the type system. However, if the notify signal is
 	//  emitted explicitly, the type system will not emit it a second time.
-	set_property: #type proc "c" (object: ^Object, property_id: c.uint, value: ^Value, pspec: ^ParamSpec),
+	set_property:                #type proc "c" (
+		object: ^Object,
+		property_id: c.uint,
+		value: ^Value,
+		pspec: ^ParamSpec,
+	),
 	// the generic getter for all properties of this type. Should be
 	//  overridden for every type with properties.
-	get_property: #type proc "c" (object: ^Object, property_id: c.uint, value: ^Value, pspec: ^ParamSpec),
+	get_property:                #type proc "c" (
+		object: ^Object,
+		property_id: c.uint,
+		value: ^Value,
+		pspec: ^ParamSpec,
+	),
 	// the @dispose function is supposed to drop all references to other
 	//  objects, but keep the instance otherwise intact, so that client method
 	//  invocations still work. It may be run multiple times (due to reference
 	//  loops). Before returning, @dispose should chain up to the @dispose method
 	//  of the parent class.
-	dispose: #type proc "c" (object: ^Object),
+	dispose:                     #type proc "c" (object: ^Object),
 	// instance finalization function, should finish the finalization of
 	//  the instance begun in @dispose and chain up to the @finalize method of the
 	//  parent class.
-	finalize: #type proc "c" (object: ^Object),
+	finalize:                    #type proc "c" (object: ^Object),
 	// emits property change notification for a bunch
 	//  of properties. Overriding @dispatch_properties_changed should be rarely
 	//  needed.
-	dispatch_properties_changed: #type proc "c" (object: ^Object, n_pspecs: c.uint, pspecs: ^^ParamSpec),
+	dispatch_properties_changed: #type proc "c" (
+		object: ^Object,
+		n_pspecs: c.uint,
+		pspecs: ^^ParamSpec,
+	),
 	// the class closure for the notify signal
-	notify: #type proc "c" (object: ^Object, pspec: ^ParamSpec),
+	notify:                      #type proc "c" (object: ^Object, pspec: ^ParamSpec),
 	// the @constructed function is called by g_object_new() as the
 	//  final step of the object creation process.  At the point of the call, all
 	//  construction properties have been set on the object.  The purpose of this
@@ -935,12 +1038,12 @@ ObjectClass :: struct {
 	//  after construction properties have been set.  @constructed implementors
 	//  should chain up to the @constructed call of their parent class to allow it
 	//  to complete its initialisation.
-	constructed: #type proc "c" (object: ^Object),
-	flags: c.size_t,
-	n_construct_properties: c.size_t,
-	pspecs: rawptr,
-	n_pspecs: c.size_t,
-	pdummy: [3]rawptr,
+	constructed:                 #type proc "c" (object: ^Object),
+	flags:                       c.size_t,
+	n_construct_properties:      c.size_t,
+	pspecs:                      rawptr,
+	n_pspecs:                    c.size_t,
+	pdummy:                      [3]rawptr,
 }
 
 // The GObjectConstructParam struct is an auxiliary structure used to hand
@@ -957,12 +1060,12 @@ ObjectConstructParam :: struct {
 // g_param_type_register_static().
 ParamSpecClass :: struct {
 	// the parent class
-	g_type_class: TypeClass,
+	g_type_class:      TypeClass,
 	// the #GValue type for this parameter
-	value_type: c.size_t,
+	value_type:        c.size_t,
 	// The instance finalization function (optional), should chain
 	//  up to the finalize method of the parent class.
-	finalize: #type proc "c" (pspec: ^ParamSpec),
+	finalize:          #type proc "c" (pspec: ^ParamSpec),
 	// Resets a @value to the default value for this type
 	//  (recommended, the default is g_value_reset()), see
 	//  g_param_value_set_default().
@@ -970,15 +1073,15 @@ ParamSpecClass :: struct {
 	// Ensures that the contents of @value comply with the
 	//  specifications set out by this type (optional), see
 	//  g_param_value_validate().
-	value_validate: #type proc "c" (pspec: ^ParamSpec, value: ^Value) -> b32,
+	value_validate:    #type proc "c" (pspec: ^ParamSpec, value: ^Value) -> b32,
 	// Compares @value1 with @value2 according to this type
 	//  (recommended, the default is memcmp()), see g_param_values_cmp().
-	values_cmp: #type proc "c" (pspec: ^ParamSpec, value1: ^Value, value2: ^Value) -> c.int,
+	values_cmp:        #type proc "c" (pspec: ^ParamSpec, value1: ^Value, value2: ^Value) -> c.int,
 	// Checks if contents of @value comply with the specifications
 	//   set out by this type, without modifying the value. This vfunc is optional.
 	//   If it isn't set, GObject will use @value_validate. Since 2.74
-	value_is_valid: #type proc "c" (pspec: ^ParamSpec, value: ^Value) -> b32,
-	dummy: [3]rawptr,
+	value_is_valid:    #type proc "c" (pspec: ^ParamSpec, value: ^Value) -> b32,
+	dummy:             [3]rawptr,
 }
 
 // A #GParamSpecPool maintains a collection of #GParamSpecs which can be
@@ -998,15 +1101,15 @@ ParamSpecPool :: struct {}
 // g_param_type_register_static().
 ParamSpecTypeInfo :: struct {
 	// Size of the instance (object) structure.
-	instance_size: u16,
+	instance_size:     u16,
 	// Prior to GLib 2.10, it specified the number of pre-allocated (cached) instances to reserve memory for (0 indicates no caching). Since GLib 2.10, it is ignored, since instances are allocated with the [slice allocator][glib-Memory-Slices] now.
-	n_preallocs: u16,
+	n_preallocs:       u16,
 	// Location of the instance initialization function (optional).
-	instance_init: #type proc "c" (pspec: ^ParamSpec),
+	instance_init:     #type proc "c" (pspec: ^ParamSpec),
 	// The #GType of values conforming to this #GParamSpec
-	value_type: c.size_t,
+	value_type:        c.size_t,
 	// The instance finalization function (optional).
-	finalize: #type proc "c" (pspec: ^ParamSpec),
+	finalize:          #type proc "c" (pspec: ^ParamSpec),
 	// Resets a @value to the default value for @pspec
 	//  (recommended, the default is g_value_reset()), see
 	//  g_param_value_set_default().
@@ -1014,17 +1117,17 @@ ParamSpecTypeInfo :: struct {
 	// Ensures that the contents of @value comply with the
 	//  specifications set out by @pspec (optional), see
 	//  g_param_value_validate().
-	value_validate: #type proc "c" (pspec: ^ParamSpec, value: ^Value) -> b32,
+	value_validate:    #type proc "c" (pspec: ^ParamSpec, value: ^Value) -> b32,
 	// Compares @value1 with @value2 according to @pspec
 	//  (recommended, the default is memcmp()), see g_param_values_cmp().
-	values_cmp: #type proc "c" (pspec: ^ParamSpec, value1: ^Value, value2: ^Value) -> c.int,
+	values_cmp:        #type proc "c" (pspec: ^ParamSpec, value1: ^Value, value2: ^Value) -> c.int,
 }
 
 // The GParameter struct is an auxiliary structure used
 // to hand parameter name/value pairs to g_object_newv().
 Parameter :: struct {
 	// the parameter name
-	name: cstring,
+	name:  cstring,
 	// the parameter value
 	value: Value,
 }
@@ -1035,13 +1138,13 @@ SignalInvocationHint :: struct {
 	// The signal id of the signal invoking the callback
 	signal_id: c.uint,
 	// The detail passed on for this emission
-	detail: glib.Quark,
+	detail:    glib.Quark,
 	// The stage the signal emission is currently in, this
 	//  field will contain one of %G_SIGNAL_RUN_FIRST,
 	//  %G_SIGNAL_RUN_LAST or %G_SIGNAL_RUN_CLEANUP and %G_SIGNAL_ACCUMULATOR_FIRST_RUN.
 	//  %G_SIGNAL_ACCUMULATOR_FIRST_RUN is only set for the first run of the accumulator
 	//  function for a signal emission.
-	run_type: SignalFlags,
+	run_type:  SignalFlags,
 }
 
 // A structure holding in-depth information for a specific signal.
@@ -1050,17 +1153,17 @@ SignalInvocationHint :: struct {
 SignalQuery :: struct {
 	// The signal id of the signal being queried, or 0 if the
 	//  signal to be queried was unknown.
-	signal_id: c.uint,
+	signal_id:    c.uint,
 	// The signal name.
-	signal_name: cstring,
+	signal_name:  cstring,
 	// The interface/instance type that this signal can be emitted for.
-	itype: c.size_t,
+	itype:        c.size_t,
 	// The signal flags as passed in to g_signal_new().
 	signal_flags: SignalFlags,
 	// The return type for user callbacks.
-	return_type: c.size_t,
+	return_type:  c.size_t,
 	// The number of parameters that user callbacks take.
-	n_params: c.uint,
+	n_params:     c.uint,
 	// The individual parameter types for
 	//  user callbacks, note that the effective callback signature is:
 	//  |[<!-- language="C" -->
@@ -1068,7 +1171,7 @@ SignalQuery :: struct {
 	//  [param_types param_names,]
 	//  gpointer     data2);
 	//  ]|
-	param_types: [^]c.size_t,
+	param_types:  [^]c.size_t,
 }
 
 // An opaque structure used as the base of all classes.
@@ -1094,33 +1197,33 @@ TypeFundamentalInfo :: struct {
 // across invocation of g_type_register_static().
 TypeInfo :: struct {
 	// Size of the class structure (required for interface, classed and instantiatable types)
-	class_size: u16,
+	class_size:     u16,
 	// Location of the base initialization function (optional)
-	base_init: BaseInitFunc,
+	base_init:      BaseInitFunc,
 	// Location of the base finalization function (optional)
-	base_finalize: BaseFinalizeFunc,
+	base_finalize:  BaseFinalizeFunc,
 	// Location of the class initialization function for
 	//  classed and instantiatable types. Location of the default vtable
 	//  initialization function for interface types. (optional) This function
 	//  is used both to fill in virtual functions in the class or default vtable,
 	//  and to do type-specific setup such as registering signals and object
 	//  properties.
-	class_init: ClassInitFunc,
+	class_init:     ClassInitFunc,
 	// Location of the class finalization function for
 	//  classed and instantiatable types. Location of the default vtable
 	//  finalization function for interface types. (optional)
 	class_finalize: ClassFinalizeFunc,
 	// User-supplied data passed to the class init/finalize functions
-	class_data: rawptr,
+	class_data:     rawptr,
 	// Size of the instance (object) structure (required for instantiatable types only)
-	instance_size: u16,
+	instance_size:  u16,
 	// Prior to GLib 2.10, it specified the number of pre-allocated (cached) instances to reserve memory for (0 indicates no caching). Since GLib 2.10 this field is ignored.
-	n_preallocs: u16,
+	n_preallocs:    u16,
 	// Location of the instance initialization function (optional, for instantiatable types only)
-	instance_init: InstanceInitFunc,
+	instance_init:  InstanceInitFunc,
 	// A #GTypeValueTable function table for generic handling of GValues
 	//  of this type (usually only useful for fundamental types)
-	value_table: ^TypeValueTable,
+	value_table:    ^TypeValueTable,
 }
 
 // An opaque structure used as the base of all type instances.
@@ -1130,7 +1233,7 @@ TypeInstance :: struct {
 
 // An opaque structure used as the base of all interface types.
 TypeInterface :: struct {
-	g_type: c.size_t,
+	g_type:          c.size_t,
 	g_instance_type: c.size_t,
 }
 
@@ -1141,27 +1244,27 @@ TypeModuleClass :: struct {
 	parent_class: ObjectClass,
 	// loads the module and registers one or more types using
 	//  g_type_module_register_type().
-	load: #type proc "c" (module: ^TypeModule) -> b32,
+	load:         #type proc "c" (module: ^TypeModule) -> b32,
 	// unloads the module
-	unload: #type proc "c" (module: ^TypeModule),
-	reserved1: #type proc "c" (),
-	reserved2: #type proc "c" (),
-	reserved3: #type proc "c" (),
-	reserved4: #type proc "c" (),
+	unload:       #type proc "c" (module: ^TypeModule),
+	reserved1:    #type proc "c" (),
+	reserved2:    #type proc "c" (),
+	reserved3:    #type proc "c" (),
+	reserved4:    #type proc "c" (),
 }
 
 // The #GTypePlugin interface is used by the type system in order to handle
 // the lifecycle of dynamically loaded types.
 TypePluginClass :: struct {
-	base_iface: TypeInterface,
+	base_iface:              TypeInterface,
 	// Increases the use count of the plugin.
-	use_plugin: TypePluginUse,
+	use_plugin:              TypePluginUse,
 	// Decreases the use count of the plugin.
-	unuse_plugin: TypePluginUnuse,
+	unuse_plugin:            TypePluginUnuse,
 	// Fills in the #GTypeInfo and
 	//  #GTypeValueTable structs for the type. The structs are initialized
 	//  with `memset(s, 0, sizeof (s))` before calling this function.
-	complete_type_info: TypePluginCompleteTypeInfo,
+	complete_type_info:      TypePluginCompleteTypeInfo,
 	// Fills in missing parts of the #GInterfaceInfo
 	//  for the interface. The structs is initialized with
 	//  `memset(s, 0, sizeof (s))` before calling this function.
@@ -1173,11 +1276,11 @@ TypePluginClass :: struct {
 // See also: g_type_query()
 TypeQuery :: struct {
 	// the #GType value of the type
-	type_: c.size_t,
+	type_:         c.size_t,
 	// the name of the type
-	type_name: cstring,
+	type_name:     cstring,
 	// the size of the class structure
-	class_size: c.uint,
+	class_size:    c.uint,
 	// the size of the instance structure
 	instance_size: c.uint,
 }
@@ -1195,11 +1298,11 @@ TypeQuery :: struct {
 // implementation, to serve as a container for values of a type.
 TypeValueTable :: struct {
 	// Function to initialize a GValue
-	value_init: TypeValueInitFunc,
+	value_init:         TypeValueInitFunc,
 	// Function to free a GValue
-	value_free: TypeValueFreeFunc,
+	value_free:         TypeValueFreeFunc,
 	// Function to copy a GValue
-	value_copy: TypeValueCopyFunc,
+	value_copy:         TypeValueCopyFunc,
 	// Function to peek the contents of a GValue if they fit
 	//   into a pointer
 	value_peek_pointer: TypeValuePeekPointerFunc,
@@ -1207,17 +1310,17 @@ TypeValueTable :: struct {
 	//   this value bit-by-bit. Each character in the format represents
 	//   an argument to be collected, and the characters themselves indicate
 	//   the type of the argument. Currently supported arguments are:
-	collect_format: cstring,
+	collect_format:     cstring,
 	// Function to initialize a GValue from the values
 	//   collected from variadic arguments
-	collect_value: TypeValueCollectFunc,
+	collect_value:      TypeValueCollectFunc,
 	// Format description of the arguments to collect for @lcopy_value,
 	//   analogous to @collect_format. Usually, @lcopy_format string consists
 	//   only of `'p'`s to provide lcopy_value() with pointers to storage locations.
-	lcopy_format: cstring,
+	lcopy_format:       cstring,
 	// Function to store the contents of a value into the
 	//   locations collected from variadic arguments
-	lcopy_value: TypeValueLCopyFunc,
+	lcopy_value:        TypeValueLCopyFunc,
 }
 
 // An opaque structure used to hold different types of values.
@@ -1241,7 +1344,7 @@ TypeValueTable :: struct {
 // macros.
 Value :: struct {
 	g_type: c.size_t,
-	data: [2]_Value__data__union,
+	data:   [2]_Value__data__union,
 }
 
 // A `GValueArray` is a container structure to hold an array of generic values.
@@ -1269,9 +1372,9 @@ Value :: struct {
 // ```
 ValueArray :: struct {
 	// number of values contained in the array
-	n_values: c.uint,
+	n_values:     c.uint,
 	// array of values
-	values: ^Value,
+	values:       ^Value,
 	n_prealloced: c.uint,
 }
 
@@ -1308,26 +1411,26 @@ WeakRef :: struct {
 // A union holding one collected value.
 TypeCValue :: struct #raw_union {
 	// the field for holding integer values
-	v_int: c.int,
+	v_int:     c.int,
 	// the field for holding long integer values
-	v_long: c.long,
+	v_long:    c.long,
 	// the field for holding 64 bit integer values
-	v_int64: i64,
+	v_int64:   i64,
 	// the field for holding floating point values
-	v_double: c.double,
+	v_double:  c.double,
 	// the field for holding pointers
 	v_pointer: rawptr,
 }
 
 _Value__data__union :: struct #raw_union {
-	v_int: c.int,
-	v_uint: c.uint,
-	v_long: c.long,
-	v_ulong: c.ulong,
-	v_int64: i64,
-	v_uint64: u64,
-	v_float: c.float,
-	v_double: c.double,
+	v_int:     c.int,
+	v_uint:    c.uint,
+	v_long:    c.long,
+	v_ulong:   c.ulong,
+	v_int64:   i64,
+	v_uint64:  u64,
+	v_float:   c.float,
+	v_double:  c.double,
 	v_pointer: rawptr,
 }
 
@@ -1426,8 +1529,8 @@ BindingGroup :: struct {}
 // parent: Object
 InitiallyUnowned :: struct {
 	g_type_instance: TypeInstance,
-	ref_count: c.uint,
-	qdata: ^glib.Data,
+	ref_count:       c.uint,
+	qdata:           ^glib.Data,
 }
 
 // The base object type.
@@ -1454,8 +1557,8 @@ InitiallyUnowned :: struct {
 // by `G_ADD_PRIVATE()`.
 Object :: struct {
 	g_type_instance: TypeInstance,
-	ref_count: c.uint,
-	qdata: ^glib.Data,
+	ref_count:       c.uint,
+	qdata:           ^glib.Data,
 }
 
 // `GParamSpec` encapsulates the metadata required to specify parameters, such as `GObject` properties.
@@ -1474,18 +1577,18 @@ ParamSpec :: struct {
 	// private `GTypeInstance` portion
 	g_type_instance: TypeInstance,
 	// name of this parameter: always an interned string
-	name: cstring,
+	name:            cstring,
 	// `GParamFlags` flags for this parameter
-	flags: ParamFlags,
+	flags:           ParamFlags,
 	// the `GValue` type for this parameter
-	value_type: c.size_t,
+	value_type:      c.size_t,
 	// `GType` type that uses (introduces) this parameter
-	owner_type: c.size_t,
-	_nick: cstring,
-	_blurb: cstring,
-	qdata: ^glib.Data,
-	ref_count: c.uint,
-	param_id: c.uint,
+	owner_type:      c.size_t,
+	_nick:           cstring,
+	_blurb:          cstring,
+	qdata:           ^glib.Data,
+	ref_count:       c.uint,
+	param_id:        c.uint,
 }
 
 // A #GParamSpec derived structure that contains the meta data for boolean properties.
@@ -1494,7 +1597,7 @@ ParamSpecBoolean :: struct {
 	// private #GParamSpec portion
 	parent_instance: ParamSpec,
 	// default value for the property specified
-	default_value: b32,
+	default_value:   b32,
 }
 
 // A #GParamSpec derived structure that contains the meta data for boxed properties.
@@ -1510,11 +1613,11 @@ ParamSpecChar :: struct {
 	// private #GParamSpec portion
 	parent_instance: ParamSpec,
 	// minimum value for the property specified
-	minimum: i8,
+	minimum:         i8,
 	// maximum value for the property specified
-	maximum: i8,
+	maximum:         i8,
 	// default value for the property specified
-	default_value: i8,
+	default_value:   i8,
 }
 
 // A #GParamSpec derived structure that contains the meta data for double properties.
@@ -1523,14 +1626,14 @@ ParamSpecDouble :: struct {
 	// private #GParamSpec portion
 	parent_instance: ParamSpec,
 	// minimum value for the property specified
-	minimum: c.double,
+	minimum:         c.double,
 	// maximum value for the property specified
-	maximum: c.double,
+	maximum:         c.double,
 	// default value for the property specified
-	default_value: c.double,
+	default_value:   c.double,
 	// values closer than @epsilon will be considered identical
 	//  by g_param_values_cmp(); the default value is 1e-90.
-	epsilon: c.double,
+	epsilon:         c.double,
 }
 
 // A #GParamSpec derived structure that contains the meta data for enum
@@ -1540,9 +1643,9 @@ ParamSpecEnum :: struct {
 	// private #GParamSpec portion
 	parent_instance: ParamSpec,
 	// the #GEnumClass for the enum
-	enum_class: ^EnumClass,
+	enum_class:      ^EnumClass,
 	// default value for the property specified
-	default_value: c.int,
+	default_value:   c.int,
 }
 
 // A #GParamSpec derived structure that contains the meta data for flags
@@ -1552,9 +1655,9 @@ ParamSpecFlags :: struct {
 	// private #GParamSpec portion
 	parent_instance: ParamSpec,
 	// the #GFlagsClass for the flags
-	flags_class: ^FlagsClass,
+	flags_class:     ^FlagsClass,
 	// default value for the property specified
-	default_value: c.uint,
+	default_value:   c.uint,
 }
 
 // A #GParamSpec derived structure that contains the meta data for float properties.
@@ -1563,14 +1666,14 @@ ParamSpecFloat :: struct {
 	// private #GParamSpec portion
 	parent_instance: ParamSpec,
 	// minimum value for the property specified
-	minimum: c.float,
+	minimum:         c.float,
 	// maximum value for the property specified
-	maximum: c.float,
+	maximum:         c.float,
 	// default value for the property specified
-	default_value: c.float,
+	default_value:   c.float,
 	// values closer than @epsilon will be considered identical
 	//  by g_param_values_cmp(); the default value is 1e-30.
-	epsilon: c.float,
+	epsilon:         c.float,
 }
 
 // A #GParamSpec derived structure that contains the meta data for #GType properties.
@@ -1579,7 +1682,7 @@ ParamSpecGType :: struct {
 	// private #GParamSpec portion
 	parent_instance: ParamSpec,
 	// a #GType whose subtypes can occur as values
-	is_a_type: c.size_t,
+	is_a_type:       c.size_t,
 }
 
 // A #GParamSpec derived structure that contains the meta data for integer properties.
@@ -1588,11 +1691,11 @@ ParamSpecInt :: struct {
 	// private #GParamSpec portion
 	parent_instance: ParamSpec,
 	// minimum value for the property specified
-	minimum: c.int,
+	minimum:         c.int,
 	// maximum value for the property specified
-	maximum: c.int,
+	maximum:         c.int,
 	// default value for the property specified
-	default_value: c.int,
+	default_value:   c.int,
 }
 
 // A #GParamSpec derived structure that contains the meta data for 64bit integer properties.
@@ -1601,11 +1704,11 @@ ParamSpecInt64 :: struct {
 	// private #GParamSpec portion
 	parent_instance: ParamSpec,
 	// minimum value for the property specified
-	minimum: i64,
+	minimum:         i64,
 	// maximum value for the property specified
-	maximum: i64,
+	maximum:         i64,
 	// default value for the property specified
-	default_value: i64,
+	default_value:   i64,
 }
 
 // A #GParamSpec derived structure that contains the meta data for long integer properties.
@@ -1614,11 +1717,11 @@ ParamSpecLong :: struct {
 	// private #GParamSpec portion
 	parent_instance: ParamSpec,
 	// minimum value for the property specified
-	minimum: c.long,
+	minimum:         c.long,
 	// maximum value for the property specified
-	maximum: c.long,
+	maximum:         c.long,
 	// default value for the property specified
-	default_value: c.long,
+	default_value:   c.long,
 }
 
 // A #GParamSpec derived structure that contains the meta data for object properties.
@@ -1642,7 +1745,7 @@ ParamSpecObject :: struct {
 // parent: ParamSpec
 ParamSpecOverride :: struct {
 	parent_instance: ParamSpec,
-	overridden: ^ParamSpec,
+	overridden:      ^ParamSpec,
 }
 
 // A #GParamSpec derived structure that contains the meta data for %G_TYPE_PARAM
@@ -1667,16 +1770,16 @@ ParamSpecString :: struct {
 	// private #GParamSpec portion
 	parent_instance: ParamSpec,
 	// default value for the property specified
-	default_value: cstring,
+	default_value:   cstring,
 	// a string containing the allowed values for the first byte
-	cset_first: cstring,
+	cset_first:      cstring,
 	// a string containing the allowed values for the subsequent bytes
-	cset_nth: cstring,
+	cset_nth:        cstring,
 	// the replacement byte for bytes which don't match @cset_first or @cset_nth.
-	substitutor: c.char,
-	_bits_0: bit_field u32 {
+	substitutor:     c.char,
+	_bits_0:         bit_field u32 {
 		null_fold_if_empty: u32 | 1,
-		ensure_non_null: u32 | 1,
+		ensure_non_null:    u32 | 1,
 	},
 }
 
@@ -1686,11 +1789,11 @@ ParamSpecUChar :: struct {
 	// private #GParamSpec portion
 	parent_instance: ParamSpec,
 	// minimum value for the property specified
-	minimum: u8,
+	minimum:         u8,
 	// maximum value for the property specified
-	maximum: u8,
+	maximum:         u8,
 	// default value for the property specified
-	default_value: u8,
+	default_value:   u8,
 }
 
 // A #GParamSpec derived structure that contains the meta data for unsigned integer properties.
@@ -1699,11 +1802,11 @@ ParamSpecUInt :: struct {
 	// private #GParamSpec portion
 	parent_instance: ParamSpec,
 	// minimum value for the property specified
-	minimum: c.uint,
+	minimum:         c.uint,
 	// maximum value for the property specified
-	maximum: c.uint,
+	maximum:         c.uint,
 	// default value for the property specified
-	default_value: c.uint,
+	default_value:   c.uint,
 }
 
 // A #GParamSpec derived structure that contains the meta data for unsigned 64bit integer properties.
@@ -1712,11 +1815,11 @@ ParamSpecUInt64 :: struct {
 	// private #GParamSpec portion
 	parent_instance: ParamSpec,
 	// minimum value for the property specified
-	minimum: u64,
+	minimum:         u64,
 	// maximum value for the property specified
-	maximum: u64,
+	maximum:         u64,
 	// default value for the property specified
-	default_value: u64,
+	default_value:   u64,
 }
 
 // A #GParamSpec derived structure that contains the meta data for unsigned long integer properties.
@@ -1725,11 +1828,11 @@ ParamSpecULong :: struct {
 	// private #GParamSpec portion
 	parent_instance: ParamSpec,
 	// minimum value for the property specified
-	minimum: c.ulong,
+	minimum:         c.ulong,
 	// maximum value for the property specified
-	maximum: c.ulong,
+	maximum:         c.ulong,
 	// default value for the property specified
-	default_value: c.ulong,
+	default_value:   c.ulong,
 }
 
 // A #GParamSpec derived structure that contains the meta data for unichar (unsigned integer) properties.
@@ -1738,16 +1841,16 @@ ParamSpecUnichar :: struct {
 	// private #GParamSpec portion
 	parent_instance: ParamSpec,
 	// default value for the property specified
-	default_value: rune,
+	default_value:   rune,
 }
 
 // A #GParamSpec derived structure that contains the meta data for #GValueArray properties.
 // parent: ParamSpec
 ParamSpecValueArray :: struct {
 	// private #GParamSpec portion
-	parent_instance: ParamSpec,
+	parent_instance:  ParamSpec,
 	// a #GParamSpec describing the elements contained in arrays of this property, may be %NULL
-	element_spec: ^ParamSpec,
+	element_spec:     ^ParamSpec,
 	// if greater than 0, arrays of this property will always have this many elements
 	fixed_n_elements: c.uint,
 }
@@ -1764,10 +1867,10 @@ ParamSpecVariant :: struct {
 	// private #GParamSpec portion
 	parent_instance: ParamSpec,
 	// a #GVariantType, or %NULL
-	type_: ^glib.VariantType,
+	type_:           ^glib.VariantType,
 	// a #GVariant, or %NULL
-	default_value: ^glib.Variant,
-	padding: [4]rawptr,
+	default_value:   ^glib.Variant,
+	padding:         [4]rawptr,
 }
 
 // `GSignalGroup` manages a collection of signals on a `GObject`.
@@ -1826,11 +1929,11 @@ SignalGroup :: struct {}
 // parent: Object
 TypeModule :: struct {
 	parent_instance: Object,
-	use_count: c.uint,
-	type_infos: ^glib.SList,
+	use_count:       c.uint,
+	type_infos:      ^glib.SList,
 	interface_infos: ^glib.SList,
 	// the name of the module
-	name: cstring,
+	name:            cstring,
 }
 
 // An interface that handles the lifecycle of dynamically loaded types.

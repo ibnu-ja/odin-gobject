@@ -1,10 +1,10 @@
 package gdkpixbuf
 
-import "core:c"
+import gio "../gio"
 import glib "../glib"
 import gmodule "../gmodule"
 import gobject "../gobject"
-import gio "../gio"
+import "core:c"
 
 // This enumeration defines the color spaces that are supported by
 // the gdk-pixbuf library.
@@ -142,7 +142,13 @@ PixbufDestroyNotify :: #type proc "c" (pixels: [^]u8, data: rawptr)
 // from this function; the state object will then be updated from the
 // [callback@GdkPixbuf.PixbufModuleIncrementLoadFunc] callback, and will be freed
 // by [callback@GdkPixbuf.PixbufModuleStopLoadFunc] callback.
-PixbufModuleBeginLoadFunc :: #type proc "c" (size_func: PixbufModuleSizeFunc, prepared_func: PixbufModulePreparedFunc, updated_func: PixbufModuleUpdatedFunc, user_data: rawptr, error_: ^^glib.Error) -> rawptr
+PixbufModuleBeginLoadFunc :: #type proc "c" (
+	size_func: PixbufModuleSizeFunc,
+	prepared_func: PixbufModulePreparedFunc,
+	updated_func: PixbufModuleUpdatedFunc,
+	user_data: rawptr,
+	error_: ^^glib.Error,
+) -> rawptr
 
 // Defines the type of the function used to fill a
 // #GdkPixbufFormat structure with information about a module.
@@ -153,12 +159,20 @@ PixbufModuleFillInfoFunc :: #type proc "c" (info: ^PixbufFormat)
 PixbufModuleFillVtableFunc :: #type proc "c" (module: ^PixbufModule)
 
 // Incrementally loads a buffer into the image data.
-PixbufModuleIncrementLoadFunc :: #type proc "c" (context_: rawptr, buf: [^]u8, size: c.uint, error_: ^^glib.Error) -> b32
+PixbufModuleIncrementLoadFunc :: #type proc "c" (
+	context_: rawptr,
+	buf: [^]u8,
+	size: c.uint,
+	error_: ^^glib.Error,
+) -> b32
 
 // Loads a file from a standard C file stream into a new `GdkPixbufAnimation`.
 //
 // In case of error, this function should return `NULL` and set the `error` argument.
-PixbufModuleLoadAnimationFunc :: #type proc "c" (f: ^rawptr, error_: ^^glib.Error) -> ^PixbufAnimation
+PixbufModuleLoadAnimationFunc :: #type proc "c" (
+	f: ^rawptr,
+	error_: ^^glib.Error,
+) -> ^PixbufAnimation
 
 // Loads a file from a standard C file stream into a new `GdkPixbuf`.
 //
@@ -174,21 +188,38 @@ PixbufModuleLoadXpmDataFunc :: #type proc "c" (data: [^]cstring) -> ^Pixbuf
 // #GdkPixbufLoader uses a function of this type to emit the
 // "<link linkend="GdkPixbufLoader-area-prepared">area_prepared</link>"
 // signal.
-PixbufModulePreparedFunc :: #type proc "c" (pixbuf: ^Pixbuf, anim: ^PixbufAnimation, user_data: rawptr)
+PixbufModulePreparedFunc :: #type proc "c" (
+	pixbuf: ^Pixbuf,
+	anim: ^PixbufAnimation,
+	user_data: rawptr,
+)
 
 // Saves a `GdkPixbuf` by calling the provided function.
 //
 // The optional `option_keys` and `option_values` arrays contain the keys and
 // values (in the same order) for attributes to be saved alongside the image
 // data.
-PixbufModuleSaveCallbackFunc :: #type proc "c" (save_func: PixbufSaveFunc, user_data: rawptr, pixbuf: ^Pixbuf, option_keys: [^]cstring, option_values: [^]cstring, error_: ^^glib.Error) -> b32
+PixbufModuleSaveCallbackFunc :: #type proc "c" (
+	save_func: PixbufSaveFunc,
+	user_data: rawptr,
+	pixbuf: ^Pixbuf,
+	option_keys: [^]cstring,
+	option_values: [^]cstring,
+	error_: ^^glib.Error,
+) -> b32
 
 // Saves a `GdkPixbuf` into a standard C file stream.
 //
 // The optional `param_keys` and `param_values` arrays contain the keys and
 // values (in the same order) for attributes to be saved alongside the image
 // data.
-PixbufModuleSaveFunc :: #type proc "c" (f: ^rawptr, pixbuf: ^Pixbuf, param_keys: [^]cstring, param_values: [^]cstring, error_: ^^glib.Error) -> b32
+PixbufModuleSaveFunc :: #type proc "c" (
+	f: ^rawptr,
+	pixbuf: ^Pixbuf,
+	param_keys: [^]cstring,
+	param_values: [^]cstring,
+	error_: ^^glib.Error,
+) -> b32
 
 // Checks whether the given `option_key` is supported when saving.
 PixbufModuleSaveOptionSupportedFunc :: #type proc "c" (option_key: cstring) -> b32
@@ -219,7 +250,14 @@ PixbufModuleStopLoadFunc :: #type proc "c" (context_: rawptr, error_: ^^glib.Err
 // #GdkPixbufLoader uses a function of this type to emit the
 // "<link linkend="GdkPixbufLoader-area-updated">area_updated</link>"
 // signal.
-PixbufModuleUpdatedFunc :: #type proc "c" (pixbuf: ^Pixbuf, x: c.int, y: c.int, width: c.int, height: c.int, user_data: rawptr)
+PixbufModuleUpdatedFunc :: #type proc "c" (
+	pixbuf: ^Pixbuf,
+	x: c.int,
+	y: c.int,
+	width: c.int,
+	height: c.int,
+	user_data: rawptr,
+)
 
 // Save functions used by [method@GdkPixbuf.Pixbuf.save_to_callback].
 //
@@ -229,22 +267,30 @@ PixbufModuleUpdatedFunc :: #type proc "c" (pixbuf: ^Pixbuf, x: c.int, y: c.int, 
 // If successful it should return `TRUE`; if an error occurs it should set
 // `error` and return `FALSE`, in which case `gdk_pixbuf_save_to_callback()`
 // will fail with the same error.
-PixbufSaveFunc :: #type proc "c" (buf: [^]u8, count: c.size_t, error_: ^^glib.Error, data: rawptr) -> b32
+PixbufSaveFunc :: #type proc "c" (
+	buf: [^]u8,
+	count: c.size_t,
+	error_: ^^glib.Error,
+	data: rawptr,
+) -> b32
 
 // Modules supporting animations must derive a type from
 // #GdkPixbufAnimation, providing suitable implementations of the
 // virtual functions.
 PixbufAnimationClass :: struct {
 	// the parent class
-	parent_class: gobject.ObjectClass,
+	parent_class:     gobject.ObjectClass,
 	// returns whether the given animation is just a static image.
-	is_static_image: #type proc "c" (animation: ^PixbufAnimation) -> b32,
+	is_static_image:  #type proc "c" (animation: ^PixbufAnimation) -> b32,
 	// returns a static image representing the given animation.
 	get_static_image: #type proc "c" (animation: ^PixbufAnimation) -> ^Pixbuf,
 	// fills @width and @height with the frame size of the animation.
-	get_size: #type proc "c" (animation: ^PixbufAnimation, width: ^c.int, height: ^c.int),
+	get_size:         #type proc "c" (animation: ^PixbufAnimation, width: ^c.int, height: ^c.int),
 	// returns an iterator for the given animation.
-	get_iter: #type proc "c" (animation: ^PixbufAnimation, start_time: ^glib.TimeVal) -> ^PixbufAnimationIter,
+	get_iter:         #type proc "c" (
+		animation: ^PixbufAnimation,
+		start_time: ^glib.TimeVal,
+	) -> ^PixbufAnimationIter,
 }
 
 // Modules supporting animations must derive a type from
@@ -252,18 +298,21 @@ PixbufAnimationClass :: struct {
 // virtual functions.
 PixbufAnimationIterClass :: struct {
 	// the parent class
-	parent_class: gobject.ObjectClass,
+	parent_class:               gobject.ObjectClass,
 	// returns the time in milliseconds that the current frame
 	//  should be shown.
-	get_delay_time: #type proc "c" (iter: ^PixbufAnimationIter) -> c.int,
+	get_delay_time:             #type proc "c" (iter: ^PixbufAnimationIter) -> c.int,
 	// returns the current frame.
-	get_pixbuf: #type proc "c" (iter: ^PixbufAnimationIter) -> ^Pixbuf,
+	get_pixbuf:                 #type proc "c" (iter: ^PixbufAnimationIter) -> ^Pixbuf,
 	// returns whether the current frame of @iter is
 	//  being loaded.
 	on_currently_loading_frame: #type proc "c" (iter: ^PixbufAnimationIter) -> b32,
 	// advances the iterator to @current_time, possibly changing the
 	//  current frame.
-	advance: #type proc "c" (iter: ^PixbufAnimationIter, current_time: ^glib.TimeVal) -> b32,
+	advance:                    #type proc "c" (
+		iter: ^PixbufAnimationIter,
+		current_time: ^glib.TimeVal,
+	) -> b32,
 }
 
 // A `GdkPixbufFormat` contains information about the image format accepted
@@ -273,33 +322,39 @@ PixbufAnimationIterClass :: struct {
 // use the `gdk_pixbuf_format_*` family of functions.
 PixbufFormat :: struct {
 	// the name of the image format
-	name: cstring,
+	name:        cstring,
 	// the signature of the module
-	signature: ^PixbufModulePattern,
+	signature:   ^PixbufModulePattern,
 	// the message domain for the `description`
-	domain: cstring,
+	domain:      cstring,
 	// a description of the image format
 	description: cstring,
 	// the MIME types for the image format
-	mime_types: [^]cstring,
+	mime_types:  [^]cstring,
 	// typical filename extensions for the
 	//   image format
-	extensions: [^]cstring,
+	extensions:  [^]cstring,
 	// a combination of `GdkPixbufFormatFlags`
-	flags: u32,
+	flags:       u32,
 	// a boolean determining whether the loader is disabled`
-	disabled: b32,
+	disabled:    b32,
 	// a string containing license information, typically set to
 	//   shorthands like "GPL", "LGPL", etc.
-	license: cstring,
+	license:     cstring,
 }
 
 PixbufLoaderClass :: struct {
-	parent_class: gobject.ObjectClass,
+	parent_class:  gobject.ObjectClass,
 	size_prepared: #type proc "c" (loader: ^PixbufLoader, width: c.int, height: c.int),
 	area_prepared: #type proc "c" (loader: ^PixbufLoader),
-	area_updated: #type proc "c" (loader: ^PixbufLoader, x: c.int, y: c.int, width: c.int, height: c.int),
-	closed: #type proc "c" (loader: ^PixbufLoader),
+	area_updated:  #type proc "c" (
+		loader: ^PixbufLoader,
+		x: c.int,
+		y: c.int,
+		width: c.int,
+		height: c.int,
+	),
+	closed:        #type proc "c" (loader: ^PixbufLoader),
 }
 
 // A `GdkPixbufModule` contains the necessary functions to load and save
@@ -350,35 +405,35 @@ PixbufLoaderClass :: struct {
 PixbufModule :: struct {
 	// the name of the module, usually the same as the
 	//  usual file extension for images of this type, eg. "xpm", "jpeg" or "png".
-	module_name: cstring,
+	module_name:              cstring,
 	// the path from which the module is loaded.
-	module_path: cstring,
+	module_path:              cstring,
 	// the loaded `GModule`.
-	module: ^gmodule.Module,
+	module:                   ^gmodule.Module,
 	// a `GdkPixbufFormat` holding information about the module.
-	info: ^PixbufFormat,
+	info:                     ^PixbufFormat,
 	// loads an image from a file.
-	load: PixbufModuleLoadFunc,
+	load:                     PixbufModuleLoadFunc,
 	// loads an image from data in memory.
-	load_xpm_data: PixbufModuleLoadXpmDataFunc,
+	load_xpm_data:            PixbufModuleLoadXpmDataFunc,
 	// begins an incremental load.
-	begin_load: PixbufModuleBeginLoadFunc,
+	begin_load:               PixbufModuleBeginLoadFunc,
 	// stops an incremental load.
-	stop_load: PixbufModuleStopLoadFunc,
+	stop_load:                PixbufModuleStopLoadFunc,
 	// continues an incremental load.
-	load_increment: PixbufModuleIncrementLoadFunc,
+	load_increment:           PixbufModuleIncrementLoadFunc,
 	// loads an animation from a file.
-	load_animation: PixbufModuleLoadAnimationFunc,
+	load_animation:           PixbufModuleLoadAnimationFunc,
 	// saves a `GdkPixbuf` to a file.
-	save: PixbufModuleSaveFunc,
+	save:                     PixbufModuleSaveFunc,
 	// saves a `GdkPixbuf` by calling the given `GdkPixbufSaveFunc`.
-	save_to_callback: PixbufModuleSaveCallbackFunc,
+	save_to_callback:         PixbufModuleSaveCallbackFunc,
 	// returns whether a save option key is supported by the module
 	is_save_option_supported: PixbufModuleSaveOptionSupportedFunc,
-	_reserved1: #type proc "c" (),
-	_reserved2: #type proc "c" (),
-	_reserved3: #type proc "c" (),
-	_reserved4: #type proc "c" (),
+	_reserved1:               #type proc "c" (),
+	_reserved2:               #type proc "c" (),
+	_reserved3:               #type proc "c" (),
+	_reserved4:               #type proc "c" (),
 }
 
 // The signature prefix for a module.
@@ -413,10 +468,10 @@ PixbufModule :: struct {
 // relevance 100, and "blau" with relevance 90.
 PixbufModulePattern :: struct {
 	// the prefix for this pattern
-	prefix: cstring,
+	prefix:    cstring,
 	// mask containing bytes which modify how the prefix is matched against
 	//  test data
-	mask: cstring,
+	mask:      cstring,
 	// relevance of this pattern
 	relevance: c.int,
 }
@@ -631,7 +686,7 @@ PixbufAnimationIter :: struct {
 // parent: GObject.Object
 PixbufLoader :: struct {
 	parent_instance: gobject.Object,
-	priv: rawptr,
+	priv:            rawptr,
 }
 
 // parent: PixbufAnimation

@@ -103,7 +103,7 @@ Box :: struct {
 // and should never be accessed directly.
 Euler :: struct {
 	angles: Vec3,
-	order: EulerOrder,
+	order:  EulerOrder,
 }
 
 // A 3D volume delimited by 2D clip planes.
@@ -127,7 +127,7 @@ Matrix :: struct {
 // The contents of the `graphene_plane_t` are private, and should not be
 // modified directly.
 Plane :: struct {
-	normal: Vec3,
+	normal:   Vec3,
 	constant: c.float,
 }
 
@@ -173,7 +173,7 @@ Quaternion :: struct {
 // The contents of the `graphene_ray_t` structure are private, and should not
 // be modified directly.
 Ray :: struct {
-	origin: Vec3,
+	origin:    Vec3,
 	direction: Vec3,
 }
 
@@ -193,7 +193,7 @@ Rect :: struct {
 	// the coordinates of the origin of the rectangle
 	origin: Point,
 	// the size of the rectangle
-	size: Size,
+	size:   Size,
 }
 
 Simd4F :: struct {
@@ -213,7 +213,7 @@ Simd4X4F :: struct {
 // A size.
 Size :: struct {
 	// the width
-	width: c.float,
+	width:  c.float,
 	// the height
 	height: c.float,
 }
@@ -226,8 +226,8 @@ Sphere :: struct {
 
 // A triangle.
 Triangle :: struct {
-	a: Vec3,
-	b: Vec3,
+	a:  Vec3,
+	b:  Vec3,
 	c_: Vec3,
 }
 
@@ -2203,4 +2203,3 @@ foreign lib {
 	@(link_name = "graphene_vec4_zero")
 	graphene_vec4_zero :: proc() -> ^Vec4 ---
 }
-

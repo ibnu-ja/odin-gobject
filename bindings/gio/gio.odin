@@ -1,8 +1,8 @@
 package gio
 
-import "core:c"
 import glib "../glib"
 import gobject "../gobject"
+import "core:c"
 
 // An enumeration for well-known message buses.
 BusType :: enum c.int {
@@ -1563,7 +1563,15 @@ TlsCertificateFlags_Flag :: enum c.int {
 }
 TlsCertificateFlags :: bit_set[TlsCertificateFlags_Flag;c.uint]
 TlsCertificateFlags_NO_FLAGS :: TlsCertificateFlags{}
-TlsCertificateFlags_VALIDATE_ALL :: TlsCertificateFlags{.UNKNOWN_CA, .BAD_IDENTITY, .NOT_ACTIVATED, .EXPIRED, .REVOKED, .INSECURE, .GENERIC_ERROR}
+TlsCertificateFlags_VALIDATE_ALL :: TlsCertificateFlags {
+	.UNKNOWN_CA,
+	.BAD_IDENTITY,
+	.NOT_ACTIVATED,
+	.EXPIRED,
+	.REVOKED,
+	.INSECURE,
+	.GENERIC_ERROR,
+}
 
 // Flags for g_tls_interaction_request_certificate(),
 // g_tls_interaction_request_certificate_async(), and
@@ -1619,33 +1627,66 @@ TlsPasswordFlags_NONE :: TlsPasswordFlags{}
 // The asynchronous operation is guaranteed to have held a reference to
 // @source_object from the time when the `*_async()` function was called, until
 // after this callback returns.
-AsyncReadyCallback :: #type proc "c" (source_object: ^gobject.Object, res: ^AsyncResult, data: rawptr)
+AsyncReadyCallback :: #type proc "c" (
+	source_object: ^gobject.Object,
+	res: ^AsyncResult,
+	data: rawptr,
+)
 
 // Invoked when a connection to a message bus has been obtained.
-BusAcquiredCallback :: #type proc "c" (connection: ^DBusConnection, name: cstring, user_data: rawptr)
+BusAcquiredCallback :: #type proc "c" (
+	connection: ^DBusConnection,
+	name: cstring,
+	user_data: rawptr,
+)
 
 // Invoked when the name is acquired.
-BusNameAcquiredCallback :: #type proc "c" (connection: ^DBusConnection, name: cstring, user_data: rawptr)
+BusNameAcquiredCallback :: #type proc "c" (
+	connection: ^DBusConnection,
+	name: cstring,
+	user_data: rawptr,
+)
 
 // Invoked when the name being watched is known to have to have an owner.
-BusNameAppearedCallback :: #type proc "c" (connection: ^DBusConnection, name: cstring, name_owner: cstring, user_data: rawptr)
+BusNameAppearedCallback :: #type proc "c" (
+	connection: ^DBusConnection,
+	name: cstring,
+	name_owner: cstring,
+	user_data: rawptr,
+)
 
 // Invoked when the name is lost or @connection has been closed.
-BusNameLostCallback :: #type proc "c" (connection: ^DBusConnection, name: cstring, user_data: rawptr)
+BusNameLostCallback :: #type proc "c" (
+	connection: ^DBusConnection,
+	name: cstring,
+	user_data: rawptr,
+)
 
 // Invoked when the name being watched is known not to have to have an owner.
 //
 // This is also invoked when the #GDBusConnection on which the watch was
 // established has been closed.  In that case, @connection will be
 // %NULL.
-BusNameVanishedCallback :: #type proc "c" (connection: ^DBusConnection, name: cstring, user_data: rawptr)
+BusNameVanishedCallback :: #type proc "c" (
+	connection: ^DBusConnection,
+	name: cstring,
+	user_data: rawptr,
+)
 
 // This is the function type of the callback used for the #GSource
 // returned by g_cancellable_source_new().
 CancellableSourceFunc :: #type proc "c" (cancellable: ^Cancellable, data: rawptr) -> b32
 
 // The type of the @get_property function in #GDBusInterfaceVTable.
-DBusInterfaceGetPropertyFunc :: #type proc "c" (connection: ^DBusConnection, sender: cstring, object_path: cstring, interface_name: cstring, property_name: cstring, error_: ^^glib.Error, user_data: rawptr) -> ^glib.Variant
+DBusInterfaceGetPropertyFunc :: #type proc "c" (
+	connection: ^DBusConnection,
+	sender: cstring,
+	object_path: cstring,
+	interface_name: cstring,
+	property_name: cstring,
+	error_: ^^glib.Error,
+	user_data: rawptr,
+) -> ^glib.Variant
 
 // The type of the @method_call function in #GDBusInterfaceVTable.
 //
@@ -1655,10 +1696,28 @@ DBusInterfaceGetPropertyFunc :: #type proc "c" (connection: ^DBusConnection, sen
 // Otherwise, behaviour is implementation defined. See the
 // [D-Bus specification](https://dbus.freedesktop.org/doc/dbus-specification.html#message-protocol-types-method).
 // It is recommended to return [error@Gio.DBusError.UNKNOWN_METHOD].
-DBusInterfaceMethodCallFunc :: #type proc "c" (connection: ^DBusConnection, sender: cstring, object_path: cstring, interface_name: cstring, method_name: cstring, parameters: ^glib.Variant, invocation: ^DBusMethodInvocation, user_data: rawptr)
+DBusInterfaceMethodCallFunc :: #type proc "c" (
+	connection: ^DBusConnection,
+	sender: cstring,
+	object_path: cstring,
+	interface_name: cstring,
+	method_name: cstring,
+	parameters: ^glib.Variant,
+	invocation: ^DBusMethodInvocation,
+	user_data: rawptr,
+)
 
 // The type of the @set_property function in #GDBusInterfaceVTable.
-DBusInterfaceSetPropertyFunc :: #type proc "c" (connection: ^DBusConnection, sender: cstring, object_path: cstring, interface_name: cstring, property_name: cstring, value: ^glib.Variant, error_: ^^glib.Error, user_data: rawptr) -> b32
+DBusInterfaceSetPropertyFunc :: #type proc "c" (
+	connection: ^DBusConnection,
+	sender: cstring,
+	object_path: cstring,
+	interface_name: cstring,
+	property_name: cstring,
+	value: ^glib.Variant,
+	error_: ^^glib.Error,
+	user_data: rawptr,
+) -> b32
 
 // Signature for function used in g_dbus_connection_add_filter().
 //
@@ -1719,7 +1778,12 @@ DBusInterfaceSetPropertyFunc :: #type proc "c" (connection: ^DBusConnection, sen
 // logged to standard error. Applications can
 // check this ahead of time using g_dbus_message_to_blob() passing a
 // #GDBusCapabilityFlags value obtained from @connection.
-DBusMessageFilterFunction :: #type proc "c" (connection: ^DBusConnection, message: ^DBusMessage, incoming: b32, user_data: rawptr) -> ^DBusMessage
+DBusMessageFilterFunction :: #type proc "c" (
+	connection: ^DBusConnection,
+	message: ^DBusMessage,
+	incoming: b32,
+	user_data: rawptr,
+) -> ^DBusMessage
 
 // Function signature for a function used to determine the #GType to
 // use for an interface proxy (if @interface_name is not %NULL) or
@@ -1728,16 +1792,37 @@ DBusMessageFilterFunction :: #type proc "c" (connection: ^DBusConnection, messag
 // This function is called in the thread-default main context
 // (see [method@GLib.MainContext.push_thread_default])
 // that @manager was constructed in.
-DBusProxyTypeFunc :: #type proc "c" (manager: ^DBusObjectManagerClient, object_path: cstring, interface_name: cstring, data: rawptr) -> c.size_t
+DBusProxyTypeFunc :: #type proc "c" (
+	manager: ^DBusObjectManagerClient,
+	object_path: cstring,
+	interface_name: cstring,
+	data: rawptr,
+) -> c.size_t
 
 // Signature for callback function used in g_dbus_connection_signal_subscribe().
-DBusSignalCallback :: #type proc "c" (connection: ^DBusConnection, sender_name: cstring, object_path: cstring, interface_name: cstring, signal_name: cstring, parameters: ^glib.Variant, user_data: rawptr)
+DBusSignalCallback :: #type proc "c" (
+	connection: ^DBusConnection,
+	sender_name: cstring,
+	object_path: cstring,
+	interface_name: cstring,
+	signal_name: cstring,
+	parameters: ^glib.Variant,
+	user_data: rawptr,
+)
 
 // The type of the @dispatch function in #GDBusSubtreeVTable.
 //
 // Subtrees are flat.  @node, if non-%NULL, is always exactly one
 // segment of the object path (ie: it never contains a slash).
-DBusSubtreeDispatchFunc :: #type proc "c" (connection: ^DBusConnection, sender: cstring, object_path: cstring, interface_name: cstring, node: cstring, out_user_data: ^rawptr, user_data: rawptr) -> ^DBusInterfaceVTable
+DBusSubtreeDispatchFunc :: #type proc "c" (
+	connection: ^DBusConnection,
+	sender: cstring,
+	object_path: cstring,
+	interface_name: cstring,
+	node: cstring,
+	out_user_data: ^rawptr,
+	user_data: rawptr,
+) -> ^DBusInterfaceVTable
 
 // The type of the @enumerate function in #GDBusSubtreeVTable.
 //
@@ -1750,7 +1835,12 @@ DBusSubtreeDispatchFunc :: #type proc "c" (connection: ^DBusConnection, sender: 
 // contain the `/` character.
 //
 // The return value will be freed with g_strfreev().
-DBusSubtreeEnumerateFunc :: #type proc "c" (connection: ^DBusConnection, sender: cstring, object_path: cstring, user_data: rawptr) -> [^]cstring
+DBusSubtreeEnumerateFunc :: #type proc "c" (
+	connection: ^DBusConnection,
+	sender: cstring,
+	object_path: cstring,
+	user_data: rawptr,
+) -> [^]cstring
 
 // The type of the @introspect function in #GDBusSubtreeVTable.
 //
@@ -1770,11 +1860,21 @@ DBusSubtreeEnumerateFunc :: #type proc "c" (connection: ^DBusConnection, sender:
 // items is that the standard DBus interfaces will returned to the
 // remote introspector in the empty array case, but not in the %NULL
 // case.
-DBusSubtreeIntrospectFunc :: #type proc "c" (connection: ^DBusConnection, sender: cstring, object_path: cstring, node: cstring, user_data: rawptr) -> [^]^DBusInterfaceInfo
+DBusSubtreeIntrospectFunc :: #type proc "c" (
+	connection: ^DBusConnection,
+	sender: cstring,
+	object_path: cstring,
+	node: cstring,
+	user_data: rawptr,
+) -> [^]^DBusInterfaceInfo
 
 // This is the function type of the callback used for the #GSource
 // returned by g_datagram_based_create_source().
-DatagramBasedSourceFunc :: #type proc "c" (datagram_based: ^DatagramBased, condition: glib.IOCondition, data: rawptr) -> b32
+DatagramBasedSourceFunc :: #type proc "c" (
+	datagram_based: ^DatagramBased,
+	condition: glib.IOCondition,
+	data: rawptr,
+) -> b32
 
 // This callback type is used by g_file_measure_disk_usage() to make
 // periodic progress reports when measuring the amount of disk spaced
@@ -1803,7 +1903,13 @@ DatagramBasedSourceFunc :: #type proc "c" (datagram_based: ^DatagramBased, condi
 //
 // The last progress callback may or may not be equal to the final
 // result.  Always check the async result to get the final value.
-FileMeasureProgressCallback :: #type proc "c" (reporting: b32, current_size: u64, num_dirs: u64, num_files: u64, data: rawptr)
+FileMeasureProgressCallback :: #type proc "c" (
+	reporting: b32,
+	current_size: u64,
+	num_dirs: u64,
+	num_files: u64,
+	data: rawptr,
+)
 
 // When doing file operations that may take a while, such as moving
 // a file or copying a file, a progress callback is used to pass how
@@ -1814,13 +1920,21 @@ FileProgressCallback :: #type proc "c" (current_num_bytes: i64, total_num_bytes:
 // it may become necessary to determine if any more data from the file should be loaded.
 // A #GFileReadMoreCallback function facilitates this by returning %TRUE if more data
 // should be read, or %FALSE otherwise.
-FileReadMoreCallback :: #type proc "c" (file_contents: cstring, file_size: i64, callback_data: rawptr) -> b32
+FileReadMoreCallback :: #type proc "c" (
+	file_contents: cstring,
+	file_size: i64,
+	callback_data: rawptr,
+) -> b32
 
 // I/O Job function.
 //
 // Long-running jobs should periodically check the @cancellable
 // to see if they have been cancelled.
-IOSchedulerJobFunc :: #type proc "c" (job: ^IOSchedulerJob, cancellable: ^Cancellable, data: rawptr) -> b32
+IOSchedulerJobFunc :: #type proc "c" (
+	job: ^IOSchedulerJob,
+	cancellable: ^Cancellable,
+	data: rawptr,
+) -> b32
 
 // This is the function type of the callback used for the #GSource
 // returned by g_pollable_input_stream_create_source() and
@@ -1837,11 +1951,19 @@ ReallocFunc :: #type proc "c" (data: rawptr, size: c.size_t) -> rawptr
 // to an object property.
 //
 // The @value is already initialized to hold values of the appropriate type.
-SettingsBindGetMapping :: #type proc "c" (value: ^gobject.Value, variant: ^glib.Variant, user_data: rawptr) -> b32
+SettingsBindGetMapping :: #type proc "c" (
+	value: ^gobject.Value,
+	variant: ^glib.Variant,
+	user_data: rawptr,
+) -> b32
 
 // The type for the function that is used to convert an object property
 // value to a [struct@GLib.Variant] for storing it in [class@Gio.Settings].
-SettingsBindSetMapping :: #type proc "c" (value: ^gobject.Value, expected_type: ^glib.VariantType, user_data: rawptr) -> ^glib.Variant
+SettingsBindSetMapping :: #type proc "c" (
+	value: ^gobject.Value,
+	expected_type: ^glib.VariantType,
+	user_data: rawptr,
+) -> ^glib.Variant
 
 // The type of the function that is used to convert from a value stored
 // in a [class@Gio.Settings] to a value that is useful to the application.
@@ -1853,15 +1975,27 @@ SettingsBindSetMapping :: #type proc "c" (value: ^gobject.Value, expected_type: 
 // If @value is `NULL` then it means that the mapping function is being
 // given a ‘last chance’ to successfully return a valid value.  True
 // must be returned in this case.
-SettingsGetMapping :: #type proc "c" (value: ^glib.Variant, result: ^rawptr, user_data: rawptr) -> b32
+SettingsGetMapping :: #type proc "c" (
+	value: ^glib.Variant,
+	result: ^rawptr,
+	user_data: rawptr,
+) -> b32
 
 // Simple thread function that runs an asynchronous operation and
 // checks for cancellation.
-SimpleAsyncThreadFunc :: #type proc "c" (res: ^SimpleAsyncResult, object: ^gobject.Object, cancellable: ^Cancellable)
+SimpleAsyncThreadFunc :: #type proc "c" (
+	res: ^SimpleAsyncResult,
+	object: ^gobject.Object,
+	cancellable: ^Cancellable,
+)
 
 // This is the function type of the callback used for the #GSource
 // returned by g_socket_create_source().
-SocketSourceFunc :: #type proc "c" (socket: ^Socket, condition: glib.IOCondition, data: rawptr) -> b32
+SocketSourceFunc :: #type proc "c" (
+	socket: ^Socket,
+	condition: glib.IOCondition,
+	data: rawptr,
+) -> b32
 
 // The prototype for a task function to be run in a thread via
 // g_task_run_in_thread() or g_task_run_in_thread_sync().
@@ -1878,7 +2012,12 @@ SocketSourceFunc :: #type proc "c" (socket: ^Socket, condition: glib.IOCondition
 // Other than in that case, @task will be completed when the
 // #GTaskThreadFunc returns, not when it calls a
 // `g_task_return_` function.
-TaskThreadFunc :: #type proc "c" (task: ^Task, source_object: ^gobject.Object, task_data: rawptr, cancellable: ^Cancellable)
+TaskThreadFunc :: #type proc "c" (
+	task: ^Task,
+	source_object: ^gobject.Object,
+	task_data: rawptr,
+	cancellable: ^Cancellable,
+)
 
 // This function type is used by g_vfs_register_uri_scheme() to make it
 // possible for a client to associate a URI scheme to a different #GFile
@@ -1900,14 +2039,18 @@ VfsFileLookupFunc :: #type proc "c" (vfs: ^Vfs, identifier: cstring, user_data: 
 // See [method@Gio.ActionMap.add_action_entries] for an example.
 ActionEntry :: struct {
 	// the name of the action
-	name: cstring,
+	name:           cstring,
 	// the callback to connect to the "activate" signal of the action.
 	//   Since GLib 2.40, this can be `NULL` for stateful actions, in which case
 	//   the default handler is used. For boolean-stated actions with no
 	//   parameter, this is a toggle. For other state types (and parameter type
 	//   equal to the state type) this will be a function that just calls
 	//   @change_state (which you should provide).
-	activate: #type proc "c" (action: ^SimpleAction, parameter: ^glib.Variant, user_data: rawptr),
+	activate:       #type proc "c" (
+		action: ^SimpleAction,
+		parameter: ^glib.Variant,
+		user_data: rawptr,
+	),
 	// the type of the parameter that must be passed to the
 	//   activate function for this action, given as a single GVariant type string
 	//   (or `NULL` for no parameter)
@@ -1916,78 +2059,124 @@ ActionEntry :: struct {
 	//   [GVariant text format](../glib/gvariant-text-format.html).  The state is parsed
 	//   with no extra type information, so type tags must be added to the string
 	//   if they are necessary.  Stateless actions should give `NULL` here.
-	state: cstring,
+	state:          cstring,
 	// the callback to connect to the "change-state" signal of the
 	//   action.  All stateful actions should provide a handler here; stateless
 	//   actions should not.
-	change_state: #type proc "c" (action: ^SimpleAction, value: ^glib.Variant, user_data: rawptr),
-	padding: [3]c.size_t,
+	change_state:   #type proc "c" (
+		action: ^SimpleAction,
+		value: ^glib.Variant,
+		user_data: rawptr,
+	),
+	padding:        [3]c.size_t,
 }
 
 // The virtual function table for [type@Gio.ActionGroup].
 ActionGroupInterface :: struct {
-	g_iface: gobject.TypeInterface,
+	g_iface:                   gobject.TypeInterface,
 	// the virtual function pointer for [method@Gio.ActionGroup.has_action]
-	has_action: #type proc "c" (action_group: ^ActionGroup, action_name: cstring) -> b32,
+	has_action:                #type proc "c" (
+		action_group: ^ActionGroup,
+		action_name: cstring,
+	) -> b32,
 	// the virtual function pointer for [method@Gio.ActionGroup.list_actions]
-	list_actions: #type proc "c" (action_group: ^ActionGroup) -> [^]cstring,
+	list_actions:              #type proc "c" (action_group: ^ActionGroup) -> [^]cstring,
 	// the virtual function pointer for [method@Gio.ActionGroup.get_action_enabled]
-	get_action_enabled: #type proc "c" (action_group: ^ActionGroup, action_name: cstring) -> b32,
+	get_action_enabled:        #type proc "c" (
+		action_group: ^ActionGroup,
+		action_name: cstring,
+	) -> b32,
 	// the virtual function pointer for [method@Gio.ActionGroup.get_action_parameter_type]
-	get_action_parameter_type: #type proc "c" (action_group: ^ActionGroup, action_name: cstring) -> ^glib.VariantType,
+	get_action_parameter_type: #type proc "c" (
+		action_group: ^ActionGroup,
+		action_name: cstring,
+	) -> ^glib.VariantType,
 	// the virtual function pointer for [method@Gio.ActionGroup.get_action_state_type]
-	get_action_state_type: #type proc "c" (action_group: ^ActionGroup, action_name: cstring) -> ^glib.VariantType,
+	get_action_state_type:     #type proc "c" (
+		action_group: ^ActionGroup,
+		action_name: cstring,
+	) -> ^glib.VariantType,
 	// the virtual function pointer for [method@Gio.ActionGroup.get_action_state_hint]
-	get_action_state_hint: #type proc "c" (action_group: ^ActionGroup, action_name: cstring) -> ^glib.Variant,
+	get_action_state_hint:     #type proc "c" (
+		action_group: ^ActionGroup,
+		action_name: cstring,
+	) -> ^glib.Variant,
 	// the virtual function pointer for [method@Gio.ActionGroup.get_action_state]
-	get_action_state: #type proc "c" (action_group: ^ActionGroup, action_name: cstring) -> ^glib.Variant,
+	get_action_state:          #type proc "c" (
+		action_group: ^ActionGroup,
+		action_name: cstring,
+	) -> ^glib.Variant,
 	// the virtual function pointer for [method@Gio.ActionGroup.change_action_state]
-	change_action_state: #type proc "c" (action_group: ^ActionGroup, action_name: cstring, value: ^glib.Variant),
+	change_action_state:       #type proc "c" (
+		action_group: ^ActionGroup,
+		action_name: cstring,
+		value: ^glib.Variant,
+	),
 	// the virtual function pointer for [method@Gio.ActionGroup.activate_action]
-	activate_action: #type proc "c" (action_group: ^ActionGroup, action_name: cstring, parameter: ^glib.Variant),
+	activate_action:           #type proc "c" (
+		action_group: ^ActionGroup,
+		action_name: cstring,
+		parameter: ^glib.Variant,
+	),
 	// the class closure for the [signal@Gio.ActionGroup::action-added] signal
-	action_added: #type proc "c" (action_group: ^ActionGroup, action_name: cstring),
+	action_added:              #type proc "c" (action_group: ^ActionGroup, action_name: cstring),
 	// the class closure for the [signal@Gio.ActionGroup::action-removed] signal
-	action_removed: #type proc "c" (action_group: ^ActionGroup, action_name: cstring),
+	action_removed:            #type proc "c" (action_group: ^ActionGroup, action_name: cstring),
 	// the class closure for the [signal@Gio.ActionGroup::action-enabled-changed] signal
-	action_enabled_changed: #type proc "c" (action_group: ^ActionGroup, action_name: cstring, enabled: b32),
+	action_enabled_changed:    #type proc "c" (
+		action_group: ^ActionGroup,
+		action_name: cstring,
+		enabled: b32,
+	),
 	// the class closure for the [signal@Gio.ActionGroup::action-enabled-changed] signal
-	action_state_changed: #type proc "c" (action_group: ^ActionGroup, action_name: cstring, state: ^glib.Variant),
+	action_state_changed:      #type proc "c" (
+		action_group: ^ActionGroup,
+		action_name: cstring,
+		state: ^glib.Variant,
+	),
 	// the virtual function pointer for [method@Gio.ActionGroup.query_action]
-	query_action: #type proc "c" (action_group: ^ActionGroup, action_name: cstring, enabled: ^b32, parameter_type: ^^glib.VariantType, state_type: ^^glib.VariantType, state_hint: ^^glib.Variant, state: ^^glib.Variant) -> b32,
+	query_action:              #type proc "c" (
+		action_group: ^ActionGroup,
+		action_name: cstring,
+		enabled: ^b32,
+		parameter_type: ^^glib.VariantType,
+		state_type: ^^glib.VariantType,
+		state_hint: ^^glib.Variant,
+		state: ^^glib.Variant,
+	) -> b32,
 }
 
 // The virtual function table for [type@Gio.Action].
 ActionInterface :: struct {
-	g_iface: gobject.TypeInterface,
+	g_iface:            gobject.TypeInterface,
 	// the virtual function pointer for [method@Gio.Action.get_name]
-	get_name: #type proc "c" (action: ^Action) -> cstring,
+	get_name:           #type proc "c" (action: ^Action) -> cstring,
 	// the virtual function pointer for [method@Gio.Action.get_parameter_type]
 	get_parameter_type: #type proc "c" (action: ^Action) -> ^glib.VariantType,
 	// the virtual function pointer for [method@Gio.Action.get_state_type]
-	get_state_type: #type proc "c" (action: ^Action) -> ^glib.VariantType,
+	get_state_type:     #type proc "c" (action: ^Action) -> ^glib.VariantType,
 	// the virtual function pointer for [method@Gio.Action.get_state_hint]
-	get_state_hint: #type proc "c" (action: ^Action) -> ^glib.Variant,
+	get_state_hint:     #type proc "c" (action: ^Action) -> ^glib.Variant,
 	// the virtual function pointer for [method@Gio.Action.get_enabled]
-	get_enabled: #type proc "c" (action: ^Action) -> b32,
+	get_enabled:        #type proc "c" (action: ^Action) -> b32,
 	// the virtual function pointer for [method@Gio.Action.get_state]
-	get_state: #type proc "c" (action: ^Action) -> ^glib.Variant,
+	get_state:          #type proc "c" (action: ^Action) -> ^glib.Variant,
 	// the virtual function pointer for [method@Gio.Action.change_state]
-	change_state: #type proc "c" (action: ^Action, value: ^glib.Variant),
+	change_state:       #type proc "c" (action: ^Action, value: ^glib.Variant),
 	// the virtual function pointer for [method@Gio.Action.activate].  Note that [type@Gio.Action] does not have an
 	//            'activate' signal but that implementations of it may have one.
-	activate: #type proc "c" (action: ^Action, parameter: ^glib.Variant),
+	activate:           #type proc "c" (action: ^Action, parameter: ^glib.Variant),
 }
 
 // The virtual function table for [iface@Gio.ActionMap].
 ActionMapInterface :: struct {
-	g_iface: gobject.TypeInterface,
+	g_iface:       gobject.TypeInterface,
 	// the virtual function pointer for
 	//   [method@Gio.ActionMap.lookup_action]
 	lookup_action: #type proc "c" (action_map: ^ActionMap, action_name: cstring) -> ^Action,
 	// the virtual function pointer for
 	//   [method@Gio.ActionMap.add_action]
-	add_action: #type proc "c" (action_map: ^ActionMap, action: ^Action),
+	add_action:    #type proc "c" (action_map: ^ActionMap, action: ^Action),
 	// the virtual function pointer for
 	//   [method@Gio.ActionMap.remove_action]
 	remove_action: #type proc "c" (action_map: ^ActionMap, action_name: cstring),
@@ -1996,130 +2185,205 @@ ActionMapInterface :: struct {
 // Application Information interface, for operating system portability.
 AppInfoIface :: struct {
 	// The parent interface.
-	g_iface: gobject.TypeInterface,
+	g_iface:                      gobject.TypeInterface,
 	// Copies a [iface@Gio.AppInfo].
-	dup: #type proc "c" (appinfo: ^AppInfo) -> ^AppInfo,
+	dup:                          #type proc "c" (appinfo: ^AppInfo) -> ^AppInfo,
 	// Checks two [iface@Gio.AppInfo]s for equality.
-	equal: #type proc "c" (appinfo1: ^AppInfo, appinfo2: ^AppInfo) -> b32,
+	equal:                        #type proc "c" (appinfo1: ^AppInfo, appinfo2: ^AppInfo) -> b32,
 	// Gets a string identifier for a [iface@Gio.AppInfo].
-	get_id: #type proc "c" (appinfo: ^AppInfo) -> cstring,
+	get_id:                       #type proc "c" (appinfo: ^AppInfo) -> cstring,
 	// Gets the name of the application for a [iface@Gio.AppInfo].
-	get_name: #type proc "c" (appinfo: ^AppInfo) -> cstring,
+	get_name:                     #type proc "c" (appinfo: ^AppInfo) -> cstring,
 	// Gets a short description for the application described by
 	//   the [iface@Gio.AppInfo].
-	get_description: #type proc "c" (appinfo: ^AppInfo) -> cstring,
+	get_description:              #type proc "c" (appinfo: ^AppInfo) -> cstring,
 	// Gets the executable name for the [iface@Gio.AppInfo].
-	get_executable: #type proc "c" (appinfo: ^AppInfo) -> cstring,
+	get_executable:               #type proc "c" (appinfo: ^AppInfo) -> cstring,
 	// Gets the [iface@Gio.Icon] for the [iface@Gio.AppInfo].
-	get_icon: #type proc "c" (appinfo: ^AppInfo) -> ^Icon,
+	get_icon:                     #type proc "c" (appinfo: ^AppInfo) -> ^Icon,
 	// Launches an application specified by the [iface@Gio.AppInfo].
-	launch: #type proc "c" (appinfo: ^AppInfo, files: ^glib.List, context_: ^AppLaunchContext, error_: ^^glib.Error) -> b32,
+	launch:                       #type proc "c" (
+		appinfo: ^AppInfo,
+		files: ^glib.List,
+		context_: ^AppLaunchContext,
+		error_: ^^glib.Error,
+	) -> b32,
 	// Indicates whether the application specified supports
 	//   launching URIs.
-	supports_uris: #type proc "c" (appinfo: ^AppInfo) -> b32,
+	supports_uris:                #type proc "c" (appinfo: ^AppInfo) -> b32,
 	// Indicates whether the application specified accepts
 	//   filename arguments.
-	supports_files: #type proc "c" (appinfo: ^AppInfo) -> b32,
+	supports_files:               #type proc "c" (appinfo: ^AppInfo) -> b32,
 	// Launches an application with a list of URIs.
-	launch_uris: #type proc "c" (appinfo: ^AppInfo, uris: ^glib.List, context_: ^AppLaunchContext, error_: ^^glib.Error) -> b32,
+	launch_uris:                  #type proc "c" (
+		appinfo: ^AppInfo,
+		uris: ^glib.List,
+		context_: ^AppLaunchContext,
+		error_: ^^glib.Error,
+	) -> b32,
 	// Returns whether an application should be shown (e.g. when
 	//   getting a list of installed applications).
 	//   [FreeDesktop.Org Startup Notification Specification](http://standards.freedesktop.org/startup-notification-spec/startup-notification-latest.txt).
-	should_show: #type proc "c" (appinfo: ^AppInfo) -> b32,
+	should_show:                  #type proc "c" (appinfo: ^AppInfo) -> b32,
 	// Sets an application as default for a given content
 	//   type.
-	set_as_default_for_type: #type proc "c" (appinfo: ^AppInfo, content_type: cstring, error_: ^^glib.Error) -> b32,
+	set_as_default_for_type:      #type proc "c" (
+		appinfo: ^AppInfo,
+		content_type: cstring,
+		error_: ^^glib.Error,
+	) -> b32,
 	// Sets an application as default for a given
 	//   file extension.
-	set_as_default_for_extension: #type proc "c" (appinfo: ^AppInfo, extension: cstring, error_: ^^glib.Error) -> b32,
+	set_as_default_for_extension: #type proc "c" (
+		appinfo: ^AppInfo,
+		extension: cstring,
+		error_: ^^glib.Error,
+	) -> b32,
 	// Adds to the [iface@Gio.AppInfo] information about
 	//   supported file types.
-	add_supports_type: #type proc "c" (appinfo: ^AppInfo, content_type: cstring, error_: ^^glib.Error) -> b32,
+	add_supports_type:            #type proc "c" (
+		appinfo: ^AppInfo,
+		content_type: cstring,
+		error_: ^^glib.Error,
+	) -> b32,
 	// Checks for support for removing supported file
 	//   types from a [iface@Gio.AppInfo].
-	can_remove_supports_type: #type proc "c" (appinfo: ^AppInfo) -> b32,
+	can_remove_supports_type:     #type proc "c" (appinfo: ^AppInfo) -> b32,
 	// Removes a supported application type from a
 	//   [iface@Gio.AppInfo].
-	remove_supports_type: #type proc "c" (appinfo: ^AppInfo, content_type: cstring, error_: ^^glib.Error) -> b32,
+	remove_supports_type:         #type proc "c" (
+		appinfo: ^AppInfo,
+		content_type: cstring,
+		error_: ^^glib.Error,
+	) -> b32,
 	// Checks if a [iface@Gio.AppInfo] can be deleted. (Since 2.20)
-	can_delete: #type proc "c" (appinfo: ^AppInfo) -> b32,
+	can_delete:                   #type proc "c" (appinfo: ^AppInfo) -> b32,
 	// Deletes a [iface@Gio.AppInfo]. (Since 2.20)
-	do_delete: #type proc "c" (appinfo: ^AppInfo) -> b32,
+	do_delete:                    #type proc "c" (appinfo: ^AppInfo) -> b32,
 	// Gets the commandline for the [iface@Gio.AppInfo].
 	//   (Since 2.20)
-	get_commandline: #type proc "c" (appinfo: ^AppInfo) -> cstring,
+	get_commandline:              #type proc "c" (appinfo: ^AppInfo) -> cstring,
 	// Gets the display name for the [iface@Gio.AppInfo].
 	//   (Since 2.24)
-	get_display_name: #type proc "c" (appinfo: ^AppInfo) -> cstring,
+	get_display_name:             #type proc "c" (appinfo: ^AppInfo) -> cstring,
 	// Sets the application as the last used. See
 	//   [method@Gio.AppInfo.set_as_last_used_for_type].
-	set_as_last_used_for_type: #type proc "c" (appinfo: ^AppInfo, content_type: cstring, error_: ^^glib.Error) -> b32,
+	set_as_last_used_for_type:    #type proc "c" (
+		appinfo: ^AppInfo,
+		content_type: cstring,
+		error_: ^^glib.Error,
+	) -> b32,
 	// Retrieves the list of content types that @app_info
 	//   claims to support.
-	get_supported_types: #type proc "c" (appinfo: ^AppInfo) -> [^]cstring,
+	get_supported_types:          #type proc "c" (appinfo: ^AppInfo) -> [^]cstring,
 	// Asynchronously launches an application with a list of
 	//   URIs. (Since: 2.60)
-	launch_uris_async: #type proc "c" (appinfo: ^AppInfo, uris: ^glib.List, context_: ^AppLaunchContext, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
+	launch_uris_async:            #type proc "c" (
+		appinfo: ^AppInfo,
+		uris: ^glib.List,
+		context_: ^AppLaunchContext,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
 	// Finishes an operation started with @launch_uris_async.
 	//   (Since: 2.60)
-	launch_uris_finish: #type proc "c" (appinfo: ^AppInfo, result: ^AsyncResult, error_: ^^glib.Error) -> b32,
+	launch_uris_finish:           #type proc "c" (
+		appinfo: ^AppInfo,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> b32,
 }
 
 AppLaunchContextClass :: struct {
-	parent_class: gobject.ObjectClass,
-	get_display: #type proc "c" (context_: ^AppLaunchContext, info: ^AppInfo, files: ^glib.List) -> cstring,
-	get_startup_notify_id: #type proc "c" (context_: ^AppLaunchContext, info: ^AppInfo, files: ^glib.List) -> cstring,
-	launch_failed: #type proc "c" (context_: ^AppLaunchContext, startup_notify_id: cstring),
-	launched: #type proc "c" (context_: ^AppLaunchContext, info: ^AppInfo, platform_data: ^glib.Variant),
-	launch_started: #type proc "c" (context_: ^AppLaunchContext, info: ^AppInfo, platform_data: ^glib.Variant),
-	_g_reserved1: #type proc "c" (),
-	_g_reserved2: #type proc "c" (),
-	_g_reserved3: #type proc "c" (),
+	parent_class:          gobject.ObjectClass,
+	get_display:           #type proc "c" (
+		context_: ^AppLaunchContext,
+		info: ^AppInfo,
+		files: ^glib.List,
+	) -> cstring,
+	get_startup_notify_id: #type proc "c" (
+		context_: ^AppLaunchContext,
+		info: ^AppInfo,
+		files: ^glib.List,
+	) -> cstring,
+	launch_failed:         #type proc "c" (
+		context_: ^AppLaunchContext,
+		startup_notify_id: cstring,
+	),
+	launched:              #type proc "c" (
+		context_: ^AppLaunchContext,
+		info: ^AppInfo,
+		platform_data: ^glib.Variant,
+	),
+	launch_started:        #type proc "c" (
+		context_: ^AppLaunchContext,
+		info: ^AppInfo,
+		platform_data: ^glib.Variant,
+	),
+	_g_reserved1:          #type proc "c" (),
+	_g_reserved2:          #type proc "c" (),
+	_g_reserved3:          #type proc "c" (),
 }
 
 AppLaunchContextPrivate :: struct {}
 
 // Virtual function table for #GApplication.
 ApplicationClass :: struct {
-	parent_class: gobject.ObjectClass,
+	parent_class:         gobject.ObjectClass,
 	// invoked on the primary instance immediately after registration
-	startup: #type proc "c" (application: ^Application),
+	startup:              #type proc "c" (application: ^Application),
 	// invoked on the primary instance when an activation occurs
-	activate: #type proc "c" (application: ^Application),
+	activate:             #type proc "c" (application: ^Application),
 	// invoked on the primary instance when there are files to open
-	open: #type proc "c" (application: ^Application, files: [^]^File, n_files: c.int, hint: cstring),
+	open:                 #type proc "c" (
+		application: ^Application,
+		files: [^]^File,
+		n_files: c.int,
+		hint: cstring,
+	),
 	// invoked on the primary instance when a command-line is
 	//   not handled locally
-	command_line: #type proc "c" (application: ^Application, command_line: ^ApplicationCommandLine) -> c.int,
+	command_line:         #type proc "c" (
+		application: ^Application,
+		command_line: ^ApplicationCommandLine,
+	) -> c.int,
 	// invoked (locally). The virtual function has the chance
 	//     to inspect (and possibly replace) command line arguments. See
 	//     g_application_run() for more information. Also see the
 	//     #GApplication::handle-local-options signal, which is a simpler
 	//     alternative to handling some commandline options locally
-	local_command_line: #type proc "c" (application: ^Application, arguments: ^[^]^cstring, exit_status: ^c.int) -> b32,
+	local_command_line:   #type proc "c" (
+		application: ^Application,
+		arguments: ^[^]^cstring,
+		exit_status: ^c.int,
+	) -> b32,
 	// invoked on the primary instance before 'activate', 'open',
 	//     'command-line' or any action invocation, gets the 'platform data' from
 	//     the calling instance. Must chain up
-	before_emit: #type proc "c" (application: ^Application, platform_data: ^glib.Variant),
+	before_emit:          #type proc "c" (application: ^Application, platform_data: ^glib.Variant),
 	// invoked on the primary instance after 'activate', 'open',
 	//     'command-line' or any action invocation, gets the 'platform data' from
 	//     the calling instance. Must chain up
-	after_emit: #type proc "c" (application: ^Application, platform_data: ^glib.Variant),
+	after_emit:           #type proc "c" (application: ^Application, platform_data: ^glib.Variant),
 	// invoked (locally) to add 'platform data' to be sent to
 	//     the primary instance when activating, opening or invoking actions. Must chain up
-	add_platform_data: #type proc "c" (application: ^Application, builder: ^glib.VariantBuilder),
+	add_platform_data:    #type proc "c" (
+		application: ^Application,
+		builder: ^glib.VariantBuilder,
+	),
 	// Used to be invoked on the primary instance when the use
 	//     count of the application drops to zero (and after any inactivity
 	//     timeout, if requested). Not used anymore since 2.32
-	quit_mainloop: #type proc "c" (application: ^Application),
+	quit_mainloop:        #type proc "c" (application: ^Application),
 	// Used to be invoked on the primary instance from
 	//     g_application_run() if the use-count is non-zero. Since 2.32,
 	//     GApplication is iterating the main context directly and is not
 	//     using @run_mainloop anymore
-	run_mainloop: #type proc "c" (application: ^Application),
+	run_mainloop:         #type proc "c" (application: ^Application),
 	// invoked only on the registered primary instance immediately
 	//      after the main loop terminates
-	shutdown: #type proc "c" (application: ^Application),
+	shutdown:             #type proc "c" (application: ^Application),
 	// invoked locally during registration, if the application is
 	//     using its D-Bus backend. You can use this to export extra objects on the
 	//     bus, that need to exist before the application tries to own the bus name.
@@ -2127,28 +2391,40 @@ ApplicationClass :: struct {
 	//     object path that #GApplication will use to export its D-Bus API.
 	//     If this function returns %TRUE, registration will proceed; otherwise
 	//     registration will abort. Since: 2.34
-	dbus_register: #type proc "c" (application: ^Application, connection: ^DBusConnection, object_path: cstring, error_: ^^glib.Error) -> b32,
+	dbus_register:        #type proc "c" (
+		application: ^Application,
+		connection: ^DBusConnection,
+		object_path: cstring,
+		error_: ^^glib.Error,
+	) -> b32,
 	// invoked locally during unregistration, if the application
 	//     is using its D-Bus backend. Use this to undo anything done by
 	//     the @dbus_register vfunc. Since: 2.34
-	dbus_unregister: #type proc "c" (application: ^Application, connection: ^DBusConnection, object_path: cstring),
+	dbus_unregister:      #type proc "c" (
+		application: ^Application,
+		connection: ^DBusConnection,
+		object_path: cstring,
+	),
 	// invoked locally after the parsing of the commandline
 	//  options has occurred. Since: 2.40
-	handle_local_options: #type proc "c" (application: ^Application, options: ^glib.VariantDict) -> c.int,
+	handle_local_options: #type proc "c" (
+		application: ^Application,
+		options: ^glib.VariantDict,
+	) -> c.int,
 	// invoked when another instance is taking over the name. Since: 2.60
-	name_lost: #type proc "c" (application: ^Application) -> b32,
-	padding: [7]rawptr,
+	name_lost:            #type proc "c" (application: ^Application) -> b32,
+	padding:              [7]rawptr,
 }
 
 // The #GApplicationCommandLineClass-struct
 // contains private data only.
 ApplicationCommandLineClass :: struct {
-	parent_class: gobject.ObjectClass,
-	print_literal: #type proc "c" (cmdline: ^ApplicationCommandLine, message: cstring),
+	parent_class:     gobject.ObjectClass,
+	print_literal:    #type proc "c" (cmdline: ^ApplicationCommandLine, message: cstring),
 	printerr_literal: #type proc "c" (cmdline: ^ApplicationCommandLine, message: cstring),
-	get_stdin: #type proc "c" (cmdline: ^ApplicationCommandLine) -> ^InputStream,
-	done: #type proc "c" (cmdline: ^ApplicationCommandLine),
-	padding: [10]rawptr,
+	get_stdin:        #type proc "c" (cmdline: ^ApplicationCommandLine) -> ^InputStream,
+	done:             #type proc "c" (cmdline: ^ApplicationCommandLine),
+	padding:          [10]rawptr,
 }
 
 ApplicationCommandLinePrivate :: struct {}
@@ -2159,30 +2435,56 @@ ApplicationPrivate :: struct {}
 // initialization may fail.
 AsyncInitableIface :: struct {
 	// The parent interface.
-	g_iface: gobject.TypeInterface,
+	g_iface:     gobject.TypeInterface,
 	// Starts initialization of the object.
-	init_async: #type proc "c" (initable: ^AsyncInitable, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
+	init_async:  #type proc "c" (
+		initable: ^AsyncInitable,
+		io_priority: c.int,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
 	// Finishes initialization of the object.
-	init_finish: #type proc "c" (initable: ^AsyncInitable, res: ^AsyncResult, error_: ^^glib.Error) -> b32,
+	init_finish: #type proc "c" (
+		initable: ^AsyncInitable,
+		res: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> b32,
 }
 
 // Interface definition for [iface@Gio.AsyncResult].
 AsyncResultIface :: struct {
 	// The parent interface.
-	g_iface: gobject.TypeInterface,
+	g_iface:           gobject.TypeInterface,
 	// Gets the user data passed to the callback.
-	get_user_data: #type proc "c" (res: ^AsyncResult) -> rawptr,
+	get_user_data:     #type proc "c" (res: ^AsyncResult) -> rawptr,
 	// Gets the source object that issued the asynchronous operation.
 	get_source_object: #type proc "c" (res: ^AsyncResult) -> ^gobject.Object,
 	// Checks if a result is tagged with a particular source.
-	is_tagged: #type proc "c" (res: ^AsyncResult, source_tag: rawptr) -> b32,
+	is_tagged:         #type proc "c" (res: ^AsyncResult, source_tag: rawptr) -> b32,
 }
 
 BufferedInputStreamClass :: struct {
 	parent_class: FilterInputStreamClass,
-	fill: #type proc "c" (stream: ^BufferedInputStream, count: c.ssize_t, cancellable: ^Cancellable, error_: ^^glib.Error) -> c.ssize_t,
-	fill_async: #type proc "c" (stream: ^BufferedInputStream, count: c.ssize_t, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
-	fill_finish: #type proc "c" (stream: ^BufferedInputStream, result: ^AsyncResult, error_: ^^glib.Error) -> c.ssize_t,
+	fill:         #type proc "c" (
+		stream: ^BufferedInputStream,
+		count: c.ssize_t,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> c.ssize_t,
+	fill_async:   #type proc "c" (
+		stream: ^BufferedInputStream,
+		count: c.ssize_t,
+		io_priority: c.int,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
+	fill_finish:  #type proc "c" (
+		stream: ^BufferedInputStream,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> c.ssize_t,
 	_g_reserved1: #type proc "c" (),
 	_g_reserved2: #type proc "c" (),
 	_g_reserved3: #type proc "c" (),
@@ -2202,7 +2504,7 @@ BufferedOutputStreamPrivate :: struct {}
 
 CancellableClass :: struct {
 	parent_class: gobject.ObjectClass,
-	cancelled: #type proc "c" (cancellable: ^Cancellable),
+	cancelled:    #type proc "c" (cancellable: ^Cancellable),
 	_g_reserved1: #type proc "c" (),
 	_g_reserved2: #type proc "c" (),
 	_g_reserved3: #type proc "c" (),
@@ -2223,9 +2525,19 @@ ConverterIface :: struct {
 	// The parent interface.
 	g_iface: gobject.TypeInterface,
 	// Converts data.
-	convert: #type proc "c" (converter: ^Converter, inbuf: [^]u8, inbuf_size: c.size_t, outbuf: [^]u8, outbuf_size: c.size_t, flags: ConverterFlags, bytes_read: ^c.size_t, bytes_written: ^c.size_t, error_: ^^glib.Error) -> ConverterResult,
+	convert: #type proc "c" (
+		converter: ^Converter,
+		inbuf: [^]u8,
+		inbuf_size: c.size_t,
+		outbuf: [^]u8,
+		outbuf_size: c.size_t,
+		flags: ConverterFlags,
+		bytes_read: ^c.size_t,
+		bytes_written: ^c.size_t,
+		error_: ^^glib.Error,
+	) -> ConverterResult,
 	// Reverts the internal state of the converter to its initial state.
-	reset: #type proc "c" (converter: ^Converter),
+	reset:   #type proc "c" (converter: ^Converter),
 }
 
 ConverterInputStreamClass :: struct {
@@ -2260,11 +2572,11 @@ DBusActionGroupClass :: struct {
 // Information about an annotation.
 DBusAnnotationInfo :: struct {
 	// The reference count or -1 if statically allocated.
-	ref_count: c.int,
+	ref_count:   c.int,
 	// The name of the annotation, e.g. "org.freedesktop.DBus.Deprecated".
-	key: cstring,
+	key:         cstring,
 	// The value of the annotation.
-	value: cstring,
+	value:       cstring,
 	// A pointer to a %NULL-terminated array of pointers to #GDBusAnnotationInfo structures or %NULL if there are no annotations.
 	annotations: [^]^DBusAnnotationInfo,
 }
@@ -2272,11 +2584,11 @@ DBusAnnotationInfo :: struct {
 // Information about an argument for a method or a signal.
 DBusArgInfo :: struct {
 	// The reference count or -1 if statically allocated.
-	ref_count: c.int,
+	ref_count:   c.int,
 	// Name of the argument, e.g. @unix_user_id.
-	name: cstring,
+	name:        cstring,
 	// D-Bus signature of the argument (a single complete type).
-	signature: cstring,
+	signature:   cstring,
 	// A pointer to a %NULL-terminated array of pointers to #GDBusAnnotationInfo structures or %NULL if there are no annotations.
 	annotations: [^]^DBusAnnotationInfo,
 }
@@ -2284,7 +2596,7 @@ DBusArgInfo :: struct {
 // Struct used in [func@Gio.DBusError.register_error_domain].
 DBusErrorEntry :: struct {
 	// an error code
-	error_code: c.int,
+	error_code:      c.int,
 	// the D-Bus error name to associate with @error_code
 	dbus_error_name: cstring,
 }
@@ -2294,27 +2606,27 @@ DBusInterfaceIface :: struct {
 	// The parent interface.
 	parent_iface: gobject.TypeInterface,
 	// Returns a #GDBusInterfaceInfo. See g_dbus_interface_get_info().
-	get_info: #type proc "c" (interface_: ^DBusInterface) -> ^DBusInterfaceInfo,
+	get_info:     #type proc "c" (interface_: ^DBusInterface) -> ^DBusInterfaceInfo,
 	// Gets the enclosing #GDBusObject. See g_dbus_interface_get_object().
-	get_object: #type proc "c" (interface_: ^DBusInterface) -> ^DBusObject,
+	get_object:   #type proc "c" (interface_: ^DBusInterface) -> ^DBusObject,
 	// Sets the enclosing #GDBusObject. See g_dbus_interface_set_object().
-	set_object: #type proc "c" (interface_: ^DBusInterface, object: ^DBusObject),
+	set_object:   #type proc "c" (interface_: ^DBusInterface, object: ^DBusObject),
 	// Gets a reference to the enclosing #GDBusObject. See g_dbus_interface_dup_object(). Added in 2.32.
-	dup_object: #type proc "c" (interface_: ^DBusInterface) -> ^DBusObject,
+	dup_object:   #type proc "c" (interface_: ^DBusInterface) -> ^DBusObject,
 }
 
 // Information about a D-Bus interface.
 DBusInterfaceInfo :: struct {
 	// The reference count or -1 if statically allocated.
-	ref_count: c.int,
+	ref_count:   c.int,
 	// The name of the D-Bus interface, e.g. "org.freedesktop.DBus.Properties".
-	name: cstring,
+	name:        cstring,
 	// A pointer to a %NULL-terminated array of pointers to #GDBusMethodInfo structures or %NULL if there are no methods.
-	methods: [^]^DBusMethodInfo,
+	methods:     [^]^DBusMethodInfo,
 	// A pointer to a %NULL-terminated array of pointers to #GDBusSignalInfo structures or %NULL if there are no signals.
-	signals: [^]^DBusSignalInfo,
+	signals:     [^]^DBusSignalInfo,
 	// A pointer to a %NULL-terminated array of pointers to #GDBusPropertyInfo structures or %NULL if there are no properties.
-	properties: [^]^DBusPropertyInfo,
+	properties:  [^]^DBusPropertyInfo,
 	// A pointer to a %NULL-terminated array of pointers to #GDBusAnnotationInfo structures or %NULL if there are no annotations.
 	annotations: [^]^DBusAnnotationInfo,
 }
@@ -2322,21 +2634,32 @@ DBusInterfaceInfo :: struct {
 // Class structure for #GDBusInterfaceSkeleton.
 DBusInterfaceSkeletonClass :: struct {
 	// The parent class.
-	parent_class: gobject.ObjectClass,
+	parent_class:       gobject.ObjectClass,
 	// Returns a #GDBusInterfaceInfo. See g_dbus_interface_skeleton_get_info() for details.
-	get_info: #type proc "c" (interface_: ^DBusInterfaceSkeleton) -> ^DBusInterfaceInfo,
+	get_info:           #type proc "c" (interface_: ^DBusInterfaceSkeleton) -> ^DBusInterfaceInfo,
 	// Returns a #GDBusInterfaceVTable. See g_dbus_interface_skeleton_get_vtable() for details.
-	get_vtable: #type proc "c" (interface_: ^DBusInterfaceSkeleton) -> ^DBusInterfaceVTable,
+	get_vtable:         #type proc "c" (
+		interface_: ^DBusInterfaceSkeleton,
+	) -> ^DBusInterfaceVTable,
 	// Returns a #GVariant with all properties. See g_dbus_interface_skeleton_get_properties().
-	get_properties: #type proc "c" (interface_: ^DBusInterfaceSkeleton) -> ^glib.Variant,
+	get_properties:     #type proc "c" (interface_: ^DBusInterfaceSkeleton) -> ^glib.Variant,
 	// Emits outstanding changes, if any. See g_dbus_interface_skeleton_flush().
-	flush: #type proc "c" (interface_: ^DBusInterfaceSkeleton),
+	flush:              #type proc "c" (interface_: ^DBusInterfaceSkeleton),
 	// Dispatches a method invocation. (Since: 2.88)
-	method_dispatch: #type proc "c" (interface_: ^DBusInterfaceSkeleton, method_call_func: DBusInterfaceMethodCallFunc, invocation: ^DBusMethodInvocation, flags: DBusInterfaceSkeletonFlags, object: ^DBusObject),
-	vfunc_padding: [7]rawptr,
+	method_dispatch:    #type proc "c" (
+		interface_: ^DBusInterfaceSkeleton,
+		method_call_func: DBusInterfaceMethodCallFunc,
+		invocation: ^DBusMethodInvocation,
+		flags: DBusInterfaceSkeletonFlags,
+		object: ^DBusObject,
+	),
+	vfunc_padding:      [7]rawptr,
 	// Signal class handler for the #GDBusInterfaceSkeleton::g-authorize-method signal.
-	g_authorize_method: #type proc "c" (interface_: ^DBusInterfaceSkeleton, invocation: ^DBusMethodInvocation) -> b32,
-	signal_padding: [8]rawptr,
+	g_authorize_method: #type proc "c" (
+		interface_: ^DBusInterfaceSkeleton,
+		invocation: ^DBusMethodInvocation,
+	) -> b32,
+	signal_padding:     [8]rawptr,
 }
 
 DBusInterfaceSkeletonPrivate :: struct {}
@@ -2384,24 +2707,24 @@ DBusInterfaceSkeletonPrivate :: struct {}
 // the call, you must return the value of type %G_VARIANT_TYPE_UNIT.
 DBusInterfaceVTable :: struct {
 	// Function for handling incoming method calls.
-	method_call: DBusInterfaceMethodCallFunc,
+	method_call:  DBusInterfaceMethodCallFunc,
 	// Function for getting a property.
 	get_property: DBusInterfaceGetPropertyFunc,
 	// Function for setting a property.
 	set_property: DBusInterfaceSetPropertyFunc,
-	padding: [8]rawptr,
+	padding:      [8]rawptr,
 }
 
 // Information about a method on a D-Bus interface.
 DBusMethodInfo :: struct {
 	// The reference count or -1 if statically allocated.
-	ref_count: c.int,
+	ref_count:   c.int,
 	// The name of the D-Bus method, e.g. @RequestName.
-	name: cstring,
+	name:        cstring,
 	// A pointer to a %NULL-terminated array of pointers to #GDBusArgInfo structures or %NULL if there are no in arguments.
-	in_args: [^]^DBusArgInfo,
+	in_args:     [^]^DBusArgInfo,
 	// A pointer to a %NULL-terminated array of pointers to #GDBusArgInfo structures or %NULL if there are no out arguments.
-	out_args: [^]^DBusArgInfo,
+	out_args:    [^]^DBusArgInfo,
 	// A pointer to a %NULL-terminated array of pointers to #GDBusAnnotationInfo structures or %NULL if there are no annotations.
 	annotations: [^]^DBusAnnotationInfo,
 }
@@ -2409,13 +2732,13 @@ DBusMethodInfo :: struct {
 // Information about nodes in a remote object hierarchy.
 DBusNodeInfo :: struct {
 	// The reference count or -1 if statically allocated.
-	ref_count: c.int,
+	ref_count:   c.int,
 	// The path of the node or %NULL if omitted. Note that this may be a relative path. See the D-Bus specification for more details.
-	path: cstring,
+	path:        cstring,
 	// A pointer to a %NULL-terminated array of pointers to #GDBusInterfaceInfo structures or %NULL if there are no interfaces.
-	interfaces: [^]^DBusInterfaceInfo,
+	interfaces:  [^]^DBusInterfaceInfo,
 	// A pointer to a %NULL-terminated array of pointers to #GDBusNodeInfo structures or %NULL if there are no nodes.
-	nodes: [^]^DBusNodeInfo,
+	nodes:       [^]^DBusNodeInfo,
 	// A pointer to a %NULL-terminated array of pointers to #GDBusAnnotationInfo structures or %NULL if there are no annotations.
 	annotations: [^]^DBusAnnotationInfo,
 }
@@ -2423,15 +2746,18 @@ DBusNodeInfo :: struct {
 // Base object type for D-Bus objects.
 DBusObjectIface :: struct {
 	// The parent interface.
-	parent_iface: gobject.TypeInterface,
+	parent_iface:      gobject.TypeInterface,
 	// Returns the object path. See g_dbus_object_get_object_path().
-	get_object_path: #type proc "c" (object: ^DBusObject) -> cstring,
+	get_object_path:   #type proc "c" (object: ^DBusObject) -> cstring,
 	// Returns all interfaces. See g_dbus_object_get_interfaces().
-	get_interfaces: #type proc "c" (object: ^DBusObject) -> ^glib.List,
+	get_interfaces:    #type proc "c" (object: ^DBusObject) -> ^glib.List,
 	// Returns an interface by name. See g_dbus_object_get_interface().
-	get_interface: #type proc "c" (object: ^DBusObject, interface_name: cstring) -> ^DBusInterface,
+	get_interface:     #type proc "c" (
+		object: ^DBusObject,
+		interface_name: cstring,
+	) -> ^DBusInterface,
 	// Signal handler for the #GDBusObject::interface-added signal.
-	interface_added: #type proc "c" (object: ^DBusObject, interface_: ^DBusInterface),
+	interface_added:   #type proc "c" (object: ^DBusObject, interface_: ^DBusInterface),
 	// Signal handler for the #GDBusObject::interface-removed signal.
 	interface_removed: #type proc "c" (object: ^DBusObject, interface_: ^DBusInterface),
 }
@@ -2439,12 +2765,25 @@ DBusObjectIface :: struct {
 // Class structure for #GDBusObjectManagerClient.
 DBusObjectManagerClientClass :: struct {
 	// The parent class.
-	parent_class: gobject.ObjectClass,
+	parent_class:                       gobject.ObjectClass,
 	// Signal class handler for the #GDBusObjectManagerClient::interface-proxy-signal signal.
-	interface_proxy_signal: #type proc "c" (manager: ^DBusObjectManagerClient, object_proxy: ^DBusObjectProxy, interface_proxy: ^DBusProxy, sender_name: cstring, signal_name: cstring, parameters: ^glib.Variant),
+	interface_proxy_signal:             #type proc "c" (
+		manager: ^DBusObjectManagerClient,
+		object_proxy: ^DBusObjectProxy,
+		interface_proxy: ^DBusProxy,
+		sender_name: cstring,
+		signal_name: cstring,
+		parameters: ^glib.Variant,
+	),
 	// Signal class handler for the #GDBusObjectManagerClient::interface-proxy-properties-changed signal.
-	interface_proxy_properties_changed: #type proc "c" (manager: ^DBusObjectManagerClient, object_proxy: ^DBusObjectProxy, interface_proxy: ^DBusProxy, changed_properties: ^glib.Variant, invalidated_properties: cstring),
-	padding: [8]rawptr,
+	interface_proxy_properties_changed: #type proc "c" (
+		manager: ^DBusObjectManagerClient,
+		object_proxy: ^DBusObjectProxy,
+		interface_proxy: ^DBusProxy,
+		changed_properties: ^glib.Variant,
+		invalidated_properties: cstring,
+	),
+	padding:                            [8]rawptr,
 }
 
 DBusObjectManagerClientPrivate :: struct {}
@@ -2452,30 +2791,45 @@ DBusObjectManagerClientPrivate :: struct {}
 // Base type for D-Bus object managers.
 DBusObjectManagerIface :: struct {
 	// The parent interface.
-	parent_iface: gobject.TypeInterface,
+	parent_iface:      gobject.TypeInterface,
 	// Virtual function for g_dbus_object_manager_get_object_path().
-	get_object_path: #type proc "c" (manager: ^DBusObjectManager) -> cstring,
+	get_object_path:   #type proc "c" (manager: ^DBusObjectManager) -> cstring,
 	// Virtual function for g_dbus_object_manager_get_objects().
-	get_objects: #type proc "c" (manager: ^DBusObjectManager) -> ^glib.List,
+	get_objects:       #type proc "c" (manager: ^DBusObjectManager) -> ^glib.List,
 	// Virtual function for g_dbus_object_manager_get_object().
-	get_object: #type proc "c" (manager: ^DBusObjectManager, object_path: cstring) -> ^DBusObject,
+	get_object:        #type proc "c" (
+		manager: ^DBusObjectManager,
+		object_path: cstring,
+	) -> ^DBusObject,
 	// Virtual function for g_dbus_object_manager_get_interface().
-	get_interface: #type proc "c" (manager: ^DBusObjectManager, object_path: cstring, interface_name: cstring) -> ^DBusInterface,
+	get_interface:     #type proc "c" (
+		manager: ^DBusObjectManager,
+		object_path: cstring,
+		interface_name: cstring,
+	) -> ^DBusInterface,
 	// Signal handler for the #GDBusObjectManager::object-added signal.
-	object_added: #type proc "c" (manager: ^DBusObjectManager, object: ^DBusObject),
+	object_added:      #type proc "c" (manager: ^DBusObjectManager, object: ^DBusObject),
 	// Signal handler for the #GDBusObjectManager::object-removed signal.
-	object_removed: #type proc "c" (manager: ^DBusObjectManager, object: ^DBusObject),
+	object_removed:    #type proc "c" (manager: ^DBusObjectManager, object: ^DBusObject),
 	// Signal handler for the #GDBusObjectManager::interface-added signal.
-	interface_added: #type proc "c" (manager: ^DBusObjectManager, object: ^DBusObject, interface_: ^DBusInterface),
+	interface_added:   #type proc "c" (
+		manager: ^DBusObjectManager,
+		object: ^DBusObject,
+		interface_: ^DBusInterface,
+	),
 	// Signal handler for the #GDBusObjectManager::interface-removed signal.
-	interface_removed: #type proc "c" (manager: ^DBusObjectManager, object: ^DBusObject, interface_: ^DBusInterface),
+	interface_removed: #type proc "c" (
+		manager: ^DBusObjectManager,
+		object: ^DBusObject,
+		interface_: ^DBusInterface,
+	),
 }
 
 // Class structure for #GDBusObjectManagerServer.
 DBusObjectManagerServerClass :: struct {
 	// The parent class.
 	parent_class: gobject.ObjectClass,
-	padding: [8]rawptr,
+	padding:      [8]rawptr,
 }
 
 DBusObjectManagerServerPrivate :: struct {}
@@ -2484,7 +2838,7 @@ DBusObjectManagerServerPrivate :: struct {}
 DBusObjectProxyClass :: struct {
 	// The parent class.
 	parent_class: gobject.ObjectClass,
-	padding: [8]rawptr,
+	padding:      [8]rawptr,
 }
 
 DBusObjectProxyPrivate :: struct {}
@@ -2492,10 +2846,14 @@ DBusObjectProxyPrivate :: struct {}
 // Class structure for #GDBusObjectSkeleton.
 DBusObjectSkeletonClass :: struct {
 	// The parent class.
-	parent_class: gobject.ObjectClass,
+	parent_class:     gobject.ObjectClass,
 	// Signal class handler for the #GDBusObjectSkeleton::authorize-method signal.
-	authorize_method: #type proc "c" (object: ^DBusObjectSkeleton, interface_: ^DBusInterfaceSkeleton, invocation: ^DBusMethodInvocation) -> b32,
-	padding: [8]rawptr,
+	authorize_method: #type proc "c" (
+		object: ^DBusObjectSkeleton,
+		interface_: ^DBusInterfaceSkeleton,
+		invocation: ^DBusMethodInvocation,
+	) -> b32,
+	padding:          [8]rawptr,
 }
 
 DBusObjectSkeletonPrivate :: struct {}
@@ -2503,25 +2861,34 @@ DBusObjectSkeletonPrivate :: struct {}
 // Information about a D-Bus property on a D-Bus interface.
 DBusPropertyInfo :: struct {
 	// The reference count or -1 if statically allocated.
-	ref_count: c.int,
+	ref_count:   c.int,
 	// The name of the D-Bus property, e.g. "SupportedFilesystems".
-	name: cstring,
+	name:        cstring,
 	// The D-Bus signature of the property (a single complete type).
-	signature: cstring,
+	signature:   cstring,
 	// Access control flags for the property.
-	flags: DBusPropertyInfoFlags,
+	flags:       DBusPropertyInfoFlags,
 	// A pointer to a %NULL-terminated array of pointers to #GDBusAnnotationInfo structures or %NULL if there are no annotations.
 	annotations: [^]^DBusAnnotationInfo,
 }
 
 // Class structure for #GDBusProxy.
 DBusProxyClass :: struct {
-	parent_class: gobject.ObjectClass,
+	parent_class:         gobject.ObjectClass,
 	// Signal class handler for the #GDBusProxy::g-properties-changed signal.
-	g_properties_changed: #type proc "c" (proxy: ^DBusProxy, changed_properties: ^glib.Variant, invalidated_properties: cstring),
+	g_properties_changed: #type proc "c" (
+		proxy: ^DBusProxy,
+		changed_properties: ^glib.Variant,
+		invalidated_properties: cstring,
+	),
 	// Signal class handler for the #GDBusProxy::g-signal signal.
-	g_signal: #type proc "c" (proxy: ^DBusProxy, sender_name: cstring, signal_name: cstring, parameters: ^glib.Variant),
-	padding: [32]rawptr,
+	g_signal:             #type proc "c" (
+		proxy: ^DBusProxy,
+		sender_name: cstring,
+		signal_name: cstring,
+		parameters: ^glib.Variant,
+	),
+	padding:              [32]rawptr,
 }
 
 DBusProxyPrivate :: struct {}
@@ -2529,11 +2896,11 @@ DBusProxyPrivate :: struct {}
 // Information about a signal on a D-Bus interface.
 DBusSignalInfo :: struct {
 	// The reference count or -1 if statically allocated.
-	ref_count: c.int,
+	ref_count:   c.int,
 	// The name of the D-Bus signal, e.g. "NameOwnerChanged".
-	name: cstring,
+	name:        cstring,
 	// A pointer to a %NULL-terminated array of pointers to #GDBusArgInfo structures or %NULL if there are no arguments.
-	args: [^]^DBusArgInfo,
+	args:        [^]^DBusArgInfo,
 	// A pointer to a %NULL-terminated array of pointers to #GDBusAnnotationInfo structures or %NULL if there are no annotations.
 	annotations: [^]^DBusAnnotationInfo,
 }
@@ -2541,12 +2908,12 @@ DBusSignalInfo :: struct {
 // Virtual table for handling subtrees registered with g_dbus_connection_register_subtree().
 DBusSubtreeVTable :: struct {
 	// Function for enumerating child nodes.
-	enumerate: DBusSubtreeEnumerateFunc,
+	enumerate:  DBusSubtreeEnumerateFunc,
 	// Function for introspecting a child node.
 	introspect: DBusSubtreeIntrospectFunc,
 	// Function for dispatching a remote call on a child node.
-	dispatch: DBusSubtreeDispatchFunc,
-	padding: [8]rawptr,
+	dispatch:   DBusSubtreeDispatchFunc,
+	padding:    [8]rawptr,
 }
 
 DataInputStreamClass :: struct {
@@ -2578,18 +2945,47 @@ DataOutputStreamPrivate :: struct {}
 // documented in the interface methods.
 DatagramBasedInterface :: struct {
 	// The parent interface.
-	g_iface: gobject.TypeInterface,
+	g_iface:          gobject.TypeInterface,
 	// Virtual method for g_datagram_based_receive_messages().
-	receive_messages: #type proc "c" (datagram_based: ^DatagramBased, messages: [^]InputMessage, num_messages: c.uint, flags: c.int, timeout: i64, cancellable: ^Cancellable, error_: ^^glib.Error) -> c.int,
+	receive_messages: #type proc "c" (
+		datagram_based: ^DatagramBased,
+		messages: [^]InputMessage,
+		num_messages: c.uint,
+		flags: c.int,
+		timeout: i64,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> c.int,
 	// Virtual method for g_datagram_based_send_messages().
-	send_messages: #type proc "c" (datagram_based: ^DatagramBased, messages: [^]OutputMessage, num_messages: c.uint, flags: c.int, timeout: i64, cancellable: ^Cancellable, error_: ^^glib.Error) -> c.int,
+	send_messages:    #type proc "c" (
+		datagram_based: ^DatagramBased,
+		messages: [^]OutputMessage,
+		num_messages: c.uint,
+		flags: c.int,
+		timeout: i64,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> c.int,
 	// Virtual method for g_datagram_based_create_source().
-	create_source: #type proc "c" (datagram_based: ^DatagramBased, condition: glib.IOCondition, cancellable: ^Cancellable) -> ^glib.Source,
+	create_source:    #type proc "c" (
+		datagram_based: ^DatagramBased,
+		condition: glib.IOCondition,
+		cancellable: ^Cancellable,
+	) -> ^glib.Source,
 	// Virtual method for g_datagram_based_condition_check().
-	condition_check: #type proc "c" (datagram_based: ^DatagramBased, condition: glib.IOCondition) -> glib.IOCondition,
+	condition_check:  #type proc "c" (
+		datagram_based: ^DatagramBased,
+		condition: glib.IOCondition,
+	) -> glib.IOCondition,
 	// Virtual method for
 	//   g_datagram_based_condition_wait().
-	condition_wait: #type proc "c" (datagram_based: ^DatagramBased, condition: glib.IOCondition, timeout: i64, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32,
+	condition_wait:   #type proc "c" (
+		datagram_based: ^DatagramBased,
+		condition: glib.IOCondition,
+		timeout: i64,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> b32,
 }
 
 // The virtual function table for #GDebugControllerDBus.
@@ -2597,8 +2993,11 @@ DebugControllerDBusClass :: struct {
 	// The parent class.
 	parent_class: gobject.ObjectClass,
 	// Default handler for the #GDebugControllerDBus::authorize signal.
-	authorize: #type proc "c" (controller: ^DebugControllerDBus, invocation: ^DBusMethodInvocation) -> b32,
-	padding: [12]rawptr,
+	authorize:    #type proc "c" (
+		controller: ^DebugControllerDBus,
+		invocation: ^DBusMethodInvocation,
+	) -> b32,
+	padding:      [12]rawptr,
 }
 
 // The virtual function table for #GDebugController.
@@ -2610,73 +3009,125 @@ DebugControllerInterface :: struct {
 // Interface for creating #GDrive implementations.
 DriveIface :: struct {
 	// The parent interface.
-	g_iface: gobject.TypeInterface,
+	g_iface:                     gobject.TypeInterface,
 	// Signal emitted when the drive is changed.
-	changed: #type proc "c" (drive: ^Drive),
+	changed:                     #type proc "c" (drive: ^Drive),
 	// The removed signal that is emitted when the #GDrive have been disconnected. If the recipient is holding references to the object they should release them so the object can be finalized.
-	disconnected: #type proc "c" (drive: ^Drive),
+	disconnected:                #type proc "c" (drive: ^Drive),
 	// Signal emitted when the physical eject button (if any) of a drive have been pressed.
-	eject_button: #type proc "c" (drive: ^Drive),
+	eject_button:                #type proc "c" (drive: ^Drive),
 	// Returns the name for the given #GDrive.
-	get_name: #type proc "c" (drive: ^Drive) -> cstring,
+	get_name:                    #type proc "c" (drive: ^Drive) -> cstring,
 	// Returns a #GIcon for the given #GDrive.
-	get_icon: #type proc "c" (drive: ^Drive) -> ^Icon,
+	get_icon:                    #type proc "c" (drive: ^Drive) -> ^Icon,
 	// Returns %TRUE if the #GDrive has mountable volumes.
-	has_volumes: #type proc "c" (drive: ^Drive) -> b32,
+	has_volumes:                 #type proc "c" (drive: ^Drive) -> b32,
 	// Returns a list #GList of #GVolume for the #GDrive.
-	get_volumes: #type proc "c" (drive: ^Drive) -> ^glib.List,
+	get_volumes:                 #type proc "c" (drive: ^Drive) -> ^glib.List,
 	// Returns %TRUE if the #GDrive supports removal and insertion of media.
-	is_media_removable: #type proc "c" (drive: ^Drive) -> b32,
+	is_media_removable:          #type proc "c" (drive: ^Drive) -> b32,
 	// Returns %TRUE if the #GDrive has media inserted.
-	has_media: #type proc "c" (drive: ^Drive) -> b32,
+	has_media:                   #type proc "c" (drive: ^Drive) -> b32,
 	// Returns %TRUE if the #GDrive is capable of automatically detecting media changes.
-	is_media_check_automatic: #type proc "c" (drive: ^Drive) -> b32,
+	is_media_check_automatic:    #type proc "c" (drive: ^Drive) -> b32,
 	// Returns %TRUE if the #GDrive can eject media.
-	can_eject: #type proc "c" (drive: ^Drive) -> b32,
+	can_eject:                   #type proc "c" (drive: ^Drive) -> b32,
 	// Returns %TRUE if the #GDrive is capable of manually polling for media change.
-	can_poll_for_media: #type proc "c" (drive: ^Drive) -> b32,
+	can_poll_for_media:          #type proc "c" (drive: ^Drive) -> b32,
 	// Ejects a #GDrive.
-	eject: #type proc "c" (drive: ^Drive, flags: MountUnmountFlags, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
+	eject:                       #type proc "c" (
+		drive: ^Drive,
+		flags: MountUnmountFlags,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
 	// Finishes an eject operation.
-	eject_finish: #type proc "c" (drive: ^Drive, result: ^AsyncResult, error_: ^^glib.Error) -> b32,
+	eject_finish:                #type proc "c" (
+		drive: ^Drive,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> b32,
 	// Poll for media insertion/removal on a #GDrive.
-	poll_for_media: #type proc "c" (drive: ^Drive, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
+	poll_for_media:              #type proc "c" (
+		drive: ^Drive,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
 	// Finishes a media poll operation.
-	poll_for_media_finish: #type proc "c" (drive: ^Drive, result: ^AsyncResult, error_: ^^glib.Error) -> b32,
+	poll_for_media_finish:       #type proc "c" (
+		drive: ^Drive,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> b32,
 	// Returns the identifier of the given kind, or %NULL if
 	//    the #GDrive doesn't have one.
-	get_identifier: #type proc "c" (drive: ^Drive, kind: cstring) -> cstring,
+	get_identifier:              #type proc "c" (drive: ^Drive, kind: cstring) -> cstring,
 	// Returns an array strings listing the kinds
 	//    of identifiers which the #GDrive has.
-	enumerate_identifiers: #type proc "c" (drive: ^Drive) -> [^]cstring,
+	enumerate_identifiers:       #type proc "c" (drive: ^Drive) -> [^]cstring,
 	// Gets a #GDriveStartStopType with details about starting/stopping the drive. Since 2.22.
-	get_start_stop_type: #type proc "c" (drive: ^Drive) -> DriveStartStopType,
+	get_start_stop_type:         #type proc "c" (drive: ^Drive) -> DriveStartStopType,
 	// Returns %TRUE if a #GDrive can be started. Since 2.22.
-	can_start: #type proc "c" (drive: ^Drive) -> b32,
+	can_start:                   #type proc "c" (drive: ^Drive) -> b32,
 	// Returns %TRUE if a #GDrive can be started degraded. Since 2.22.
-	can_start_degraded: #type proc "c" (drive: ^Drive) -> b32,
+	can_start_degraded:          #type proc "c" (drive: ^Drive) -> b32,
 	// Starts a #GDrive. Since 2.22.
-	start: #type proc "c" (drive: ^Drive, flags: DriveStartFlags, mount_operation: ^MountOperation, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
+	start:                       #type proc "c" (
+		drive: ^Drive,
+		flags: DriveStartFlags,
+		mount_operation: ^MountOperation,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
 	// Finishes a start operation. Since 2.22.
-	start_finish: #type proc "c" (drive: ^Drive, result: ^AsyncResult, error_: ^^glib.Error) -> b32,
+	start_finish:                #type proc "c" (
+		drive: ^Drive,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> b32,
 	// Returns %TRUE if a #GDrive can be stopped. Since 2.22.
-	can_stop: #type proc "c" (drive: ^Drive) -> b32,
+	can_stop:                    #type proc "c" (drive: ^Drive) -> b32,
 	// Stops a #GDrive. Since 2.22.
-	stop: #type proc "c" (drive: ^Drive, flags: MountUnmountFlags, mount_operation: ^MountOperation, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
+	stop:                        #type proc "c" (
+		drive: ^Drive,
+		flags: MountUnmountFlags,
+		mount_operation: ^MountOperation,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
 	// Finishes a stop operation. Since 2.22.
-	stop_finish: #type proc "c" (drive: ^Drive, result: ^AsyncResult, error_: ^^glib.Error) -> b32,
+	stop_finish:                 #type proc "c" (
+		drive: ^Drive,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> b32,
 	// Signal emitted when the physical stop button (if any) of a drive have been pressed. Since 2.22.
-	stop_button: #type proc "c" (drive: ^Drive),
+	stop_button:                 #type proc "c" (drive: ^Drive),
 	// Starts ejecting a #GDrive using a #GMountOperation. Since 2.22.
-	eject_with_operation: #type proc "c" (drive: ^Drive, flags: MountUnmountFlags, mount_operation: ^MountOperation, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
+	eject_with_operation:        #type proc "c" (
+		drive: ^Drive,
+		flags: MountUnmountFlags,
+		mount_operation: ^MountOperation,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
 	// Finishes an eject operation using a #GMountOperation. Since 2.22.
-	eject_with_operation_finish: #type proc "c" (drive: ^Drive, result: ^AsyncResult, error_: ^^glib.Error) -> b32,
+	eject_with_operation_finish: #type proc "c" (
+		drive: ^Drive,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> b32,
 	// Gets a key used for sorting #GDrive instances or %NULL if no such key exists. Since 2.32.
-	get_sort_key: #type proc "c" (drive: ^Drive) -> cstring,
+	get_sort_key:                #type proc "c" (drive: ^Drive) -> cstring,
 	// Returns a symbolic #GIcon for the given #GDrive. Since 2.34.
-	get_symbolic_icon: #type proc "c" (drive: ^Drive) -> ^Icon,
+	get_symbolic_icon:           #type proc "c" (drive: ^Drive) -> ^Icon,
 	// Returns %TRUE if the #GDrive and/or its media is considered removable by the user. Since 2.50.
-	is_removable: #type proc "c" (drive: ^Drive) -> b32,
+	is_removable:                #type proc "c" (drive: ^Drive) -> b32,
 }
 
 // vtable for a #GDtlsClientConnection implementation.
@@ -2688,27 +3139,68 @@ DtlsClientConnectionInterface :: struct {
 // Virtual method table for a #GDtlsConnection implementation.
 DtlsConnectionInterface :: struct {
 	// The parent interface.
-	g_iface: gobject.TypeInterface,
+	g_iface:                  gobject.TypeInterface,
 	// Check whether to accept a certificate.
-	accept_certificate: #type proc "c" (connection: ^DtlsConnection, peer_cert: ^TlsCertificate, errors: TlsCertificateFlags) -> b32,
+	accept_certificate:       #type proc "c" (
+		connection: ^DtlsConnection,
+		peer_cert: ^TlsCertificate,
+		errors: TlsCertificateFlags,
+	) -> b32,
 	// Perform a handshake operation.
-	handshake: #type proc "c" (conn: ^DtlsConnection, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32,
+	handshake:                #type proc "c" (
+		conn: ^DtlsConnection,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> b32,
 	// Start an asynchronous handshake operation.
-	handshake_async: #type proc "c" (conn: ^DtlsConnection, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
+	handshake_async:          #type proc "c" (
+		conn: ^DtlsConnection,
+		io_priority: c.int,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
 	// Finish an asynchronous handshake operation.
-	handshake_finish: #type proc "c" (conn: ^DtlsConnection, result: ^AsyncResult, error_: ^^glib.Error) -> b32,
+	handshake_finish:         #type proc "c" (
+		conn: ^DtlsConnection,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> b32,
 	// Shut down one or both directions of the connection.
-	shutdown: #type proc "c" (conn: ^DtlsConnection, shutdown_read: b32, shutdown_write: b32, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32,
+	shutdown:                 #type proc "c" (
+		conn: ^DtlsConnection,
+		shutdown_read: b32,
+		shutdown_write: b32,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> b32,
 	// Start an asynchronous shutdown operation.
-	shutdown_async: #type proc "c" (conn: ^DtlsConnection, shutdown_read: b32, shutdown_write: b32, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
+	shutdown_async:           #type proc "c" (
+		conn: ^DtlsConnection,
+		shutdown_read: b32,
+		shutdown_write: b32,
+		io_priority: c.int,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
 	// Finish an asynchronous shutdown operation.
-	shutdown_finish: #type proc "c" (conn: ^DtlsConnection, result: ^AsyncResult, error_: ^^glib.Error) -> b32,
+	shutdown_finish:          #type proc "c" (
+		conn: ^DtlsConnection,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> b32,
 	// Set APLN protocol list (Since: 2.60)
 	set_advertised_protocols: #type proc "c" (conn: ^DtlsConnection, protocols: [^]cstring),
 	// Get ALPN-negotiated protocol (Since: 2.60)
-	get_negotiated_protocol: #type proc "c" (conn: ^DtlsConnection) -> cstring,
+	get_negotiated_protocol:  #type proc "c" (conn: ^DtlsConnection) -> cstring,
 	// Retrieve TLS channel binding data (Since: 2.66)
-	get_binding_data: #type proc "c" (conn: ^DtlsConnection, type_: TlsChannelBindingType, data: [^]u8, error_: ^^glib.Error) -> b32,
+	get_binding_data:         #type proc "c" (
+		conn: ^DtlsConnection,
+		type_: TlsChannelBindingType,
+		data: [^]u8,
+		error_: ^^glib.Error,
+	) -> b32,
 }
 
 // vtable for a #GDtlsServerConnection implementation.
@@ -2730,7 +3222,7 @@ EmblemedIconPrivate :: struct {}
 // Information about a specific attribute.
 FileAttributeInfo :: struct {
 	// the name of the attribute.
-	name: cstring,
+	name:  cstring,
 	// the #GFileAttributeType type of the attribute.
 	type_: FileAttributeType,
 	// a set of #GFileAttributeInfoFlags.
@@ -2741,7 +3233,7 @@ FileAttributeInfo :: struct {
 // The registry stores Key-Value pair formats as #GFileAttributeInfos.
 FileAttributeInfoList :: struct {
 	// an array of #GFileAttributeInfos.
-	infos: ^FileAttributeInfo,
+	infos:   ^FileAttributeInfo,
 	// the number of values in the array.
 	n_infos: c.int,
 }
@@ -2750,40 +3242,96 @@ FileAttributeInfoList :: struct {
 FileAttributeMatcher :: struct {}
 
 FileEnumeratorClass :: struct {
-	parent_class: gobject.ObjectClass,
-	next_file: #type proc "c" (enumerator: ^FileEnumerator, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^FileInfo,
-	close_fn: #type proc "c" (enumerator: ^FileEnumerator, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32,
-	next_files_async: #type proc "c" (enumerator: ^FileEnumerator, num_files: c.int, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
-	next_files_finish: #type proc "c" (enumerator: ^FileEnumerator, result: ^AsyncResult, error_: ^^glib.Error) -> ^glib.List,
-	close_async: #type proc "c" (enumerator: ^FileEnumerator, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
-	close_finish: #type proc "c" (enumerator: ^FileEnumerator, result: ^AsyncResult, error_: ^^glib.Error) -> b32,
-	_g_reserved1: #type proc "c" (),
-	_g_reserved2: #type proc "c" (),
-	_g_reserved3: #type proc "c" (),
-	_g_reserved4: #type proc "c" (),
-	_g_reserved5: #type proc "c" (),
-	_g_reserved6: #type proc "c" (),
-	_g_reserved7: #type proc "c" (),
+	parent_class:      gobject.ObjectClass,
+	next_file:         #type proc "c" (
+		enumerator: ^FileEnumerator,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> ^FileInfo,
+	close_fn:          #type proc "c" (
+		enumerator: ^FileEnumerator,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> b32,
+	next_files_async:  #type proc "c" (
+		enumerator: ^FileEnumerator,
+		num_files: c.int,
+		io_priority: c.int,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
+	next_files_finish: #type proc "c" (
+		enumerator: ^FileEnumerator,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> ^glib.List,
+	close_async:       #type proc "c" (
+		enumerator: ^FileEnumerator,
+		io_priority: c.int,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
+	close_finish:      #type proc "c" (
+		enumerator: ^FileEnumerator,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> b32,
+	_g_reserved1:      #type proc "c" (),
+	_g_reserved2:      #type proc "c" (),
+	_g_reserved3:      #type proc "c" (),
+	_g_reserved4:      #type proc "c" (),
+	_g_reserved5:      #type proc "c" (),
+	_g_reserved6:      #type proc "c" (),
+	_g_reserved7:      #type proc "c" (),
 }
 
 FileEnumeratorPrivate :: struct {}
 
 FileIOStreamClass :: struct {
-	parent_class: IOStreamClass,
-	tell: #type proc "c" (stream: ^FileIOStream) -> i64,
-	can_seek: #type proc "c" (stream: ^FileIOStream) -> b32,
-	seek: #type proc "c" (stream: ^FileIOStream, offset: i64, type_: glib.SeekType, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32,
-	can_truncate: #type proc "c" (stream: ^FileIOStream) -> b32,
-	truncate_fn: #type proc "c" (stream: ^FileIOStream, size: i64, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32,
-	query_info: #type proc "c" (stream: ^FileIOStream, attributes: cstring, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^FileInfo,
-	query_info_async: #type proc "c" (stream: ^FileIOStream, attributes: cstring, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
-	query_info_finish: #type proc "c" (stream: ^FileIOStream, result: ^AsyncResult, error_: ^^glib.Error) -> ^FileInfo,
-	get_etag: #type proc "c" (stream: ^FileIOStream) -> cstring,
-	_g_reserved1: #type proc "c" (),
-	_g_reserved2: #type proc "c" (),
-	_g_reserved3: #type proc "c" (),
-	_g_reserved4: #type proc "c" (),
-	_g_reserved5: #type proc "c" (),
+	parent_class:      IOStreamClass,
+	tell:              #type proc "c" (stream: ^FileIOStream) -> i64,
+	can_seek:          #type proc "c" (stream: ^FileIOStream) -> b32,
+	seek:              #type proc "c" (
+		stream: ^FileIOStream,
+		offset: i64,
+		type_: glib.SeekType,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> b32,
+	can_truncate:      #type proc "c" (stream: ^FileIOStream) -> b32,
+	truncate_fn:       #type proc "c" (
+		stream: ^FileIOStream,
+		size: i64,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> b32,
+	query_info:        #type proc "c" (
+		stream: ^FileIOStream,
+		attributes: cstring,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> ^FileInfo,
+	query_info_async:  #type proc "c" (
+		stream: ^FileIOStream,
+		attributes: cstring,
+		io_priority: c.int,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
+	query_info_finish: #type proc "c" (
+		stream: ^FileIOStream,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> ^FileInfo,
+	get_etag:          #type proc "c" (stream: ^FileIOStream) -> cstring,
+	_g_reserved1:      #type proc "c" (),
+	_g_reserved2:      #type proc "c" (),
+	_g_reserved3:      #type proc "c" (),
+	_g_reserved4:      #type proc "c" (),
+	_g_reserved5:      #type proc "c" (),
 }
 
 FileIOStreamPrivate :: struct {}
@@ -2793,243 +3341,752 @@ FileIconClass :: struct {}
 // An interface for writing VFS file handles.
 FileIface :: struct {
 	// The parent interface.
-	g_iface: gobject.TypeInterface,
+	g_iface:                                 gobject.TypeInterface,
 	// Duplicates a #GFile.
-	dup: #type proc "c" (file: ^File) -> ^File,
+	dup:                                     #type proc "c" (file: ^File) -> ^File,
 	// Creates a hash of a #GFile.
-	hash: #type proc "c" (file: ^File) -> c.uint,
+	hash:                                    #type proc "c" (file: ^File) -> c.uint,
 	// Checks equality of two given #GFiles.
-	equal: #type proc "c" (file1: ^File, file2: ^File) -> b32,
+	equal:                                   #type proc "c" (file1: ^File, file2: ^File) -> b32,
 	// Checks to see if a file is native to the system.
-	is_native: #type proc "c" (file: ^File) -> b32,
+	is_native:                               #type proc "c" (file: ^File) -> b32,
 	// Checks to see if a #GFile has a given URI scheme.
-	has_uri_scheme: #type proc "c" (file: ^File, uri_scheme: cstring) -> b32,
+	has_uri_scheme:                          #type proc "c" (
+		file: ^File,
+		uri_scheme: cstring,
+	) -> b32,
 	// Gets the URI scheme for a #GFile.
-	get_uri_scheme: #type proc "c" (file: ^File) -> cstring,
+	get_uri_scheme:                          #type proc "c" (file: ^File) -> cstring,
 	// Gets the basename for a given #GFile.
-	get_basename: #type proc "c" (file: ^File) -> cstring,
+	get_basename:                            #type proc "c" (file: ^File) -> cstring,
 	// Gets the current path within a #GFile.
-	get_path: #type proc "c" (file: ^File) -> cstring,
+	get_path:                                #type proc "c" (file: ^File) -> cstring,
 	// Gets a URI for the path within a #GFile.
-	get_uri: #type proc "c" (file: ^File) -> cstring,
+	get_uri:                                 #type proc "c" (file: ^File) -> cstring,
 	// Gets the parsed name for the #GFile.
-	get_parse_name: #type proc "c" (file: ^File) -> cstring,
+	get_parse_name:                          #type proc "c" (file: ^File) -> cstring,
 	// Gets the parent directory for the #GFile.
-	get_parent: #type proc "c" (file: ^File) -> ^File,
+	get_parent:                              #type proc "c" (file: ^File) -> ^File,
 	// Checks whether a #GFile contains a specified file.
-	prefix_matches: #type proc "c" (prefix: ^File, file: ^File) -> b32,
+	prefix_matches:                          #type proc "c" (prefix: ^File, file: ^File) -> b32,
 	// Gets the path for a #GFile relative to a given path.
-	get_relative_path: #type proc "c" (parent: ^File, descendant: ^File) -> cstring,
+	get_relative_path:                       #type proc "c" (
+		parent: ^File,
+		descendant: ^File,
+	) -> cstring,
 	// Resolves a relative path for a #GFile to an absolute path.
-	resolve_relative_path: #type proc "c" (file: ^File, relative_path: cstring) -> ^File,
+	resolve_relative_path:                   #type proc "c" (
+		file: ^File,
+		relative_path: cstring,
+	) -> ^File,
 	// Gets the child #GFile for a given display name.
-	get_child_for_display_name: #type proc "c" (file: ^File, display_name: cstring, error_: ^^glib.Error) -> ^File,
+	get_child_for_display_name:              #type proc "c" (
+		file: ^File,
+		display_name: cstring,
+		error_: ^^glib.Error,
+	) -> ^File,
 	// Gets a #GFileEnumerator with the children of a #GFile.
-	enumerate_children: #type proc "c" (file: ^File, attributes: cstring, flags: FileQueryInfoFlags, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^FileEnumerator,
+	enumerate_children:                      #type proc "c" (
+		file: ^File,
+		attributes: cstring,
+		flags: FileQueryInfoFlags,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> ^FileEnumerator,
 	// Asynchronously gets a #GFileEnumerator with the children of a #GFile.
-	enumerate_children_async: #type proc "c" (file: ^File, attributes: cstring, flags: FileQueryInfoFlags, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
+	enumerate_children_async:                #type proc "c" (
+		file: ^File,
+		attributes: cstring,
+		flags: FileQueryInfoFlags,
+		io_priority: c.int,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
 	// Finishes asynchronously enumerating the children.
-	enumerate_children_finish: #type proc "c" (file: ^File, res: ^AsyncResult, error_: ^^glib.Error) -> ^FileEnumerator,
+	enumerate_children_finish:               #type proc "c" (
+		file: ^File,
+		res: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> ^FileEnumerator,
 	// Gets the #GFileInfo for a #GFile.
-	query_info: #type proc "c" (file: ^File, attributes: cstring, flags: FileQueryInfoFlags, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^FileInfo,
+	query_info:                              #type proc "c" (
+		file: ^File,
+		attributes: cstring,
+		flags: FileQueryInfoFlags,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> ^FileInfo,
 	// Asynchronously gets the #GFileInfo for a #GFile.
-	query_info_async: #type proc "c" (file: ^File, attributes: cstring, flags: FileQueryInfoFlags, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
+	query_info_async:                        #type proc "c" (
+		file: ^File,
+		attributes: cstring,
+		flags: FileQueryInfoFlags,
+		io_priority: c.int,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
 	// Finishes an asynchronous query info operation.
-	query_info_finish: #type proc "c" (file: ^File, res: ^AsyncResult, error_: ^^glib.Error) -> ^FileInfo,
+	query_info_finish:                       #type proc "c" (
+		file: ^File,
+		res: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> ^FileInfo,
 	// Gets a #GFileInfo for the file system #GFile is on.
-	query_filesystem_info: #type proc "c" (file: ^File, attributes: cstring, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^FileInfo,
+	query_filesystem_info:                   #type proc "c" (
+		file: ^File,
+		attributes: cstring,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> ^FileInfo,
 	// Asynchronously gets a #GFileInfo for the file system #GFile is on.
-	query_filesystem_info_async: #type proc "c" (file: ^File, attributes: cstring, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
+	query_filesystem_info_async:             #type proc "c" (
+		file: ^File,
+		attributes: cstring,
+		io_priority: c.int,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
 	// Finishes asynchronously getting the file system info.
-	query_filesystem_info_finish: #type proc "c" (file: ^File, res: ^AsyncResult, error_: ^^glib.Error) -> ^FileInfo,
+	query_filesystem_info_finish:            #type proc "c" (
+		file: ^File,
+		res: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> ^FileInfo,
 	// Gets a #GMount for the #GFile.
-	find_enclosing_mount: #type proc "c" (file: ^File, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^Mount,
+	find_enclosing_mount:                    #type proc "c" (
+		file: ^File,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> ^Mount,
 	// Asynchronously gets the #GMount for a #GFile.
-	find_enclosing_mount_async: #type proc "c" (file: ^File, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
+	find_enclosing_mount_async:              #type proc "c" (
+		file: ^File,
+		io_priority: c.int,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
 	// Finishes asynchronously getting the volume.
-	find_enclosing_mount_finish: #type proc "c" (file: ^File, res: ^AsyncResult, error_: ^^glib.Error) -> ^Mount,
+	find_enclosing_mount_finish:             #type proc "c" (
+		file: ^File,
+		res: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> ^Mount,
 	// Sets the display name for a #GFile.
-	set_display_name: #type proc "c" (file: ^File, display_name: cstring, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^File,
+	set_display_name:                        #type proc "c" (
+		file: ^File,
+		display_name: cstring,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> ^File,
 	// Asynchronously sets a #GFile's display name.
-	set_display_name_async: #type proc "c" (file: ^File, display_name: cstring, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
+	set_display_name_async:                  #type proc "c" (
+		file: ^File,
+		display_name: cstring,
+		io_priority: c.int,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
 	// Finishes asynchronously setting a #GFile's display name.
-	set_display_name_finish: #type proc "c" (file: ^File, res: ^AsyncResult, error_: ^^glib.Error) -> ^File,
+	set_display_name_finish:                 #type proc "c" (
+		file: ^File,
+		res: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> ^File,
 	// Returns a list of #GFileAttributeInfos that can be set.
-	query_settable_attributes: #type proc "c" (file: ^File, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^FileAttributeInfoList,
+	query_settable_attributes:               #type proc "c" (
+		file: ^File,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> ^FileAttributeInfoList,
 	// Asynchronously gets a list of #GFileAttributeInfos that can be set.
-	_query_settable_attributes_async: #type proc "c" (),
+	_query_settable_attributes_async:        #type proc "c" (),
 	// Finishes asynchronously querying settable attributes.
-	_query_settable_attributes_finish: #type proc "c" (),
+	_query_settable_attributes_finish:       #type proc "c" (),
 	// Returns a list of #GFileAttributeInfo namespaces that are writable.
-	query_writable_namespaces: #type proc "c" (file: ^File, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^FileAttributeInfoList,
+	query_writable_namespaces:               #type proc "c" (
+		file: ^File,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> ^FileAttributeInfoList,
 	// Asynchronously gets a list of #GFileAttributeInfo namespaces that are writable.
-	_query_writable_namespaces_async: #type proc "c" (),
+	_query_writable_namespaces_async:        #type proc "c" (),
 	// Finishes asynchronously querying the writable namespaces.
-	_query_writable_namespaces_finish: #type proc "c" (),
+	_query_writable_namespaces_finish:       #type proc "c" (),
 	// Sets a #GFileAttributeInfo.
-	set_attribute: #type proc "c" (file: ^File, attribute: cstring, type_: FileAttributeType, value_p: rawptr, flags: FileQueryInfoFlags, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32,
+	set_attribute:                           #type proc "c" (
+		file: ^File,
+		attribute: cstring,
+		type_: FileAttributeType,
+		value_p: rawptr,
+		flags: FileQueryInfoFlags,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> b32,
 	// Sets a #GFileAttributeInfo with information from a #GFileInfo.
-	set_attributes_from_info: #type proc "c" (file: ^File, info: ^FileInfo, flags: FileQueryInfoFlags, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32,
+	set_attributes_from_info:                #type proc "c" (
+		file: ^File,
+		info: ^FileInfo,
+		flags: FileQueryInfoFlags,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> b32,
 	// Asynchronously sets a file's attributes.
-	set_attributes_async: #type proc "c" (file: ^File, info: ^FileInfo, flags: FileQueryInfoFlags, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
+	set_attributes_async:                    #type proc "c" (
+		file: ^File,
+		info: ^FileInfo,
+		flags: FileQueryInfoFlags,
+		io_priority: c.int,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
 	// Finishes setting a file's attributes asynchronously.
-	set_attributes_finish: #type proc "c" (file: ^File, result: ^AsyncResult, info: ^^FileInfo, error_: ^^glib.Error) -> b32,
+	set_attributes_finish:                   #type proc "c" (
+		file: ^File,
+		result: ^AsyncResult,
+		info: ^^FileInfo,
+		error_: ^^glib.Error,
+	) -> b32,
 	// Reads a file asynchronously.
-	read_fn: #type proc "c" (file: ^File, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^FileInputStream,
+	read_fn:                                 #type proc "c" (
+		file: ^File,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> ^FileInputStream,
 	// Asynchronously reads a file.
-	read_async: #type proc "c" (file: ^File, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
+	read_async:                              #type proc "c" (
+		file: ^File,
+		io_priority: c.int,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
 	// Finishes asynchronously reading a file.
-	read_finish: #type proc "c" (file: ^File, res: ^AsyncResult, error_: ^^glib.Error) -> ^FileInputStream,
+	read_finish:                             #type proc "c" (
+		file: ^File,
+		res: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> ^FileInputStream,
 	// Writes to the end of a file.
-	append_to: #type proc "c" (file: ^File, flags: FileCreateFlags, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^FileOutputStream,
+	append_to:                               #type proc "c" (
+		file: ^File,
+		flags: FileCreateFlags,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> ^FileOutputStream,
 	// Asynchronously writes to the end of a file.
-	append_to_async: #type proc "c" (file: ^File, flags: FileCreateFlags, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
+	append_to_async:                         #type proc "c" (
+		file: ^File,
+		flags: FileCreateFlags,
+		io_priority: c.int,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
 	// Finishes an asynchronous file append operation.
-	append_to_finish: #type proc "c" (file: ^File, res: ^AsyncResult, error_: ^^glib.Error) -> ^FileOutputStream,
+	append_to_finish:                        #type proc "c" (
+		file: ^File,
+		res: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> ^FileOutputStream,
 	// Creates a new file.
-	create: #type proc "c" (file: ^File, flags: FileCreateFlags, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^FileOutputStream,
+	create:                                  #type proc "c" (
+		file: ^File,
+		flags: FileCreateFlags,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> ^FileOutputStream,
 	// Asynchronously creates a file.
-	create_async: #type proc "c" (file: ^File, flags: FileCreateFlags, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
+	create_async:                            #type proc "c" (
+		file: ^File,
+		flags: FileCreateFlags,
+		io_priority: c.int,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
 	// Finishes asynchronously creating a file.
-	create_finish: #type proc "c" (file: ^File, res: ^AsyncResult, error_: ^^glib.Error) -> ^FileOutputStream,
+	create_finish:                           #type proc "c" (
+		file: ^File,
+		res: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> ^FileOutputStream,
 	// Replaces the contents of a file.
-	replace: #type proc "c" (file: ^File, etag: cstring, make_backup: b32, flags: FileCreateFlags, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^FileOutputStream,
+	replace:                                 #type proc "c" (
+		file: ^File,
+		etag: cstring,
+		make_backup: b32,
+		flags: FileCreateFlags,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> ^FileOutputStream,
 	// Asynchronously replaces the contents of a file.
-	replace_async: #type proc "c" (file: ^File, etag: cstring, make_backup: b32, flags: FileCreateFlags, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
+	replace_async:                           #type proc "c" (
+		file: ^File,
+		etag: cstring,
+		make_backup: b32,
+		flags: FileCreateFlags,
+		io_priority: c.int,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
 	// Finishes asynchronously replacing a file.
-	replace_finish: #type proc "c" (file: ^File, res: ^AsyncResult, error_: ^^glib.Error) -> ^FileOutputStream,
+	replace_finish:                          #type proc "c" (
+		file: ^File,
+		res: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> ^FileOutputStream,
 	// Deletes a file.
-	delete_file: #type proc "c" (file: ^File, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32,
+	delete_file:                             #type proc "c" (
+		file: ^File,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> b32,
 	// Asynchronously deletes a file.
-	delete_file_async: #type proc "c" (file: ^File, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
+	delete_file_async:                       #type proc "c" (
+		file: ^File,
+		io_priority: c.int,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
 	// Finishes an asynchronous delete.
-	delete_file_finish: #type proc "c" (file: ^File, result: ^AsyncResult, error_: ^^glib.Error) -> b32,
+	delete_file_finish:                      #type proc "c" (
+		file: ^File,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> b32,
 	// Sends a #GFile to the Trash location.
-	trash: #type proc "c" (file: ^File, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32,
+	trash:                                   #type proc "c" (
+		file: ^File,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> b32,
 	// Asynchronously sends a #GFile to the Trash location.
-	trash_async: #type proc "c" (file: ^File, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
+	trash_async:                             #type proc "c" (
+		file: ^File,
+		io_priority: c.int,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
 	// Finishes an asynchronous file trashing operation.
-	trash_finish: #type proc "c" (file: ^File, result: ^AsyncResult, error_: ^^glib.Error) -> b32,
+	trash_finish:                            #type proc "c" (
+		file: ^File,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> b32,
 	// Makes a directory.
-	make_directory: #type proc "c" (file: ^File, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32,
+	make_directory:                          #type proc "c" (
+		file: ^File,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> b32,
 	// Asynchronously makes a directory.
-	make_directory_async: #type proc "c" (file: ^File, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
+	make_directory_async:                    #type proc "c" (
+		file: ^File,
+		io_priority: c.int,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
 	// Finishes making a directory asynchronously.
-	make_directory_finish: #type proc "c" (file: ^File, result: ^AsyncResult, error_: ^^glib.Error) -> b32,
+	make_directory_finish:                   #type proc "c" (
+		file: ^File,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> b32,
 	// Makes a symbolic link. %NULL if symbolic
 	//    links are unsupported.
-	make_symbolic_link: #type proc "c" (file: ^File, symlink_value: cstring, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32,
+	make_symbolic_link:                      #type proc "c" (
+		file: ^File,
+		symlink_value: cstring,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> b32,
 	// Asynchronously makes a symbolic link
-	make_symbolic_link_async: #type proc "c" (file: ^File, symlink_value: cstring, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
+	make_symbolic_link_async:                #type proc "c" (
+		file: ^File,
+		symlink_value: cstring,
+		io_priority: c.int,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
 	// Finishes making a symbolic link asynchronously.
-	make_symbolic_link_finish: #type proc "c" (file: ^File, result: ^AsyncResult, error_: ^^glib.Error) -> b32,
+	make_symbolic_link_finish:               #type proc "c" (
+		file: ^File,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> b32,
 	// Copies a file. %NULL if copying is unsupported, which will
 	//     cause `GFile` to use a fallback copy method where it reads from the
 	//     source and writes to the destination.
-	copy_: #type proc "c" (source: ^File, destination: ^File, flags: FileCopyFlags, cancellable: ^Cancellable, progress_callback: FileProgressCallback, progress_callback_data: rawptr, error_: ^^glib.Error) -> b32,
+	copy_:                                   #type proc "c" (
+		source: ^File,
+		destination: ^File,
+		flags: FileCopyFlags,
+		cancellable: ^Cancellable,
+		progress_callback: FileProgressCallback,
+		progress_callback_data: rawptr,
+		error_: ^^glib.Error,
+	) -> b32,
 	// Asynchronously copies a file.
-	copy_async: #type proc "c" (source: ^File, destination: ^File, flags: FileCopyFlags, io_priority: c.int, cancellable: ^Cancellable, progress_callback: FileProgressCallback, progress_callback_data: rawptr, callback: AsyncReadyCallback, user_data: rawptr),
+	copy_async:                              #type proc "c" (
+		source: ^File,
+		destination: ^File,
+		flags: FileCopyFlags,
+		io_priority: c.int,
+		cancellable: ^Cancellable,
+		progress_callback: FileProgressCallback,
+		progress_callback_data: rawptr,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
 	// Finishes an asynchronous copy operation.
-	copy_finish: #type proc "c" (file: ^File, res: ^AsyncResult, error_: ^^glib.Error) -> b32,
+	copy_finish:                             #type proc "c" (
+		file: ^File,
+		res: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> b32,
 	// Moves a file.
-	move: #type proc "c" (source: ^File, destination: ^File, flags: FileCopyFlags, cancellable: ^Cancellable, progress_callback: FileProgressCallback, progress_callback_data: rawptr, error_: ^^glib.Error) -> b32,
+	move:                                    #type proc "c" (
+		source: ^File,
+		destination: ^File,
+		flags: FileCopyFlags,
+		cancellable: ^Cancellable,
+		progress_callback: FileProgressCallback,
+		progress_callback_data: rawptr,
+		error_: ^^glib.Error,
+	) -> b32,
 	// Asynchronously moves a file. Since: 2.72
-	move_async: #type proc "c" (source: ^File, destination: ^File, flags: FileCopyFlags, io_priority: c.int, cancellable: ^Cancellable, progress_callback: FileProgressCallback, progress_callback_data: rawptr, callback: AsyncReadyCallback, user_data: rawptr),
+	move_async:                              #type proc "c" (
+		source: ^File,
+		destination: ^File,
+		flags: FileCopyFlags,
+		io_priority: c.int,
+		cancellable: ^Cancellable,
+		progress_callback: FileProgressCallback,
+		progress_callback_data: rawptr,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
 	// Finishes an asynchronous move operation. Since: 2.72
-	move_finish: #type proc "c" (file: ^File, result: ^AsyncResult, error_: ^^glib.Error) -> b32,
+	move_finish:                             #type proc "c" (
+		file: ^File,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> b32,
 	// Mounts a mountable object.
-	mount_mountable: #type proc "c" (file: ^File, flags: MountMountFlags, mount_operation: ^MountOperation, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
+	mount_mountable:                         #type proc "c" (
+		file: ^File,
+		flags: MountMountFlags,
+		mount_operation: ^MountOperation,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
 	// Finishes a mounting operation.
-	mount_mountable_finish: #type proc "c" (file: ^File, result: ^AsyncResult, error_: ^^glib.Error) -> ^File,
+	mount_mountable_finish:                  #type proc "c" (
+		file: ^File,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> ^File,
 	// Unmounts a mountable object.
-	unmount_mountable: #type proc "c" (file: ^File, flags: MountUnmountFlags, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
+	unmount_mountable:                       #type proc "c" (
+		file: ^File,
+		flags: MountUnmountFlags,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
 	// Finishes an unmount operation.
-	unmount_mountable_finish: #type proc "c" (file: ^File, result: ^AsyncResult, error_: ^^glib.Error) -> b32,
+	unmount_mountable_finish:                #type proc "c" (
+		file: ^File,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> b32,
 	// Ejects a mountable.
-	eject_mountable: #type proc "c" (file: ^File, flags: MountUnmountFlags, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
+	eject_mountable:                         #type proc "c" (
+		file: ^File,
+		flags: MountUnmountFlags,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
 	// Finishes an eject operation.
-	eject_mountable_finish: #type proc "c" (file: ^File, result: ^AsyncResult, error_: ^^glib.Error) -> b32,
+	eject_mountable_finish:                  #type proc "c" (
+		file: ^File,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> b32,
 	// Mounts a specified location.
-	mount_enclosing_volume: #type proc "c" (location: ^File, flags: MountMountFlags, mount_operation: ^MountOperation, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
+	mount_enclosing_volume:                  #type proc "c" (
+		location: ^File,
+		flags: MountMountFlags,
+		mount_operation: ^MountOperation,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
 	// Finishes mounting a specified location.
-	mount_enclosing_volume_finish: #type proc "c" (location: ^File, result: ^AsyncResult, error_: ^^glib.Error) -> b32,
+	mount_enclosing_volume_finish:           #type proc "c" (
+		location: ^File,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> b32,
 	// Creates a #GFileMonitor for the location.
-	monitor_dir: #type proc "c" (file: ^File, flags: FileMonitorFlags, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^FileMonitor,
+	monitor_dir:                             #type proc "c" (
+		file: ^File,
+		flags: FileMonitorFlags,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> ^FileMonitor,
 	// Creates a #GFileMonitor for the location.
-	monitor_file: #type proc "c" (file: ^File, flags: FileMonitorFlags, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^FileMonitor,
+	monitor_file:                            #type proc "c" (
+		file: ^File,
+		flags: FileMonitorFlags,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> ^FileMonitor,
 	// Open file read/write. Since 2.22.
-	open_readwrite: #type proc "c" (file: ^File, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^FileIOStream,
+	open_readwrite:                          #type proc "c" (
+		file: ^File,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> ^FileIOStream,
 	// Asynchronously opens file read/write. Since 2.22.
-	open_readwrite_async: #type proc "c" (file: ^File, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
+	open_readwrite_async:                    #type proc "c" (
+		file: ^File,
+		io_priority: c.int,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
 	// Finishes an asynchronous open read/write. Since 2.22.
-	open_readwrite_finish: #type proc "c" (file: ^File, res: ^AsyncResult, error_: ^^glib.Error) -> ^FileIOStream,
+	open_readwrite_finish:                   #type proc "c" (
+		file: ^File,
+		res: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> ^FileIOStream,
 	// Creates file read/write. Since 2.22.
-	create_readwrite: #type proc "c" (file: ^File, flags: FileCreateFlags, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^FileIOStream,
+	create_readwrite:                        #type proc "c" (
+		file: ^File,
+		flags: FileCreateFlags,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> ^FileIOStream,
 	// Asynchronously creates file read/write. Since 2.22.
-	create_readwrite_async: #type proc "c" (file: ^File, flags: FileCreateFlags, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
+	create_readwrite_async:                  #type proc "c" (
+		file: ^File,
+		flags: FileCreateFlags,
+		io_priority: c.int,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
 	// Finishes an asynchronous creates read/write. Since 2.22.
-	create_readwrite_finish: #type proc "c" (file: ^File, res: ^AsyncResult, error_: ^^glib.Error) -> ^FileIOStream,
+	create_readwrite_finish:                 #type proc "c" (
+		file: ^File,
+		res: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> ^FileIOStream,
 	// Replaces file read/write. Since 2.22.
-	replace_readwrite: #type proc "c" (file: ^File, etag: cstring, make_backup: b32, flags: FileCreateFlags, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^FileIOStream,
+	replace_readwrite:                       #type proc "c" (
+		file: ^File,
+		etag: cstring,
+		make_backup: b32,
+		flags: FileCreateFlags,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> ^FileIOStream,
 	// Asynchronously replaces file read/write. Since 2.22.
-	replace_readwrite_async: #type proc "c" (file: ^File, etag: cstring, make_backup: b32, flags: FileCreateFlags, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
+	replace_readwrite_async:                 #type proc "c" (
+		file: ^File,
+		etag: cstring,
+		make_backup: b32,
+		flags: FileCreateFlags,
+		io_priority: c.int,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
 	// Finishes an asynchronous replace read/write. Since 2.22.
-	replace_readwrite_finish: #type proc "c" (file: ^File, res: ^AsyncResult, error_: ^^glib.Error) -> ^FileIOStream,
+	replace_readwrite_finish:                #type proc "c" (
+		file: ^File,
+		res: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> ^FileIOStream,
 	// Starts a mountable object. Since 2.22.
-	start_mountable: #type proc "c" (file: ^File, flags: DriveStartFlags, start_operation: ^MountOperation, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
+	start_mountable:                         #type proc "c" (
+		file: ^File,
+		flags: DriveStartFlags,
+		start_operation: ^MountOperation,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
 	// Finishes a start operation. Since 2.22.
-	start_mountable_finish: #type proc "c" (file: ^File, result: ^AsyncResult, error_: ^^glib.Error) -> b32,
+	start_mountable_finish:                  #type proc "c" (
+		file: ^File,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> b32,
 	// Stops a mountable. Since 2.22.
-	stop_mountable: #type proc "c" (file: ^File, flags: MountUnmountFlags, mount_operation: ^MountOperation, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
+	stop_mountable:                          #type proc "c" (
+		file: ^File,
+		flags: MountUnmountFlags,
+		mount_operation: ^MountOperation,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
 	// Finishes a stop operation. Since 2.22.
-	stop_mountable_finish: #type proc "c" (file: ^File, result: ^AsyncResult, error_: ^^glib.Error) -> b32,
+	stop_mountable_finish:                   #type proc "c" (
+		file: ^File,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> b32,
 	// a boolean that indicates whether the #GFile implementation supports thread-default contexts. Since 2.22.
-	supports_thread_contexts: b32,
+	supports_thread_contexts:                b32,
 	// Unmounts a mountable object using a #GMountOperation. Since 2.22.
-	unmount_mountable_with_operation: #type proc "c" (file: ^File, flags: MountUnmountFlags, mount_operation: ^MountOperation, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
+	unmount_mountable_with_operation:        #type proc "c" (
+		file: ^File,
+		flags: MountUnmountFlags,
+		mount_operation: ^MountOperation,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
 	// Finishes an unmount operation using a #GMountOperation. Since 2.22.
-	unmount_mountable_with_operation_finish: #type proc "c" (file: ^File, result: ^AsyncResult, error_: ^^glib.Error) -> b32,
+	unmount_mountable_with_operation_finish: #type proc "c" (
+		file: ^File,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> b32,
 	// Ejects a mountable object using a #GMountOperation. Since 2.22.
-	eject_mountable_with_operation: #type proc "c" (file: ^File, flags: MountUnmountFlags, mount_operation: ^MountOperation, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
+	eject_mountable_with_operation:          #type proc "c" (
+		file: ^File,
+		flags: MountUnmountFlags,
+		mount_operation: ^MountOperation,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
 	// Finishes an eject operation using a #GMountOperation. Since 2.22.
-	eject_mountable_with_operation_finish: #type proc "c" (file: ^File, result: ^AsyncResult, error_: ^^glib.Error) -> b32,
+	eject_mountable_with_operation_finish:   #type proc "c" (
+		file: ^File,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> b32,
 	// Polls a mountable object for media changes. Since 2.22.
-	poll_mountable: #type proc "c" (file: ^File, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
+	poll_mountable:                          #type proc "c" (
+		file: ^File,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
 	// Finishes a poll operation for media changes. Since 2.22.
-	poll_mountable_finish: #type proc "c" (file: ^File, result: ^AsyncResult, error_: ^^glib.Error) -> b32,
+	poll_mountable_finish:                   #type proc "c" (
+		file: ^File,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> b32,
 	// Recursively measures the disk usage of @file. Since 2.38
-	measure_disk_usage: #type proc "c" (file: ^File, flags: FileMeasureFlags, cancellable: ^Cancellable, progress_callback: FileMeasureProgressCallback, progress_data: rawptr, disk_usage: ^u64, num_dirs: ^u64, num_files: ^u64, error_: ^^glib.Error) -> b32,
+	measure_disk_usage:                      #type proc "c" (
+		file: ^File,
+		flags: FileMeasureFlags,
+		cancellable: ^Cancellable,
+		progress_callback: FileMeasureProgressCallback,
+		progress_data: rawptr,
+		disk_usage: ^u64,
+		num_dirs: ^u64,
+		num_files: ^u64,
+		error_: ^^glib.Error,
+	) -> b32,
 	// Asynchronously recursively measures the disk usage of @file. Since 2.38
-	measure_disk_usage_async: #type proc "c" (file: ^File, flags: FileMeasureFlags, io_priority: c.int, cancellable: ^Cancellable, progress_callback: FileMeasureProgressCallback, progress_data: rawptr, callback: AsyncReadyCallback, user_data: rawptr),
+	measure_disk_usage_async:                #type proc "c" (
+		file: ^File,
+		flags: FileMeasureFlags,
+		io_priority: c.int,
+		cancellable: ^Cancellable,
+		progress_callback: FileMeasureProgressCallback,
+		progress_data: rawptr,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
 	// Finishes an asynchronous recursive measurement of the disk usage of @file. Since 2.38
-	measure_disk_usage_finish: #type proc "c" (file: ^File, result: ^AsyncResult, disk_usage: ^u64, num_dirs: ^u64, num_files: ^u64, error_: ^^glib.Error) -> b32,
+	measure_disk_usage_finish:               #type proc "c" (
+		file: ^File,
+		result: ^AsyncResult,
+		disk_usage: ^u64,
+		num_dirs: ^u64,
+		num_files: ^u64,
+		error_: ^^glib.Error,
+	) -> b32,
 	// Queries whether a file exists. Since 2.84
-	query_exists: #type proc "c" (file: ^File, cancellable: ^Cancellable) -> b32,
+	query_exists:                            #type proc "c" (
+		file: ^File,
+		cancellable: ^Cancellable,
+	) -> b32,
 }
 
 FileInfoClass :: struct {}
 
 FileInputStreamClass :: struct {
-	parent_class: InputStreamClass,
-	tell: #type proc "c" (stream: ^FileInputStream) -> i64,
-	can_seek: #type proc "c" (stream: ^FileInputStream) -> b32,
-	seek: #type proc "c" (stream: ^FileInputStream, offset: i64, type_: glib.SeekType, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32,
-	query_info: #type proc "c" (stream: ^FileInputStream, attributes: cstring, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^FileInfo,
-	query_info_async: #type proc "c" (stream: ^FileInputStream, attributes: cstring, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
-	query_info_finish: #type proc "c" (stream: ^FileInputStream, result: ^AsyncResult, error_: ^^glib.Error) -> ^FileInfo,
-	_g_reserved1: #type proc "c" (),
-	_g_reserved2: #type proc "c" (),
-	_g_reserved3: #type proc "c" (),
-	_g_reserved4: #type proc "c" (),
-	_g_reserved5: #type proc "c" (),
+	parent_class:      InputStreamClass,
+	tell:              #type proc "c" (stream: ^FileInputStream) -> i64,
+	can_seek:          #type proc "c" (stream: ^FileInputStream) -> b32,
+	seek:              #type proc "c" (
+		stream: ^FileInputStream,
+		offset: i64,
+		type_: glib.SeekType,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> b32,
+	query_info:        #type proc "c" (
+		stream: ^FileInputStream,
+		attributes: cstring,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> ^FileInfo,
+	query_info_async:  #type proc "c" (
+		stream: ^FileInputStream,
+		attributes: cstring,
+		io_priority: c.int,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
+	query_info_finish: #type proc "c" (
+		stream: ^FileInputStream,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> ^FileInfo,
+	_g_reserved1:      #type proc "c" (),
+	_g_reserved2:      #type proc "c" (),
+	_g_reserved3:      #type proc "c" (),
+	_g_reserved4:      #type proc "c" (),
+	_g_reserved5:      #type proc "c" (),
 }
 
 FileInputStreamPrivate :: struct {}
 
 FileMonitorClass :: struct {
 	parent_class: gobject.ObjectClass,
-	changed: #type proc "c" (monitor: ^FileMonitor, file: ^File, other_file: ^File, event_type: FileMonitorEvent),
-	cancel: #type proc "c" (monitor: ^FileMonitor) -> b32,
+	changed:      #type proc "c" (
+		monitor: ^FileMonitor,
+		file: ^File,
+		other_file: ^File,
+		event_type: FileMonitorEvent,
+	),
+	cancel:       #type proc "c" (monitor: ^FileMonitor) -> b32,
 	_g_reserved1: #type proc "c" (),
 	_g_reserved2: #type proc "c" (),
 	_g_reserved3: #type proc "c" (),
@@ -3040,31 +4097,58 @@ FileMonitorClass :: struct {
 FileMonitorPrivate :: struct {}
 
 FileOutputStreamClass :: struct {
-	parent_class: OutputStreamClass,
-	tell: #type proc "c" (stream: ^FileOutputStream) -> i64,
-	can_seek: #type proc "c" (stream: ^FileOutputStream) -> b32,
-	seek: #type proc "c" (stream: ^FileOutputStream, offset: i64, type_: glib.SeekType, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32,
-	can_truncate: #type proc "c" (stream: ^FileOutputStream) -> b32,
-	truncate_fn: #type proc "c" (stream: ^FileOutputStream, size: i64, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32,
-	query_info: #type proc "c" (stream: ^FileOutputStream, attributes: cstring, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^FileInfo,
-	query_info_async: #type proc "c" (stream: ^FileOutputStream, attributes: cstring, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
-	query_info_finish: #type proc "c" (stream: ^FileOutputStream, result: ^AsyncResult, error_: ^^glib.Error) -> ^FileInfo,
-	get_etag: #type proc "c" (stream: ^FileOutputStream) -> cstring,
-	_g_reserved1: #type proc "c" (),
-	_g_reserved2: #type proc "c" (),
-	_g_reserved3: #type proc "c" (),
-	_g_reserved4: #type proc "c" (),
-	_g_reserved5: #type proc "c" (),
+	parent_class:      OutputStreamClass,
+	tell:              #type proc "c" (stream: ^FileOutputStream) -> i64,
+	can_seek:          #type proc "c" (stream: ^FileOutputStream) -> b32,
+	seek:              #type proc "c" (
+		stream: ^FileOutputStream,
+		offset: i64,
+		type_: glib.SeekType,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> b32,
+	can_truncate:      #type proc "c" (stream: ^FileOutputStream) -> b32,
+	truncate_fn:       #type proc "c" (
+		stream: ^FileOutputStream,
+		size: i64,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> b32,
+	query_info:        #type proc "c" (
+		stream: ^FileOutputStream,
+		attributes: cstring,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> ^FileInfo,
+	query_info_async:  #type proc "c" (
+		stream: ^FileOutputStream,
+		attributes: cstring,
+		io_priority: c.int,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
+	query_info_finish: #type proc "c" (
+		stream: ^FileOutputStream,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> ^FileInfo,
+	get_etag:          #type proc "c" (stream: ^FileOutputStream) -> cstring,
+	_g_reserved1:      #type proc "c" (),
+	_g_reserved2:      #type proc "c" (),
+	_g_reserved3:      #type proc "c" (),
+	_g_reserved4:      #type proc "c" (),
+	_g_reserved5:      #type proc "c" (),
 }
 
 FileOutputStreamPrivate :: struct {}
 
 FilenameCompleterClass :: struct {
-	parent_class: gobject.ObjectClass,
+	parent_class:        gobject.ObjectClass,
 	got_completion_data: #type proc "c" (filename_completer: ^FilenameCompleter),
-	_g_reserved1: #type proc "c" (),
-	_g_reserved2: #type proc "c" (),
-	_g_reserved3: #type proc "c" (),
+	_g_reserved1:        #type proc "c" (),
+	_g_reserved2:        #type proc "c" (),
+	_g_reserved3:        #type proc "c" (),
 }
 
 FilterInputStreamClass :: struct {
@@ -3153,22 +4237,36 @@ IOSchedulerJob :: struct {}
 IOStreamAdapter :: struct {}
 
 IOStreamClass :: struct {
-	parent_class: gobject.ObjectClass,
-	get_input_stream: #type proc "c" (stream: ^IOStream) -> ^InputStream,
+	parent_class:      gobject.ObjectClass,
+	get_input_stream:  #type proc "c" (stream: ^IOStream) -> ^InputStream,
 	get_output_stream: #type proc "c" (stream: ^IOStream) -> ^OutputStream,
-	close_fn: #type proc "c" (stream: ^IOStream, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32,
-	close_async: #type proc "c" (stream: ^IOStream, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
-	close_finish: #type proc "c" (stream: ^IOStream, result: ^AsyncResult, error_: ^^glib.Error) -> b32,
-	_g_reserved1: #type proc "c" (),
-	_g_reserved2: #type proc "c" (),
-	_g_reserved3: #type proc "c" (),
-	_g_reserved4: #type proc "c" (),
-	_g_reserved5: #type proc "c" (),
-	_g_reserved6: #type proc "c" (),
-	_g_reserved7: #type proc "c" (),
-	_g_reserved8: #type proc "c" (),
-	_g_reserved9: #type proc "c" (),
-	_g_reserved10: #type proc "c" (),
+	close_fn:          #type proc "c" (
+		stream: ^IOStream,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> b32,
+	close_async:       #type proc "c" (
+		stream: ^IOStream,
+		io_priority: c.int,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
+	close_finish:      #type proc "c" (
+		stream: ^IOStream,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> b32,
+	_g_reserved1:      #type proc "c" (),
+	_g_reserved2:      #type proc "c" (),
+	_g_reserved3:      #type proc "c" (),
+	_g_reserved4:      #type proc "c" (),
+	_g_reserved5:      #type proc "c" (),
+	_g_reserved6:      #type proc "c" (),
+	_g_reserved7:      #type proc "c" (),
+	_g_reserved8:      #type proc "c" (),
+	_g_reserved9:      #type proc "c" (),
+	_g_reserved10:     #type proc "c" (),
 }
 
 IOStreamPrivate :: struct {}
@@ -3186,27 +4284,32 @@ IPv6TclassMessageClass :: struct {
 // examples of how to implement this interface.
 IconIface :: struct {
 	// The parent interface.
-	g_iface: gobject.TypeInterface,
+	g_iface:     gobject.TypeInterface,
 	// A hash for a given #GIcon.
-	hash: #type proc "c" (icon: ^Icon) -> c.uint,
+	hash:        #type proc "c" (icon: ^Icon) -> c.uint,
 	// Checks if two #GIcons are equal.
-	equal: #type proc "c" (icon1: ^Icon, icon2: ^Icon) -> b32,
+	equal:       #type proc "c" (icon1: ^Icon, icon2: ^Icon) -> b32,
 	// Serializes a #GIcon into tokens. The tokens must not
 	// contain any whitespace. Don't implement if the #GIcon can't be
 	// serialized (Since 2.20).
-	to_tokens: #type proc "c" (icon: ^Icon, tokens: [^]cstring, out_version: ^c.int) -> b32,
+	to_tokens:   #type proc "c" (icon: ^Icon, tokens: [^]cstring, out_version: ^c.int) -> b32,
 	// Constructs a #GIcon from tokens. Set the #GError if
 	// the tokens are malformed. Don't implement if the #GIcon can't be
 	// serialized (Since 2.20).
-	from_tokens: #type proc "c" (tokens: ^cstring, num_tokens: c.int, version: c.int, error_: ^^glib.Error) -> ^Icon,
+	from_tokens: #type proc "c" (
+		tokens: ^cstring,
+		num_tokens: c.int,
+		version: c.int,
+		error_: ^^glib.Error,
+	) -> ^Icon,
 	// Serializes a #GIcon into a #GVariant. Since: 2.38
-	serialize: #type proc "c" (icon: ^Icon) -> ^glib.Variant,
+	serialize:   #type proc "c" (icon: ^Icon) -> ^glib.Variant,
 }
 
 InetAddressClass :: struct {
 	parent_class: gobject.ObjectClass,
-	to_string: #type proc "c" (address: ^InetAddress) -> cstring,
-	to_bytes: #type proc "c" (address: ^InetAddress) -> ^u8,
+	to_string:    #type proc "c" (address: ^InetAddress) -> cstring,
+	to_bytes:     #type proc "c" (address: ^InetAddress) -> ^u8,
 }
 
 InetAddressMaskClass :: struct {
@@ -3229,7 +4332,11 @@ InitableIface :: struct {
 	// The parent interface.
 	g_iface: gobject.TypeInterface,
 	// Initializes the object.
-	init: #type proc "c" (initable: ^Initable, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32,
+	init:    #type proc "c" (
+		initable: ^Initable,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> b32,
 }
 
 // Structure used for scatter/gather data input when receiving multiple
@@ -3254,21 +4361,21 @@ InitableIface :: struct {
 InputMessage :: struct {
 	// return location
 	//   for a #GSocketAddress, or %NULL
-	address: ^^SocketAddress,
+	address:              ^^SocketAddress,
 	// pointer to an
 	//   array of input vectors
-	vectors: [^]InputVector,
+	vectors:              [^]InputVector,
 	// the number of input vectors pointed to by @vectors
-	num_vectors: c.uint,
+	num_vectors:          c.uint,
 	// will be set to the number of bytes that have been
 	//   received
-	bytes_received: c.size_t,
+	bytes_received:       c.size_t,
 	// collection of #GSocketMsgFlags for the received message,
 	//   outputted by the call
-	flags: c.int,
+	flags:                c.int,
 	// return location for a
 	//   caller-allocated array of #GSocketControlMessages, or %NULL
-	control_messages: [^]^^SocketControlMessage,
+	control_messages:     [^]^^SocketControlMessage,
 	// return location for the number of
 	//   elements in @control_messages
 	num_control_messages: ^c.uint,
@@ -3276,15 +4383,63 @@ InputMessage :: struct {
 
 InputStreamClass :: struct {
 	parent_class: gobject.ObjectClass,
-	read_fn: #type proc "c" (stream: ^InputStream, buffer: ^rawptr, count: c.size_t, cancellable: ^Cancellable, error_: ^^glib.Error) -> c.ssize_t,
-	skip: #type proc "c" (stream: ^InputStream, count: c.size_t, cancellable: ^Cancellable, error_: ^^glib.Error) -> c.ssize_t,
-	close_fn: #type proc "c" (stream: ^InputStream, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32,
-	read_async: #type proc "c" (stream: ^InputStream, buffer: [^]u8, count: c.size_t, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
-	read_finish: #type proc "c" (stream: ^InputStream, result: ^AsyncResult, error_: ^^glib.Error) -> c.ssize_t,
-	skip_async: #type proc "c" (stream: ^InputStream, count: c.size_t, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
-	skip_finish: #type proc "c" (stream: ^InputStream, result: ^AsyncResult, error_: ^^glib.Error) -> c.ssize_t,
-	close_async: #type proc "c" (stream: ^InputStream, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
-	close_finish: #type proc "c" (stream: ^InputStream, result: ^AsyncResult, error_: ^^glib.Error) -> b32,
+	read_fn:      #type proc "c" (
+		stream: ^InputStream,
+		buffer: ^rawptr,
+		count: c.size_t,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> c.ssize_t,
+	skip:         #type proc "c" (
+		stream: ^InputStream,
+		count: c.size_t,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> c.ssize_t,
+	close_fn:     #type proc "c" (
+		stream: ^InputStream,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> b32,
+	read_async:   #type proc "c" (
+		stream: ^InputStream,
+		buffer: [^]u8,
+		count: c.size_t,
+		io_priority: c.int,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
+	read_finish:  #type proc "c" (
+		stream: ^InputStream,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> c.ssize_t,
+	skip_async:   #type proc "c" (
+		stream: ^InputStream,
+		count: c.size_t,
+		io_priority: c.int,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
+	skip_finish:  #type proc "c" (
+		stream: ^InputStream,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> c.ssize_t,
+	close_async:  #type proc "c" (
+		stream: ^InputStream,
+		io_priority: c.int,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
+	close_finish: #type proc "c" (
+		stream: ^InputStream,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> b32,
 	_g_reserved1: #type proc "c" (),
 	_g_reserved2: #type proc "c" (),
 	_g_reserved3: #type proc "c" (),
@@ -3302,19 +4457,19 @@ InputVector :: struct {
 	// Pointer to a buffer where data will be written.
 	buffer: rawptr,
 	// the available size in @buffer.
-	size: c.size_t,
+	size:   c.size_t,
 }
 
 // The virtual function table for #GListModel.
 ListModelInterface :: struct {
 	// parent #GTypeInterface
-	g_iface: gobject.TypeInterface,
+	g_iface:       gobject.TypeInterface,
 	// the virtual function pointer for g_list_model_get_item_type()
 	get_item_type: #type proc "c" (list: ^ListModel) -> c.size_t,
 	// the virtual function pointer for g_list_model_get_n_items()
-	get_n_items: #type proc "c" (list: ^ListModel) -> c.uint,
+	get_n_items:   #type proc "c" (list: ^ListModel) -> c.uint,
 	// the virtual function pointer for g_list_model_get_item()
-	get_item: #type proc "c" (list: ^ListModel, position: c.uint) -> ^gobject.Object,
+	get_item:      #type proc "c" (list: ^ListModel, position: c.uint) -> ^gobject.Object,
 }
 
 ListStoreClass :: struct {
@@ -3324,13 +4479,30 @@ ListStoreClass :: struct {
 // Interface for icons that can be loaded as a stream.
 LoadableIconIface :: struct {
 	// The parent interface.
-	g_iface: gobject.TypeInterface,
+	g_iface:     gobject.TypeInterface,
 	// Loads an icon.
-	load: #type proc "c" (icon: ^LoadableIcon, size: c.int, type_: ^cstring, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^InputStream,
+	load:        #type proc "c" (
+		icon: ^LoadableIcon,
+		size: c.int,
+		type_: ^cstring,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> ^InputStream,
 	// Loads an icon asynchronously.
-	load_async: #type proc "c" (icon: ^LoadableIcon, size: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
+	load_async:  #type proc "c" (
+		icon: ^LoadableIcon,
+		size: c.int,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
 	// Finishes an asynchronous icon load.
-	load_finish: #type proc "c" (icon: ^LoadableIcon, res: ^AsyncResult, type_: ^cstring, error_: ^^glib.Error) -> ^InputStream,
+	load_finish: #type proc "c" (
+		icon: ^LoadableIcon,
+		res: ^AsyncResult,
+		type_: ^cstring,
+		error_: ^^glib.Error,
+	) -> ^InputStream,
 }
 
 MemoryInputStreamClass :: struct {
@@ -3347,7 +4519,7 @@ MemoryInputStreamPrivate :: struct {}
 // The virtual function table for #GMemoryMonitor.
 MemoryMonitorInterface :: struct {
 	// The parent interface.
-	g_iface: gobject.TypeInterface,
+	g_iface:            gobject.TypeInterface,
 	// the virtual function pointer for the
 	//  #GMemoryMonitor::low-memory-warning signal.
 	low_memory_warning: #type proc "c" (monitor: ^MemoryMonitor, level: MemoryMonitorWarningLevel),
@@ -3366,28 +4538,59 @@ MemoryOutputStreamPrivate :: struct {}
 
 MenuAttributeIterClass :: struct {
 	parent_class: gobject.ObjectClass,
-	get_next: #type proc "c" (iter: ^MenuAttributeIter, out_name: ^cstring, value: ^^glib.Variant) -> b32,
+	get_next:     #type proc "c" (
+		iter: ^MenuAttributeIter,
+		out_name: ^cstring,
+		value: ^^glib.Variant,
+	) -> b32,
 }
 
 MenuAttributeIterPrivate :: struct {}
 
 MenuLinkIterClass :: struct {
 	parent_class: gobject.ObjectClass,
-	get_next: #type proc "c" (iter: ^MenuLinkIter, out_link: ^cstring, value: ^^MenuModel) -> b32,
+	get_next:     #type proc "c" (
+		iter: ^MenuLinkIter,
+		out_link: ^cstring,
+		value: ^^MenuModel,
+	) -> b32,
 }
 
 MenuLinkIterPrivate :: struct {}
 
 MenuModelClass :: struct {
-	parent_class: gobject.ObjectClass,
-	is_mutable: #type proc "c" (model: ^MenuModel) -> b32,
-	get_n_items: #type proc "c" (model: ^MenuModel) -> c.int,
-	get_item_attributes: #type proc "c" (model: ^MenuModel, item_index: c.int, attributes: ^^glib.HashTable),
-	iterate_item_attributes: #type proc "c" (model: ^MenuModel, item_index: c.int) -> ^MenuAttributeIter,
-	get_item_attribute_value: #type proc "c" (model: ^MenuModel, item_index: c.int, attribute: cstring, expected_type: ^glib.VariantType) -> ^glib.Variant,
-	get_item_links: #type proc "c" (model: ^MenuModel, item_index: c.int, links: ^^glib.HashTable),
-	iterate_item_links: #type proc "c" (model: ^MenuModel, item_index: c.int) -> ^MenuLinkIter,
-	get_item_link: #type proc "c" (model: ^MenuModel, item_index: c.int, link: cstring) -> ^MenuModel,
+	parent_class:             gobject.ObjectClass,
+	is_mutable:               #type proc "c" (model: ^MenuModel) -> b32,
+	get_n_items:              #type proc "c" (model: ^MenuModel) -> c.int,
+	get_item_attributes:      #type proc "c" (
+		model: ^MenuModel,
+		item_index: c.int,
+		attributes: ^^glib.HashTable,
+	),
+	iterate_item_attributes:  #type proc "c" (
+		model: ^MenuModel,
+		item_index: c.int,
+	) -> ^MenuAttributeIter,
+	get_item_attribute_value: #type proc "c" (
+		model: ^MenuModel,
+		item_index: c.int,
+		attribute: cstring,
+		expected_type: ^glib.VariantType,
+	) -> ^glib.Variant,
+	get_item_links:           #type proc "c" (
+		model: ^MenuModel,
+		item_index: c.int,
+		links: ^^glib.HashTable,
+	),
+	iterate_item_links:       #type proc "c" (
+		model: ^MenuModel,
+		item_index: c.int,
+	) -> ^MenuLinkIter,
+	get_item_link:            #type proc "c" (
+		model: ^MenuModel,
+		item_index: c.int,
+		link: cstring,
+	) -> ^MenuModel,
 }
 
 MenuModelPrivate :: struct {}
@@ -3395,82 +4598,170 @@ MenuModelPrivate :: struct {}
 // Interface for implementing operations for mounts.
 MountIface :: struct {
 	// The parent interface.
-	g_iface: gobject.TypeInterface,
+	g_iface:                       gobject.TypeInterface,
 	// Changed signal that is emitted when the mount's state has changed.
-	changed: #type proc "c" (mount: ^Mount),
+	changed:                       #type proc "c" (mount: ^Mount),
 	// The unmounted signal that is emitted when the #GMount have been unmounted. If the recipient is holding references to the object they should release them so the object can be finalized.
-	unmounted: #type proc "c" (mount: ^Mount),
+	unmounted:                     #type proc "c" (mount: ^Mount),
 	// Gets a #GFile to the root directory of the #GMount.
-	get_root: #type proc "c" (mount: ^Mount) -> ^File,
+	get_root:                      #type proc "c" (mount: ^Mount) -> ^File,
 	// Gets a string containing the name of the #GMount.
-	get_name: #type proc "c" (mount: ^Mount) -> cstring,
+	get_name:                      #type proc "c" (mount: ^Mount) -> cstring,
 	// Gets a #GIcon for the #GMount.
-	get_icon: #type proc "c" (mount: ^Mount) -> ^Icon,
+	get_icon:                      #type proc "c" (mount: ^Mount) -> ^Icon,
 	// Gets the UUID for the #GMount. The reference is typically based on the file system UUID for the mount in question and should be considered an opaque string. Returns %NULL if there is no UUID available.
-	get_uuid: #type proc "c" (mount: ^Mount) -> cstring,
+	get_uuid:                      #type proc "c" (mount: ^Mount) -> cstring,
 	// Gets a #GVolume the mount is located on. Returns %NULL if the #GMount is not associated with a #GVolume.
-	get_volume: #type proc "c" (mount: ^Mount) -> ^Volume,
+	get_volume:                    #type proc "c" (mount: ^Mount) -> ^Volume,
 	// Gets a #GDrive the volume of the mount is located on. Returns %NULL if the #GMount is not associated with a #GDrive or a #GVolume. This is convenience method for getting the #GVolume and using that to get the #GDrive.
-	get_drive: #type proc "c" (mount: ^Mount) -> ^Drive,
+	get_drive:                     #type proc "c" (mount: ^Mount) -> ^Drive,
 	// Checks if a #GMount can be unmounted.
-	can_unmount: #type proc "c" (mount: ^Mount) -> b32,
+	can_unmount:                   #type proc "c" (mount: ^Mount) -> b32,
 	// Checks if a #GMount can be ejected.
-	can_eject: #type proc "c" (mount: ^Mount) -> b32,
+	can_eject:                     #type proc "c" (mount: ^Mount) -> b32,
 	// Starts unmounting a #GMount.
-	unmount: #type proc "c" (mount: ^Mount, flags: MountUnmountFlags, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
+	unmount:                       #type proc "c" (
+		mount: ^Mount,
+		flags: MountUnmountFlags,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
 	// Finishes an unmounting operation.
-	unmount_finish: #type proc "c" (mount: ^Mount, result: ^AsyncResult, error_: ^^glib.Error) -> b32,
+	unmount_finish:                #type proc "c" (
+		mount: ^Mount,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> b32,
 	// Starts ejecting a #GMount.
-	eject: #type proc "c" (mount: ^Mount, flags: MountUnmountFlags, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
+	eject:                         #type proc "c" (
+		mount: ^Mount,
+		flags: MountUnmountFlags,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
 	// Finishes an eject operation.
-	eject_finish: #type proc "c" (mount: ^Mount, result: ^AsyncResult, error_: ^^glib.Error) -> b32,
+	eject_finish:                  #type proc "c" (
+		mount: ^Mount,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> b32,
 	// Starts remounting a #GMount.
-	remount: #type proc "c" (mount: ^Mount, flags: MountMountFlags, mount_operation: ^MountOperation, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
+	remount:                       #type proc "c" (
+		mount: ^Mount,
+		flags: MountMountFlags,
+		mount_operation: ^MountOperation,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
 	// Finishes a remounting operation.
-	remount_finish: #type proc "c" (mount: ^Mount, result: ^AsyncResult, error_: ^^glib.Error) -> b32,
+	remount_finish:                #type proc "c" (
+		mount: ^Mount,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> b32,
 	// Starts guessing the type of the content of a #GMount.
 	//     See g_mount_guess_content_type() for more information on content
 	//     type guessing. This operation was added in 2.18.
-	guess_content_type: #type proc "c" (mount: ^Mount, force_rescan: b32, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
+	guess_content_type:            #type proc "c" (
+		mount: ^Mount,
+		force_rescan: b32,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
 	// Finishes a content type guessing operation. Added in 2.18.
-	guess_content_type_finish: #type proc "c" (mount: ^Mount, result: ^AsyncResult, error_: ^^glib.Error) -> [^]cstring,
+	guess_content_type_finish:     #type proc "c" (
+		mount: ^Mount,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> [^]cstring,
 	// Synchronous variant of @guess_content_type. Added in 2.18
-	guess_content_type_sync: #type proc "c" (mount: ^Mount, force_rescan: b32, cancellable: ^Cancellable, error_: ^^glib.Error) -> [^]cstring,
+	guess_content_type_sync:       #type proc "c" (
+		mount: ^Mount,
+		force_rescan: b32,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> [^]cstring,
 	// The ::pre-unmount signal that is emitted when the #GMount will soon be emitted. If the recipient is somehow holding the mount open by keeping an open file on it it should close the file.
-	pre_unmount: #type proc "c" (mount: ^Mount),
+	pre_unmount:                   #type proc "c" (mount: ^Mount),
 	// Starts unmounting a #GMount using a #GMountOperation. Since 2.22.
-	unmount_with_operation: #type proc "c" (mount: ^Mount, flags: MountUnmountFlags, mount_operation: ^MountOperation, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
+	unmount_with_operation:        #type proc "c" (
+		mount: ^Mount,
+		flags: MountUnmountFlags,
+		mount_operation: ^MountOperation,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
 	// Finishes an unmounting operation using a #GMountOperation. Since 2.22.
-	unmount_with_operation_finish: #type proc "c" (mount: ^Mount, result: ^AsyncResult, error_: ^^glib.Error) -> b32,
+	unmount_with_operation_finish: #type proc "c" (
+		mount: ^Mount,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> b32,
 	// Starts ejecting a #GMount using a #GMountOperation. Since 2.22.
-	eject_with_operation: #type proc "c" (mount: ^Mount, flags: MountUnmountFlags, mount_operation: ^MountOperation, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
+	eject_with_operation:          #type proc "c" (
+		mount: ^Mount,
+		flags: MountUnmountFlags,
+		mount_operation: ^MountOperation,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
 	// Finishes an eject operation using a #GMountOperation. Since 2.22.
-	eject_with_operation_finish: #type proc "c" (mount: ^Mount, result: ^AsyncResult, error_: ^^glib.Error) -> b32,
+	eject_with_operation_finish:   #type proc "c" (
+		mount: ^Mount,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> b32,
 	// Gets a #GFile indication a start location that can be use as the entry point for this mount. Since 2.24.
-	get_default_location: #type proc "c" (mount: ^Mount) -> ^File,
+	get_default_location:          #type proc "c" (mount: ^Mount) -> ^File,
 	// Gets a key used for sorting #GMount instance or %NULL if no such key exists. Since 2.32.
-	get_sort_key: #type proc "c" (mount: ^Mount) -> cstring,
+	get_sort_key:                  #type proc "c" (mount: ^Mount) -> cstring,
 	// Gets a symbolic #GIcon for the #GMount. Since 2.34.
-	get_symbolic_icon: #type proc "c" (mount: ^Mount) -> ^Icon,
+	get_symbolic_icon:             #type proc "c" (mount: ^Mount) -> ^Icon,
 }
 
 MountOperationClass :: struct {
-	parent_class: gobject.ObjectClass,
-	ask_password: #type proc "c" (op: ^MountOperation, message: cstring, default_user: cstring, default_domain: cstring, flags: AskPasswordFlags),
-	ask_question: #type proc "c" (op: ^MountOperation, message: cstring, choices: [^]cstring),
-	reply: #type proc "c" (op: ^MountOperation, result: MountOperationResult),
-	aborted: #type proc "c" (op: ^MountOperation),
-	show_processes: #type proc "c" (op: ^MountOperation, message: cstring, processes: [^]glib.Pid, choices: [^]cstring),
-	show_unmount_progress: #type proc "c" (op: ^MountOperation, message: cstring, time_left: i64, bytes_left: i64),
-	_g_reserved1: #type proc "c" (),
-	_g_reserved2: #type proc "c" (),
-	_g_reserved3: #type proc "c" (),
-	_g_reserved4: #type proc "c" (),
-	_g_reserved5: #type proc "c" (),
-	_g_reserved6: #type proc "c" (),
-	_g_reserved7: #type proc "c" (),
-	_g_reserved8: #type proc "c" (),
-	_g_reserved9: #type proc "c" (),
+	parent_class:          gobject.ObjectClass,
+	ask_password:          #type proc "c" (
+		op: ^MountOperation,
+		message: cstring,
+		default_user: cstring,
+		default_domain: cstring,
+		flags: AskPasswordFlags,
+	),
+	ask_question:          #type proc "c" (
+		op: ^MountOperation,
+		message: cstring,
+		choices: [^]cstring,
+	),
+	reply:                 #type proc "c" (op: ^MountOperation, result: MountOperationResult),
+	aborted:               #type proc "c" (op: ^MountOperation),
+	show_processes:        #type proc "c" (
+		op: ^MountOperation,
+		message: cstring,
+		processes: [^]glib.Pid,
+		choices: [^]cstring,
+	),
+	show_unmount_progress: #type proc "c" (
+		op: ^MountOperation,
+		message: cstring,
+		time_left: i64,
+		bytes_left: i64,
+	),
+	_g_reserved1:          #type proc "c" (),
+	_g_reserved2:          #type proc "c" (),
+	_g_reserved3:          #type proc "c" (),
+	_g_reserved4:          #type proc "c" (),
+	_g_reserved5:          #type proc "c" (),
+	_g_reserved6:          #type proc "c" (),
+	_g_reserved7:          #type proc "c" (),
+	_g_reserved8:          #type proc "c" (),
+	_g_reserved9:          #type proc "c" (),
 }
 
 MountOperationPrivate :: struct {}
@@ -3482,8 +4773,11 @@ NativeSocketAddressClass :: struct {
 NativeSocketAddressPrivate :: struct {}
 
 NativeVolumeMonitorClass :: struct {
-	parent_class: VolumeMonitorClass,
-	get_mount_for_mount_path: #type proc "c" (mount_path: cstring, cancellable: ^Cancellable) -> ^Mount,
+	parent_class:             VolumeMonitorClass,
+	get_mount_for_mount_path: #type proc "c" (
+		mount_path: cstring,
+		cancellable: ^Cancellable,
+	) -> ^Mount,
 }
 
 NetworkAddressClass :: struct {
@@ -3495,18 +4789,33 @@ NetworkAddressPrivate :: struct {}
 // The virtual function table for #GNetworkMonitor.
 NetworkMonitorInterface :: struct {
 	// The parent interface.
-	g_iface: gobject.TypeInterface,
+	g_iface:          gobject.TypeInterface,
 	// the virtual function pointer for the
 	//  GNetworkMonitor::network-changed signal.
-	network_changed: #type proc "c" (monitor: ^NetworkMonitor, network_available: b32),
+	network_changed:  #type proc "c" (monitor: ^NetworkMonitor, network_available: b32),
 	// the virtual function pointer for g_network_monitor_can_reach()
-	can_reach: #type proc "c" (monitor: ^NetworkMonitor, connectable: ^SocketConnectable, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32,
+	can_reach:        #type proc "c" (
+		monitor: ^NetworkMonitor,
+		connectable: ^SocketConnectable,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> b32,
 	// the virtual function pointer for
 	//  g_network_monitor_can_reach_async()
-	can_reach_async: #type proc "c" (monitor: ^NetworkMonitor, connectable: ^SocketConnectable, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
+	can_reach_async:  #type proc "c" (
+		monitor: ^NetworkMonitor,
+		connectable: ^SocketConnectable,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
 	// the virtual function pointer for
 	//  g_network_monitor_can_reach_finish()
-	can_reach_finish: #type proc "c" (monitor: ^NetworkMonitor, result: ^AsyncResult, error_: ^^glib.Error) -> b32,
+	can_reach_finish: #type proc "c" (
+		monitor: ^NetworkMonitor,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> b32,
 }
 
 NetworkServiceClass :: struct {
@@ -3524,43 +4833,127 @@ NetworkServicePrivate :: struct {}
 // (as previously set by g_socket_connect()).
 OutputMessage :: struct {
 	// a #GSocketAddress, or %NULL
-	address: ^SocketAddress,
+	address:              ^SocketAddress,
 	// pointer to an array of output vectors
-	vectors: ^OutputVector,
+	vectors:              ^OutputVector,
 	// the number of output vectors pointed to by @vectors.
-	num_vectors: c.uint,
+	num_vectors:          c.uint,
 	// initialize to 0. Will be set to the number of bytes
 	//     that have been sent
-	bytes_sent: c.uint,
+	bytes_sent:           c.uint,
 	// a pointer
 	//   to an array of #GSocketControlMessages, or %NULL.
-	control_messages: [^]^SocketControlMessage,
+	control_messages:     [^]^SocketControlMessage,
 	// number of elements in @control_messages.
 	num_control_messages: c.uint,
 }
 
 OutputStreamClass :: struct {
-	parent_class: gobject.ObjectClass,
-	write_fn: #type proc "c" (stream: ^OutputStream, buffer: [^]u8, count: c.size_t, cancellable: ^Cancellable, error_: ^^glib.Error) -> c.ssize_t,
-	splice: #type proc "c" (stream: ^OutputStream, source: ^InputStream, flags: OutputStreamSpliceFlags, cancellable: ^Cancellable, error_: ^^glib.Error) -> c.ssize_t,
-	flush: #type proc "c" (stream: ^OutputStream, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32,
-	close_fn: #type proc "c" (stream: ^OutputStream, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32,
-	write_async: #type proc "c" (stream: ^OutputStream, buffer: [^]u8, count: c.size_t, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
-	write_finish: #type proc "c" (stream: ^OutputStream, result: ^AsyncResult, error_: ^^glib.Error) -> c.ssize_t,
-	splice_async: #type proc "c" (stream: ^OutputStream, source: ^InputStream, flags: OutputStreamSpliceFlags, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
-	splice_finish: #type proc "c" (stream: ^OutputStream, result: ^AsyncResult, error_: ^^glib.Error) -> c.ssize_t,
-	flush_async: #type proc "c" (stream: ^OutputStream, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
-	flush_finish: #type proc "c" (stream: ^OutputStream, result: ^AsyncResult, error_: ^^glib.Error) -> b32,
-	close_async: #type proc "c" (stream: ^OutputStream, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
-	close_finish: #type proc "c" (stream: ^OutputStream, result: ^AsyncResult, error_: ^^glib.Error) -> b32,
-	writev_fn: #type proc "c" (stream: ^OutputStream, vectors: [^]OutputVector, n_vectors: c.size_t, bytes_written: ^c.size_t, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32,
-	writev_async: #type proc "c" (stream: ^OutputStream, vectors: [^]OutputVector, n_vectors: c.size_t, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
-	writev_finish: #type proc "c" (stream: ^OutputStream, result: ^AsyncResult, bytes_written: ^c.size_t, error_: ^^glib.Error) -> b32,
-	_g_reserved4: #type proc "c" (),
-	_g_reserved5: #type proc "c" (),
-	_g_reserved6: #type proc "c" (),
-	_g_reserved7: #type proc "c" (),
-	_g_reserved8: #type proc "c" (),
+	parent_class:  gobject.ObjectClass,
+	write_fn:      #type proc "c" (
+		stream: ^OutputStream,
+		buffer: [^]u8,
+		count: c.size_t,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> c.ssize_t,
+	splice:        #type proc "c" (
+		stream: ^OutputStream,
+		source: ^InputStream,
+		flags: OutputStreamSpliceFlags,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> c.ssize_t,
+	flush:         #type proc "c" (
+		stream: ^OutputStream,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> b32,
+	close_fn:      #type proc "c" (
+		stream: ^OutputStream,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> b32,
+	write_async:   #type proc "c" (
+		stream: ^OutputStream,
+		buffer: [^]u8,
+		count: c.size_t,
+		io_priority: c.int,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
+	write_finish:  #type proc "c" (
+		stream: ^OutputStream,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> c.ssize_t,
+	splice_async:  #type proc "c" (
+		stream: ^OutputStream,
+		source: ^InputStream,
+		flags: OutputStreamSpliceFlags,
+		io_priority: c.int,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
+	splice_finish: #type proc "c" (
+		stream: ^OutputStream,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> c.ssize_t,
+	flush_async:   #type proc "c" (
+		stream: ^OutputStream,
+		io_priority: c.int,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
+	flush_finish:  #type proc "c" (
+		stream: ^OutputStream,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> b32,
+	close_async:   #type proc "c" (
+		stream: ^OutputStream,
+		io_priority: c.int,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
+	close_finish:  #type proc "c" (
+		stream: ^OutputStream,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> b32,
+	writev_fn:     #type proc "c" (
+		stream: ^OutputStream,
+		vectors: [^]OutputVector,
+		n_vectors: c.size_t,
+		bytes_written: ^c.size_t,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> b32,
+	writev_async:  #type proc "c" (
+		stream: ^OutputStream,
+		vectors: [^]OutputVector,
+		n_vectors: c.size_t,
+		io_priority: c.int,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
+	writev_finish: #type proc "c" (
+		stream: ^OutputStream,
+		result: ^AsyncResult,
+		bytes_written: ^c.size_t,
+		error_: ^^glib.Error,
+	) -> b32,
+	_g_reserved4:  #type proc "c" (),
+	_g_reserved5:  #type proc "c" (),
+	_g_reserved6:  #type proc "c" (),
+	_g_reserved7:  #type proc "c" (),
+	_g_reserved8:  #type proc "c" (),
 }
 
 OutputStreamPrivate :: struct {}
@@ -3573,18 +4966,44 @@ OutputVector :: struct {
 	// Pointer to a buffer of data to read.
 	buffer: rawptr,
 	// the size of @buffer.
-	size: c.size_t,
+	size:   c.size_t,
 }
 
 PermissionClass :: struct {
-	parent_class: gobject.ObjectClass,
-	acquire: #type proc "c" (permission: ^Permission, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32,
-	acquire_async: #type proc "c" (permission: ^Permission, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
-	acquire_finish: #type proc "c" (permission: ^Permission, result: ^AsyncResult, error_: ^^glib.Error) -> b32,
-	release: #type proc "c" (permission: ^Permission, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32,
-	release_async: #type proc "c" (permission: ^Permission, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
-	release_finish: #type proc "c" (permission: ^Permission, result: ^AsyncResult, error_: ^^glib.Error) -> b32,
-	reserved: [16]rawptr,
+	parent_class:   gobject.ObjectClass,
+	acquire:        #type proc "c" (
+		permission: ^Permission,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> b32,
+	acquire_async:  #type proc "c" (
+		permission: ^Permission,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
+	acquire_finish: #type proc "c" (
+		permission: ^Permission,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> b32,
+	release:        #type proc "c" (
+		permission: ^Permission,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> b32,
+	release_async:  #type proc "c" (
+		permission: ^Permission,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
+	release_finish: #type proc "c" (
+		permission: ^Permission,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> b32,
+	reserved:       [16]rawptr,
 }
 
 PermissionPrivate :: struct {}
@@ -3601,16 +5020,24 @@ PermissionPrivate :: struct {}
 // readable.
 PollableInputStreamInterface :: struct {
 	// The parent interface.
-	g_iface: gobject.TypeInterface,
+	g_iface:          gobject.TypeInterface,
 	// Checks if the #GPollableInputStream instance is actually pollable
-	can_poll: #type proc "c" (stream: ^PollableInputStream) -> b32,
+	can_poll:         #type proc "c" (stream: ^PollableInputStream) -> b32,
 	// Checks if the stream is readable
-	is_readable: #type proc "c" (stream: ^PollableInputStream) -> b32,
+	is_readable:      #type proc "c" (stream: ^PollableInputStream) -> b32,
 	// Creates a #GSource to poll the stream
-	create_source: #type proc "c" (stream: ^PollableInputStream, cancellable: ^Cancellable) -> ^glib.Source,
+	create_source:    #type proc "c" (
+		stream: ^PollableInputStream,
+		cancellable: ^Cancellable,
+	) -> ^glib.Source,
 	// Does a non-blocking read or returns
 	//   %G_IO_ERROR_WOULD_BLOCK
-	read_nonblocking: #type proc "c" (stream: ^PollableInputStream, buffer: [^]u8, count: c.size_t, error_: ^^glib.Error) -> c.ssize_t,
+	read_nonblocking: #type proc "c" (
+		stream: ^PollableInputStream,
+		buffer: [^]u8,
+		count: c.size_t,
+		error_: ^^glib.Error,
+	) -> c.ssize_t,
 }
 
 // The interface for pollable output streams.
@@ -3631,19 +5058,33 @@ PollableInputStreamInterface :: struct {
 // %G_IO_ERROR_WOULD_BLOCK.
 PollableOutputStreamInterface :: struct {
 	// The parent interface.
-	g_iface: gobject.TypeInterface,
+	g_iface:            gobject.TypeInterface,
 	// Checks if the #GPollableOutputStream instance is actually pollable
-	can_poll: #type proc "c" (stream: ^PollableOutputStream) -> b32,
+	can_poll:           #type proc "c" (stream: ^PollableOutputStream) -> b32,
 	// Checks if the stream is writable
-	is_writable: #type proc "c" (stream: ^PollableOutputStream) -> b32,
+	is_writable:        #type proc "c" (stream: ^PollableOutputStream) -> b32,
 	// Creates a #GSource to poll the stream
-	create_source: #type proc "c" (stream: ^PollableOutputStream, cancellable: ^Cancellable) -> ^glib.Source,
+	create_source:      #type proc "c" (
+		stream: ^PollableOutputStream,
+		cancellable: ^Cancellable,
+	) -> ^glib.Source,
 	// Does a non-blocking write or returns
 	//   %G_IO_ERROR_WOULD_BLOCK
-	write_nonblocking: #type proc "c" (stream: ^PollableOutputStream, buffer: [^]u8, count: c.size_t, error_: ^^glib.Error) -> c.ssize_t,
+	write_nonblocking:  #type proc "c" (
+		stream: ^PollableOutputStream,
+		buffer: [^]u8,
+		count: c.size_t,
+		error_: ^^glib.Error,
+	) -> c.ssize_t,
 	// Does a vectored non-blocking write, or returns
 	//   %G_POLLABLE_RETURN_WOULD_BLOCK
-	writev_nonblocking: #type proc "c" (stream: ^PollableOutputStream, vectors: [^]OutputVector, n_vectors: c.size_t, bytes_written: ^c.size_t, error_: ^^glib.Error) -> PollableReturn,
+	writev_nonblocking: #type proc "c" (
+		stream: ^PollableOutputStream,
+		vectors: [^]OutputVector,
+		n_vectors: c.size_t,
+		bytes_written: ^c.size_t,
+		error_: ^^glib.Error,
+	) -> PollableReturn,
 }
 
 // The virtual function table for #GPowerProfileMonitor.
@@ -3676,14 +5117,31 @@ ProxyAddressPrivate :: struct {}
 // Provides an interface for handling proxy connection and payload.
 ProxyInterface :: struct {
 	// The parent interface.
-	g_iface: gobject.TypeInterface,
+	g_iface:           gobject.TypeInterface,
 	// Connect to proxy server and wrap (if required) the #connection
 	//           to handle payload.
-	connect: #type proc "c" (proxy: ^Proxy, connection: ^IOStream, proxy_address: ^ProxyAddress, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^IOStream,
+	connect:           #type proc "c" (
+		proxy: ^Proxy,
+		connection: ^IOStream,
+		proxy_address: ^ProxyAddress,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> ^IOStream,
 	// Same as connect() but asynchronous.
-	connect_async: #type proc "c" (proxy: ^Proxy, connection: ^IOStream, proxy_address: ^ProxyAddress, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
+	connect_async:     #type proc "c" (
+		proxy: ^Proxy,
+		connection: ^IOStream,
+		proxy_address: ^ProxyAddress,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
 	// Returns the result of connect_async()
-	connect_finish: #type proc "c" (proxy: ^Proxy, result: ^AsyncResult, error_: ^^glib.Error) -> ^IOStream,
+	connect_finish:    #type proc "c" (
+		proxy: ^Proxy,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> ^IOStream,
 	// Returns whether the proxy supports hostname lookups.
 	supports_hostname: #type proc "c" (proxy: ^Proxy) -> b32,
 }
@@ -3691,46 +5149,150 @@ ProxyInterface :: struct {
 // The virtual function table for #GProxyResolver.
 ProxyResolverInterface :: struct {
 	// The parent interface.
-	g_iface: gobject.TypeInterface,
+	g_iface:       gobject.TypeInterface,
 	// the virtual function pointer for g_proxy_resolver_is_supported()
-	is_supported: #type proc "c" (resolver: ^ProxyResolver) -> b32,
+	is_supported:  #type proc "c" (resolver: ^ProxyResolver) -> b32,
 	// the virtual function pointer for g_proxy_resolver_lookup()
-	lookup: #type proc "c" (resolver: ^ProxyResolver, uri: cstring, cancellable: ^Cancellable, error_: ^^glib.Error) -> [^]cstring,
+	lookup:        #type proc "c" (
+		resolver: ^ProxyResolver,
+		uri: cstring,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> [^]cstring,
 	// the virtual function pointer for
 	//  g_proxy_resolver_lookup_async()
-	lookup_async: #type proc "c" (resolver: ^ProxyResolver, uri: cstring, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
+	lookup_async:  #type proc "c" (
+		resolver: ^ProxyResolver,
+		uri: cstring,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
 	// the virtual function pointer for
 	//  g_proxy_resolver_lookup_finish()
-	lookup_finish: #type proc "c" (resolver: ^ProxyResolver, result: ^AsyncResult, error_: ^^glib.Error) -> [^]cstring,
+	lookup_finish: #type proc "c" (
+		resolver: ^ProxyResolver,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> [^]cstring,
 }
 
 // The virtual function table for #GRemoteActionGroup.
 RemoteActionGroupInterface :: struct {
-	g_iface: gobject.TypeInterface,
+	g_iface:                  gobject.TypeInterface,
 	// the virtual function pointer for g_remote_action_group_activate_action_full()
-	activate_action_full: #type proc "c" (remote: ^RemoteActionGroup, action_name: cstring, parameter: ^glib.Variant, platform_data: ^glib.Variant),
+	activate_action_full:     #type proc "c" (
+		remote: ^RemoteActionGroup,
+		action_name: cstring,
+		parameter: ^glib.Variant,
+		platform_data: ^glib.Variant,
+	),
 	// the virtual function pointer for g_remote_action_group_change_action_state_full()
-	change_action_state_full: #type proc "c" (remote: ^RemoteActionGroup, action_name: cstring, value: ^glib.Variant, platform_data: ^glib.Variant),
+	change_action_state_full: #type proc "c" (
+		remote: ^RemoteActionGroup,
+		action_name: cstring,
+		value: ^glib.Variant,
+		platform_data: ^glib.Variant,
+	),
 }
 
 ResolverClass :: struct {
-	parent_class: gobject.ObjectClass,
-	reload: #type proc "c" (resolver: ^Resolver),
-	lookup_by_name: #type proc "c" (resolver: ^Resolver, hostname: cstring, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^glib.List,
-	lookup_by_name_async: #type proc "c" (resolver: ^Resolver, hostname: cstring, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
-	lookup_by_name_finish: #type proc "c" (resolver: ^Resolver, result: ^AsyncResult, error_: ^^glib.Error) -> ^glib.List,
-	lookup_by_address: #type proc "c" (resolver: ^Resolver, address: ^InetAddress, cancellable: ^Cancellable, error_: ^^glib.Error) -> cstring,
-	lookup_by_address_async: #type proc "c" (resolver: ^Resolver, address: ^InetAddress, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
-	lookup_by_address_finish: #type proc "c" (resolver: ^Resolver, result: ^AsyncResult, error_: ^^glib.Error) -> cstring,
-	lookup_service: #type proc "c" (resolver: ^Resolver, rrname: cstring, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^glib.List,
-	lookup_service_async: #type proc "c" (resolver: ^Resolver, rrname: cstring, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
-	lookup_service_finish: #type proc "c" (resolver: ^Resolver, result: ^AsyncResult, error_: ^^glib.Error) -> ^glib.List,
-	lookup_records: #type proc "c" (resolver: ^Resolver, rrname: cstring, record_type: ResolverRecordType, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^glib.List,
-	lookup_records_async: #type proc "c" (resolver: ^Resolver, rrname: cstring, record_type: ResolverRecordType, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
-	lookup_records_finish: #type proc "c" (resolver: ^Resolver, result: ^AsyncResult, error_: ^^glib.Error) -> ^glib.List,
-	lookup_by_name_with_flags_async: #type proc "c" (resolver: ^Resolver, hostname: cstring, flags: ResolverNameLookupFlags, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
-	lookup_by_name_with_flags_finish: #type proc "c" (resolver: ^Resolver, result: ^AsyncResult, error_: ^^glib.Error) -> ^glib.List,
-	lookup_by_name_with_flags: #type proc "c" (resolver: ^Resolver, hostname: cstring, flags: ResolverNameLookupFlags, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^glib.List,
+	parent_class:                     gobject.ObjectClass,
+	reload:                           #type proc "c" (resolver: ^Resolver),
+	lookup_by_name:                   #type proc "c" (
+		resolver: ^Resolver,
+		hostname: cstring,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> ^glib.List,
+	lookup_by_name_async:             #type proc "c" (
+		resolver: ^Resolver,
+		hostname: cstring,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
+	lookup_by_name_finish:            #type proc "c" (
+		resolver: ^Resolver,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> ^glib.List,
+	lookup_by_address:                #type proc "c" (
+		resolver: ^Resolver,
+		address: ^InetAddress,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> cstring,
+	lookup_by_address_async:          #type proc "c" (
+		resolver: ^Resolver,
+		address: ^InetAddress,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
+	lookup_by_address_finish:         #type proc "c" (
+		resolver: ^Resolver,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> cstring,
+	lookup_service:                   #type proc "c" (
+		resolver: ^Resolver,
+		rrname: cstring,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> ^glib.List,
+	lookup_service_async:             #type proc "c" (
+		resolver: ^Resolver,
+		rrname: cstring,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
+	lookup_service_finish:            #type proc "c" (
+		resolver: ^Resolver,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> ^glib.List,
+	lookup_records:                   #type proc "c" (
+		resolver: ^Resolver,
+		rrname: cstring,
+		record_type: ResolverRecordType,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> ^glib.List,
+	lookup_records_async:             #type proc "c" (
+		resolver: ^Resolver,
+		rrname: cstring,
+		record_type: ResolverRecordType,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
+	lookup_records_finish:            #type proc "c" (
+		resolver: ^Resolver,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> ^glib.List,
+	lookup_by_name_with_flags_async:  #type proc "c" (
+		resolver: ^Resolver,
+		hostname: cstring,
+		flags: ResolverNameLookupFlags,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
+	lookup_by_name_with_flags_finish: #type proc "c" (
+		resolver: ^Resolver,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> ^glib.List,
+	lookup_by_name_with_flags:        #type proc "c" (
+		resolver: ^Resolver,
+		hostname: cstring,
+		flags: ResolverNameLookupFlags,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> ^glib.List,
 }
 
 ResolverPrivate :: struct {}
@@ -3901,54 +5463,87 @@ Resource :: struct {}
 // Provides an interface for implementing seekable functionality on I/O Streams.
 SeekableIface :: struct {
 	// The parent interface.
-	g_iface: gobject.TypeInterface,
+	g_iface:      gobject.TypeInterface,
 	// Tells the current location within a stream.
-	tell: #type proc "c" (seekable: ^Seekable) -> i64,
+	tell:         #type proc "c" (seekable: ^Seekable) -> i64,
 	// Checks if seeking is supported by the stream.
-	can_seek: #type proc "c" (seekable: ^Seekable) -> b32,
+	can_seek:     #type proc "c" (seekable: ^Seekable) -> b32,
 	// Seeks to a location within a stream.
-	seek: #type proc "c" (seekable: ^Seekable, offset: i64, type_: glib.SeekType, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32,
+	seek:         #type proc "c" (
+		seekable: ^Seekable,
+		offset: i64,
+		type_: glib.SeekType,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> b32,
 	// Checks if truncation is supported by the stream.
 	can_truncate: #type proc "c" (seekable: ^Seekable) -> b32,
 	// Truncates a stream.
-	truncate_fn: #type proc "c" (seekable: ^Seekable, offset: i64, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32,
+	truncate_fn:  #type proc "c" (
+		seekable: ^Seekable,
+		offset: i64,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> b32,
 }
 
 // Class structure for #GSettingsBackend.
 SettingsBackendClass :: struct {
-	parent_class: gobject.ObjectClass,
+	parent_class:    gobject.ObjectClass,
 	// virtual method to read a key's value
-	read: #type proc "c" (backend: ^SettingsBackend, key: cstring, expected_type: ^glib.VariantType, default_value: b32) -> ^glib.Variant,
+	read:            #type proc "c" (
+		backend: ^SettingsBackend,
+		key: cstring,
+		expected_type: ^glib.VariantType,
+		default_value: b32,
+	) -> ^glib.Variant,
 	// virtual method to get if a key is writable
-	get_writable: #type proc "c" (backend: ^SettingsBackend, key: cstring) -> b32,
+	get_writable:    #type proc "c" (backend: ^SettingsBackend, key: cstring) -> b32,
 	// virtual method to change key's value
-	write: #type proc "c" (backend: ^SettingsBackend, key: cstring, value: ^glib.Variant, origin_tag: rawptr) -> b32,
+	write:           #type proc "c" (
+		backend: ^SettingsBackend,
+		key: cstring,
+		value: ^glib.Variant,
+		origin_tag: rawptr,
+	) -> b32,
 	// virtual method to change a tree of keys
-	write_tree: #type proc "c" (backend: ^SettingsBackend, tree: ^glib.Tree, origin_tag: rawptr) -> b32,
+	write_tree:      #type proc "c" (
+		backend: ^SettingsBackend,
+		tree: ^glib.Tree,
+		origin_tag: rawptr,
+	) -> b32,
 	// virtual method to reset state
-	reset: #type proc "c" (backend: ^SettingsBackend, key: cstring, origin_tag: rawptr),
+	reset:           #type proc "c" (backend: ^SettingsBackend, key: cstring, origin_tag: rawptr),
 	// virtual method to subscribe to key changes
-	subscribe: #type proc "c" (backend: ^SettingsBackend, name: cstring),
+	subscribe:       #type proc "c" (backend: ^SettingsBackend, name: cstring),
 	// virtual method to unsubscribe to key changes
-	unsubscribe: #type proc "c" (backend: ^SettingsBackend, name: cstring),
+	unsubscribe:     #type proc "c" (backend: ^SettingsBackend, name: cstring),
 	// virtual method to sync state
-	sync: #type proc "c" (backend: ^SettingsBackend),
+	sync:            #type proc "c" (backend: ^SettingsBackend),
 	// virtual method to get permission of a key
-	get_permission: #type proc "c" (backend: ^SettingsBackend, path: cstring) -> ^Permission,
+	get_permission:  #type proc "c" (backend: ^SettingsBackend, path: cstring) -> ^Permission,
 	// virtual method to read user's key value
-	read_user_value: #type proc "c" (backend: ^SettingsBackend, key: cstring, expected_type: ^glib.VariantType) -> ^glib.Variant,
-	padding: [23]rawptr,
+	read_user_value: #type proc "c" (
+		backend: ^SettingsBackend,
+		key: cstring,
+		expected_type: ^glib.VariantType,
+	) -> ^glib.Variant,
+	padding:         [23]rawptr,
 }
 
 SettingsBackendPrivate :: struct {}
 
 SettingsClass :: struct {
-	parent_class: gobject.ObjectClass,
-	writable_changed: #type proc "c" (settings: ^Settings, key: cstring),
-	changed: #type proc "c" (settings: ^Settings, key: cstring),
+	parent_class:          gobject.ObjectClass,
+	writable_changed:      #type proc "c" (settings: ^Settings, key: cstring),
+	changed:               #type proc "c" (settings: ^Settings, key: cstring),
 	writable_change_event: #type proc "c" (settings: ^Settings, key: glib.Quark) -> b32,
-	change_event: #type proc "c" (settings: ^Settings, keys: ^glib.Quark, n_keys: c.int) -> b32,
-	padding: [20]rawptr,
+	change_event:          #type proc "c" (
+		settings: ^Settings,
+		keys: ^glib.Quark,
+		n_keys: c.int,
+	) -> b32,
+	padding:               [20]rawptr,
 }
 
 SettingsPrivate :: struct {}
@@ -4054,7 +5649,7 @@ SettingsSchemaSource :: struct {}
 
 SimpleActionGroupClass :: struct {
 	parent_class: gobject.ObjectClass,
-	padding: [12]rawptr,
+	padding:      [12]rawptr,
 }
 
 SimpleActionGroupPrivate :: struct {}
@@ -4073,40 +5668,63 @@ SimpleProxyResolverClass :: struct {
 SimpleProxyResolverPrivate :: struct {}
 
 SocketAddressClass :: struct {
-	parent_class: gobject.ObjectClass,
-	get_family: #type proc "c" (address: ^SocketAddress) -> SocketFamily,
+	parent_class:    gobject.ObjectClass,
+	get_family:      #type proc "c" (address: ^SocketAddress) -> SocketFamily,
 	get_native_size: #type proc "c" (address: ^SocketAddress) -> c.ssize_t,
-	to_native: #type proc "c" (address: ^SocketAddress, dest: rawptr, destlen: c.size_t, error_: ^^glib.Error) -> b32,
+	to_native:       #type proc "c" (
+		address: ^SocketAddress,
+		dest: rawptr,
+		destlen: c.size_t,
+		error_: ^^glib.Error,
+	) -> b32,
 }
 
 // Class structure for #GSocketAddressEnumerator.
 SocketAddressEnumeratorClass :: struct {
 	parent_class: gobject.ObjectClass,
 	// Virtual method for g_socket_address_enumerator_next().
-	next: #type proc "c" (enumerator: ^SocketAddressEnumerator, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^SocketAddress,
+	next:         #type proc "c" (
+		enumerator: ^SocketAddressEnumerator,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> ^SocketAddress,
 	// Virtual method for g_socket_address_enumerator_next_async().
-	next_async: #type proc "c" (enumerator: ^SocketAddressEnumerator, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
+	next_async:   #type proc "c" (
+		enumerator: ^SocketAddressEnumerator,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
 	// Virtual method for g_socket_address_enumerator_next_finish().
-	next_finish: #type proc "c" (enumerator: ^SocketAddressEnumerator, result: ^AsyncResult, error_: ^^glib.Error) -> ^SocketAddress,
+	next_finish:  #type proc "c" (
+		enumerator: ^SocketAddressEnumerator,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> ^SocketAddress,
 }
 
 SocketClass :: struct {
-	parent_class: gobject.ObjectClass,
-	_g_reserved1: #type proc "c" (),
-	_g_reserved2: #type proc "c" (),
-	_g_reserved3: #type proc "c" (),
-	_g_reserved4: #type proc "c" (),
-	_g_reserved5: #type proc "c" (),
-	_g_reserved6: #type proc "c" (),
-	_g_reserved7: #type proc "c" (),
-	_g_reserved8: #type proc "c" (),
-	_g_reserved9: #type proc "c" (),
+	parent_class:  gobject.ObjectClass,
+	_g_reserved1:  #type proc "c" (),
+	_g_reserved2:  #type proc "c" (),
+	_g_reserved3:  #type proc "c" (),
+	_g_reserved4:  #type proc "c" (),
+	_g_reserved5:  #type proc "c" (),
+	_g_reserved6:  #type proc "c" (),
+	_g_reserved7:  #type proc "c" (),
+	_g_reserved8:  #type proc "c" (),
+	_g_reserved9:  #type proc "c" (),
 	_g_reserved10: #type proc "c" (),
 }
 
 SocketClientClass :: struct {
 	parent_class: gobject.ObjectClass,
-	event: #type proc "c" (client: ^SocketClient, event: SocketClientEvent, connectable: ^SocketConnectable, connection: ^IOStream),
+	event:        #type proc "c" (
+		client: ^SocketClient,
+		event: SocketClientEvent,
+		connectable: ^SocketConnectable,
+		connection: ^IOStream,
+	),
 	_g_reserved1: #type proc "c" (),
 	_g_reserved2: #type proc "c" (),
 	_g_reserved3: #type proc "c" (),
@@ -4119,14 +5737,14 @@ SocketClientPrivate :: struct {}
 // and #GProxyAddressEnumerator
 SocketConnectableIface :: struct {
 	// The parent interface.
-	g_iface: gobject.TypeInterface,
+	g_iface:         gobject.TypeInterface,
 	// Creates a #GSocketAddressEnumerator
-	enumerate: #type proc "c" (connectable: ^SocketConnectable) -> ^SocketAddressEnumerator,
+	enumerate:       #type proc "c" (connectable: ^SocketConnectable) -> ^SocketAddressEnumerator,
 	// Creates a #GProxyAddressEnumerator
 	proxy_enumerate: #type proc "c" (connectable: ^SocketConnectable) -> ^SocketAddressEnumerator,
 	// Format the connectable’s address as a string for debugging.
 	//    Implementing this is optional. (Since: 2.48)
-	to_string: #type proc "c" (connectable: ^SocketConnectable) -> cstring,
+	to_string:       #type proc "c" (connectable: ^SocketConnectable) -> cstring,
 }
 
 SocketConnectionClass :: struct {
@@ -4145,15 +5763,20 @@ SocketConnectionPrivate :: struct {}
 SocketControlMessageClass :: struct {
 	parent_class: gobject.ObjectClass,
 	// gets the size of the message.
-	get_size: #type proc "c" (message: ^SocketControlMessage) -> c.size_t,
+	get_size:     #type proc "c" (message: ^SocketControlMessage) -> c.size_t,
 	// gets the protocol of the message.
-	get_level: #type proc "c" (message: ^SocketControlMessage) -> c.int,
+	get_level:    #type proc "c" (message: ^SocketControlMessage) -> c.int,
 	// gets the protocol specific type of the message.
-	get_type: #type proc "c" (message: ^SocketControlMessage) -> c.int,
+	get_type:     #type proc "c" (message: ^SocketControlMessage) -> c.int,
 	// Writes out the message data.
-	serialize: #type proc "c" (message: ^SocketControlMessage, data: rawptr),
+	serialize:    #type proc "c" (message: ^SocketControlMessage, data: rawptr),
 	// Tries to deserialize a message.
-	deserialize: #type proc "c" (level: c.int, type_: c.int, size: c.size_t, data: rawptr) -> ^SocketControlMessage,
+	deserialize:  #type proc "c" (
+		level: c.int,
+		type_: c.int,
+		size: c.size_t,
+		data: rawptr,
+	) -> ^SocketControlMessage,
 	_g_reserved1: #type proc "c" (),
 	_g_reserved2: #type proc "c" (),
 	_g_reserved3: #type proc "c" (),
@@ -4167,8 +5790,12 @@ SocketControlMessagePrivate :: struct {}
 SocketListenerClass :: struct {
 	parent_class: gobject.ObjectClass,
 	// virtual method called when the set of socket listened to changes
-	changed: #type proc "c" (listener: ^SocketListener),
-	event: #type proc "c" (listener: ^SocketListener, event: SocketListenerEvent, socket: ^Socket),
+	changed:      #type proc "c" (listener: ^SocketListener),
+	event:        #type proc "c" (
+		listener: ^SocketListener,
+		event: SocketListenerEvent,
+		socket: ^Socket,
+	),
 	_g_reserved2: #type proc "c" (),
 	_g_reserved3: #type proc "c" (),
 	_g_reserved4: #type proc "c" (),
@@ -4184,7 +5811,11 @@ SocketPrivate :: struct {}
 SocketServiceClass :: struct {
 	parent_class: SocketListenerClass,
 	// signal emitted when new connections are accepted
-	incoming: #type proc "c" (service: ^SocketService, connection: ^SocketConnection, source_object: ^gobject.Object) -> b32,
+	incoming:     #type proc "c" (
+		service: ^SocketService,
+		connection: ^SocketConnection,
+		source_object: ^gobject.Object,
+	) -> b32,
 	_g_reserved1: #type proc "c" (),
 	_g_reserved2: #type proc "c" (),
 	_g_reserved3: #type proc "c" (),
@@ -4216,11 +5847,11 @@ SrvTarget :: struct {}
 // `GStaticResource` is an opaque data structure and can only be accessed
 // using the following functions.
 StaticResource :: struct {
-	data: ^u8,
+	data:     ^u8,
 	data_len: c.size_t,
 	resource: ^Resource,
-	next: ^StaticResource,
-	padding: rawptr,
+	next:     ^StaticResource,
+	padding:  rawptr,
 }
 
 TaskClass :: struct {}
@@ -4245,7 +5876,11 @@ ThreadedResolverClass :: struct {
 
 ThreadedSocketServiceClass :: struct {
 	parent_class: SocketServiceClass,
-	run: #type proc "c" (service: ^ThreadedSocketService, connection: ^SocketConnection, source_object: ^gobject.Object) -> b32,
+	run:          #type proc "c" (
+		service: ^ThreadedSocketService,
+		connection: ^SocketConnection,
+		source_object: ^gobject.Object,
+	) -> b32,
 	_g_reserved1: #type proc "c" (),
 	_g_reserved2: #type proc "c" (),
 	_g_reserved3: #type proc "c" (),
@@ -4258,21 +5893,21 @@ ThreadedSocketServicePrivate :: struct {}
 // Provides an interface for describing TLS-related types.
 TlsBackendInterface :: struct {
 	// The parent interface.
-	g_iface: gobject.TypeInterface,
+	g_iface:                         gobject.TypeInterface,
 	// returns whether the backend supports TLS.
-	supports_tls: #type proc "c" (backend: ^TlsBackend) -> b32,
+	supports_tls:                    #type proc "c" (backend: ^TlsBackend) -> b32,
 	// returns the #GTlsCertificate implementation type
-	get_certificate_type: #type proc "c" () -> c.size_t,
+	get_certificate_type:            #type proc "c" () -> c.size_t,
 	// returns the #GTlsClientConnection implementation type
-	get_client_connection_type: #type proc "c" () -> c.size_t,
+	get_client_connection_type:      #type proc "c" () -> c.size_t,
 	// returns the #GTlsServerConnection implementation type
-	get_server_connection_type: #type proc "c" () -> c.size_t,
+	get_server_connection_type:      #type proc "c" () -> c.size_t,
 	// returns the #GTlsFileDatabase implementation type.
-	get_file_database_type: #type proc "c" () -> c.size_t,
+	get_file_database_type:          #type proc "c" () -> c.size_t,
 	// returns a default #GTlsDatabase instance.
-	get_default_database: #type proc "c" (backend: ^TlsBackend) -> ^TlsDatabase,
+	get_default_database:            #type proc "c" (backend: ^TlsBackend) -> ^TlsDatabase,
 	// returns whether the backend supports DTLS
-	supports_dtls: #type proc "c" (backend: ^TlsBackend) -> b32,
+	supports_dtls:                   #type proc "c" (backend: ^TlsBackend) -> b32,
 	// returns the #GDtlsClientConnection implementation type
 	get_dtls_client_connection_type: #type proc "c" () -> c.size_t,
 	// returns the #GDtlsServerConnection implementation type
@@ -4281,8 +5916,12 @@ TlsBackendInterface :: struct {
 
 TlsCertificateClass :: struct {
 	parent_class: gobject.ObjectClass,
-	verify: #type proc "c" (cert: ^TlsCertificate, identity: ^SocketConnectable, trusted_ca: ^TlsCertificate) -> TlsCertificateFlags,
-	padding: [8]rawptr,
+	verify:       #type proc "c" (
+		cert: ^TlsCertificate,
+		identity: ^SocketConnectable,
+		trusted_ca: ^TlsCertificate,
+	) -> TlsCertificateFlags,
+	padding:      [8]rawptr,
 }
 
 TlsCertificatePrivate :: struct {}
@@ -4290,7 +5929,7 @@ TlsCertificatePrivate :: struct {}
 // vtable for a #GTlsClientConnection implementation.
 TlsClientConnectionInterface :: struct {
 	// The parent interface.
-	g_iface: gobject.TypeInterface,
+	g_iface:            gobject.TypeInterface,
 	// Copies session state from one #GTlsClientConnection to another.
 	copy_session_state: #type proc "c" (conn: ^TlsClientConnection, source: ^TlsClientConnection),
 }
@@ -4298,20 +5937,43 @@ TlsClientConnectionInterface :: struct {
 // The class structure for the #GTlsConnection type.
 TlsConnectionClass :: struct {
 	// The parent class.
-	parent_class: IOStreamClass,
+	parent_class:            IOStreamClass,
 	// Check whether to accept a certificate.
-	accept_certificate: #type proc "c" (connection: ^TlsConnection, peer_cert: ^TlsCertificate, errors: TlsCertificateFlags) -> b32,
+	accept_certificate:      #type proc "c" (
+		connection: ^TlsConnection,
+		peer_cert: ^TlsCertificate,
+		errors: TlsCertificateFlags,
+	) -> b32,
 	// Perform a handshake operation.
-	handshake: #type proc "c" (conn: ^TlsConnection, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32,
+	handshake:               #type proc "c" (
+		conn: ^TlsConnection,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> b32,
 	// Start an asynchronous handshake operation.
-	handshake_async: #type proc "c" (conn: ^TlsConnection, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
+	handshake_async:         #type proc "c" (
+		conn: ^TlsConnection,
+		io_priority: c.int,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
 	// Finish an asynchronous handshake operation.
-	handshake_finish: #type proc "c" (conn: ^TlsConnection, result: ^AsyncResult, error_: ^^glib.Error) -> b32,
+	handshake_finish:        #type proc "c" (
+		conn: ^TlsConnection,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> b32,
 	// Retrieve TLS channel binding data (Since: 2.66)
-	get_binding_data: #type proc "c" (conn: ^TlsConnection, type_: TlsChannelBindingType, data: [^]u8, error_: ^^glib.Error) -> b32,
+	get_binding_data:        #type proc "c" (
+		conn: ^TlsConnection,
+		type_: TlsChannelBindingType,
+		data: [^]u8,
+		error_: ^^glib.Error,
+	) -> b32,
 	// Get ALPN-negotiated protocol (Since: 2.70)
 	get_negotiated_protocol: #type proc "c" (conn: ^TlsConnection) -> cstring,
-	padding: [6]rawptr,
+	padding:                 [6]rawptr,
 }
 
 TlsConnectionPrivate :: struct {}
@@ -4320,47 +5982,130 @@ TlsConnectionPrivate :: struct {}
 // virtual methods. _async and _finish methods have a default
 // implementation that runs the corresponding sync method in a thread.
 TlsDatabaseClass :: struct {
-	parent_class: gobject.ObjectClass,
+	parent_class:                         gobject.ObjectClass,
 	// Virtual method implementing
 	//  g_tls_database_verify_chain().
-	verify_chain: #type proc "c" (self: ^TlsDatabase, chain: ^TlsCertificate, purpose: cstring, identity: ^SocketConnectable, interaction: ^TlsInteraction, flags: TlsDatabaseVerifyFlags, cancellable: ^Cancellable, error_: ^^glib.Error) -> TlsCertificateFlags,
+	verify_chain:                         #type proc "c" (
+		self: ^TlsDatabase,
+		chain: ^TlsCertificate,
+		purpose: cstring,
+		identity: ^SocketConnectable,
+		interaction: ^TlsInteraction,
+		flags: TlsDatabaseVerifyFlags,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> TlsCertificateFlags,
 	// Virtual method implementing
 	//  g_tls_database_verify_chain_async().
-	verify_chain_async: #type proc "c" (self: ^TlsDatabase, chain: ^TlsCertificate, purpose: cstring, identity: ^SocketConnectable, interaction: ^TlsInteraction, flags: TlsDatabaseVerifyFlags, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
+	verify_chain_async:                   #type proc "c" (
+		self: ^TlsDatabase,
+		chain: ^TlsCertificate,
+		purpose: cstring,
+		identity: ^SocketConnectable,
+		interaction: ^TlsInteraction,
+		flags: TlsDatabaseVerifyFlags,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
 	// Virtual method implementing
 	//  g_tls_database_verify_chain_finish().
-	verify_chain_finish: #type proc "c" (self: ^TlsDatabase, result: ^AsyncResult, error_: ^^glib.Error) -> TlsCertificateFlags,
+	verify_chain_finish:                  #type proc "c" (
+		self: ^TlsDatabase,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> TlsCertificateFlags,
 	// Virtual method implementing
 	//  g_tls_database_create_certificate_handle().
-	create_certificate_handle: #type proc "c" (self: ^TlsDatabase, certificate: ^TlsCertificate) -> cstring,
+	create_certificate_handle:            #type proc "c" (
+		self: ^TlsDatabase,
+		certificate: ^TlsCertificate,
+	) -> cstring,
 	// Virtual method implementing
 	//  g_tls_database_lookup_certificate_for_handle().
-	lookup_certificate_for_handle: #type proc "c" (self: ^TlsDatabase, handle: cstring, interaction: ^TlsInteraction, flags: TlsDatabaseLookupFlags, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^TlsCertificate,
+	lookup_certificate_for_handle:        #type proc "c" (
+		self: ^TlsDatabase,
+		handle: cstring,
+		interaction: ^TlsInteraction,
+		flags: TlsDatabaseLookupFlags,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> ^TlsCertificate,
 	// Virtual method implementing
 	//  g_tls_database_lookup_certificate_for_handle_async().
-	lookup_certificate_for_handle_async: #type proc "c" (self: ^TlsDatabase, handle: cstring, interaction: ^TlsInteraction, flags: TlsDatabaseLookupFlags, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
+	lookup_certificate_for_handle_async:  #type proc "c" (
+		self: ^TlsDatabase,
+		handle: cstring,
+		interaction: ^TlsInteraction,
+		flags: TlsDatabaseLookupFlags,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
 	// Virtual method implementing
 	//  g_tls_database_lookup_certificate_for_handle_finish().
-	lookup_certificate_for_handle_finish: #type proc "c" (self: ^TlsDatabase, result: ^AsyncResult, error_: ^^glib.Error) -> ^TlsCertificate,
+	lookup_certificate_for_handle_finish: #type proc "c" (
+		self: ^TlsDatabase,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> ^TlsCertificate,
 	// Virtual method implementing
 	//  g_tls_database_lookup_certificate_issuer().
-	lookup_certificate_issuer: #type proc "c" (self: ^TlsDatabase, certificate: ^TlsCertificate, interaction: ^TlsInteraction, flags: TlsDatabaseLookupFlags, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^TlsCertificate,
+	lookup_certificate_issuer:            #type proc "c" (
+		self: ^TlsDatabase,
+		certificate: ^TlsCertificate,
+		interaction: ^TlsInteraction,
+		flags: TlsDatabaseLookupFlags,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> ^TlsCertificate,
 	// Virtual method implementing
 	//  g_tls_database_lookup_certificate_issuer_async().
-	lookup_certificate_issuer_async: #type proc "c" (self: ^TlsDatabase, certificate: ^TlsCertificate, interaction: ^TlsInteraction, flags: TlsDatabaseLookupFlags, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
+	lookup_certificate_issuer_async:      #type proc "c" (
+		self: ^TlsDatabase,
+		certificate: ^TlsCertificate,
+		interaction: ^TlsInteraction,
+		flags: TlsDatabaseLookupFlags,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
 	// Virtual method implementing
 	//  g_tls_database_lookup_certificate_issuer_finish().
-	lookup_certificate_issuer_finish: #type proc "c" (self: ^TlsDatabase, result: ^AsyncResult, error_: ^^glib.Error) -> ^TlsCertificate,
+	lookup_certificate_issuer_finish:     #type proc "c" (
+		self: ^TlsDatabase,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> ^TlsCertificate,
 	// Virtual method implementing
 	//  g_tls_database_lookup_certificates_issued_by().
-	lookup_certificates_issued_by: #type proc "c" (self: ^TlsDatabase, issuer_raw_dn: [^]u8, interaction: ^TlsInteraction, flags: TlsDatabaseLookupFlags, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^glib.List,
+	lookup_certificates_issued_by:        #type proc "c" (
+		self: ^TlsDatabase,
+		issuer_raw_dn: [^]u8,
+		interaction: ^TlsInteraction,
+		flags: TlsDatabaseLookupFlags,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> ^glib.List,
 	// Virtual method implementing
 	//  g_tls_database_lookup_certificates_issued_by_async().
-	lookup_certificates_issued_by_async: #type proc "c" (self: ^TlsDatabase, issuer_raw_dn: [^]u8, interaction: ^TlsInteraction, flags: TlsDatabaseLookupFlags, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
+	lookup_certificates_issued_by_async:  #type proc "c" (
+		self: ^TlsDatabase,
+		issuer_raw_dn: [^]u8,
+		interaction: ^TlsInteraction,
+		flags: TlsDatabaseLookupFlags,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
 	// Virtual method implementing
 	//  g_tls_database_lookup_certificates_issued_by_finish().
-	lookup_certificates_issued_by_finish: #type proc "c" (self: ^TlsDatabase, result: ^AsyncResult, error_: ^^glib.Error) -> ^glib.List,
-	padding: [16]rawptr,
+	lookup_certificates_issued_by_finish: #type proc "c" (
+		self: ^TlsDatabase,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> ^glib.List,
+	padding:                              [16]rawptr,
 }
 
 TlsDatabasePrivate :: struct {}
@@ -4387,47 +6132,84 @@ TlsFileDatabaseInterface :: struct {
 // %G_TLS_INTERACTION_FAILED and the error should be set with a domain of
 // %G_IO_ERROR and code of %G_IO_ERROR_CANCELLED.
 TlsInteractionClass :: struct {
-	parent_class: gobject.ObjectClass,
+	parent_class:               gobject.ObjectClass,
 	// ask for a password synchronously. If the implementation
 	//     returns %G_TLS_INTERACTION_HANDLED, then the password argument should
 	//     have been filled in by using g_tls_password_set_value() or a similar
 	//     function.
-	ask_password: #type proc "c" (interaction: ^TlsInteraction, password: ^TlsPassword, cancellable: ^Cancellable, error_: ^^glib.Error) -> TlsInteractionResult,
+	ask_password:               #type proc "c" (
+		interaction: ^TlsInteraction,
+		password: ^TlsPassword,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> TlsInteractionResult,
 	// ask for a password asynchronously.
-	ask_password_async: #type proc "c" (interaction: ^TlsInteraction, password: ^TlsPassword, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
+	ask_password_async:         #type proc "c" (
+		interaction: ^TlsInteraction,
+		password: ^TlsPassword,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
 	// complete operation to ask for a password asynchronously.
 	//     If the implementation returns %G_TLS_INTERACTION_HANDLED, then the
 	//     password argument of the async method should have been filled in by using
 	//     g_tls_password_set_value() or a similar function.
-	ask_password_finish: #type proc "c" (interaction: ^TlsInteraction, result: ^AsyncResult, error_: ^^glib.Error) -> TlsInteractionResult,
+	ask_password_finish:        #type proc "c" (
+		interaction: ^TlsInteraction,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> TlsInteractionResult,
 	// ask for a certificate synchronously. If the
 	//     implementation returns %G_TLS_INTERACTION_HANDLED, then the connection
 	//     argument should have been filled in by using
 	//     g_tls_connection_set_certificate().
-	request_certificate: #type proc "c" (interaction: ^TlsInteraction, connection: ^TlsConnection, flags: TlsCertificateRequestFlags, cancellable: ^Cancellable, error_: ^^glib.Error) -> TlsInteractionResult,
+	request_certificate:        #type proc "c" (
+		interaction: ^TlsInteraction,
+		connection: ^TlsConnection,
+		flags: TlsCertificateRequestFlags,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> TlsInteractionResult,
 	// ask for a certificate asynchronously.
-	request_certificate_async: #type proc "c" (interaction: ^TlsInteraction, connection: ^TlsConnection, flags: TlsCertificateRequestFlags, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
+	request_certificate_async:  #type proc "c" (
+		interaction: ^TlsInteraction,
+		connection: ^TlsConnection,
+		flags: TlsCertificateRequestFlags,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
 	// complete operation to ask for a certificate
 	//     asynchronously. If the implementation returns %G_TLS_INTERACTION_HANDLED,
 	//     then the connection argument of the async method should have been
 	//     filled in by using g_tls_connection_set_certificate().
-	request_certificate_finish: #type proc "c" (interaction: ^TlsInteraction, result: ^AsyncResult, error_: ^^glib.Error) -> TlsInteractionResult,
-	padding: [21]rawptr,
+	request_certificate_finish: #type proc "c" (
+		interaction: ^TlsInteraction,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> TlsInteractionResult,
+	padding:                    [21]rawptr,
 }
 
 TlsInteractionPrivate :: struct {}
 
 // Class structure for #GTlsPassword.
 TlsPasswordClass :: struct {
-	parent_class: gobject.ObjectClass,
+	parent_class:        gobject.ObjectClass,
 	// virtual method for g_tls_password_get_value()
-	get_value: #type proc "c" (password: ^TlsPassword, length: ^c.size_t) -> [^]u8,
+	get_value:           #type proc "c" (password: ^TlsPassword, length: ^c.size_t) -> [^]u8,
 	// virtual method for g_tls_password_set_value()
-	set_value: #type proc "c" (password: ^TlsPassword, value: [^]u8, length: c.ssize_t, destroy: glib.DestroyNotify),
+	set_value:           #type proc "c" (
+		password: ^TlsPassword,
+		value: [^]u8,
+		length: c.ssize_t,
+		destroy: glib.DestroyNotify,
+	),
 	// virtual method for g_tls_password_get_warning() if no
 	//  value has been set using g_tls_password_set_warning()
 	get_default_warning: #type proc "c" (password: ^TlsPassword) -> cstring,
-	padding: [4]rawptr,
+	padding:             [4]rawptr,
 }
 
 TlsPasswordPrivate :: struct {}
@@ -4471,107 +6253,161 @@ UnixSocketAddressClass :: struct {
 UnixSocketAddressPrivate :: struct {}
 
 VfsClass :: struct {
-	parent_class: gobject.ObjectClass,
-	is_active: #type proc "c" (vfs: ^Vfs) -> b32,
-	get_file_for_path: #type proc "c" (vfs: ^Vfs, path: cstring) -> ^File,
-	get_file_for_uri: #type proc "c" (vfs: ^Vfs, uri: cstring) -> ^File,
+	parent_class:              gobject.ObjectClass,
+	is_active:                 #type proc "c" (vfs: ^Vfs) -> b32,
+	get_file_for_path:         #type proc "c" (vfs: ^Vfs, path: cstring) -> ^File,
+	get_file_for_uri:          #type proc "c" (vfs: ^Vfs, uri: cstring) -> ^File,
 	get_supported_uri_schemes: #type proc "c" (vfs: ^Vfs) -> [^]cstring,
-	parse_name: #type proc "c" (vfs: ^Vfs, parse_name: cstring) -> ^File,
-	local_file_add_info: #type proc "c" (vfs: ^Vfs, filename: cstring, device: u64, attribute_matcher: ^FileAttributeMatcher, info: ^FileInfo, cancellable: ^Cancellable, extra_data: ^rawptr, free_extra_data: ^glib.DestroyNotify),
-	add_writable_namespaces: #type proc "c" (vfs: ^Vfs, list: ^FileAttributeInfoList),
-	local_file_set_attributes: #type proc "c" (vfs: ^Vfs, filename: cstring, info: ^FileInfo, flags: FileQueryInfoFlags, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32,
-	local_file_removed: #type proc "c" (vfs: ^Vfs, filename: cstring),
-	local_file_moved: #type proc "c" (vfs: ^Vfs, source: cstring, dest: cstring),
-	deserialize_icon: #type proc "c" (vfs: ^Vfs, value: ^glib.Variant) -> ^Icon,
-	_g_reserved1: #type proc "c" (),
-	_g_reserved2: #type proc "c" (),
-	_g_reserved3: #type proc "c" (),
-	_g_reserved4: #type proc "c" (),
-	_g_reserved5: #type proc "c" (),
-	_g_reserved6: #type proc "c" (),
+	parse_name:                #type proc "c" (vfs: ^Vfs, parse_name: cstring) -> ^File,
+	local_file_add_info:       #type proc "c" (
+		vfs: ^Vfs,
+		filename: cstring,
+		device: u64,
+		attribute_matcher: ^FileAttributeMatcher,
+		info: ^FileInfo,
+		cancellable: ^Cancellable,
+		extra_data: ^rawptr,
+		free_extra_data: ^glib.DestroyNotify,
+	),
+	add_writable_namespaces:   #type proc "c" (vfs: ^Vfs, list: ^FileAttributeInfoList),
+	local_file_set_attributes: #type proc "c" (
+		vfs: ^Vfs,
+		filename: cstring,
+		info: ^FileInfo,
+		flags: FileQueryInfoFlags,
+		cancellable: ^Cancellable,
+		error_: ^^glib.Error,
+	) -> b32,
+	local_file_removed:        #type proc "c" (vfs: ^Vfs, filename: cstring),
+	local_file_moved:          #type proc "c" (vfs: ^Vfs, source: cstring, dest: cstring),
+	deserialize_icon:          #type proc "c" (vfs: ^Vfs, value: ^glib.Variant) -> ^Icon,
+	_g_reserved1:              #type proc "c" (),
+	_g_reserved2:              #type proc "c" (),
+	_g_reserved3:              #type proc "c" (),
+	_g_reserved4:              #type proc "c" (),
+	_g_reserved5:              #type proc "c" (),
+	_g_reserved6:              #type proc "c" (),
 }
 
 // Interface for implementing operations for mountable volumes.
 VolumeIface :: struct {
 	// The parent interface.
-	g_iface: gobject.TypeInterface,
+	g_iface:                     gobject.TypeInterface,
 	// Changed signal that is emitted when the volume's state has changed.
-	changed: #type proc "c" (volume: ^Volume),
+	changed:                     #type proc "c" (volume: ^Volume),
 	// The removed signal that is emitted when the #GVolume have been removed. If the recipient is holding references to the object they should release them so the object can be finalized.
-	removed: #type proc "c" (volume: ^Volume),
+	removed:                     #type proc "c" (volume: ^Volume),
 	// Gets a string containing the name of the #GVolume.
-	get_name: #type proc "c" (volume: ^Volume) -> cstring,
+	get_name:                    #type proc "c" (volume: ^Volume) -> cstring,
 	// Gets a #GIcon for the #GVolume.
-	get_icon: #type proc "c" (volume: ^Volume) -> ^Icon,
+	get_icon:                    #type proc "c" (volume: ^Volume) -> ^Icon,
 	// Gets the UUID for the #GVolume. The reference is typically based on the file system UUID for the mount in question and should be considered an opaque string. Returns %NULL if there is no UUID available.
-	get_uuid: #type proc "c" (volume: ^Volume) -> cstring,
+	get_uuid:                    #type proc "c" (volume: ^Volume) -> cstring,
 	// Gets a #GDrive the volume is located on. Returns %NULL if the #GVolume is not associated with a #GDrive.
-	get_drive: #type proc "c" (volume: ^Volume) -> ^Drive,
+	get_drive:                   #type proc "c" (volume: ^Volume) -> ^Drive,
 	// Gets a #GMount representing the mounted volume. Returns %NULL if the #GVolume is not mounted.
-	get_mount: #type proc "c" (volume: ^Volume) -> ^Mount,
+	get_mount:                   #type proc "c" (volume: ^Volume) -> ^Mount,
 	// Returns %TRUE if the #GVolume can be mounted.
-	can_mount: #type proc "c" (volume: ^Volume) -> b32,
+	can_mount:                   #type proc "c" (volume: ^Volume) -> b32,
 	// Checks if a #GVolume can be ejected.
-	can_eject: #type proc "c" (volume: ^Volume) -> b32,
+	can_eject:                   #type proc "c" (volume: ^Volume) -> b32,
 	// Mounts a given #GVolume.
 	//     #GVolume implementations must emit the #GMountOperation::aborted
 	//     signal before completing a mount operation that is aborted while
 	//     awaiting input from the user through a #GMountOperation instance.
-	mount_fn: #type proc "c" (volume: ^Volume, flags: MountMountFlags, mount_operation: ^MountOperation, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
+	mount_fn:                    #type proc "c" (
+		volume: ^Volume,
+		flags: MountMountFlags,
+		mount_operation: ^MountOperation,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
 	// Finishes a mount operation.
-	mount_finish: #type proc "c" (volume: ^Volume, result: ^AsyncResult, error_: ^^glib.Error) -> b32,
+	mount_finish:                #type proc "c" (
+		volume: ^Volume,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> b32,
 	// Ejects a given #GVolume.
-	eject: #type proc "c" (volume: ^Volume, flags: MountUnmountFlags, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
+	eject:                       #type proc "c" (
+		volume: ^Volume,
+		flags: MountUnmountFlags,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
 	// Finishes an eject operation.
-	eject_finish: #type proc "c" (volume: ^Volume, result: ^AsyncResult, error_: ^^glib.Error) -> b32,
+	eject_finish:                #type proc "c" (
+		volume: ^Volume,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> b32,
 	// Returns the [identifier](#volume-identifiers) of the given kind, or %NULL if
 	//    the #GVolume doesn't have one.
-	get_identifier: #type proc "c" (volume: ^Volume, kind: cstring) -> cstring,
+	get_identifier:              #type proc "c" (volume: ^Volume, kind: cstring) -> cstring,
 	// Returns an array strings listing the kinds
 	//    of [identifiers](#volume-identifiers) which the #GVolume has.
-	enumerate_identifiers: #type proc "c" (volume: ^Volume) -> [^]cstring,
+	enumerate_identifiers:       #type proc "c" (volume: ^Volume) -> [^]cstring,
 	// Returns %TRUE if the #GVolume should be automatically mounted.
-	should_automount: #type proc "c" (volume: ^Volume) -> b32,
+	should_automount:            #type proc "c" (volume: ^Volume) -> b32,
 	// Returns the activation root for the #GVolume if it is known in advance or %NULL if
 	//   it is not known.
-	get_activation_root: #type proc "c" (volume: ^Volume) -> ^File,
+	get_activation_root:         #type proc "c" (volume: ^Volume) -> ^File,
 	// Starts ejecting a #GVolume using a #GMountOperation. Since 2.22.
-	eject_with_operation: #type proc "c" (volume: ^Volume, flags: MountUnmountFlags, mount_operation: ^MountOperation, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr),
+	eject_with_operation:        #type proc "c" (
+		volume: ^Volume,
+		flags: MountUnmountFlags,
+		mount_operation: ^MountOperation,
+		cancellable: ^Cancellable,
+		callback: AsyncReadyCallback,
+		user_data: rawptr,
+	),
 	// Finishes an eject operation using a #GMountOperation. Since 2.22.
-	eject_with_operation_finish: #type proc "c" (volume: ^Volume, result: ^AsyncResult, error_: ^^glib.Error) -> b32,
+	eject_with_operation_finish: #type proc "c" (
+		volume: ^Volume,
+		result: ^AsyncResult,
+		error_: ^^glib.Error,
+	) -> b32,
 	// Gets a key used for sorting #GVolume instance or %NULL if no such key exists. Since 2.32.
-	get_sort_key: #type proc "c" (volume: ^Volume) -> cstring,
+	get_sort_key:                #type proc "c" (volume: ^Volume) -> cstring,
 	// Gets a symbolic #GIcon for the #GVolume. Since 2.34.
-	get_symbolic_icon: #type proc "c" (volume: ^Volume) -> ^Icon,
+	get_symbolic_icon:           #type proc "c" (volume: ^Volume) -> ^Icon,
 }
 
 VolumeMonitorClass :: struct {
-	parent_class: gobject.ObjectClass,
-	volume_added: #type proc "c" (volume_monitor: ^VolumeMonitor, volume: ^Volume),
-	volume_removed: #type proc "c" (volume_monitor: ^VolumeMonitor, volume: ^Volume),
-	volume_changed: #type proc "c" (volume_monitor: ^VolumeMonitor, volume: ^Volume),
-	mount_added: #type proc "c" (volume_monitor: ^VolumeMonitor, mount: ^Mount),
-	mount_removed: #type proc "c" (volume_monitor: ^VolumeMonitor, mount: ^Mount),
-	mount_pre_unmount: #type proc "c" (volume_monitor: ^VolumeMonitor, mount: ^Mount),
-	mount_changed: #type proc "c" (volume_monitor: ^VolumeMonitor, mount: ^Mount),
-	drive_connected: #type proc "c" (volume_monitor: ^VolumeMonitor, drive: ^Drive),
-	drive_disconnected: #type proc "c" (volume_monitor: ^VolumeMonitor, drive: ^Drive),
-	drive_changed: #type proc "c" (volume_monitor: ^VolumeMonitor, drive: ^Drive),
-	is_supported: #type proc "c" () -> b32,
+	parent_class:         gobject.ObjectClass,
+	volume_added:         #type proc "c" (volume_monitor: ^VolumeMonitor, volume: ^Volume),
+	volume_removed:       #type proc "c" (volume_monitor: ^VolumeMonitor, volume: ^Volume),
+	volume_changed:       #type proc "c" (volume_monitor: ^VolumeMonitor, volume: ^Volume),
+	mount_added:          #type proc "c" (volume_monitor: ^VolumeMonitor, mount: ^Mount),
+	mount_removed:        #type proc "c" (volume_monitor: ^VolumeMonitor, mount: ^Mount),
+	mount_pre_unmount:    #type proc "c" (volume_monitor: ^VolumeMonitor, mount: ^Mount),
+	mount_changed:        #type proc "c" (volume_monitor: ^VolumeMonitor, mount: ^Mount),
+	drive_connected:      #type proc "c" (volume_monitor: ^VolumeMonitor, drive: ^Drive),
+	drive_disconnected:   #type proc "c" (volume_monitor: ^VolumeMonitor, drive: ^Drive),
+	drive_changed:        #type proc "c" (volume_monitor: ^VolumeMonitor, drive: ^Drive),
+	is_supported:         #type proc "c" () -> b32,
 	get_connected_drives: #type proc "c" (volume_monitor: ^VolumeMonitor) -> ^glib.List,
-	get_volumes: #type proc "c" (volume_monitor: ^VolumeMonitor) -> ^glib.List,
-	get_mounts: #type proc "c" (volume_monitor: ^VolumeMonitor) -> ^glib.List,
-	get_volume_for_uuid: #type proc "c" (volume_monitor: ^VolumeMonitor, uuid: cstring) -> ^Volume,
-	get_mount_for_uuid: #type proc "c" (volume_monitor: ^VolumeMonitor, uuid: cstring) -> ^Mount,
-	adopt_orphan_mount: #type proc "c" (mount: ^Mount, volume_monitor: ^VolumeMonitor) -> ^Volume,
-	drive_eject_button: #type proc "c" (volume_monitor: ^VolumeMonitor, drive: ^Drive),
-	drive_stop_button: #type proc "c" (volume_monitor: ^VolumeMonitor, drive: ^Drive),
-	_g_reserved1: #type proc "c" (),
-	_g_reserved2: #type proc "c" (),
-	_g_reserved3: #type proc "c" (),
-	_g_reserved4: #type proc "c" (),
-	_g_reserved5: #type proc "c" (),
-	_g_reserved6: #type proc "c" (),
+	get_volumes:          #type proc "c" (volume_monitor: ^VolumeMonitor) -> ^glib.List,
+	get_mounts:           #type proc "c" (volume_monitor: ^VolumeMonitor) -> ^glib.List,
+	get_volume_for_uuid:  #type proc "c" (
+		volume_monitor: ^VolumeMonitor,
+		uuid: cstring,
+	) -> ^Volume,
+	get_mount_for_uuid:   #type proc "c" (volume_monitor: ^VolumeMonitor, uuid: cstring) -> ^Mount,
+	adopt_orphan_mount:   #type proc "c" (
+		mount: ^Mount,
+		volume_monitor: ^VolumeMonitor,
+	) -> ^Volume,
+	drive_eject_button:   #type proc "c" (volume_monitor: ^VolumeMonitor, drive: ^Drive),
+	drive_stop_button:    #type proc "c" (volume_monitor: ^VolumeMonitor, drive: ^Drive),
+	_g_reserved1:         #type proc "c" (),
+	_g_reserved2:         #type proc "c" (),
+	_g_reserved3:         #type proc "c" (),
+	_g_reserved4:         #type proc "c" (),
+	_g_reserved5:         #type proc "c" (),
+	_g_reserved6:         #type proc "c" (),
 }
 
 ZlibCompressorClass :: struct {
@@ -4630,7 +6466,7 @@ AppInfoMonitor :: struct {}
 // parent: GObject.Object
 AppLaunchContext :: struct {
 	parent_instance: gobject.Object,
-	priv: ^AppLaunchContextPrivate,
+	priv:            ^AppLaunchContextPrivate,
 }
 
 // `GApplication` is the core class for application support.
@@ -4759,7 +6595,7 @@ AppLaunchContext :: struct {
 // parent: GObject.Object
 Application :: struct {
 	parent_instance: gobject.Object,
-	priv: ^ApplicationPrivate,
+	priv:            ^ApplicationPrivate,
 }
 
 // `GApplicationCommandLine` represents a command-line invocation of
@@ -4933,7 +6769,7 @@ Application :: struct {
 // parent: GObject.Object
 ApplicationCommandLine :: struct {
 	parent_instance: gobject.Object,
-	priv: ^ApplicationCommandLinePrivate,
+	priv:            ^ApplicationCommandLinePrivate,
 }
 
 // Buffered input stream implements [class@Gio.FilterInputStream] and provides
@@ -4952,7 +6788,7 @@ ApplicationCommandLine :: struct {
 // parent: FilterInputStream
 BufferedInputStream :: struct {
 	parent_instance: FilterInputStream,
-	priv: ^BufferedInputStreamPrivate,
+	priv:            ^BufferedInputStreamPrivate,
 }
 
 // Buffered output stream implements [class@Gio.FilterOutputStream] and provides
@@ -4971,7 +6807,7 @@ BufferedInputStream :: struct {
 // parent: FilterOutputStream
 BufferedOutputStream :: struct {
 	parent_instance: FilterOutputStream,
-	priv: ^BufferedOutputStreamPrivate,
+	priv:            ^BufferedOutputStreamPrivate,
 }
 
 // `GBytesIcon` specifies an image held in memory in a common format (usually
@@ -4987,7 +6823,7 @@ BytesIcon :: struct {}
 // parent: GObject.Object
 Cancellable :: struct {
 	parent_instance: gobject.Object,
-	priv: ^CancellablePrivate,
+	priv:            ^CancellablePrivate,
 }
 
 // `GCharsetConverter` is an implementation of [iface@Gio.Converter] based on
@@ -5003,7 +6839,7 @@ CharsetConverter :: struct {}
 // parent: FilterInputStream
 ConverterInputStream :: struct {
 	parent_instance: FilterInputStream,
-	priv: ^ConverterInputStreamPrivate,
+	priv:            ^ConverterInputStreamPrivate,
 }
 
 // Converter output stream implements [class@Gio.OutputStream] and allows
@@ -5014,7 +6850,7 @@ ConverterInputStream :: struct {
 // parent: FilterOutputStream
 ConverterOutputStream :: struct {
 	parent_instance: FilterOutputStream,
-	priv: ^ConverterOutputStreamPrivate,
+	priv:            ^ConverterOutputStreamPrivate,
 }
 
 // The `GCredentials` type is a reference-counted wrapper for native
@@ -5188,7 +7024,7 @@ DBusConnection :: struct {}
 // parent: GObject.Object
 DBusInterfaceSkeleton :: struct {
 	parent_instance: gobject.Object,
-	priv: ^DBusInterfaceSkeletonPrivate,
+	priv:            ^DBusInterfaceSkeletonPrivate,
 }
 
 // `GDBusMenuModel` is an implementation of [class@Gio.MenuModel] that can be
@@ -5294,7 +7130,7 @@ DBusMethodInvocation :: struct {}
 // parent: GObject.Object
 DBusObjectManagerClient :: struct {
 	parent_instance: gobject.Object,
-	priv: ^DBusObjectManagerClientPrivate,
+	priv:            ^DBusObjectManagerClientPrivate,
 }
 
 // `GDBusObjectManagerServer` is used to export [iface@Gio.DBusObject] instances
@@ -5321,7 +7157,7 @@ DBusObjectManagerClient :: struct {
 // parent: GObject.Object
 DBusObjectManagerServer :: struct {
 	parent_instance: gobject.Object,
-	priv: ^DBusObjectManagerServerPrivate,
+	priv:            ^DBusObjectManagerServerPrivate,
 }
 
 // A `GDBusObjectProxy` is an object used to represent a remote object
@@ -5331,7 +7167,7 @@ DBusObjectManagerServer :: struct {
 // parent: GObject.Object
 DBusObjectProxy :: struct {
 	parent_instance: gobject.Object,
-	priv: ^DBusObjectProxyPrivate,
+	priv:            ^DBusObjectProxyPrivate,
 }
 
 // A `GDBusObjectSkeleton` instance is essentially a group of D-Bus
@@ -5342,7 +7178,7 @@ DBusObjectProxy :: struct {
 // parent: GObject.Object
 DBusObjectSkeleton :: struct {
 	parent_instance: gobject.Object,
-	priv: ^DBusObjectSkeletonPrivate,
+	priv:            ^DBusObjectSkeletonPrivate,
 }
 
 // `GDBusProxy` is a base class used for proxies to access a D-Bus
@@ -5396,7 +7232,7 @@ DBusObjectSkeleton :: struct {
 // parent: GObject.Object
 DBusProxy :: struct {
 	parent_instance: gobject.Object,
-	priv: ^DBusProxyPrivate,
+	priv:            ^DBusProxyPrivate,
 }
 
 // `GDBusServer` is a helper for listening to and accepting D-Bus
@@ -5427,7 +7263,7 @@ DBusServer :: struct {}
 // parent: BufferedInputStream
 DataInputStream :: struct {
 	parent_instance: BufferedInputStream,
-	priv: ^DataInputStreamPrivate,
+	priv:            ^DataInputStreamPrivate,
 }
 
 // Data output stream implements [class@Gio.OutputStream] and includes functions
@@ -5435,7 +7271,7 @@ DataInputStream :: struct {
 // parent: FilterOutputStream
 DataOutputStream :: struct {
 	parent_instance: FilterOutputStream,
-	priv: ^DataOutputStreamPrivate,
+	priv:            ^DataOutputStreamPrivate,
 }
 
 // `GDebugControllerDBus` is an implementation of [iface@Gio.DebugController]
@@ -5571,7 +7407,7 @@ Emblem :: struct {}
 // parent: GObject.Object
 EmblemedIcon :: struct {
 	parent_instance: gobject.Object,
-	priv: ^EmblemedIconPrivate,
+	priv:            ^EmblemedIconPrivate,
 }
 
 // `GFileEnumerator` allows you to operate on a set of [iface@Gio.File] objects,
@@ -5603,7 +7439,7 @@ EmblemedIcon :: struct {
 // parent: GObject.Object
 FileEnumerator :: struct {
 	parent_instance: gobject.Object,
-	priv: ^FileEnumeratorPrivate,
+	priv:            ^FileEnumeratorPrivate,
 }
 
 // `GFileIOStream` provides I/O streams that both read and write to the same
@@ -5628,7 +7464,7 @@ FileEnumerator :: struct {
 // parent: IOStream
 FileIOStream :: struct {
 	parent_instance: IOStream,
-	priv: ^FileIOStreamPrivate,
+	priv:            ^FileIOStreamPrivate,
 }
 
 // `GFileIcon` specifies an icon by pointing to an image file
@@ -5689,7 +7525,7 @@ FileInfo :: struct {}
 // parent: InputStream
 FileInputStream :: struct {
 	parent_instance: InputStream,
-	priv: ^FileInputStreamPrivate,
+	priv:            ^FileInputStreamPrivate,
 }
 
 // Monitors a file or directory for changes.
@@ -5708,7 +7544,7 @@ FileInputStream :: struct {
 // parent: GObject.Object
 FileMonitor :: struct {
 	parent_instance: gobject.Object,
-	priv: ^FileMonitorPrivate,
+	priv:            ^FileMonitorPrivate,
 }
 
 // `GFileOutputStream` provides output streams that write their
@@ -5728,7 +7564,7 @@ FileMonitor :: struct {
 // parent: OutputStream
 FileOutputStream :: struct {
 	parent_instance: OutputStream,
-	priv: ^FileOutputStreamPrivate,
+	priv:            ^FileOutputStreamPrivate,
 }
 
 // Completes partial file and directory names given a partial string by
@@ -5744,7 +7580,7 @@ FilenameCompleter :: struct {}
 // parent: InputStream
 FilterInputStream :: struct {
 	parent_instance: InputStream,
-	base_stream: ^InputStream,
+	base_stream:     ^InputStream,
 }
 
 // Base class for output stream implementations that perform some
@@ -5754,7 +7590,7 @@ FilterInputStream :: struct {
 // parent: OutputStream
 FilterOutputStream :: struct {
 	parent_instance: OutputStream,
-	base_stream: ^OutputStream,
+	base_stream:     ^OutputStream,
 }
 
 // Provides an interface and default functions for loading and unloading
@@ -5814,7 +7650,7 @@ IOModule :: struct {}
 // parent: GObject.Object
 IOStream :: struct {
 	parent_instance: gobject.Object,
-	priv: ^IOStreamPrivate,
+	priv:            ^IOStreamPrivate,
 }
 
 // Contains the type of service (ToS) byte of an IPv4 header.
@@ -5864,7 +7700,7 @@ IPv6TclassMessage :: struct {}
 // parent: GObject.Object
 InetAddress :: struct {
 	parent_instance: gobject.Object,
-	priv: ^InetAddressPrivate,
+	priv:            ^InetAddressPrivate,
 }
 
 // `GInetAddressMask` represents a range of IPv4 or IPv6 addresses
@@ -5874,7 +7710,7 @@ InetAddress :: struct {
 // parent: GObject.Object
 InetAddressMask :: struct {
 	parent_instance: gobject.Object,
-	priv: ^InetAddressMaskPrivate,
+	priv:            ^InetAddressMaskPrivate,
 }
 
 // An IPv4 or IPv6 socket address. That is, the combination of a
@@ -5885,7 +7721,7 @@ InetAddressMask :: struct {
 // parent: SocketAddress
 InetSocketAddress :: struct {
 	parent_instance: SocketAddress,
-	priv: ^InetSocketAddressPrivate,
+	priv:            ^InetSocketAddressPrivate,
 }
 
 // `GInputStream` is a base class for implementing streaming input.
@@ -5904,7 +7740,7 @@ InetSocketAddress :: struct {
 // parent: GObject.Object
 InputStream :: struct {
 	parent_instance: gobject.Object,
-	priv: ^InputStreamPrivate,
+	priv:            ^InputStreamPrivate,
 }
 
 // `GListStore` is a simple implementation of [iface@Gio.ListModel] that stores
@@ -5923,7 +7759,7 @@ ListStore :: struct {}
 // parent: InputStream
 MemoryInputStream :: struct {
 	parent_instance: InputStream,
-	priv: ^MemoryInputStreamPrivate,
+	priv:            ^MemoryInputStreamPrivate,
 }
 
 // `GMemoryOutputStream` is a class for using arbitrary
@@ -5934,7 +7770,7 @@ MemoryInputStream :: struct {
 // parent: OutputStream
 MemoryOutputStream :: struct {
 	parent_instance: OutputStream,
-	priv: ^MemoryOutputStreamPrivate,
+	priv:            ^MemoryOutputStreamPrivate,
 }
 
 // `GMenu` is a simple implementation of [class@Gio.MenuModel].
@@ -5953,7 +7789,7 @@ Menu :: struct {}
 // parent: GObject.Object
 MenuAttributeIter :: struct {
 	parent_instance: gobject.Object,
-	priv: ^MenuAttributeIterPrivate,
+	priv:            ^MenuAttributeIterPrivate,
 }
 
 // #GMenuItem is an opaque structure type.  You must access it using the
@@ -5966,7 +7802,7 @@ MenuItem :: struct {}
 // parent: GObject.Object
 MenuLinkIter :: struct {
 	parent_instance: gobject.Object,
-	priv: ^MenuLinkIterPrivate,
+	priv:            ^MenuLinkIterPrivate,
 }
 
 // `GMenuModel` represents the contents of a menu — an ordered list of
@@ -6092,7 +7928,7 @@ MenuLinkIter :: struct {
 // parent: GObject.Object
 MenuModel :: struct {
 	parent_instance: gobject.Object,
-	priv: ^MenuModelPrivate,
+	priv:            ^MenuModelPrivate,
 }
 
 // `GMountOperation` provides a mechanism for interacting with the user.
@@ -6120,7 +7956,7 @@ MenuModel :: struct {
 // parent: GObject.Object
 MountOperation :: struct {
 	parent_instance: gobject.Object,
-	priv: ^MountOperationPrivate,
+	priv:            ^MountOperationPrivate,
 }
 
 // A socket address of some unknown native type.
@@ -6130,7 +7966,7 @@ MountOperation :: struct {
 // parent: SocketAddress
 NativeSocketAddress :: struct {
 	parent_instance: SocketAddress,
-	priv: ^NativeSocketAddressPrivate,
+	priv:            ^NativeSocketAddressPrivate,
 }
 
 // parent: VolumeMonitor
@@ -6151,7 +7987,7 @@ NativeVolumeMonitor :: struct {
 // parent: GObject.Object
 NetworkAddress :: struct {
 	parent_instance: gobject.Object,
-	priv: ^NetworkAddressPrivate,
+	priv:            ^NetworkAddressPrivate,
 }
 
 // Like [class@Gio.NetworkAddress] does with hostnames, `GNetworkService`
@@ -6166,7 +8002,7 @@ NetworkAddress :: struct {
 // parent: GObject.Object
 NetworkService :: struct {
 	parent_instance: gobject.Object,
-	priv: ^NetworkServicePrivate,
+	priv:            ^NetworkServicePrivate,
 }
 
 // `GNotification` is a mechanism for creating a notification to be shown
@@ -6240,7 +8076,7 @@ Notification :: struct {}
 // parent: GObject.Object
 OutputStream :: struct {
 	parent_instance: gobject.Object,
-	priv: ^OutputStreamPrivate,
+	priv:            ^OutputStreamPrivate,
 }
 
 // A `GPermission` represents the status of the caller’s permission to
@@ -6261,7 +8097,7 @@ OutputStream :: struct {
 // parent: GObject.Object
 Permission :: struct {
 	parent_instance: gobject.Object,
-	priv: ^PermissionPrivate,
+	priv:            ^PermissionPrivate,
 }
 
 // A `GPropertyAction` is a way to get a [iface@Gio.Action] with a state value
@@ -6323,7 +8159,7 @@ PropertyAction :: struct {}
 // parent: InetSocketAddress
 ProxyAddress :: struct {
 	parent_instance: InetSocketAddress,
-	priv: ^ProxyAddressPrivate,
+	priv:            ^ProxyAddressPrivate,
 }
 
 // `GProxyAddressEnumerator` is a wrapper around
@@ -6339,7 +8175,7 @@ ProxyAddress :: struct {
 // parent: SocketAddressEnumerator
 ProxyAddressEnumerator :: struct {
 	parent_instance: SocketAddressEnumerator,
-	priv: ^ProxyAddressEnumeratorPrivate,
+	priv:            ^ProxyAddressEnumeratorPrivate,
 }
 
 // The object that handles DNS resolution. Use [func@Gio.Resolver.get_default]
@@ -6364,7 +8200,7 @@ ProxyAddressEnumerator :: struct {
 // parent: GObject.Object
 Resolver :: struct {
 	parent_instance: gobject.Object,
-	priv: ^ResolverPrivate,
+	priv:            ^ResolverPrivate,
 }
 
 // The `GSettings` class provides a convenient API for storing and retrieving
@@ -6751,7 +8587,7 @@ Resolver :: struct {
 // parent: GObject.Object
 Settings :: struct {
 	parent_instance: gobject.Object,
-	priv: ^SettingsPrivate,
+	priv:            ^SettingsPrivate,
 }
 
 // The `GSettingsBackend` interface defines a generic interface for
@@ -6780,7 +8616,7 @@ Settings :: struct {
 // parent: GObject.Object
 SettingsBackend :: struct {
 	parent_instance: gobject.Object,
-	priv: ^SettingsBackendPrivate,
+	priv:            ^SettingsBackendPrivate,
 }
 
 // A `GSimpleAction` is the obvious simple implementation of the
@@ -6795,7 +8631,7 @@ SimpleAction :: struct {}
 // parent: GObject.Object
 SimpleActionGroup :: struct {
 	parent_instance: gobject.Object,
-	priv: ^SimpleActionGroupPrivate,
+	priv:            ^SimpleActionGroupPrivate,
 }
 
 // As of GLib 2.46, `GSimpleAsyncResult` is deprecated in favor of
@@ -7000,7 +8836,7 @@ SimplePermission :: struct {}
 // parent: GObject.Object
 SimpleProxyResolver :: struct {
 	parent_instance: gobject.Object,
-	priv: ^SimpleProxyResolverPrivate,
+	priv:            ^SimpleProxyResolverPrivate,
 }
 
 // A `GSocket` is a low-level networking primitive. It is a more or less
@@ -7076,7 +8912,7 @@ SimpleProxyResolver :: struct {
 // parent: GObject.Object
 Socket :: struct {
 	parent_instance: gobject.Object,
-	priv: ^SocketPrivate,
+	priv:            ^SocketPrivate,
 }
 
 // `GSocketAddress` is the equivalent of
@@ -7124,7 +8960,7 @@ SocketAddressEnumerator :: struct {
 // parent: GObject.Object
 SocketClient :: struct {
 	parent_instance: gobject.Object,
-	priv: ^SocketClientPrivate,
+	priv:            ^SocketClientPrivate,
 }
 
 // `GSocketConnection` is a [class@Gio.IOStream] for a connected socket. They
@@ -7146,7 +8982,7 @@ SocketClient :: struct {
 // parent: IOStream
 SocketConnection :: struct {
 	parent_instance: IOStream,
-	priv: ^SocketConnectionPrivate,
+	priv:            ^SocketConnectionPrivate,
 }
 
 // A `GSocketControlMessage` is a special-purpose utility message that
@@ -7172,7 +9008,7 @@ SocketConnection :: struct {
 // parent: GObject.Object
 SocketControlMessage :: struct {
 	parent_instance: gobject.Object,
-	priv: ^SocketControlMessagePrivate,
+	priv:            ^SocketControlMessagePrivate,
 }
 
 // A `GSocketListener` is an object that keeps track of a set
@@ -7193,7 +9029,7 @@ SocketControlMessage :: struct {
 // parent: GObject.Object
 SocketListener :: struct {
 	parent_instance: gobject.Object,
-	priv: ^SocketListenerPrivate,
+	priv:            ^SocketListenerPrivate,
 }
 
 // A `GSocketService` is an object that represents a service that
@@ -7225,7 +9061,7 @@ SocketListener :: struct {
 // parent: SocketListener
 SocketService :: struct {
 	parent_instance: SocketListener,
-	priv: ^SocketServicePrivate,
+	priv:            ^SocketServicePrivate,
 }
 
 // `GSubprocess` allows the creation of and interaction with child
@@ -7835,7 +9671,7 @@ Task :: struct {}
 // parent: SocketConnection
 TcpConnection :: struct {
 	parent_instance: SocketConnection,
-	priv: ^TcpConnectionPrivate,
+	priv:            ^TcpConnectionPrivate,
 }
 
 // A `GTcpWrapperConnection` can be used to wrap a [class@Gio.IOStream] that is
@@ -7847,7 +9683,7 @@ TcpConnection :: struct {
 // parent: TcpConnection
 TcpWrapperConnection :: struct {
 	parent_instance: TcpConnection,
-	priv: ^TcpWrapperConnectionPrivate,
+	priv:            ^TcpWrapperConnectionPrivate,
 }
 
 // A helper class for testing code which uses D-Bus without touching the user’s
@@ -7968,7 +9804,7 @@ ThreadedResolver :: struct {}
 // parent: SocketService
 ThreadedSocketService :: struct {
 	parent_instance: SocketService,
-	priv: ^ThreadedSocketServicePrivate,
+	priv:            ^ThreadedSocketServicePrivate,
 }
 
 // A certificate used for TLS authentication and encryption.
@@ -7979,7 +9815,7 @@ ThreadedSocketService :: struct {
 // parent: GObject.Object
 TlsCertificate :: struct {
 	parent_instance: gobject.Object,
-	priv: ^TlsCertificatePrivate,
+	priv:            ^TlsCertificatePrivate,
 }
 
 // `GTlsConnection` is the base TLS connection class type, which wraps
@@ -7992,7 +9828,7 @@ TlsCertificate :: struct {
 // parent: IOStream
 TlsConnection :: struct {
 	parent_instance: IOStream,
-	priv: ^TlsConnectionPrivate,
+	priv:            ^TlsConnectionPrivate,
 }
 
 // `GTlsDatabase` is used to look up certificates and other information
@@ -8007,7 +9843,7 @@ TlsConnection :: struct {
 // parent: GObject.Object
 TlsDatabase :: struct {
 	parent_instance: gobject.Object,
-	priv: ^TlsDatabasePrivate,
+	priv:            ^TlsDatabasePrivate,
 }
 
 // `GTlsInteraction` provides a mechanism for the TLS connection and database
@@ -8033,7 +9869,7 @@ TlsDatabase :: struct {
 // parent: GObject.Object
 TlsInteraction :: struct {
 	parent_instance: gobject.Object,
-	priv: ^TlsInteractionPrivate,
+	priv:            ^TlsInteractionPrivate,
 }
 
 // An abstract interface representing a password used in TLS. Often used in
@@ -8041,7 +9877,7 @@ TlsInteraction :: struct {
 // parent: GObject.Object
 TlsPassword :: struct {
 	parent_instance: gobject.Object,
-	priv: ^TlsPasswordPrivate,
+	priv:            ^TlsPasswordPrivate,
 }
 
 // This is the subclass of [class@Gio.SocketConnection] that is created
@@ -8059,7 +9895,7 @@ TlsPassword :: struct {
 // parent: SocketConnection
 UnixConnection :: struct {
 	parent_instance: SocketConnection,
-	priv: ^UnixConnectionPrivate,
+	priv:            ^UnixConnectionPrivate,
 }
 
 // This [class@Gio.SocketControlMessage] contains a [class@Gio.Credentials]
@@ -8084,7 +9920,7 @@ UnixConnection :: struct {
 // parent: SocketControlMessage
 UnixCredentialsMessage :: struct {
 	parent_instance: SocketControlMessage,
-	priv: ^UnixCredentialsMessagePrivate,
+	priv:            ^UnixCredentialsMessagePrivate,
 }
 
 // A `GUnixFDList` contains a list of file descriptors.  It owns the file
@@ -8104,7 +9940,7 @@ UnixCredentialsMessage :: struct {
 // parent: GObject.Object
 UnixFDList :: struct {
 	parent_instance: gobject.Object,
-	priv: ^UnixFDListPrivate,
+	priv:            ^UnixFDListPrivate,
 }
 
 // Support for UNIX-domain (also known as local) sockets, corresponding to
@@ -8129,7 +9965,7 @@ UnixFDList :: struct {
 // parent: SocketAddress
 UnixSocketAddress :: struct {
 	parent_instance: SocketAddress,
-	priv: ^UnixSocketAddressPrivate,
+	priv:            ^UnixSocketAddressPrivate,
 }
 
 // Entry point for using GIO functionality.
@@ -8152,7 +9988,7 @@ Vfs :: struct {
 // parent: GObject.Object
 VolumeMonitor :: struct {
 	parent_instance: gobject.Object,
-	priv: rawptr,
+	priv:            rawptr,
 }
 
 // `GZlibCompressor` is an implementation of [iface@Gio.Converter] that

@@ -259,27 +259,27 @@ FontFace :: struct {}
 ScaledFont :: struct {}
 
 Rectangle :: struct {
-	x: c.double,
-	y: c.double,
-	width: c.double,
+	x:      c.double,
+	y:      c.double,
+	width:  c.double,
 	height: c.double,
 }
 
 RectangleInt :: struct {
-	x: c.int,
-	y: c.int,
-	width: c.int,
+	x:      c.int,
+	y:      c.int,
+	width:  c.int,
 	height: c.int,
 }
 
 Glyph :: struct {
 	index: c.ulong,
-	x: c.double,
-	y: c.double,
+	x:     c.double,
+	y:     c.double,
 }
 
 TextCluster :: struct {
-	num_bytes: c.int,
+	num_bytes:  c.int,
 	num_glyphs: c.int,
 }
 
@@ -355,4 +355,3 @@ foreign lib {
 	@(link_name = "cairo_gobject_text_cluster_get_type")
 	gobject_text_cluster_get_type :: proc() -> c.size_t ---
 }
-

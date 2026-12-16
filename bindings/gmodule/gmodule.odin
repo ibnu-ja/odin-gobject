@@ -1,7 +1,7 @@
 package gmodule
 
-import "core:c"
 import glib "../glib"
+import "core:c"
 
 // Errors returned by g_module_open_full().
 ModuleError :: enum c.int {
@@ -122,4 +122,3 @@ foreign lib {
 	@(link_name = "g_module_supported")
 	g_module_supported :: proc() -> b32 ---
 }
-
