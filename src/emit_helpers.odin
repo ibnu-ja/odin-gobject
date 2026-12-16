@@ -106,6 +106,54 @@ emit_signal_constants :: proc(
 	}
 }
 
+emit_property_constants :: proc(
+	w: ^Writer,
+	r: ^Resolver,
+	ns: Gir_Namespace,
+	used: ^map[string]bool,
+) {
+	for cl in ns.classes {
+		if len(cl.properties) == 0 {
+			continue
+		}
+		cl_upper := strings.to_upper(escape_ident(cl.name, r.allocator), r.allocator)
+		for prop in cl.properties {
+			prop_upper, _ := strings.replace_all(
+				strings.to_upper(prop.name, r.allocator),
+				"-",
+				"_",
+				r.allocator,
+			)
+			cname := fmt.aprintf("PROP_%s_%s", cl_upper, prop_upper, allocator = r.allocator)
+			if used[cname] {
+				continue
+			}
+			used[cname] = true
+			writer_linef(w, `%s :: "%s"`, cname, prop.name)
+		}
+	}
+	for iface in ns.interfaces {
+		if len(iface.properties) == 0 {
+			continue
+		}
+		if_upper := strings.to_upper(escape_ident(iface.name, r.allocator), r.allocator)
+		for prop in iface.properties {
+			prop_upper, _ := strings.replace_all(
+				strings.to_upper(prop.name, r.allocator),
+				"-",
+				"_",
+				r.allocator,
+			)
+			cname := fmt.aprintf("PROP_%s_%s", if_upper, prop_upper, allocator = r.allocator)
+			if used[cname] {
+				continue
+			}
+			used[cname] = true
+			writer_linef(w, `%s :: "%s"`, cname, prop.name)
+		}
+	}
+}
+
 // Emit a complete Odin package file for one namespace.
 emit_namespace :: proc(r: ^Resolver, ns_name: string) -> (output: string, ok: bool) {
 	repo, exists := r.repos[ns_name]
@@ -158,6 +206,9 @@ emit_namespace :: proc(r: ^Resolver, ns_name: string) -> (output: string, ok: bo
 
 	// Signal name constants
 	emit_signal_constants(&body, r, ns, &used)
+
+	// Property name constants
+	emit_property_constants(&body, r, ns, &used)
 
 	// Emit imports for namespaces actually referenced by this file.
 	pkg := pkg_name_for_ns(ns.name, r.allocator)

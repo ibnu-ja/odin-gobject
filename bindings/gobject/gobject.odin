@@ -4430,3 +4430,11 @@ SIGNAL_SIGNALGROUP_BIND :: "bind"
 SignalGroupBindCallback :: #type proc "c" (self: ^SignalGroup, instance: Object, user_data: rawptr)
 SIGNAL_SIGNALGROUP_UNBIND :: "unbind"
 SignalGroupUnbindCallback :: #type proc "c" (self: ^SignalGroup, user_data: rawptr)
+PROP_BINDING_FLAGS :: "flags"
+PROP_BINDING_SOURCE :: "source"
+PROP_BINDING_SOURCE_PROPERTY :: "source-property"
+PROP_BINDING_TARGET :: "target"
+PROP_BINDING_TARGET_PROPERTY :: "target-property"
+PROP_BINDINGGROUP_SOURCE :: "source"
+PROP_SIGNALGROUP_TARGET :: "target"
+PROP_SIGNALGROUP_TARGET_TYPE :: "target-type"

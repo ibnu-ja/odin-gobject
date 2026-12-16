@@ -1705,3 +1705,13 @@ PixbufLoaderSizePreparedCallback :: #type proc "c" (
 	height: c.int,
 	user_data: rawptr,
 )
+PROP_PIXBUF_BITS_PER_SAMPLE :: "bits-per-sample"
+PROP_PIXBUF_COLORSPACE :: "colorspace"
+PROP_PIXBUF_HAS_ALPHA :: "has-alpha"
+PROP_PIXBUF_HEIGHT :: "height"
+PROP_PIXBUF_N_CHANNELS :: "n-channels"
+PROP_PIXBUF_PIXEL_BYTES :: "pixel-bytes"
+PROP_PIXBUF_PIXELS :: "pixels"
+PROP_PIXBUF_ROWSTRIDE :: "rowstride"
+PROP_PIXBUF_WIDTH :: "width"
+PROP_PIXBUFSIMPLEANIM_LOOP :: "loop"

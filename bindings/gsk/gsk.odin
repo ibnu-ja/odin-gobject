@@ -3390,3 +3390,8 @@ foreign lib {
 	@(link_name = "gsk_vulkan_renderer_new")
 	vulkan_renderer_new :: proc() -> ^Renderer ---
 }
+
+PROP_GLSHADER_RESOURCE :: "resource"
+PROP_GLSHADER_SOURCE :: "source"
+PROP_RENDERER_REALIZED :: "realized"
+PROP_RENDERER_SURFACE :: "surface"

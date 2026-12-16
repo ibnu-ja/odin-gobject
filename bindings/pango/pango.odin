@@ -5454,3 +5454,11 @@ foreign lib {
 	@(link_name = "pango_renderer_set_matrix")
 	renderer_set_matrix :: proc(renderer: ^Renderer, matrix_: ^Matrix) ---
 }
+
+PROP_FONTFAMILY_IS_MONOSPACE :: "is-monospace"
+PROP_FONTFAMILY_IS_VARIABLE :: "is-variable"
+PROP_FONTFAMILY_ITEM_TYPE :: "item-type"
+PROP_FONTFAMILY_N_ITEMS :: "n-items"
+PROP_FONTFAMILY_NAME :: "name"
+PROP_FONTMAP_ITEM_TYPE :: "item-type"
+PROP_FONTMAP_N_ITEMS :: "n-items"

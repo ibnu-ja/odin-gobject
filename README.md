@@ -77,7 +77,7 @@ on_activate: gio.ApplicationActivateCallback : proc "c" (app: ^gio.Application, 
 
 	btn := gtk.button_new_with_label("Click me")
 	gtk.widget_set_halign(btn, .CENTER)
-	_ = helper.signal_connect(btn, "clicked", on_clicked, state)
+	_ = helper.signal_connect(btn, gtk.SIGNAL_BUTTON_CLICKED, on_clicked, state)
 	gtk.box_append(cast(^gtk.Box)box, btn)
 
 	gtk.window_set_child(cast(^gtk.Window)win, box)
@@ -92,7 +92,7 @@ main :: proc() {
 		ctx = context,
 		app = app,
 	}
-	_ = helper.signal_connect(app, "activate", on_activate, &state)
+	_ = helper.signal_connect(app, gio.SIGNAL_APPLICATION_ACTIVATE, on_activate, &state)
 
 	log.info("starting app")
 	exit_code := helper.application_run(cast(^gio.Application)app)

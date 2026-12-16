@@ -56,3 +56,5 @@ foreign lib {
 
 SIGNAL_WIDGET_CLICKED :: "clicked"
 WidgetClickedCallback :: #type proc "c" (self: ^Widget, user_data: rawptr)
+PROP_WIDGET_TITLE :: "title"
+PROP_RUNNABLE_RUNNING :: "running"
