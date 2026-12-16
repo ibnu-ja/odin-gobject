@@ -41880,7 +41880,7 @@ app_chooser_button_on_custom_item_activated :: #force_inline proc "c" (
 SIGNAL_APPCHOOSERWIDGET_APPLICATION_ACTIVATED :: "application-activated"
 AppChooserWidgetApplicationActivatedCallback :: #type proc "c" (
 	self: ^AppChooserWidget,
-	application: gio.AppInfo,
+	application: ^gio.AppInfo,
 	user_data: rawptr,
 )
 app_chooser_widget_on_application_activated :: #force_inline proc "c" (
@@ -41902,7 +41902,7 @@ app_chooser_widget_on_application_activated :: #force_inline proc "c" (
 SIGNAL_APPCHOOSERWIDGET_APPLICATION_SELECTED :: "application-selected"
 AppChooserWidgetApplicationSelectedCallback :: #type proc "c" (
 	self: ^AppChooserWidget,
-	application: gio.AppInfo,
+	application: ^gio.AppInfo,
 	user_data: rawptr,
 )
 app_chooser_widget_on_application_selected :: #force_inline proc "c" (
@@ -41942,7 +41942,7 @@ application_on_query_end :: #force_inline proc "c" (
 SIGNAL_APPLICATION_WINDOW_ADDED :: "window-added"
 ApplicationWindowAddedCallback :: #type proc "c" (
 	self: ^Application,
-	window: Window,
+	window: ^Window,
 	user_data: rawptr,
 )
 application_on_window_added :: #force_inline proc "c" (
@@ -41964,7 +41964,7 @@ application_on_window_added :: #force_inline proc "c" (
 SIGNAL_APPLICATION_WINDOW_REMOVED :: "window-removed"
 ApplicationWindowRemovedCallback :: #type proc "c" (
 	self: ^Application,
-	window: Window,
+	window: ^Window,
 	user_data: rawptr,
 )
 application_on_window_removed :: #force_inline proc "c" (
@@ -42056,7 +42056,7 @@ assistant_on_escape :: #force_inline proc "c" (
 	)
 }
 SIGNAL_ASSISTANT_PREPARE :: "prepare"
-AssistantPrepareCallback :: #type proc "c" (self: ^Assistant, page: Widget, user_data: rawptr)
+AssistantPrepareCallback :: #type proc "c" (self: ^Assistant, page: ^Widget, user_data: rawptr)
 assistant_on_prepare :: #force_inline proc "c" (
 	instance: ^Assistant,
 	c_handler: AssistantPrepareCallback,
@@ -42202,9 +42202,9 @@ calendar_on_prev_year :: #force_inline proc "c" (
 SIGNAL_CELLAREA_ADD_EDITABLE :: "add-editable"
 CellAreaAddEditableCallback :: #type proc "c" (
 	self: ^CellArea,
-	renderer: CellRenderer,
-	editable: CellEditable,
-	cell_area: gdk.Rectangle,
+	renderer: ^CellRenderer,
+	editable: ^CellEditable,
+	cell_area: ^gdk.Rectangle,
 	path: cstring,
 	user_data: rawptr,
 )
@@ -42227,8 +42227,8 @@ cell_area_on_add_editable :: #force_inline proc "c" (
 SIGNAL_CELLAREA_APPLY_ATTRIBUTES :: "apply-attributes"
 CellAreaApplyAttributesCallback :: #type proc "c" (
 	self: ^CellArea,
-	model: TreeModel,
-	iter: TreeIter,
+	model: ^TreeModel,
+	iter: ^TreeIter,
 	is_expander: b32,
 	is_expanded: b32,
 	user_data: rawptr,
@@ -42252,7 +42252,7 @@ cell_area_on_apply_attributes :: #force_inline proc "c" (
 SIGNAL_CELLAREA_FOCUS_CHANGED :: "focus-changed"
 CellAreaFocusChangedCallback :: #type proc "c" (
 	self: ^CellArea,
-	renderer: CellRenderer,
+	renderer: ^CellRenderer,
 	path: cstring,
 	user_data: rawptr,
 )
@@ -42275,8 +42275,8 @@ cell_area_on_focus_changed :: #force_inline proc "c" (
 SIGNAL_CELLAREA_REMOVE_EDITABLE :: "remove-editable"
 CellAreaRemoveEditableCallback :: #type proc "c" (
 	self: ^CellArea,
-	renderer: CellRenderer,
-	editable: CellEditable,
+	renderer: ^CellRenderer,
+	editable: ^CellEditable,
 	user_data: rawptr,
 )
 cell_area_on_remove_editable :: #force_inline proc "c" (
@@ -42316,7 +42316,7 @@ cell_renderer_on_editing_canceled :: #force_inline proc "c" (
 SIGNAL_CELLRENDERER_EDITING_STARTED :: "editing-started"
 CellRendererEditingStartedCallback :: #type proc "c" (
 	self: ^CellRenderer,
-	editable: CellEditable,
+	editable: ^CellEditable,
 	path: cstring,
 	user_data: rawptr,
 )
@@ -42387,7 +42387,7 @@ SIGNAL_CELLRENDERERCOMBO_CHANGED :: "changed"
 CellRendererComboChangedCallback :: #type proc "c" (
 	self: ^CellRendererCombo,
 	path_string: cstring,
-	new_iter: TreeIter,
+	new_iter: ^TreeIter,
 	user_data: rawptr,
 )
 cell_renderer_combo_on_changed :: #force_inline proc "c" (
@@ -42682,8 +42682,8 @@ combo_box_on_popup :: #force_inline proc "c" (
 SIGNAL_CSSPROVIDER_PARSING_ERROR :: "parsing-error"
 CssProviderParsingErrorCallback :: #type proc "c" (
 	self: ^CssProvider,
-	section: CssSection,
-	error_: glib.Error,
+	section: ^CssSection,
+	error_: ^glib.Error,
 	user_data: rawptr,
 )
 css_provider_on_parsing_error :: #force_inline proc "c" (
@@ -42741,7 +42741,7 @@ dialog_on_response :: #force_inline proc "c" (
 SIGNAL_DRAGSOURCE_DRAG_BEGIN :: "drag-begin"
 DragSourceDragBeginCallback :: #type proc "c" (
 	self: ^DragSource,
-	drag: gdk.Drag,
+	drag: ^gdk.Drag,
 	user_data: rawptr,
 )
 drag_source_on_drag_begin :: #force_inline proc "c" (
@@ -42763,7 +42763,7 @@ drag_source_on_drag_begin :: #force_inline proc "c" (
 SIGNAL_DRAGSOURCE_DRAG_CANCEL :: "drag-cancel"
 DragSourceDragCancelCallback :: #type proc "c" (
 	self: ^DragSource,
-	drag: gdk.Drag,
+	drag: ^gdk.Drag,
 	reason: gdk.DragCancelReason,
 	user_data: rawptr,
 ) -> b32
@@ -42786,7 +42786,7 @@ drag_source_on_drag_cancel :: #force_inline proc "c" (
 SIGNAL_DRAGSOURCE_DRAG_END :: "drag-end"
 DragSourceDragEndCallback :: #type proc "c" (
 	self: ^DragSource,
-	drag: gdk.Drag,
+	drag: ^gdk.Drag,
 	delete_data: b32,
 	user_data: rawptr,
 )
@@ -42940,7 +42940,7 @@ drop_down_on_activate :: #force_inline proc "c" (
 SIGNAL_DROPTARGET_ACCEPT :: "accept"
 DropTargetAcceptCallback :: #type proc "c" (
 	self: ^DropTarget,
-	drop: gdk.Drop,
+	drop: ^gdk.Drop,
 	user_data: rawptr,
 ) -> b32
 drop_target_on_accept :: #force_inline proc "c" (
@@ -42962,7 +42962,7 @@ drop_target_on_accept :: #force_inline proc "c" (
 SIGNAL_DROPTARGET_DROP :: "drop"
 DropTargetDropCallback :: #type proc "c" (
 	self: ^DropTarget,
-	value: gobject.Value,
+	value: ^gobject.Value,
 	x: c.double,
 	y: c.double,
 	user_data: rawptr,
@@ -43050,7 +43050,7 @@ drop_target_on_motion :: #force_inline proc "c" (
 SIGNAL_DROPTARGETASYNC_ACCEPT :: "accept"
 DropTargetAsyncAcceptCallback :: #type proc "c" (
 	self: ^DropTargetAsync,
-	drop: gdk.Drop,
+	drop: ^gdk.Drop,
 	user_data: rawptr,
 ) -> b32
 drop_target_async_on_accept :: #force_inline proc "c" (
@@ -43072,7 +43072,7 @@ drop_target_async_on_accept :: #force_inline proc "c" (
 SIGNAL_DROPTARGETASYNC_DRAG_ENTER :: "drag-enter"
 DropTargetAsyncDragEnterCallback :: #type proc "c" (
 	self: ^DropTargetAsync,
-	drop: gdk.Drop,
+	drop: ^gdk.Drop,
 	x: c.double,
 	y: c.double,
 	user_data: rawptr,
@@ -43096,7 +43096,7 @@ drop_target_async_on_drag_enter :: #force_inline proc "c" (
 SIGNAL_DROPTARGETASYNC_DRAG_LEAVE :: "drag-leave"
 DropTargetAsyncDragLeaveCallback :: #type proc "c" (
 	self: ^DropTargetAsync,
-	drop: gdk.Drop,
+	drop: ^gdk.Drop,
 	user_data: rawptr,
 )
 drop_target_async_on_drag_leave :: #force_inline proc "c" (
@@ -43118,7 +43118,7 @@ drop_target_async_on_drag_leave :: #force_inline proc "c" (
 SIGNAL_DROPTARGETASYNC_DRAG_MOTION :: "drag-motion"
 DropTargetAsyncDragMotionCallback :: #type proc "c" (
 	self: ^DropTargetAsync,
-	drop: gdk.Drop,
+	drop: ^gdk.Drop,
 	x: c.double,
 	y: c.double,
 	user_data: rawptr,
@@ -43142,7 +43142,7 @@ drop_target_async_on_drag_motion :: #force_inline proc "c" (
 SIGNAL_DROPTARGETASYNC_DROP :: "drop"
 DropTargetAsyncDropCallback :: #type proc "c" (
 	self: ^DropTargetAsync,
-	drop: gdk.Drop,
+	drop: ^gdk.Drop,
 	x: c.double,
 	y: c.double,
 	user_data: rawptr,
@@ -43297,8 +43297,8 @@ entry_buffer_on_inserted_text :: #force_inline proc "c" (
 SIGNAL_ENTRYCOMPLETION_CURSOR_ON_MATCH :: "cursor-on-match"
 EntryCompletionCursorOnMatchCallback :: #type proc "c" (
 	self: ^EntryCompletion,
-	model: TreeModel,
-	iter: TreeIter,
+	model: ^TreeModel,
+	iter: ^TreeIter,
 	user_data: rawptr,
 ) -> b32
 entry_completion_on_cursor_on_match :: #force_inline proc "c" (
@@ -43342,8 +43342,8 @@ entry_completion_on_insert_prefix :: #force_inline proc "c" (
 SIGNAL_ENTRYCOMPLETION_MATCH_SELECTED :: "match-selected"
 EntryCompletionMatchSelectedCallback :: #type proc "c" (
 	self: ^EntryCompletion,
-	model: TreeModel,
-	iter: TreeIter,
+	model: ^TreeModel,
+	iter: ^TreeIter,
 	user_data: rawptr,
 ) -> b32
 entry_completion_on_match_selected :: #force_inline proc "c" (
@@ -43513,7 +43513,7 @@ event_controller_key_on_modifiers :: #force_inline proc "c" (
 SIGNAL_EVENTCONTROLLERLEGACY_EVENT :: "event"
 EventControllerLegacyEventCallback :: #type proc "c" (
 	self: ^EventControllerLegacy,
-	event: gdk.Event,
+	event: ^gdk.Event,
 	user_data: rawptr,
 ) -> b32
 event_controller_legacy_on_event :: #force_inline proc "c" (
@@ -43986,7 +43986,7 @@ flow_box_on_activate_cursor_child :: #force_inline proc "c" (
 SIGNAL_FLOWBOX_CHILD_ACTIVATED :: "child-activated"
 FlowBoxChildActivatedCallback :: #type proc "c" (
 	self: ^FlowBox,
-	child: FlowBoxChild,
+	child: ^FlowBoxChild,
 	user_data: rawptr,
 )
 flow_box_on_child_activated :: #force_inline proc "c" (
@@ -44195,7 +44195,7 @@ gl_area_on_create_context :: #force_inline proc "c" (
 SIGNAL_GLAREA_RENDER :: "render"
 GLAreaRenderCallback :: #type proc "c" (
 	self: ^GLArea,
-	context_: gdk.GLContext,
+	context_: ^gdk.GLContext,
 	user_data: rawptr,
 ) -> b32
 gl_area_on_render :: #force_inline proc "c" (
@@ -44240,7 +44240,7 @@ gl_area_on_resize :: #force_inline proc "c" (
 SIGNAL_GESTURE_BEGIN :: "begin"
 GestureBeginCallback :: #type proc "c" (
 	self: ^Gesture,
-	sequence: gdk.EventSequence,
+	sequence: ^gdk.EventSequence,
 	user_data: rawptr,
 )
 gesture_on_begin :: #force_inline proc "c" (
@@ -44262,7 +44262,7 @@ gesture_on_begin :: #force_inline proc "c" (
 SIGNAL_GESTURE_CANCEL :: "cancel"
 GestureCancelCallback :: #type proc "c" (
 	self: ^Gesture,
-	sequence: gdk.EventSequence,
+	sequence: ^gdk.EventSequence,
 	user_data: rawptr,
 )
 gesture_on_cancel :: #force_inline proc "c" (
@@ -44284,7 +44284,7 @@ gesture_on_cancel :: #force_inline proc "c" (
 SIGNAL_GESTURE_END :: "end"
 GestureEndCallback :: #type proc "c" (
 	self: ^Gesture,
-	sequence: gdk.EventSequence,
+	sequence: ^gdk.EventSequence,
 	user_data: rawptr,
 )
 gesture_on_end :: #force_inline proc "c" (
@@ -44306,7 +44306,7 @@ gesture_on_end :: #force_inline proc "c" (
 SIGNAL_GESTURE_SEQUENCE_STATE_CHANGED :: "sequence-state-changed"
 GestureSequenceStateChangedCallback :: #type proc "c" (
 	self: ^Gesture,
-	sequence: gdk.EventSequence,
+	sequence: ^gdk.EventSequence,
 	state: EventSequenceState,
 	user_data: rawptr,
 )
@@ -44329,7 +44329,7 @@ gesture_on_sequence_state_changed :: #force_inline proc "c" (
 SIGNAL_GESTURE_UPDATE :: "update"
 GestureUpdateCallback :: #type proc "c" (
 	self: ^Gesture,
-	sequence: gdk.EventSequence,
+	sequence: ^gdk.EventSequence,
 	user_data: rawptr,
 )
 gesture_on_update :: #force_inline proc "c" (
@@ -44420,7 +44420,7 @@ GestureClickUnpairedReleaseCallback :: #type proc "c" (
 	x: c.double,
 	y: c.double,
 	button: c.uint,
-	sequence: gdk.EventSequence,
+	sequence: ^gdk.EventSequence,
 	user_data: rawptr,
 )
 gesture_click_on_unpaired_release :: #force_inline proc "c" (
@@ -44924,7 +44924,7 @@ icon_view_on_activate_cursor_item :: #force_inline proc "c" (
 SIGNAL_ICONVIEW_ITEM_ACTIVATED :: "item-activated"
 IconViewItemActivatedCallback :: #type proc "c" (
 	self: ^IconView,
-	path: TreePath,
+	path: ^TreePath,
 	user_data: rawptr,
 )
 icon_view_on_item_activated :: #force_inline proc "c" (
@@ -45252,7 +45252,7 @@ list_box_on_move_cursor :: #force_inline proc "c" (
 	)
 }
 SIGNAL_LISTBOX_ROW_ACTIVATED :: "row-activated"
-ListBoxRowActivatedCallback :: #type proc "c" (self: ^ListBox, row: ListBoxRow, user_data: rawptr)
+ListBoxRowActivatedCallback :: #type proc "c" (self: ^ListBox, row: ^ListBoxRow, user_data: rawptr)
 list_box_on_row_activated :: #force_inline proc "c" (
 	instance: ^ListBox,
 	c_handler: ListBoxRowActivatedCallback,
@@ -45270,7 +45270,7 @@ list_box_on_row_activated :: #force_inline proc "c" (
 	)
 }
 SIGNAL_LISTBOX_ROW_SELECTED :: "row-selected"
-ListBoxRowSelectedCallback :: #type proc "c" (self: ^ListBox, row: ListBoxRow, user_data: rawptr)
+ListBoxRowSelectedCallback :: #type proc "c" (self: ^ListBox, row: ^ListBoxRow, user_data: rawptr)
 list_box_on_row_selected :: #force_inline proc "c" (
 	instance: ^ListBox,
 	c_handler: ListBoxRowSelectedCallback,
@@ -45460,7 +45460,7 @@ notebook_on_change_current_page :: #force_inline proc "c" (
 SIGNAL_NOTEBOOK_CREATE_WINDOW :: "create-window"
 NotebookCreateWindowCallback :: #type proc "c" (
 	self: ^Notebook,
-	page: Widget,
+	page: ^Widget,
 	user_data: rawptr,
 ) -> Notebook
 notebook_on_create_window :: #force_inline proc "c" (
@@ -45526,7 +45526,7 @@ notebook_on_move_focus_out :: #force_inline proc "c" (
 SIGNAL_NOTEBOOK_PAGE_ADDED :: "page-added"
 NotebookPageAddedCallback :: #type proc "c" (
 	self: ^Notebook,
-	child: Widget,
+	child: ^Widget,
 	page_num: c.uint,
 	user_data: rawptr,
 )
@@ -45549,7 +45549,7 @@ notebook_on_page_added :: #force_inline proc "c" (
 SIGNAL_NOTEBOOK_PAGE_REMOVED :: "page-removed"
 NotebookPageRemovedCallback :: #type proc "c" (
 	self: ^Notebook,
-	child: Widget,
+	child: ^Widget,
 	page_num: c.uint,
 	user_data: rawptr,
 )
@@ -45572,7 +45572,7 @@ notebook_on_page_removed :: #force_inline proc "c" (
 SIGNAL_NOTEBOOK_PAGE_REORDERED :: "page-reordered"
 NotebookPageReorderedCallback :: #type proc "c" (
 	self: ^Notebook,
-	child: Widget,
+	child: ^Widget,
 	page_num: c.uint,
 	user_data: rawptr,
 )
@@ -45640,7 +45640,7 @@ notebook_on_select_page :: #force_inline proc "c" (
 SIGNAL_NOTEBOOK_SWITCH_PAGE :: "switch-page"
 NotebookSwitchPageCallback :: #type proc "c" (
 	self: ^Notebook,
-	page: Widget,
+	page: ^Widget,
 	page_num: c.uint,
 	user_data: rawptr,
 )
@@ -45663,7 +45663,7 @@ notebook_on_switch_page :: #force_inline proc "c" (
 SIGNAL_OVERLAY_GET_CHILD_POSITION :: "get-child-position"
 OverlayGetChildPositionCallback :: #type proc "c" (
 	self: ^Overlay,
-	widget: Widget,
+	widget: ^Widget,
 	allocation: ^gdk.Rectangle,
 	user_data: rawptr,
 ) -> b32
@@ -45878,7 +45878,7 @@ print_job_on_status_changed :: #force_inline proc "c" (
 SIGNAL_PRINTOPERATION_BEGIN_PRINT :: "begin-print"
 PrintOperationBeginPrintCallback :: #type proc "c" (
 	self: ^PrintOperation,
-	context_: PrintContext,
+	context_: ^PrintContext,
 	user_data: rawptr,
 )
 print_operation_on_begin_print :: #force_inline proc "c" (
@@ -45921,7 +45921,7 @@ print_operation_on_create_custom_widget :: #force_inline proc "c" (
 SIGNAL_PRINTOPERATION_CUSTOM_WIDGET_APPLY :: "custom-widget-apply"
 PrintOperationCustomWidgetApplyCallback :: #type proc "c" (
 	self: ^PrintOperation,
-	widget: Widget,
+	widget: ^Widget,
 	user_data: rawptr,
 )
 print_operation_on_custom_widget_apply :: #force_inline proc "c" (
@@ -45965,7 +45965,7 @@ print_operation_on_done :: #force_inline proc "c" (
 SIGNAL_PRINTOPERATION_DRAW_PAGE :: "draw-page"
 PrintOperationDrawPageCallback :: #type proc "c" (
 	self: ^PrintOperation,
-	context_: PrintContext,
+	context_: ^PrintContext,
 	page_nr: c.int,
 	user_data: rawptr,
 )
@@ -45988,7 +45988,7 @@ print_operation_on_draw_page :: #force_inline proc "c" (
 SIGNAL_PRINTOPERATION_END_PRINT :: "end-print"
 PrintOperationEndPrintCallback :: #type proc "c" (
 	self: ^PrintOperation,
-	context_: PrintContext,
+	context_: ^PrintContext,
 	user_data: rawptr,
 )
 print_operation_on_end_print :: #force_inline proc "c" (
@@ -46010,7 +46010,7 @@ print_operation_on_end_print :: #force_inline proc "c" (
 SIGNAL_PRINTOPERATION_PAGINATE :: "paginate"
 PrintOperationPaginateCallback :: #type proc "c" (
 	self: ^PrintOperation,
-	context_: PrintContext,
+	context_: ^PrintContext,
 	user_data: rawptr,
 ) -> b32
 print_operation_on_paginate :: #force_inline proc "c" (
@@ -46032,9 +46032,9 @@ print_operation_on_paginate :: #force_inline proc "c" (
 SIGNAL_PRINTOPERATION_PREVIEW :: "preview"
 PrintOperationPreviewCallback :: #type proc "c" (
 	self: ^PrintOperation,
-	preview: PrintOperationPreview,
-	context_: PrintContext,
-	parent: Window,
+	preview: ^PrintOperationPreview,
+	context_: ^PrintContext,
+	parent: ^Window,
 	user_data: rawptr,
 ) -> b32
 print_operation_on_preview :: #force_inline proc "c" (
@@ -46056,9 +46056,9 @@ print_operation_on_preview :: #force_inline proc "c" (
 SIGNAL_PRINTOPERATION_REQUEST_PAGE_SETUP :: "request-page-setup"
 PrintOperationRequestPageSetupCallback :: #type proc "c" (
 	self: ^PrintOperation,
-	context_: PrintContext,
+	context_: ^PrintContext,
 	page_nr: c.int,
-	setup: PageSetup,
+	setup: ^PageSetup,
 	user_data: rawptr,
 )
 print_operation_on_request_page_setup :: #force_inline proc "c" (
@@ -46098,9 +46098,9 @@ print_operation_on_status_changed :: #force_inline proc "c" (
 SIGNAL_PRINTOPERATION_UPDATE_CUSTOM_WIDGET :: "update-custom-widget"
 PrintOperationUpdateCustomWidgetCallback :: #type proc "c" (
 	self: ^PrintOperation,
-	widget: Widget,
-	setup: PageSetup,
-	settings: PrintSettings,
+	widget: ^Widget,
+	setup: ^PageSetup,
+	settings: ^PrintSettings,
 	user_data: rawptr,
 )
 print_operation_on_update_custom_widget :: #force_inline proc "c" (
@@ -46548,7 +46548,7 @@ shortcuts_window_on_search :: #force_inline proc "c" (
 SIGNAL_SIGNALLISTITEMFACTORY_BIND :: "bind"
 SignalListItemFactoryBindCallback :: #type proc "c" (
 	self: ^SignalListItemFactory,
-	object: gobject.Object,
+	object: ^gobject.Object,
 	user_data: rawptr,
 )
 signal_list_item_factory_on_bind :: #force_inline proc "c" (
@@ -46570,7 +46570,7 @@ signal_list_item_factory_on_bind :: #force_inline proc "c" (
 SIGNAL_SIGNALLISTITEMFACTORY_SETUP :: "setup"
 SignalListItemFactorySetupCallback :: #type proc "c" (
 	self: ^SignalListItemFactory,
-	object: gobject.Object,
+	object: ^gobject.Object,
 	user_data: rawptr,
 )
 signal_list_item_factory_on_setup :: #force_inline proc "c" (
@@ -46592,7 +46592,7 @@ signal_list_item_factory_on_setup :: #force_inline proc "c" (
 SIGNAL_SIGNALLISTITEMFACTORY_TEARDOWN :: "teardown"
 SignalListItemFactoryTeardownCallback :: #type proc "c" (
 	self: ^SignalListItemFactory,
-	object: gobject.Object,
+	object: ^gobject.Object,
 	user_data: rawptr,
 )
 signal_list_item_factory_on_teardown :: #force_inline proc "c" (
@@ -46614,7 +46614,7 @@ signal_list_item_factory_on_teardown :: #force_inline proc "c" (
 SIGNAL_SIGNALLISTITEMFACTORY_UNBIND :: "unbind"
 SignalListItemFactoryUnbindCallback :: #type proc "c" (
 	self: ^SignalListItemFactory,
-	object: gobject.Object,
+	object: ^gobject.Object,
 	user_data: rawptr,
 )
 signal_list_item_factory_on_unbind :: #force_inline proc "c" (
@@ -46814,7 +46814,7 @@ statusbar_on_text_pushed :: #force_inline proc "c" (
 	)
 }
 SIGNAL_SVG_ERROR :: "error"
-SvgErrorCallback :: #type proc "c" (self: ^Svg, error_: glib.Error, user_data: rawptr)
+SvgErrorCallback :: #type proc "c" (self: ^Svg, error_: ^glib.Error, user_data: rawptr)
 svg_on_error :: #force_inline proc "c" (
 	instance: ^Svg,
 	c_handler: SvgErrorCallback,
@@ -46855,7 +46855,7 @@ svg_widget_on_activate :: #force_inline proc "c" (
 	)
 }
 SIGNAL_SVGWIDGET_ERROR :: "error"
-SvgWidgetErrorCallback :: #type proc "c" (self: ^SvgWidget, error_: glib.Error, user_data: rawptr)
+SvgWidgetErrorCallback :: #type proc "c" (self: ^SvgWidget, error_: ^glib.Error, user_data: rawptr)
 svg_widget_on_error :: #force_inline proc "c" (
 	instance: ^SvgWidget,
 	c_handler: SvgWidgetErrorCallback,
@@ -47120,9 +47120,9 @@ text_on_toggle_overwrite :: #force_inline proc "c" (
 SIGNAL_TEXTBUFFER_APPLY_TAG :: "apply-tag"
 TextBufferApplyTagCallback :: #type proc "c" (
 	self: ^TextBuffer,
-	tag: TextTag,
-	start: TextIter,
-	end: TextIter,
+	tag: ^TextTag,
+	start: ^TextIter,
+	end: ^TextIter,
 	user_data: rawptr,
 )
 text_buffer_on_apply_tag :: #force_inline proc "c" (
@@ -47180,8 +47180,8 @@ text_buffer_on_changed :: #force_inline proc "c" (
 SIGNAL_TEXTBUFFER_DELETE_RANGE :: "delete-range"
 TextBufferDeleteRangeCallback :: #type proc "c" (
 	self: ^TextBuffer,
-	start: TextIter,
-	end: TextIter,
+	start: ^TextIter,
+	end: ^TextIter,
 	user_data: rawptr,
 )
 text_buffer_on_delete_range :: #force_inline proc "c" (
@@ -47221,8 +47221,8 @@ text_buffer_on_end_user_action :: #force_inline proc "c" (
 SIGNAL_TEXTBUFFER_INSERT_CHILD_ANCHOR :: "insert-child-anchor"
 TextBufferInsertChildAnchorCallback :: #type proc "c" (
 	self: ^TextBuffer,
-	location: TextIter,
-	anchor: TextChildAnchor,
+	location: ^TextIter,
+	anchor: ^TextChildAnchor,
 	user_data: rawptr,
 )
 text_buffer_on_insert_child_anchor :: #force_inline proc "c" (
@@ -47244,8 +47244,8 @@ text_buffer_on_insert_child_anchor :: #force_inline proc "c" (
 SIGNAL_TEXTBUFFER_INSERT_PAINTABLE :: "insert-paintable"
 TextBufferInsertPaintableCallback :: #type proc "c" (
 	self: ^TextBuffer,
-	location: TextIter,
-	paintable: gdk.Paintable,
+	location: ^TextIter,
+	paintable: ^gdk.Paintable,
 	user_data: rawptr,
 )
 text_buffer_on_insert_paintable :: #force_inline proc "c" (
@@ -47267,7 +47267,7 @@ text_buffer_on_insert_paintable :: #force_inline proc "c" (
 SIGNAL_TEXTBUFFER_INSERT_TEXT :: "insert-text"
 TextBufferInsertTextCallback :: #type proc "c" (
 	self: ^TextBuffer,
-	location: TextIter,
+	location: ^TextIter,
 	text: cstring,
 	len_: c.int,
 	user_data: rawptr,
@@ -47291,7 +47291,7 @@ text_buffer_on_insert_text :: #force_inline proc "c" (
 SIGNAL_TEXTBUFFER_MARK_DELETED :: "mark-deleted"
 TextBufferMarkDeletedCallback :: #type proc "c" (
 	self: ^TextBuffer,
-	mark: TextMark,
+	mark: ^TextMark,
 	user_data: rawptr,
 )
 text_buffer_on_mark_deleted :: #force_inline proc "c" (
@@ -47313,8 +47313,8 @@ text_buffer_on_mark_deleted :: #force_inline proc "c" (
 SIGNAL_TEXTBUFFER_MARK_SET :: "mark-set"
 TextBufferMarkSetCallback :: #type proc "c" (
 	self: ^TextBuffer,
-	location: TextIter,
-	mark: TextMark,
+	location: ^TextIter,
+	mark: ^TextMark,
 	user_data: rawptr,
 )
 text_buffer_on_mark_set :: #force_inline proc "c" (
@@ -47354,7 +47354,7 @@ text_buffer_on_modified_changed :: #force_inline proc "c" (
 SIGNAL_TEXTBUFFER_PASTE_DONE :: "paste-done"
 TextBufferPasteDoneCallback :: #type proc "c" (
 	self: ^TextBuffer,
-	clipboard: gdk.Clipboard,
+	clipboard: ^gdk.Clipboard,
 	user_data: rawptr,
 )
 text_buffer_on_paste_done :: #force_inline proc "c" (
@@ -47394,9 +47394,9 @@ text_buffer_on_redo :: #force_inline proc "c" (
 SIGNAL_TEXTBUFFER_REMOVE_TAG :: "remove-tag"
 TextBufferRemoveTagCallback :: #type proc "c" (
 	self: ^TextBuffer,
-	tag: TextTag,
-	start: TextIter,
-	end: TextIter,
+	tag: ^TextTag,
+	start: ^TextIter,
+	end: ^TextIter,
 	user_data: rawptr,
 )
 text_buffer_on_remove_tag :: #force_inline proc "c" (
@@ -47436,7 +47436,7 @@ text_buffer_on_undo :: #force_inline proc "c" (
 SIGNAL_TEXTTAGTABLE_TAG_ADDED :: "tag-added"
 TextTagTableTagAddedCallback :: #type proc "c" (
 	self: ^TextTagTable,
-	tag: TextTag,
+	tag: ^TextTag,
 	user_data: rawptr,
 )
 text_tag_table_on_tag_added :: #force_inline proc "c" (
@@ -47458,7 +47458,7 @@ text_tag_table_on_tag_added :: #force_inline proc "c" (
 SIGNAL_TEXTTAGTABLE_TAG_CHANGED :: "tag-changed"
 TextTagTableTagChangedCallback :: #type proc "c" (
 	self: ^TextTagTable,
-	tag: TextTag,
+	tag: ^TextTag,
 	size_changed: b32,
 	user_data: rawptr,
 )
@@ -47481,7 +47481,7 @@ text_tag_table_on_tag_changed :: #force_inline proc "c" (
 SIGNAL_TEXTTAGTABLE_TAG_REMOVED :: "tag-removed"
 TextTagTableTagRemovedCallback :: #type proc "c" (
 	self: ^TextTagTable,
-	tag: TextTag,
+	tag: ^TextTag,
 	user_data: rawptr,
 )
 text_tag_table_on_tag_removed :: #force_inline proc "c" (
@@ -47581,9 +47581,9 @@ SIGNAL_TEXTVIEW_EXTEND_SELECTION :: "extend-selection"
 TextViewExtendSelectionCallback :: #type proc "c" (
 	self: ^TextView,
 	granularity: TextExtendSelection,
-	location: TextIter,
-	start: TextIter,
-	end: TextIter,
+	location: ^TextIter,
+	start: ^TextIter,
+	end: ^TextIter,
 	user_data: rawptr,
 ) -> b32
 text_view_on_extend_selection :: #force_inline proc "c" (
@@ -47925,8 +47925,8 @@ tree_view_on_move_cursor :: #force_inline proc "c" (
 SIGNAL_TREEVIEW_ROW_ACTIVATED :: "row-activated"
 TreeViewRowActivatedCallback :: #type proc "c" (
 	self: ^TreeView,
-	path: TreePath,
-	column: TreeViewColumn,
+	path: ^TreePath,
+	column: ^TreeViewColumn,
 	user_data: rawptr,
 )
 tree_view_on_row_activated :: #force_inline proc "c" (
@@ -47948,8 +47948,8 @@ tree_view_on_row_activated :: #force_inline proc "c" (
 SIGNAL_TREEVIEW_ROW_COLLAPSED :: "row-collapsed"
 TreeViewRowCollapsedCallback :: #type proc "c" (
 	self: ^TreeView,
-	iter: TreeIter,
-	path: TreePath,
+	iter: ^TreeIter,
+	path: ^TreePath,
 	user_data: rawptr,
 )
 tree_view_on_row_collapsed :: #force_inline proc "c" (
@@ -47971,8 +47971,8 @@ tree_view_on_row_collapsed :: #force_inline proc "c" (
 SIGNAL_TREEVIEW_ROW_EXPANDED :: "row-expanded"
 TreeViewRowExpandedCallback :: #type proc "c" (
 	self: ^TreeView,
-	iter: TreeIter,
-	path: TreePath,
+	iter: ^TreeIter,
+	path: ^TreePath,
 	user_data: rawptr,
 )
 tree_view_on_row_expanded :: #force_inline proc "c" (
@@ -48073,8 +48073,8 @@ tree_view_on_start_interactive_search :: #force_inline proc "c" (
 SIGNAL_TREEVIEW_TEST_COLLAPSE_ROW :: "test-collapse-row"
 TreeViewTestCollapseRowCallback :: #type proc "c" (
 	self: ^TreeView,
-	iter: TreeIter,
-	path: TreePath,
+	iter: ^TreeIter,
+	path: ^TreePath,
 	user_data: rawptr,
 ) -> b32
 tree_view_on_test_collapse_row :: #force_inline proc "c" (
@@ -48096,8 +48096,8 @@ tree_view_on_test_collapse_row :: #force_inline proc "c" (
 SIGNAL_TREEVIEW_TEST_EXPAND_ROW :: "test-expand-row"
 TreeViewTestExpandRowCallback :: #type proc "c" (
 	self: ^TreeView,
-	iter: TreeIter,
-	path: TreePath,
+	iter: ^TreeIter,
+	path: ^TreePath,
 	user_data: rawptr,
 ) -> b32
 tree_view_on_test_expand_row :: #force_inline proc "c" (
@@ -48318,7 +48318,7 @@ WidgetQueryTooltipCallback :: #type proc "c" (
 	x: c.int,
 	y: c.int,
 	keyboard_mode: b32,
-	tooltip: Tooltip,
+	tooltip: ^Tooltip,
 	user_data: rawptr,
 ) -> b32
 widget_on_query_tooltip :: #force_inline proc "c" (
@@ -48582,7 +48582,7 @@ cell_editable_on_remove_widget :: #force_inline proc "c" (
 SIGNAL_COLORCHOOSER_COLOR_ACTIVATED :: "color-activated"
 ColorChooserColorActivatedCallback :: #type proc "c" (
 	self: ^ColorChooser,
-	color: gdk.RGBA,
+	color: ^gdk.RGBA,
 	user_data: rawptr,
 )
 color_chooser_on_color_activated :: #force_inline proc "c" (
@@ -48709,8 +48709,8 @@ font_chooser_on_font_activated :: #force_inline proc "c" (
 SIGNAL_PRINTOPERATIONPREVIEW_GOT_PAGE_SIZE :: "got-page-size"
 PrintOperationPreviewGotPageSizeCallback :: #type proc "c" (
 	self: ^PrintOperationPreview,
-	context_: PrintContext,
-	page_setup: PageSetup,
+	context_: ^PrintContext,
+	page_setup: ^PageSetup,
 	user_data: rawptr,
 )
 print_operation_preview_on_got_page_size :: #force_inline proc "c" (
@@ -48732,7 +48732,7 @@ print_operation_preview_on_got_page_size :: #force_inline proc "c" (
 SIGNAL_PRINTOPERATIONPREVIEW_READY :: "ready"
 PrintOperationPreviewReadyCallback :: #type proc "c" (
 	self: ^PrintOperationPreview,
-	context_: PrintContext,
+	context_: ^PrintContext,
 	user_data: rawptr,
 )
 print_operation_preview_on_ready :: #force_inline proc "c" (
@@ -48818,8 +48818,8 @@ style_provider_on_gtk_private_changed :: #force_inline proc "c" (
 SIGNAL_TREEMODEL_ROW_CHANGED :: "row-changed"
 TreeModelRowChangedCallback :: #type proc "c" (
 	self: ^TreeModel,
-	path: TreePath,
-	iter: TreeIter,
+	path: ^TreePath,
+	iter: ^TreeIter,
 	user_data: rawptr,
 )
 tree_model_on_row_changed :: #force_inline proc "c" (
@@ -48839,7 +48839,11 @@ tree_model_on_row_changed :: #force_inline proc "c" (
 	)
 }
 SIGNAL_TREEMODEL_ROW_DELETED :: "row-deleted"
-TreeModelRowDeletedCallback :: #type proc "c" (self: ^TreeModel, path: TreePath, user_data: rawptr)
+TreeModelRowDeletedCallback :: #type proc "c" (
+	self: ^TreeModel,
+	path: ^TreePath,
+	user_data: rawptr,
+)
 tree_model_on_row_deleted :: #force_inline proc "c" (
 	instance: ^TreeModel,
 	c_handler: TreeModelRowDeletedCallback,
@@ -48859,8 +48863,8 @@ tree_model_on_row_deleted :: #force_inline proc "c" (
 SIGNAL_TREEMODEL_ROW_HAS_CHILD_TOGGLED :: "row-has-child-toggled"
 TreeModelRowHasChildToggledCallback :: #type proc "c" (
 	self: ^TreeModel,
-	path: TreePath,
-	iter: TreeIter,
+	path: ^TreePath,
+	iter: ^TreeIter,
 	user_data: rawptr,
 )
 tree_model_on_row_has_child_toggled :: #force_inline proc "c" (
@@ -48882,8 +48886,8 @@ tree_model_on_row_has_child_toggled :: #force_inline proc "c" (
 SIGNAL_TREEMODEL_ROW_INSERTED :: "row-inserted"
 TreeModelRowInsertedCallback :: #type proc "c" (
 	self: ^TreeModel,
-	path: TreePath,
-	iter: TreeIter,
+	path: ^TreePath,
+	iter: ^TreeIter,
 	user_data: rawptr,
 )
 tree_model_on_row_inserted :: #force_inline proc "c" (
@@ -48905,8 +48909,8 @@ tree_model_on_row_inserted :: #force_inline proc "c" (
 SIGNAL_TREEMODEL_ROWS_REORDERED :: "rows-reordered"
 TreeModelRowsReorderedCallback :: #type proc "c" (
 	self: ^TreeModel,
-	path: TreePath,
-	iter: TreeIter,
+	path: ^TreePath,
+	iter: ^TreeIter,
 	new_order: rawptr,
 	user_data: rawptr,
 )

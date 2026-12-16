@@ -5,10 +5,12 @@ import "core:c"
 
 foreign import gobject_lib "system:gobject-2.0"
 
-// g_signal_connect_data is marked introspectable="0" in GObject-2.0.gir.
+// g_signal_connect_data and g_object_new_with_properties are marked introspectable="0" in GObject-2.0.gir.
 foreign gobject_lib {
 	@(link_name = "g_type_register_static_simple")
 	type_register_static_simple :: proc(parent_type: c.size_t, type_name: cstring, class_size: c.uint, class_init: ClassInitFunc, instance_size: c.uint, instance_init: InstanceInitFunc, flags: TypeFlags) -> c.size_t ---
+	@(link_name = "g_object_new_with_properties")
+	object_new_with_properties :: proc(object_type: c.size_t, n_properties: c.uint, names: [^]cstring, values: [^]Value) -> rawptr ---
 	@(link_name = "g_signal_connect_data")
 	signal_connect_data :: proc(instance: rawptr, detailed_signal: cstring, c_handler: Callback, data: rawptr, destroy_data: ClosureNotify, connect_flags: ConnectFlags) -> c.ulong ---
 }

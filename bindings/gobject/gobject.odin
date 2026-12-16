@@ -4425,7 +4425,7 @@ foreign lib {
 }
 
 SIGNAL_OBJECT_NOTIFY :: "notify"
-ObjectNotifyCallback :: #type proc "c" (self: ^Object, pspec: ParamSpec, user_data: rawptr)
+ObjectNotifyCallback :: #type proc "c" (self: ^Object, pspec: ^ParamSpec, user_data: rawptr)
 object_on_notify :: #force_inline proc "c" (
 	instance: ^Object,
 	c_handler: ObjectNotifyCallback,
@@ -4443,7 +4443,11 @@ object_on_notify :: #force_inline proc "c" (
 	)
 }
 SIGNAL_SIGNALGROUP_BIND :: "bind"
-SignalGroupBindCallback :: #type proc "c" (self: ^SignalGroup, instance: Object, user_data: rawptr)
+SignalGroupBindCallback :: #type proc "c" (
+	self: ^SignalGroup,
+	instance: ^Object,
+	user_data: rawptr,
+)
 signal_group_on_bind :: #force_inline proc "c" (
 	instance: ^SignalGroup,
 	c_handler: SignalGroupBindCallback,

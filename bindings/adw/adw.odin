@@ -13406,7 +13406,7 @@ navigation_view_on_get_next_page :: #force_inline proc "c" (
 SIGNAL_NAVIGATIONVIEW_POPPED :: "popped"
 NavigationViewPoppedCallback :: #type proc "c" (
 	self: ^NavigationView,
-	page: NavigationPage,
+	page: ^NavigationPage,
 	user_data: rawptr,
 )
 navigation_view_on_popped :: #force_inline proc "c" (
@@ -13483,7 +13483,7 @@ SIGNAL_SIDEBAR_DROP :: "drop"
 SidebarDropCallback :: #type proc "c" (
 	self: ^Sidebar,
 	index: c.uint,
-	value: gobject.Value,
+	value: ^gobject.Value,
 	preferred_action: gdk.DragAction,
 	user_data: rawptr,
 ) -> b32
@@ -13529,7 +13529,7 @@ SIGNAL_SIDEBAR_DROP_VALUE_LOADED :: "drop-value-loaded"
 SidebarDropValueLoadedCallback :: #type proc "c" (
 	self: ^Sidebar,
 	index: c.uint,
-	value: gobject.Value,
+	value: ^gobject.Value,
 	user_data: rawptr,
 ) -> gdk.DragAction
 sidebar_on_drop_value_loaded :: #force_inline proc "c" (
@@ -13549,7 +13549,7 @@ sidebar_on_drop_value_loaded :: #force_inline proc "c" (
 	)
 }
 SIGNAL_SIDEBAR_SETUP_MENU :: "setup-menu"
-SidebarSetupMenuCallback :: #type proc "c" (self: ^Sidebar, item: SidebarItem, user_data: rawptr)
+SidebarSetupMenuCallback :: #type proc "c" (self: ^Sidebar, item: ^SidebarItem, user_data: rawptr)
 sidebar_on_setup_menu :: #force_inline proc "c" (
 	instance: ^Sidebar,
 	c_handler: SidebarSetupMenuCallback,
@@ -13748,8 +13748,8 @@ swipe_tracker_on_update_swipe :: #force_inline proc "c" (
 SIGNAL_TABBAR_EXTRA_DRAG_DROP :: "extra-drag-drop"
 TabBarExtraDragDropCallback :: #type proc "c" (
 	self: ^TabBar,
-	page: TabPage,
-	value: gobject.Value,
+	page: ^TabPage,
+	value: ^gobject.Value,
 	user_data: rawptr,
 ) -> b32
 tab_bar_on_extra_drag_drop :: #force_inline proc "c" (
@@ -13771,8 +13771,8 @@ tab_bar_on_extra_drag_drop :: #force_inline proc "c" (
 SIGNAL_TABBAR_EXTRA_DRAG_VALUE :: "extra-drag-value"
 TabBarExtraDragValueCallback :: #type proc "c" (
 	self: ^TabBar,
-	page: TabPage,
-	value: gobject.Value,
+	page: ^TabPage,
+	value: ^gobject.Value,
 	user_data: rawptr,
 ) -> gdk.DragAction
 tab_bar_on_extra_drag_value :: #force_inline proc "c" (
@@ -13848,8 +13848,8 @@ tab_overview_on_create_tab :: #force_inline proc "c" (
 SIGNAL_TABOVERVIEW_EXTRA_DRAG_DROP :: "extra-drag-drop"
 TabOverviewExtraDragDropCallback :: #type proc "c" (
 	self: ^TabOverview,
-	page: TabPage,
-	value: gobject.Value,
+	page: ^TabPage,
+	value: ^gobject.Value,
 	user_data: rawptr,
 ) -> b32
 tab_overview_on_extra_drag_drop :: #force_inline proc "c" (
@@ -13871,8 +13871,8 @@ tab_overview_on_extra_drag_drop :: #force_inline proc "c" (
 SIGNAL_TABOVERVIEW_EXTRA_DRAG_VALUE :: "extra-drag-value"
 TabOverviewExtraDragValueCallback :: #type proc "c" (
 	self: ^TabOverview,
-	page: TabPage,
-	value: gobject.Value,
+	page: ^TabPage,
+	value: ^gobject.Value,
 	user_data: rawptr,
 ) -> gdk.DragAction
 tab_overview_on_extra_drag_value :: #force_inline proc "c" (
@@ -13894,7 +13894,7 @@ tab_overview_on_extra_drag_value :: #force_inline proc "c" (
 SIGNAL_TABVIEW_CLOSE_PAGE :: "close-page"
 TabViewClosePageCallback :: #type proc "c" (
 	self: ^TabView,
-	page: TabPage,
+	page: ^TabPage,
 	user_data: rawptr,
 ) -> b32
 tab_view_on_close_page :: #force_inline proc "c" (
@@ -13934,7 +13934,7 @@ tab_view_on_create_window :: #force_inline proc "c" (
 SIGNAL_TABVIEW_INDICATOR_ACTIVATED :: "indicator-activated"
 TabViewIndicatorActivatedCallback :: #type proc "c" (
 	self: ^TabView,
-	page: TabPage,
+	page: ^TabPage,
 	user_data: rawptr,
 )
 tab_view_on_indicator_activated :: #force_inline proc "c" (
@@ -13956,7 +13956,7 @@ tab_view_on_indicator_activated :: #force_inline proc "c" (
 SIGNAL_TABVIEW_PAGE_ATTACHED :: "page-attached"
 TabViewPageAttachedCallback :: #type proc "c" (
 	self: ^TabView,
-	page: TabPage,
+	page: ^TabPage,
 	position: c.int,
 	user_data: rawptr,
 )
@@ -13979,7 +13979,7 @@ tab_view_on_page_attached :: #force_inline proc "c" (
 SIGNAL_TABVIEW_PAGE_DETACHED :: "page-detached"
 TabViewPageDetachedCallback :: #type proc "c" (
 	self: ^TabView,
-	page: TabPage,
+	page: ^TabPage,
 	position: c.int,
 	user_data: rawptr,
 )
@@ -14002,7 +14002,7 @@ tab_view_on_page_detached :: #force_inline proc "c" (
 SIGNAL_TABVIEW_PAGE_REORDERED :: "page-reordered"
 TabViewPageReorderedCallback :: #type proc "c" (
 	self: ^TabView,
-	page: TabPage,
+	page: ^TabPage,
 	position: c.int,
 	user_data: rawptr,
 )
@@ -14023,7 +14023,7 @@ tab_view_on_page_reordered :: #force_inline proc "c" (
 	)
 }
 SIGNAL_TABVIEW_SETUP_MENU :: "setup-menu"
-TabViewSetupMenuCallback :: #type proc "c" (self: ^TabView, page: TabPage, user_data: rawptr)
+TabViewSetupMenuCallback :: #type proc "c" (self: ^TabView, page: ^TabPage, user_data: rawptr)
 tab_view_on_setup_menu :: #force_inline proc "c" (
 	instance: ^TabView,
 	c_handler: TabViewSetupMenuCallback,

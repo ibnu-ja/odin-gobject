@@ -37,7 +37,12 @@ format_transfer :: proc(t: Gir_Transfer) -> string {
 }
 
 @(private)
-format_param_list :: proc(r: ^Resolver, ns_name: string, cb: Gir_Callable) -> string {
+format_param_list :: proc(
+	r: ^Resolver,
+	ns_name: string,
+	cb: Gir_Callable,
+	is_signal: bool = false,
+) -> string {
 	b := strings.builder_make(r.allocator)
 	first := true
 	used_names := make(map[string]bool, len(cb.params) + 2, r.allocator)
@@ -82,6 +87,28 @@ format_param_list :: proc(r: ^Resolver, ns_name: string, cb: Gir_Callable) -> st
 		ptype := resolve_type_expr(r, ns_name, p.type_ref, is_out)
 		if len(ptype) == 0 {
 			ptype = "rawptr"
+		}
+		// GObject signal parameters often omit c:type on <type name="..."/>;
+		// classes, interfaces, records, and unions are always passed by pointer in signals.
+		if is_signal &&
+		   p.type_ref != nil &&
+		   len(p.type_ref.c_type) == 0 &&
+		   !p.type_ref.is_array &&
+		   !strings.has_prefix(ptype, "^") &&
+		   ptype != "rawptr" &&
+		   ptype != "cstring" {
+			key := p.type_ref.name
+			if !strings.contains(key, ".") {
+				key = fmt.aprintf("%s.%s", ns_name, key, allocator = r.allocator)
+			}
+			if rt, ok := r.type_table[key]; ok {
+				if rt.kind == .Class ||
+				   rt.kind == .Interface ||
+				   rt.kind == .Record ||
+				   rt.kind == .Union {
+					ptype = fmt.aprintf("^%s", ptype, allocator = r.allocator)
+				}
+			}
 		}
 		fmt.sbprintf(&b, "%s: %s", pname, ptype)
 	}

@@ -28219,8 +28219,8 @@ app_launch_context_on_launch_failed :: #force_inline proc "c" (
 SIGNAL_APPLAUNCHCONTEXT_LAUNCH_STARTED :: "launch-started"
 AppLaunchContextLaunchStartedCallback :: #type proc "c" (
 	self: ^AppLaunchContext,
-	info: AppInfo,
-	platform_data: glib.Variant,
+	info: ^AppInfo,
+	platform_data: ^glib.Variant,
 	user_data: rawptr,
 )
 app_launch_context_on_launch_started :: #force_inline proc "c" (
@@ -28242,8 +28242,8 @@ app_launch_context_on_launch_started :: #force_inline proc "c" (
 SIGNAL_APPLAUNCHCONTEXT_LAUNCHED :: "launched"
 AppLaunchContextLaunchedCallback :: #type proc "c" (
 	self: ^AppLaunchContext,
-	info: AppInfo,
-	platform_data: glib.Variant,
+	info: ^AppInfo,
+	platform_data: ^glib.Variant,
 	user_data: rawptr,
 )
 app_launch_context_on_launched :: #force_inline proc "c" (
@@ -28283,7 +28283,7 @@ application_on_activate :: #force_inline proc "c" (
 SIGNAL_APPLICATION_COMMAND_LINE :: "command-line"
 ApplicationCommandLineCallback :: #type proc "c" (
 	self: ^Application,
-	command_line: ApplicationCommandLine,
+	command_line: ^ApplicationCommandLine,
 	user_data: rawptr,
 ) -> c.int
 application_on_command_line :: #force_inline proc "c" (
@@ -28305,7 +28305,7 @@ application_on_command_line :: #force_inline proc "c" (
 SIGNAL_APPLICATION_HANDLE_LOCAL_OPTIONS :: "handle-local-options"
 ApplicationHandleLocalOptionsCallback :: #type proc "c" (
 	self: ^Application,
-	options: glib.VariantDict,
+	options: ^glib.VariantDict,
 	user_data: rawptr,
 ) -> c.int
 application_on_handle_local_options :: #force_inline proc "c" (
@@ -28445,8 +28445,8 @@ d_bus_auth_observer_on_allow_mechanism :: #force_inline proc "c" (
 SIGNAL_DBUSAUTHOBSERVER_AUTHORIZE_AUTHENTICATED_PEER :: "authorize-authenticated-peer"
 DBusAuthObserverAuthorizeAuthenticatedPeerCallback :: #type proc "c" (
 	self: ^DBusAuthObserver,
-	stream: IOStream,
-	credentials: Credentials,
+	stream: ^IOStream,
+	credentials: ^Credentials,
 	user_data: rawptr,
 ) -> b32
 d_bus_auth_observer_on_authorize_authenticated_peer :: #force_inline proc "c" (
@@ -28469,7 +28469,7 @@ SIGNAL_DBUSCONNECTION_CLOSED :: "closed"
 DBusConnectionClosedCallback :: #type proc "c" (
 	self: ^DBusConnection,
 	remote_peer_vanished: b32,
-	error_: glib.Error,
+	error_: ^glib.Error,
 	user_data: rawptr,
 )
 d_bus_connection_on_closed :: #force_inline proc "c" (
@@ -28491,7 +28491,7 @@ d_bus_connection_on_closed :: #force_inline proc "c" (
 SIGNAL_DBUSINTERFACESKELETON_G_AUTHORIZE_METHOD :: "g-authorize-method"
 DBusInterfaceSkeletonGAuthorizeMethodCallback :: #type proc "c" (
 	self: ^DBusInterfaceSkeleton,
-	invocation: DBusMethodInvocation,
+	invocation: ^DBusMethodInvocation,
 	user_data: rawptr,
 ) -> b32
 d_bus_interface_skeleton_on_g_authorize_method :: #force_inline proc "c" (
@@ -28513,9 +28513,9 @@ d_bus_interface_skeleton_on_g_authorize_method :: #force_inline proc "c" (
 SIGNAL_DBUSOBJECTMANAGERCLIENT_INTERFACE_PROXY_PROPERTIES_CHANGED :: "interface-proxy-properties-changed"
 DBusObjectManagerClientInterfaceProxyPropertiesChangedCallback :: #type proc "c" (
 	self: ^DBusObjectManagerClient,
-	object_proxy: DBusObjectProxy,
-	interface_proxy: DBusProxy,
-	changed_properties: glib.Variant,
+	object_proxy: ^DBusObjectProxy,
+	interface_proxy: ^DBusProxy,
+	changed_properties: ^glib.Variant,
 	invalidated_properties: [^]cstring,
 	user_data: rawptr,
 )
@@ -28538,11 +28538,11 @@ d_bus_object_manager_client_on_interface_proxy_properties_changed :: #force_inli
 SIGNAL_DBUSOBJECTMANAGERCLIENT_INTERFACE_PROXY_SIGNAL :: "interface-proxy-signal"
 DBusObjectManagerClientInterfaceProxySignalCallback :: #type proc "c" (
 	self: ^DBusObjectManagerClient,
-	object_proxy: DBusObjectProxy,
-	interface_proxy: DBusProxy,
+	object_proxy: ^DBusObjectProxy,
+	interface_proxy: ^DBusProxy,
 	sender_name: cstring,
 	signal_name: cstring,
-	parameters: glib.Variant,
+	parameters: ^glib.Variant,
 	user_data: rawptr,
 )
 d_bus_object_manager_client_on_interface_proxy_signal :: #force_inline proc "c" (
@@ -28564,8 +28564,8 @@ d_bus_object_manager_client_on_interface_proxy_signal :: #force_inline proc "c" 
 SIGNAL_DBUSOBJECTSKELETON_AUTHORIZE_METHOD :: "authorize-method"
 DBusObjectSkeletonAuthorizeMethodCallback :: #type proc "c" (
 	self: ^DBusObjectSkeleton,
-	interface: DBusInterfaceSkeleton,
-	invocation: DBusMethodInvocation,
+	interface: ^DBusInterfaceSkeleton,
+	invocation: ^DBusMethodInvocation,
 	user_data: rawptr,
 ) -> b32
 d_bus_object_skeleton_on_authorize_method :: #force_inline proc "c" (
@@ -28587,7 +28587,7 @@ d_bus_object_skeleton_on_authorize_method :: #force_inline proc "c" (
 SIGNAL_DBUSPROXY_G_PROPERTIES_CHANGED :: "g-properties-changed"
 DBusProxyGPropertiesChangedCallback :: #type proc "c" (
 	self: ^DBusProxy,
-	changed_properties: glib.Variant,
+	changed_properties: ^glib.Variant,
 	invalidated_properties: [^]cstring,
 	user_data: rawptr,
 )
@@ -28612,7 +28612,7 @@ DBusProxyGSignalCallback :: #type proc "c" (
 	self: ^DBusProxy,
 	sender_name: cstring,
 	signal_name: cstring,
-	parameters: glib.Variant,
+	parameters: ^glib.Variant,
 	user_data: rawptr,
 )
 d_bus_proxy_on_g_signal :: #force_inline proc "c" (
@@ -28634,7 +28634,7 @@ d_bus_proxy_on_g_signal :: #force_inline proc "c" (
 SIGNAL_DBUSSERVER_NEW_CONNECTION :: "new-connection"
 DBusServerNewConnectionCallback :: #type proc "c" (
 	self: ^DBusServer,
-	connection: DBusConnection,
+	connection: ^DBusConnection,
 	user_data: rawptr,
 ) -> b32
 d_bus_server_on_new_connection :: #force_inline proc "c" (
@@ -28656,7 +28656,7 @@ d_bus_server_on_new_connection :: #force_inline proc "c" (
 SIGNAL_DEBUGCONTROLLERDBUS_AUTHORIZE :: "authorize"
 DebugControllerDBusAuthorizeCallback :: #type proc "c" (
 	self: ^DebugControllerDBus,
-	invocation: DBusMethodInvocation,
+	invocation: ^DBusMethodInvocation,
 	user_data: rawptr,
 ) -> b32
 debug_controller_d_bus_on_authorize :: #force_inline proc "c" (
@@ -28678,8 +28678,8 @@ debug_controller_d_bus_on_authorize :: #force_inline proc "c" (
 SIGNAL_FILEMONITOR_CHANGED :: "changed"
 FileMonitorChangedCallback :: #type proc "c" (
 	self: ^FileMonitor,
-	file: File,
-	other_file: File,
+	file: ^File,
+	other_file: ^File,
 	event_type: FileMonitorEvent,
 	user_data: rawptr,
 )
@@ -28986,7 +28986,7 @@ settings_on_writable_changed :: #force_inline proc "c" (
 SIGNAL_SIMPLEACTION_ACTIVATE :: "activate"
 SimpleActionActivateCallback :: #type proc "c" (
 	self: ^SimpleAction,
-	parameter: glib.Variant,
+	parameter: ^glib.Variant,
 	user_data: rawptr,
 )
 simple_action_on_activate :: #force_inline proc "c" (
@@ -29008,7 +29008,7 @@ simple_action_on_activate :: #force_inline proc "c" (
 SIGNAL_SIMPLEACTION_CHANGE_STATE :: "change-state"
 SimpleActionChangeStateCallback :: #type proc "c" (
 	self: ^SimpleAction,
-	value: glib.Variant,
+	value: ^glib.Variant,
 	user_data: rawptr,
 )
 simple_action_on_change_state :: #force_inline proc "c" (
@@ -29031,8 +29031,8 @@ SIGNAL_SOCKETCLIENT_EVENT :: "event"
 SocketClientEventCallback :: #type proc "c" (
 	self: ^SocketClient,
 	event: SocketClientEvent,
-	connectable: SocketConnectable,
-	connection: IOStream,
+	connectable: ^SocketConnectable,
+	connection: ^IOStream,
 	user_data: rawptr,
 )
 socket_client_on_event :: #force_inline proc "c" (
@@ -29055,7 +29055,7 @@ SIGNAL_SOCKETLISTENER_EVENT :: "event"
 SocketListenerEventCallback :: #type proc "c" (
 	self: ^SocketListener,
 	event: SocketListenerEvent,
-	socket: Socket,
+	socket: ^Socket,
 	user_data: rawptr,
 )
 socket_listener_on_event :: #force_inline proc "c" (
@@ -29077,8 +29077,8 @@ socket_listener_on_event :: #force_inline proc "c" (
 SIGNAL_SOCKETSERVICE_INCOMING :: "incoming"
 SocketServiceIncomingCallback :: #type proc "c" (
 	self: ^SocketService,
-	connection: SocketConnection,
-	source_object: gobject.Object,
+	connection: ^SocketConnection,
+	source_object: ^gobject.Object,
 	user_data: rawptr,
 ) -> b32
 socket_service_on_incoming :: #force_inline proc "c" (
@@ -29100,8 +29100,8 @@ socket_service_on_incoming :: #force_inline proc "c" (
 SIGNAL_THREADEDSOCKETSERVICE_RUN :: "run"
 ThreadedSocketServiceRunCallback :: #type proc "c" (
 	self: ^ThreadedSocketService,
-	connection: SocketConnection,
-	source_object: gobject.Object,
+	connection: ^SocketConnection,
+	source_object: ^gobject.Object,
 	user_data: rawptr,
 ) -> b32
 threaded_socket_service_on_run :: #force_inline proc "c" (
@@ -29123,7 +29123,7 @@ threaded_socket_service_on_run :: #force_inline proc "c" (
 SIGNAL_TLSCONNECTION_ACCEPT_CERTIFICATE :: "accept-certificate"
 TlsConnectionAcceptCertificateCallback :: #type proc "c" (
 	self: ^TlsConnection,
-	peer_cert: TlsCertificate,
+	peer_cert: ^TlsCertificate,
 	errors: TlsCertificateFlags,
 	user_data: rawptr,
 ) -> b32
@@ -29146,7 +29146,7 @@ tls_connection_on_accept_certificate :: #force_inline proc "c" (
 SIGNAL_VOLUMEMONITOR_DRIVE_CHANGED :: "drive-changed"
 VolumeMonitorDriveChangedCallback :: #type proc "c" (
 	self: ^VolumeMonitor,
-	drive: Drive,
+	drive: ^Drive,
 	user_data: rawptr,
 )
 volume_monitor_on_drive_changed :: #force_inline proc "c" (
@@ -29168,7 +29168,7 @@ volume_monitor_on_drive_changed :: #force_inline proc "c" (
 SIGNAL_VOLUMEMONITOR_DRIVE_CONNECTED :: "drive-connected"
 VolumeMonitorDriveConnectedCallback :: #type proc "c" (
 	self: ^VolumeMonitor,
-	drive: Drive,
+	drive: ^Drive,
 	user_data: rawptr,
 )
 volume_monitor_on_drive_connected :: #force_inline proc "c" (
@@ -29190,7 +29190,7 @@ volume_monitor_on_drive_connected :: #force_inline proc "c" (
 SIGNAL_VOLUMEMONITOR_DRIVE_DISCONNECTED :: "drive-disconnected"
 VolumeMonitorDriveDisconnectedCallback :: #type proc "c" (
 	self: ^VolumeMonitor,
-	drive: Drive,
+	drive: ^Drive,
 	user_data: rawptr,
 )
 volume_monitor_on_drive_disconnected :: #force_inline proc "c" (
@@ -29212,7 +29212,7 @@ volume_monitor_on_drive_disconnected :: #force_inline proc "c" (
 SIGNAL_VOLUMEMONITOR_DRIVE_EJECT_BUTTON :: "drive-eject-button"
 VolumeMonitorDriveEjectButtonCallback :: #type proc "c" (
 	self: ^VolumeMonitor,
-	drive: Drive,
+	drive: ^Drive,
 	user_data: rawptr,
 )
 volume_monitor_on_drive_eject_button :: #force_inline proc "c" (
@@ -29234,7 +29234,7 @@ volume_monitor_on_drive_eject_button :: #force_inline proc "c" (
 SIGNAL_VOLUMEMONITOR_DRIVE_STOP_BUTTON :: "drive-stop-button"
 VolumeMonitorDriveStopButtonCallback :: #type proc "c" (
 	self: ^VolumeMonitor,
-	drive: Drive,
+	drive: ^Drive,
 	user_data: rawptr,
 )
 volume_monitor_on_drive_stop_button :: #force_inline proc "c" (
@@ -29256,7 +29256,7 @@ volume_monitor_on_drive_stop_button :: #force_inline proc "c" (
 SIGNAL_VOLUMEMONITOR_MOUNT_ADDED :: "mount-added"
 VolumeMonitorMountAddedCallback :: #type proc "c" (
 	self: ^VolumeMonitor,
-	mount: Mount,
+	mount: ^Mount,
 	user_data: rawptr,
 )
 volume_monitor_on_mount_added :: #force_inline proc "c" (
@@ -29278,7 +29278,7 @@ volume_monitor_on_mount_added :: #force_inline proc "c" (
 SIGNAL_VOLUMEMONITOR_MOUNT_CHANGED :: "mount-changed"
 VolumeMonitorMountChangedCallback :: #type proc "c" (
 	self: ^VolumeMonitor,
-	mount: Mount,
+	mount: ^Mount,
 	user_data: rawptr,
 )
 volume_monitor_on_mount_changed :: #force_inline proc "c" (
@@ -29300,7 +29300,7 @@ volume_monitor_on_mount_changed :: #force_inline proc "c" (
 SIGNAL_VOLUMEMONITOR_MOUNT_PRE_UNMOUNT :: "mount-pre-unmount"
 VolumeMonitorMountPreUnmountCallback :: #type proc "c" (
 	self: ^VolumeMonitor,
-	mount: Mount,
+	mount: ^Mount,
 	user_data: rawptr,
 )
 volume_monitor_on_mount_pre_unmount :: #force_inline proc "c" (
@@ -29322,7 +29322,7 @@ volume_monitor_on_mount_pre_unmount :: #force_inline proc "c" (
 SIGNAL_VOLUMEMONITOR_MOUNT_REMOVED :: "mount-removed"
 VolumeMonitorMountRemovedCallback :: #type proc "c" (
 	self: ^VolumeMonitor,
-	mount: Mount,
+	mount: ^Mount,
 	user_data: rawptr,
 )
 volume_monitor_on_mount_removed :: #force_inline proc "c" (
@@ -29344,7 +29344,7 @@ volume_monitor_on_mount_removed :: #force_inline proc "c" (
 SIGNAL_VOLUMEMONITOR_VOLUME_ADDED :: "volume-added"
 VolumeMonitorVolumeAddedCallback :: #type proc "c" (
 	self: ^VolumeMonitor,
-	volume: Volume,
+	volume: ^Volume,
 	user_data: rawptr,
 )
 volume_monitor_on_volume_added :: #force_inline proc "c" (
@@ -29366,7 +29366,7 @@ volume_monitor_on_volume_added :: #force_inline proc "c" (
 SIGNAL_VOLUMEMONITOR_VOLUME_CHANGED :: "volume-changed"
 VolumeMonitorVolumeChangedCallback :: #type proc "c" (
 	self: ^VolumeMonitor,
-	volume: Volume,
+	volume: ^Volume,
 	user_data: rawptr,
 )
 volume_monitor_on_volume_changed :: #force_inline proc "c" (
@@ -29388,7 +29388,7 @@ volume_monitor_on_volume_changed :: #force_inline proc "c" (
 SIGNAL_VOLUMEMONITOR_VOLUME_REMOVED :: "volume-removed"
 VolumeMonitorVolumeRemovedCallback :: #type proc "c" (
 	self: ^VolumeMonitor,
-	volume: Volume,
+	volume: ^Volume,
 	user_data: rawptr,
 )
 volume_monitor_on_volume_removed :: #force_inline proc "c" (
@@ -29478,7 +29478,7 @@ SIGNAL_ACTIONGROUP_ACTION_STATE_CHANGED :: "action-state-changed"
 ActionGroupActionStateChangedCallback :: #type proc "c" (
 	self: ^ActionGroup,
 	action_name: cstring,
-	value: glib.Variant,
+	value: ^glib.Variant,
 	user_data: rawptr,
 )
 action_group_on_action_state_changed :: #force_inline proc "c" (
@@ -29500,7 +29500,7 @@ action_group_on_action_state_changed :: #force_inline proc "c" (
 SIGNAL_DBUSOBJECT_INTERFACE_ADDED :: "interface-added"
 DBusObjectInterfaceAddedCallback :: #type proc "c" (
 	self: ^DBusObject,
-	interface: DBusInterface,
+	interface: ^DBusInterface,
 	user_data: rawptr,
 )
 d_bus_object_on_interface_added :: #force_inline proc "c" (
@@ -29522,7 +29522,7 @@ d_bus_object_on_interface_added :: #force_inline proc "c" (
 SIGNAL_DBUSOBJECT_INTERFACE_REMOVED :: "interface-removed"
 DBusObjectInterfaceRemovedCallback :: #type proc "c" (
 	self: ^DBusObject,
-	interface: DBusInterface,
+	interface: ^DBusInterface,
 	user_data: rawptr,
 )
 d_bus_object_on_interface_removed :: #force_inline proc "c" (
@@ -29544,8 +29544,8 @@ d_bus_object_on_interface_removed :: #force_inline proc "c" (
 SIGNAL_DBUSOBJECTMANAGER_INTERFACE_ADDED :: "interface-added"
 DBusObjectManagerInterfaceAddedCallback :: #type proc "c" (
 	self: ^DBusObjectManager,
-	object: DBusObject,
-	interface: DBusInterface,
+	object: ^DBusObject,
+	interface: ^DBusInterface,
 	user_data: rawptr,
 )
 d_bus_object_manager_on_interface_added :: #force_inline proc "c" (
@@ -29567,8 +29567,8 @@ d_bus_object_manager_on_interface_added :: #force_inline proc "c" (
 SIGNAL_DBUSOBJECTMANAGER_INTERFACE_REMOVED :: "interface-removed"
 DBusObjectManagerInterfaceRemovedCallback :: #type proc "c" (
 	self: ^DBusObjectManager,
-	object: DBusObject,
-	interface: DBusInterface,
+	object: ^DBusObject,
+	interface: ^DBusInterface,
 	user_data: rawptr,
 )
 d_bus_object_manager_on_interface_removed :: #force_inline proc "c" (
@@ -29590,7 +29590,7 @@ d_bus_object_manager_on_interface_removed :: #force_inline proc "c" (
 SIGNAL_DBUSOBJECTMANAGER_OBJECT_ADDED :: "object-added"
 DBusObjectManagerObjectAddedCallback :: #type proc "c" (
 	self: ^DBusObjectManager,
-	object: DBusObject,
+	object: ^DBusObject,
 	user_data: rawptr,
 )
 d_bus_object_manager_on_object_added :: #force_inline proc "c" (
@@ -29612,7 +29612,7 @@ d_bus_object_manager_on_object_added :: #force_inline proc "c" (
 SIGNAL_DBUSOBJECTMANAGER_OBJECT_REMOVED :: "object-removed"
 DBusObjectManagerObjectRemovedCallback :: #type proc "c" (
 	self: ^DBusObjectManager,
-	object: DBusObject,
+	object: ^DBusObject,
 	user_data: rawptr,
 )
 d_bus_object_manager_on_object_removed :: #force_inline proc "c" (
@@ -29706,7 +29706,7 @@ drive_on_stop_button :: #force_inline proc "c" (
 SIGNAL_DTLSCONNECTION_ACCEPT_CERTIFICATE :: "accept-certificate"
 DtlsConnectionAcceptCertificateCallback :: #type proc "c" (
 	self: ^DtlsConnection,
-	peer_cert: TlsCertificate,
+	peer_cert: ^TlsCertificate,
 	errors: TlsCertificateFlags,
 	user_data: rawptr,
 ) -> b32

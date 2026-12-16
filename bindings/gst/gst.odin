@@ -16168,8 +16168,8 @@ foreign lib {
 SIGNAL_BIN_DEEP_ELEMENT_ADDED :: "deep-element-added"
 BinDeepElementAddedCallback :: #type proc "c" (
 	self: ^Bin,
-	sub_bin: Bin,
-	element: Element,
+	sub_bin: ^Bin,
+	element: ^Element,
 	user_data: rawptr,
 )
 bin_on_deep_element_added :: #force_inline proc "c" (
@@ -16191,8 +16191,8 @@ bin_on_deep_element_added :: #force_inline proc "c" (
 SIGNAL_BIN_DEEP_ELEMENT_REMOVED :: "deep-element-removed"
 BinDeepElementRemovedCallback :: #type proc "c" (
 	self: ^Bin,
-	sub_bin: Bin,
-	element: Element,
+	sub_bin: ^Bin,
+	element: ^Element,
 	user_data: rawptr,
 )
 bin_on_deep_element_removed :: #force_inline proc "c" (
@@ -16230,7 +16230,7 @@ bin_on_do_latency :: #force_inline proc "c" (
 	)
 }
 SIGNAL_BIN_ELEMENT_ADDED :: "element-added"
-BinElementAddedCallback :: #type proc "c" (self: ^Bin, element: Element, user_data: rawptr)
+BinElementAddedCallback :: #type proc "c" (self: ^Bin, element: ^Element, user_data: rawptr)
 bin_on_element_added :: #force_inline proc "c" (
 	instance: ^Bin,
 	c_handler: BinElementAddedCallback,
@@ -16248,7 +16248,7 @@ bin_on_element_added :: #force_inline proc "c" (
 	)
 }
 SIGNAL_BIN_ELEMENT_REMOVED :: "element-removed"
-BinElementRemovedCallback :: #type proc "c" (self: ^Bin, element: Element, user_data: rawptr)
+BinElementRemovedCallback :: #type proc "c" (self: ^Bin, element: ^Element, user_data: rawptr)
 bin_on_element_removed :: #force_inline proc "c" (
 	instance: ^Bin,
 	c_handler: BinElementRemovedCallback,
@@ -16266,7 +16266,7 @@ bin_on_element_removed :: #force_inline proc "c" (
 	)
 }
 SIGNAL_BUS_MESSAGE :: "message"
-BusMessageCallback :: #type proc "c" (self: ^Bus, message: Message, user_data: rawptr)
+BusMessageCallback :: #type proc "c" (self: ^Bus, message: ^Message, user_data: rawptr)
 bus_on_message :: #force_inline proc "c" (
 	instance: ^Bus,
 	c_handler: BusMessageCallback,
@@ -16284,7 +16284,7 @@ bus_on_message :: #force_inline proc "c" (
 	)
 }
 SIGNAL_BUS_SYNC_MESSAGE :: "sync-message"
-BusSyncMessageCallback :: #type proc "c" (self: ^Bus, message: Message, user_data: rawptr)
+BusSyncMessageCallback :: #type proc "c" (self: ^Bus, message: ^Message, user_data: rawptr)
 bus_on_sync_message :: #force_inline proc "c" (
 	instance: ^Bus,
 	c_handler: BusSyncMessageCallback,
@@ -16400,7 +16400,7 @@ element_on_no_more_pads :: #force_inline proc "c" (
 	)
 }
 SIGNAL_ELEMENT_PAD_ADDED :: "pad-added"
-ElementPadAddedCallback :: #type proc "c" (self: ^Element, new_pad: Pad, user_data: rawptr)
+ElementPadAddedCallback :: #type proc "c" (self: ^Element, new_pad: ^Pad, user_data: rawptr)
 element_on_pad_added :: #force_inline proc "c" (
 	instance: ^Element,
 	c_handler: ElementPadAddedCallback,
@@ -16418,7 +16418,7 @@ element_on_pad_added :: #force_inline proc "c" (
 	)
 }
 SIGNAL_ELEMENT_PAD_REMOVED :: "pad-removed"
-ElementPadRemovedCallback :: #type proc "c" (self: ^Element, old_pad: Pad, user_data: rawptr)
+ElementPadRemovedCallback :: #type proc "c" (self: ^Element, old_pad: ^Pad, user_data: rawptr)
 element_on_pad_removed :: #force_inline proc "c" (
 	instance: ^Element,
 	c_handler: ElementPadRemovedCallback,
@@ -16438,8 +16438,8 @@ element_on_pad_removed :: #force_inline proc "c" (
 SIGNAL_OBJECT_DEEP_NOTIFY :: "deep-notify"
 ObjectDeepNotifyCallback :: #type proc "c" (
 	self: ^Object,
-	prop_object: Object,
-	prop: gobject.ParamSpec,
+	prop_object: ^Object,
+	prop: ^gobject.ParamSpec,
 	user_data: rawptr,
 )
 object_on_deep_notify :: #force_inline proc "c" (
@@ -16459,7 +16459,7 @@ object_on_deep_notify :: #force_inline proc "c" (
 	)
 }
 SIGNAL_PAD_LINKED :: "linked"
-PadLinkedCallback :: #type proc "c" (self: ^Pad, peer: Pad, user_data: rawptr)
+PadLinkedCallback :: #type proc "c" (self: ^Pad, peer: ^Pad, user_data: rawptr)
 pad_on_linked :: #force_inline proc "c" (
 	instance: ^Pad,
 	c_handler: PadLinkedCallback,
@@ -16477,7 +16477,7 @@ pad_on_linked :: #force_inline proc "c" (
 	)
 }
 SIGNAL_PAD_UNLINKED :: "unlinked"
-PadUnlinkedCallback :: #type proc "c" (self: ^Pad, peer: Pad, user_data: rawptr)
+PadUnlinkedCallback :: #type proc "c" (self: ^Pad, peer: ^Pad, user_data: rawptr)
 pad_on_unlinked :: #force_inline proc "c" (
 	instance: ^Pad,
 	c_handler: PadUnlinkedCallback,
@@ -16495,7 +16495,7 @@ pad_on_unlinked :: #force_inline proc "c" (
 	)
 }
 SIGNAL_PADTEMPLATE_PAD_CREATED :: "pad-created"
-PadTemplatePadCreatedCallback :: #type proc "c" (self: ^PadTemplate, pad: Pad, user_data: rawptr)
+PadTemplatePadCreatedCallback :: #type proc "c" (self: ^PadTemplate, pad: ^Pad, user_data: rawptr)
 pad_template_on_pad_created :: #force_inline proc "c" (
 	instance: ^PadTemplate,
 	c_handler: PadTemplatePadCreatedCallback,
@@ -16515,7 +16515,7 @@ pad_template_on_pad_created :: #force_inline proc "c" (
 SIGNAL_REGISTRY_FEATURE_ADDED :: "feature-added"
 RegistryFeatureAddedCallback :: #type proc "c" (
 	self: ^Registry,
-	feature: PluginFeature,
+	feature: ^PluginFeature,
 	user_data: rawptr,
 )
 registry_on_feature_added :: #force_inline proc "c" (
@@ -16535,7 +16535,7 @@ registry_on_feature_added :: #force_inline proc "c" (
 	)
 }
 SIGNAL_REGISTRY_PLUGIN_ADDED :: "plugin-added"
-RegistryPluginAddedCallback :: #type proc "c" (self: ^Registry, plugin: Plugin, user_data: rawptr)
+RegistryPluginAddedCallback :: #type proc "c" (self: ^Registry, plugin: ^Plugin, user_data: rawptr)
 registry_on_plugin_added :: #force_inline proc "c" (
 	instance: ^Registry,
 	c_handler: RegistryPluginAddedCallback,
@@ -16555,8 +16555,8 @@ registry_on_plugin_added :: #force_inline proc "c" (
 SIGNAL_STREAMCOLLECTION_STREAM_NOTIFY :: "stream-notify"
 StreamCollectionStreamNotifyCallback :: #type proc "c" (
 	self: ^StreamCollection,
-	prop_stream: Stream,
-	prop: gobject.ParamSpec,
+	prop_stream: ^Stream,
+	prop: ^gobject.ParamSpec,
 	user_data: rawptr,
 )
 stream_collection_on_stream_notify :: #force_inline proc "c" (
@@ -16578,7 +16578,7 @@ stream_collection_on_stream_notify :: #force_inline proc "c" (
 SIGNAL_CHILDPROXY_CHILD_ADDED :: "child-added"
 ChildProxyChildAddedCallback :: #type proc "c" (
 	self: ^ChildProxy,
-	object: gobject.Object,
+	object: ^gobject.Object,
 	name: cstring,
 	user_data: rawptr,
 )
@@ -16601,7 +16601,7 @@ child_proxy_on_child_added :: #force_inline proc "c" (
 SIGNAL_CHILDPROXY_CHILD_REMOVED :: "child-removed"
 ChildProxyChildRemovedCallback :: #type proc "c" (
 	self: ^ChildProxy,
-	object: gobject.Object,
+	object: ^gobject.Object,
 	name: cstring,
 	user_data: rawptr,
 )

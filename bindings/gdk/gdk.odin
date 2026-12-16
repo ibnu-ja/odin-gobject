@@ -8922,7 +8922,7 @@ device_on_changed :: #force_inline proc "c" (
 	)
 }
 SIGNAL_DEVICE_TOOL_CHANGED :: "tool-changed"
-DeviceToolChangedCallback :: #type proc "c" (self: ^Device, tool: DeviceTool, user_data: rawptr)
+DeviceToolChangedCallback :: #type proc "c" (self: ^Device, tool: ^DeviceTool, user_data: rawptr)
 device_on_tool_changed :: #force_inline proc "c" (
 	instance: ^Device,
 	c_handler: DeviceToolChangedCallback,
@@ -8976,7 +8976,7 @@ display_on_opened :: #force_inline proc "c" (
 	)
 }
 SIGNAL_DISPLAY_SEAT_ADDED :: "seat-added"
-DisplaySeatAddedCallback :: #type proc "c" (self: ^Display, seat: Seat, user_data: rawptr)
+DisplaySeatAddedCallback :: #type proc "c" (self: ^Display, seat: ^Seat, user_data: rawptr)
 display_on_seat_added :: #force_inline proc "c" (
 	instance: ^Display,
 	c_handler: DisplaySeatAddedCallback,
@@ -8994,7 +8994,7 @@ display_on_seat_added :: #force_inline proc "c" (
 	)
 }
 SIGNAL_DISPLAY_SEAT_REMOVED :: "seat-removed"
-DisplaySeatRemovedCallback :: #type proc "c" (self: ^Display, seat: Seat, user_data: rawptr)
+DisplaySeatRemovedCallback :: #type proc "c" (self: ^Display, seat: ^Seat, user_data: rawptr)
 display_on_seat_removed :: #force_inline proc "c" (
 	instance: ^Display,
 	c_handler: DisplaySeatRemovedCallback,
@@ -9036,7 +9036,7 @@ display_on_setting_changed :: #force_inline proc "c" (
 SIGNAL_DISPLAYMANAGER_DISPLAY_OPENED :: "display-opened"
 DisplayManagerDisplayOpenedCallback :: #type proc "c" (
 	self: ^DisplayManager,
-	display: Display,
+	display: ^Display,
 	user_data: rawptr,
 )
 display_manager_on_display_opened :: #force_inline proc "c" (
@@ -9254,7 +9254,7 @@ monitor_on_invalidate :: #force_inline proc "c" (
 	)
 }
 SIGNAL_SEAT_DEVICE_ADDED :: "device-added"
-SeatDeviceAddedCallback :: #type proc "c" (self: ^Seat, device: Device, user_data: rawptr)
+SeatDeviceAddedCallback :: #type proc "c" (self: ^Seat, device: ^Device, user_data: rawptr)
 seat_on_device_added :: #force_inline proc "c" (
 	instance: ^Seat,
 	c_handler: SeatDeviceAddedCallback,
@@ -9272,7 +9272,7 @@ seat_on_device_added :: #force_inline proc "c" (
 	)
 }
 SIGNAL_SEAT_DEVICE_REMOVED :: "device-removed"
-SeatDeviceRemovedCallback :: #type proc "c" (self: ^Seat, device: Device, user_data: rawptr)
+SeatDeviceRemovedCallback :: #type proc "c" (self: ^Seat, device: ^Device, user_data: rawptr)
 seat_on_device_removed :: #force_inline proc "c" (
 	instance: ^Seat,
 	c_handler: SeatDeviceRemovedCallback,
@@ -9290,7 +9290,7 @@ seat_on_device_removed :: #force_inline proc "c" (
 	)
 }
 SIGNAL_SEAT_TOOL_ADDED :: "tool-added"
-SeatToolAddedCallback :: #type proc "c" (self: ^Seat, tool: DeviceTool, user_data: rawptr)
+SeatToolAddedCallback :: #type proc "c" (self: ^Seat, tool: ^DeviceTool, user_data: rawptr)
 seat_on_tool_added :: #force_inline proc "c" (
 	instance: ^Seat,
 	c_handler: SeatToolAddedCallback,
@@ -9308,7 +9308,7 @@ seat_on_tool_added :: #force_inline proc "c" (
 	)
 }
 SIGNAL_SEAT_TOOL_REMOVED :: "tool-removed"
-SeatToolRemovedCallback :: #type proc "c" (self: ^Seat, tool: DeviceTool, user_data: rawptr)
+SeatToolRemovedCallback :: #type proc "c" (self: ^Seat, tool: ^DeviceTool, user_data: rawptr)
 seat_on_tool_removed :: #force_inline proc "c" (
 	instance: ^Seat,
 	c_handler: SeatToolRemovedCallback,
@@ -9326,7 +9326,11 @@ seat_on_tool_removed :: #force_inline proc "c" (
 	)
 }
 SIGNAL_SURFACE_ENTER_MONITOR :: "enter-monitor"
-SurfaceEnterMonitorCallback :: #type proc "c" (self: ^Surface, monitor: Monitor, user_data: rawptr)
+SurfaceEnterMonitorCallback :: #type proc "c" (
+	self: ^Surface,
+	monitor: ^Monitor,
+	user_data: rawptr,
+)
 surface_on_enter_monitor :: #force_inline proc "c" (
 	instance: ^Surface,
 	c_handler: SurfaceEnterMonitorCallback,
@@ -9385,7 +9389,11 @@ surface_on_layout :: #force_inline proc "c" (
 	)
 }
 SIGNAL_SURFACE_LEAVE_MONITOR :: "leave-monitor"
-SurfaceLeaveMonitorCallback :: #type proc "c" (self: ^Surface, monitor: Monitor, user_data: rawptr)
+SurfaceLeaveMonitorCallback :: #type proc "c" (
+	self: ^Surface,
+	monitor: ^Monitor,
+	user_data: rawptr,
+)
 surface_on_leave_monitor :: #force_inline proc "c" (
 	instance: ^Surface,
 	c_handler: SurfaceLeaveMonitorCallback,
@@ -9405,7 +9413,7 @@ surface_on_leave_monitor :: #force_inline proc "c" (
 SIGNAL_SURFACE_RENDER :: "render"
 SurfaceRenderCallback :: #type proc "c" (
 	self: ^Surface,
-	region: cairo.Region,
+	region: ^cairo.Region,
 	user_data: rawptr,
 ) -> b32
 surface_on_render :: #force_inline proc "c" (
@@ -9445,7 +9453,7 @@ vulkan_context_on_images_updated :: #force_inline proc "c" (
 SIGNAL_DRAGSURFACE_COMPUTE_SIZE :: "compute-size"
 DragSurfaceComputeSizeCallback :: #type proc "c" (
 	self: ^DragSurface,
-	size: DragSurfaceSize,
+	size: ^DragSurfaceSize,
 	user_data: rawptr,
 )
 drag_surface_on_compute_size :: #force_inline proc "c" (
@@ -9503,7 +9511,7 @@ paintable_on_invalidate_size :: #force_inline proc "c" (
 SIGNAL_TOPLEVEL_COMPUTE_SIZE :: "compute-size"
 ToplevelComputeSizeCallback :: #type proc "c" (
 	self: ^Toplevel,
-	size: ToplevelSize,
+	size: ^ToplevelSize,
 	user_data: rawptr,
 )
 toplevel_on_compute_size :: #force_inline proc "c" (

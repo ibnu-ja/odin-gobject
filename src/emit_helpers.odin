@@ -63,7 +63,7 @@ emit_signal_callback_type :: proc(
 
 	pb := strings.builder_make(r.allocator)
 	fmt.sbprintf(&pb, "self: ^%s", owner_name)
-	mid := format_param_list(r, ns_name, sig)
+	mid := format_param_list(r, ns_name, sig, true)
 	if len(mid) > 0 {
 		fmt.sbprintf(&pb, ", %s", mid)
 	}
