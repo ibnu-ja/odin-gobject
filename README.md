@@ -225,12 +225,12 @@ Example `My_Counter` subclass with a `"count"` property:
 
 ```odin
 My_Counter :: struct {
-	parent_instance: gobject.Object,
-	count:           c.int,
+	using _: gobject.Object,
+	count:   c.int,
 }
 
 My_Counter_Class :: struct {
-	parent_class: gobject.ObjectClass,
+	using _: gobject.ObjectClass,
 }
 
 PROP_COUNT :: 1
@@ -309,12 +309,12 @@ my_counter_new :: proc(initial_count: c.int) -> ^My_Counter {
 
 // Create and free an instance:
 counter := my_counter_new(5)
-defer gobject.object_unref(gobject.as_object(counter))
+defer gobject.object_unref(counter)
 ```
 
 What each part does:
 
-- `My_Counter` and `My_Counter_Class` define your new instance and class types. In GObject, subclassing works by placing the parent struct as the very first field in your struct. Because it sits at offset zero, a `^My_Counter` pointer can also be treated as a `^gobject.Object`. Any extra fields your type needs, like `count`, go after `parent_instance`.
+- `My_Counter` and `My_Counter_Class` define your new instance and class types. In GObject, subclassing works by placing the parent struct as the very first field in your struct. Using `using _:` tells Odin that a `^My_Counter` can be passed anywhere a `^gobject.Object` is expected, so `gobject.object_unref(counter)` works directly with no cast. Any extra fields your type needs, like `count`, go after that first field.
 - `PROP_COUNT`, `my_counter_get_property`, and `my_counter_set_property` expose `count` as a GObject property. Adding a field to `My_Counter` only stores data in Odin. To let GObject read and write it through `object_new_props`, `g_object_get`, or property bindings, you give it a numeric ID starting at `1` (`0` is reserved) and write getter and setter procedures that read from or write to `^gobject.Value`.
 - `my_counter_class_init` runs once, the first time GObject creates your class. This is where you override virtual procedures on the parent class and install properties. Cast `g_class` to `^gobject.ObjectClass` to attach the property getter and setter, and install `"count"` with `param_spec_int` and `object_class_install_property`.
 - `my_counter_init` runs once for every new instance of `My_Counter` that gets created, before construct properties are applied. Cast `instance` to `^My_Counter` and set `self.count` to its default value.
