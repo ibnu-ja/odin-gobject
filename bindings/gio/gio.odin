@@ -28178,12 +28178,44 @@ foreign lib {
 
 SIGNAL_APPINFOMONITOR_CHANGED :: "changed"
 AppInfoMonitorChangedCallback :: #type proc "c" (self: ^AppInfoMonitor, user_data: rawptr)
+app_info_monitor_on_changed :: #force_inline proc "c" (
+	instance: ^AppInfoMonitor,
+	c_handler: AppInfoMonitorChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_APPINFOMONITOR_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_APPLAUNCHCONTEXT_LAUNCH_FAILED :: "launch-failed"
 AppLaunchContextLaunchFailedCallback :: #type proc "c" (
 	self: ^AppLaunchContext,
 	startup_notify_id: cstring,
 	user_data: rawptr,
 )
+app_launch_context_on_launch_failed :: #force_inline proc "c" (
+	instance: ^AppLaunchContext,
+	c_handler: AppLaunchContextLaunchFailedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_APPLAUNCHCONTEXT_LAUNCH_FAILED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_APPLAUNCHCONTEXT_LAUNCH_STARTED :: "launch-started"
 AppLaunchContextLaunchStartedCallback :: #type proc "c" (
 	self: ^AppLaunchContext,
@@ -28191,6 +28223,22 @@ AppLaunchContextLaunchStartedCallback :: #type proc "c" (
 	platform_data: glib.Variant,
 	user_data: rawptr,
 )
+app_launch_context_on_launch_started :: #force_inline proc "c" (
+	instance: ^AppLaunchContext,
+	c_handler: AppLaunchContextLaunchStartedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_APPLAUNCHCONTEXT_LAUNCH_STARTED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_APPLAUNCHCONTEXT_LAUNCHED :: "launched"
 AppLaunchContextLaunchedCallback :: #type proc "c" (
 	self: ^AppLaunchContext,
@@ -28198,22 +28246,102 @@ AppLaunchContextLaunchedCallback :: #type proc "c" (
 	platform_data: glib.Variant,
 	user_data: rawptr,
 )
+app_launch_context_on_launched :: #force_inline proc "c" (
+	instance: ^AppLaunchContext,
+	c_handler: AppLaunchContextLaunchedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_APPLAUNCHCONTEXT_LAUNCHED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_APPLICATION_ACTIVATE :: "activate"
 ApplicationActivateCallback :: #type proc "c" (self: ^Application, user_data: rawptr)
+application_on_activate :: #force_inline proc "c" (
+	instance: ^Application,
+	c_handler: ApplicationActivateCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_APPLICATION_ACTIVATE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_APPLICATION_COMMAND_LINE :: "command-line"
 ApplicationCommandLineCallback :: #type proc "c" (
 	self: ^Application,
 	command_line: ApplicationCommandLine,
 	user_data: rawptr,
 ) -> c.int
+application_on_command_line :: #force_inline proc "c" (
+	instance: ^Application,
+	c_handler: ApplicationCommandLineCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_APPLICATION_COMMAND_LINE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_APPLICATION_HANDLE_LOCAL_OPTIONS :: "handle-local-options"
 ApplicationHandleLocalOptionsCallback :: #type proc "c" (
 	self: ^Application,
 	options: glib.VariantDict,
 	user_data: rawptr,
 ) -> c.int
+application_on_handle_local_options :: #force_inline proc "c" (
+	instance: ^Application,
+	c_handler: ApplicationHandleLocalOptionsCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_APPLICATION_HANDLE_LOCAL_OPTIONS,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_APPLICATION_NAME_LOST :: "name-lost"
 ApplicationNameLostCallback :: #type proc "c" (self: ^Application, user_data: rawptr) -> b32
+application_on_name_lost :: #force_inline proc "c" (
+	instance: ^Application,
+	c_handler: ApplicationNameLostCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_APPLICATION_NAME_LOST,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_APPLICATION_OPEN :: "open"
 ApplicationOpenCallback :: #type proc "c" (
 	self: ^Application,
@@ -28222,18 +28350,98 @@ ApplicationOpenCallback :: #type proc "c" (
 	hint: cstring,
 	user_data: rawptr,
 )
+application_on_open :: #force_inline proc "c" (
+	instance: ^Application,
+	c_handler: ApplicationOpenCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_APPLICATION_OPEN,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_APPLICATION_SHUTDOWN :: "shutdown"
 ApplicationShutdownCallback :: #type proc "c" (self: ^Application, user_data: rawptr)
+application_on_shutdown :: #force_inline proc "c" (
+	instance: ^Application,
+	c_handler: ApplicationShutdownCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_APPLICATION_SHUTDOWN,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_APPLICATION_STARTUP :: "startup"
 ApplicationStartupCallback :: #type proc "c" (self: ^Application, user_data: rawptr)
+application_on_startup :: #force_inline proc "c" (
+	instance: ^Application,
+	c_handler: ApplicationStartupCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_APPLICATION_STARTUP,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_CANCELLABLE_CANCELLED :: "cancelled"
 CancellableCancelledCallback :: #type proc "c" (self: ^Cancellable, user_data: rawptr)
+cancellable_on_cancelled :: #force_inline proc "c" (
+	instance: ^Cancellable,
+	c_handler: CancellableCancelledCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_CANCELLABLE_CANCELLED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_DBUSAUTHOBSERVER_ALLOW_MECHANISM :: "allow-mechanism"
 DBusAuthObserverAllowMechanismCallback :: #type proc "c" (
 	self: ^DBusAuthObserver,
 	mechanism: cstring,
 	user_data: rawptr,
 ) -> b32
+d_bus_auth_observer_on_allow_mechanism :: #force_inline proc "c" (
+	instance: ^DBusAuthObserver,
+	c_handler: DBusAuthObserverAllowMechanismCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_DBUSAUTHOBSERVER_ALLOW_MECHANISM,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_DBUSAUTHOBSERVER_AUTHORIZE_AUTHENTICATED_PEER :: "authorize-authenticated-peer"
 DBusAuthObserverAuthorizeAuthenticatedPeerCallback :: #type proc "c" (
 	self: ^DBusAuthObserver,
@@ -28241,6 +28449,22 @@ DBusAuthObserverAuthorizeAuthenticatedPeerCallback :: #type proc "c" (
 	credentials: Credentials,
 	user_data: rawptr,
 ) -> b32
+d_bus_auth_observer_on_authorize_authenticated_peer :: #force_inline proc "c" (
+	instance: ^DBusAuthObserver,
+	c_handler: DBusAuthObserverAuthorizeAuthenticatedPeerCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_DBUSAUTHOBSERVER_AUTHORIZE_AUTHENTICATED_PEER,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_DBUSCONNECTION_CLOSED :: "closed"
 DBusConnectionClosedCallback :: #type proc "c" (
 	self: ^DBusConnection,
@@ -28248,12 +28472,44 @@ DBusConnectionClosedCallback :: #type proc "c" (
 	error_: glib.Error,
 	user_data: rawptr,
 )
+d_bus_connection_on_closed :: #force_inline proc "c" (
+	instance: ^DBusConnection,
+	c_handler: DBusConnectionClosedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_DBUSCONNECTION_CLOSED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_DBUSINTERFACESKELETON_G_AUTHORIZE_METHOD :: "g-authorize-method"
 DBusInterfaceSkeletonGAuthorizeMethodCallback :: #type proc "c" (
 	self: ^DBusInterfaceSkeleton,
 	invocation: DBusMethodInvocation,
 	user_data: rawptr,
 ) -> b32
+d_bus_interface_skeleton_on_g_authorize_method :: #force_inline proc "c" (
+	instance: ^DBusInterfaceSkeleton,
+	c_handler: DBusInterfaceSkeletonGAuthorizeMethodCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_DBUSINTERFACESKELETON_G_AUTHORIZE_METHOD,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_DBUSOBJECTMANAGERCLIENT_INTERFACE_PROXY_PROPERTIES_CHANGED :: "interface-proxy-properties-changed"
 DBusObjectManagerClientInterfaceProxyPropertiesChangedCallback :: #type proc "c" (
 	self: ^DBusObjectManagerClient,
@@ -28263,6 +28519,22 @@ DBusObjectManagerClientInterfaceProxyPropertiesChangedCallback :: #type proc "c"
 	invalidated_properties: [^]cstring,
 	user_data: rawptr,
 )
+d_bus_object_manager_client_on_interface_proxy_properties_changed :: #force_inline proc "c" (
+	instance: ^DBusObjectManagerClient,
+	c_handler: DBusObjectManagerClientInterfaceProxyPropertiesChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_DBUSOBJECTMANAGERCLIENT_INTERFACE_PROXY_PROPERTIES_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_DBUSOBJECTMANAGERCLIENT_INTERFACE_PROXY_SIGNAL :: "interface-proxy-signal"
 DBusObjectManagerClientInterfaceProxySignalCallback :: #type proc "c" (
 	self: ^DBusObjectManagerClient,
@@ -28273,6 +28545,22 @@ DBusObjectManagerClientInterfaceProxySignalCallback :: #type proc "c" (
 	parameters: glib.Variant,
 	user_data: rawptr,
 )
+d_bus_object_manager_client_on_interface_proxy_signal :: #force_inline proc "c" (
+	instance: ^DBusObjectManagerClient,
+	c_handler: DBusObjectManagerClientInterfaceProxySignalCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_DBUSOBJECTMANAGERCLIENT_INTERFACE_PROXY_SIGNAL,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_DBUSOBJECTSKELETON_AUTHORIZE_METHOD :: "authorize-method"
 DBusObjectSkeletonAuthorizeMethodCallback :: #type proc "c" (
 	self: ^DBusObjectSkeleton,
@@ -28280,6 +28568,22 @@ DBusObjectSkeletonAuthorizeMethodCallback :: #type proc "c" (
 	invocation: DBusMethodInvocation,
 	user_data: rawptr,
 ) -> b32
+d_bus_object_skeleton_on_authorize_method :: #force_inline proc "c" (
+	instance: ^DBusObjectSkeleton,
+	c_handler: DBusObjectSkeletonAuthorizeMethodCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_DBUSOBJECTSKELETON_AUTHORIZE_METHOD,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_DBUSPROXY_G_PROPERTIES_CHANGED :: "g-properties-changed"
 DBusProxyGPropertiesChangedCallback :: #type proc "c" (
 	self: ^DBusProxy,
@@ -28287,6 +28591,22 @@ DBusProxyGPropertiesChangedCallback :: #type proc "c" (
 	invalidated_properties: [^]cstring,
 	user_data: rawptr,
 )
+d_bus_proxy_on_g_properties_changed :: #force_inline proc "c" (
+	instance: ^DBusProxy,
+	c_handler: DBusProxyGPropertiesChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_DBUSPROXY_G_PROPERTIES_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_DBUSPROXY_G_SIGNAL :: "g-signal"
 DBusProxyGSignalCallback :: #type proc "c" (
 	self: ^DBusProxy,
@@ -28295,18 +28615,66 @@ DBusProxyGSignalCallback :: #type proc "c" (
 	parameters: glib.Variant,
 	user_data: rawptr,
 )
+d_bus_proxy_on_g_signal :: #force_inline proc "c" (
+	instance: ^DBusProxy,
+	c_handler: DBusProxyGSignalCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_DBUSPROXY_G_SIGNAL,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_DBUSSERVER_NEW_CONNECTION :: "new-connection"
 DBusServerNewConnectionCallback :: #type proc "c" (
 	self: ^DBusServer,
 	connection: DBusConnection,
 	user_data: rawptr,
 ) -> b32
+d_bus_server_on_new_connection :: #force_inline proc "c" (
+	instance: ^DBusServer,
+	c_handler: DBusServerNewConnectionCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_DBUSSERVER_NEW_CONNECTION,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_DEBUGCONTROLLERDBUS_AUTHORIZE :: "authorize"
 DebugControllerDBusAuthorizeCallback :: #type proc "c" (
 	self: ^DebugControllerDBus,
 	invocation: DBusMethodInvocation,
 	user_data: rawptr,
 ) -> b32
+debug_controller_d_bus_on_authorize :: #force_inline proc "c" (
+	instance: ^DebugControllerDBus,
+	c_handler: DebugControllerDBusAuthorizeCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_DEBUGCONTROLLERDBUS_AUTHORIZE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_FILEMONITOR_CHANGED :: "changed"
 FileMonitorChangedCallback :: #type proc "c" (
 	self: ^FileMonitor,
@@ -28315,11 +28683,43 @@ FileMonitorChangedCallback :: #type proc "c" (
 	event_type: FileMonitorEvent,
 	user_data: rawptr,
 )
+file_monitor_on_changed :: #force_inline proc "c" (
+	instance: ^FileMonitor,
+	c_handler: FileMonitorChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_FILEMONITOR_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_FILENAMECOMPLETER_GOT_COMPLETION_DATA :: "got-completion-data"
 FilenameCompleterGotCompletionDataCallback :: #type proc "c" (
 	self: ^FilenameCompleter,
 	user_data: rawptr,
 )
+filename_completer_on_got_completion_data :: #force_inline proc "c" (
+	instance: ^FilenameCompleter,
+	c_handler: FilenameCompleterGotCompletionDataCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_FILENAMECOMPLETER_GOT_COMPLETION_DATA,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_MENUMODEL_ITEMS_CHANGED :: "items-changed"
 MenuModelItemsChangedCallback :: #type proc "c" (
 	self: ^MenuModel,
@@ -28328,8 +28728,40 @@ MenuModelItemsChangedCallback :: #type proc "c" (
 	added: c.int,
 	user_data: rawptr,
 )
+menu_model_on_items_changed :: #force_inline proc "c" (
+	instance: ^MenuModel,
+	c_handler: MenuModelItemsChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_MENUMODEL_ITEMS_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_MOUNTOPERATION_ABORTED :: "aborted"
 MountOperationAbortedCallback :: #type proc "c" (self: ^MountOperation, user_data: rawptr)
+mount_operation_on_aborted :: #force_inline proc "c" (
+	instance: ^MountOperation,
+	c_handler: MountOperationAbortedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_MOUNTOPERATION_ABORTED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_MOUNTOPERATION_ASK_PASSWORD :: "ask-password"
 MountOperationAskPasswordCallback :: #type proc "c" (
 	self: ^MountOperation,
@@ -28339,6 +28771,22 @@ MountOperationAskPasswordCallback :: #type proc "c" (
 	flags: AskPasswordFlags,
 	user_data: rawptr,
 )
+mount_operation_on_ask_password :: #force_inline proc "c" (
+	instance: ^MountOperation,
+	c_handler: MountOperationAskPasswordCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_MOUNTOPERATION_ASK_PASSWORD,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_MOUNTOPERATION_ASK_QUESTION :: "ask-question"
 MountOperationAskQuestionCallback :: #type proc "c" (
 	self: ^MountOperation,
@@ -28346,12 +28794,44 @@ MountOperationAskQuestionCallback :: #type proc "c" (
 	choices: [^]cstring,
 	user_data: rawptr,
 )
+mount_operation_on_ask_question :: #force_inline proc "c" (
+	instance: ^MountOperation,
+	c_handler: MountOperationAskQuestionCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_MOUNTOPERATION_ASK_QUESTION,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_MOUNTOPERATION_REPLY :: "reply"
 MountOperationReplyCallback :: #type proc "c" (
 	self: ^MountOperation,
 	result: MountOperationResult,
 	user_data: rawptr,
 )
+mount_operation_on_reply :: #force_inline proc "c" (
+	instance: ^MountOperation,
+	c_handler: MountOperationReplyCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_MOUNTOPERATION_REPLY,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_MOUNTOPERATION_SHOW_PROCESSES :: "show-processes"
 MountOperationShowProcessesCallback :: #type proc "c" (
 	self: ^MountOperation,
@@ -28360,6 +28840,22 @@ MountOperationShowProcessesCallback :: #type proc "c" (
 	choices: [^]cstring,
 	user_data: rawptr,
 )
+mount_operation_on_show_processes :: #force_inline proc "c" (
+	instance: ^MountOperation,
+	c_handler: MountOperationShowProcessesCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_MOUNTOPERATION_SHOW_PROCESSES,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_MOUNTOPERATION_SHOW_UNMOUNT_PROGRESS :: "show-unmount-progress"
 MountOperationShowUnmountProgressCallback :: #type proc "c" (
 	self: ^MountOperation,
@@ -28368,8 +28864,40 @@ MountOperationShowUnmountProgressCallback :: #type proc "c" (
 	bytes_left: i64,
 	user_data: rawptr,
 )
+mount_operation_on_show_unmount_progress :: #force_inline proc "c" (
+	instance: ^MountOperation,
+	c_handler: MountOperationShowUnmountProgressCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_MOUNTOPERATION_SHOW_UNMOUNT_PROGRESS,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_RESOLVER_RELOAD :: "reload"
 ResolverReloadCallback :: #type proc "c" (self: ^Resolver, user_data: rawptr)
+resolver_on_reload :: #force_inline proc "c" (
+	instance: ^Resolver,
+	c_handler: ResolverReloadCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_RESOLVER_RELOAD,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_SETTINGS_CHANGE_EVENT :: "change-event"
 SettingsChangeEventCallback :: #type proc "c" (
 	self: ^Settings,
@@ -28377,32 +28905,128 @@ SettingsChangeEventCallback :: #type proc "c" (
 	n_keys: c.int,
 	user_data: rawptr,
 ) -> b32
+settings_on_change_event :: #force_inline proc "c" (
+	instance: ^Settings,
+	c_handler: SettingsChangeEventCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_SETTINGS_CHANGE_EVENT,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_SETTINGS_CHANGED :: "changed"
 SettingsChangedCallback :: #type proc "c" (self: ^Settings, key: cstring, user_data: rawptr)
+settings_on_changed :: #force_inline proc "c" (
+	instance: ^Settings,
+	c_handler: SettingsChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_SETTINGS_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_SETTINGS_WRITABLE_CHANGE_EVENT :: "writable-change-event"
 SettingsWritableChangeEventCallback :: #type proc "c" (
 	self: ^Settings,
 	key: c.uint,
 	user_data: rawptr,
 ) -> b32
+settings_on_writable_change_event :: #force_inline proc "c" (
+	instance: ^Settings,
+	c_handler: SettingsWritableChangeEventCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_SETTINGS_WRITABLE_CHANGE_EVENT,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_SETTINGS_WRITABLE_CHANGED :: "writable-changed"
 SettingsWritableChangedCallback :: #type proc "c" (
 	self: ^Settings,
 	key: cstring,
 	user_data: rawptr,
 )
+settings_on_writable_changed :: #force_inline proc "c" (
+	instance: ^Settings,
+	c_handler: SettingsWritableChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_SETTINGS_WRITABLE_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_SIMPLEACTION_ACTIVATE :: "activate"
 SimpleActionActivateCallback :: #type proc "c" (
 	self: ^SimpleAction,
 	parameter: glib.Variant,
 	user_data: rawptr,
 )
+simple_action_on_activate :: #force_inline proc "c" (
+	instance: ^SimpleAction,
+	c_handler: SimpleActionActivateCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_SIMPLEACTION_ACTIVATE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_SIMPLEACTION_CHANGE_STATE :: "change-state"
 SimpleActionChangeStateCallback :: #type proc "c" (
 	self: ^SimpleAction,
 	value: glib.Variant,
 	user_data: rawptr,
 )
+simple_action_on_change_state :: #force_inline proc "c" (
+	instance: ^SimpleAction,
+	c_handler: SimpleActionChangeStateCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_SIMPLEACTION_CHANGE_STATE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_SOCKETCLIENT_EVENT :: "event"
 SocketClientEventCallback :: #type proc "c" (
 	self: ^SocketClient,
@@ -28411,6 +29035,22 @@ SocketClientEventCallback :: #type proc "c" (
 	connection: IOStream,
 	user_data: rawptr,
 )
+socket_client_on_event :: #force_inline proc "c" (
+	instance: ^SocketClient,
+	c_handler: SocketClientEventCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_SOCKETCLIENT_EVENT,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_SOCKETLISTENER_EVENT :: "event"
 SocketListenerEventCallback :: #type proc "c" (
 	self: ^SocketListener,
@@ -28418,6 +29058,22 @@ SocketListenerEventCallback :: #type proc "c" (
 	socket: Socket,
 	user_data: rawptr,
 )
+socket_listener_on_event :: #force_inline proc "c" (
+	instance: ^SocketListener,
+	c_handler: SocketListenerEventCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_SOCKETLISTENER_EVENT,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_SOCKETSERVICE_INCOMING :: "incoming"
 SocketServiceIncomingCallback :: #type proc "c" (
 	self: ^SocketService,
@@ -28425,6 +29081,22 @@ SocketServiceIncomingCallback :: #type proc "c" (
 	source_object: gobject.Object,
 	user_data: rawptr,
 ) -> b32
+socket_service_on_incoming :: #force_inline proc "c" (
+	instance: ^SocketService,
+	c_handler: SocketServiceIncomingCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_SOCKETSERVICE_INCOMING,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_THREADEDSOCKETSERVICE_RUN :: "run"
 ThreadedSocketServiceRunCallback :: #type proc "c" (
 	self: ^ThreadedSocketService,
@@ -28432,6 +29104,22 @@ ThreadedSocketServiceRunCallback :: #type proc "c" (
 	source_object: gobject.Object,
 	user_data: rawptr,
 ) -> b32
+threaded_socket_service_on_run :: #force_inline proc "c" (
+	instance: ^ThreadedSocketService,
+	c_handler: ThreadedSocketServiceRunCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_THREADEDSOCKETSERVICE_RUN,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TLSCONNECTION_ACCEPT_CERTIFICATE :: "accept-certificate"
 TlsConnectionAcceptCertificateCallback :: #type proc "c" (
 	self: ^TlsConnection,
@@ -28439,84 +29127,308 @@ TlsConnectionAcceptCertificateCallback :: #type proc "c" (
 	errors: TlsCertificateFlags,
 	user_data: rawptr,
 ) -> b32
+tls_connection_on_accept_certificate :: #force_inline proc "c" (
+	instance: ^TlsConnection,
+	c_handler: TlsConnectionAcceptCertificateCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TLSCONNECTION_ACCEPT_CERTIFICATE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_VOLUMEMONITOR_DRIVE_CHANGED :: "drive-changed"
 VolumeMonitorDriveChangedCallback :: #type proc "c" (
 	self: ^VolumeMonitor,
 	drive: Drive,
 	user_data: rawptr,
 )
+volume_monitor_on_drive_changed :: #force_inline proc "c" (
+	instance: ^VolumeMonitor,
+	c_handler: VolumeMonitorDriveChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_VOLUMEMONITOR_DRIVE_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_VOLUMEMONITOR_DRIVE_CONNECTED :: "drive-connected"
 VolumeMonitorDriveConnectedCallback :: #type proc "c" (
 	self: ^VolumeMonitor,
 	drive: Drive,
 	user_data: rawptr,
 )
+volume_monitor_on_drive_connected :: #force_inline proc "c" (
+	instance: ^VolumeMonitor,
+	c_handler: VolumeMonitorDriveConnectedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_VOLUMEMONITOR_DRIVE_CONNECTED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_VOLUMEMONITOR_DRIVE_DISCONNECTED :: "drive-disconnected"
 VolumeMonitorDriveDisconnectedCallback :: #type proc "c" (
 	self: ^VolumeMonitor,
 	drive: Drive,
 	user_data: rawptr,
 )
+volume_monitor_on_drive_disconnected :: #force_inline proc "c" (
+	instance: ^VolumeMonitor,
+	c_handler: VolumeMonitorDriveDisconnectedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_VOLUMEMONITOR_DRIVE_DISCONNECTED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_VOLUMEMONITOR_DRIVE_EJECT_BUTTON :: "drive-eject-button"
 VolumeMonitorDriveEjectButtonCallback :: #type proc "c" (
 	self: ^VolumeMonitor,
 	drive: Drive,
 	user_data: rawptr,
 )
+volume_monitor_on_drive_eject_button :: #force_inline proc "c" (
+	instance: ^VolumeMonitor,
+	c_handler: VolumeMonitorDriveEjectButtonCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_VOLUMEMONITOR_DRIVE_EJECT_BUTTON,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_VOLUMEMONITOR_DRIVE_STOP_BUTTON :: "drive-stop-button"
 VolumeMonitorDriveStopButtonCallback :: #type proc "c" (
 	self: ^VolumeMonitor,
 	drive: Drive,
 	user_data: rawptr,
 )
+volume_monitor_on_drive_stop_button :: #force_inline proc "c" (
+	instance: ^VolumeMonitor,
+	c_handler: VolumeMonitorDriveStopButtonCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_VOLUMEMONITOR_DRIVE_STOP_BUTTON,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_VOLUMEMONITOR_MOUNT_ADDED :: "mount-added"
 VolumeMonitorMountAddedCallback :: #type proc "c" (
 	self: ^VolumeMonitor,
 	mount: Mount,
 	user_data: rawptr,
 )
+volume_monitor_on_mount_added :: #force_inline proc "c" (
+	instance: ^VolumeMonitor,
+	c_handler: VolumeMonitorMountAddedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_VOLUMEMONITOR_MOUNT_ADDED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_VOLUMEMONITOR_MOUNT_CHANGED :: "mount-changed"
 VolumeMonitorMountChangedCallback :: #type proc "c" (
 	self: ^VolumeMonitor,
 	mount: Mount,
 	user_data: rawptr,
 )
+volume_monitor_on_mount_changed :: #force_inline proc "c" (
+	instance: ^VolumeMonitor,
+	c_handler: VolumeMonitorMountChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_VOLUMEMONITOR_MOUNT_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_VOLUMEMONITOR_MOUNT_PRE_UNMOUNT :: "mount-pre-unmount"
 VolumeMonitorMountPreUnmountCallback :: #type proc "c" (
 	self: ^VolumeMonitor,
 	mount: Mount,
 	user_data: rawptr,
 )
+volume_monitor_on_mount_pre_unmount :: #force_inline proc "c" (
+	instance: ^VolumeMonitor,
+	c_handler: VolumeMonitorMountPreUnmountCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_VOLUMEMONITOR_MOUNT_PRE_UNMOUNT,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_VOLUMEMONITOR_MOUNT_REMOVED :: "mount-removed"
 VolumeMonitorMountRemovedCallback :: #type proc "c" (
 	self: ^VolumeMonitor,
 	mount: Mount,
 	user_data: rawptr,
 )
+volume_monitor_on_mount_removed :: #force_inline proc "c" (
+	instance: ^VolumeMonitor,
+	c_handler: VolumeMonitorMountRemovedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_VOLUMEMONITOR_MOUNT_REMOVED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_VOLUMEMONITOR_VOLUME_ADDED :: "volume-added"
 VolumeMonitorVolumeAddedCallback :: #type proc "c" (
 	self: ^VolumeMonitor,
 	volume: Volume,
 	user_data: rawptr,
 )
+volume_monitor_on_volume_added :: #force_inline proc "c" (
+	instance: ^VolumeMonitor,
+	c_handler: VolumeMonitorVolumeAddedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_VOLUMEMONITOR_VOLUME_ADDED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_VOLUMEMONITOR_VOLUME_CHANGED :: "volume-changed"
 VolumeMonitorVolumeChangedCallback :: #type proc "c" (
 	self: ^VolumeMonitor,
 	volume: Volume,
 	user_data: rawptr,
 )
+volume_monitor_on_volume_changed :: #force_inline proc "c" (
+	instance: ^VolumeMonitor,
+	c_handler: VolumeMonitorVolumeChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_VOLUMEMONITOR_VOLUME_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_VOLUMEMONITOR_VOLUME_REMOVED :: "volume-removed"
 VolumeMonitorVolumeRemovedCallback :: #type proc "c" (
 	self: ^VolumeMonitor,
 	volume: Volume,
 	user_data: rawptr,
 )
+volume_monitor_on_volume_removed :: #force_inline proc "c" (
+	instance: ^VolumeMonitor,
+	c_handler: VolumeMonitorVolumeRemovedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_VOLUMEMONITOR_VOLUME_REMOVED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_ACTIONGROUP_ACTION_ADDED :: "action-added"
 ActionGroupActionAddedCallback :: #type proc "c" (
 	self: ^ActionGroup,
 	action_name: cstring,
 	user_data: rawptr,
 )
+action_group_on_action_added :: #force_inline proc "c" (
+	instance: ^ActionGroup,
+	c_handler: ActionGroupActionAddedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_ACTIONGROUP_ACTION_ADDED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_ACTIONGROUP_ACTION_ENABLED_CHANGED :: "action-enabled-changed"
 ActionGroupActionEnabledChangedCallback :: #type proc "c" (
 	self: ^ActionGroup,
@@ -28524,12 +29436,44 @@ ActionGroupActionEnabledChangedCallback :: #type proc "c" (
 	enabled: b32,
 	user_data: rawptr,
 )
+action_group_on_action_enabled_changed :: #force_inline proc "c" (
+	instance: ^ActionGroup,
+	c_handler: ActionGroupActionEnabledChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_ACTIONGROUP_ACTION_ENABLED_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_ACTIONGROUP_ACTION_REMOVED :: "action-removed"
 ActionGroupActionRemovedCallback :: #type proc "c" (
 	self: ^ActionGroup,
 	action_name: cstring,
 	user_data: rawptr,
 )
+action_group_on_action_removed :: #force_inline proc "c" (
+	instance: ^ActionGroup,
+	c_handler: ActionGroupActionRemovedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_ACTIONGROUP_ACTION_REMOVED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_ACTIONGROUP_ACTION_STATE_CHANGED :: "action-state-changed"
 ActionGroupActionStateChangedCallback :: #type proc "c" (
 	self: ^ActionGroup,
@@ -28537,18 +29481,66 @@ ActionGroupActionStateChangedCallback :: #type proc "c" (
 	value: glib.Variant,
 	user_data: rawptr,
 )
+action_group_on_action_state_changed :: #force_inline proc "c" (
+	instance: ^ActionGroup,
+	c_handler: ActionGroupActionStateChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_ACTIONGROUP_ACTION_STATE_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_DBUSOBJECT_INTERFACE_ADDED :: "interface-added"
 DBusObjectInterfaceAddedCallback :: #type proc "c" (
 	self: ^DBusObject,
 	interface: DBusInterface,
 	user_data: rawptr,
 )
+d_bus_object_on_interface_added :: #force_inline proc "c" (
+	instance: ^DBusObject,
+	c_handler: DBusObjectInterfaceAddedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_DBUSOBJECT_INTERFACE_ADDED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_DBUSOBJECT_INTERFACE_REMOVED :: "interface-removed"
 DBusObjectInterfaceRemovedCallback :: #type proc "c" (
 	self: ^DBusObject,
 	interface: DBusInterface,
 	user_data: rawptr,
 )
+d_bus_object_on_interface_removed :: #force_inline proc "c" (
+	instance: ^DBusObject,
+	c_handler: DBusObjectInterfaceRemovedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_DBUSOBJECT_INTERFACE_REMOVED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_DBUSOBJECTMANAGER_INTERFACE_ADDED :: "interface-added"
 DBusObjectManagerInterfaceAddedCallback :: #type proc "c" (
 	self: ^DBusObjectManager,
@@ -28556,6 +29548,22 @@ DBusObjectManagerInterfaceAddedCallback :: #type proc "c" (
 	interface: DBusInterface,
 	user_data: rawptr,
 )
+d_bus_object_manager_on_interface_added :: #force_inline proc "c" (
+	instance: ^DBusObjectManager,
+	c_handler: DBusObjectManagerInterfaceAddedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_DBUSOBJECTMANAGER_INTERFACE_ADDED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_DBUSOBJECTMANAGER_INTERFACE_REMOVED :: "interface-removed"
 DBusObjectManagerInterfaceRemovedCallback :: #type proc "c" (
 	self: ^DBusObjectManager,
@@ -28563,26 +29571,138 @@ DBusObjectManagerInterfaceRemovedCallback :: #type proc "c" (
 	interface: DBusInterface,
 	user_data: rawptr,
 )
+d_bus_object_manager_on_interface_removed :: #force_inline proc "c" (
+	instance: ^DBusObjectManager,
+	c_handler: DBusObjectManagerInterfaceRemovedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_DBUSOBJECTMANAGER_INTERFACE_REMOVED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_DBUSOBJECTMANAGER_OBJECT_ADDED :: "object-added"
 DBusObjectManagerObjectAddedCallback :: #type proc "c" (
 	self: ^DBusObjectManager,
 	object: DBusObject,
 	user_data: rawptr,
 )
+d_bus_object_manager_on_object_added :: #force_inline proc "c" (
+	instance: ^DBusObjectManager,
+	c_handler: DBusObjectManagerObjectAddedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_DBUSOBJECTMANAGER_OBJECT_ADDED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_DBUSOBJECTMANAGER_OBJECT_REMOVED :: "object-removed"
 DBusObjectManagerObjectRemovedCallback :: #type proc "c" (
 	self: ^DBusObjectManager,
 	object: DBusObject,
 	user_data: rawptr,
 )
+d_bus_object_manager_on_object_removed :: #force_inline proc "c" (
+	instance: ^DBusObjectManager,
+	c_handler: DBusObjectManagerObjectRemovedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_DBUSOBJECTMANAGER_OBJECT_REMOVED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_DRIVE_CHANGED :: "changed"
 DriveChangedCallback :: #type proc "c" (self: ^Drive, user_data: rawptr)
+drive_on_changed :: #force_inline proc "c" (
+	instance: ^Drive,
+	c_handler: DriveChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_DRIVE_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_DRIVE_DISCONNECTED :: "disconnected"
 DriveDisconnectedCallback :: #type proc "c" (self: ^Drive, user_data: rawptr)
+drive_on_disconnected :: #force_inline proc "c" (
+	instance: ^Drive,
+	c_handler: DriveDisconnectedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_DRIVE_DISCONNECTED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_DRIVE_EJECT_BUTTON :: "eject-button"
 DriveEjectButtonCallback :: #type proc "c" (self: ^Drive, user_data: rawptr)
+drive_on_eject_button :: #force_inline proc "c" (
+	instance: ^Drive,
+	c_handler: DriveEjectButtonCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_DRIVE_EJECT_BUTTON,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_DRIVE_STOP_BUTTON :: "stop-button"
 DriveStopButtonCallback :: #type proc "c" (self: ^Drive, user_data: rawptr)
+drive_on_stop_button :: #force_inline proc "c" (
+	instance: ^Drive,
+	c_handler: DriveStopButtonCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_DRIVE_STOP_BUTTON,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_DTLSCONNECTION_ACCEPT_CERTIFICATE :: "accept-certificate"
 DtlsConnectionAcceptCertificateCallback :: #type proc "c" (
 	self: ^DtlsConnection,
@@ -28590,6 +29710,22 @@ DtlsConnectionAcceptCertificateCallback :: #type proc "c" (
 	errors: TlsCertificateFlags,
 	user_data: rawptr,
 ) -> b32
+dtls_connection_on_accept_certificate :: #force_inline proc "c" (
+	instance: ^DtlsConnection,
+	c_handler: DtlsConnectionAcceptCertificateCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_DTLSCONNECTION_ACCEPT_CERTIFICATE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_LISTMODEL_ITEMS_CHANGED :: "items-changed"
 ListModelItemsChangedCallback :: #type proc "c" (
 	self: ^ListModel,
@@ -28598,28 +29734,156 @@ ListModelItemsChangedCallback :: #type proc "c" (
 	added: c.uint,
 	user_data: rawptr,
 )
+list_model_on_items_changed :: #force_inline proc "c" (
+	instance: ^ListModel,
+	c_handler: ListModelItemsChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_LISTMODEL_ITEMS_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_MEMORYMONITOR_LOW_MEMORY_WARNING :: "low-memory-warning"
 MemoryMonitorLowMemoryWarningCallback :: #type proc "c" (
 	self: ^MemoryMonitor,
 	level: MemoryMonitorWarningLevel,
 	user_data: rawptr,
 )
+memory_monitor_on_low_memory_warning :: #force_inline proc "c" (
+	instance: ^MemoryMonitor,
+	c_handler: MemoryMonitorLowMemoryWarningCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_MEMORYMONITOR_LOW_MEMORY_WARNING,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_MOUNT_CHANGED :: "changed"
 MountChangedCallback :: #type proc "c" (self: ^Mount, user_data: rawptr)
+mount_on_changed :: #force_inline proc "c" (
+	instance: ^Mount,
+	c_handler: MountChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_MOUNT_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_MOUNT_PRE_UNMOUNT :: "pre-unmount"
 MountPreUnmountCallback :: #type proc "c" (self: ^Mount, user_data: rawptr)
+mount_on_pre_unmount :: #force_inline proc "c" (
+	instance: ^Mount,
+	c_handler: MountPreUnmountCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_MOUNT_PRE_UNMOUNT,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_MOUNT_UNMOUNTED :: "unmounted"
 MountUnmountedCallback :: #type proc "c" (self: ^Mount, user_data: rawptr)
+mount_on_unmounted :: #force_inline proc "c" (
+	instance: ^Mount,
+	c_handler: MountUnmountedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_MOUNT_UNMOUNTED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_NETWORKMONITOR_NETWORK_CHANGED :: "network-changed"
 NetworkMonitorNetworkChangedCallback :: #type proc "c" (
 	self: ^NetworkMonitor,
 	network_available: b32,
 	user_data: rawptr,
 )
+network_monitor_on_network_changed :: #force_inline proc "c" (
+	instance: ^NetworkMonitor,
+	c_handler: NetworkMonitorNetworkChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_NETWORKMONITOR_NETWORK_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_VOLUME_CHANGED :: "changed"
 VolumeChangedCallback :: #type proc "c" (self: ^Volume, user_data: rawptr)
+volume_on_changed :: #force_inline proc "c" (
+	instance: ^Volume,
+	c_handler: VolumeChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_VOLUME_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_VOLUME_REMOVED :: "removed"
 VolumeRemovedCallback :: #type proc "c" (self: ^Volume, user_data: rawptr)
+volume_on_removed :: #force_inline proc "c" (
+	instance: ^Volume,
+	c_handler: VolumeRemovedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_VOLUME_REMOVED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 PROP_APPLICATION_ACTION_GROUP :: "action-group"
 PROP_APPLICATION_APPLICATION_ID :: "application-id"
 PROP_APPLICATION_FLAGS :: "flags"
@@ -28897,3 +30161,686 @@ PROP_TLSCLIENTCONNECTION_USE_SSL3 :: "use-ssl3"
 PROP_TLSCLIENTCONNECTION_VALIDATION_FLAGS :: "validation-flags"
 PROP_TLSFILEDATABASE_ANCHORS :: "anchors"
 PROP_TLSSERVERCONNECTION_AUTHENTICATION_MODE :: "authentication-mode"
+as_app_info_monitor :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^AppInfoMonitor {return gobject.type_cast(
+		AppInfoMonitor,
+		instance,
+		app_info_monitor_get_type,
+	)}
+as_app_launch_context :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^AppLaunchContext {return gobject.type_cast(
+		AppLaunchContext,
+		instance,
+		app_launch_context_get_type,
+	)}
+as_application :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Application {return gobject.type_cast(Application, instance, application_get_type)}
+as_application_command_line :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ApplicationCommandLine {return gobject.type_cast(
+		ApplicationCommandLine,
+		instance,
+		application_command_line_get_type,
+	)}
+as_buffered_input_stream :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^BufferedInputStream {return gobject.type_cast(
+		BufferedInputStream,
+		instance,
+		buffered_input_stream_get_type,
+	)}
+as_buffered_output_stream :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^BufferedOutputStream {return gobject.type_cast(
+		BufferedOutputStream,
+		instance,
+		buffered_output_stream_get_type,
+	)}
+as_bytes_icon :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^BytesIcon {return gobject.type_cast(BytesIcon, instance, bytes_icon_get_type)}
+as_cancellable :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Cancellable {return gobject.type_cast(Cancellable, instance, cancellable_get_type)}
+as_charset_converter :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^CharsetConverter {return gobject.type_cast(
+		CharsetConverter,
+		instance,
+		charset_converter_get_type,
+	)}
+as_converter_input_stream :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ConverterInputStream {return gobject.type_cast(
+		ConverterInputStream,
+		instance,
+		converter_input_stream_get_type,
+	)}
+as_converter_output_stream :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ConverterOutputStream {return gobject.type_cast(
+		ConverterOutputStream,
+		instance,
+		converter_output_stream_get_type,
+	)}
+as_credentials :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Credentials {return gobject.type_cast(Credentials, instance, credentials_get_type)}
+as_d_bus_action_group :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^DBusActionGroup {return gobject.type_cast(
+		DBusActionGroup,
+		instance,
+		dbus_action_group_get_type,
+	)}
+as_d_bus_auth_observer :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^DBusAuthObserver {return gobject.type_cast(
+		DBusAuthObserver,
+		instance,
+		dbus_auth_observer_get_type,
+	)}
+as_d_bus_connection :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^DBusConnection {return gobject.type_cast(DBusConnection, instance, dbus_connection_get_type)}
+as_d_bus_interface_skeleton :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^DBusInterfaceSkeleton {return gobject.type_cast(
+		DBusInterfaceSkeleton,
+		instance,
+		dbus_interface_skeleton_get_type,
+	)}
+as_d_bus_menu_model :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^DBusMenuModel {return gobject.type_cast(DBusMenuModel, instance, dbus_menu_model_get_type)}
+as_d_bus_message :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^DBusMessage {return gobject.type_cast(DBusMessage, instance, dbus_message_get_type)}
+as_d_bus_method_invocation :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^DBusMethodInvocation {return gobject.type_cast(
+		DBusMethodInvocation,
+		instance,
+		dbus_method_invocation_get_type,
+	)}
+as_d_bus_object_manager_client :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^DBusObjectManagerClient {return gobject.type_cast(
+		DBusObjectManagerClient,
+		instance,
+		dbus_object_manager_client_get_type,
+	)}
+as_d_bus_object_manager_server :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^DBusObjectManagerServer {return gobject.type_cast(
+		DBusObjectManagerServer,
+		instance,
+		dbus_object_manager_server_get_type,
+	)}
+as_d_bus_object_proxy :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^DBusObjectProxy {return gobject.type_cast(
+		DBusObjectProxy,
+		instance,
+		dbus_object_proxy_get_type,
+	)}
+as_d_bus_object_skeleton :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^DBusObjectSkeleton {return gobject.type_cast(
+		DBusObjectSkeleton,
+		instance,
+		dbus_object_skeleton_get_type,
+	)}
+as_d_bus_proxy :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^DBusProxy {return gobject.type_cast(DBusProxy, instance, dbus_proxy_get_type)}
+as_d_bus_server :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^DBusServer {return gobject.type_cast(DBusServer, instance, dbus_server_get_type)}
+as_data_input_stream :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^DataInputStream {return gobject.type_cast(
+		DataInputStream,
+		instance,
+		data_input_stream_get_type,
+	)}
+as_data_output_stream :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^DataOutputStream {return gobject.type_cast(
+		DataOutputStream,
+		instance,
+		data_output_stream_get_type,
+	)}
+as_debug_controller_d_bus :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^DebugControllerDBus {return gobject.type_cast(
+		DebugControllerDBus,
+		instance,
+		debug_controller_dbus_get_type,
+	)}
+as_emblem :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Emblem {return gobject.type_cast(Emblem, instance, emblem_get_type)}
+as_emblemed_icon :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^EmblemedIcon {return gobject.type_cast(EmblemedIcon, instance, emblemed_icon_get_type)}
+as_file_enumerator :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^FileEnumerator {return gobject.type_cast(FileEnumerator, instance, file_enumerator_get_type)}
+as_file_io_stream :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^FileIOStream {return gobject.type_cast(FileIOStream, instance, file_io_stream_get_type)}
+as_file_icon :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^FileIcon {return gobject.type_cast(FileIcon, instance, file_icon_get_type)}
+as_file_info :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^FileInfo {return gobject.type_cast(FileInfo, instance, file_info_get_type)}
+as_file_input_stream :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^FileInputStream {return gobject.type_cast(
+		FileInputStream,
+		instance,
+		file_input_stream_get_type,
+	)}
+as_file_monitor :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^FileMonitor {return gobject.type_cast(FileMonitor, instance, file_monitor_get_type)}
+as_file_output_stream :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^FileOutputStream {return gobject.type_cast(
+		FileOutputStream,
+		instance,
+		file_output_stream_get_type,
+	)}
+as_filename_completer :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^FilenameCompleter {return gobject.type_cast(
+		FilenameCompleter,
+		instance,
+		filename_completer_get_type,
+	)}
+as_filter_input_stream :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^FilterInputStream {return gobject.type_cast(
+		FilterInputStream,
+		instance,
+		filter_input_stream_get_type,
+	)}
+as_filter_output_stream :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^FilterOutputStream {return gobject.type_cast(
+		FilterOutputStream,
+		instance,
+		filter_output_stream_get_type,
+	)}
+as_io_module :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^IOModule {return gobject.type_cast(IOModule, instance, io_module_get_type)}
+as_io_stream :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^IOStream {return gobject.type_cast(IOStream, instance, io_stream_get_type)}
+as_ip_tos_message :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^IPTosMessage {return gobject.type_cast(IPTosMessage, instance, ip_tos_message_get_type)}
+as_i_pv6_tclass_message :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^IPv6TclassMessage {return gobject.type_cast(
+		IPv6TclassMessage,
+		instance,
+		ipv6_tclass_message_get_type,
+	)}
+as_inet_address :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^InetAddress {return gobject.type_cast(InetAddress, instance, inet_address_get_type)}
+as_inet_address_mask :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^InetAddressMask {return gobject.type_cast(
+		InetAddressMask,
+		instance,
+		inet_address_mask_get_type,
+	)}
+as_inet_socket_address :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^InetSocketAddress {return gobject.type_cast(
+		InetSocketAddress,
+		instance,
+		inet_socket_address_get_type,
+	)}
+as_input_stream :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^InputStream {return gobject.type_cast(InputStream, instance, input_stream_get_type)}
+as_list_store :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ListStore {return gobject.type_cast(ListStore, instance, list_store_get_type)}
+as_memory_input_stream :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^MemoryInputStream {return gobject.type_cast(
+		MemoryInputStream,
+		instance,
+		memory_input_stream_get_type,
+	)}
+as_memory_output_stream :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^MemoryOutputStream {return gobject.type_cast(
+		MemoryOutputStream,
+		instance,
+		memory_output_stream_get_type,
+	)}
+as_menu :: #force_inline proc "contextless" (instance: rawptr) -> ^Menu {return gobject.type_cast(
+		Menu,
+		instance,
+		menu_get_type,
+	)}
+as_menu_attribute_iter :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^MenuAttributeIter {return gobject.type_cast(
+		MenuAttributeIter,
+		instance,
+		menu_attribute_iter_get_type,
+	)}
+as_menu_item :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^MenuItem {return gobject.type_cast(MenuItem, instance, menu_item_get_type)}
+as_menu_link_iter :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^MenuLinkIter {return gobject.type_cast(MenuLinkIter, instance, menu_link_iter_get_type)}
+as_menu_model :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^MenuModel {return gobject.type_cast(MenuModel, instance, menu_model_get_type)}
+as_mount_operation :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^MountOperation {return gobject.type_cast(MountOperation, instance, mount_operation_get_type)}
+as_native_socket_address :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^NativeSocketAddress {return gobject.type_cast(
+		NativeSocketAddress,
+		instance,
+		native_socket_address_get_type,
+	)}
+as_native_volume_monitor :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^NativeVolumeMonitor {return gobject.type_cast(
+		NativeVolumeMonitor,
+		instance,
+		native_volume_monitor_get_type,
+	)}
+as_network_address :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^NetworkAddress {return gobject.type_cast(NetworkAddress, instance, network_address_get_type)}
+as_network_service :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^NetworkService {return gobject.type_cast(NetworkService, instance, network_service_get_type)}
+as_notification :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Notification {return gobject.type_cast(Notification, instance, notification_get_type)}
+as_output_stream :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^OutputStream {return gobject.type_cast(OutputStream, instance, output_stream_get_type)}
+as_permission :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Permission {return gobject.type_cast(Permission, instance, permission_get_type)}
+as_property_action :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^PropertyAction {return gobject.type_cast(PropertyAction, instance, property_action_get_type)}
+as_proxy_address :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ProxyAddress {return gobject.type_cast(ProxyAddress, instance, proxy_address_get_type)}
+as_proxy_address_enumerator :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ProxyAddressEnumerator {return gobject.type_cast(
+		ProxyAddressEnumerator,
+		instance,
+		proxy_address_enumerator_get_type,
+	)}
+as_resolver :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Resolver {return gobject.type_cast(Resolver, instance, resolver_get_type)}
+as_settings :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Settings {return gobject.type_cast(Settings, instance, settings_get_type)}
+as_settings_backend :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^SettingsBackend {return gobject.type_cast(
+		SettingsBackend,
+		instance,
+		settings_backend_get_type,
+	)}
+as_simple_action :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^SimpleAction {return gobject.type_cast(SimpleAction, instance, simple_action_get_type)}
+as_simple_action_group :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^SimpleActionGroup {return gobject.type_cast(
+		SimpleActionGroup,
+		instance,
+		simple_action_group_get_type,
+	)}
+as_simple_async_result :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^SimpleAsyncResult {return gobject.type_cast(
+		SimpleAsyncResult,
+		instance,
+		simple_async_result_get_type,
+	)}
+as_simple_io_stream :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^SimpleIOStream {return gobject.type_cast(
+		SimpleIOStream,
+		instance,
+		simple_io_stream_get_type,
+	)}
+as_simple_permission :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^SimplePermission {return gobject.type_cast(
+		SimplePermission,
+		instance,
+		simple_permission_get_type,
+	)}
+as_simple_proxy_resolver :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^SimpleProxyResolver {return gobject.type_cast(
+		SimpleProxyResolver,
+		instance,
+		simple_proxy_resolver_get_type,
+	)}
+as_socket :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Socket {return gobject.type_cast(Socket, instance, socket_get_type)}
+as_socket_address :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^SocketAddress {return gobject.type_cast(SocketAddress, instance, socket_address_get_type)}
+as_socket_address_enumerator :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^SocketAddressEnumerator {return gobject.type_cast(
+		SocketAddressEnumerator,
+		instance,
+		socket_address_enumerator_get_type,
+	)}
+as_socket_client :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^SocketClient {return gobject.type_cast(SocketClient, instance, socket_client_get_type)}
+as_socket_connection :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^SocketConnection {return gobject.type_cast(
+		SocketConnection,
+		instance,
+		socket_connection_get_type,
+	)}
+as_socket_control_message :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^SocketControlMessage {return gobject.type_cast(
+		SocketControlMessage,
+		instance,
+		socket_control_message_get_type,
+	)}
+as_socket_listener :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^SocketListener {return gobject.type_cast(SocketListener, instance, socket_listener_get_type)}
+as_socket_service :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^SocketService {return gobject.type_cast(SocketService, instance, socket_service_get_type)}
+as_subprocess :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Subprocess {return gobject.type_cast(Subprocess, instance, subprocess_get_type)}
+as_subprocess_launcher :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^SubprocessLauncher {return gobject.type_cast(
+		SubprocessLauncher,
+		instance,
+		subprocess_launcher_get_type,
+	)}
+as_task :: #force_inline proc "contextless" (instance: rawptr) -> ^Task {return gobject.type_cast(
+		Task,
+		instance,
+		task_get_type,
+	)}
+as_tcp_connection :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^TcpConnection {return gobject.type_cast(TcpConnection, instance, tcp_connection_get_type)}
+as_tcp_wrapper_connection :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^TcpWrapperConnection {return gobject.type_cast(
+		TcpWrapperConnection,
+		instance,
+		tcp_wrapper_connection_get_type,
+	)}
+as_test_d_bus :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^TestDBus {return gobject.type_cast(TestDBus, instance, test_dbus_get_type)}
+as_themed_icon :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ThemedIcon {return gobject.type_cast(ThemedIcon, instance, themed_icon_get_type)}
+as_threaded_resolver :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ThreadedResolver {return gobject.type_cast(
+		ThreadedResolver,
+		instance,
+		threaded_resolver_get_type,
+	)}
+as_threaded_socket_service :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ThreadedSocketService {return gobject.type_cast(
+		ThreadedSocketService,
+		instance,
+		threaded_socket_service_get_type,
+	)}
+as_tls_certificate :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^TlsCertificate {return gobject.type_cast(TlsCertificate, instance, tls_certificate_get_type)}
+as_tls_connection :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^TlsConnection {return gobject.type_cast(TlsConnection, instance, tls_connection_get_type)}
+as_tls_database :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^TlsDatabase {return gobject.type_cast(TlsDatabase, instance, tls_database_get_type)}
+as_tls_interaction :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^TlsInteraction {return gobject.type_cast(TlsInteraction, instance, tls_interaction_get_type)}
+as_tls_password :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^TlsPassword {return gobject.type_cast(TlsPassword, instance, tls_password_get_type)}
+as_unix_connection :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^UnixConnection {return gobject.type_cast(UnixConnection, instance, unix_connection_get_type)}
+as_unix_credentials_message :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^UnixCredentialsMessage {return gobject.type_cast(
+		UnixCredentialsMessage,
+		instance,
+		unix_credentials_message_get_type,
+	)}
+as_unix_fd_list :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^UnixFDList {return gobject.type_cast(UnixFDList, instance, unix_fd_list_get_type)}
+as_unix_socket_address :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^UnixSocketAddress {return gobject.type_cast(
+		UnixSocketAddress,
+		instance,
+		unix_socket_address_get_type,
+	)}
+as_vfs :: #force_inline proc "contextless" (instance: rawptr) -> ^Vfs {return gobject.type_cast(
+		Vfs,
+		instance,
+		vfs_get_type,
+	)}
+as_volume_monitor :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^VolumeMonitor {return gobject.type_cast(VolumeMonitor, instance, volume_monitor_get_type)}
+as_zlib_compressor :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ZlibCompressor {return gobject.type_cast(ZlibCompressor, instance, zlib_compressor_get_type)}
+as_zlib_decompressor :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ZlibDecompressor {return gobject.type_cast(
+		ZlibDecompressor,
+		instance,
+		zlib_decompressor_get_type,
+	)}
+as_action :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Action {return gobject.type_cast(Action, instance, action_get_type)}
+as_action_group :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ActionGroup {return gobject.type_cast(ActionGroup, instance, action_group_get_type)}
+as_action_map :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ActionMap {return gobject.type_cast(ActionMap, instance, action_map_get_type)}
+as_app_info :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^AppInfo {return gobject.type_cast(AppInfo, instance, app_info_get_type)}
+as_async_initable :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^AsyncInitable {return gobject.type_cast(AsyncInitable, instance, async_initable_get_type)}
+as_async_result :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^AsyncResult {return gobject.type_cast(AsyncResult, instance, async_result_get_type)}
+as_converter :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Converter {return gobject.type_cast(Converter, instance, converter_get_type)}
+as_d_bus_interface :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^DBusInterface {return gobject.type_cast(DBusInterface, instance, dbus_interface_get_type)}
+as_d_bus_object :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^DBusObject {return gobject.type_cast(DBusObject, instance, dbus_object_get_type)}
+as_d_bus_object_manager :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^DBusObjectManager {return gobject.type_cast(
+		DBusObjectManager,
+		instance,
+		dbus_object_manager_get_type,
+	)}
+as_datagram_based :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^DatagramBased {return gobject.type_cast(DatagramBased, instance, datagram_based_get_type)}
+as_debug_controller :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^DebugController {return gobject.type_cast(
+		DebugController,
+		instance,
+		debug_controller_get_type,
+	)}
+as_drive :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Drive {return gobject.type_cast(Drive, instance, drive_get_type)}
+as_dtls_client_connection :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^DtlsClientConnection {return gobject.type_cast(
+		DtlsClientConnection,
+		instance,
+		dtls_client_connection_get_type,
+	)}
+as_dtls_connection :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^DtlsConnection {return gobject.type_cast(DtlsConnection, instance, dtls_connection_get_type)}
+as_dtls_server_connection :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^DtlsServerConnection {return gobject.type_cast(
+		DtlsServerConnection,
+		instance,
+		dtls_server_connection_get_type,
+	)}
+as_file :: #force_inline proc "contextless" (instance: rawptr) -> ^File {return gobject.type_cast(
+		File,
+		instance,
+		file_get_type,
+	)}
+as_icon :: #force_inline proc "contextless" (instance: rawptr) -> ^Icon {return gobject.type_cast(
+		Icon,
+		instance,
+		icon_get_type,
+	)}
+as_initable :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Initable {return gobject.type_cast(Initable, instance, initable_get_type)}
+as_list_model :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ListModel {return gobject.type_cast(ListModel, instance, list_model_get_type)}
+as_loadable_icon :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^LoadableIcon {return gobject.type_cast(LoadableIcon, instance, loadable_icon_get_type)}
+as_memory_monitor :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^MemoryMonitor {return gobject.type_cast(MemoryMonitor, instance, memory_monitor_get_type)}
+as_mount :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Mount {return gobject.type_cast(Mount, instance, mount_get_type)}
+as_network_monitor :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^NetworkMonitor {return gobject.type_cast(NetworkMonitor, instance, network_monitor_get_type)}
+as_pollable_input_stream :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^PollableInputStream {return gobject.type_cast(
+		PollableInputStream,
+		instance,
+		pollable_input_stream_get_type,
+	)}
+as_pollable_output_stream :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^PollableOutputStream {return gobject.type_cast(
+		PollableOutputStream,
+		instance,
+		pollable_output_stream_get_type,
+	)}
+as_power_profile_monitor :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^PowerProfileMonitor {return gobject.type_cast(
+		PowerProfileMonitor,
+		instance,
+		power_profile_monitor_get_type,
+	)}
+as_proxy :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Proxy {return gobject.type_cast(Proxy, instance, proxy_get_type)}
+as_proxy_resolver :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ProxyResolver {return gobject.type_cast(ProxyResolver, instance, proxy_resolver_get_type)}
+as_remote_action_group :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^RemoteActionGroup {return gobject.type_cast(
+		RemoteActionGroup,
+		instance,
+		remote_action_group_get_type,
+	)}
+as_seekable :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Seekable {return gobject.type_cast(Seekable, instance, seekable_get_type)}
+as_socket_connectable :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^SocketConnectable {return gobject.type_cast(
+		SocketConnectable,
+		instance,
+		socket_connectable_get_type,
+	)}
+as_tls_backend :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^TlsBackend {return gobject.type_cast(TlsBackend, instance, tls_backend_get_type)}
+as_tls_client_connection :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^TlsClientConnection {return gobject.type_cast(
+		TlsClientConnection,
+		instance,
+		tls_client_connection_get_type,
+	)}
+as_tls_file_database :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^TlsFileDatabase {return gobject.type_cast(
+		TlsFileDatabase,
+		instance,
+		tls_file_database_get_type,
+	)}
+as_tls_server_connection :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^TlsServerConnection {return gobject.type_cast(
+		TlsServerConnection,
+		instance,
+		tls_server_connection_get_type,
+	)}
+as_volume :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Volume {return gobject.type_cast(Volume, instance, volume_get_type)}

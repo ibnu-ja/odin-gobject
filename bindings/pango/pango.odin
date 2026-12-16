@@ -5462,3 +5462,35 @@ PROP_FONTFAMILY_N_ITEMS :: "n-items"
 PROP_FONTFAMILY_NAME :: "name"
 PROP_FONTMAP_ITEM_TYPE :: "item-type"
 PROP_FONTMAP_N_ITEMS :: "n-items"
+as_context :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Context {return gobject.type_cast(Context, instance, context_get_type)}
+as_coverage :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Coverage {return gobject.type_cast(Coverage, instance, coverage_get_type)}
+as_font :: #force_inline proc "contextless" (instance: rawptr) -> ^Font {return gobject.type_cast(
+		Font,
+		instance,
+		font_get_type,
+	)}
+as_font_face :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^FontFace {return gobject.type_cast(FontFace, instance, font_face_get_type)}
+as_font_family :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^FontFamily {return gobject.type_cast(FontFamily, instance, font_family_get_type)}
+as_font_map :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^FontMap {return gobject.type_cast(FontMap, instance, font_map_get_type)}
+as_fontset :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Fontset {return gobject.type_cast(Fontset, instance, fontset_get_type)}
+as_fontset_simple :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^FontsetSimple {return gobject.type_cast(FontsetSimple, instance, fontset_simple_get_type)}
+as_layout :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Layout {return gobject.type_cast(Layout, instance, layout_get_type)}
+as_renderer :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Renderer {return gobject.type_cast(Renderer, instance, renderer_get_type)}

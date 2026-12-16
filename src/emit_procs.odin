@@ -203,6 +203,7 @@ emit_get_type_decl :: proc(
 	c_id: string,
 	used: ^map[string]bool,
 	seen_links: ^map[string]bool,
+	get_type_map: ^map[string]string = nil,
 ) {
 	if len(c_id) == 0 || c_id == "intern" {
 		return
@@ -219,11 +220,20 @@ emit_get_type_decl :: proc(
 	}
 	used[odin_name] = true
 	seen_links[c_id] = true
+	if get_type_map != nil {
+		get_type_map[c_id] = odin_name
+	}
 	writer_linef(w, `@(link_name = "%s")`, c_id)
 	writer_linef(w, `%s :: proc() -> c.size_t ---`, odin_name)
 }
 
-emit_namespace_procs :: proc(w: ^Writer, r: ^Resolver, ns: Gir_Namespace, used: ^map[string]bool) {
+emit_namespace_procs :: proc(
+	w: ^Writer,
+	r: ^Resolver,
+	ns: Gir_Namespace,
+	used: ^map[string]bool,
+	get_type_map: ^map[string]string = nil,
+) {
 	has_lib := emit_foreign_import(w, r, ns)
 	if !has_lib {
 		return
@@ -274,7 +284,7 @@ emit_namespace_procs :: proc(w: ^Writer, r: ^Resolver, ns: Gir_Namespace, used: 
 		}
 	}
 	for cl in ns.classes {
-		emit_get_type_decl(w, r, ns, cl.glib_get_type, used, &seen_links)
+		emit_get_type_decl(w, r, ns, cl.glib_get_type, used, &seen_links, get_type_map)
 		for cb in cl.constructors {
 			emit_callable_decl(w, r, ns, cb, used, &seen_links)
 		}
@@ -286,7 +296,7 @@ emit_namespace_procs :: proc(w: ^Writer, r: ^Resolver, ns: Gir_Namespace, used: 
 		}
 	}
 	for iface in ns.interfaces {
-		emit_get_type_decl(w, r, ns, iface.glib_get_type, used, &seen_links)
+		emit_get_type_decl(w, r, ns, iface.glib_get_type, used, &seen_links, get_type_map)
 		for cb in iface.methods {
 			emit_callable_decl(w, r, ns, cb, used, &seen_links)
 		}

@@ -1687,6 +1687,22 @@ foreign lib {
 
 SIGNAL_PIXBUFLOADER_AREA_PREPARED :: "area-prepared"
 PixbufLoaderAreaPreparedCallback :: #type proc "c" (self: ^PixbufLoader, user_data: rawptr)
+pixbuf_loader_on_area_prepared :: #force_inline proc "c" (
+	instance: ^PixbufLoader,
+	c_handler: PixbufLoaderAreaPreparedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_PIXBUFLOADER_AREA_PREPARED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_PIXBUFLOADER_AREA_UPDATED :: "area-updated"
 PixbufLoaderAreaUpdatedCallback :: #type proc "c" (
 	self: ^PixbufLoader,
@@ -1696,8 +1712,40 @@ PixbufLoaderAreaUpdatedCallback :: #type proc "c" (
 	height: c.int,
 	user_data: rawptr,
 )
+pixbuf_loader_on_area_updated :: #force_inline proc "c" (
+	instance: ^PixbufLoader,
+	c_handler: PixbufLoaderAreaUpdatedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_PIXBUFLOADER_AREA_UPDATED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_PIXBUFLOADER_CLOSED :: "closed"
 PixbufLoaderClosedCallback :: #type proc "c" (self: ^PixbufLoader, user_data: rawptr)
+pixbuf_loader_on_closed :: #force_inline proc "c" (
+	instance: ^PixbufLoader,
+	c_handler: PixbufLoaderClosedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_PIXBUFLOADER_CLOSED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_PIXBUFLOADER_SIZE_PREPARED :: "size-prepared"
 PixbufLoaderSizePreparedCallback :: #type proc "c" (
 	self: ^PixbufLoader,
@@ -1705,6 +1753,22 @@ PixbufLoaderSizePreparedCallback :: #type proc "c" (
 	height: c.int,
 	user_data: rawptr,
 )
+pixbuf_loader_on_size_prepared :: #force_inline proc "c" (
+	instance: ^PixbufLoader,
+	c_handler: PixbufLoaderSizePreparedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_PIXBUFLOADER_SIZE_PREPARED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 PROP_PIXBUF_BITS_PER_SAMPLE :: "bits-per-sample"
 PROP_PIXBUF_COLORSPACE :: "colorspace"
 PROP_PIXBUF_HAS_ALPHA :: "has-alpha"
@@ -1715,3 +1779,40 @@ PROP_PIXBUF_PIXELS :: "pixels"
 PROP_PIXBUF_ROWSTRIDE :: "rowstride"
 PROP_PIXBUF_WIDTH :: "width"
 PROP_PIXBUFSIMPLEANIM_LOOP :: "loop"
+as_pixbuf :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Pixbuf {return gobject.type_cast(Pixbuf, instance, pixbuf_get_type)}
+as_pixbuf_animation :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^PixbufAnimation {return gobject.type_cast(
+		PixbufAnimation,
+		instance,
+		pixbuf_animation_get_type,
+	)}
+as_pixbuf_animation_iter :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^PixbufAnimationIter {return gobject.type_cast(
+		PixbufAnimationIter,
+		instance,
+		pixbuf_animation_iter_get_type,
+	)}
+as_pixbuf_loader :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^PixbufLoader {return gobject.type_cast(PixbufLoader, instance, pixbuf_loader_get_type)}
+as_pixbuf_non_anim :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^PixbufNonAnim {return gobject.type_cast(PixbufNonAnim, instance, pixbuf_non_anim_get_type)}
+as_pixbuf_simple_anim :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^PixbufSimpleAnim {return gobject.type_cast(
+		PixbufSimpleAnim,
+		instance,
+		pixbuf_simple_anim_get_type,
+	)}
+as_pixbuf_simple_anim_iter :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^PixbufSimpleAnimIter {return gobject.type_cast(
+		PixbufSimpleAnimIter,
+		instance,
+		pixbuf_simple_anim_iter_get_type,
+	)}

@@ -8869,66 +8869,498 @@ foreign lib {
 
 SIGNAL_CLIPBOARD_CHANGED :: "changed"
 ClipboardChangedCallback :: #type proc "c" (self: ^Clipboard, user_data: rawptr)
+clipboard_on_changed :: #force_inline proc "c" (
+	instance: ^Clipboard,
+	c_handler: ClipboardChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_CLIPBOARD_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_CONTENTPROVIDER_CONTENT_CHANGED :: "content-changed"
 ContentProviderContentChangedCallback :: #type proc "c" (self: ^ContentProvider, user_data: rawptr)
+content_provider_on_content_changed :: #force_inline proc "c" (
+	instance: ^ContentProvider,
+	c_handler: ContentProviderContentChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_CONTENTPROVIDER_CONTENT_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_DEVICE_CHANGED :: "changed"
 DeviceChangedCallback :: #type proc "c" (self: ^Device, user_data: rawptr)
+device_on_changed :: #force_inline proc "c" (
+	instance: ^Device,
+	c_handler: DeviceChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_DEVICE_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_DEVICE_TOOL_CHANGED :: "tool-changed"
 DeviceToolChangedCallback :: #type proc "c" (self: ^Device, tool: DeviceTool, user_data: rawptr)
+device_on_tool_changed :: #force_inline proc "c" (
+	instance: ^Device,
+	c_handler: DeviceToolChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_DEVICE_TOOL_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_DISPLAY_CLOSED :: "closed"
 DisplayClosedCallback :: #type proc "c" (self: ^Display, is_error: b32, user_data: rawptr)
+display_on_closed :: #force_inline proc "c" (
+	instance: ^Display,
+	c_handler: DisplayClosedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_DISPLAY_CLOSED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_DISPLAY_OPENED :: "opened"
 DisplayOpenedCallback :: #type proc "c" (self: ^Display, user_data: rawptr)
+display_on_opened :: #force_inline proc "c" (
+	instance: ^Display,
+	c_handler: DisplayOpenedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_DISPLAY_OPENED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_DISPLAY_SEAT_ADDED :: "seat-added"
 DisplaySeatAddedCallback :: #type proc "c" (self: ^Display, seat: Seat, user_data: rawptr)
+display_on_seat_added :: #force_inline proc "c" (
+	instance: ^Display,
+	c_handler: DisplaySeatAddedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_DISPLAY_SEAT_ADDED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_DISPLAY_SEAT_REMOVED :: "seat-removed"
 DisplaySeatRemovedCallback :: #type proc "c" (self: ^Display, seat: Seat, user_data: rawptr)
+display_on_seat_removed :: #force_inline proc "c" (
+	instance: ^Display,
+	c_handler: DisplaySeatRemovedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_DISPLAY_SEAT_REMOVED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_DISPLAY_SETTING_CHANGED :: "setting-changed"
 DisplaySettingChangedCallback :: #type proc "c" (
 	self: ^Display,
 	setting: cstring,
 	user_data: rawptr,
 )
+display_on_setting_changed :: #force_inline proc "c" (
+	instance: ^Display,
+	c_handler: DisplaySettingChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_DISPLAY_SETTING_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_DISPLAYMANAGER_DISPLAY_OPENED :: "display-opened"
 DisplayManagerDisplayOpenedCallback :: #type proc "c" (
 	self: ^DisplayManager,
 	display: Display,
 	user_data: rawptr,
 )
+display_manager_on_display_opened :: #force_inline proc "c" (
+	instance: ^DisplayManager,
+	c_handler: DisplayManagerDisplayOpenedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_DISPLAYMANAGER_DISPLAY_OPENED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_DRAG_CANCEL :: "cancel"
 DragCancelCallback :: #type proc "c" (self: ^Drag, reason: DragCancelReason, user_data: rawptr)
+drag_on_cancel :: #force_inline proc "c" (
+	instance: ^Drag,
+	c_handler: DragCancelCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_DRAG_CANCEL,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_DRAG_DND_FINISHED :: "dnd-finished"
 DragDndFinishedCallback :: #type proc "c" (self: ^Drag, user_data: rawptr)
+drag_on_dnd_finished :: #force_inline proc "c" (
+	instance: ^Drag,
+	c_handler: DragDndFinishedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_DRAG_DND_FINISHED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_DRAG_DROP_PERFORMED :: "drop-performed"
 DragDropPerformedCallback :: #type proc "c" (self: ^Drag, user_data: rawptr)
+drag_on_drop_performed :: #force_inline proc "c" (
+	instance: ^Drag,
+	c_handler: DragDropPerformedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_DRAG_DROP_PERFORMED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_FRAMECLOCK_AFTER_PAINT :: "after-paint"
 FrameClockAfterPaintCallback :: #type proc "c" (self: ^FrameClock, user_data: rawptr)
+frame_clock_on_after_paint :: #force_inline proc "c" (
+	instance: ^FrameClock,
+	c_handler: FrameClockAfterPaintCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_FRAMECLOCK_AFTER_PAINT,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_FRAMECLOCK_BEFORE_PAINT :: "before-paint"
 FrameClockBeforePaintCallback :: #type proc "c" (self: ^FrameClock, user_data: rawptr)
+frame_clock_on_before_paint :: #force_inline proc "c" (
+	instance: ^FrameClock,
+	c_handler: FrameClockBeforePaintCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_FRAMECLOCK_BEFORE_PAINT,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_FRAMECLOCK_FLUSH_EVENTS :: "flush-events"
 FrameClockFlushEventsCallback :: #type proc "c" (self: ^FrameClock, user_data: rawptr)
+frame_clock_on_flush_events :: #force_inline proc "c" (
+	instance: ^FrameClock,
+	c_handler: FrameClockFlushEventsCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_FRAMECLOCK_FLUSH_EVENTS,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_FRAMECLOCK_LAYOUT :: "layout"
 FrameClockLayoutCallback :: #type proc "c" (self: ^FrameClock, user_data: rawptr)
+frame_clock_on_layout :: #force_inline proc "c" (
+	instance: ^FrameClock,
+	c_handler: FrameClockLayoutCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_FRAMECLOCK_LAYOUT,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_FRAMECLOCK_PAINT :: "paint"
 FrameClockPaintCallback :: #type proc "c" (self: ^FrameClock, user_data: rawptr)
+frame_clock_on_paint :: #force_inline proc "c" (
+	instance: ^FrameClock,
+	c_handler: FrameClockPaintCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_FRAMECLOCK_PAINT,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_FRAMECLOCK_RESUME_EVENTS :: "resume-events"
 FrameClockResumeEventsCallback :: #type proc "c" (self: ^FrameClock, user_data: rawptr)
+frame_clock_on_resume_events :: #force_inline proc "c" (
+	instance: ^FrameClock,
+	c_handler: FrameClockResumeEventsCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_FRAMECLOCK_RESUME_EVENTS,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_FRAMECLOCK_UPDATE :: "update"
 FrameClockUpdateCallback :: #type proc "c" (self: ^FrameClock, user_data: rawptr)
+frame_clock_on_update :: #force_inline proc "c" (
+	instance: ^FrameClock,
+	c_handler: FrameClockUpdateCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_FRAMECLOCK_UPDATE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_MONITOR_INVALIDATE :: "invalidate"
 MonitorInvalidateCallback :: #type proc "c" (self: ^Monitor, user_data: rawptr)
+monitor_on_invalidate :: #force_inline proc "c" (
+	instance: ^Monitor,
+	c_handler: MonitorInvalidateCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_MONITOR_INVALIDATE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_SEAT_DEVICE_ADDED :: "device-added"
 SeatDeviceAddedCallback :: #type proc "c" (self: ^Seat, device: Device, user_data: rawptr)
+seat_on_device_added :: #force_inline proc "c" (
+	instance: ^Seat,
+	c_handler: SeatDeviceAddedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_SEAT_DEVICE_ADDED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_SEAT_DEVICE_REMOVED :: "device-removed"
 SeatDeviceRemovedCallback :: #type proc "c" (self: ^Seat, device: Device, user_data: rawptr)
+seat_on_device_removed :: #force_inline proc "c" (
+	instance: ^Seat,
+	c_handler: SeatDeviceRemovedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_SEAT_DEVICE_REMOVED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_SEAT_TOOL_ADDED :: "tool-added"
 SeatToolAddedCallback :: #type proc "c" (self: ^Seat, tool: DeviceTool, user_data: rawptr)
+seat_on_tool_added :: #force_inline proc "c" (
+	instance: ^Seat,
+	c_handler: SeatToolAddedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_SEAT_TOOL_ADDED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_SEAT_TOOL_REMOVED :: "tool-removed"
 SeatToolRemovedCallback :: #type proc "c" (self: ^Seat, tool: DeviceTool, user_data: rawptr)
+seat_on_tool_removed :: #force_inline proc "c" (
+	instance: ^Seat,
+	c_handler: SeatToolRemovedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_SEAT_TOOL_REMOVED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_SURFACE_ENTER_MONITOR :: "enter-monitor"
 SurfaceEnterMonitorCallback :: #type proc "c" (self: ^Surface, monitor: Monitor, user_data: rawptr)
+surface_on_enter_monitor :: #force_inline proc "c" (
+	instance: ^Surface,
+	c_handler: SurfaceEnterMonitorCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_SURFACE_ENTER_MONITOR,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_SURFACE_EVENT :: "event"
 SurfaceEventCallback :: #type proc "c" (self: ^Surface, event: ^Event, user_data: rawptr) -> b32
+surface_on_event :: #force_inline proc "c" (
+	instance: ^Surface,
+	c_handler: SurfaceEventCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_SURFACE_EVENT,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_SURFACE_LAYOUT :: "layout"
 SurfaceLayoutCallback :: #type proc "c" (
 	self: ^Surface,
@@ -8936,32 +9368,160 @@ SurfaceLayoutCallback :: #type proc "c" (
 	height: c.int,
 	user_data: rawptr,
 )
+surface_on_layout :: #force_inline proc "c" (
+	instance: ^Surface,
+	c_handler: SurfaceLayoutCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_SURFACE_LAYOUT,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_SURFACE_LEAVE_MONITOR :: "leave-monitor"
 SurfaceLeaveMonitorCallback :: #type proc "c" (self: ^Surface, monitor: Monitor, user_data: rawptr)
+surface_on_leave_monitor :: #force_inline proc "c" (
+	instance: ^Surface,
+	c_handler: SurfaceLeaveMonitorCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_SURFACE_LEAVE_MONITOR,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_SURFACE_RENDER :: "render"
 SurfaceRenderCallback :: #type proc "c" (
 	self: ^Surface,
 	region: cairo.Region,
 	user_data: rawptr,
 ) -> b32
+surface_on_render :: #force_inline proc "c" (
+	instance: ^Surface,
+	c_handler: SurfaceRenderCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_SURFACE_RENDER,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_VULKANCONTEXT_IMAGES_UPDATED :: "images-updated"
 VulkanContextImagesUpdatedCallback :: #type proc "c" (self: ^VulkanContext, user_data: rawptr)
+vulkan_context_on_images_updated :: #force_inline proc "c" (
+	instance: ^VulkanContext,
+	c_handler: VulkanContextImagesUpdatedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_VULKANCONTEXT_IMAGES_UPDATED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_DRAGSURFACE_COMPUTE_SIZE :: "compute-size"
 DragSurfaceComputeSizeCallback :: #type proc "c" (
 	self: ^DragSurface,
 	size: DragSurfaceSize,
 	user_data: rawptr,
 )
+drag_surface_on_compute_size :: #force_inline proc "c" (
+	instance: ^DragSurface,
+	c_handler: DragSurfaceComputeSizeCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_DRAGSURFACE_COMPUTE_SIZE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_PAINTABLE_INVALIDATE_CONTENTS :: "invalidate-contents"
 PaintableInvalidateContentsCallback :: #type proc "c" (self: ^Paintable, user_data: rawptr)
+paintable_on_invalidate_contents :: #force_inline proc "c" (
+	instance: ^Paintable,
+	c_handler: PaintableInvalidateContentsCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_PAINTABLE_INVALIDATE_CONTENTS,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_PAINTABLE_INVALIDATE_SIZE :: "invalidate-size"
 PaintableInvalidateSizeCallback :: #type proc "c" (self: ^Paintable, user_data: rawptr)
+paintable_on_invalidate_size :: #force_inline proc "c" (
+	instance: ^Paintable,
+	c_handler: PaintableInvalidateSizeCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_PAINTABLE_INVALIDATE_SIZE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TOPLEVEL_COMPUTE_SIZE :: "compute-size"
 ToplevelComputeSizeCallback :: #type proc "c" (
 	self: ^Toplevel,
 	size: ToplevelSize,
 	user_data: rawptr,
 )
+toplevel_on_compute_size :: #force_inline proc "c" (
+	instance: ^Toplevel,
+	c_handler: ToplevelComputeSizeCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TOPLEVEL_COMPUTE_SIZE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 PROP_APPLAUNCHCONTEXT_DISPLAY :: "display"
 PROP_CICPPARAMS_COLOR_PRIMARIES :: "color-primaries"
 PROP_CICPPARAMS_MATRIX_COEFFICIENTS :: "matrix-coefficients"
@@ -9091,3 +9651,185 @@ PROP_TOPLEVEL_STARTUP_ID :: "startup-id"
 PROP_TOPLEVEL_STATE :: "state"
 PROP_TOPLEVEL_TITLE :: "title"
 PROP_TOPLEVEL_TRANSIENT_FOR :: "transient-for"
+as_app_launch_context :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^AppLaunchContext {return gobject.type_cast(
+		AppLaunchContext,
+		instance,
+		app_launch_context_get_type,
+	)}
+as_button_event :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ButtonEvent {return gobject.type_cast(ButtonEvent, instance, button_event_get_type)}
+as_cairo_context :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^CairoContext {return gobject.type_cast(CairoContext, instance, cairo_context_get_type)}
+as_cicp_params :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^CicpParams {return gobject.type_cast(CicpParams, instance, cicp_params_get_type)}
+as_clipboard :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Clipboard {return gobject.type_cast(Clipboard, instance, clipboard_get_type)}
+as_content_deserializer :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ContentDeserializer {return gobject.type_cast(
+		ContentDeserializer,
+		instance,
+		content_deserializer_get_type,
+	)}
+as_content_provider :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ContentProvider {return gobject.type_cast(
+		ContentProvider,
+		instance,
+		content_provider_get_type,
+	)}
+as_content_serializer :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ContentSerializer {return gobject.type_cast(
+		ContentSerializer,
+		instance,
+		content_serializer_get_type,
+	)}
+as_crossing_event :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^CrossingEvent {return gobject.type_cast(CrossingEvent, instance, crossing_event_get_type)}
+as_cursor :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Cursor {return gobject.type_cast(Cursor, instance, cursor_get_type)}
+as_dnd_event :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^DNDEvent {return gobject.type_cast(DNDEvent, instance, dnd_event_get_type)}
+as_delete_event :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^DeleteEvent {return gobject.type_cast(DeleteEvent, instance, delete_event_get_type)}
+as_device :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Device {return gobject.type_cast(Device, instance, device_get_type)}
+as_device_tool :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^DeviceTool {return gobject.type_cast(DeviceTool, instance, device_tool_get_type)}
+as_display :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Display {return gobject.type_cast(Display, instance, display_get_type)}
+as_display_manager :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^DisplayManager {return gobject.type_cast(DisplayManager, instance, display_manager_get_type)}
+as_dmabuf_texture :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^DmabufTexture {return gobject.type_cast(DmabufTexture, instance, dmabuf_texture_get_type)}
+as_dmabuf_texture_builder :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^DmabufTextureBuilder {return gobject.type_cast(
+		DmabufTextureBuilder,
+		instance,
+		dmabuf_texture_builder_get_type,
+	)}
+as_drag :: #force_inline proc "contextless" (instance: rawptr) -> ^Drag {return gobject.type_cast(
+		Drag,
+		instance,
+		drag_get_type,
+	)}
+as_draw_context :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^DrawContext {return gobject.type_cast(DrawContext, instance, draw_context_get_type)}
+as_drop :: #force_inline proc "contextless" (instance: rawptr) -> ^Drop {return gobject.type_cast(
+		Drop,
+		instance,
+		drop_get_type,
+	)}
+as_event :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Event {return gobject.type_cast(Event, instance, event_get_type)}
+as_focus_event :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^FocusEvent {return gobject.type_cast(FocusEvent, instance, focus_event_get_type)}
+as_frame_clock :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^FrameClock {return gobject.type_cast(FrameClock, instance, frame_clock_get_type)}
+as_gl_context :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^GLContext {return gobject.type_cast(GLContext, instance, gl_context_get_type)}
+as_gl_texture :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^GLTexture {return gobject.type_cast(GLTexture, instance, gl_texture_get_type)}
+as_gl_texture_builder :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^GLTextureBuilder {return gobject.type_cast(
+		GLTextureBuilder,
+		instance,
+		gl_texture_builder_get_type,
+	)}
+as_grab_broken_event :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^GrabBrokenEvent {return gobject.type_cast(
+		GrabBrokenEvent,
+		instance,
+		grab_broken_event_get_type,
+	)}
+as_key_event :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^KeyEvent {return gobject.type_cast(KeyEvent, instance, key_event_get_type)}
+as_memory_texture :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^MemoryTexture {return gobject.type_cast(MemoryTexture, instance, memory_texture_get_type)}
+as_memory_texture_builder :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^MemoryTextureBuilder {return gobject.type_cast(
+		MemoryTextureBuilder,
+		instance,
+		memory_texture_builder_get_type,
+	)}
+as_monitor :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Monitor {return gobject.type_cast(Monitor, instance, monitor_get_type)}
+as_motion_event :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^MotionEvent {return gobject.type_cast(MotionEvent, instance, motion_event_get_type)}
+as_pad_event :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^PadEvent {return gobject.type_cast(PadEvent, instance, pad_event_get_type)}
+as_proximity_event :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ProximityEvent {return gobject.type_cast(ProximityEvent, instance, proximity_event_get_type)}
+as_scroll_event :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ScrollEvent {return gobject.type_cast(ScrollEvent, instance, scroll_event_get_type)}
+as_seat :: #force_inline proc "contextless" (instance: rawptr) -> ^Seat {return gobject.type_cast(
+		Seat,
+		instance,
+		seat_get_type,
+	)}
+as_snapshot :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Snapshot {return gobject.type_cast(Snapshot, instance, snapshot_get_type)}
+as_surface :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Surface {return gobject.type_cast(Surface, instance, surface_get_type)}
+as_texture :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Texture {return gobject.type_cast(Texture, instance, texture_get_type)}
+as_touch_event :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^TouchEvent {return gobject.type_cast(TouchEvent, instance, touch_event_get_type)}
+as_touchpad_event :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^TouchpadEvent {return gobject.type_cast(TouchpadEvent, instance, touchpad_event_get_type)}
+as_vulkan_context :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^VulkanContext {return gobject.type_cast(VulkanContext, instance, vulkan_context_get_type)}
+as_device_pad :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^DevicePad {return gobject.type_cast(DevicePad, instance, device_pad_get_type)}
+as_drag_surface :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^DragSurface {return gobject.type_cast(DragSurface, instance, drag_surface_get_type)}
+as_paintable :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Paintable {return gobject.type_cast(Paintable, instance, paintable_get_type)}
+as_popup :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Popup {return gobject.type_cast(Popup, instance, popup_get_type)}
+as_toplevel :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Toplevel {return gobject.type_cast(Toplevel, instance, toplevel_get_type)}

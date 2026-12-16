@@ -41745,76 +41745,460 @@ foreign lib {
 
 SIGNAL_ATCONTEXT_STATE_CHANGE :: "state-change"
 ATContextStateChangeCallback :: #type proc "c" (self: ^ATContext, user_data: rawptr)
+at_context_on_state_change :: #force_inline proc "c" (
+	instance: ^ATContext,
+	c_handler: ATContextStateChangeCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_ATCONTEXT_STATE_CHANGE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_ABOUTDIALOG_ACTIVATE_LINK :: "activate-link"
 AboutDialogActivateLinkCallback :: #type proc "c" (
 	self: ^AboutDialog,
 	uri: cstring,
 	user_data: rawptr,
 ) -> b32
+about_dialog_on_activate_link :: #force_inline proc "c" (
+	instance: ^AboutDialog,
+	c_handler: AboutDialogActivateLinkCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_ABOUTDIALOG_ACTIVATE_LINK,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_ADJUSTMENT_CHANGED :: "changed"
 AdjustmentChangedCallback :: #type proc "c" (self: ^Adjustment, user_data: rawptr)
+adjustment_on_changed :: #force_inline proc "c" (
+	instance: ^Adjustment,
+	c_handler: AdjustmentChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_ADJUSTMENT_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_ADJUSTMENT_VALUE_CHANGED :: "value-changed"
 AdjustmentValueChangedCallback :: #type proc "c" (self: ^Adjustment, user_data: rawptr)
+adjustment_on_value_changed :: #force_inline proc "c" (
+	instance: ^Adjustment,
+	c_handler: AdjustmentValueChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_ADJUSTMENT_VALUE_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_APPCHOOSERBUTTON_ACTIVATE :: "activate"
 AppChooserButtonActivateCallback :: #type proc "c" (self: ^AppChooserButton, user_data: rawptr)
+app_chooser_button_on_activate :: #force_inline proc "c" (
+	instance: ^AppChooserButton,
+	c_handler: AppChooserButtonActivateCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_APPCHOOSERBUTTON_ACTIVATE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_APPCHOOSERBUTTON_CHANGED :: "changed"
 AppChooserButtonChangedCallback :: #type proc "c" (self: ^AppChooserButton, user_data: rawptr)
+app_chooser_button_on_changed :: #force_inline proc "c" (
+	instance: ^AppChooserButton,
+	c_handler: AppChooserButtonChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_APPCHOOSERBUTTON_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_APPCHOOSERBUTTON_CUSTOM_ITEM_ACTIVATED :: "custom-item-activated"
 AppChooserButtonCustomItemActivatedCallback :: #type proc "c" (
 	self: ^AppChooserButton,
 	item_name: cstring,
 	user_data: rawptr,
 )
+app_chooser_button_on_custom_item_activated :: #force_inline proc "c" (
+	instance: ^AppChooserButton,
+	c_handler: AppChooserButtonCustomItemActivatedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_APPCHOOSERBUTTON_CUSTOM_ITEM_ACTIVATED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_APPCHOOSERWIDGET_APPLICATION_ACTIVATED :: "application-activated"
 AppChooserWidgetApplicationActivatedCallback :: #type proc "c" (
 	self: ^AppChooserWidget,
 	application: gio.AppInfo,
 	user_data: rawptr,
 )
+app_chooser_widget_on_application_activated :: #force_inline proc "c" (
+	instance: ^AppChooserWidget,
+	c_handler: AppChooserWidgetApplicationActivatedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_APPCHOOSERWIDGET_APPLICATION_ACTIVATED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_APPCHOOSERWIDGET_APPLICATION_SELECTED :: "application-selected"
 AppChooserWidgetApplicationSelectedCallback :: #type proc "c" (
 	self: ^AppChooserWidget,
 	application: gio.AppInfo,
 	user_data: rawptr,
 )
+app_chooser_widget_on_application_selected :: #force_inline proc "c" (
+	instance: ^AppChooserWidget,
+	c_handler: AppChooserWidgetApplicationSelectedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_APPCHOOSERWIDGET_APPLICATION_SELECTED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_APPLICATION_QUERY_END :: "query-end"
 ApplicationQueryEndCallback :: #type proc "c" (self: ^Application, user_data: rawptr)
+application_on_query_end :: #force_inline proc "c" (
+	instance: ^Application,
+	c_handler: ApplicationQueryEndCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_APPLICATION_QUERY_END,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_APPLICATION_WINDOW_ADDED :: "window-added"
 ApplicationWindowAddedCallback :: #type proc "c" (
 	self: ^Application,
 	window: Window,
 	user_data: rawptr,
 )
+application_on_window_added :: #force_inline proc "c" (
+	instance: ^Application,
+	c_handler: ApplicationWindowAddedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_APPLICATION_WINDOW_ADDED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_APPLICATION_WINDOW_REMOVED :: "window-removed"
 ApplicationWindowRemovedCallback :: #type proc "c" (
 	self: ^Application,
 	window: Window,
 	user_data: rawptr,
 )
+application_on_window_removed :: #force_inline proc "c" (
+	instance: ^Application,
+	c_handler: ApplicationWindowRemovedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_APPLICATION_WINDOW_REMOVED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_ASSISTANT_APPLY :: "apply"
 AssistantApplyCallback :: #type proc "c" (self: ^Assistant, user_data: rawptr)
+assistant_on_apply :: #force_inline proc "c" (
+	instance: ^Assistant,
+	c_handler: AssistantApplyCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_ASSISTANT_APPLY,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_ASSISTANT_CANCEL :: "cancel"
 AssistantCancelCallback :: #type proc "c" (self: ^Assistant, user_data: rawptr)
+assistant_on_cancel :: #force_inline proc "c" (
+	instance: ^Assistant,
+	c_handler: AssistantCancelCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_ASSISTANT_CANCEL,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_ASSISTANT_CLOSE :: "close"
 AssistantCloseCallback :: #type proc "c" (self: ^Assistant, user_data: rawptr)
+assistant_on_close :: #force_inline proc "c" (
+	instance: ^Assistant,
+	c_handler: AssistantCloseCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_ASSISTANT_CLOSE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_ASSISTANT_ESCAPE :: "escape"
 AssistantEscapeCallback :: #type proc "c" (self: ^Assistant, user_data: rawptr)
+assistant_on_escape :: #force_inline proc "c" (
+	instance: ^Assistant,
+	c_handler: AssistantEscapeCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_ASSISTANT_ESCAPE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_ASSISTANT_PREPARE :: "prepare"
 AssistantPrepareCallback :: #type proc "c" (self: ^Assistant, page: Widget, user_data: rawptr)
+assistant_on_prepare :: #force_inline proc "c" (
+	instance: ^Assistant,
+	c_handler: AssistantPrepareCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_ASSISTANT_PREPARE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_BUTTON_ACTIVATE :: "activate"
 ButtonActivateCallback :: #type proc "c" (self: ^Button, user_data: rawptr)
+button_on_activate :: #force_inline proc "c" (
+	instance: ^Button,
+	c_handler: ButtonActivateCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_BUTTON_ACTIVATE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_BUTTON_CLICKED :: "clicked"
 ButtonClickedCallback :: #type proc "c" (self: ^Button, user_data: rawptr)
+button_on_clicked :: #force_inline proc "c" (
+	instance: ^Button,
+	c_handler: ButtonClickedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_BUTTON_CLICKED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_CALENDAR_DAY_SELECTED :: "day-selected"
 CalendarDaySelectedCallback :: #type proc "c" (self: ^Calendar, user_data: rawptr)
+calendar_on_day_selected :: #force_inline proc "c" (
+	instance: ^Calendar,
+	c_handler: CalendarDaySelectedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_CALENDAR_DAY_SELECTED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_CALENDAR_NEXT_MONTH :: "next-month"
 CalendarNextMonthCallback :: #type proc "c" (self: ^Calendar, user_data: rawptr)
+calendar_on_next_month :: #force_inline proc "c" (
+	instance: ^Calendar,
+	c_handler: CalendarNextMonthCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_CALENDAR_NEXT_MONTH,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_CALENDAR_NEXT_YEAR :: "next-year"
 CalendarNextYearCallback :: #type proc "c" (self: ^Calendar, user_data: rawptr)
+calendar_on_next_year :: #force_inline proc "c" (
+	instance: ^Calendar,
+	c_handler: CalendarNextYearCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_CALENDAR_NEXT_YEAR,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_CALENDAR_PREV_MONTH :: "prev-month"
 CalendarPrevMonthCallback :: #type proc "c" (self: ^Calendar, user_data: rawptr)
+calendar_on_prev_month :: #force_inline proc "c" (
+	instance: ^Calendar,
+	c_handler: CalendarPrevMonthCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_CALENDAR_PREV_MONTH,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_CALENDAR_PREV_YEAR :: "prev-year"
 CalendarPrevYearCallback :: #type proc "c" (self: ^Calendar, user_data: rawptr)
+calendar_on_prev_year :: #force_inline proc "c" (
+	instance: ^Calendar,
+	c_handler: CalendarPrevYearCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_CALENDAR_PREV_YEAR,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_CELLAREA_ADD_EDITABLE :: "add-editable"
 CellAreaAddEditableCallback :: #type proc "c" (
 	self: ^CellArea,
@@ -41824,6 +42208,22 @@ CellAreaAddEditableCallback :: #type proc "c" (
 	path: cstring,
 	user_data: rawptr,
 )
+cell_area_on_add_editable :: #force_inline proc "c" (
+	instance: ^CellArea,
+	c_handler: CellAreaAddEditableCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_CELLAREA_ADD_EDITABLE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_CELLAREA_APPLY_ATTRIBUTES :: "apply-attributes"
 CellAreaApplyAttributesCallback :: #type proc "c" (
 	self: ^CellArea,
@@ -41833,6 +42233,22 @@ CellAreaApplyAttributesCallback :: #type proc "c" (
 	is_expanded: b32,
 	user_data: rawptr,
 )
+cell_area_on_apply_attributes :: #force_inline proc "c" (
+	instance: ^CellArea,
+	c_handler: CellAreaApplyAttributesCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_CELLAREA_APPLY_ATTRIBUTES,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_CELLAREA_FOCUS_CHANGED :: "focus-changed"
 CellAreaFocusChangedCallback :: #type proc "c" (
 	self: ^CellArea,
@@ -41840,6 +42256,22 @@ CellAreaFocusChangedCallback :: #type proc "c" (
 	path: cstring,
 	user_data: rawptr,
 )
+cell_area_on_focus_changed :: #force_inline proc "c" (
+	instance: ^CellArea,
+	c_handler: CellAreaFocusChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_CELLAREA_FOCUS_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_CELLAREA_REMOVE_EDITABLE :: "remove-editable"
 CellAreaRemoveEditableCallback :: #type proc "c" (
 	self: ^CellArea,
@@ -41847,8 +42279,40 @@ CellAreaRemoveEditableCallback :: #type proc "c" (
 	editable: CellEditable,
 	user_data: rawptr,
 )
+cell_area_on_remove_editable :: #force_inline proc "c" (
+	instance: ^CellArea,
+	c_handler: CellAreaRemoveEditableCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_CELLAREA_REMOVE_EDITABLE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_CELLRENDERER_EDITING_CANCELED :: "editing-canceled"
 CellRendererEditingCanceledCallback :: #type proc "c" (self: ^CellRenderer, user_data: rawptr)
+cell_renderer_on_editing_canceled :: #force_inline proc "c" (
+	instance: ^CellRenderer,
+	c_handler: CellRendererEditingCanceledCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_CELLRENDERER_EDITING_CANCELED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_CELLRENDERER_EDITING_STARTED :: "editing-started"
 CellRendererEditingStartedCallback :: #type proc "c" (
 	self: ^CellRenderer,
@@ -41856,12 +42320,44 @@ CellRendererEditingStartedCallback :: #type proc "c" (
 	path: cstring,
 	user_data: rawptr,
 )
+cell_renderer_on_editing_started :: #force_inline proc "c" (
+	instance: ^CellRenderer,
+	c_handler: CellRendererEditingStartedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_CELLRENDERER_EDITING_STARTED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_CELLRENDERERACCEL_ACCEL_CLEARED :: "accel-cleared"
 CellRendererAccelAccelClearedCallback :: #type proc "c" (
 	self: ^CellRendererAccel,
 	path_string: cstring,
 	user_data: rawptr,
 )
+cell_renderer_accel_on_accel_cleared :: #force_inline proc "c" (
+	instance: ^CellRendererAccel,
+	c_handler: CellRendererAccelAccelClearedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_CELLRENDERERACCEL_ACCEL_CLEARED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_CELLRENDERERACCEL_ACCEL_EDITED :: "accel-edited"
 CellRendererAccelAccelEditedCallback :: #type proc "c" (
 	self: ^CellRendererAccel,
@@ -41871,6 +42367,22 @@ CellRendererAccelAccelEditedCallback :: #type proc "c" (
 	hardware_keycode: c.uint,
 	user_data: rawptr,
 )
+cell_renderer_accel_on_accel_edited :: #force_inline proc "c" (
+	instance: ^CellRendererAccel,
+	c_handler: CellRendererAccelAccelEditedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_CELLRENDERERACCEL_ACCEL_EDITED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_CELLRENDERERCOMBO_CHANGED :: "changed"
 CellRendererComboChangedCallback :: #type proc "c" (
 	self: ^CellRendererCombo,
@@ -41878,6 +42390,22 @@ CellRendererComboChangedCallback :: #type proc "c" (
 	new_iter: TreeIter,
 	user_data: rawptr,
 )
+cell_renderer_combo_on_changed :: #force_inline proc "c" (
+	instance: ^CellRendererCombo,
+	c_handler: CellRendererComboChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_CELLRENDERERCOMBO_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_CELLRENDERERTEXT_EDITED :: "edited"
 CellRendererTextEditedCallback :: #type proc "c" (
 	self: ^CellRendererText,
@@ -41885,48 +42413,272 @@ CellRendererTextEditedCallback :: #type proc "c" (
 	new_text: cstring,
 	user_data: rawptr,
 )
+cell_renderer_text_on_edited :: #force_inline proc "c" (
+	instance: ^CellRendererText,
+	c_handler: CellRendererTextEditedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_CELLRENDERERTEXT_EDITED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_CELLRENDERERTOGGLE_TOGGLED :: "toggled"
 CellRendererToggleToggledCallback :: #type proc "c" (
 	self: ^CellRendererToggle,
 	path: cstring,
 	user_data: rawptr,
 )
+cell_renderer_toggle_on_toggled :: #force_inline proc "c" (
+	instance: ^CellRendererToggle,
+	c_handler: CellRendererToggleToggledCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_CELLRENDERERTOGGLE_TOGGLED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_CHECKBUTTON_ACTIVATE :: "activate"
 CheckButtonActivateCallback :: #type proc "c" (self: ^CheckButton, user_data: rawptr)
+check_button_on_activate :: #force_inline proc "c" (
+	instance: ^CheckButton,
+	c_handler: CheckButtonActivateCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_CHECKBUTTON_ACTIVATE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_CHECKBUTTON_TOGGLED :: "toggled"
 CheckButtonToggledCallback :: #type proc "c" (self: ^CheckButton, user_data: rawptr)
+check_button_on_toggled :: #force_inline proc "c" (
+	instance: ^CheckButton,
+	c_handler: CheckButtonToggledCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_CHECKBUTTON_TOGGLED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_COLORBUTTON_ACTIVATE :: "activate"
 ColorButtonActivateCallback :: #type proc "c" (self: ^ColorButton, user_data: rawptr)
+color_button_on_activate :: #force_inline proc "c" (
+	instance: ^ColorButton,
+	c_handler: ColorButtonActivateCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_COLORBUTTON_ACTIVATE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_COLORBUTTON_COLOR_SET :: "color-set"
 ColorButtonColorSetCallback :: #type proc "c" (self: ^ColorButton, user_data: rawptr)
+color_button_on_color_set :: #force_inline proc "c" (
+	instance: ^ColorButton,
+	c_handler: ColorButtonColorSetCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_COLORBUTTON_COLOR_SET,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_COLORDIALOGBUTTON_ACTIVATE :: "activate"
 ColorDialogButtonActivateCallback :: #type proc "c" (self: ^ColorDialogButton, user_data: rawptr)
+color_dialog_button_on_activate :: #force_inline proc "c" (
+	instance: ^ColorDialogButton,
+	c_handler: ColorDialogButtonActivateCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_COLORDIALOGBUTTON_ACTIVATE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_COLUMNVIEW_ACTIVATE :: "activate"
 ColumnViewActivateCallback :: #type proc "c" (
 	self: ^ColumnView,
 	position: c.uint,
 	user_data: rawptr,
 )
+column_view_on_activate :: #force_inline proc "c" (
+	instance: ^ColumnView,
+	c_handler: ColumnViewActivateCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_COLUMNVIEW_ACTIVATE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_COMBOBOX_ACTIVATE :: "activate"
 ComboBoxActivateCallback :: #type proc "c" (self: ^ComboBox, user_data: rawptr)
+combo_box_on_activate :: #force_inline proc "c" (
+	instance: ^ComboBox,
+	c_handler: ComboBoxActivateCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_COMBOBOX_ACTIVATE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_COMBOBOX_CHANGED :: "changed"
 ComboBoxChangedCallback :: #type proc "c" (self: ^ComboBox, user_data: rawptr)
+combo_box_on_changed :: #force_inline proc "c" (
+	instance: ^ComboBox,
+	c_handler: ComboBoxChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_COMBOBOX_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_COMBOBOX_FORMAT_ENTRY_TEXT :: "format-entry-text"
 ComboBoxFormatEntryTextCallback :: #type proc "c" (
 	self: ^ComboBox,
 	path: cstring,
 	user_data: rawptr,
 ) -> cstring
+combo_box_on_format_entry_text :: #force_inline proc "c" (
+	instance: ^ComboBox,
+	c_handler: ComboBoxFormatEntryTextCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_COMBOBOX_FORMAT_ENTRY_TEXT,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_COMBOBOX_MOVE_ACTIVE :: "move-active"
 ComboBoxMoveActiveCallback :: #type proc "c" (
 	self: ^ComboBox,
 	scroll_type: ScrollType,
 	user_data: rawptr,
 )
+combo_box_on_move_active :: #force_inline proc "c" (
+	instance: ^ComboBox,
+	c_handler: ComboBoxMoveActiveCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_COMBOBOX_MOVE_ACTIVE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_COMBOBOX_POPDOWN :: "popdown"
 ComboBoxPopdownCallback :: #type proc "c" (self: ^ComboBox, user_data: rawptr) -> b32
+combo_box_on_popdown :: #force_inline proc "c" (
+	instance: ^ComboBox,
+	c_handler: ComboBoxPopdownCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_COMBOBOX_POPDOWN,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_COMBOBOX_POPUP :: "popup"
 ComboBoxPopupCallback :: #type proc "c" (self: ^ComboBox, user_data: rawptr)
+combo_box_on_popup :: #force_inline proc "c" (
+	instance: ^ComboBox,
+	c_handler: ComboBoxPopupCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_COMBOBOX_POPUP,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_CSSPROVIDER_PARSING_ERROR :: "parsing-error"
 CssProviderParsingErrorCallback :: #type proc "c" (
 	self: ^CssProvider,
@@ -41934,16 +42686,80 @@ CssProviderParsingErrorCallback :: #type proc "c" (
 	error_: glib.Error,
 	user_data: rawptr,
 )
+css_provider_on_parsing_error :: #force_inline proc "c" (
+	instance: ^CssProvider,
+	c_handler: CssProviderParsingErrorCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_CSSPROVIDER_PARSING_ERROR,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_DIALOG_CLOSE :: "close"
 DialogCloseCallback :: #type proc "c" (self: ^Dialog, user_data: rawptr)
+dialog_on_close :: #force_inline proc "c" (
+	instance: ^Dialog,
+	c_handler: DialogCloseCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_DIALOG_CLOSE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_DIALOG_RESPONSE :: "response"
 DialogResponseCallback :: #type proc "c" (self: ^Dialog, response_id: c.int, user_data: rawptr)
+dialog_on_response :: #force_inline proc "c" (
+	instance: ^Dialog,
+	c_handler: DialogResponseCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_DIALOG_RESPONSE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_DRAGSOURCE_DRAG_BEGIN :: "drag-begin"
 DragSourceDragBeginCallback :: #type proc "c" (
 	self: ^DragSource,
 	drag: gdk.Drag,
 	user_data: rawptr,
 )
+drag_source_on_drag_begin :: #force_inline proc "c" (
+	instance: ^DragSource,
+	c_handler: DragSourceDragBeginCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_DRAGSOURCE_DRAG_BEGIN,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_DRAGSOURCE_DRAG_CANCEL :: "drag-cancel"
 DragSourceDragCancelCallback :: #type proc "c" (
 	self: ^DragSource,
@@ -41951,6 +42767,22 @@ DragSourceDragCancelCallback :: #type proc "c" (
 	reason: gdk.DragCancelReason,
 	user_data: rawptr,
 ) -> b32
+drag_source_on_drag_cancel :: #force_inline proc "c" (
+	instance: ^DragSource,
+	c_handler: DragSourceDragCancelCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_DRAGSOURCE_DRAG_CANCEL,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_DRAGSOURCE_DRAG_END :: "drag-end"
 DragSourceDragEndCallback :: #type proc "c" (
 	self: ^DragSource,
@@ -41958,6 +42790,22 @@ DragSourceDragEndCallback :: #type proc "c" (
 	delete_data: b32,
 	user_data: rawptr,
 )
+drag_source_on_drag_end :: #force_inline proc "c" (
+	instance: ^DragSource,
+	c_handler: DragSourceDragEndCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_DRAGSOURCE_DRAG_END,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_DRAGSOURCE_PREPARE :: "prepare"
 DragSourcePrepareCallback :: #type proc "c" (
 	self: ^DragSource,
@@ -41965,6 +42813,22 @@ DragSourcePrepareCallback :: #type proc "c" (
 	y: c.double,
 	user_data: rawptr,
 ) -> gdk.ContentProvider
+drag_source_on_prepare :: #force_inline proc "c" (
+	instance: ^DragSource,
+	c_handler: DragSourcePrepareCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_DRAGSOURCE_PREPARE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_DRAWINGAREA_RESIZE :: "resize"
 DrawingAreaResizeCallback :: #type proc "c" (
 	self: ^DrawingArea,
@@ -41972,6 +42836,22 @@ DrawingAreaResizeCallback :: #type proc "c" (
 	height: c.int,
 	user_data: rawptr,
 )
+drawing_area_on_resize :: #force_inline proc "c" (
+	instance: ^DrawingArea,
+	c_handler: DrawingAreaResizeCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_DRAWINGAREA_RESIZE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_DROPCONTROLLERMOTION_ENTER :: "enter"
 DropControllerMotionEnterCallback :: #type proc "c" (
 	self: ^DropControllerMotion,
@@ -41979,11 +42859,43 @@ DropControllerMotionEnterCallback :: #type proc "c" (
 	y: c.double,
 	user_data: rawptr,
 )
+drop_controller_motion_on_enter :: #force_inline proc "c" (
+	instance: ^DropControllerMotion,
+	c_handler: DropControllerMotionEnterCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_DROPCONTROLLERMOTION_ENTER,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_DROPCONTROLLERMOTION_LEAVE :: "leave"
 DropControllerMotionLeaveCallback :: #type proc "c" (
 	self: ^DropControllerMotion,
 	user_data: rawptr,
 )
+drop_controller_motion_on_leave :: #force_inline proc "c" (
+	instance: ^DropControllerMotion,
+	c_handler: DropControllerMotionLeaveCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_DROPCONTROLLERMOTION_LEAVE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_DROPCONTROLLERMOTION_MOTION :: "motion"
 DropControllerMotionMotionCallback :: #type proc "c" (
 	self: ^DropControllerMotion,
@@ -41991,14 +42903,62 @@ DropControllerMotionMotionCallback :: #type proc "c" (
 	y: c.double,
 	user_data: rawptr,
 )
+drop_controller_motion_on_motion :: #force_inline proc "c" (
+	instance: ^DropControllerMotion,
+	c_handler: DropControllerMotionMotionCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_DROPCONTROLLERMOTION_MOTION,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_DROPDOWN_ACTIVATE :: "activate"
 DropDownActivateCallback :: #type proc "c" (self: ^DropDown, user_data: rawptr)
+drop_down_on_activate :: #force_inline proc "c" (
+	instance: ^DropDown,
+	c_handler: DropDownActivateCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_DROPDOWN_ACTIVATE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_DROPTARGET_ACCEPT :: "accept"
 DropTargetAcceptCallback :: #type proc "c" (
 	self: ^DropTarget,
 	drop: gdk.Drop,
 	user_data: rawptr,
 ) -> b32
+drop_target_on_accept :: #force_inline proc "c" (
+	instance: ^DropTarget,
+	c_handler: DropTargetAcceptCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_DROPTARGET_ACCEPT,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_DROPTARGET_DROP :: "drop"
 DropTargetDropCallback :: #type proc "c" (
 	self: ^DropTarget,
@@ -42007,6 +42967,22 @@ DropTargetDropCallback :: #type proc "c" (
 	y: c.double,
 	user_data: rawptr,
 ) -> b32
+drop_target_on_drop :: #force_inline proc "c" (
+	instance: ^DropTarget,
+	c_handler: DropTargetDropCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_DROPTARGET_DROP,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_DROPTARGET_ENTER :: "enter"
 DropTargetEnterCallback :: #type proc "c" (
 	self: ^DropTarget,
@@ -42014,8 +42990,40 @@ DropTargetEnterCallback :: #type proc "c" (
 	y: c.double,
 	user_data: rawptr,
 ) -> gdk.DragAction
+drop_target_on_enter :: #force_inline proc "c" (
+	instance: ^DropTarget,
+	c_handler: DropTargetEnterCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_DROPTARGET_ENTER,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_DROPTARGET_LEAVE :: "leave"
 DropTargetLeaveCallback :: #type proc "c" (self: ^DropTarget, user_data: rawptr)
+drop_target_on_leave :: #force_inline proc "c" (
+	instance: ^DropTarget,
+	c_handler: DropTargetLeaveCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_DROPTARGET_LEAVE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_DROPTARGET_MOTION :: "motion"
 DropTargetMotionCallback :: #type proc "c" (
 	self: ^DropTarget,
@@ -42023,12 +43031,44 @@ DropTargetMotionCallback :: #type proc "c" (
 	y: c.double,
 	user_data: rawptr,
 ) -> gdk.DragAction
+drop_target_on_motion :: #force_inline proc "c" (
+	instance: ^DropTarget,
+	c_handler: DropTargetMotionCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_DROPTARGET_MOTION,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_DROPTARGETASYNC_ACCEPT :: "accept"
 DropTargetAsyncAcceptCallback :: #type proc "c" (
 	self: ^DropTargetAsync,
 	drop: gdk.Drop,
 	user_data: rawptr,
 ) -> b32
+drop_target_async_on_accept :: #force_inline proc "c" (
+	instance: ^DropTargetAsync,
+	c_handler: DropTargetAsyncAcceptCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_DROPTARGETASYNC_ACCEPT,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_DROPTARGETASYNC_DRAG_ENTER :: "drag-enter"
 DropTargetAsyncDragEnterCallback :: #type proc "c" (
 	self: ^DropTargetAsync,
@@ -42037,12 +43077,44 @@ DropTargetAsyncDragEnterCallback :: #type proc "c" (
 	y: c.double,
 	user_data: rawptr,
 ) -> gdk.DragAction
+drop_target_async_on_drag_enter :: #force_inline proc "c" (
+	instance: ^DropTargetAsync,
+	c_handler: DropTargetAsyncDragEnterCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_DROPTARGETASYNC_DRAG_ENTER,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_DROPTARGETASYNC_DRAG_LEAVE :: "drag-leave"
 DropTargetAsyncDragLeaveCallback :: #type proc "c" (
 	self: ^DropTargetAsync,
 	drop: gdk.Drop,
 	user_data: rawptr,
 )
+drop_target_async_on_drag_leave :: #force_inline proc "c" (
+	instance: ^DropTargetAsync,
+	c_handler: DropTargetAsyncDragLeaveCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_DROPTARGETASYNC_DRAG_LEAVE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_DROPTARGETASYNC_DRAG_MOTION :: "drag-motion"
 DropTargetAsyncDragMotionCallback :: #type proc "c" (
 	self: ^DropTargetAsync,
@@ -42051,6 +43123,22 @@ DropTargetAsyncDragMotionCallback :: #type proc "c" (
 	y: c.double,
 	user_data: rawptr,
 ) -> gdk.DragAction
+drop_target_async_on_drag_motion :: #force_inline proc "c" (
+	instance: ^DropTargetAsync,
+	c_handler: DropTargetAsyncDragMotionCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_DROPTARGETASYNC_DRAG_MOTION,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_DROPTARGETASYNC_DROP :: "drop"
 DropTargetAsyncDropCallback :: #type proc "c" (
 	self: ^DropTargetAsync,
@@ -42059,26 +43147,106 @@ DropTargetAsyncDropCallback :: #type proc "c" (
 	y: c.double,
 	user_data: rawptr,
 ) -> b32
+drop_target_async_on_drop :: #force_inline proc "c" (
+	instance: ^DropTargetAsync,
+	c_handler: DropTargetAsyncDropCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_DROPTARGETASYNC_DROP,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_EMOJICHOOSER_EMOJI_PICKED :: "emoji-picked"
 EmojiChooserEmojiPickedCallback :: #type proc "c" (
 	self: ^EmojiChooser,
 	text: cstring,
 	user_data: rawptr,
 )
+emoji_chooser_on_emoji_picked :: #force_inline proc "c" (
+	instance: ^EmojiChooser,
+	c_handler: EmojiChooserEmojiPickedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_EMOJICHOOSER_EMOJI_PICKED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_ENTRY_ACTIVATE :: "activate"
 EntryActivateCallback :: #type proc "c" (self: ^Entry, user_data: rawptr)
+entry_on_activate :: #force_inline proc "c" (
+	instance: ^Entry,
+	c_handler: EntryActivateCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_ENTRY_ACTIVATE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_ENTRY_ICON_PRESS :: "icon-press"
 EntryIconPressCallback :: #type proc "c" (
 	self: ^Entry,
 	icon_pos: EntryIconPosition,
 	user_data: rawptr,
 )
+entry_on_icon_press :: #force_inline proc "c" (
+	instance: ^Entry,
+	c_handler: EntryIconPressCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_ENTRY_ICON_PRESS,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_ENTRY_ICON_RELEASE :: "icon-release"
 EntryIconReleaseCallback :: #type proc "c" (
 	self: ^Entry,
 	icon_pos: EntryIconPosition,
 	user_data: rawptr,
 )
+entry_on_icon_release :: #force_inline proc "c" (
+	instance: ^Entry,
+	c_handler: EntryIconReleaseCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_ENTRY_ICON_RELEASE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_ENTRYBUFFER_DELETED_TEXT :: "deleted-text"
 EntryBufferDeletedTextCallback :: #type proc "c" (
 	self: ^EntryBuffer,
@@ -42086,6 +43254,22 @@ EntryBufferDeletedTextCallback :: #type proc "c" (
 	n_chars: c.uint,
 	user_data: rawptr,
 )
+entry_buffer_on_deleted_text :: #force_inline proc "c" (
+	instance: ^EntryBuffer,
+	c_handler: EntryBufferDeletedTextCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_ENTRYBUFFER_DELETED_TEXT,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_ENTRYBUFFER_INSERTED_TEXT :: "inserted-text"
 EntryBufferInsertedTextCallback :: #type proc "c" (
 	self: ^EntryBuffer,
@@ -42094,6 +43278,22 @@ EntryBufferInsertedTextCallback :: #type proc "c" (
 	n_chars: c.uint,
 	user_data: rawptr,
 )
+entry_buffer_on_inserted_text :: #force_inline proc "c" (
+	instance: ^EntryBuffer,
+	c_handler: EntryBufferInsertedTextCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_ENTRYBUFFER_INSERTED_TEXT,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_ENTRYCOMPLETION_CURSOR_ON_MATCH :: "cursor-on-match"
 EntryCompletionCursorOnMatchCallback :: #type proc "c" (
 	self: ^EntryCompletion,
@@ -42101,12 +43301,44 @@ EntryCompletionCursorOnMatchCallback :: #type proc "c" (
 	iter: TreeIter,
 	user_data: rawptr,
 ) -> b32
+entry_completion_on_cursor_on_match :: #force_inline proc "c" (
+	instance: ^EntryCompletion,
+	c_handler: EntryCompletionCursorOnMatchCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_ENTRYCOMPLETION_CURSOR_ON_MATCH,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_ENTRYCOMPLETION_INSERT_PREFIX :: "insert-prefix"
 EntryCompletionInsertPrefixCallback :: #type proc "c" (
 	self: ^EntryCompletion,
 	prefix: cstring,
 	user_data: rawptr,
 ) -> b32
+entry_completion_on_insert_prefix :: #force_inline proc "c" (
+	instance: ^EntryCompletion,
+	c_handler: EntryCompletionInsertPrefixCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_ENTRYCOMPLETION_INSERT_PREFIX,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_ENTRYCOMPLETION_MATCH_SELECTED :: "match-selected"
 EntryCompletionMatchSelectedCallback :: #type proc "c" (
 	self: ^EntryCompletion,
@@ -42114,20 +43346,100 @@ EntryCompletionMatchSelectedCallback :: #type proc "c" (
 	iter: TreeIter,
 	user_data: rawptr,
 ) -> b32
+entry_completion_on_match_selected :: #force_inline proc "c" (
+	instance: ^EntryCompletion,
+	c_handler: EntryCompletionMatchSelectedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_ENTRYCOMPLETION_MATCH_SELECTED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_ENTRYCOMPLETION_NO_MATCHES :: "no-matches"
 EntryCompletionNoMatchesCallback :: #type proc "c" (self: ^EntryCompletion, user_data: rawptr)
+entry_completion_on_no_matches :: #force_inline proc "c" (
+	instance: ^EntryCompletion,
+	c_handler: EntryCompletionNoMatchesCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_ENTRYCOMPLETION_NO_MATCHES,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_EVENTCONTROLLERFOCUS_ENTER :: "enter"
 EventControllerFocusEnterCallback :: #type proc "c" (
 	self: ^EventControllerFocus,
 	user_data: rawptr,
 )
+event_controller_focus_on_enter :: #force_inline proc "c" (
+	instance: ^EventControllerFocus,
+	c_handler: EventControllerFocusEnterCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_EVENTCONTROLLERFOCUS_ENTER,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_EVENTCONTROLLERFOCUS_LEAVE :: "leave"
 EventControllerFocusLeaveCallback :: #type proc "c" (
 	self: ^EventControllerFocus,
 	user_data: rawptr,
 )
+event_controller_focus_on_leave :: #force_inline proc "c" (
+	instance: ^EventControllerFocus,
+	c_handler: EventControllerFocusLeaveCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_EVENTCONTROLLERFOCUS_LEAVE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_EVENTCONTROLLERKEY_IM_UPDATE :: "im-update"
 EventControllerKeyImUpdateCallback :: #type proc "c" (self: ^EventControllerKey, user_data: rawptr)
+event_controller_key_on_im_update :: #force_inline proc "c" (
+	instance: ^EventControllerKey,
+	c_handler: EventControllerKeyImUpdateCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_EVENTCONTROLLERKEY_IM_UPDATE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_EVENTCONTROLLERKEY_KEY_PRESSED :: "key-pressed"
 EventControllerKeyKeyPressedCallback :: #type proc "c" (
 	self: ^EventControllerKey,
@@ -42136,6 +43448,22 @@ EventControllerKeyKeyPressedCallback :: #type proc "c" (
 	state: gdk.ModifierType,
 	user_data: rawptr,
 ) -> b32
+event_controller_key_on_key_pressed :: #force_inline proc "c" (
+	instance: ^EventControllerKey,
+	c_handler: EventControllerKeyKeyPressedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_EVENTCONTROLLERKEY_KEY_PRESSED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_EVENTCONTROLLERKEY_KEY_RELEASED :: "key-released"
 EventControllerKeyKeyReleasedCallback :: #type proc "c" (
 	self: ^EventControllerKey,
@@ -42144,18 +43472,66 @@ EventControllerKeyKeyReleasedCallback :: #type proc "c" (
 	state: gdk.ModifierType,
 	user_data: rawptr,
 )
+event_controller_key_on_key_released :: #force_inline proc "c" (
+	instance: ^EventControllerKey,
+	c_handler: EventControllerKeyKeyReleasedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_EVENTCONTROLLERKEY_KEY_RELEASED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_EVENTCONTROLLERKEY_MODIFIERS :: "modifiers"
 EventControllerKeyModifiersCallback :: #type proc "c" (
 	self: ^EventControllerKey,
 	state: gdk.ModifierType,
 	user_data: rawptr,
 ) -> b32
+event_controller_key_on_modifiers :: #force_inline proc "c" (
+	instance: ^EventControllerKey,
+	c_handler: EventControllerKeyModifiersCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_EVENTCONTROLLERKEY_MODIFIERS,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_EVENTCONTROLLERLEGACY_EVENT :: "event"
 EventControllerLegacyEventCallback :: #type proc "c" (
 	self: ^EventControllerLegacy,
 	event: gdk.Event,
 	user_data: rawptr,
 ) -> b32
+event_controller_legacy_on_event :: #force_inline proc "c" (
+	instance: ^EventControllerLegacy,
+	c_handler: EventControllerLegacyEventCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_EVENTCONTROLLERLEGACY_EVENT,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_EVENTCONTROLLERMOTION_ENTER :: "enter"
 EventControllerMotionEnterCallback :: #type proc "c" (
 	self: ^EventControllerMotion,
@@ -42163,11 +43539,43 @@ EventControllerMotionEnterCallback :: #type proc "c" (
 	y: c.double,
 	user_data: rawptr,
 )
+event_controller_motion_on_enter :: #force_inline proc "c" (
+	instance: ^EventControllerMotion,
+	c_handler: EventControllerMotionEnterCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_EVENTCONTROLLERMOTION_ENTER,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_EVENTCONTROLLERMOTION_LEAVE :: "leave"
 EventControllerMotionLeaveCallback :: #type proc "c" (
 	self: ^EventControllerMotion,
 	user_data: rawptr,
 )
+event_controller_motion_on_leave :: #force_inline proc "c" (
+	instance: ^EventControllerMotion,
+	c_handler: EventControllerMotionLeaveCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_EVENTCONTROLLERMOTION_LEAVE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_EVENTCONTROLLERMOTION_MOTION :: "motion"
 EventControllerMotionMotionCallback :: #type proc "c" (
 	self: ^EventControllerMotion,
@@ -42175,6 +43583,22 @@ EventControllerMotionMotionCallback :: #type proc "c" (
 	y: c.double,
 	user_data: rawptr,
 )
+event_controller_motion_on_motion :: #force_inline proc "c" (
+	instance: ^EventControllerMotion,
+	c_handler: EventControllerMotionMotionCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_EVENTCONTROLLERMOTION_MOTION,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_EVENTCONTROLLERSCROLL_DECELERATE :: "decelerate"
 EventControllerScrollDecelerateCallback :: #type proc "c" (
 	self: ^EventControllerScroll,
@@ -42182,6 +43606,22 @@ EventControllerScrollDecelerateCallback :: #type proc "c" (
 	vel_y: c.double,
 	user_data: rawptr,
 )
+event_controller_scroll_on_decelerate :: #force_inline proc "c" (
+	instance: ^EventControllerScroll,
+	c_handler: EventControllerScrollDecelerateCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_EVENTCONTROLLERSCROLL_DECELERATE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_EVENTCONTROLLERSCROLL_SCROLL :: "scroll"
 EventControllerScrollScrollCallback :: #type proc "c" (
 	self: ^EventControllerScroll,
@@ -42189,78 +43629,382 @@ EventControllerScrollScrollCallback :: #type proc "c" (
 	dy: c.double,
 	user_data: rawptr,
 ) -> b32
+event_controller_scroll_on_scroll :: #force_inline proc "c" (
+	instance: ^EventControllerScroll,
+	c_handler: EventControllerScrollScrollCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_EVENTCONTROLLERSCROLL_SCROLL,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_EVENTCONTROLLERSCROLL_SCROLL_BEGIN :: "scroll-begin"
 EventControllerScrollScrollBeginCallback :: #type proc "c" (
 	self: ^EventControllerScroll,
 	user_data: rawptr,
 )
+event_controller_scroll_on_scroll_begin :: #force_inline proc "c" (
+	instance: ^EventControllerScroll,
+	c_handler: EventControllerScrollScrollBeginCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_EVENTCONTROLLERSCROLL_SCROLL_BEGIN,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_EVENTCONTROLLERSCROLL_SCROLL_END :: "scroll-end"
 EventControllerScrollScrollEndCallback :: #type proc "c" (
 	self: ^EventControllerScroll,
 	user_data: rawptr,
 )
+event_controller_scroll_on_scroll_end :: #force_inline proc "c" (
+	instance: ^EventControllerScroll,
+	c_handler: EventControllerScrollScrollEndCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_EVENTCONTROLLERSCROLL_SCROLL_END,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_EXPANDER_ACTIVATE :: "activate"
 ExpanderActivateCallback :: #type proc "c" (self: ^Expander, user_data: rawptr)
+expander_on_activate :: #force_inline proc "c" (
+	instance: ^Expander,
+	c_handler: ExpanderActivateCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_EXPANDER_ACTIVATE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_FILECHOOSERWIDGET_DESKTOP_FOLDER :: "desktop-folder"
 FileChooserWidgetDesktopFolderCallback :: #type proc "c" (
 	self: ^FileChooserWidget,
 	user_data: rawptr,
 )
+file_chooser_widget_on_desktop_folder :: #force_inline proc "c" (
+	instance: ^FileChooserWidget,
+	c_handler: FileChooserWidgetDesktopFolderCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_FILECHOOSERWIDGET_DESKTOP_FOLDER,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_FILECHOOSERWIDGET_DOWN_FOLDER :: "down-folder"
 FileChooserWidgetDownFolderCallback :: #type proc "c" (self: ^FileChooserWidget, user_data: rawptr)
+file_chooser_widget_on_down_folder :: #force_inline proc "c" (
+	instance: ^FileChooserWidget,
+	c_handler: FileChooserWidgetDownFolderCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_FILECHOOSERWIDGET_DOWN_FOLDER,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_FILECHOOSERWIDGET_HOME_FOLDER :: "home-folder"
 FileChooserWidgetHomeFolderCallback :: #type proc "c" (self: ^FileChooserWidget, user_data: rawptr)
+file_chooser_widget_on_home_folder :: #force_inline proc "c" (
+	instance: ^FileChooserWidget,
+	c_handler: FileChooserWidgetHomeFolderCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_FILECHOOSERWIDGET_HOME_FOLDER,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_FILECHOOSERWIDGET_LOCATION_POPUP :: "location-popup"
 FileChooserWidgetLocationPopupCallback :: #type proc "c" (
 	self: ^FileChooserWidget,
 	path: cstring,
 	user_data: rawptr,
 )
+file_chooser_widget_on_location_popup :: #force_inline proc "c" (
+	instance: ^FileChooserWidget,
+	c_handler: FileChooserWidgetLocationPopupCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_FILECHOOSERWIDGET_LOCATION_POPUP,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_FILECHOOSERWIDGET_LOCATION_POPUP_ON_PASTE :: "location-popup-on-paste"
 FileChooserWidgetLocationPopupOnPasteCallback :: #type proc "c" (
 	self: ^FileChooserWidget,
 	user_data: rawptr,
 )
+file_chooser_widget_on_location_popup_on_paste :: #force_inline proc "c" (
+	instance: ^FileChooserWidget,
+	c_handler: FileChooserWidgetLocationPopupOnPasteCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_FILECHOOSERWIDGET_LOCATION_POPUP_ON_PASTE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_FILECHOOSERWIDGET_LOCATION_TOGGLE_POPUP :: "location-toggle-popup"
 FileChooserWidgetLocationTogglePopupCallback :: #type proc "c" (
 	self: ^FileChooserWidget,
 	user_data: rawptr,
 )
+file_chooser_widget_on_location_toggle_popup :: #force_inline proc "c" (
+	instance: ^FileChooserWidget,
+	c_handler: FileChooserWidgetLocationTogglePopupCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_FILECHOOSERWIDGET_LOCATION_TOGGLE_POPUP,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_FILECHOOSERWIDGET_PLACES_SHORTCUT :: "places-shortcut"
 FileChooserWidgetPlacesShortcutCallback :: #type proc "c" (
 	self: ^FileChooserWidget,
 	user_data: rawptr,
 )
+file_chooser_widget_on_places_shortcut :: #force_inline proc "c" (
+	instance: ^FileChooserWidget,
+	c_handler: FileChooserWidgetPlacesShortcutCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_FILECHOOSERWIDGET_PLACES_SHORTCUT,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_FILECHOOSERWIDGET_QUICK_BOOKMARK :: "quick-bookmark"
 FileChooserWidgetQuickBookmarkCallback :: #type proc "c" (
 	self: ^FileChooserWidget,
 	bookmark_index: c.int,
 	user_data: rawptr,
 )
+file_chooser_widget_on_quick_bookmark :: #force_inline proc "c" (
+	instance: ^FileChooserWidget,
+	c_handler: FileChooserWidgetQuickBookmarkCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_FILECHOOSERWIDGET_QUICK_BOOKMARK,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_FILECHOOSERWIDGET_RECENT_SHORTCUT :: "recent-shortcut"
 FileChooserWidgetRecentShortcutCallback :: #type proc "c" (
 	self: ^FileChooserWidget,
 	user_data: rawptr,
 )
+file_chooser_widget_on_recent_shortcut :: #force_inline proc "c" (
+	instance: ^FileChooserWidget,
+	c_handler: FileChooserWidgetRecentShortcutCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_FILECHOOSERWIDGET_RECENT_SHORTCUT,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_FILECHOOSERWIDGET_SEARCH_SHORTCUT :: "search-shortcut"
 FileChooserWidgetSearchShortcutCallback :: #type proc "c" (
 	self: ^FileChooserWidget,
 	user_data: rawptr,
 )
+file_chooser_widget_on_search_shortcut :: #force_inline proc "c" (
+	instance: ^FileChooserWidget,
+	c_handler: FileChooserWidgetSearchShortcutCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_FILECHOOSERWIDGET_SEARCH_SHORTCUT,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_FILECHOOSERWIDGET_SHOW_HIDDEN :: "show-hidden"
 FileChooserWidgetShowHiddenCallback :: #type proc "c" (self: ^FileChooserWidget, user_data: rawptr)
+file_chooser_widget_on_show_hidden :: #force_inline proc "c" (
+	instance: ^FileChooserWidget,
+	c_handler: FileChooserWidgetShowHiddenCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_FILECHOOSERWIDGET_SHOW_HIDDEN,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_FILECHOOSERWIDGET_UP_FOLDER :: "up-folder"
 FileChooserWidgetUpFolderCallback :: #type proc "c" (self: ^FileChooserWidget, user_data: rawptr)
+file_chooser_widget_on_up_folder :: #force_inline proc "c" (
+	instance: ^FileChooserWidget,
+	c_handler: FileChooserWidgetUpFolderCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_FILECHOOSERWIDGET_UP_FOLDER,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_FILTER_CHANGED :: "changed"
 FilterChangedCallback :: #type proc "c" (self: ^Filter, change: FilterChange, user_data: rawptr)
+filter_on_changed :: #force_inline proc "c" (
+	instance: ^Filter,
+	c_handler: FilterChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_FILTER_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_FLOWBOX_ACTIVATE_CURSOR_CHILD :: "activate-cursor-child"
 FlowBoxActivateCursorChildCallback :: #type proc "c" (self: ^FlowBox, user_data: rawptr)
+flow_box_on_activate_cursor_child :: #force_inline proc "c" (
+	instance: ^FlowBox,
+	c_handler: FlowBoxActivateCursorChildCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_FLOWBOX_ACTIVATE_CURSOR_CHILD,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_FLOWBOX_CHILD_ACTIVATED :: "child-activated"
 FlowBoxChildActivatedCallback :: #type proc "c" (
 	self: ^FlowBox,
 	child: FlowBoxChild,
 	user_data: rawptr,
 )
+flow_box_on_child_activated :: #force_inline proc "c" (
+	instance: ^FlowBox,
+	c_handler: FlowBoxChildActivatedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_FLOWBOX_CHILD_ACTIVATED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_FLOWBOX_MOVE_CURSOR :: "move-cursor"
 FlowBoxMoveCursorCallback :: #type proc "c" (
 	self: ^FlowBox,
@@ -42270,30 +44014,206 @@ FlowBoxMoveCursorCallback :: #type proc "c" (
 	modify: b32,
 	user_data: rawptr,
 ) -> b32
+flow_box_on_move_cursor :: #force_inline proc "c" (
+	instance: ^FlowBox,
+	c_handler: FlowBoxMoveCursorCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_FLOWBOX_MOVE_CURSOR,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_FLOWBOX_SELECT_ALL :: "select-all"
 FlowBoxSelectAllCallback :: #type proc "c" (self: ^FlowBox, user_data: rawptr)
+flow_box_on_select_all :: #force_inline proc "c" (
+	instance: ^FlowBox,
+	c_handler: FlowBoxSelectAllCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_FLOWBOX_SELECT_ALL,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_FLOWBOX_SELECTED_CHILDREN_CHANGED :: "selected-children-changed"
 FlowBoxSelectedChildrenChangedCallback :: #type proc "c" (self: ^FlowBox, user_data: rawptr)
+flow_box_on_selected_children_changed :: #force_inline proc "c" (
+	instance: ^FlowBox,
+	c_handler: FlowBoxSelectedChildrenChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_FLOWBOX_SELECTED_CHILDREN_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_FLOWBOX_TOGGLE_CURSOR_CHILD :: "toggle-cursor-child"
 FlowBoxToggleCursorChildCallback :: #type proc "c" (self: ^FlowBox, user_data: rawptr)
+flow_box_on_toggle_cursor_child :: #force_inline proc "c" (
+	instance: ^FlowBox,
+	c_handler: FlowBoxToggleCursorChildCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_FLOWBOX_TOGGLE_CURSOR_CHILD,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_FLOWBOX_UNSELECT_ALL :: "unselect-all"
 FlowBoxUnselectAllCallback :: #type proc "c" (self: ^FlowBox, user_data: rawptr)
+flow_box_on_unselect_all :: #force_inline proc "c" (
+	instance: ^FlowBox,
+	c_handler: FlowBoxUnselectAllCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_FLOWBOX_UNSELECT_ALL,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_FLOWBOXCHILD_ACTIVATE :: "activate"
 FlowBoxChildActivateCallback :: #type proc "c" (self: ^FlowBoxChild, user_data: rawptr)
+flow_box_child_on_activate :: #force_inline proc "c" (
+	instance: ^FlowBoxChild,
+	c_handler: FlowBoxChildActivateCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_FLOWBOXCHILD_ACTIVATE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_FONTBUTTON_ACTIVATE :: "activate"
 FontButtonActivateCallback :: #type proc "c" (self: ^FontButton, user_data: rawptr)
+font_button_on_activate :: #force_inline proc "c" (
+	instance: ^FontButton,
+	c_handler: FontButtonActivateCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_FONTBUTTON_ACTIVATE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_FONTBUTTON_FONT_SET :: "font-set"
 FontButtonFontSetCallback :: #type proc "c" (self: ^FontButton, user_data: rawptr)
+font_button_on_font_set :: #force_inline proc "c" (
+	instance: ^FontButton,
+	c_handler: FontButtonFontSetCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_FONTBUTTON_FONT_SET,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_FONTDIALOGBUTTON_ACTIVATE :: "activate"
 FontDialogButtonActivateCallback :: #type proc "c" (self: ^FontDialogButton, user_data: rawptr)
+font_dialog_button_on_activate :: #force_inline proc "c" (
+	instance: ^FontDialogButton,
+	c_handler: FontDialogButtonActivateCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_FONTDIALOGBUTTON_ACTIVATE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_GLAREA_CREATE_CONTEXT :: "create-context"
 GLAreaCreateContextCallback :: #type proc "c" (self: ^GLArea, user_data: rawptr) -> gdk.GLContext
+gl_area_on_create_context :: #force_inline proc "c" (
+	instance: ^GLArea,
+	c_handler: GLAreaCreateContextCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_GLAREA_CREATE_CONTEXT,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_GLAREA_RENDER :: "render"
 GLAreaRenderCallback :: #type proc "c" (
 	self: ^GLArea,
 	context_: gdk.GLContext,
 	user_data: rawptr,
 ) -> b32
+gl_area_on_render :: #force_inline proc "c" (
+	instance: ^GLArea,
+	c_handler: GLAreaRenderCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_GLAREA_RENDER,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_GLAREA_RESIZE :: "resize"
 GLAreaResizeCallback :: #type proc "c" (
 	self: ^GLArea,
@@ -42301,24 +44221,88 @@ GLAreaResizeCallback :: #type proc "c" (
 	height: c.int,
 	user_data: rawptr,
 )
+gl_area_on_resize :: #force_inline proc "c" (
+	instance: ^GLArea,
+	c_handler: GLAreaResizeCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_GLAREA_RESIZE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_GESTURE_BEGIN :: "begin"
 GestureBeginCallback :: #type proc "c" (
 	self: ^Gesture,
 	sequence: gdk.EventSequence,
 	user_data: rawptr,
 )
+gesture_on_begin :: #force_inline proc "c" (
+	instance: ^Gesture,
+	c_handler: GestureBeginCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_GESTURE_BEGIN,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_GESTURE_CANCEL :: "cancel"
 GestureCancelCallback :: #type proc "c" (
 	self: ^Gesture,
 	sequence: gdk.EventSequence,
 	user_data: rawptr,
 )
+gesture_on_cancel :: #force_inline proc "c" (
+	instance: ^Gesture,
+	c_handler: GestureCancelCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_GESTURE_CANCEL,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_GESTURE_END :: "end"
 GestureEndCallback :: #type proc "c" (
 	self: ^Gesture,
 	sequence: gdk.EventSequence,
 	user_data: rawptr,
 )
+gesture_on_end :: #force_inline proc "c" (
+	instance: ^Gesture,
+	c_handler: GestureEndCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_GESTURE_END,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_GESTURE_SEQUENCE_STATE_CHANGED :: "sequence-state-changed"
 GestureSequenceStateChangedCallback :: #type proc "c" (
 	self: ^Gesture,
@@ -42326,12 +44310,44 @@ GestureSequenceStateChangedCallback :: #type proc "c" (
 	state: EventSequenceState,
 	user_data: rawptr,
 )
+gesture_on_sequence_state_changed :: #force_inline proc "c" (
+	instance: ^Gesture,
+	c_handler: GestureSequenceStateChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_GESTURE_SEQUENCE_STATE_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_GESTURE_UPDATE :: "update"
 GestureUpdateCallback :: #type proc "c" (
 	self: ^Gesture,
 	sequence: gdk.EventSequence,
 	user_data: rawptr,
 )
+gesture_on_update :: #force_inline proc "c" (
+	instance: ^Gesture,
+	c_handler: GestureUpdateCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_GESTURE_UPDATE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_GESTURECLICK_PRESSED :: "pressed"
 GestureClickPressedCallback :: #type proc "c" (
 	self: ^GestureClick,
@@ -42340,6 +44356,22 @@ GestureClickPressedCallback :: #type proc "c" (
 	y: c.double,
 	user_data: rawptr,
 )
+gesture_click_on_pressed :: #force_inline proc "c" (
+	instance: ^GestureClick,
+	c_handler: GestureClickPressedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_GESTURECLICK_PRESSED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_GESTURECLICK_RELEASED :: "released"
 GestureClickReleasedCallback :: #type proc "c" (
 	self: ^GestureClick,
@@ -42348,8 +44380,40 @@ GestureClickReleasedCallback :: #type proc "c" (
 	y: c.double,
 	user_data: rawptr,
 )
+gesture_click_on_released :: #force_inline proc "c" (
+	instance: ^GestureClick,
+	c_handler: GestureClickReleasedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_GESTURECLICK_RELEASED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_GESTURECLICK_STOPPED :: "stopped"
 GestureClickStoppedCallback :: #type proc "c" (self: ^GestureClick, user_data: rawptr)
+gesture_click_on_stopped :: #force_inline proc "c" (
+	instance: ^GestureClick,
+	c_handler: GestureClickStoppedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_GESTURECLICK_STOPPED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_GESTURECLICK_UNPAIRED_RELEASE :: "unpaired-release"
 GestureClickUnpairedReleaseCallback :: #type proc "c" (
 	self: ^GestureClick,
@@ -42359,6 +44423,22 @@ GestureClickUnpairedReleaseCallback :: #type proc "c" (
 	sequence: gdk.EventSequence,
 	user_data: rawptr,
 )
+gesture_click_on_unpaired_release :: #force_inline proc "c" (
+	instance: ^GestureClick,
+	c_handler: GestureClickUnpairedReleaseCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_GESTURECLICK_UNPAIRED_RELEASE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_GESTUREDRAG_DRAG_BEGIN :: "drag-begin"
 GestureDragDragBeginCallback :: #type proc "c" (
 	self: ^GestureDrag,
@@ -42366,6 +44446,22 @@ GestureDragDragBeginCallback :: #type proc "c" (
 	start_y: c.double,
 	user_data: rawptr,
 )
+gesture_drag_on_drag_begin :: #force_inline proc "c" (
+	instance: ^GestureDrag,
+	c_handler: GestureDragDragBeginCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_GESTUREDRAG_DRAG_BEGIN,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_GESTUREDRAG_DRAG_END :: "drag-end"
 GestureDragDragEndCallback :: #type proc "c" (
 	self: ^GestureDrag,
@@ -42373,6 +44469,22 @@ GestureDragDragEndCallback :: #type proc "c" (
 	offset_y: c.double,
 	user_data: rawptr,
 )
+gesture_drag_on_drag_end :: #force_inline proc "c" (
+	instance: ^GestureDrag,
+	c_handler: GestureDragDragEndCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_GESTUREDRAG_DRAG_END,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_GESTUREDRAG_DRAG_UPDATE :: "drag-update"
 GestureDragDragUpdateCallback :: #type proc "c" (
 	self: ^GestureDrag,
@@ -42380,8 +44492,40 @@ GestureDragDragUpdateCallback :: #type proc "c" (
 	offset_y: c.double,
 	user_data: rawptr,
 )
+gesture_drag_on_drag_update :: #force_inline proc "c" (
+	instance: ^GestureDrag,
+	c_handler: GestureDragDragUpdateCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_GESTUREDRAG_DRAG_UPDATE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_GESTURELONGPRESS_CANCELLED :: "cancelled"
 GestureLongPressCancelledCallback :: #type proc "c" (self: ^GestureLongPress, user_data: rawptr)
+gesture_long_press_on_cancelled :: #force_inline proc "c" (
+	instance: ^GestureLongPress,
+	c_handler: GestureLongPressCancelledCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_GESTURELONGPRESS_CANCELLED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_GESTURELONGPRESS_PRESSED :: "pressed"
 GestureLongPressPressedCallback :: #type proc "c" (
 	self: ^GestureLongPress,
@@ -42389,6 +44533,22 @@ GestureLongPressPressedCallback :: #type proc "c" (
 	y: c.double,
 	user_data: rawptr,
 )
+gesture_long_press_on_pressed :: #force_inline proc "c" (
+	instance: ^GestureLongPress,
+	c_handler: GestureLongPressPressedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_GESTURELONGPRESS_PRESSED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_GESTUREPAN_PAN :: "pan"
 GesturePanPanCallback :: #type proc "c" (
 	self: ^GesturePan,
@@ -42396,6 +44556,22 @@ GesturePanPanCallback :: #type proc "c" (
 	offset: c.double,
 	user_data: rawptr,
 )
+gesture_pan_on_pan :: #force_inline proc "c" (
+	instance: ^GesturePan,
+	c_handler: GesturePanPanCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_GESTUREPAN_PAN,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_GESTUREROTATE_ANGLE_CHANGED :: "angle-changed"
 GestureRotateAngleChangedCallback :: #type proc "c" (
 	self: ^GestureRotate,
@@ -42403,6 +44579,22 @@ GestureRotateAngleChangedCallback :: #type proc "c" (
 	angle_delta: c.double,
 	user_data: rawptr,
 )
+gesture_rotate_on_angle_changed :: #force_inline proc "c" (
+	instance: ^GestureRotate,
+	c_handler: GestureRotateAngleChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_GESTUREROTATE_ANGLE_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_GESTURESTYLUS_DOWN :: "down"
 GestureStylusDownCallback :: #type proc "c" (
 	self: ^GestureStylus,
@@ -42410,6 +44602,22 @@ GestureStylusDownCallback :: #type proc "c" (
 	y: c.double,
 	user_data: rawptr,
 )
+gesture_stylus_on_down :: #force_inline proc "c" (
+	instance: ^GestureStylus,
+	c_handler: GestureStylusDownCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_GESTURESTYLUS_DOWN,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_GESTURESTYLUS_MOTION :: "motion"
 GestureStylusMotionCallback :: #type proc "c" (
 	self: ^GestureStylus,
@@ -42417,6 +44625,22 @@ GestureStylusMotionCallback :: #type proc "c" (
 	y: c.double,
 	user_data: rawptr,
 )
+gesture_stylus_on_motion :: #force_inline proc "c" (
+	instance: ^GestureStylus,
+	c_handler: GestureStylusMotionCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_GESTURESTYLUS_MOTION,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_GESTURESTYLUS_PROXIMITY :: "proximity"
 GestureStylusProximityCallback :: #type proc "c" (
 	self: ^GestureStylus,
@@ -42424,6 +44648,22 @@ GestureStylusProximityCallback :: #type proc "c" (
 	y: c.double,
 	user_data: rawptr,
 )
+gesture_stylus_on_proximity :: #force_inline proc "c" (
+	instance: ^GestureStylus,
+	c_handler: GestureStylusProximityCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_GESTURESTYLUS_PROXIMITY,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_GESTURESTYLUS_UP :: "up"
 GestureStylusUpCallback :: #type proc "c" (
 	self: ^GestureStylus,
@@ -42431,6 +44671,22 @@ GestureStylusUpCallback :: #type proc "c" (
 	y: c.double,
 	user_data: rawptr,
 )
+gesture_stylus_on_up :: #force_inline proc "c" (
+	instance: ^GestureStylus,
+	c_handler: GestureStylusUpCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_GESTURESTYLUS_UP,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_GESTURESWIPE_SWIPE :: "swipe"
 GestureSwipeSwipeCallback :: #type proc "c" (
 	self: ^GestureSwipe,
@@ -42438,16 +44694,80 @@ GestureSwipeSwipeCallback :: #type proc "c" (
 	velocity_y: c.double,
 	user_data: rawptr,
 )
+gesture_swipe_on_swipe :: #force_inline proc "c" (
+	instance: ^GestureSwipe,
+	c_handler: GestureSwipeSwipeCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_GESTURESWIPE_SWIPE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_GESTUREZOOM_SCALE_CHANGED :: "scale-changed"
 GestureZoomScaleChangedCallback :: #type proc "c" (
 	self: ^GestureZoom,
 	scale: c.double,
 	user_data: rawptr,
 )
+gesture_zoom_on_scale_changed :: #force_inline proc "c" (
+	instance: ^GestureZoom,
+	c_handler: GestureZoomScaleChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_GESTUREZOOM_SCALE_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_GRIDVIEW_ACTIVATE :: "activate"
 GridViewActivateCallback :: #type proc "c" (self: ^GridView, position: c.uint, user_data: rawptr)
+grid_view_on_activate :: #force_inline proc "c" (
+	instance: ^GridView,
+	c_handler: GridViewActivateCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_GRIDVIEW_ACTIVATE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_IMCONTEXT_COMMIT :: "commit"
 IMContextCommitCallback :: #type proc "c" (self: ^IMContext, str: cstring, user_data: rawptr)
+im_context_on_commit :: #force_inline proc "c" (
+	instance: ^IMContext,
+	c_handler: IMContextCommitCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_IMCONTEXT_COMMIT,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_IMCONTEXT_DELETE_SURROUNDING :: "delete-surrounding"
 IMContextDeleteSurroundingCallback :: #type proc "c" (
 	self: ^IMContext,
@@ -42455,30 +44775,174 @@ IMContextDeleteSurroundingCallback :: #type proc "c" (
 	n_chars: c.int,
 	user_data: rawptr,
 ) -> b32
+im_context_on_delete_surrounding :: #force_inline proc "c" (
+	instance: ^IMContext,
+	c_handler: IMContextDeleteSurroundingCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_IMCONTEXT_DELETE_SURROUNDING,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_IMCONTEXT_INVALID_COMPOSITION :: "invalid-composition"
 IMContextInvalidCompositionCallback :: #type proc "c" (
 	self: ^IMContext,
 	str: cstring,
 	user_data: rawptr,
 ) -> b32
+im_context_on_invalid_composition :: #force_inline proc "c" (
+	instance: ^IMContext,
+	c_handler: IMContextInvalidCompositionCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_IMCONTEXT_INVALID_COMPOSITION,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_IMCONTEXT_PREEDIT_CHANGED :: "preedit-changed"
 IMContextPreeditChangedCallback :: #type proc "c" (self: ^IMContext, user_data: rawptr)
+im_context_on_preedit_changed :: #force_inline proc "c" (
+	instance: ^IMContext,
+	c_handler: IMContextPreeditChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_IMCONTEXT_PREEDIT_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_IMCONTEXT_PREEDIT_END :: "preedit-end"
 IMContextPreeditEndCallback :: #type proc "c" (self: ^IMContext, user_data: rawptr)
+im_context_on_preedit_end :: #force_inline proc "c" (
+	instance: ^IMContext,
+	c_handler: IMContextPreeditEndCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_IMCONTEXT_PREEDIT_END,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_IMCONTEXT_PREEDIT_START :: "preedit-start"
 IMContextPreeditStartCallback :: #type proc "c" (self: ^IMContext, user_data: rawptr)
+im_context_on_preedit_start :: #force_inline proc "c" (
+	instance: ^IMContext,
+	c_handler: IMContextPreeditStartCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_IMCONTEXT_PREEDIT_START,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_IMCONTEXT_RETRIEVE_SURROUNDING :: "retrieve-surrounding"
 IMContextRetrieveSurroundingCallback :: #type proc "c" (self: ^IMContext, user_data: rawptr) -> b32
+im_context_on_retrieve_surrounding :: #force_inline proc "c" (
+	instance: ^IMContext,
+	c_handler: IMContextRetrieveSurroundingCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_IMCONTEXT_RETRIEVE_SURROUNDING,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_ICONTHEME_CHANGED :: "changed"
 IconThemeChangedCallback :: #type proc "c" (self: ^IconTheme, user_data: rawptr)
+icon_theme_on_changed :: #force_inline proc "c" (
+	instance: ^IconTheme,
+	c_handler: IconThemeChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_ICONTHEME_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_ICONVIEW_ACTIVATE_CURSOR_ITEM :: "activate-cursor-item"
 IconViewActivateCursorItemCallback :: #type proc "c" (self: ^IconView, user_data: rawptr) -> b32
+icon_view_on_activate_cursor_item :: #force_inline proc "c" (
+	instance: ^IconView,
+	c_handler: IconViewActivateCursorItemCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_ICONVIEW_ACTIVATE_CURSOR_ITEM,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_ICONVIEW_ITEM_ACTIVATED :: "item-activated"
 IconViewItemActivatedCallback :: #type proc "c" (
 	self: ^IconView,
 	path: TreePath,
 	user_data: rawptr,
 )
+icon_view_on_item_activated :: #force_inline proc "c" (
+	instance: ^IconView,
+	c_handler: IconViewItemActivatedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_ICONVIEW_ITEM_ACTIVATED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_ICONVIEW_MOVE_CURSOR :: "move-cursor"
 IconViewMoveCursorCallback :: #type proc "c" (
 	self: ^IconView,
@@ -42488,26 +44952,202 @@ IconViewMoveCursorCallback :: #type proc "c" (
 	modify: b32,
 	user_data: rawptr,
 ) -> b32
+icon_view_on_move_cursor :: #force_inline proc "c" (
+	instance: ^IconView,
+	c_handler: IconViewMoveCursorCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_ICONVIEW_MOVE_CURSOR,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_ICONVIEW_SELECT_ALL :: "select-all"
 IconViewSelectAllCallback :: #type proc "c" (self: ^IconView, user_data: rawptr)
+icon_view_on_select_all :: #force_inline proc "c" (
+	instance: ^IconView,
+	c_handler: IconViewSelectAllCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_ICONVIEW_SELECT_ALL,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_ICONVIEW_SELECT_CURSOR_ITEM :: "select-cursor-item"
 IconViewSelectCursorItemCallback :: #type proc "c" (self: ^IconView, user_data: rawptr)
+icon_view_on_select_cursor_item :: #force_inline proc "c" (
+	instance: ^IconView,
+	c_handler: IconViewSelectCursorItemCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_ICONVIEW_SELECT_CURSOR_ITEM,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_ICONVIEW_SELECTION_CHANGED :: "selection-changed"
 IconViewSelectionChangedCallback :: #type proc "c" (self: ^IconView, user_data: rawptr)
+icon_view_on_selection_changed :: #force_inline proc "c" (
+	instance: ^IconView,
+	c_handler: IconViewSelectionChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_ICONVIEW_SELECTION_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_ICONVIEW_TOGGLE_CURSOR_ITEM :: "toggle-cursor-item"
 IconViewToggleCursorItemCallback :: #type proc "c" (self: ^IconView, user_data: rawptr)
+icon_view_on_toggle_cursor_item :: #force_inline proc "c" (
+	instance: ^IconView,
+	c_handler: IconViewToggleCursorItemCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_ICONVIEW_TOGGLE_CURSOR_ITEM,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_ICONVIEW_UNSELECT_ALL :: "unselect-all"
 IconViewUnselectAllCallback :: #type proc "c" (self: ^IconView, user_data: rawptr)
+icon_view_on_unselect_all :: #force_inline proc "c" (
+	instance: ^IconView,
+	c_handler: IconViewUnselectAllCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_ICONVIEW_UNSELECT_ALL,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_INFOBAR_CLOSE :: "close"
 InfoBarCloseCallback :: #type proc "c" (self: ^InfoBar, user_data: rawptr)
+info_bar_on_close :: #force_inline proc "c" (
+	instance: ^InfoBar,
+	c_handler: InfoBarCloseCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_INFOBAR_CLOSE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_INFOBAR_RESPONSE :: "response"
 InfoBarResponseCallback :: #type proc "c" (self: ^InfoBar, response_id: c.int, user_data: rawptr)
+info_bar_on_response :: #force_inline proc "c" (
+	instance: ^InfoBar,
+	c_handler: InfoBarResponseCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_INFOBAR_RESPONSE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_LABEL_ACTIVATE_CURRENT_LINK :: "activate-current-link"
 LabelActivateCurrentLinkCallback :: #type proc "c" (self: ^Label, user_data: rawptr)
+label_on_activate_current_link :: #force_inline proc "c" (
+	instance: ^Label,
+	c_handler: LabelActivateCurrentLinkCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_LABEL_ACTIVATE_CURRENT_LINK,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_LABEL_ACTIVATE_LINK :: "activate-link"
 LabelActivateLinkCallback :: #type proc "c" (self: ^Label, uri: cstring, user_data: rawptr) -> b32
+label_on_activate_link :: #force_inline proc "c" (
+	instance: ^Label,
+	c_handler: LabelActivateLinkCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_LABEL_ACTIVATE_LINK,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_LABEL_COPY_CLIPBOARD :: "copy-clipboard"
 LabelCopyClipboardCallback :: #type proc "c" (self: ^Label, user_data: rawptr)
+label_on_copy_clipboard :: #force_inline proc "c" (
+	instance: ^Label,
+	c_handler: LabelCopyClipboardCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_LABEL_COPY_CLIPBOARD,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_LABEL_MOVE_CURSOR :: "move-cursor"
 LabelMoveCursorCallback :: #type proc "c" (
 	self: ^Label,
@@ -42516,12 +45156,76 @@ LabelMoveCursorCallback :: #type proc "c" (
 	extend_selection: b32,
 	user_data: rawptr,
 )
+label_on_move_cursor :: #force_inline proc "c" (
+	instance: ^Label,
+	c_handler: LabelMoveCursorCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_LABEL_MOVE_CURSOR,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_LEVELBAR_OFFSET_CHANGED :: "offset-changed"
 LevelBarOffsetChangedCallback :: #type proc "c" (self: ^LevelBar, name: cstring, user_data: rawptr)
+level_bar_on_offset_changed :: #force_inline proc "c" (
+	instance: ^LevelBar,
+	c_handler: LevelBarOffsetChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_LEVELBAR_OFFSET_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_LINKBUTTON_ACTIVATE_LINK :: "activate-link"
 LinkButtonActivateLinkCallback :: #type proc "c" (self: ^LinkButton, user_data: rawptr) -> b32
+link_button_on_activate_link :: #force_inline proc "c" (
+	instance: ^LinkButton,
+	c_handler: LinkButtonActivateLinkCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_LINKBUTTON_ACTIVATE_LINK,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_LISTBOX_ACTIVATE_CURSOR_ROW :: "activate-cursor-row"
 ListBoxActivateCursorRowCallback :: #type proc "c" (self: ^ListBox, user_data: rawptr)
+list_box_on_activate_cursor_row :: #force_inline proc "c" (
+	instance: ^ListBox,
+	c_handler: ListBoxActivateCursorRowCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_LISTBOX_ACTIVATE_CURSOR_ROW,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_LISTBOX_MOVE_CURSOR :: "move-cursor"
 ListBoxMoveCursorCallback :: #type proc "c" (
 	self: ^ListBox,
@@ -42531,54 +45235,294 @@ ListBoxMoveCursorCallback :: #type proc "c" (
 	modify: b32,
 	user_data: rawptr,
 )
+list_box_on_move_cursor :: #force_inline proc "c" (
+	instance: ^ListBox,
+	c_handler: ListBoxMoveCursorCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_LISTBOX_MOVE_CURSOR,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_LISTBOX_ROW_ACTIVATED :: "row-activated"
 ListBoxRowActivatedCallback :: #type proc "c" (self: ^ListBox, row: ListBoxRow, user_data: rawptr)
+list_box_on_row_activated :: #force_inline proc "c" (
+	instance: ^ListBox,
+	c_handler: ListBoxRowActivatedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_LISTBOX_ROW_ACTIVATED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_LISTBOX_ROW_SELECTED :: "row-selected"
 ListBoxRowSelectedCallback :: #type proc "c" (self: ^ListBox, row: ListBoxRow, user_data: rawptr)
+list_box_on_row_selected :: #force_inline proc "c" (
+	instance: ^ListBox,
+	c_handler: ListBoxRowSelectedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_LISTBOX_ROW_SELECTED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_LISTBOX_SELECT_ALL :: "select-all"
 ListBoxSelectAllCallback :: #type proc "c" (self: ^ListBox, user_data: rawptr)
+list_box_on_select_all :: #force_inline proc "c" (
+	instance: ^ListBox,
+	c_handler: ListBoxSelectAllCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_LISTBOX_SELECT_ALL,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_LISTBOX_SELECTED_ROWS_CHANGED :: "selected-rows-changed"
 ListBoxSelectedRowsChangedCallback :: #type proc "c" (self: ^ListBox, user_data: rawptr)
+list_box_on_selected_rows_changed :: #force_inline proc "c" (
+	instance: ^ListBox,
+	c_handler: ListBoxSelectedRowsChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_LISTBOX_SELECTED_ROWS_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_LISTBOX_TOGGLE_CURSOR_ROW :: "toggle-cursor-row"
 ListBoxToggleCursorRowCallback :: #type proc "c" (self: ^ListBox, user_data: rawptr)
+list_box_on_toggle_cursor_row :: #force_inline proc "c" (
+	instance: ^ListBox,
+	c_handler: ListBoxToggleCursorRowCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_LISTBOX_TOGGLE_CURSOR_ROW,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_LISTBOX_UNSELECT_ALL :: "unselect-all"
 ListBoxUnselectAllCallback :: #type proc "c" (self: ^ListBox, user_data: rawptr)
+list_box_on_unselect_all :: #force_inline proc "c" (
+	instance: ^ListBox,
+	c_handler: ListBoxUnselectAllCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_LISTBOX_UNSELECT_ALL,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_LISTBOXROW_ACTIVATE :: "activate"
 ListBoxRowActivateCallback :: #type proc "c" (self: ^ListBoxRow, user_data: rawptr)
+list_box_row_on_activate :: #force_inline proc "c" (
+	instance: ^ListBoxRow,
+	c_handler: ListBoxRowActivateCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_LISTBOXROW_ACTIVATE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_LISTVIEW_ACTIVATE :: "activate"
 ListViewActivateCallback :: #type proc "c" (self: ^ListView, position: c.uint, user_data: rawptr)
+list_view_on_activate :: #force_inline proc "c" (
+	instance: ^ListView,
+	c_handler: ListViewActivateCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_LISTVIEW_ACTIVATE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_MENUBUTTON_ACTIVATE :: "activate"
 MenuButtonActivateCallback :: #type proc "c" (self: ^MenuButton, user_data: rawptr)
+menu_button_on_activate :: #force_inline proc "c" (
+	instance: ^MenuButton,
+	c_handler: MenuButtonActivateCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_MENUBUTTON_ACTIVATE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_NATIVEDIALOG_RESPONSE :: "response"
 NativeDialogResponseCallback :: #type proc "c" (
 	self: ^NativeDialog,
 	response_id: c.int,
 	user_data: rawptr,
 )
+native_dialog_on_response :: #force_inline proc "c" (
+	instance: ^NativeDialog,
+	c_handler: NativeDialogResponseCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_NATIVEDIALOG_RESPONSE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_NOTEBOOK_CHANGE_CURRENT_PAGE :: "change-current-page"
 NotebookChangeCurrentPageCallback :: #type proc "c" (
 	self: ^Notebook,
 	page: c.int,
 	user_data: rawptr,
 ) -> b32
+notebook_on_change_current_page :: #force_inline proc "c" (
+	instance: ^Notebook,
+	c_handler: NotebookChangeCurrentPageCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_NOTEBOOK_CHANGE_CURRENT_PAGE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_NOTEBOOK_CREATE_WINDOW :: "create-window"
 NotebookCreateWindowCallback :: #type proc "c" (
 	self: ^Notebook,
 	page: Widget,
 	user_data: rawptr,
 ) -> Notebook
+notebook_on_create_window :: #force_inline proc "c" (
+	instance: ^Notebook,
+	c_handler: NotebookCreateWindowCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_NOTEBOOK_CREATE_WINDOW,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_NOTEBOOK_FOCUS_TAB :: "focus-tab"
 NotebookFocusTabCallback :: #type proc "c" (
 	self: ^Notebook,
 	tab: NotebookTab,
 	user_data: rawptr,
 ) -> b32
+notebook_on_focus_tab :: #force_inline proc "c" (
+	instance: ^Notebook,
+	c_handler: NotebookFocusTabCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_NOTEBOOK_FOCUS_TAB,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_NOTEBOOK_MOVE_FOCUS_OUT :: "move-focus-out"
 NotebookMoveFocusOutCallback :: #type proc "c" (
 	self: ^Notebook,
 	direction: DirectionType,
 	user_data: rawptr,
 )
+notebook_on_move_focus_out :: #force_inline proc "c" (
+	instance: ^Notebook,
+	c_handler: NotebookMoveFocusOutCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_NOTEBOOK_MOVE_FOCUS_OUT,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_NOTEBOOK_PAGE_ADDED :: "page-added"
 NotebookPageAddedCallback :: #type proc "c" (
 	self: ^Notebook,
@@ -42586,6 +45530,22 @@ NotebookPageAddedCallback :: #type proc "c" (
 	page_num: c.uint,
 	user_data: rawptr,
 )
+notebook_on_page_added :: #force_inline proc "c" (
+	instance: ^Notebook,
+	c_handler: NotebookPageAddedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_NOTEBOOK_PAGE_ADDED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_NOTEBOOK_PAGE_REMOVED :: "page-removed"
 NotebookPageRemovedCallback :: #type proc "c" (
 	self: ^Notebook,
@@ -42593,6 +45553,22 @@ NotebookPageRemovedCallback :: #type proc "c" (
 	page_num: c.uint,
 	user_data: rawptr,
 )
+notebook_on_page_removed :: #force_inline proc "c" (
+	instance: ^Notebook,
+	c_handler: NotebookPageRemovedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_NOTEBOOK_PAGE_REMOVED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_NOTEBOOK_PAGE_REORDERED :: "page-reordered"
 NotebookPageReorderedCallback :: #type proc "c" (
 	self: ^Notebook,
@@ -42600,6 +45576,22 @@ NotebookPageReorderedCallback :: #type proc "c" (
 	page_num: c.uint,
 	user_data: rawptr,
 )
+notebook_on_page_reordered :: #force_inline proc "c" (
+	instance: ^Notebook,
+	c_handler: NotebookPageReorderedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_NOTEBOOK_PAGE_REORDERED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_NOTEBOOK_REORDER_TAB :: "reorder-tab"
 NotebookReorderTabCallback :: #type proc "c" (
 	self: ^Notebook,
@@ -42607,12 +45599,44 @@ NotebookReorderTabCallback :: #type proc "c" (
 	move_to_last: b32,
 	user_data: rawptr,
 ) -> b32
+notebook_on_reorder_tab :: #force_inline proc "c" (
+	instance: ^Notebook,
+	c_handler: NotebookReorderTabCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_NOTEBOOK_REORDER_TAB,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_NOTEBOOK_SELECT_PAGE :: "select-page"
 NotebookSelectPageCallback :: #type proc "c" (
 	self: ^Notebook,
 	move_focus: b32,
 	user_data: rawptr,
 ) -> b32
+notebook_on_select_page :: #force_inline proc "c" (
+	instance: ^Notebook,
+	c_handler: NotebookSelectPageCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_NOTEBOOK_SELECT_PAGE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_NOTEBOOK_SWITCH_PAGE :: "switch-page"
 NotebookSwitchPageCallback :: #type proc "c" (
 	self: ^Notebook,
@@ -42620,6 +45644,22 @@ NotebookSwitchPageCallback :: #type proc "c" (
 	page_num: c.uint,
 	user_data: rawptr,
 )
+notebook_on_switch_page :: #force_inline proc "c" (
+	instance: ^Notebook,
+	c_handler: NotebookSwitchPageCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_NOTEBOOK_SWITCH_PAGE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_OVERLAY_GET_CHILD_POSITION :: "get-child-position"
 OverlayGetChildPositionCallback :: #type proc "c" (
 	self: ^Overlay,
@@ -42627,61 +45667,301 @@ OverlayGetChildPositionCallback :: #type proc "c" (
 	allocation: ^gdk.Rectangle,
 	user_data: rawptr,
 ) -> b32
+overlay_on_get_child_position :: #force_inline proc "c" (
+	instance: ^Overlay,
+	c_handler: OverlayGetChildPositionCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_OVERLAY_GET_CHILD_POSITION,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_PANED_ACCEPT_POSITION :: "accept-position"
 PanedAcceptPositionCallback :: #type proc "c" (self: ^Paned, user_data: rawptr) -> b32
+paned_on_accept_position :: #force_inline proc "c" (
+	instance: ^Paned,
+	c_handler: PanedAcceptPositionCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_PANED_ACCEPT_POSITION,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_PANED_CANCEL_POSITION :: "cancel-position"
 PanedCancelPositionCallback :: #type proc "c" (self: ^Paned, user_data: rawptr) -> b32
+paned_on_cancel_position :: #force_inline proc "c" (
+	instance: ^Paned,
+	c_handler: PanedCancelPositionCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_PANED_CANCEL_POSITION,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_PANED_CYCLE_CHILD_FOCUS :: "cycle-child-focus"
 PanedCycleChildFocusCallback :: #type proc "c" (
 	self: ^Paned,
 	reversed: b32,
 	user_data: rawptr,
 ) -> b32
+paned_on_cycle_child_focus :: #force_inline proc "c" (
+	instance: ^Paned,
+	c_handler: PanedCycleChildFocusCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_PANED_CYCLE_CHILD_FOCUS,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_PANED_CYCLE_HANDLE_FOCUS :: "cycle-handle-focus"
 PanedCycleHandleFocusCallback :: #type proc "c" (
 	self: ^Paned,
 	reversed: b32,
 	user_data: rawptr,
 ) -> b32
+paned_on_cycle_handle_focus :: #force_inline proc "c" (
+	instance: ^Paned,
+	c_handler: PanedCycleHandleFocusCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_PANED_CYCLE_HANDLE_FOCUS,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_PANED_MOVE_HANDLE :: "move-handle"
 PanedMoveHandleCallback :: #type proc "c" (
 	self: ^Paned,
 	scroll_type: ScrollType,
 	user_data: rawptr,
 ) -> b32
+paned_on_move_handle :: #force_inline proc "c" (
+	instance: ^Paned,
+	c_handler: PanedMoveHandleCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_PANED_MOVE_HANDLE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_PANED_TOGGLE_HANDLE_FOCUS :: "toggle-handle-focus"
 PanedToggleHandleFocusCallback :: #type proc "c" (self: ^Paned, user_data: rawptr) -> b32
+paned_on_toggle_handle_focus :: #force_inline proc "c" (
+	instance: ^Paned,
+	c_handler: PanedToggleHandleFocusCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_PANED_TOGGLE_HANDLE_FOCUS,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_PASSWORDENTRY_ACTIVATE :: "activate"
 PasswordEntryActivateCallback :: #type proc "c" (self: ^PasswordEntry, user_data: rawptr)
+password_entry_on_activate :: #force_inline proc "c" (
+	instance: ^PasswordEntry,
+	c_handler: PasswordEntryActivateCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_PASSWORDENTRY_ACTIVATE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_POPOVER_ACTIVATE_DEFAULT :: "activate-default"
 PopoverActivateDefaultCallback :: #type proc "c" (self: ^Popover, user_data: rawptr)
+popover_on_activate_default :: #force_inline proc "c" (
+	instance: ^Popover,
+	c_handler: PopoverActivateDefaultCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_POPOVER_ACTIVATE_DEFAULT,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_POPOVER_CLOSED :: "closed"
 PopoverClosedCallback :: #type proc "c" (self: ^Popover, user_data: rawptr)
+popover_on_closed :: #force_inline proc "c" (
+	instance: ^Popover,
+	c_handler: PopoverClosedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_POPOVER_CLOSED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_PRINTJOB_STATUS_CHANGED :: "status-changed"
 PrintJobStatusChangedCallback :: #type proc "c" (self: ^PrintJob, user_data: rawptr)
+print_job_on_status_changed :: #force_inline proc "c" (
+	instance: ^PrintJob,
+	c_handler: PrintJobStatusChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_PRINTJOB_STATUS_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_PRINTOPERATION_BEGIN_PRINT :: "begin-print"
 PrintOperationBeginPrintCallback :: #type proc "c" (
 	self: ^PrintOperation,
 	context_: PrintContext,
 	user_data: rawptr,
 )
+print_operation_on_begin_print :: #force_inline proc "c" (
+	instance: ^PrintOperation,
+	c_handler: PrintOperationBeginPrintCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_PRINTOPERATION_BEGIN_PRINT,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_PRINTOPERATION_CREATE_CUSTOM_WIDGET :: "create-custom-widget"
 PrintOperationCreateCustomWidgetCallback :: #type proc "c" (
 	self: ^PrintOperation,
 	user_data: rawptr,
 ) -> gobject.Object
+print_operation_on_create_custom_widget :: #force_inline proc "c" (
+	instance: ^PrintOperation,
+	c_handler: PrintOperationCreateCustomWidgetCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_PRINTOPERATION_CREATE_CUSTOM_WIDGET,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_PRINTOPERATION_CUSTOM_WIDGET_APPLY :: "custom-widget-apply"
 PrintOperationCustomWidgetApplyCallback :: #type proc "c" (
 	self: ^PrintOperation,
 	widget: Widget,
 	user_data: rawptr,
 )
+print_operation_on_custom_widget_apply :: #force_inline proc "c" (
+	instance: ^PrintOperation,
+	c_handler: PrintOperationCustomWidgetApplyCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_PRINTOPERATION_CUSTOM_WIDGET_APPLY,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_PRINTOPERATION_DONE :: "done"
 PrintOperationDoneCallback :: #type proc "c" (
 	self: ^PrintOperation,
 	result: PrintOperationResult,
 	user_data: rawptr,
 )
+print_operation_on_done :: #force_inline proc "c" (
+	instance: ^PrintOperation,
+	c_handler: PrintOperationDoneCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_PRINTOPERATION_DONE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_PRINTOPERATION_DRAW_PAGE :: "draw-page"
 PrintOperationDrawPageCallback :: #type proc "c" (
 	self: ^PrintOperation,
@@ -42689,18 +45969,66 @@ PrintOperationDrawPageCallback :: #type proc "c" (
 	page_nr: c.int,
 	user_data: rawptr,
 )
+print_operation_on_draw_page :: #force_inline proc "c" (
+	instance: ^PrintOperation,
+	c_handler: PrintOperationDrawPageCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_PRINTOPERATION_DRAW_PAGE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_PRINTOPERATION_END_PRINT :: "end-print"
 PrintOperationEndPrintCallback :: #type proc "c" (
 	self: ^PrintOperation,
 	context_: PrintContext,
 	user_data: rawptr,
 )
+print_operation_on_end_print :: #force_inline proc "c" (
+	instance: ^PrintOperation,
+	c_handler: PrintOperationEndPrintCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_PRINTOPERATION_END_PRINT,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_PRINTOPERATION_PAGINATE :: "paginate"
 PrintOperationPaginateCallback :: #type proc "c" (
 	self: ^PrintOperation,
 	context_: PrintContext,
 	user_data: rawptr,
 ) -> b32
+print_operation_on_paginate :: #force_inline proc "c" (
+	instance: ^PrintOperation,
+	c_handler: PrintOperationPaginateCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_PRINTOPERATION_PAGINATE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_PRINTOPERATION_PREVIEW :: "preview"
 PrintOperationPreviewCallback :: #type proc "c" (
 	self: ^PrintOperation,
@@ -42709,6 +46037,22 @@ PrintOperationPreviewCallback :: #type proc "c" (
 	parent: Window,
 	user_data: rawptr,
 ) -> b32
+print_operation_on_preview :: #force_inline proc "c" (
+	instance: ^PrintOperation,
+	c_handler: PrintOperationPreviewCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_PRINTOPERATION_PREVIEW,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_PRINTOPERATION_REQUEST_PAGE_SETUP :: "request-page-setup"
 PrintOperationRequestPageSetupCallback :: #type proc "c" (
 	self: ^PrintOperation,
@@ -42717,8 +46061,40 @@ PrintOperationRequestPageSetupCallback :: #type proc "c" (
 	setup: PageSetup,
 	user_data: rawptr,
 )
+print_operation_on_request_page_setup :: #force_inline proc "c" (
+	instance: ^PrintOperation,
+	c_handler: PrintOperationRequestPageSetupCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_PRINTOPERATION_REQUEST_PAGE_SETUP,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_PRINTOPERATION_STATUS_CHANGED :: "status-changed"
 PrintOperationStatusChangedCallback :: #type proc "c" (self: ^PrintOperation, user_data: rawptr)
+print_operation_on_status_changed :: #force_inline proc "c" (
+	instance: ^PrintOperation,
+	c_handler: PrintOperationStatusChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_PRINTOPERATION_STATUS_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_PRINTOPERATION_UPDATE_CUSTOM_WIDGET :: "update-custom-widget"
 PrintOperationUpdateCustomWidgetCallback :: #type proc "c" (
 	self: ^PrintOperation,
@@ -42727,10 +46103,58 @@ PrintOperationUpdateCustomWidgetCallback :: #type proc "c" (
 	settings: PrintSettings,
 	user_data: rawptr,
 )
+print_operation_on_update_custom_widget :: #force_inline proc "c" (
+	instance: ^PrintOperation,
+	c_handler: PrintOperationUpdateCustomWidgetCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_PRINTOPERATION_UPDATE_CUSTOM_WIDGET,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_PRINTER_DETAILS_ACQUIRED :: "details-acquired"
 PrinterDetailsAcquiredCallback :: #type proc "c" (self: ^Printer, success: b32, user_data: rawptr)
+printer_on_details_acquired :: #force_inline proc "c" (
+	instance: ^Printer,
+	c_handler: PrinterDetailsAcquiredCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_PRINTER_DETAILS_ACQUIRED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_RANGE_ADJUST_BOUNDS :: "adjust-bounds"
 RangeAdjustBoundsCallback :: #type proc "c" (self: ^Range, value: c.double, user_data: rawptr)
+range_on_adjust_bounds :: #force_inline proc "c" (
+	instance: ^Range,
+	c_handler: RangeAdjustBoundsCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_RANGE_ADJUST_BOUNDS,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_RANGE_CHANGE_VALUE :: "change-value"
 RangeChangeValueCallback :: #type proc "c" (
 	self: ^Range,
@@ -42738,40 +46162,200 @@ RangeChangeValueCallback :: #type proc "c" (
 	value: c.double,
 	user_data: rawptr,
 ) -> b32
+range_on_change_value :: #force_inline proc "c" (
+	instance: ^Range,
+	c_handler: RangeChangeValueCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_RANGE_CHANGE_VALUE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_RANGE_MOVE_SLIDER :: "move-slider"
 RangeMoveSliderCallback :: #type proc "c" (self: ^Range, step: ScrollType, user_data: rawptr)
+range_on_move_slider :: #force_inline proc "c" (
+	instance: ^Range,
+	c_handler: RangeMoveSliderCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_RANGE_MOVE_SLIDER,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_RANGE_VALUE_CHANGED :: "value-changed"
 RangeValueChangedCallback :: #type proc "c" (self: ^Range, user_data: rawptr)
+range_on_value_changed :: #force_inline proc "c" (
+	instance: ^Range,
+	c_handler: RangeValueChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_RANGE_VALUE_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_RECENTMANAGER_CHANGED :: "changed"
 RecentManagerChangedCallback :: #type proc "c" (self: ^RecentManager, user_data: rawptr)
+recent_manager_on_changed :: #force_inline proc "c" (
+	instance: ^RecentManager,
+	c_handler: RecentManagerChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_RECENTMANAGER_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_SCALEBUTTON_POPDOWN :: "popdown"
 ScaleButtonPopdownCallback :: #type proc "c" (self: ^ScaleButton, user_data: rawptr)
+scale_button_on_popdown :: #force_inline proc "c" (
+	instance: ^ScaleButton,
+	c_handler: ScaleButtonPopdownCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_SCALEBUTTON_POPDOWN,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_SCALEBUTTON_POPUP :: "popup"
 ScaleButtonPopupCallback :: #type proc "c" (self: ^ScaleButton, user_data: rawptr)
+scale_button_on_popup :: #force_inline proc "c" (
+	instance: ^ScaleButton,
+	c_handler: ScaleButtonPopupCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_SCALEBUTTON_POPUP,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_SCALEBUTTON_VALUE_CHANGED :: "value-changed"
 ScaleButtonValueChangedCallback :: #type proc "c" (
 	self: ^ScaleButton,
 	value: c.double,
 	user_data: rawptr,
 )
+scale_button_on_value_changed :: #force_inline proc "c" (
+	instance: ^ScaleButton,
+	c_handler: ScaleButtonValueChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_SCALEBUTTON_VALUE_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_SCROLLEDWINDOW_EDGE_OVERSHOT :: "edge-overshot"
 ScrolledWindowEdgeOvershotCallback :: #type proc "c" (
 	self: ^ScrolledWindow,
 	pos: PositionType,
 	user_data: rawptr,
 )
+scrolled_window_on_edge_overshot :: #force_inline proc "c" (
+	instance: ^ScrolledWindow,
+	c_handler: ScrolledWindowEdgeOvershotCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_SCROLLEDWINDOW_EDGE_OVERSHOT,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_SCROLLEDWINDOW_EDGE_REACHED :: "edge-reached"
 ScrolledWindowEdgeReachedCallback :: #type proc "c" (
 	self: ^ScrolledWindow,
 	pos: PositionType,
 	user_data: rawptr,
 )
+scrolled_window_on_edge_reached :: #force_inline proc "c" (
+	instance: ^ScrolledWindow,
+	c_handler: ScrolledWindowEdgeReachedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_SCROLLEDWINDOW_EDGE_REACHED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_SCROLLEDWINDOW_MOVE_FOCUS_OUT :: "move-focus-out"
 ScrolledWindowMoveFocusOutCallback :: #type proc "c" (
 	self: ^ScrolledWindow,
 	direction_type: DirectionType,
 	user_data: rawptr,
 )
+scrolled_window_on_move_focus_out :: #force_inline proc "c" (
+	instance: ^ScrolledWindow,
+	c_handler: ScrolledWindowMoveFocusOutCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_SCROLLEDWINDOW_MOVE_FOCUS_OUT,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_SCROLLEDWINDOW_SCROLL_CHILD :: "scroll-child"
 ScrolledWindowScrollChildCallback :: #type proc "c" (
 	self: ^ScrolledWindow,
@@ -42779,74 +46363,410 @@ ScrolledWindowScrollChildCallback :: #type proc "c" (
 	horizontal: b32,
 	user_data: rawptr,
 ) -> b32
+scrolled_window_on_scroll_child :: #force_inline proc "c" (
+	instance: ^ScrolledWindow,
+	c_handler: ScrolledWindowScrollChildCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_SCROLLEDWINDOW_SCROLL_CHILD,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_SEARCHENTRY_ACTIVATE :: "activate"
 SearchEntryActivateCallback :: #type proc "c" (self: ^SearchEntry, user_data: rawptr)
+search_entry_on_activate :: #force_inline proc "c" (
+	instance: ^SearchEntry,
+	c_handler: SearchEntryActivateCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_SEARCHENTRY_ACTIVATE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_SEARCHENTRY_NEXT_MATCH :: "next-match"
 SearchEntryNextMatchCallback :: #type proc "c" (self: ^SearchEntry, user_data: rawptr)
+search_entry_on_next_match :: #force_inline proc "c" (
+	instance: ^SearchEntry,
+	c_handler: SearchEntryNextMatchCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_SEARCHENTRY_NEXT_MATCH,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_SEARCHENTRY_PREVIOUS_MATCH :: "previous-match"
 SearchEntryPreviousMatchCallback :: #type proc "c" (self: ^SearchEntry, user_data: rawptr)
+search_entry_on_previous_match :: #force_inline proc "c" (
+	instance: ^SearchEntry,
+	c_handler: SearchEntryPreviousMatchCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_SEARCHENTRY_PREVIOUS_MATCH,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_SEARCHENTRY_SEARCH_CHANGED :: "search-changed"
 SearchEntrySearchChangedCallback :: #type proc "c" (self: ^SearchEntry, user_data: rawptr)
+search_entry_on_search_changed :: #force_inline proc "c" (
+	instance: ^SearchEntry,
+	c_handler: SearchEntrySearchChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_SEARCHENTRY_SEARCH_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_SEARCHENTRY_SEARCH_STARTED :: "search-started"
 SearchEntrySearchStartedCallback :: #type proc "c" (self: ^SearchEntry, user_data: rawptr)
+search_entry_on_search_started :: #force_inline proc "c" (
+	instance: ^SearchEntry,
+	c_handler: SearchEntrySearchStartedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_SEARCHENTRY_SEARCH_STARTED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_SEARCHENTRY_STOP_SEARCH :: "stop-search"
 SearchEntryStopSearchCallback :: #type proc "c" (self: ^SearchEntry, user_data: rawptr)
+search_entry_on_stop_search :: #force_inline proc "c" (
+	instance: ^SearchEntry,
+	c_handler: SearchEntryStopSearchCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_SEARCHENTRY_STOP_SEARCH,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_SHORTCUTSSECTION_CHANGE_CURRENT_PAGE :: "change-current-page"
 ShortcutsSectionChangeCurrentPageCallback :: #type proc "c" (
 	self: ^ShortcutsSection,
 	offset: c.int,
 	user_data: rawptr,
 ) -> b32
+shortcuts_section_on_change_current_page :: #force_inline proc "c" (
+	instance: ^ShortcutsSection,
+	c_handler: ShortcutsSectionChangeCurrentPageCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_SHORTCUTSSECTION_CHANGE_CURRENT_PAGE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_SHORTCUTSWINDOW_CLOSE :: "close"
 ShortcutsWindowCloseCallback :: #type proc "c" (self: ^ShortcutsWindow, user_data: rawptr)
+shortcuts_window_on_close :: #force_inline proc "c" (
+	instance: ^ShortcutsWindow,
+	c_handler: ShortcutsWindowCloseCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_SHORTCUTSWINDOW_CLOSE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_SHORTCUTSWINDOW_SEARCH :: "search"
 ShortcutsWindowSearchCallback :: #type proc "c" (self: ^ShortcutsWindow, user_data: rawptr)
+shortcuts_window_on_search :: #force_inline proc "c" (
+	instance: ^ShortcutsWindow,
+	c_handler: ShortcutsWindowSearchCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_SHORTCUTSWINDOW_SEARCH,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_SIGNALLISTITEMFACTORY_BIND :: "bind"
 SignalListItemFactoryBindCallback :: #type proc "c" (
 	self: ^SignalListItemFactory,
 	object: gobject.Object,
 	user_data: rawptr,
 )
+signal_list_item_factory_on_bind :: #force_inline proc "c" (
+	instance: ^SignalListItemFactory,
+	c_handler: SignalListItemFactoryBindCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_SIGNALLISTITEMFACTORY_BIND,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_SIGNALLISTITEMFACTORY_SETUP :: "setup"
 SignalListItemFactorySetupCallback :: #type proc "c" (
 	self: ^SignalListItemFactory,
 	object: gobject.Object,
 	user_data: rawptr,
 )
+signal_list_item_factory_on_setup :: #force_inline proc "c" (
+	instance: ^SignalListItemFactory,
+	c_handler: SignalListItemFactorySetupCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_SIGNALLISTITEMFACTORY_SETUP,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_SIGNALLISTITEMFACTORY_TEARDOWN :: "teardown"
 SignalListItemFactoryTeardownCallback :: #type proc "c" (
 	self: ^SignalListItemFactory,
 	object: gobject.Object,
 	user_data: rawptr,
 )
+signal_list_item_factory_on_teardown :: #force_inline proc "c" (
+	instance: ^SignalListItemFactory,
+	c_handler: SignalListItemFactoryTeardownCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_SIGNALLISTITEMFACTORY_TEARDOWN,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_SIGNALLISTITEMFACTORY_UNBIND :: "unbind"
 SignalListItemFactoryUnbindCallback :: #type proc "c" (
 	self: ^SignalListItemFactory,
 	object: gobject.Object,
 	user_data: rawptr,
 )
+signal_list_item_factory_on_unbind :: #force_inline proc "c" (
+	instance: ^SignalListItemFactory,
+	c_handler: SignalListItemFactoryUnbindCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_SIGNALLISTITEMFACTORY_UNBIND,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_SORTER_CHANGED :: "changed"
 SorterChangedCallback :: #type proc "c" (self: ^Sorter, change: SorterChange, user_data: rawptr)
+sorter_on_changed :: #force_inline proc "c" (
+	instance: ^Sorter,
+	c_handler: SorterChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_SORTER_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_SPINBUTTON_ACTIVATE :: "activate"
 SpinButtonActivateCallback :: #type proc "c" (self: ^SpinButton, user_data: rawptr)
+spin_button_on_activate :: #force_inline proc "c" (
+	instance: ^SpinButton,
+	c_handler: SpinButtonActivateCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_SPINBUTTON_ACTIVATE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_SPINBUTTON_CHANGE_VALUE :: "change-value"
 SpinButtonChangeValueCallback :: #type proc "c" (
 	self: ^SpinButton,
 	scroll: ScrollType,
 	user_data: rawptr,
 )
+spin_button_on_change_value :: #force_inline proc "c" (
+	instance: ^SpinButton,
+	c_handler: SpinButtonChangeValueCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_SPINBUTTON_CHANGE_VALUE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_SPINBUTTON_INPUT :: "input"
 SpinButtonInputCallback :: #type proc "c" (
 	self: ^SpinButton,
 	new_value: ^c.double,
 	user_data: rawptr,
 ) -> c.int
+spin_button_on_input :: #force_inline proc "c" (
+	instance: ^SpinButton,
+	c_handler: SpinButtonInputCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_SPINBUTTON_INPUT,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_SPINBUTTON_OUTPUT :: "output"
 SpinButtonOutputCallback :: #type proc "c" (self: ^SpinButton, user_data: rawptr) -> b32
+spin_button_on_output :: #force_inline proc "c" (
+	instance: ^SpinButton,
+	c_handler: SpinButtonOutputCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_SPINBUTTON_OUTPUT,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_SPINBUTTON_VALUE_CHANGED :: "value-changed"
 SpinButtonValueChangedCallback :: #type proc "c" (self: ^SpinButton, user_data: rawptr)
+spin_button_on_value_changed :: #force_inline proc "c" (
+	instance: ^SpinButton,
+	c_handler: SpinButtonValueChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_SPINBUTTON_VALUE_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_SPINBUTTON_WRAPPED :: "wrapped"
 SpinButtonWrappedCallback :: #type proc "c" (self: ^SpinButton, user_data: rawptr)
+spin_button_on_wrapped :: #force_inline proc "c" (
+	instance: ^SpinButton,
+	c_handler: SpinButtonWrappedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_SPINBUTTON_WRAPPED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_STATUSBAR_TEXT_POPPED :: "text-popped"
 StatusbarTextPoppedCallback :: #type proc "c" (
 	self: ^Statusbar,
@@ -42854,6 +46774,22 @@ StatusbarTextPoppedCallback :: #type proc "c" (
 	text: cstring,
 	user_data: rawptr,
 )
+statusbar_on_text_popped :: #force_inline proc "c" (
+	instance: ^Statusbar,
+	c_handler: StatusbarTextPoppedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_STATUSBAR_TEXT_POPPED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_STATUSBAR_TEXT_PUSHED :: "text-pushed"
 StatusbarTextPushedCallback :: #type proc "c" (
 	self: ^Statusbar,
@@ -42861,8 +46797,40 @@ StatusbarTextPushedCallback :: #type proc "c" (
 	text: cstring,
 	user_data: rawptr,
 )
+statusbar_on_text_pushed :: #force_inline proc "c" (
+	instance: ^Statusbar,
+	c_handler: StatusbarTextPushedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_STATUSBAR_TEXT_PUSHED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_SVG_ERROR :: "error"
 SvgErrorCallback :: #type proc "c" (self: ^Svg, error_: glib.Error, user_data: rawptr)
+svg_on_error :: #force_inline proc "c" (
+	instance: ^Svg,
+	c_handler: SvgErrorCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_SVG_ERROR,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_SVGWIDGET_ACTIVATE :: "activate"
 SvgWidgetActivateCallback :: #type proc "c" (
 	self: ^SvgWidget,
@@ -42870,20 +46838,148 @@ SvgWidgetActivateCallback :: #type proc "c" (
 	href: cstring,
 	user_data: rawptr,
 )
+svg_widget_on_activate :: #force_inline proc "c" (
+	instance: ^SvgWidget,
+	c_handler: SvgWidgetActivateCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_SVGWIDGET_ACTIVATE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_SVGWIDGET_ERROR :: "error"
 SvgWidgetErrorCallback :: #type proc "c" (self: ^SvgWidget, error_: glib.Error, user_data: rawptr)
+svg_widget_on_error :: #force_inline proc "c" (
+	instance: ^SvgWidget,
+	c_handler: SvgWidgetErrorCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_SVGWIDGET_ERROR,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_SWITCH_ACTIVATE :: "activate"
 SwitchActivateCallback :: #type proc "c" (self: ^Switch, user_data: rawptr)
+switch_on_activate :: #force_inline proc "c" (
+	instance: ^Switch,
+	c_handler: SwitchActivateCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_SWITCH_ACTIVATE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_SWITCH_STATE_SET :: "state-set"
 SwitchStateSetCallback :: #type proc "c" (self: ^Switch, state: b32, user_data: rawptr) -> b32
+switch_on_state_set :: #force_inline proc "c" (
+	instance: ^Switch,
+	c_handler: SwitchStateSetCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_SWITCH_STATE_SET,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TEXT_ACTIVATE :: "activate"
 TextActivateCallback :: #type proc "c" (self: ^Text, user_data: rawptr)
+text_on_activate :: #force_inline proc "c" (
+	instance: ^Text,
+	c_handler: TextActivateCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TEXT_ACTIVATE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TEXT_BACKSPACE :: "backspace"
 TextBackspaceCallback :: #type proc "c" (self: ^Text, user_data: rawptr)
+text_on_backspace :: #force_inline proc "c" (
+	instance: ^Text,
+	c_handler: TextBackspaceCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TEXT_BACKSPACE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TEXT_COPY_CLIPBOARD :: "copy-clipboard"
 TextCopyClipboardCallback :: #type proc "c" (self: ^Text, user_data: rawptr)
+text_on_copy_clipboard :: #force_inline proc "c" (
+	instance: ^Text,
+	c_handler: TextCopyClipboardCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TEXT_COPY_CLIPBOARD,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TEXT_CUT_CLIPBOARD :: "cut-clipboard"
 TextCutClipboardCallback :: #type proc "c" (self: ^Text, user_data: rawptr)
+text_on_cut_clipboard :: #force_inline proc "c" (
+	instance: ^Text,
+	c_handler: TextCutClipboardCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TEXT_CUT_CLIPBOARD,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TEXT_DELETE_FROM_CURSOR :: "delete-from-cursor"
 TextDeleteFromCursorCallback :: #type proc "c" (
 	self: ^Text,
@@ -42891,10 +46987,58 @@ TextDeleteFromCursorCallback :: #type proc "c" (
 	count: c.int,
 	user_data: rawptr,
 )
+text_on_delete_from_cursor :: #force_inline proc "c" (
+	instance: ^Text,
+	c_handler: TextDeleteFromCursorCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TEXT_DELETE_FROM_CURSOR,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TEXT_INSERT_AT_CURSOR :: "insert-at-cursor"
 TextInsertAtCursorCallback :: #type proc "c" (self: ^Text, string_: cstring, user_data: rawptr)
+text_on_insert_at_cursor :: #force_inline proc "c" (
+	instance: ^Text,
+	c_handler: TextInsertAtCursorCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TEXT_INSERT_AT_CURSOR,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TEXT_INSERT_EMOJI :: "insert-emoji"
 TextInsertEmojiCallback :: #type proc "c" (self: ^Text, user_data: rawptr)
+text_on_insert_emoji :: #force_inline proc "c" (
+	instance: ^Text,
+	c_handler: TextInsertEmojiCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TEXT_INSERT_EMOJI,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TEXT_MOVE_CURSOR :: "move-cursor"
 TextMoveCursorCallback :: #type proc "c" (
 	self: ^Text,
@@ -42903,12 +47047,76 @@ TextMoveCursorCallback :: #type proc "c" (
 	extend: b32,
 	user_data: rawptr,
 )
+text_on_move_cursor :: #force_inline proc "c" (
+	instance: ^Text,
+	c_handler: TextMoveCursorCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TEXT_MOVE_CURSOR,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TEXT_PASTE_CLIPBOARD :: "paste-clipboard"
 TextPasteClipboardCallback :: #type proc "c" (self: ^Text, user_data: rawptr)
+text_on_paste_clipboard :: #force_inline proc "c" (
+	instance: ^Text,
+	c_handler: TextPasteClipboardCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TEXT_PASTE_CLIPBOARD,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TEXT_PREEDIT_CHANGED :: "preedit-changed"
 TextPreeditChangedCallback :: #type proc "c" (self: ^Text, preedit: cstring, user_data: rawptr)
+text_on_preedit_changed :: #force_inline proc "c" (
+	instance: ^Text,
+	c_handler: TextPreeditChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TEXT_PREEDIT_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TEXT_TOGGLE_OVERWRITE :: "toggle-overwrite"
 TextToggleOverwriteCallback :: #type proc "c" (self: ^Text, user_data: rawptr)
+text_on_toggle_overwrite :: #force_inline proc "c" (
+	instance: ^Text,
+	c_handler: TextToggleOverwriteCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TEXT_TOGGLE_OVERWRITE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TEXTBUFFER_APPLY_TAG :: "apply-tag"
 TextBufferApplyTagCallback :: #type proc "c" (
 	self: ^TextBuffer,
@@ -42917,10 +47125,58 @@ TextBufferApplyTagCallback :: #type proc "c" (
 	end: TextIter,
 	user_data: rawptr,
 )
+text_buffer_on_apply_tag :: #force_inline proc "c" (
+	instance: ^TextBuffer,
+	c_handler: TextBufferApplyTagCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TEXTBUFFER_APPLY_TAG,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TEXTBUFFER_BEGIN_USER_ACTION :: "begin-user-action"
 TextBufferBeginUserActionCallback :: #type proc "c" (self: ^TextBuffer, user_data: rawptr)
+text_buffer_on_begin_user_action :: #force_inline proc "c" (
+	instance: ^TextBuffer,
+	c_handler: TextBufferBeginUserActionCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TEXTBUFFER_BEGIN_USER_ACTION,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TEXTBUFFER_CHANGED :: "changed"
 TextBufferChangedCallback :: #type proc "c" (self: ^TextBuffer, user_data: rawptr)
+text_buffer_on_changed :: #force_inline proc "c" (
+	instance: ^TextBuffer,
+	c_handler: TextBufferChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TEXTBUFFER_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TEXTBUFFER_DELETE_RANGE :: "delete-range"
 TextBufferDeleteRangeCallback :: #type proc "c" (
 	self: ^TextBuffer,
@@ -42928,8 +47184,40 @@ TextBufferDeleteRangeCallback :: #type proc "c" (
 	end: TextIter,
 	user_data: rawptr,
 )
+text_buffer_on_delete_range :: #force_inline proc "c" (
+	instance: ^TextBuffer,
+	c_handler: TextBufferDeleteRangeCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TEXTBUFFER_DELETE_RANGE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TEXTBUFFER_END_USER_ACTION :: "end-user-action"
 TextBufferEndUserActionCallback :: #type proc "c" (self: ^TextBuffer, user_data: rawptr)
+text_buffer_on_end_user_action :: #force_inline proc "c" (
+	instance: ^TextBuffer,
+	c_handler: TextBufferEndUserActionCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TEXTBUFFER_END_USER_ACTION,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TEXTBUFFER_INSERT_CHILD_ANCHOR :: "insert-child-anchor"
 TextBufferInsertChildAnchorCallback :: #type proc "c" (
 	self: ^TextBuffer,
@@ -42937,6 +47225,22 @@ TextBufferInsertChildAnchorCallback :: #type proc "c" (
 	anchor: TextChildAnchor,
 	user_data: rawptr,
 )
+text_buffer_on_insert_child_anchor :: #force_inline proc "c" (
+	instance: ^TextBuffer,
+	c_handler: TextBufferInsertChildAnchorCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TEXTBUFFER_INSERT_CHILD_ANCHOR,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TEXTBUFFER_INSERT_PAINTABLE :: "insert-paintable"
 TextBufferInsertPaintableCallback :: #type proc "c" (
 	self: ^TextBuffer,
@@ -42944,6 +47248,22 @@ TextBufferInsertPaintableCallback :: #type proc "c" (
 	paintable: gdk.Paintable,
 	user_data: rawptr,
 )
+text_buffer_on_insert_paintable :: #force_inline proc "c" (
+	instance: ^TextBuffer,
+	c_handler: TextBufferInsertPaintableCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TEXTBUFFER_INSERT_PAINTABLE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TEXTBUFFER_INSERT_TEXT :: "insert-text"
 TextBufferInsertTextCallback :: #type proc "c" (
 	self: ^TextBuffer,
@@ -42952,12 +47272,44 @@ TextBufferInsertTextCallback :: #type proc "c" (
 	len_: c.int,
 	user_data: rawptr,
 )
+text_buffer_on_insert_text :: #force_inline proc "c" (
+	instance: ^TextBuffer,
+	c_handler: TextBufferInsertTextCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TEXTBUFFER_INSERT_TEXT,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TEXTBUFFER_MARK_DELETED :: "mark-deleted"
 TextBufferMarkDeletedCallback :: #type proc "c" (
 	self: ^TextBuffer,
 	mark: TextMark,
 	user_data: rawptr,
 )
+text_buffer_on_mark_deleted :: #force_inline proc "c" (
+	instance: ^TextBuffer,
+	c_handler: TextBufferMarkDeletedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TEXTBUFFER_MARK_DELETED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TEXTBUFFER_MARK_SET :: "mark-set"
 TextBufferMarkSetCallback :: #type proc "c" (
 	self: ^TextBuffer,
@@ -42965,16 +47317,80 @@ TextBufferMarkSetCallback :: #type proc "c" (
 	mark: TextMark,
 	user_data: rawptr,
 )
+text_buffer_on_mark_set :: #force_inline proc "c" (
+	instance: ^TextBuffer,
+	c_handler: TextBufferMarkSetCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TEXTBUFFER_MARK_SET,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TEXTBUFFER_MODIFIED_CHANGED :: "modified-changed"
 TextBufferModifiedChangedCallback :: #type proc "c" (self: ^TextBuffer, user_data: rawptr)
+text_buffer_on_modified_changed :: #force_inline proc "c" (
+	instance: ^TextBuffer,
+	c_handler: TextBufferModifiedChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TEXTBUFFER_MODIFIED_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TEXTBUFFER_PASTE_DONE :: "paste-done"
 TextBufferPasteDoneCallback :: #type proc "c" (
 	self: ^TextBuffer,
 	clipboard: gdk.Clipboard,
 	user_data: rawptr,
 )
+text_buffer_on_paste_done :: #force_inline proc "c" (
+	instance: ^TextBuffer,
+	c_handler: TextBufferPasteDoneCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TEXTBUFFER_PASTE_DONE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TEXTBUFFER_REDO :: "redo"
 TextBufferRedoCallback :: #type proc "c" (self: ^TextBuffer, user_data: rawptr)
+text_buffer_on_redo :: #force_inline proc "c" (
+	instance: ^TextBuffer,
+	c_handler: TextBufferRedoCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TEXTBUFFER_REDO,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TEXTBUFFER_REMOVE_TAG :: "remove-tag"
 TextBufferRemoveTagCallback :: #type proc "c" (
 	self: ^TextBuffer,
@@ -42983,14 +47399,62 @@ TextBufferRemoveTagCallback :: #type proc "c" (
 	end: TextIter,
 	user_data: rawptr,
 )
+text_buffer_on_remove_tag :: #force_inline proc "c" (
+	instance: ^TextBuffer,
+	c_handler: TextBufferRemoveTagCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TEXTBUFFER_REMOVE_TAG,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TEXTBUFFER_UNDO :: "undo"
 TextBufferUndoCallback :: #type proc "c" (self: ^TextBuffer, user_data: rawptr)
+text_buffer_on_undo :: #force_inline proc "c" (
+	instance: ^TextBuffer,
+	c_handler: TextBufferUndoCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TEXTBUFFER_UNDO,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TEXTTAGTABLE_TAG_ADDED :: "tag-added"
 TextTagTableTagAddedCallback :: #type proc "c" (
 	self: ^TextTagTable,
 	tag: TextTag,
 	user_data: rawptr,
 )
+text_tag_table_on_tag_added :: #force_inline proc "c" (
+	instance: ^TextTagTable,
+	c_handler: TextTagTableTagAddedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TEXTTAGTABLE_TAG_ADDED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TEXTTAGTABLE_TAG_CHANGED :: "tag-changed"
 TextTagTableTagChangedCallback :: #type proc "c" (
 	self: ^TextTagTable,
@@ -42998,18 +47462,98 @@ TextTagTableTagChangedCallback :: #type proc "c" (
 	size_changed: b32,
 	user_data: rawptr,
 )
+text_tag_table_on_tag_changed :: #force_inline proc "c" (
+	instance: ^TextTagTable,
+	c_handler: TextTagTableTagChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TEXTTAGTABLE_TAG_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TEXTTAGTABLE_TAG_REMOVED :: "tag-removed"
 TextTagTableTagRemovedCallback :: #type proc "c" (
 	self: ^TextTagTable,
 	tag: TextTag,
 	user_data: rawptr,
 )
+text_tag_table_on_tag_removed :: #force_inline proc "c" (
+	instance: ^TextTagTable,
+	c_handler: TextTagTableTagRemovedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TEXTTAGTABLE_TAG_REMOVED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TEXTVIEW_BACKSPACE :: "backspace"
 TextViewBackspaceCallback :: #type proc "c" (self: ^TextView, user_data: rawptr)
+text_view_on_backspace :: #force_inline proc "c" (
+	instance: ^TextView,
+	c_handler: TextViewBackspaceCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TEXTVIEW_BACKSPACE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TEXTVIEW_COPY_CLIPBOARD :: "copy-clipboard"
 TextViewCopyClipboardCallback :: #type proc "c" (self: ^TextView, user_data: rawptr)
+text_view_on_copy_clipboard :: #force_inline proc "c" (
+	instance: ^TextView,
+	c_handler: TextViewCopyClipboardCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TEXTVIEW_COPY_CLIPBOARD,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TEXTVIEW_CUT_CLIPBOARD :: "cut-clipboard"
 TextViewCutClipboardCallback :: #type proc "c" (self: ^TextView, user_data: rawptr)
+text_view_on_cut_clipboard :: #force_inline proc "c" (
+	instance: ^TextView,
+	c_handler: TextViewCutClipboardCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TEXTVIEW_CUT_CLIPBOARD,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TEXTVIEW_DELETE_FROM_CURSOR :: "delete-from-cursor"
 TextViewDeleteFromCursorCallback :: #type proc "c" (
 	self: ^TextView,
@@ -43017,6 +47561,22 @@ TextViewDeleteFromCursorCallback :: #type proc "c" (
 	count: c.int,
 	user_data: rawptr,
 )
+text_view_on_delete_from_cursor :: #force_inline proc "c" (
+	instance: ^TextView,
+	c_handler: TextViewDeleteFromCursorCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TEXTVIEW_DELETE_FROM_CURSOR,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TEXTVIEW_EXTEND_SELECTION :: "extend-selection"
 TextViewExtendSelectionCallback :: #type proc "c" (
 	self: ^TextView,
@@ -43026,14 +47586,62 @@ TextViewExtendSelectionCallback :: #type proc "c" (
 	end: TextIter,
 	user_data: rawptr,
 ) -> b32
+text_view_on_extend_selection :: #force_inline proc "c" (
+	instance: ^TextView,
+	c_handler: TextViewExtendSelectionCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TEXTVIEW_EXTEND_SELECTION,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TEXTVIEW_INSERT_AT_CURSOR :: "insert-at-cursor"
 TextViewInsertAtCursorCallback :: #type proc "c" (
 	self: ^TextView,
 	string_: cstring,
 	user_data: rawptr,
 )
+text_view_on_insert_at_cursor :: #force_inline proc "c" (
+	instance: ^TextView,
+	c_handler: TextViewInsertAtCursorCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TEXTVIEW_INSERT_AT_CURSOR,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TEXTVIEW_INSERT_EMOJI :: "insert-emoji"
 TextViewInsertEmojiCallback :: #type proc "c" (self: ^TextView, user_data: rawptr)
+text_view_on_insert_emoji :: #force_inline proc "c" (
+	instance: ^TextView,
+	c_handler: TextViewInsertEmojiCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TEXTVIEW_INSERT_EMOJI,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TEXTVIEW_MOVE_CURSOR :: "move-cursor"
 TextViewMoveCursorCallback :: #type proc "c" (
 	self: ^TextView,
@@ -43042,6 +47650,22 @@ TextViewMoveCursorCallback :: #type proc "c" (
 	extend_selection: b32,
 	user_data: rawptr,
 )
+text_view_on_move_cursor :: #force_inline proc "c" (
+	instance: ^TextView,
+	c_handler: TextViewMoveCursorCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TEXTVIEW_MOVE_CURSOR,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TEXTVIEW_MOVE_VIEWPORT :: "move-viewport"
 TextViewMoveViewportCallback :: #type proc "c" (
 	self: ^TextView,
@@ -43049,30 +47673,206 @@ TextViewMoveViewportCallback :: #type proc "c" (
 	count: c.int,
 	user_data: rawptr,
 )
+text_view_on_move_viewport :: #force_inline proc "c" (
+	instance: ^TextView,
+	c_handler: TextViewMoveViewportCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TEXTVIEW_MOVE_VIEWPORT,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TEXTVIEW_PASTE_CLIPBOARD :: "paste-clipboard"
 TextViewPasteClipboardCallback :: #type proc "c" (self: ^TextView, user_data: rawptr)
+text_view_on_paste_clipboard :: #force_inline proc "c" (
+	instance: ^TextView,
+	c_handler: TextViewPasteClipboardCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TEXTVIEW_PASTE_CLIPBOARD,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TEXTVIEW_PREEDIT_CHANGED :: "preedit-changed"
 TextViewPreeditChangedCallback :: #type proc "c" (
 	self: ^TextView,
 	preedit: cstring,
 	user_data: rawptr,
 )
+text_view_on_preedit_changed :: #force_inline proc "c" (
+	instance: ^TextView,
+	c_handler: TextViewPreeditChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TEXTVIEW_PREEDIT_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TEXTVIEW_SELECT_ALL :: "select-all"
 TextViewSelectAllCallback :: #type proc "c" (self: ^TextView, select: b32, user_data: rawptr)
+text_view_on_select_all :: #force_inline proc "c" (
+	instance: ^TextView,
+	c_handler: TextViewSelectAllCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TEXTVIEW_SELECT_ALL,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TEXTVIEW_SET_ANCHOR :: "set-anchor"
 TextViewSetAnchorCallback :: #type proc "c" (self: ^TextView, user_data: rawptr)
+text_view_on_set_anchor :: #force_inline proc "c" (
+	instance: ^TextView,
+	c_handler: TextViewSetAnchorCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TEXTVIEW_SET_ANCHOR,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TEXTVIEW_TOGGLE_CURSOR_VISIBLE :: "toggle-cursor-visible"
 TextViewToggleCursorVisibleCallback :: #type proc "c" (self: ^TextView, user_data: rawptr)
+text_view_on_toggle_cursor_visible :: #force_inline proc "c" (
+	instance: ^TextView,
+	c_handler: TextViewToggleCursorVisibleCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TEXTVIEW_TOGGLE_CURSOR_VISIBLE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TEXTVIEW_TOGGLE_OVERWRITE :: "toggle-overwrite"
 TextViewToggleOverwriteCallback :: #type proc "c" (self: ^TextView, user_data: rawptr)
+text_view_on_toggle_overwrite :: #force_inline proc "c" (
+	instance: ^TextView,
+	c_handler: TextViewToggleOverwriteCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TEXTVIEW_TOGGLE_OVERWRITE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TOGGLEBUTTON_TOGGLED :: "toggled"
 ToggleButtonToggledCallback :: #type proc "c" (self: ^ToggleButton, user_data: rawptr)
+toggle_button_on_toggled :: #force_inline proc "c" (
+	instance: ^ToggleButton,
+	c_handler: ToggleButtonToggledCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TOGGLEBUTTON_TOGGLED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TREESELECTION_CHANGED :: "changed"
 TreeSelectionChangedCallback :: #type proc "c" (self: ^TreeSelection, user_data: rawptr)
+tree_selection_on_changed :: #force_inline proc "c" (
+	instance: ^TreeSelection,
+	c_handler: TreeSelectionChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TREESELECTION_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TREEVIEW_COLUMNS_CHANGED :: "columns-changed"
 TreeViewColumnsChangedCallback :: #type proc "c" (self: ^TreeView, user_data: rawptr)
+tree_view_on_columns_changed :: #force_inline proc "c" (
+	instance: ^TreeView,
+	c_handler: TreeViewColumnsChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TREEVIEW_COLUMNS_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TREEVIEW_CURSOR_CHANGED :: "cursor-changed"
 TreeViewCursorChangedCallback :: #type proc "c" (self: ^TreeView, user_data: rawptr)
+tree_view_on_cursor_changed :: #force_inline proc "c" (
+	instance: ^TreeView,
+	c_handler: TreeViewCursorChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TREEVIEW_CURSOR_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TREEVIEW_EXPAND_COLLAPSE_CURSOR_ROW :: "expand-collapse-cursor-row"
 TreeViewExpandCollapseCursorRowCallback :: #type proc "c" (
 	self: ^TreeView,
@@ -43081,6 +47881,22 @@ TreeViewExpandCollapseCursorRowCallback :: #type proc "c" (
 	p1: b32,
 	user_data: rawptr,
 ) -> b32
+tree_view_on_expand_collapse_cursor_row :: #force_inline proc "c" (
+	instance: ^TreeView,
+	c_handler: TreeViewExpandCollapseCursorRowCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TREEVIEW_EXPAND_COLLAPSE_CURSOR_ROW,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TREEVIEW_MOVE_CURSOR :: "move-cursor"
 TreeViewMoveCursorCallback :: #type proc "c" (
 	self: ^TreeView,
@@ -43090,6 +47906,22 @@ TreeViewMoveCursorCallback :: #type proc "c" (
 	modify: b32,
 	user_data: rawptr,
 ) -> b32
+tree_view_on_move_cursor :: #force_inline proc "c" (
+	instance: ^TreeView,
+	c_handler: TreeViewMoveCursorCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TREEVIEW_MOVE_CURSOR,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TREEVIEW_ROW_ACTIVATED :: "row-activated"
 TreeViewRowActivatedCallback :: #type proc "c" (
 	self: ^TreeView,
@@ -43097,6 +47929,22 @@ TreeViewRowActivatedCallback :: #type proc "c" (
 	column: TreeViewColumn,
 	user_data: rawptr,
 )
+tree_view_on_row_activated :: #force_inline proc "c" (
+	instance: ^TreeView,
+	c_handler: TreeViewRowActivatedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TREEVIEW_ROW_ACTIVATED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TREEVIEW_ROW_COLLAPSED :: "row-collapsed"
 TreeViewRowCollapsedCallback :: #type proc "c" (
 	self: ^TreeView,
@@ -43104,6 +47952,22 @@ TreeViewRowCollapsedCallback :: #type proc "c" (
 	path: TreePath,
 	user_data: rawptr,
 )
+tree_view_on_row_collapsed :: #force_inline proc "c" (
+	instance: ^TreeView,
+	c_handler: TreeViewRowCollapsedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TREEVIEW_ROW_COLLAPSED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TREEVIEW_ROW_EXPANDED :: "row-expanded"
 TreeViewRowExpandedCallback :: #type proc "c" (
 	self: ^TreeView,
@@ -43111,21 +47975,101 @@ TreeViewRowExpandedCallback :: #type proc "c" (
 	path: TreePath,
 	user_data: rawptr,
 )
+tree_view_on_row_expanded :: #force_inline proc "c" (
+	instance: ^TreeView,
+	c_handler: TreeViewRowExpandedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TREEVIEW_ROW_EXPANDED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TREEVIEW_SELECT_ALL :: "select-all"
 TreeViewSelectAllCallback :: #type proc "c" (self: ^TreeView, user_data: rawptr) -> b32
+tree_view_on_select_all :: #force_inline proc "c" (
+	instance: ^TreeView,
+	c_handler: TreeViewSelectAllCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TREEVIEW_SELECT_ALL,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TREEVIEW_SELECT_CURSOR_PARENT :: "select-cursor-parent"
 TreeViewSelectCursorParentCallback :: #type proc "c" (self: ^TreeView, user_data: rawptr) -> b32
+tree_view_on_select_cursor_parent :: #force_inline proc "c" (
+	instance: ^TreeView,
+	c_handler: TreeViewSelectCursorParentCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TREEVIEW_SELECT_CURSOR_PARENT,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TREEVIEW_SELECT_CURSOR_ROW :: "select-cursor-row"
 TreeViewSelectCursorRowCallback :: #type proc "c" (
 	self: ^TreeView,
 	object: b32,
 	user_data: rawptr,
 ) -> b32
+tree_view_on_select_cursor_row :: #force_inline proc "c" (
+	instance: ^TreeView,
+	c_handler: TreeViewSelectCursorRowCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TREEVIEW_SELECT_CURSOR_ROW,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TREEVIEW_START_INTERACTIVE_SEARCH :: "start-interactive-search"
 TreeViewStartInteractiveSearchCallback :: #type proc "c" (
 	self: ^TreeView,
 	user_data: rawptr,
 ) -> b32
+tree_view_on_start_interactive_search :: #force_inline proc "c" (
+	instance: ^TreeView,
+	c_handler: TreeViewStartInteractiveSearchCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TREEVIEW_START_INTERACTIVE_SEARCH,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TREEVIEW_TEST_COLLAPSE_ROW :: "test-collapse-row"
 TreeViewTestCollapseRowCallback :: #type proc "c" (
 	self: ^TreeView,
@@ -43133,6 +48077,22 @@ TreeViewTestCollapseRowCallback :: #type proc "c" (
 	path: TreePath,
 	user_data: rawptr,
 ) -> b32
+tree_view_on_test_collapse_row :: #force_inline proc "c" (
+	instance: ^TreeView,
+	c_handler: TreeViewTestCollapseRowCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TREEVIEW_TEST_COLLAPSE_ROW,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TREEVIEW_TEST_EXPAND_ROW :: "test-expand-row"
 TreeViewTestExpandRowCallback :: #type proc "c" (
 	self: ^TreeView,
@@ -43140,42 +48100,218 @@ TreeViewTestExpandRowCallback :: #type proc "c" (
 	path: TreePath,
 	user_data: rawptr,
 ) -> b32
+tree_view_on_test_expand_row :: #force_inline proc "c" (
+	instance: ^TreeView,
+	c_handler: TreeViewTestExpandRowCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TREEVIEW_TEST_EXPAND_ROW,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TREEVIEW_TOGGLE_CURSOR_ROW :: "toggle-cursor-row"
 TreeViewToggleCursorRowCallback :: #type proc "c" (self: ^TreeView, user_data: rawptr) -> b32
+tree_view_on_toggle_cursor_row :: #force_inline proc "c" (
+	instance: ^TreeView,
+	c_handler: TreeViewToggleCursorRowCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TREEVIEW_TOGGLE_CURSOR_ROW,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TREEVIEW_UNSELECT_ALL :: "unselect-all"
 TreeViewUnselectAllCallback :: #type proc "c" (self: ^TreeView, user_data: rawptr) -> b32
+tree_view_on_unselect_all :: #force_inline proc "c" (
+	instance: ^TreeView,
+	c_handler: TreeViewUnselectAllCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TREEVIEW_UNSELECT_ALL,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TREEVIEWCOLUMN_CLICKED :: "clicked"
 TreeViewColumnClickedCallback :: #type proc "c" (self: ^TreeViewColumn, user_data: rawptr)
+tree_view_column_on_clicked :: #force_inline proc "c" (
+	instance: ^TreeViewColumn,
+	c_handler: TreeViewColumnClickedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TREEVIEWCOLUMN_CLICKED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_WIDGET_DESTROY :: "destroy"
 WidgetDestroyCallback :: #type proc "c" (self: ^Widget, user_data: rawptr)
+widget_on_destroy :: #force_inline proc "c" (
+	instance: ^Widget,
+	c_handler: WidgetDestroyCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_WIDGET_DESTROY,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_WIDGET_DIRECTION_CHANGED :: "direction-changed"
 WidgetDirectionChangedCallback :: #type proc "c" (
 	self: ^Widget,
 	previous_direction: TextDirection,
 	user_data: rawptr,
 )
+widget_on_direction_changed :: #force_inline proc "c" (
+	instance: ^Widget,
+	c_handler: WidgetDirectionChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_WIDGET_DIRECTION_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_WIDGET_HIDE :: "hide"
 WidgetHideCallback :: #type proc "c" (self: ^Widget, user_data: rawptr)
+widget_on_hide :: #force_inline proc "c" (
+	instance: ^Widget,
+	c_handler: WidgetHideCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_WIDGET_HIDE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_WIDGET_KEYNAV_FAILED :: "keynav-failed"
 WidgetKeynavFailedCallback :: #type proc "c" (
 	self: ^Widget,
 	direction: DirectionType,
 	user_data: rawptr,
 ) -> b32
+widget_on_keynav_failed :: #force_inline proc "c" (
+	instance: ^Widget,
+	c_handler: WidgetKeynavFailedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_WIDGET_KEYNAV_FAILED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_WIDGET_MAP :: "map"
 WidgetMapCallback :: #type proc "c" (self: ^Widget, user_data: rawptr)
+widget_on_map :: #force_inline proc "c" (
+	instance: ^Widget,
+	c_handler: WidgetMapCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_WIDGET_MAP,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_WIDGET_MNEMONIC_ACTIVATE :: "mnemonic-activate"
 WidgetMnemonicActivateCallback :: #type proc "c" (
 	self: ^Widget,
 	group_cycling: b32,
 	user_data: rawptr,
 ) -> b32
+widget_on_mnemonic_activate :: #force_inline proc "c" (
+	instance: ^Widget,
+	c_handler: WidgetMnemonicActivateCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_WIDGET_MNEMONIC_ACTIVATE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_WIDGET_MOVE_FOCUS :: "move-focus"
 WidgetMoveFocusCallback :: #type proc "c" (
 	self: ^Widget,
 	direction: DirectionType,
 	user_data: rawptr,
 )
+widget_on_move_focus :: #force_inline proc "c" (
+	instance: ^Widget,
+	c_handler: WidgetMoveFocusCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_WIDGET_MOVE_FOCUS,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_WIDGET_QUERY_TOOLTIP :: "query-tooltip"
 WidgetQueryTooltipCallback :: #type proc "c" (
 	self: ^Widget,
@@ -43185,48 +48321,304 @@ WidgetQueryTooltipCallback :: #type proc "c" (
 	tooltip: Tooltip,
 	user_data: rawptr,
 ) -> b32
+widget_on_query_tooltip :: #force_inline proc "c" (
+	instance: ^Widget,
+	c_handler: WidgetQueryTooltipCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_WIDGET_QUERY_TOOLTIP,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_WIDGET_REALIZE :: "realize"
 WidgetRealizeCallback :: #type proc "c" (self: ^Widget, user_data: rawptr)
+widget_on_realize :: #force_inline proc "c" (
+	instance: ^Widget,
+	c_handler: WidgetRealizeCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_WIDGET_REALIZE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_WIDGET_SHOW :: "show"
 WidgetShowCallback :: #type proc "c" (self: ^Widget, user_data: rawptr)
+widget_on_show :: #force_inline proc "c" (
+	instance: ^Widget,
+	c_handler: WidgetShowCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_WIDGET_SHOW,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_WIDGET_STATE_FLAGS_CHANGED :: "state-flags-changed"
 WidgetStateFlagsChangedCallback :: #type proc "c" (
 	self: ^Widget,
 	flags: StateFlags,
 	user_data: rawptr,
 )
+widget_on_state_flags_changed :: #force_inline proc "c" (
+	instance: ^Widget,
+	c_handler: WidgetStateFlagsChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_WIDGET_STATE_FLAGS_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_WIDGET_UNMAP :: "unmap"
 WidgetUnmapCallback :: #type proc "c" (self: ^Widget, user_data: rawptr)
+widget_on_unmap :: #force_inline proc "c" (
+	instance: ^Widget,
+	c_handler: WidgetUnmapCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_WIDGET_UNMAP,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_WIDGET_UNREALIZE :: "unrealize"
 WidgetUnrealizeCallback :: #type proc "c" (self: ^Widget, user_data: rawptr)
+widget_on_unrealize :: #force_inline proc "c" (
+	instance: ^Widget,
+	c_handler: WidgetUnrealizeCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_WIDGET_UNREALIZE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_WINDOW_ACTIVATE_DEFAULT :: "activate-default"
 WindowActivateDefaultCallback :: #type proc "c" (self: ^Window, user_data: rawptr)
+window_on_activate_default :: #force_inline proc "c" (
+	instance: ^Window,
+	c_handler: WindowActivateDefaultCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_WINDOW_ACTIVATE_DEFAULT,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_WINDOW_ACTIVATE_FOCUS :: "activate-focus"
 WindowActivateFocusCallback :: #type proc "c" (self: ^Window, user_data: rawptr)
+window_on_activate_focus :: #force_inline proc "c" (
+	instance: ^Window,
+	c_handler: WindowActivateFocusCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_WINDOW_ACTIVATE_FOCUS,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_WINDOW_CLOSE_REQUEST :: "close-request"
 WindowCloseRequestCallback :: #type proc "c" (self: ^Window, user_data: rawptr) -> b32
+window_on_close_request :: #force_inline proc "c" (
+	instance: ^Window,
+	c_handler: WindowCloseRequestCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_WINDOW_CLOSE_REQUEST,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_WINDOW_ENABLE_DEBUGGING :: "enable-debugging"
 WindowEnableDebuggingCallback :: #type proc "c" (
 	self: ^Window,
 	toggle: b32,
 	user_data: rawptr,
 ) -> b32
+window_on_enable_debugging :: #force_inline proc "c" (
+	instance: ^Window,
+	c_handler: WindowEnableDebuggingCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_WINDOW_ENABLE_DEBUGGING,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_WINDOW_FORCE_CLOSE :: "force-close"
 WindowForceCloseCallback :: #type proc "c" (self: ^Window, user_data: rawptr)
+window_on_force_close :: #force_inline proc "c" (
+	instance: ^Window,
+	c_handler: WindowForceCloseCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_WINDOW_FORCE_CLOSE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_WINDOW_KEYS_CHANGED :: "keys-changed"
 WindowKeysChangedCallback :: #type proc "c" (self: ^Window, user_data: rawptr)
+window_on_keys_changed :: #force_inline proc "c" (
+	instance: ^Window,
+	c_handler: WindowKeysChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_WINDOW_KEYS_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_CELLEDITABLE_EDITING_DONE :: "editing-done"
 CellEditableEditingDoneCallback :: #type proc "c" (self: ^CellEditable, user_data: rawptr)
+cell_editable_on_editing_done :: #force_inline proc "c" (
+	instance: ^CellEditable,
+	c_handler: CellEditableEditingDoneCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_CELLEDITABLE_EDITING_DONE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_CELLEDITABLE_REMOVE_WIDGET :: "remove-widget"
 CellEditableRemoveWidgetCallback :: #type proc "c" (self: ^CellEditable, user_data: rawptr)
+cell_editable_on_remove_widget :: #force_inline proc "c" (
+	instance: ^CellEditable,
+	c_handler: CellEditableRemoveWidgetCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_CELLEDITABLE_REMOVE_WIDGET,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_COLORCHOOSER_COLOR_ACTIVATED :: "color-activated"
 ColorChooserColorActivatedCallback :: #type proc "c" (
 	self: ^ColorChooser,
 	color: gdk.RGBA,
 	user_data: rawptr,
 )
+color_chooser_on_color_activated :: #force_inline proc "c" (
+	instance: ^ColorChooser,
+	c_handler: ColorChooserColorActivatedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_COLORCHOOSER_COLOR_ACTIVATED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_EDITABLE_CHANGED :: "changed"
 EditableChangedCallback :: #type proc "c" (self: ^Editable, user_data: rawptr)
+editable_on_changed :: #force_inline proc "c" (
+	instance: ^Editable,
+	c_handler: EditableChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_EDITABLE_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_EDITABLE_DELETE_TEXT :: "delete-text"
 EditableDeleteTextCallback :: #type proc "c" (
 	self: ^Editable,
@@ -43234,8 +48626,40 @@ EditableDeleteTextCallback :: #type proc "c" (
 	end_pos: c.int,
 	user_data: rawptr,
 )
+editable_on_delete_text :: #force_inline proc "c" (
+	instance: ^Editable,
+	c_handler: EditableDeleteTextCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_EDITABLE_DELETE_TEXT,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_EDITABLE_INPUT_INTERCEPTED :: "input-intercepted"
 EditableInputInterceptedCallback :: #type proc "c" (self: ^Editable, user_data: rawptr)
+editable_on_input_intercepted :: #force_inline proc "c" (
+	instance: ^Editable,
+	c_handler: EditableInputInterceptedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_EDITABLE_INPUT_INTERCEPTED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_EDITABLE_INSERT_TEXT :: "insert-text"
 EditableInsertTextCallback :: #type proc "c" (
 	self: ^Editable,
@@ -43244,12 +48668,44 @@ EditableInsertTextCallback :: #type proc "c" (
 	position: ^c.int,
 	user_data: rawptr,
 )
+editable_on_insert_text :: #force_inline proc "c" (
+	instance: ^Editable,
+	c_handler: EditableInsertTextCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_EDITABLE_INSERT_TEXT,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_FONTCHOOSER_FONT_ACTIVATED :: "font-activated"
 FontChooserFontActivatedCallback :: #type proc "c" (
 	self: ^FontChooser,
 	fontname: cstring,
 	user_data: rawptr,
 )
+font_chooser_on_font_activated :: #force_inline proc "c" (
+	instance: ^FontChooser,
+	c_handler: FontChooserFontActivatedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_FONTCHOOSER_FONT_ACTIVATED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_PRINTOPERATIONPREVIEW_GOT_PAGE_SIZE :: "got-page-size"
 PrintOperationPreviewGotPageSizeCallback :: #type proc "c" (
 	self: ^PrintOperationPreview,
@@ -43257,12 +48713,44 @@ PrintOperationPreviewGotPageSizeCallback :: #type proc "c" (
 	page_setup: PageSetup,
 	user_data: rawptr,
 )
+print_operation_preview_on_got_page_size :: #force_inline proc "c" (
+	instance: ^PrintOperationPreview,
+	c_handler: PrintOperationPreviewGotPageSizeCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_PRINTOPERATIONPREVIEW_GOT_PAGE_SIZE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_PRINTOPERATIONPREVIEW_READY :: "ready"
 PrintOperationPreviewReadyCallback :: #type proc "c" (
 	self: ^PrintOperationPreview,
 	context_: PrintContext,
 	user_data: rawptr,
 )
+print_operation_preview_on_ready :: #force_inline proc "c" (
+	instance: ^PrintOperationPreview,
+	c_handler: PrintOperationPreviewReadyCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_PRINTOPERATIONPREVIEW_READY,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_SECTIONMODEL_SECTIONS_CHANGED :: "sections-changed"
 SectionModelSectionsChangedCallback :: #type proc "c" (
 	self: ^SectionModel,
@@ -43270,6 +48758,22 @@ SectionModelSectionsChangedCallback :: #type proc "c" (
 	n_items: c.uint,
 	user_data: rawptr,
 )
+section_model_on_sections_changed :: #force_inline proc "c" (
+	instance: ^SectionModel,
+	c_handler: SectionModelSectionsChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_SECTIONMODEL_SECTIONS_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_SELECTIONMODEL_SELECTION_CHANGED :: "selection-changed"
 SelectionModelSelectionChangedCallback :: #type proc "c" (
 	self: ^SelectionModel,
@@ -43277,8 +48781,40 @@ SelectionModelSelectionChangedCallback :: #type proc "c" (
 	n_items: c.uint,
 	user_data: rawptr,
 )
+selection_model_on_selection_changed :: #force_inline proc "c" (
+	instance: ^SelectionModel,
+	c_handler: SelectionModelSelectionChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_SELECTIONMODEL_SELECTION_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_STYLEPROVIDER_GTK_PRIVATE_CHANGED :: "gtk-private-changed"
 StyleProviderGtkPrivateChangedCallback :: #type proc "c" (self: ^StyleProvider, user_data: rawptr)
+style_provider_on_gtk_private_changed :: #force_inline proc "c" (
+	instance: ^StyleProvider,
+	c_handler: StyleProviderGtkPrivateChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_STYLEPROVIDER_GTK_PRIVATE_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TREEMODEL_ROW_CHANGED :: "row-changed"
 TreeModelRowChangedCallback :: #type proc "c" (
 	self: ^TreeModel,
@@ -43286,8 +48822,40 @@ TreeModelRowChangedCallback :: #type proc "c" (
 	iter: TreeIter,
 	user_data: rawptr,
 )
+tree_model_on_row_changed :: #force_inline proc "c" (
+	instance: ^TreeModel,
+	c_handler: TreeModelRowChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TREEMODEL_ROW_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TREEMODEL_ROW_DELETED :: "row-deleted"
 TreeModelRowDeletedCallback :: #type proc "c" (self: ^TreeModel, path: TreePath, user_data: rawptr)
+tree_model_on_row_deleted :: #force_inline proc "c" (
+	instance: ^TreeModel,
+	c_handler: TreeModelRowDeletedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TREEMODEL_ROW_DELETED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TREEMODEL_ROW_HAS_CHILD_TOGGLED :: "row-has-child-toggled"
 TreeModelRowHasChildToggledCallback :: #type proc "c" (
 	self: ^TreeModel,
@@ -43295,6 +48863,22 @@ TreeModelRowHasChildToggledCallback :: #type proc "c" (
 	iter: TreeIter,
 	user_data: rawptr,
 )
+tree_model_on_row_has_child_toggled :: #force_inline proc "c" (
+	instance: ^TreeModel,
+	c_handler: TreeModelRowHasChildToggledCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TREEMODEL_ROW_HAS_CHILD_TOGGLED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TREEMODEL_ROW_INSERTED :: "row-inserted"
 TreeModelRowInsertedCallback :: #type proc "c" (
 	self: ^TreeModel,
@@ -43302,6 +48886,22 @@ TreeModelRowInsertedCallback :: #type proc "c" (
 	iter: TreeIter,
 	user_data: rawptr,
 )
+tree_model_on_row_inserted :: #force_inline proc "c" (
+	instance: ^TreeModel,
+	c_handler: TreeModelRowInsertedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TREEMODEL_ROW_INSERTED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TREEMODEL_ROWS_REORDERED :: "rows-reordered"
 TreeModelRowsReorderedCallback :: #type proc "c" (
 	self: ^TreeModel,
@@ -43310,8 +48910,40 @@ TreeModelRowsReorderedCallback :: #type proc "c" (
 	new_order: rawptr,
 	user_data: rawptr,
 )
+tree_model_on_rows_reordered :: #force_inline proc "c" (
+	instance: ^TreeModel,
+	c_handler: TreeModelRowsReorderedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TREEMODEL_ROWS_REORDERED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_TREESORTABLE_SORT_COLUMN_CHANGED :: "sort-column-changed"
 TreeSortableSortColumnChangedCallback :: #type proc "c" (self: ^TreeSortable, user_data: rawptr)
+tree_sortable_on_sort_column_changed :: #force_inline proc "c" (
+	instance: ^TreeSortable,
+	c_handler: TreeSortableSortColumnChangedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_TREESORTABLE_SORT_COLUMN_CHANGED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 PROP_ATCONTEXT_ACCESSIBLE :: "accessible"
 PROP_ATCONTEXT_ACCESSIBLE_ROLE :: "accessible-role"
 PROP_ATCONTEXT_DISPLAY :: "display"
@@ -44631,3 +50263,1240 @@ PROP_SCROLLABLE_HADJUSTMENT :: "hadjustment"
 PROP_SCROLLABLE_HSCROLL_POLICY :: "hscroll-policy"
 PROP_SCROLLABLE_VADJUSTMENT :: "vadjustment"
 PROP_SCROLLABLE_VSCROLL_POLICY :: "vscroll-policy"
+as_at_context :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ATContext {return gobject.type_cast(ATContext, instance, at_context_get_type)}
+as_about_dialog :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^AboutDialog {return gobject.type_cast(AboutDialog, instance, about_dialog_get_type)}
+as_accessible_hyperlink :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^AccessibleHyperlink {return gobject.type_cast(
+		AccessibleHyperlink,
+		instance,
+		accessible_hyperlink_get_type,
+	)}
+as_action_bar :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ActionBar {return gobject.type_cast(ActionBar, instance, action_bar_get_type)}
+as_activate_action :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ActivateAction {return gobject.type_cast(ActivateAction, instance, activate_action_get_type)}
+as_adjustment :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Adjustment {return gobject.type_cast(Adjustment, instance, adjustment_get_type)}
+as_alert_dialog :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^AlertDialog {return gobject.type_cast(AlertDialog, instance, alert_dialog_get_type)}
+as_alternative_trigger :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^AlternativeTrigger {return gobject.type_cast(
+		AlternativeTrigger,
+		instance,
+		alternative_trigger_get_type,
+	)}
+as_any_filter :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^AnyFilter {return gobject.type_cast(AnyFilter, instance, any_filter_get_type)}
+as_app_chooser_button :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^AppChooserButton {return gobject.type_cast(
+		AppChooserButton,
+		instance,
+		app_chooser_button_get_type,
+	)}
+as_app_chooser_dialog :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^AppChooserDialog {return gobject.type_cast(
+		AppChooserDialog,
+		instance,
+		app_chooser_dialog_get_type,
+	)}
+as_app_chooser_widget :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^AppChooserWidget {return gobject.type_cast(
+		AppChooserWidget,
+		instance,
+		app_chooser_widget_get_type,
+	)}
+as_application :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Application {return gobject.type_cast(Application, instance, application_get_type)}
+as_application_window :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ApplicationWindow {return gobject.type_cast(
+		ApplicationWindow,
+		instance,
+		application_window_get_type,
+	)}
+as_aspect_frame :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^AspectFrame {return gobject.type_cast(AspectFrame, instance, aspect_frame_get_type)}
+as_assistant :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Assistant {return gobject.type_cast(Assistant, instance, assistant_get_type)}
+as_assistant_page :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^AssistantPage {return gobject.type_cast(AssistantPage, instance, assistant_page_get_type)}
+as_bin_layout :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^BinLayout {return gobject.type_cast(BinLayout, instance, bin_layout_get_type)}
+as_bookmark_list :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^BookmarkList {return gobject.type_cast(BookmarkList, instance, bookmark_list_get_type)}
+as_bool_filter :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^BoolFilter {return gobject.type_cast(BoolFilter, instance, bool_filter_get_type)}
+as_box :: #force_inline proc "contextless" (instance: rawptr) -> ^Box {return gobject.type_cast(
+		Box,
+		instance,
+		box_get_type,
+	)}
+as_box_layout :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^BoxLayout {return gobject.type_cast(BoxLayout, instance, box_layout_get_type)}
+as_builder :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Builder {return gobject.type_cast(Builder, instance, builder_get_type)}
+as_builder_c_scope :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^BuilderCScope {return gobject.type_cast(BuilderCScope, instance, builder_cscope_get_type)}
+as_builder_list_item_factory :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^BuilderListItemFactory {return gobject.type_cast(
+		BuilderListItemFactory,
+		instance,
+		builder_list_item_factory_get_type,
+	)}
+as_button :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Button {return gobject.type_cast(Button, instance, button_get_type)}
+as_c_closure_expression :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^CClosureExpression {return gobject.type_cast(
+		CClosureExpression,
+		instance,
+		cclosure_expression_get_type,
+	)}
+as_calendar :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Calendar {return gobject.type_cast(Calendar, instance, calendar_get_type)}
+as_callback_action :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^CallbackAction {return gobject.type_cast(CallbackAction, instance, callback_action_get_type)}
+as_cell_area :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^CellArea {return gobject.type_cast(CellArea, instance, cell_area_get_type)}
+as_cell_area_box :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^CellAreaBox {return gobject.type_cast(CellAreaBox, instance, cell_area_box_get_type)}
+as_cell_area_context :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^CellAreaContext {return gobject.type_cast(
+		CellAreaContext,
+		instance,
+		cell_area_context_get_type,
+	)}
+as_cell_renderer :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^CellRenderer {return gobject.type_cast(CellRenderer, instance, cell_renderer_get_type)}
+as_cell_renderer_accel :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^CellRendererAccel {return gobject.type_cast(
+		CellRendererAccel,
+		instance,
+		cell_renderer_accel_get_type,
+	)}
+as_cell_renderer_combo :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^CellRendererCombo {return gobject.type_cast(
+		CellRendererCombo,
+		instance,
+		cell_renderer_combo_get_type,
+	)}
+as_cell_renderer_pixbuf :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^CellRendererPixbuf {return gobject.type_cast(
+		CellRendererPixbuf,
+		instance,
+		cell_renderer_pixbuf_get_type,
+	)}
+as_cell_renderer_progress :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^CellRendererProgress {return gobject.type_cast(
+		CellRendererProgress,
+		instance,
+		cell_renderer_progress_get_type,
+	)}
+as_cell_renderer_spin :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^CellRendererSpin {return gobject.type_cast(
+		CellRendererSpin,
+		instance,
+		cell_renderer_spin_get_type,
+	)}
+as_cell_renderer_spinner :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^CellRendererSpinner {return gobject.type_cast(
+		CellRendererSpinner,
+		instance,
+		cell_renderer_spinner_get_type,
+	)}
+as_cell_renderer_text :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^CellRendererText {return gobject.type_cast(
+		CellRendererText,
+		instance,
+		cell_renderer_text_get_type,
+	)}
+as_cell_renderer_toggle :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^CellRendererToggle {return gobject.type_cast(
+		CellRendererToggle,
+		instance,
+		cell_renderer_toggle_get_type,
+	)}
+as_cell_view :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^CellView {return gobject.type_cast(CellView, instance, cell_view_get_type)}
+as_center_box :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^CenterBox {return gobject.type_cast(CenterBox, instance, center_box_get_type)}
+as_center_layout :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^CenterLayout {return gobject.type_cast(CenterLayout, instance, center_layout_get_type)}
+as_check_button :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^CheckButton {return gobject.type_cast(CheckButton, instance, check_button_get_type)}
+as_closure_expression :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ClosureExpression {return gobject.type_cast(
+		ClosureExpression,
+		instance,
+		closure_expression_get_type,
+	)}
+as_color_button :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ColorButton {return gobject.type_cast(ColorButton, instance, color_button_get_type)}
+as_color_chooser_dialog :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ColorChooserDialog {return gobject.type_cast(
+		ColorChooserDialog,
+		instance,
+		color_chooser_dialog_get_type,
+	)}
+as_color_chooser_widget :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ColorChooserWidget {return gobject.type_cast(
+		ColorChooserWidget,
+		instance,
+		color_chooser_widget_get_type,
+	)}
+as_color_dialog :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ColorDialog {return gobject.type_cast(ColorDialog, instance, color_dialog_get_type)}
+as_color_dialog_button :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ColorDialogButton {return gobject.type_cast(
+		ColorDialogButton,
+		instance,
+		color_dialog_button_get_type,
+	)}
+as_column_view :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ColumnView {return gobject.type_cast(ColumnView, instance, column_view_get_type)}
+as_column_view_cell :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ColumnViewCell {return gobject.type_cast(
+		ColumnViewCell,
+		instance,
+		column_view_cell_get_type,
+	)}
+as_column_view_column :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ColumnViewColumn {return gobject.type_cast(
+		ColumnViewColumn,
+		instance,
+		column_view_column_get_type,
+	)}
+as_column_view_row :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ColumnViewRow {return gobject.type_cast(ColumnViewRow, instance, column_view_row_get_type)}
+as_column_view_sorter :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ColumnViewSorter {return gobject.type_cast(
+		ColumnViewSorter,
+		instance,
+		column_view_sorter_get_type,
+	)}
+as_combo_box :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ComboBox {return gobject.type_cast(ComboBox, instance, combo_box_get_type)}
+as_combo_box_text :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ComboBoxText {return gobject.type_cast(ComboBoxText, instance, combo_box_text_get_type)}
+as_constant_expression :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ConstantExpression {return gobject.type_cast(
+		ConstantExpression,
+		instance,
+		constant_expression_get_type,
+	)}
+as_constraint :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Constraint {return gobject.type_cast(Constraint, instance, constraint_get_type)}
+as_constraint_guide :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ConstraintGuide {return gobject.type_cast(
+		ConstraintGuide,
+		instance,
+		constraint_guide_get_type,
+	)}
+as_constraint_layout :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ConstraintLayout {return gobject.type_cast(
+		ConstraintLayout,
+		instance,
+		constraint_layout_get_type,
+	)}
+as_constraint_layout_child :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ConstraintLayoutChild {return gobject.type_cast(
+		ConstraintLayoutChild,
+		instance,
+		constraint_layout_child_get_type,
+	)}
+as_css_provider :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^CssProvider {return gobject.type_cast(CssProvider, instance, css_provider_get_type)}
+as_custom_filter :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^CustomFilter {return gobject.type_cast(CustomFilter, instance, custom_filter_get_type)}
+as_custom_layout :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^CustomLayout {return gobject.type_cast(CustomLayout, instance, custom_layout_get_type)}
+as_custom_sorter :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^CustomSorter {return gobject.type_cast(CustomSorter, instance, custom_sorter_get_type)}
+as_dialog :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Dialog {return gobject.type_cast(Dialog, instance, dialog_get_type)}
+as_directory_list :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^DirectoryList {return gobject.type_cast(DirectoryList, instance, directory_list_get_type)}
+as_drag_icon :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^DragIcon {return gobject.type_cast(DragIcon, instance, drag_icon_get_type)}
+as_drag_source :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^DragSource {return gobject.type_cast(DragSource, instance, drag_source_get_type)}
+as_drawing_area :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^DrawingArea {return gobject.type_cast(DrawingArea, instance, drawing_area_get_type)}
+as_drop_controller_motion :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^DropControllerMotion {return gobject.type_cast(
+		DropControllerMotion,
+		instance,
+		drop_controller_motion_get_type,
+	)}
+as_drop_down :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^DropDown {return gobject.type_cast(DropDown, instance, drop_down_get_type)}
+as_drop_target :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^DropTarget {return gobject.type_cast(DropTarget, instance, drop_target_get_type)}
+as_drop_target_async :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^DropTargetAsync {return gobject.type_cast(
+		DropTargetAsync,
+		instance,
+		drop_target_async_get_type,
+	)}
+as_editable_label :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^EditableLabel {return gobject.type_cast(EditableLabel, instance, editable_label_get_type)}
+as_emoji_chooser :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^EmojiChooser {return gobject.type_cast(EmojiChooser, instance, emoji_chooser_get_type)}
+as_entry :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Entry {return gobject.type_cast(Entry, instance, entry_get_type)}
+as_entry_buffer :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^EntryBuffer {return gobject.type_cast(EntryBuffer, instance, entry_buffer_get_type)}
+as_entry_completion :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^EntryCompletion {return gobject.type_cast(
+		EntryCompletion,
+		instance,
+		entry_completion_get_type,
+	)}
+as_enum_list :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^EnumList {return gobject.type_cast(EnumList, instance, enum_list_get_type)}
+as_enum_list_item :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^EnumListItem {return gobject.type_cast(EnumListItem, instance, enum_list_item_get_type)}
+as_event_controller :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^EventController {return gobject.type_cast(
+		EventController,
+		instance,
+		event_controller_get_type,
+	)}
+as_event_controller_focus :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^EventControllerFocus {return gobject.type_cast(
+		EventControllerFocus,
+		instance,
+		event_controller_focus_get_type,
+	)}
+as_event_controller_key :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^EventControllerKey {return gobject.type_cast(
+		EventControllerKey,
+		instance,
+		event_controller_key_get_type,
+	)}
+as_event_controller_legacy :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^EventControllerLegacy {return gobject.type_cast(
+		EventControllerLegacy,
+		instance,
+		event_controller_legacy_get_type,
+	)}
+as_event_controller_motion :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^EventControllerMotion {return gobject.type_cast(
+		EventControllerMotion,
+		instance,
+		event_controller_motion_get_type,
+	)}
+as_event_controller_scroll :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^EventControllerScroll {return gobject.type_cast(
+		EventControllerScroll,
+		instance,
+		event_controller_scroll_get_type,
+	)}
+as_every_filter :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^EveryFilter {return gobject.type_cast(EveryFilter, instance, every_filter_get_type)}
+as_expander :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Expander {return gobject.type_cast(Expander, instance, expander_get_type)}
+as_expression :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Expression {return gobject.type_cast(Expression, instance, expression_get_type)}
+as_file_chooser_dialog :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^FileChooserDialog {return gobject.type_cast(
+		FileChooserDialog,
+		instance,
+		file_chooser_dialog_get_type,
+	)}
+as_file_chooser_native :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^FileChooserNative {return gobject.type_cast(
+		FileChooserNative,
+		instance,
+		file_chooser_native_get_type,
+	)}
+as_file_chooser_widget :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^FileChooserWidget {return gobject.type_cast(
+		FileChooserWidget,
+		instance,
+		file_chooser_widget_get_type,
+	)}
+as_file_dialog :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^FileDialog {return gobject.type_cast(FileDialog, instance, file_dialog_get_type)}
+as_file_filter :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^FileFilter {return gobject.type_cast(FileFilter, instance, file_filter_get_type)}
+as_file_launcher :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^FileLauncher {return gobject.type_cast(FileLauncher, instance, file_launcher_get_type)}
+as_filter :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Filter {return gobject.type_cast(Filter, instance, filter_get_type)}
+as_filter_list_model :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^FilterListModel {return gobject.type_cast(
+		FilterListModel,
+		instance,
+		filter_list_model_get_type,
+	)}
+as_fixed :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Fixed {return gobject.type_cast(Fixed, instance, fixed_get_type)}
+as_fixed_layout :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^FixedLayout {return gobject.type_cast(FixedLayout, instance, fixed_layout_get_type)}
+as_fixed_layout_child :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^FixedLayoutChild {return gobject.type_cast(
+		FixedLayoutChild,
+		instance,
+		fixed_layout_child_get_type,
+	)}
+as_flatten_list_model :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^FlattenListModel {return gobject.type_cast(
+		FlattenListModel,
+		instance,
+		flatten_list_model_get_type,
+	)}
+as_flow_box :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^FlowBox {return gobject.type_cast(FlowBox, instance, flow_box_get_type)}
+as_flow_box_child :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^FlowBoxChild {return gobject.type_cast(FlowBoxChild, instance, flow_box_child_get_type)}
+as_font_button :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^FontButton {return gobject.type_cast(FontButton, instance, font_button_get_type)}
+as_font_chooser_dialog :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^FontChooserDialog {return gobject.type_cast(
+		FontChooserDialog,
+		instance,
+		font_chooser_dialog_get_type,
+	)}
+as_font_chooser_widget :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^FontChooserWidget {return gobject.type_cast(
+		FontChooserWidget,
+		instance,
+		font_chooser_widget_get_type,
+	)}
+as_font_dialog :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^FontDialog {return gobject.type_cast(FontDialog, instance, font_dialog_get_type)}
+as_font_dialog_button :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^FontDialogButton {return gobject.type_cast(
+		FontDialogButton,
+		instance,
+		font_dialog_button_get_type,
+	)}
+as_frame :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Frame {return gobject.type_cast(Frame, instance, frame_get_type)}
+as_gl_area :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^GLArea {return gobject.type_cast(GLArea, instance, gl_area_get_type)}
+as_gesture :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Gesture {return gobject.type_cast(Gesture, instance, gesture_get_type)}
+as_gesture_click :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^GestureClick {return gobject.type_cast(GestureClick, instance, gesture_click_get_type)}
+as_gesture_drag :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^GestureDrag {return gobject.type_cast(GestureDrag, instance, gesture_drag_get_type)}
+as_gesture_long_press :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^GestureLongPress {return gobject.type_cast(
+		GestureLongPress,
+		instance,
+		gesture_long_press_get_type,
+	)}
+as_gesture_pan :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^GesturePan {return gobject.type_cast(GesturePan, instance, gesture_pan_get_type)}
+as_gesture_rotate :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^GestureRotate {return gobject.type_cast(GestureRotate, instance, gesture_rotate_get_type)}
+as_gesture_single :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^GestureSingle {return gobject.type_cast(GestureSingle, instance, gesture_single_get_type)}
+as_gesture_stylus :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^GestureStylus {return gobject.type_cast(GestureStylus, instance, gesture_stylus_get_type)}
+as_gesture_swipe :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^GestureSwipe {return gobject.type_cast(GestureSwipe, instance, gesture_swipe_get_type)}
+as_gesture_zoom :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^GestureZoom {return gobject.type_cast(GestureZoom, instance, gesture_zoom_get_type)}
+as_graphics_offload :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^GraphicsOffload {return gobject.type_cast(
+		GraphicsOffload,
+		instance,
+		graphics_offload_get_type,
+	)}
+as_grid :: #force_inline proc "contextless" (instance: rawptr) -> ^Grid {return gobject.type_cast(
+		Grid,
+		instance,
+		grid_get_type,
+	)}
+as_grid_layout :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^GridLayout {return gobject.type_cast(GridLayout, instance, grid_layout_get_type)}
+as_grid_layout_child :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^GridLayoutChild {return gobject.type_cast(
+		GridLayoutChild,
+		instance,
+		grid_layout_child_get_type,
+	)}
+as_grid_view :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^GridView {return gobject.type_cast(GridView, instance, grid_view_get_type)}
+as_header_bar :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^HeaderBar {return gobject.type_cast(HeaderBar, instance, header_bar_get_type)}
+as_im_context :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^IMContext {return gobject.type_cast(IMContext, instance, im_context_get_type)}
+as_im_context_simple :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^IMContextSimple {return gobject.type_cast(
+		IMContextSimple,
+		instance,
+		im_context_simple_get_type,
+	)}
+as_im_multicontext :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^IMMulticontext {return gobject.type_cast(IMMulticontext, instance, im_multicontext_get_type)}
+as_icon_paintable :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^IconPaintable {return gobject.type_cast(IconPaintable, instance, icon_paintable_get_type)}
+as_icon_theme :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^IconTheme {return gobject.type_cast(IconTheme, instance, icon_theme_get_type)}
+as_icon_view :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^IconView {return gobject.type_cast(IconView, instance, icon_view_get_type)}
+as_image :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Image {return gobject.type_cast(Image, instance, image_get_type)}
+as_info_bar :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^InfoBar {return gobject.type_cast(InfoBar, instance, info_bar_get_type)}
+as_inscription :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Inscription {return gobject.type_cast(Inscription, instance, inscription_get_type)}
+as_keyval_trigger :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^KeyvalTrigger {return gobject.type_cast(KeyvalTrigger, instance, keyval_trigger_get_type)}
+as_label :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Label {return gobject.type_cast(Label, instance, label_get_type)}
+as_layout_child :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^LayoutChild {return gobject.type_cast(LayoutChild, instance, layout_child_get_type)}
+as_layout_manager :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^LayoutManager {return gobject.type_cast(LayoutManager, instance, layout_manager_get_type)}
+as_level_bar :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^LevelBar {return gobject.type_cast(LevelBar, instance, level_bar_get_type)}
+as_link_button :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^LinkButton {return gobject.type_cast(LinkButton, instance, link_button_get_type)}
+as_list_base :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ListBase {return gobject.type_cast(ListBase, instance, list_base_get_type)}
+as_list_box :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ListBox {return gobject.type_cast(ListBox, instance, list_box_get_type)}
+as_list_box_row :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ListBoxRow {return gobject.type_cast(ListBoxRow, instance, list_box_row_get_type)}
+as_list_header :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ListHeader {return gobject.type_cast(ListHeader, instance, list_header_get_type)}
+as_list_item :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ListItem {return gobject.type_cast(ListItem, instance, list_item_get_type)}
+as_list_item_factory :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ListItemFactory {return gobject.type_cast(
+		ListItemFactory,
+		instance,
+		list_item_factory_get_type,
+	)}
+as_list_store :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ListStore {return gobject.type_cast(ListStore, instance, list_store_get_type)}
+as_list_view :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ListView {return gobject.type_cast(ListView, instance, list_view_get_type)}
+as_lock_button :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^LockButton {return gobject.type_cast(LockButton, instance, lock_button_get_type)}
+as_map_list_model :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^MapListModel {return gobject.type_cast(MapListModel, instance, map_list_model_get_type)}
+as_media_controls :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^MediaControls {return gobject.type_cast(MediaControls, instance, media_controls_get_type)}
+as_media_file :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^MediaFile {return gobject.type_cast(MediaFile, instance, media_file_get_type)}
+as_media_stream :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^MediaStream {return gobject.type_cast(MediaStream, instance, media_stream_get_type)}
+as_menu_button :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^MenuButton {return gobject.type_cast(MenuButton, instance, menu_button_get_type)}
+as_message_dialog :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^MessageDialog {return gobject.type_cast(MessageDialog, instance, message_dialog_get_type)}
+as_mnemonic_action :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^MnemonicAction {return gobject.type_cast(MnemonicAction, instance, mnemonic_action_get_type)}
+as_mnemonic_trigger :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^MnemonicTrigger {return gobject.type_cast(
+		MnemonicTrigger,
+		instance,
+		mnemonic_trigger_get_type,
+	)}
+as_mount_operation :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^MountOperation {return gobject.type_cast(MountOperation, instance, mount_operation_get_type)}
+as_multi_filter :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^MultiFilter {return gobject.type_cast(MultiFilter, instance, multi_filter_get_type)}
+as_multi_selection :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^MultiSelection {return gobject.type_cast(MultiSelection, instance, multi_selection_get_type)}
+as_multi_sorter :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^MultiSorter {return gobject.type_cast(MultiSorter, instance, multi_sorter_get_type)}
+as_named_action :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^NamedAction {return gobject.type_cast(NamedAction, instance, named_action_get_type)}
+as_native_dialog :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^NativeDialog {return gobject.type_cast(NativeDialog, instance, native_dialog_get_type)}
+as_never_trigger :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^NeverTrigger {return gobject.type_cast(NeverTrigger, instance, never_trigger_get_type)}
+as_no_selection :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^NoSelection {return gobject.type_cast(NoSelection, instance, no_selection_get_type)}
+as_notebook :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Notebook {return gobject.type_cast(Notebook, instance, notebook_get_type)}
+as_notebook_page :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^NotebookPage {return gobject.type_cast(NotebookPage, instance, notebook_page_get_type)}
+as_nothing_action :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^NothingAction {return gobject.type_cast(NothingAction, instance, nothing_action_get_type)}
+as_numeric_sorter :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^NumericSorter {return gobject.type_cast(NumericSorter, instance, numeric_sorter_get_type)}
+as_object_expression :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ObjectExpression {return gobject.type_cast(
+		ObjectExpression,
+		instance,
+		object_expression_get_type,
+	)}
+as_overlay :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Overlay {return gobject.type_cast(Overlay, instance, overlay_get_type)}
+as_overlay_layout :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^OverlayLayout {return gobject.type_cast(OverlayLayout, instance, overlay_layout_get_type)}
+as_overlay_layout_child :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^OverlayLayoutChild {return gobject.type_cast(
+		OverlayLayoutChild,
+		instance,
+		overlay_layout_child_get_type,
+	)}
+as_pad_controller :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^PadController {return gobject.type_cast(PadController, instance, pad_controller_get_type)}
+as_page_setup :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^PageSetup {return gobject.type_cast(PageSetup, instance, page_setup_get_type)}
+as_page_setup_unix_dialog :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^PageSetupUnixDialog {return gobject.type_cast(
+		PageSetupUnixDialog,
+		instance,
+		page_setup_unix_dialog_get_type,
+	)}
+as_paned :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Paned {return gobject.type_cast(Paned, instance, paned_get_type)}
+as_param_spec_expression :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ParamSpecExpression {return gobject.type_cast(
+		ParamSpecExpression,
+		instance,
+		param_expression_get_type,
+	)}
+as_password_entry :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^PasswordEntry {return gobject.type_cast(PasswordEntry, instance, password_entry_get_type)}
+as_password_entry_buffer :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^PasswordEntryBuffer {return gobject.type_cast(
+		PasswordEntryBuffer,
+		instance,
+		password_entry_buffer_get_type,
+	)}
+as_picture :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Picture {return gobject.type_cast(Picture, instance, picture_get_type)}
+as_popover :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Popover {return gobject.type_cast(Popover, instance, popover_get_type)}
+as_popover_bin :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^PopoverBin {return gobject.type_cast(PopoverBin, instance, popover_bin_get_type)}
+as_popover_menu :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^PopoverMenu {return gobject.type_cast(PopoverMenu, instance, popover_menu_get_type)}
+as_popover_menu_bar :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^PopoverMenuBar {return gobject.type_cast(
+		PopoverMenuBar,
+		instance,
+		popover_menu_bar_get_type,
+	)}
+as_print_context :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^PrintContext {return gobject.type_cast(PrintContext, instance, print_context_get_type)}
+as_print_dialog :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^PrintDialog {return gobject.type_cast(PrintDialog, instance, print_dialog_get_type)}
+as_print_job :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^PrintJob {return gobject.type_cast(PrintJob, instance, print_job_get_type)}
+as_print_operation :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^PrintOperation {return gobject.type_cast(PrintOperation, instance, print_operation_get_type)}
+as_print_settings :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^PrintSettings {return gobject.type_cast(PrintSettings, instance, print_settings_get_type)}
+as_print_unix_dialog :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^PrintUnixDialog {return gobject.type_cast(
+		PrintUnixDialog,
+		instance,
+		print_unix_dialog_get_type,
+	)}
+as_printer :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Printer {return gobject.type_cast(Printer, instance, printer_get_type)}
+as_progress_bar :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ProgressBar {return gobject.type_cast(ProgressBar, instance, progress_bar_get_type)}
+as_property_expression :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^PropertyExpression {return gobject.type_cast(
+		PropertyExpression,
+		instance,
+		property_expression_get_type,
+	)}
+as_range :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Range {return gobject.type_cast(Range, instance, range_get_type)}
+as_recent_manager :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^RecentManager {return gobject.type_cast(RecentManager, instance, recent_manager_get_type)}
+as_revealer :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Revealer {return gobject.type_cast(Revealer, instance, revealer_get_type)}
+as_scale :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Scale {return gobject.type_cast(Scale, instance, scale_get_type)}
+as_scale_button :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ScaleButton {return gobject.type_cast(ScaleButton, instance, scale_button_get_type)}
+as_scrollbar :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Scrollbar {return gobject.type_cast(Scrollbar, instance, scrollbar_get_type)}
+as_scrolled_window :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ScrolledWindow {return gobject.type_cast(ScrolledWindow, instance, scrolled_window_get_type)}
+as_search_bar :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^SearchBar {return gobject.type_cast(SearchBar, instance, search_bar_get_type)}
+as_search_entry :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^SearchEntry {return gobject.type_cast(SearchEntry, instance, search_entry_get_type)}
+as_selection_filter_model :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^SelectionFilterModel {return gobject.type_cast(
+		SelectionFilterModel,
+		instance,
+		selection_filter_model_get_type,
+	)}
+as_separator :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Separator {return gobject.type_cast(Separator, instance, separator_get_type)}
+as_settings :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Settings {return gobject.type_cast(Settings, instance, settings_get_type)}
+as_shortcut :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Shortcut {return gobject.type_cast(Shortcut, instance, shortcut_get_type)}
+as_shortcut_action :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ShortcutAction {return gobject.type_cast(ShortcutAction, instance, shortcut_action_get_type)}
+as_shortcut_controller :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ShortcutController {return gobject.type_cast(
+		ShortcutController,
+		instance,
+		shortcut_controller_get_type,
+	)}
+as_shortcut_label :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ShortcutLabel {return gobject.type_cast(ShortcutLabel, instance, shortcut_label_get_type)}
+as_shortcut_trigger :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ShortcutTrigger {return gobject.type_cast(
+		ShortcutTrigger,
+		instance,
+		shortcut_trigger_get_type,
+	)}
+as_shortcuts_group :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ShortcutsGroup {return gobject.type_cast(ShortcutsGroup, instance, shortcuts_group_get_type)}
+as_shortcuts_section :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ShortcutsSection {return gobject.type_cast(
+		ShortcutsSection,
+		instance,
+		shortcuts_section_get_type,
+	)}
+as_shortcuts_shortcut :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ShortcutsShortcut {return gobject.type_cast(
+		ShortcutsShortcut,
+		instance,
+		shortcuts_shortcut_get_type,
+	)}
+as_shortcuts_window :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ShortcutsWindow {return gobject.type_cast(
+		ShortcutsWindow,
+		instance,
+		shortcuts_window_get_type,
+	)}
+as_signal_action :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^SignalAction {return gobject.type_cast(SignalAction, instance, signal_action_get_type)}
+as_signal_list_item_factory :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^SignalListItemFactory {return gobject.type_cast(
+		SignalListItemFactory,
+		instance,
+		signal_list_item_factory_get_type,
+	)}
+as_single_selection :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^SingleSelection {return gobject.type_cast(
+		SingleSelection,
+		instance,
+		single_selection_get_type,
+	)}
+as_size_group :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^SizeGroup {return gobject.type_cast(SizeGroup, instance, size_group_get_type)}
+as_slice_list_model :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^SliceListModel {return gobject.type_cast(
+		SliceListModel,
+		instance,
+		slice_list_model_get_type,
+	)}
+as_snapshot :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Snapshot {return gobject.type_cast(Snapshot, instance, snapshot_get_type)}
+as_sort_list_model :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^SortListModel {return gobject.type_cast(SortListModel, instance, sort_list_model_get_type)}
+as_sorter :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Sorter {return gobject.type_cast(Sorter, instance, sorter_get_type)}
+as_spin_button :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^SpinButton {return gobject.type_cast(SpinButton, instance, spin_button_get_type)}
+as_spinner :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Spinner {return gobject.type_cast(Spinner, instance, spinner_get_type)}
+as_stack :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Stack {return gobject.type_cast(Stack, instance, stack_get_type)}
+as_stack_page :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^StackPage {return gobject.type_cast(StackPage, instance, stack_page_get_type)}
+as_stack_sidebar :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^StackSidebar {return gobject.type_cast(StackSidebar, instance, stack_sidebar_get_type)}
+as_stack_switcher :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^StackSwitcher {return gobject.type_cast(StackSwitcher, instance, stack_switcher_get_type)}
+as_statusbar :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Statusbar {return gobject.type_cast(Statusbar, instance, statusbar_get_type)}
+as_string_filter :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^StringFilter {return gobject.type_cast(StringFilter, instance, string_filter_get_type)}
+as_string_list :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^StringList {return gobject.type_cast(StringList, instance, string_list_get_type)}
+as_string_object :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^StringObject {return gobject.type_cast(StringObject, instance, string_object_get_type)}
+as_string_sorter :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^StringSorter {return gobject.type_cast(StringSorter, instance, string_sorter_get_type)}
+as_style_context :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^StyleContext {return gobject.type_cast(StyleContext, instance, style_context_get_type)}
+as_svg :: #force_inline proc "contextless" (instance: rawptr) -> ^Svg {return gobject.type_cast(
+		Svg,
+		instance,
+		svg_get_type,
+	)}
+as_svg_widget :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^SvgWidget {return gobject.type_cast(SvgWidget, instance, svg_widget_get_type)}
+as_switch :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Switch {return gobject.type_cast(Switch, instance, switch_get_type)}
+as_text :: #force_inline proc "contextless" (instance: rawptr) -> ^Text {return gobject.type_cast(
+		Text,
+		instance,
+		text_get_type,
+	)}
+as_text_buffer :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^TextBuffer {return gobject.type_cast(TextBuffer, instance, text_buffer_get_type)}
+as_text_child_anchor :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^TextChildAnchor {return gobject.type_cast(
+		TextChildAnchor,
+		instance,
+		text_child_anchor_get_type,
+	)}
+as_text_mark :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^TextMark {return gobject.type_cast(TextMark, instance, text_mark_get_type)}
+as_text_tag :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^TextTag {return gobject.type_cast(TextTag, instance, text_tag_get_type)}
+as_text_tag_table :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^TextTagTable {return gobject.type_cast(TextTagTable, instance, text_tag_table_get_type)}
+as_text_view :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^TextView {return gobject.type_cast(TextView, instance, text_view_get_type)}
+as_toggle_button :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ToggleButton {return gobject.type_cast(ToggleButton, instance, toggle_button_get_type)}
+as_tooltip :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Tooltip {return gobject.type_cast(Tooltip, instance, tooltip_get_type)}
+as_tree_expander :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^TreeExpander {return gobject.type_cast(TreeExpander, instance, tree_expander_get_type)}
+as_tree_list_model :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^TreeListModel {return gobject.type_cast(TreeListModel, instance, tree_list_model_get_type)}
+as_tree_list_row :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^TreeListRow {return gobject.type_cast(TreeListRow, instance, tree_list_row_get_type)}
+as_tree_list_row_sorter :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^TreeListRowSorter {return gobject.type_cast(
+		TreeListRowSorter,
+		instance,
+		tree_list_row_sorter_get_type,
+	)}
+as_tree_model_filter :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^TreeModelFilter {return gobject.type_cast(
+		TreeModelFilter,
+		instance,
+		tree_model_filter_get_type,
+	)}
+as_tree_model_sort :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^TreeModelSort {return gobject.type_cast(TreeModelSort, instance, tree_model_sort_get_type)}
+as_tree_selection :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^TreeSelection {return gobject.type_cast(TreeSelection, instance, tree_selection_get_type)}
+as_tree_store :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^TreeStore {return gobject.type_cast(TreeStore, instance, tree_store_get_type)}
+as_tree_view :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^TreeView {return gobject.type_cast(TreeView, instance, tree_view_get_type)}
+as_tree_view_column :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^TreeViewColumn {return gobject.type_cast(
+		TreeViewColumn,
+		instance,
+		tree_view_column_get_type,
+	)}
+as_try_expression :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^TryExpression {return gobject.type_cast(TryExpression, instance, try_expression_get_type)}
+as_uri_launcher :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^UriLauncher {return gobject.type_cast(UriLauncher, instance, uri_launcher_get_type)}
+as_video :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Video {return gobject.type_cast(Video, instance, video_get_type)}
+as_viewport :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Viewport {return gobject.type_cast(Viewport, instance, viewport_get_type)}
+as_volume_button :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^VolumeButton {return gobject.type_cast(VolumeButton, instance, volume_button_get_type)}
+as_widget :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Widget {return gobject.type_cast(Widget, instance, widget_get_type)}
+as_widget_paintable :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^WidgetPaintable {return gobject.type_cast(
+		WidgetPaintable,
+		instance,
+		widget_paintable_get_type,
+	)}
+as_window :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Window {return gobject.type_cast(Window, instance, window_get_type)}
+as_window_controls :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^WindowControls {return gobject.type_cast(WindowControls, instance, window_controls_get_type)}
+as_window_group :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^WindowGroup {return gobject.type_cast(WindowGroup, instance, window_group_get_type)}
+as_window_handle :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^WindowHandle {return gobject.type_cast(WindowHandle, instance, window_handle_get_type)}
+as_accessible :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Accessible {return gobject.type_cast(Accessible, instance, accessible_get_type)}
+as_accessible_hypertext :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^AccessibleHypertext {return gobject.type_cast(
+		AccessibleHypertext,
+		instance,
+		accessible_hypertext_get_type,
+	)}
+as_accessible_range :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^AccessibleRange {return gobject.type_cast(
+		AccessibleRange,
+		instance,
+		accessible_range_get_type,
+	)}
+as_accessible_text :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^AccessibleText {return gobject.type_cast(AccessibleText, instance, accessible_text_get_type)}
+as_actionable :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Actionable {return gobject.type_cast(Actionable, instance, actionable_get_type)}
+as_app_chooser :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^AppChooser {return gobject.type_cast(AppChooser, instance, app_chooser_get_type)}
+as_buildable :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Buildable {return gobject.type_cast(Buildable, instance, buildable_get_type)}
+as_builder_scope :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^BuilderScope {return gobject.type_cast(BuilderScope, instance, builder_scope_get_type)}
+as_cell_editable :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^CellEditable {return gobject.type_cast(CellEditable, instance, cell_editable_get_type)}
+as_cell_layout :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^CellLayout {return gobject.type_cast(CellLayout, instance, cell_layout_get_type)}
+as_color_chooser :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ColorChooser {return gobject.type_cast(ColorChooser, instance, color_chooser_get_type)}
+as_constraint_target :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ConstraintTarget {return gobject.type_cast(
+		ConstraintTarget,
+		instance,
+		constraint_target_get_type,
+	)}
+as_editable :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Editable {return gobject.type_cast(Editable, instance, editable_get_type)}
+as_file_chooser :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^FileChooser {return gobject.type_cast(FileChooser, instance, file_chooser_get_type)}
+as_font_chooser :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^FontChooser {return gobject.type_cast(FontChooser, instance, font_chooser_get_type)}
+as_native :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Native {return gobject.type_cast(Native, instance, native_get_type)}
+as_orientable :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Orientable {return gobject.type_cast(Orientable, instance, orientable_get_type)}
+as_print_operation_preview :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^PrintOperationPreview {return gobject.type_cast(
+		PrintOperationPreview,
+		instance,
+		print_operation_preview_get_type,
+	)}
+as_root :: #force_inline proc "contextless" (instance: rawptr) -> ^Root {return gobject.type_cast(
+		Root,
+		instance,
+		root_get_type,
+	)}
+as_scrollable :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Scrollable {return gobject.type_cast(Scrollable, instance, scrollable_get_type)}
+as_section_model :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^SectionModel {return gobject.type_cast(SectionModel, instance, section_model_get_type)}
+as_selection_model :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^SelectionModel {return gobject.type_cast(SelectionModel, instance, selection_model_get_type)}
+as_shortcut_manager :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ShortcutManager {return gobject.type_cast(
+		ShortcutManager,
+		instance,
+		shortcut_manager_get_type,
+	)}
+as_style_provider :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^StyleProvider {return gobject.type_cast(StyleProvider, instance, style_provider_get_type)}
+as_symbolic_paintable :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^SymbolicPaintable {return gobject.type_cast(
+		SymbolicPaintable,
+		instance,
+		symbolic_paintable_get_type,
+	)}
+as_tree_drag_dest :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^TreeDragDest {return gobject.type_cast(TreeDragDest, instance, tree_drag_dest_get_type)}
+as_tree_drag_source :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^TreeDragSource {return gobject.type_cast(
+		TreeDragSource,
+		instance,
+		tree_drag_source_get_type,
+	)}
+as_tree_model :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^TreeModel {return gobject.type_cast(TreeModel, instance, tree_model_get_type)}
+as_tree_sortable :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^TreeSortable {return gobject.type_cast(TreeSortable, instance, tree_sortable_get_type)}

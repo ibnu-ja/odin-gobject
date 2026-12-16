@@ -3395,3 +3395,180 @@ PROP_GLSHADER_RESOURCE :: "resource"
 PROP_GLSHADER_SOURCE :: "source"
 PROP_RENDERER_REALIZED :: "realized"
 PROP_RENDERER_SURFACE :: "surface"
+as_blend_node :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^BlendNode {return gobject.type_cast(BlendNode, instance, blend_node_get_type)}
+as_blur_node :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^BlurNode {return gobject.type_cast(BlurNode, instance, blur_node_get_type)}
+as_border_node :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^BorderNode {return gobject.type_cast(BorderNode, instance, border_node_get_type)}
+as_broadway_renderer :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^BroadwayRenderer {return gobject.type_cast(
+		BroadwayRenderer,
+		instance,
+		broadway_renderer_get_type,
+	)}
+as_cairo_node :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^CairoNode {return gobject.type_cast(CairoNode, instance, cairo_node_get_type)}
+as_cairo_renderer :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^CairoRenderer {return gobject.type_cast(CairoRenderer, instance, cairo_renderer_get_type)}
+as_clip_node :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ClipNode {return gobject.type_cast(ClipNode, instance, clip_node_get_type)}
+as_color_matrix_node :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ColorMatrixNode {return gobject.type_cast(
+		ColorMatrixNode,
+		instance,
+		color_matrix_node_get_type,
+	)}
+as_color_node :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ColorNode {return gobject.type_cast(ColorNode, instance, color_node_get_type)}
+as_component_transfer_node :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ComponentTransferNode {return gobject.type_cast(
+		ComponentTransferNode,
+		instance,
+		component_transfer_node_get_type,
+	)}
+as_composite_node :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^CompositeNode {return gobject.type_cast(CompositeNode, instance, composite_node_get_type)}
+as_conic_gradient_node :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ConicGradientNode {return gobject.type_cast(
+		ConicGradientNode,
+		instance,
+		conic_gradient_node_get_type,
+	)}
+as_container_node :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ContainerNode {return gobject.type_cast(ContainerNode, instance, container_node_get_type)}
+as_copy_node :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^CopyNode {return gobject.type_cast(CopyNode, instance, copy_node_get_type)}
+as_cross_fade_node :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^CrossFadeNode {return gobject.type_cast(CrossFadeNode, instance, cross_fade_node_get_type)}
+as_debug_node :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^DebugNode {return gobject.type_cast(DebugNode, instance, debug_node_get_type)}
+as_fill_node :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^FillNode {return gobject.type_cast(FillNode, instance, fill_node_get_type)}
+as_gl_renderer :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^GLRenderer {return gobject.type_cast(GLRenderer, instance, gl_renderer_get_type)}
+as_gl_shader :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^GLShader {return gobject.type_cast(GLShader, instance, gl_shader_get_type)}
+as_gl_shader_node :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^GLShaderNode {return gobject.type_cast(GLShaderNode, instance, gl_shader_node_get_type)}
+as_inset_shadow_node :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^InsetShadowNode {return gobject.type_cast(
+		InsetShadowNode,
+		instance,
+		inset_shadow_node_get_type,
+	)}
+as_isolation_node :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^IsolationNode {return gobject.type_cast(IsolationNode, instance, isolation_node_get_type)}
+as_linear_gradient_node :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^LinearGradientNode {return gobject.type_cast(
+		LinearGradientNode,
+		instance,
+		linear_gradient_node_get_type,
+	)}
+as_mask_node :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^MaskNode {return gobject.type_cast(MaskNode, instance, mask_node_get_type)}
+as_ngl_renderer :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^NglRenderer {return gobject.type_cast(NglRenderer, instance, ngl_renderer_get_type)}
+as_opacity_node :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^OpacityNode {return gobject.type_cast(OpacityNode, instance, opacity_node_get_type)}
+as_outset_shadow_node :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^OutsetShadowNode {return gobject.type_cast(
+		OutsetShadowNode,
+		instance,
+		outset_shadow_node_get_type,
+	)}
+as_paste_node :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^PasteNode {return gobject.type_cast(PasteNode, instance, paste_node_get_type)}
+as_radial_gradient_node :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^RadialGradientNode {return gobject.type_cast(
+		RadialGradientNode,
+		instance,
+		radial_gradient_node_get_type,
+	)}
+as_render_node :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^RenderNode {return gobject.type_cast(RenderNode, instance, render_node_get_type)}
+as_renderer :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Renderer {return gobject.type_cast(Renderer, instance, renderer_get_type)}
+as_repeat_node :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^RepeatNode {return gobject.type_cast(RepeatNode, instance, repeat_node_get_type)}
+as_repeating_linear_gradient_node :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^RepeatingLinearGradientNode {return gobject.type_cast(
+		RepeatingLinearGradientNode,
+		instance,
+		repeating_linear_gradient_node_get_type,
+	)}
+as_repeating_radial_gradient_node :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^RepeatingRadialGradientNode {return gobject.type_cast(
+		RepeatingRadialGradientNode,
+		instance,
+		repeating_radial_gradient_node_get_type,
+	)}
+as_rounded_clip_node :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^RoundedClipNode {return gobject.type_cast(
+		RoundedClipNode,
+		instance,
+		rounded_clip_node_get_type,
+	)}
+as_shadow_node :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ShadowNode {return gobject.type_cast(ShadowNode, instance, shadow_node_get_type)}
+as_stroke_node :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^StrokeNode {return gobject.type_cast(StrokeNode, instance, stroke_node_get_type)}
+as_subsurface_node :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^SubsurfaceNode {return gobject.type_cast(SubsurfaceNode, instance, subsurface_node_get_type)}
+as_text_node :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^TextNode {return gobject.type_cast(TextNode, instance, text_node_get_type)}
+as_texture_node :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^TextureNode {return gobject.type_cast(TextureNode, instance, texture_node_get_type)}
+as_texture_scale_node :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^TextureScaleNode {return gobject.type_cast(
+		TextureScaleNode,
+		instance,
+		texture_scale_node_get_type,
+	)}
+as_transform_node :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^TransformNode {return gobject.type_cast(TransformNode, instance, transform_node_get_type)}
+as_vulkan_renderer :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^VulkanRenderer {return gobject.type_cast(VulkanRenderer, instance, vulkan_renderer_get_type)}

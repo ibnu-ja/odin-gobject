@@ -16172,6 +16172,22 @@ BinDeepElementAddedCallback :: #type proc "c" (
 	element: Element,
 	user_data: rawptr,
 )
+bin_on_deep_element_added :: #force_inline proc "c" (
+	instance: ^Bin,
+	c_handler: BinDeepElementAddedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_BIN_DEEP_ELEMENT_ADDED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_BIN_DEEP_ELEMENT_REMOVED :: "deep-element-removed"
 BinDeepElementRemovedCallback :: #type proc "c" (
 	self: ^Bin,
@@ -16179,38 +16195,246 @@ BinDeepElementRemovedCallback :: #type proc "c" (
 	element: Element,
 	user_data: rawptr,
 )
+bin_on_deep_element_removed :: #force_inline proc "c" (
+	instance: ^Bin,
+	c_handler: BinDeepElementRemovedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_BIN_DEEP_ELEMENT_REMOVED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_BIN_DO_LATENCY :: "do-latency"
 BinDoLatencyCallback :: #type proc "c" (self: ^Bin, user_data: rawptr) -> b32
+bin_on_do_latency :: #force_inline proc "c" (
+	instance: ^Bin,
+	c_handler: BinDoLatencyCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_BIN_DO_LATENCY,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_BIN_ELEMENT_ADDED :: "element-added"
 BinElementAddedCallback :: #type proc "c" (self: ^Bin, element: Element, user_data: rawptr)
+bin_on_element_added :: #force_inline proc "c" (
+	instance: ^Bin,
+	c_handler: BinElementAddedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_BIN_ELEMENT_ADDED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_BIN_ELEMENT_REMOVED :: "element-removed"
 BinElementRemovedCallback :: #type proc "c" (self: ^Bin, element: Element, user_data: rawptr)
+bin_on_element_removed :: #force_inline proc "c" (
+	instance: ^Bin,
+	c_handler: BinElementRemovedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_BIN_ELEMENT_REMOVED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_BUS_MESSAGE :: "message"
 BusMessageCallback :: #type proc "c" (self: ^Bus, message: Message, user_data: rawptr)
+bus_on_message :: #force_inline proc "c" (
+	instance: ^Bus,
+	c_handler: BusMessageCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_BUS_MESSAGE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_BUS_SYNC_MESSAGE :: "sync-message"
 BusSyncMessageCallback :: #type proc "c" (self: ^Bus, message: Message, user_data: rawptr)
+bus_on_sync_message :: #force_inline proc "c" (
+	instance: ^Bus,
+	c_handler: BusSyncMessageCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_BUS_SYNC_MESSAGE,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_CLOCK_SYNCED :: "synced"
 ClockSyncedCallback :: #type proc "c" (self: ^Clock, synced: b32, user_data: rawptr)
+clock_on_synced :: #force_inline proc "c" (
+	instance: ^Clock,
+	c_handler: ClockSyncedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_CLOCK_SYNCED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_DEVICE_REMOVED :: "removed"
 DeviceRemovedCallback :: #type proc "c" (self: ^Device, user_data: rawptr)
+device_on_removed :: #force_inline proc "c" (
+	instance: ^Device,
+	c_handler: DeviceRemovedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_DEVICE_REMOVED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_DEVICEPROVIDER_PROVIDER_HIDDEN :: "provider-hidden"
 DeviceProviderProviderHiddenCallback :: #type proc "c" (
 	self: ^DeviceProvider,
 	object: cstring,
 	user_data: rawptr,
 )
+device_provider_on_provider_hidden :: #force_inline proc "c" (
+	instance: ^DeviceProvider,
+	c_handler: DeviceProviderProviderHiddenCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_DEVICEPROVIDER_PROVIDER_HIDDEN,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_DEVICEPROVIDER_PROVIDER_UNHIDDEN :: "provider-unhidden"
 DeviceProviderProviderUnhiddenCallback :: #type proc "c" (
 	self: ^DeviceProvider,
 	object: cstring,
 	user_data: rawptr,
 )
+device_provider_on_provider_unhidden :: #force_inline proc "c" (
+	instance: ^DeviceProvider,
+	c_handler: DeviceProviderProviderUnhiddenCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_DEVICEPROVIDER_PROVIDER_UNHIDDEN,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_ELEMENT_NO_MORE_PADS :: "no-more-pads"
 ElementNoMorePadsCallback :: #type proc "c" (self: ^Element, user_data: rawptr)
+element_on_no_more_pads :: #force_inline proc "c" (
+	instance: ^Element,
+	c_handler: ElementNoMorePadsCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_ELEMENT_NO_MORE_PADS,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_ELEMENT_PAD_ADDED :: "pad-added"
 ElementPadAddedCallback :: #type proc "c" (self: ^Element, new_pad: Pad, user_data: rawptr)
+element_on_pad_added :: #force_inline proc "c" (
+	instance: ^Element,
+	c_handler: ElementPadAddedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_ELEMENT_PAD_ADDED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_ELEMENT_PAD_REMOVED :: "pad-removed"
 ElementPadRemovedCallback :: #type proc "c" (self: ^Element, old_pad: Pad, user_data: rawptr)
+element_on_pad_removed :: #force_inline proc "c" (
+	instance: ^Element,
+	c_handler: ElementPadRemovedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_ELEMENT_PAD_REMOVED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_OBJECT_DEEP_NOTIFY :: "deep-notify"
 ObjectDeepNotifyCallback :: #type proc "c" (
 	self: ^Object,
@@ -16218,20 +16442,116 @@ ObjectDeepNotifyCallback :: #type proc "c" (
 	prop: gobject.ParamSpec,
 	user_data: rawptr,
 )
+object_on_deep_notify :: #force_inline proc "c" (
+	instance: ^Object,
+	c_handler: ObjectDeepNotifyCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_OBJECT_DEEP_NOTIFY,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_PAD_LINKED :: "linked"
 PadLinkedCallback :: #type proc "c" (self: ^Pad, peer: Pad, user_data: rawptr)
+pad_on_linked :: #force_inline proc "c" (
+	instance: ^Pad,
+	c_handler: PadLinkedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_PAD_LINKED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_PAD_UNLINKED :: "unlinked"
 PadUnlinkedCallback :: #type proc "c" (self: ^Pad, peer: Pad, user_data: rawptr)
+pad_on_unlinked :: #force_inline proc "c" (
+	instance: ^Pad,
+	c_handler: PadUnlinkedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_PAD_UNLINKED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_PADTEMPLATE_PAD_CREATED :: "pad-created"
 PadTemplatePadCreatedCallback :: #type proc "c" (self: ^PadTemplate, pad: Pad, user_data: rawptr)
+pad_template_on_pad_created :: #force_inline proc "c" (
+	instance: ^PadTemplate,
+	c_handler: PadTemplatePadCreatedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_PADTEMPLATE_PAD_CREATED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_REGISTRY_FEATURE_ADDED :: "feature-added"
 RegistryFeatureAddedCallback :: #type proc "c" (
 	self: ^Registry,
 	feature: PluginFeature,
 	user_data: rawptr,
 )
+registry_on_feature_added :: #force_inline proc "c" (
+	instance: ^Registry,
+	c_handler: RegistryFeatureAddedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_REGISTRY_FEATURE_ADDED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_REGISTRY_PLUGIN_ADDED :: "plugin-added"
 RegistryPluginAddedCallback :: #type proc "c" (self: ^Registry, plugin: Plugin, user_data: rawptr)
+registry_on_plugin_added :: #force_inline proc "c" (
+	instance: ^Registry,
+	c_handler: RegistryPluginAddedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_REGISTRY_PLUGIN_ADDED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_STREAMCOLLECTION_STREAM_NOTIFY :: "stream-notify"
 StreamCollectionStreamNotifyCallback :: #type proc "c" (
 	self: ^StreamCollection,
@@ -16239,6 +16559,22 @@ StreamCollectionStreamNotifyCallback :: #type proc "c" (
 	prop: gobject.ParamSpec,
 	user_data: rawptr,
 )
+stream_collection_on_stream_notify :: #force_inline proc "c" (
+	instance: ^StreamCollection,
+	c_handler: StreamCollectionStreamNotifyCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_STREAMCOLLECTION_STREAM_NOTIFY,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_CHILDPROXY_CHILD_ADDED :: "child-added"
 ChildProxyChildAddedCallback :: #type proc "c" (
 	self: ^ChildProxy,
@@ -16246,6 +16582,22 @@ ChildProxyChildAddedCallback :: #type proc "c" (
 	name: cstring,
 	user_data: rawptr,
 )
+child_proxy_on_child_added :: #force_inline proc "c" (
+	instance: ^ChildProxy,
+	c_handler: ChildProxyChildAddedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_CHILDPROXY_CHILD_ADDED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_CHILDPROXY_CHILD_REMOVED :: "child-removed"
 ChildProxyChildRemovedCallback :: #type proc "c" (
 	self: ^ChildProxy,
@@ -16253,6 +16605,22 @@ ChildProxyChildRemovedCallback :: #type proc "c" (
 	name: cstring,
 	user_data: rawptr,
 )
+child_proxy_on_child_removed :: #force_inline proc "c" (
+	instance: ^ChildProxy,
+	c_handler: ChildProxyChildRemovedCallback,
+	user_data: rawptr = nil,
+	destroy_data: gobject.ClosureNotify = nil,
+	connect_flags: gobject.ConnectFlags = {},
+) -> c.ulong {
+	return gobject.signal_connect_data(
+		instance,
+		SIGNAL_CHILDPROXY_CHILD_REMOVED,
+		cast(gobject.Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 PROP_BIN_ASYNC_HANDLING :: "async-handling"
 PROP_BIN_MESSAGE_FORWARD :: "message-forward"
 PROP_BUS_ENABLE_ASYNC :: "enable-async"
@@ -16288,3 +16656,192 @@ PROP_STREAM_TAGS :: "tags"
 PROP_STREAMCOLLECTION_UPSTREAM_ID :: "upstream-id"
 PROP_SYSTEMCLOCK_CLOCK_TYPE :: "clock-type"
 PROP_TRACER_PARAMS :: "params"
+as_allocator :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Allocator {return gobject.type_cast(Allocator, instance, allocator_get_type)}
+as_bin :: #force_inline proc "contextless" (instance: rawptr) -> ^Bin {return gobject.type_cast(
+		Bin,
+		instance,
+		bin_get_type,
+	)}
+as_bitmask :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Bitmask {return gobject.type_cast(Bitmask, instance, bitmask_get_type)}
+as_buffer_pool :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^BufferPool {return gobject.type_cast(BufferPool, instance, buffer_pool_get_type)}
+as_bus :: #force_inline proc "contextless" (instance: rawptr) -> ^Bus {return gobject.type_cast(
+		Bus,
+		instance,
+		bus_get_type,
+	)}
+as_clock :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Clock {return gobject.type_cast(Clock, instance, clock_get_type)}
+as_control_binding :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ControlBinding {return gobject.type_cast(ControlBinding, instance, control_binding_get_type)}
+as_control_source :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ControlSource {return gobject.type_cast(ControlSource, instance, control_source_get_type)}
+as_device :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Device {return gobject.type_cast(Device, instance, device_get_type)}
+as_device_monitor :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^DeviceMonitor {return gobject.type_cast(DeviceMonitor, instance, device_monitor_get_type)}
+as_device_provider :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^DeviceProvider {return gobject.type_cast(DeviceProvider, instance, device_provider_get_type)}
+as_device_provider_factory :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^DeviceProviderFactory {return gobject.type_cast(
+		DeviceProviderFactory,
+		instance,
+		device_provider_factory_get_type,
+	)}
+as_double_range :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^DoubleRange {return gobject.type_cast(DoubleRange, instance, double_range_get_type)}
+as_dynamic_type_factory :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^DynamicTypeFactory {return gobject.type_cast(
+		DynamicTypeFactory,
+		instance,
+		dynamic_type_factory_get_type,
+	)}
+as_element :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Element {return gobject.type_cast(Element, instance, element_get_type)}
+as_element_factory :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ElementFactory {return gobject.type_cast(ElementFactory, instance, element_factory_get_type)}
+as_flag_set :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^FlagSet {return gobject.type_cast(FlagSet, instance, flagset_get_type)}
+as_fraction :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Fraction {return gobject.type_cast(Fraction, instance, fraction_get_type)}
+as_fraction_range :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^FractionRange {return gobject.type_cast(FractionRange, instance, fraction_range_get_type)}
+as_ghost_pad :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^GhostPad {return gobject.type_cast(GhostPad, instance, ghost_pad_get_type)}
+as_int64_range :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Int64Range {return gobject.type_cast(Int64Range, instance, int64_range_get_type)}
+as_int_range :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^IntRange {return gobject.type_cast(IntRange, instance, int_range_get_type)}
+as_meta_factory :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^MetaFactory {return gobject.type_cast(MetaFactory, instance, meta_factory_get_type)}
+as_object :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Object {return gobject.type_cast(Object, instance, object_get_type)}
+as_pad :: #force_inline proc "contextless" (instance: rawptr) -> ^Pad {return gobject.type_cast(
+		Pad,
+		instance,
+		pad_get_type,
+	)}
+as_pad_template :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^PadTemplate {return gobject.type_cast(PadTemplate, instance, pad_template_get_type)}
+as_param_array :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ParamArray {return gobject.type_cast(ParamArray, instance, param_spec_array_get_type)}
+as_param_fraction :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ParamFraction {return gobject.type_cast(
+		ParamFraction,
+		instance,
+		param_spec_fraction_get_type,
+	)}
+as_pipeline :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Pipeline {return gobject.type_cast(Pipeline, instance, pipeline_get_type)}
+as_plugin :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Plugin {return gobject.type_cast(Plugin, instance, plugin_get_type)}
+as_plugin_feature :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^PluginFeature {return gobject.type_cast(PluginFeature, instance, plugin_feature_get_type)}
+as_proxy_pad :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ProxyPad {return gobject.type_cast(ProxyPad, instance, proxy_pad_get_type)}
+as_registry :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Registry {return gobject.type_cast(Registry, instance, registry_get_type)}
+as_shared_task_pool :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^SharedTaskPool {return gobject.type_cast(
+		SharedTaskPool,
+		instance,
+		shared_task_pool_get_type,
+	)}
+as_stream :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Stream {return gobject.type_cast(Stream, instance, stream_get_type)}
+as_stream_collection :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^StreamCollection {return gobject.type_cast(
+		StreamCollection,
+		instance,
+		stream_collection_get_type,
+	)}
+as_system_clock :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^SystemClock {return gobject.type_cast(SystemClock, instance, system_clock_get_type)}
+as_task :: #force_inline proc "contextless" (instance: rawptr) -> ^Task {return gobject.type_cast(
+		Task,
+		instance,
+		task_get_type,
+	)}
+as_task_pool :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^TaskPool {return gobject.type_cast(TaskPool, instance, task_pool_get_type)}
+as_tracer :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Tracer {return gobject.type_cast(Tracer, instance, tracer_get_type)}
+as_tracer_factory :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^TracerFactory {return gobject.type_cast(TracerFactory, instance, tracer_factory_get_type)}
+as_tracer_record :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^TracerRecord {return gobject.type_cast(TracerRecord, instance, tracer_record_get_type)}
+as_type_find_factory :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^TypeFindFactory {return gobject.type_cast(
+		TypeFindFactory,
+		instance,
+		type_find_factory_get_type,
+	)}
+as_value_array :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ValueArray {return gobject.type_cast(ValueArray, instance, value_array_get_type)}
+as_value_list :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ValueList {return gobject.type_cast(ValueList, instance, value_list_get_type)}
+as_value_unique_list :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ValueUniqueList {return gobject.type_cast(
+		ValueUniqueList,
+		instance,
+		value_unique_list_get_type,
+	)}
+as_child_proxy :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^ChildProxy {return gobject.type_cast(ChildProxy, instance, child_proxy_get_type)}
+as_preset :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^Preset {return gobject.type_cast(Preset, instance, preset_get_type)}
+as_tag_setter :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^TagSetter {return gobject.type_cast(TagSetter, instance, tag_setter_get_type)}
+as_toc_setter :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^TocSetter {return gobject.type_cast(TocSetter, instance, toc_setter_get_type)}
+as_uri_handler :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^URIHandler {return gobject.type_cast(URIHandler, instance, uri_handler_get_type)}

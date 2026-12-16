@@ -4426,10 +4426,58 @@ foreign lib {
 
 SIGNAL_OBJECT_NOTIFY :: "notify"
 ObjectNotifyCallback :: #type proc "c" (self: ^Object, pspec: ParamSpec, user_data: rawptr)
+object_on_notify :: #force_inline proc "c" (
+	instance: ^Object,
+	c_handler: ObjectNotifyCallback,
+	user_data: rawptr = nil,
+	destroy_data: ClosureNotify = nil,
+	connect_flags: ConnectFlags = {},
+) -> c.ulong {
+	return signal_connect_data(
+		instance,
+		SIGNAL_OBJECT_NOTIFY,
+		cast(Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_SIGNALGROUP_BIND :: "bind"
 SignalGroupBindCallback :: #type proc "c" (self: ^SignalGroup, instance: Object, user_data: rawptr)
+signal_group_on_bind :: #force_inline proc "c" (
+	instance: ^SignalGroup,
+	c_handler: SignalGroupBindCallback,
+	user_data: rawptr = nil,
+	destroy_data: ClosureNotify = nil,
+	connect_flags: ConnectFlags = {},
+) -> c.ulong {
+	return signal_connect_data(
+		instance,
+		SIGNAL_SIGNALGROUP_BIND,
+		cast(Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 SIGNAL_SIGNALGROUP_UNBIND :: "unbind"
 SignalGroupUnbindCallback :: #type proc "c" (self: ^SignalGroup, user_data: rawptr)
+signal_group_on_unbind :: #force_inline proc "c" (
+	instance: ^SignalGroup,
+	c_handler: SignalGroupUnbindCallback,
+	user_data: rawptr = nil,
+	destroy_data: ClosureNotify = nil,
+	connect_flags: ConnectFlags = {},
+) -> c.ulong {
+	return signal_connect_data(
+		instance,
+		SIGNAL_SIGNALGROUP_UNBIND,
+		cast(Callback)c_handler,
+		user_data,
+		destroy_data,
+		connect_flags,
+	)
+}
 PROP_BINDING_FLAGS :: "flags"
 PROP_BINDING_SOURCE :: "source"
 PROP_BINDING_SOURCE_PROPERTY :: "source-property"
@@ -4438,3 +4486,28 @@ PROP_BINDING_TARGET_PROPERTY :: "target-property"
 PROP_BINDINGGROUP_SOURCE :: "source"
 PROP_SIGNALGROUP_TARGET :: "target"
 PROP_SIGNALGROUP_TARGET_TYPE :: "target-type"
+as_binding :: #force_inline proc "contextless" (instance: rawptr) -> ^Binding {return type_cast(
+		Binding,
+		instance,
+		binding_get_type,
+	)}
+as_binding_group :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^BindingGroup {return type_cast(BindingGroup, instance, binding_group_get_type)}
+as_initially_unowned :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^InitiallyUnowned {return type_cast(InitiallyUnowned, instance, initially_unowned_get_type)}
+as_object :: #force_inline proc "contextless" (instance: rawptr) -> ^Object {return type_cast(
+		Object,
+		instance,
+		object_get_type,
+	)}
+as_signal_group :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^SignalGroup {return type_cast(SignalGroup, instance, signal_group_get_type)}
+as_type_module :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^TypeModule {return type_cast(TypeModule, instance, type_module_get_type)}
+as_type_plugin :: #force_inline proc "contextless" (
+	instance: rawptr,
+) -> ^TypePlugin {return type_cast(TypePlugin, instance, type_plugin_get_type)}

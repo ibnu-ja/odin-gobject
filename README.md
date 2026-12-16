@@ -46,7 +46,6 @@ import "core:log"
 import "core:os"
 import gio "gobject/bindings/gio" // or "bindings/gio"
 import glib "gobject/bindings/glib" // or "bindings/glib"
-import gobject "gobject/bindings/gobject" // or "bindings/gobject"
 import gtk "gobject/bindings/gtk" // or "bindings/gtk"
 
 App_State :: struct {
@@ -54,19 +53,19 @@ App_State :: struct {
 	app: ^gtk.Application,
 }
 
-on_clicked: gtk.ButtonClickedCallback : proc "c" (_: ^gtk.Button, user_data: rawptr) {
+on_clicked :: proc "c" (_: ^gtk.Button, user_data: rawptr) {
 	state := (^App_State)(user_data)
 	context = state.ctx
 	log.info("Hellope! button clicked")
 }
 
-on_activate: gio.ApplicationActivateCallback : proc "c" (app: ^gio.Application, user_data: rawptr) {
+on_activate :: proc "c" (app: ^gio.Application, user_data: rawptr) {
 	state := (^App_State)(user_data)
 	context = state.ctx
 
-	win := gtk.application_window_new(cast(^gtk.Application)app)
-	gtk.window_set_title(cast(^gtk.Window)win, "Hello Odin")
-	gtk.window_set_default_size(cast(^gtk.Window)win, 400, 300)
+	win := gtk.application_window_new(gtk.as_application(app))
+	gtk.window_set_title(gtk.as_window(win), "Hello Odin")
+	gtk.window_set_default_size(gtk.as_window(win), 400, 300)
 
 	box := gtk.box_new(.VERTICAL, 12)
 	gtk.widget_set_halign(box, .CENTER)
@@ -74,15 +73,15 @@ on_activate: gio.ApplicationActivateCallback : proc "c" (app: ^gio.Application, 
 
 	label := gtk.label_new("Hellope!")
 	gtk.widget_add_css_class(label, "title-1")
-	gtk.box_append(cast(^gtk.Box)box, label)
+	gtk.box_append(gtk.as_box(box), label)
 
 	btn := gtk.button_new_with_label("Click me")
 	gtk.widget_set_halign(btn, .CENTER)
-	_ = gobject.signal_connect(btn, gtk.SIGNAL_BUTTON_CLICKED, on_clicked, state)
-	gtk.box_append(cast(^gtk.Box)box, btn)
+	_ = gtk.button_on_clicked(gtk.as_button(btn), on_clicked, state)
+	gtk.box_append(gtk.as_box(box), btn)
 
-	gtk.window_set_child(cast(^gtk.Window)win, box)
-	gtk.window_present(cast(^gtk.Window)win)
+	gtk.window_set_child(gtk.as_window(win), box)
+	gtk.window_present(gtk.as_window(win))
 }
 
 main :: proc() {
@@ -93,10 +92,10 @@ main :: proc() {
 		ctx = context,
 		app = app,
 	}
-	_ = gobject.signal_connect(app, gio.SIGNAL_APPLICATION_ACTIVATE, on_activate, &state)
+	_ = gio.application_on_activate(gio.as_application(app), on_activate, &state)
 
 	log.info("starting app")
-	exit_code := gio.application_run_args(cast(^gio.Application)app)
+	exit_code := gio.application_run_args(gio.as_application(app))
 	glib.destroy_glib_logger(context.logger)
 	os.exit(int(exit_code))
 }
