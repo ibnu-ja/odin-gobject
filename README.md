@@ -307,9 +307,22 @@ my_counter_new :: proc(initial_count: c.int) -> ^My_Counter {
 	)
 }
 
-// Create and free an instance:
+my_counter_get_count :: proc(counter: ^My_Counter) -> c.int {
+	return counter.count
+}
+
+my_counter_set_count :: proc(counter: ^My_Counter, count: c.int) {
+	if counter.count == count {
+		return
+	}
+	counter.count = count
+	gobject.object_notify(counter, "count")
+}
+
+// Create, update, and free an instance:
 counter := my_counter_new(5)
 defer gobject.object_unref(counter)
+my_counter_set_count(counter, 42)
 ```
 
 What each part does:
@@ -320,6 +333,7 @@ What each part does:
 - `my_counter_init` runs once for every new instance of `My_Counter` that gets created, before construct properties are applied. Cast `instance` to `^My_Counter` and set `self.count` to its default value.
 - `my_counter_get_type` registers `My_Counter` with GObject's runtime type system and returns its numeric type ID. The `@(static) type_id` variable keeps that ID around across calls. `register_type_once` wraps `g_once_init_enter`, `g_type_register_static_simple`, and `g_once_init_leave`, fills in the struct sizes for you, and makes sure the type is only registered the first time `my_counter_get_type` is called. Passing `{.FINAL}` tells GObject that nothing else should subclass `My_Counter`.
 - `my_counter_new` creates a new instance with `object_new_props`. Passing `My_Counter` as the first argument makes `object_new_props` return `^My_Counter` instead of `rawptr`. Plain values like `c.int`, `cstring`, and `bool` can be passed directly, while bit flags use `flags_prop` and GObject pointers use `object_prop`.
+- `my_counter_get_count` and `my_counter_set_count` provide direct Odin access without `gobject.Value` boilerplate, calling `gobject.object_notify` so `"notify::count"` and property bindings still fire when `count` changes.
 - Finally, `gobject.object_unref` releases the instance when you are done with it.
 
 For custom signals or property notifications like `"notify::count"`, use `gobject.signal_connect` (plus `signal_connect_after`, `signal_connect_swapped`, and `signal_disconnect`). You can also wrap it in your own typed `*_on_*` helper proc for your subclass, just like the generated ones for standard GTK and Adwaita widgets:
@@ -339,22 +353,27 @@ my_counter_on_count_changed :: proc(
 	return gobject.signal_connect(counter, "notify::count", handler, user_data)
 }
 
-on_count_changed :: proc "c" (
+Counter_State :: struct {
+	ctx:     runtime.Context,
+	updates: int,
+}
+
+on_count_changed: My_Counter_Notify_Callback : proc "c" (
 	counter: ^My_Counter,
 	pspec: ^gobject.ParamSpec,
 	user_data: rawptr,
 ) {
-	context = runtime.default_context()
-	updates := cast(^int)user_data
-	updates^ += 1
-	fmt.println("count:", counter.count, "updates:", updates^)
+	state := cast(^Counter_State)user_data
+	context = state.ctx
+	state.updates += 1
+	fmt.println("count:", counter.count, "updates:", state.updates)
 }
 
-updates := 0
+state := Counter_State{ctx = context}
 counter := my_counter_new(0)
-defer gobject.object_unref(gobject.as_object(counter))
+defer gobject.object_unref(counter)
 
-handler_id := my_counter_on_count_changed(counter, on_count_changed, &updates)
+handler_id := my_counter_on_count_changed(counter, on_count_changed, &state)
 // ...
 gobject.signal_disconnect(counter, handler_id)
 ```
