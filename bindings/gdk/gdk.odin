@@ -5276,9 +5276,6 @@ foreign lib {
 	device_tool_type_get_type :: proc() -> c.size_t ---
 	@(link_name = "gdk_dmabuf_error_get_type")
 	dmabuf_error_get_type :: proc() -> c.size_t ---
-	// Registers an error quark for [class@Gdk.DmabufTexture] errors.
-	@(link_name = "gdk_dmabuf_error_quark")
-	gdk_dmabuf_error_quark :: proc() -> glib.Quark ---
 	@(link_name = "gdk_drag_cancel_reason_get_type")
 	drag_cancel_reason_get_type :: proc() -> c.size_t ---
 	@(link_name = "gdk_event_type_get_type")
@@ -5289,9 +5286,6 @@ foreign lib {
 	fullscreen_mode_get_type :: proc() -> c.size_t ---
 	@(link_name = "gdk_gl_error_get_type")
 	gl_error_get_type :: proc() -> c.size_t ---
-	// Registers an error quark for [class@Gdk.GLContext] errors.
-	@(link_name = "gdk_gl_error_quark")
-	gdk_gl_error_quark :: proc() -> glib.Quark ---
 	@(link_name = "gdk_gravity_get_type")
 	gravity_get_type :: proc() -> c.size_t ---
 	@(link_name = "gdk_input_source_get_type")
@@ -5314,31 +5308,18 @@ foreign lib {
 	surface_edge_get_type :: proc() -> c.size_t ---
 	@(link_name = "gdk_texture_error_get_type")
 	texture_error_get_type :: proc() -> c.size_t ---
-	// Registers an error quark for [class@Gdk.Texture] errors.
-	@(link_name = "gdk_texture_error_quark")
-	gdk_texture_error_quark :: proc() -> glib.Quark ---
 	@(link_name = "gdk_titlebar_gesture_get_type")
 	titlebar_gesture_get_type :: proc() -> c.size_t ---
 	@(link_name = "gdk_touchpad_gesture_phase_get_type")
 	touchpad_gesture_phase_get_type :: proc() -> c.size_t ---
 	@(link_name = "gdk_vulkan_error_get_type")
 	vulkan_error_get_type :: proc() -> c.size_t ---
-	// Registers an error quark for [class@Gdk.VulkanContext] errors.
-	@(link_name = "gdk_vulkan_error_quark")
-	gdk_vulkan_error_quark :: proc() -> glib.Quark ---
 	@(link_name = "gdk_anchor_hints_get_type")
 	anchor_hints_get_type :: proc() -> c.size_t ---
 	@(link_name = "gdk_axis_flags_get_type")
 	axis_flags_get_type :: proc() -> c.size_t ---
 	@(link_name = "gdk_drag_action_get_type")
 	drag_action_get_type :: proc() -> c.size_t ---
-	// Checks if @action represents a single action or includes
-	// multiple actions.
-	//
-	// When @action is `GDK_ACTION_NONE` - ie no action was given, `TRUE`
-	// is returned.
-	@(link_name = "gdk_drag_action_is_unique")
-	gdk_drag_action_is_unique :: proc(action: DragAction) -> b32 ---
 	@(link_name = "gdk_frame_clock_phase_get_type")
 	frame_clock_phase_get_type :: proc() -> c.size_t ---
 	@(link_name = "gdk_gl_api_get_type")
@@ -5386,66 +5367,6 @@ foreign lib {
 	// when the reference count reaches zero.
 	@(link_name = "gdk_color_state_unref")
 	color_state_unref :: proc(self: ^ColorState) ---
-	// Returns the color state object representing the oklab color space.
-	//
-	// This is a perceptually uniform color state.
-	// return transfer: full, nullable: false
-	@(link_name = "gdk_color_state_get_oklab")
-	gdk_color_state_get_oklab :: proc() -> ^ColorState ---
-	// Returns the color state object representing the oklch color space.
-	//
-	// This is the polar variant of oklab, in which the hue is encoded as
-	// a polar coordinate.
-	// return transfer: full, nullable: false
-	@(link_name = "gdk_color_state_get_oklch")
-	gdk_color_state_get_oklch :: proc() -> ^ColorState ---
-	// Returns the color state object representing the linear rec2100 color space.
-	//
-	// This color state uses the primaries defined by BT.2020-2 and BT.2100-0 and a linear
-	// transfer function.
-	//
-	// It is equivalent to the [Cicp](class.CicpParams.html) tuple 9/8/0/1.
-	//
-	// See e.g. [the CSS HDR Module](https://drafts.csswg.org/css-color-hdr/#valdef-color-rec2100-linear)
-	// for details about this colorstate.
-	// return transfer: full, nullable: false
-	@(link_name = "gdk_color_state_get_rec2100_linear")
-	gdk_color_state_get_rec2100_linear :: proc() -> ^ColorState ---
-	// Returns the color state object representing the rec2100-pq color space.
-	//
-	// This color state uses the primaries defined by BT.2020-2 and BT.2100-0 and the transfer
-	// function defined by SMPTE ST 2084 and BT.2100-2.
-	//
-	// It is equivalent to the [Cicp](class.CicpParams.html) tuple 9/16/0/1.
-	//
-	// See e.g. [the CSS HDR Module](https://drafts.csswg.org/css-color-hdr/#valdef-color-rec2100-pq)
-	// for details about this colorstate.
-	// return transfer: full, nullable: false
-	@(link_name = "gdk_color_state_get_rec2100_pq")
-	gdk_color_state_get_rec2100_pq :: proc() -> ^ColorState ---
-	// Returns the color state object representing the sRGB color space.
-	//
-	// This color state uses the primaries defined by BT.709-6 and the transfer function
-	// defined by IEC 61966-2-1.
-	//
-	// It is equivalent to the [Cicp](class.CicpParams.html) tuple 1/13/0/1.
-	//
-	// See e.g. [the CSS Color Module](https://www.w3.org/TR/css-color-4/#predefined-sRGB)
-	// for details about this colorstate.
-	// return transfer: full, nullable: false
-	@(link_name = "gdk_color_state_get_srgb")
-	gdk_color_state_get_srgb :: proc() -> ^ColorState ---
-	// Returns the color state object representing the linearized sRGB color space.
-	//
-	// This color state uses the primaries defined by BT.709-6 and a linear transfer function.
-	//
-	// It is equivalent to the [Cicp](class.CicpParams.html) tuple 1/8/0/1.
-	//
-	// See e.g. [the CSS Color Module](https://www.w3.org/TR/css-color-4/#predefined-sRGB-linear)
-	// for details about this colorstate.
-	// return transfer: full, nullable: false
-	@(link_name = "gdk_color_state_get_srgb_linear")
-	gdk_color_state_get_srgb_linear :: proc() -> ^ColorState ---
 	@(link_name = "gdk_content_formats_get_type")
 	content_formats_get_type :: proc() -> c.size_t ---
 	// Creates a new `GdkContentFormats` from an array of mime types.
@@ -5548,17 +5469,6 @@ foreign lib {
 	// If the resulting reference count is zero, frees the formats.
 	@(link_name = "gdk_content_formats_unref")
 	content_formats_unref :: proc(formats: ^ContentFormats) ---
-	// Parses the given @string into `GdkContentFormats` and
-	// returns the formats.
-	//
-	// Strings printed via [method@Gdk.ContentFormats.to_string]
-	// can be read in again successfully using this function.
-	//
-	// If @string does not describe valid content formats, %NULL
-	// is returned.
-	// return transfer: full, nullable: true
-	@(link_name = "gdk_content_formats_parse")
-	gdk_content_formats_parse :: proc(string_: cstring) -> ^ContentFormats ---
 	@(link_name = "gdk_content_formats_builder_get_type")
 	content_formats_builder_get_type :: proc() -> c.size_t ---
 	// Create a new `GdkContentFormatsBuilder` object.
@@ -7379,28 +7289,6 @@ foreign lib {
 	drop_status :: proc(self: ^Drop, actions: DragAction, preferred: DragAction) ---
 	@(link_name = "gdk_event_get_type")
 	event_get_type :: proc() -> c.size_t ---
-	// Returns the relative angle from @event1 to @event2.
-	//
-	// The relative angle is the angle between the X axis and the line
-	// through both events' positions. The rotation direction for positive
-	// angles is from the positive X axis towards the positive Y axis.
-	//
-	// This assumes that both events have X/Y information.
-	// If not, this function returns %FALSE.
-	@(link_name = "gdk_events_get_angle")
-	gdk_events_get_angle :: proc(event1: ^Event, event2: ^Event, angle: ^c.double) -> b32 ---
-	// Returns the point halfway between the events' positions.
-	//
-	// This assumes that both events have X/Y information.
-	// If not, this function returns %FALSE.
-	@(link_name = "gdk_events_get_center")
-	gdk_events_get_center :: proc(event1: ^Event, event2: ^Event, x: ^c.double, y: ^c.double) -> b32 ---
-	// Returns the distance between the event locations.
-	//
-	// This assumes that both events have X/Y information.
-	// If not, this function returns %FALSE.
-	@(link_name = "gdk_events_get_distance")
-	gdk_events_get_distance :: proc(event1: ^Event, event2: ^Event, distance: ^c.double) -> b32 ---
 	// Extracts all axis values from an event.
 	//
 	// To find out which axes are used, use [method@Gdk.DeviceTool.get_axes]
@@ -8773,16 +8661,6 @@ foreign lib {
 	// do nothing.
 	@(link_name = "gdk_paintable_snapshot")
 	paintable_snapshot :: proc(paintable: ^Paintable, snapshot: ^Snapshot, width: c.double, height: c.double) ---
-	// Returns a paintable that has the given intrinsic size and draws nothing.
-	//
-	// This is often useful for implementing the
-	// [vfunc@Gdk.Paintable.get_current_image] virtual function
-	// when the paintable is in an incomplete state (like a
-	// [GtkMediaStream](../gtk4/class.MediaStream.html) before receiving
-	// the first frame).
-	// return transfer: full, nullable: false
-	@(link_name = "gdk_paintable_new_empty")
-	gdk_paintable_new_empty :: proc(intrinsic_width: c.int, intrinsic_height: c.int) -> ^Paintable ---
 	@(link_name = "gdk_popup_get_type")
 	popup_get_type :: proc() -> c.size_t ---
 	// Returns whether this popup is set to hide on outside clicks.

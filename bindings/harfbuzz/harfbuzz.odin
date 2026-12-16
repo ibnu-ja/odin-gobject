@@ -6122,14 +6122,6 @@ foreign lib {
 	gobject_face_get_type :: proc() -> c.size_t ---
 	@(link_name = "hb_gobject_feature_get_type")
 	gobject_feature_get_type :: proc() -> c.size_t ---
-	// Converts a #hb_feature_t into a `NULL`-terminated string in the format
-	// understood by hb_feature_from_string(). The client in responsible for
-	// allocating big enough size for @buf, 128 bytes is more than enough.
-	//
-	// Note that the feature value will be omitted if it is '1', but the
-	// string won't include any whitespace.
-	@(link_name = "hb_feature_to_string")
-	hb_feature_to_string :: proc(feature: ^feature_t, buf: [^]cstring, size: ^c.uint) ---
 	@(link_name = "hb_gobject_font_funcs_get_type")
 	gobject_font_funcs_get_type :: proc() -> c.size_t ---
 	@(link_name = "hb_gobject_font_get_type")
@@ -6138,9 +6130,6 @@ foreign lib {
 	gobject_glyph_info_get_type :: proc() -> c.size_t ---
 	@(link_name = "hb_gobject_glyph_position_get_type")
 	gobject_glyph_position_get_type :: proc() -> c.size_t ---
-	// Converts an #hb_language_t to a string.
-	@(link_name = "hb_language_to_string")
-	hb_language_to_string :: proc(language: language_t) -> cstring ---
 	@(link_name = "hb_gobject_map_get_type")
 	gobject_map_get_type :: proc() -> c.size_t ---
 	@(link_name = "hb_gobject_ot_math_glyph_part_get_type")
@@ -6161,11 +6150,4 @@ foreign lib {
 	gobject_unicode_funcs_get_type :: proc() -> c.size_t ---
 	@(link_name = "hb_gobject_user_data_key_get_type")
 	gobject_user_data_key_get_type :: proc() -> c.size_t ---
-	// Converts an #hb_variation_t into a `NULL`-terminated string in the format
-	// understood by hb_variation_from_string(). The client in responsible for
-	// allocating big enough size for @buf, 128 bytes is more than enough.
-	//
-	// Note that the string won't include any whitespace.
-	@(link_name = "hb_variation_to_string")
-	hb_variation_to_string :: proc(variation: ^variation_t, buf: [^]cstring, size: ^c.uint) ---
 }

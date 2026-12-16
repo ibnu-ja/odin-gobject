@@ -5768,17 +5768,6 @@ foreign lib {
 	rgba_to_standalone :: proc(rgba: ^gdk.RGBA, dark: b32, standalone_rgba: ^gdk.RGBA) ---
 	@(link_name = "adw_accent_color_get_type")
 	accent_color_get_type :: proc() -> c.size_t ---
-	// Converts @self to a `GdkRGBA` representing its background color.
-	//
-	// The matching foreground color is white.
-	@(link_name = "adw_accent_color_to_rgba")
-	adw_accent_color_to_rgba :: proc(self: AccentColor, rgba: ^gdk.RGBA) ---
-	// Converts @self to a `GdkRGBA` representing its standalone color.
-	//
-	// It will typically be darker for light background, and lighter for dark
-	// background, ensuring contrast.
-	@(link_name = "adw_accent_color_to_standalone_rgba")
-	adw_accent_color_to_standalone_rgba :: proc(self: AccentColor, dark: b32, rgba: ^gdk.RGBA) ---
 	@(link_name = "adw_animation_state_get_type")
 	animation_state_get_type :: proc() -> c.size_t ---
 	@(link_name = "adw_banner_button_style_get_type")
@@ -5795,11 +5784,6 @@ foreign lib {
 	dialog_presentation_mode_get_type :: proc() -> c.size_t ---
 	@(link_name = "adw_easing_get_type")
 	easing_get_type :: proc() -> c.size_t ---
-	// Computes easing with @easing for @value.
-	//
-	// @value should generally be in the [0, 1] range.
-	@(link_name = "adw_easing_ease")
-	adw_easing_ease :: proc(self: Easing, value: c.double) -> c.double ---
 	@(link_name = "adw_flap_fold_policy_get_type")
 	flap_fold_policy_get_type :: proc() -> c.size_t ---
 	@(link_name = "adw_flap_transition_type_get_type")
@@ -5814,12 +5798,6 @@ foreign lib {
 	leaflet_transition_type_get_type :: proc() -> c.size_t ---
 	@(link_name = "adw_length_unit_get_type")
 	length_unit_get_type :: proc() -> c.size_t ---
-	// Converts @value from pixels to @unit.
-	@(link_name = "adw_length_unit_from_px")
-	adw_length_unit_from_px :: proc(unit: LengthUnit, value: c.double, settings: ^gtk.Settings) -> c.double ---
-	// Converts @value from @unit to pixels.
-	@(link_name = "adw_length_unit_to_px")
-	adw_length_unit_to_px :: proc(unit: LengthUnit, value: c.double, settings: ^gtk.Settings) -> c.double ---
 	@(link_name = "adw_navigation_direction_get_type")
 	navigation_direction_get_type :: proc() -> c.size_t ---
 	@(link_name = "adw_pack_direction_get_type")
@@ -5875,64 +5853,6 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name = "adw_breakpoint_condition_to_string")
 	breakpoint_condition_to_string :: proc(self: ^BreakpointCondition) -> cstring ---
-	// Parses a condition from a string.
-	//
-	// Length conditions are specified as `<type>: <value>[<unit>]`, where:
-	//
-	// - `<type>` can be `min-width`, `max-width`, `min-height` or `max-height`
-	// - `<value>` is a fractional number
-	// - `<unit>` can be `px`, `pt` or `sp`
-	//
-	// If the unit is omitted, `px` is assumed.
-	//
-	// See [ctor@BreakpointCondition.new_length].
-	//
-	// Examples:
-	//
-	// - `min-width: 500px`
-	// - `min-height: 400pt`
-	// - `max-width: 100sp`
-	// - `max-height: 500`
-	//
-	// Ratio conditions are specified as `<type>: <width>[/<height>]`, where:
-	//
-	// - `<type>` can be `min-aspect-ratio` or `max-aspect-ratio`
-	// - `<width>` and `<height>` are integer numbers
-	//
-	// See [ctor@BreakpointCondition.new_ratio].
-	//
-	// The ratio is represented as `<width>` divided by `<height>`.
-	//
-	// If `<height>` is omitted, it's assumed to be 1.
-	//
-	// Examples:
-	//
-	// - `min-aspect-ratio: 4/3`
-	// - `max-aspect-ratio: 1`
-	//
-	// The logical operators `and`, `or` can be used to compose a complex condition
-	// as follows:
-	//
-	// - `<condition> and <condition>`: the condition is true when both
-	//   `<condition>`s are true, same as when using
-	//   [ctor@BreakpointCondition.new_and]
-	// - `<condition> or <condition>`: the condition is true when either of the
-	//   `<condition>`s is true, same as when using
-	//   [ctor@BreakpointCondition.new_or]
-	//
-	// Examples:
-	//
-	// - `min-width: 400px and max-aspect-ratio: 4/3`
-	// - `max-width: 360sp or max-width: 360px`
-	//
-	// Conditions can be further nested using parentheses, for example:
-	//
-	// - `min-width: 400px and (max-aspect-ratio: 4/3 or max-height: 400px)`
-	//
-	// If parentheses are omitted, the first operator takes priority.
-	// return transfer: full, nullable: false
-	@(link_name = "adw_breakpoint_condition_parse")
-	adw_breakpoint_condition_parse :: proc(str: cstring) -> ^BreakpointCondition ---
 	@(link_name = "adw_spring_params_get_type")
 	spring_params_get_type :: proc() -> c.size_t ---
 	// Creates a new `AdwSpringParams` from @mass, @stiffness and @damping_ratio.

@@ -727,8 +727,6 @@ foreign lib {
 	pixbuf_alpha_mode_get_type :: proc() -> c.size_t ---
 	@(link_name = "gdk_pixbuf_error_get_type")
 	pixbuf_error_get_type :: proc() -> c.size_t ---
-	@(link_name = "gdk_pixbuf_error_quark")
-	gdk_pixbuf_error_quark :: proc() -> glib.Quark ---
 	@(link_name = "gdk_pixbuf_rotation_get_type")
 	pixbuf_rotation_get_type :: proc() -> c.size_t ---
 	@(link_name = "gdk_pixbuf_format_get_type")

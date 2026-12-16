@@ -517,39 +517,6 @@ foreign lib {
 	// Unions the two given #graphene_box_t.
 	@(link_name = "graphene_box_union")
 	box_union :: proc(a: ^Box, b: ^Box, res: ^Box) ---
-	// A degenerate #graphene_box_t that can only be expanded.
-	//
-	// The returned value is owned by Graphene and should not be modified or freed.
-	@(link_name = "graphene_box_empty")
-	graphene_box_empty :: proc() -> ^Box ---
-	// A degenerate #graphene_box_t that cannot be expanded.
-	//
-	// The returned value is owned by Graphene and should not be modified or freed.
-	@(link_name = "graphene_box_infinite")
-	graphene_box_infinite :: proc() -> ^Box ---
-	// A #graphene_box_t with the minimum vertex set at (-1, -1, -1) and the
-	// maximum vertex set at (0, 0, 0).
-	//
-	// The returned value is owned by Graphene and should not be modified or freed.
-	@(link_name = "graphene_box_minus_one")
-	graphene_box_minus_one :: proc() -> ^Box ---
-	// A #graphene_box_t with the minimum vertex set at (0, 0, 0) and the
-	// maximum vertex set at (1, 1, 1).
-	//
-	// The returned value is owned by Graphene and should not be modified or freed.
-	@(link_name = "graphene_box_one")
-	graphene_box_one :: proc() -> ^Box ---
-	// A #graphene_box_t with the minimum vertex set at (-1, -1, -1) and the
-	// maximum vertex set at (1, 1, 1).
-	//
-	// The returned value is owned by Graphene and should not be modified or freed.
-	@(link_name = "graphene_box_one_minus_one")
-	graphene_box_one_minus_one :: proc() -> ^Box ---
-	// A #graphene_box_t with both the minimum and maximum vertices set at (0, 0, 0).
-	//
-	// The returned value is owned by Graphene and should not be modified or freed.
-	@(link_name = "graphene_box_zero")
-	graphene_box_zero :: proc() -> ^Box ---
 	@(link_name = "graphene_euler_get_type")
 	euler_get_type :: proc() -> c.size_t ---
 	// Allocates a new #graphene_euler_t.
@@ -1199,9 +1166,6 @@ foreign lib {
 	// #graphene_vec2_t.
 	@(link_name = "graphene_point_to_vec2")
 	point_to_vec2 :: proc(p: ^Point, v: ^Vec2) ---
-	// Returns a point fixed at (0, 0).
-	@(link_name = "graphene_point_zero")
-	graphene_point_zero :: proc() -> ^Point ---
 	@(link_name = "graphene_point3d_get_type")
 	point3d_get_type :: proc() -> c.size_t ---
 	// Allocates a #graphene_point3d_t structure.
@@ -1265,9 +1229,6 @@ foreign lib {
 	// #graphene_vec3_t.
 	@(link_name = "graphene_point3d_to_vec3")
 	point3d_to_vec3 :: proc(p: ^Point3D, v: ^Vec3) ---
-	// Retrieves a constant point with all three coordinates set to 0.
-	@(link_name = "graphene_point3d_zero")
-	graphene_point3d_zero :: proc() -> ^Point3D ---
 	@(link_name = "graphene_quad_get_type")
 	quad_get_type :: proc() -> c.size_t ---
 	// Allocates a new #graphene_quad_t instance.
@@ -1664,16 +1625,6 @@ foreign lib {
 	// The union in the image above is the blue outline.
 	@(link_name = "graphene_rect_union")
 	rect_union :: proc(a: ^Rect, b: ^Rect, res: ^Rect) ---
-	// Allocates a new #graphene_rect_t.
-	//
-	// The contents of the returned rectangle are undefined.
-	// return transfer: full, nullable: false
-	@(link_name = "graphene_rect_alloc")
-	graphene_rect_alloc :: proc() -> ^Rect ---
-	// Returns a degenerate rectangle with origin fixed at (0, 0) and
-	// a size of 0, 0.
-	@(link_name = "graphene_rect_zero")
-	graphene_rect_zero :: proc() -> ^Rect ---
 	@(link_name = "graphene_size_get_type")
 	size_get_type :: proc() -> c.size_t ---
 	// Allocates a new #graphene_size_t.
@@ -1702,10 +1653,6 @@ foreign lib {
 	// Scales the components of a #graphene_size_t using the given @factor.
 	@(link_name = "graphene_size_scale")
 	size_scale :: proc(s: ^Size, factor: c.float, res: ^Size) ---
-	// A constant pointer to a zero #graphene_size_t, useful for
-	// equality checks and interpolations.
-	@(link_name = "graphene_size_zero")
-	graphene_size_zero :: proc() -> ^Size ---
 	@(link_name = "graphene_sphere_get_type")
 	sphere_get_type :: proc() -> c.size_t ---
 	// Allocates a new #graphene_sphere_t.
@@ -1931,18 +1878,6 @@ foreign lib {
 	// Stores the components of @v into an array.
 	@(link_name = "graphene_vec2_to_float")
 	vec2_to_float :: proc(v: ^Vec2, dest: ^[2]c.float) ---
-	// Retrieves a constant vector with (1, 1) components.
-	@(link_name = "graphene_vec2_one")
-	graphene_vec2_one :: proc() -> ^Vec2 ---
-	// Retrieves a constant vector with (1, 0) components.
-	@(link_name = "graphene_vec2_x_axis")
-	graphene_vec2_x_axis :: proc() -> ^Vec2 ---
-	// Retrieves a constant vector with (0, 1) components.
-	@(link_name = "graphene_vec2_y_axis")
-	graphene_vec2_y_axis :: proc() -> ^Vec2 ---
-	// Retrieves a constant vector with (0, 0) components.
-	@(link_name = "graphene_vec2_zero")
-	graphene_vec2_zero :: proc() -> ^Vec2 ---
 	@(link_name = "graphene_vec3_get_type")
 	vec3_get_type :: proc() -> c.size_t ---
 	// Allocates a new #graphene_vec3_t structure.
@@ -2052,26 +1987,6 @@ foreign lib {
 	// Copies the components of a #graphene_vec3_t into the given array.
 	@(link_name = "graphene_vec3_to_float")
 	vec3_to_float :: proc(v: ^Vec3, dest: ^[3]c.float) ---
-	// Provides a constant pointer to a vector with three components,
-	// all sets to 1.
-	@(link_name = "graphene_vec3_one")
-	graphene_vec3_one :: proc() -> ^Vec3 ---
-	// Provides a constant pointer to a vector with three components
-	// with values set to (1, 0, 0).
-	@(link_name = "graphene_vec3_x_axis")
-	graphene_vec3_x_axis :: proc() -> ^Vec3 ---
-	// Provides a constant pointer to a vector with three components
-	// with values set to (0, 1, 0).
-	@(link_name = "graphene_vec3_y_axis")
-	graphene_vec3_y_axis :: proc() -> ^Vec3 ---
-	// Provides a constant pointer to a vector with three components
-	// with values set to (0, 0, 1).
-	@(link_name = "graphene_vec3_z_axis")
-	graphene_vec3_z_axis :: proc() -> ^Vec3 ---
-	// Provides a constant pointer to a vector with three components,
-	// all sets to 0.
-	@(link_name = "graphene_vec3_zero")
-	graphene_vec3_zero :: proc() -> ^Vec3 ---
 	@(link_name = "graphene_vec4_get_type")
 	vec4_get_type :: proc() -> c.size_t ---
 	// Allocates a new #graphene_vec4_t structure.
@@ -2178,28 +2093,4 @@ foreign lib {
 	// of floating point values.
 	@(link_name = "graphene_vec4_to_float")
 	vec4_to_float :: proc(v: ^Vec4, dest: ^[4]c.float) ---
-	// Retrieves a pointer to a #graphene_vec4_t with all its
-	// components set to 1.
-	@(link_name = "graphene_vec4_one")
-	graphene_vec4_one :: proc() -> ^Vec4 ---
-	// Retrieves a pointer to a #graphene_vec4_t with its
-	// components set to (0, 0, 0, 1).
-	@(link_name = "graphene_vec4_w_axis")
-	graphene_vec4_w_axis :: proc() -> ^Vec4 ---
-	// Retrieves a pointer to a #graphene_vec4_t with its
-	// components set to (1, 0, 0, 0).
-	@(link_name = "graphene_vec4_x_axis")
-	graphene_vec4_x_axis :: proc() -> ^Vec4 ---
-	// Retrieves a pointer to a #graphene_vec4_t with its
-	// components set to (0, 1, 0, 0).
-	@(link_name = "graphene_vec4_y_axis")
-	graphene_vec4_y_axis :: proc() -> ^Vec4 ---
-	// Retrieves a pointer to a #graphene_vec4_t with its
-	// components set to (0, 0, 1, 0).
-	@(link_name = "graphene_vec4_z_axis")
-	graphene_vec4_z_axis :: proc() -> ^Vec4 ---
-	// Retrieves a pointer to a #graphene_vec4_t with all its
-	// components set to 0.
-	@(link_name = "graphene_vec4_zero")
-	graphene_vec4_zero :: proc() -> ^Vec4 ---
 }

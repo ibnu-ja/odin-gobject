@@ -214,13 +214,17 @@ pkg_name_for_ns :: proc(ns_name: string, allocator: mem.Allocator) -> string {
 	return strings.to_lower(ns_name, allocator)
 }
 
-// Strip `lib` prefix and `.so...` suffix from a shared library filename.
+// Strip `lib` prefix and platform shared-library suffix (`.so`, `.dylib`, `.dll`).
 clean_shared_lib :: proc(raw: string, allocator: mem.Allocator) -> string {
 	s := strings.trim_space(raw)
 	if strings.has_prefix(s, "lib") {
 		s = s[3:]
 	}
 	if idx := strings.index(s, ".so"); idx >= 0 {
+		s = s[:idx]
+	} else if idx := strings.index(s, ".dylib"); idx >= 0 {
+		s = s[:idx]
+	} else if idx := strings.index(s, ".dll"); idx >= 0 {
 		s = s[:idx]
 	}
 	return strings.clone(s, allocator)
@@ -299,7 +303,7 @@ map_primitive_type :: proc(name: string) -> (odin: string, ok: bool) {
 	case "uid_t", "pid_t":
 		return "c.int", true
 	case "time_t":
-		return "c.long", true
+		return "c.int64_t", true
 	case:
 		return "", false
 	}

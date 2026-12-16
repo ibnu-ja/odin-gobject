@@ -3075,109 +3075,6 @@ foreign lib {
 	binding_flags_get_type :: proc() -> c.size_t ---
 	@(link_name = "g_io_condition_get_type")
 	io_condition_get_type :: proc() -> c.size_t ---
-	// A #GClosureMarshal function for use with signals with handlers that
-	// take two boxed pointers as arguments and return a boolean.  If you
-	// have such a signal, you will probably also need to use an
-	// accumulator, such as g_signal_accumulator_true_handled().
-	@(link_name = "g_cclosure_marshal_BOOLEAN__BOXED_BOXED")
-	g_cclosure_marshal_BOOLEAN__BOXED_BOXED :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
-	// A #GClosureMarshal function for use with signals with handlers that
-	// take a flags type as an argument and return a boolean.  If you have
-	// such a signal, you will probably also need to use an accumulator,
-	// such as g_signal_accumulator_true_handled().
-	@(link_name = "g_cclosure_marshal_BOOLEAN__FLAGS")
-	g_cclosure_marshal_BOOLEAN__FLAGS :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
-	// A #GClosureMarshal function for use with signals with handlers that
-	// take a #GObject and a pointer and produce a string.  It is highly
-	// unlikely that your signal handler fits this description.
-	@(link_name = "g_cclosure_marshal_STRING__OBJECT_POINTER")
-	g_cclosure_marshal_STRING__OBJECT_POINTER :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
-	// A #GClosureMarshal function for use with signals with a single
-	// boolean argument.
-	@(link_name = "g_cclosure_marshal_VOID__BOOLEAN")
-	g_cclosure_marshal_VOID__BOOLEAN :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
-	// A #GClosureMarshal function for use with signals with a single
-	// argument which is any boxed pointer type.
-	@(link_name = "g_cclosure_marshal_VOID__BOXED")
-	g_cclosure_marshal_VOID__BOXED :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
-	// A #GClosureMarshal function for use with signals with a single
-	// character argument.
-	@(link_name = "g_cclosure_marshal_VOID__CHAR")
-	g_cclosure_marshal_VOID__CHAR :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
-	// A #GClosureMarshal function for use with signals with one
-	// double-precision floating point argument.
-	@(link_name = "g_cclosure_marshal_VOID__DOUBLE")
-	g_cclosure_marshal_VOID__DOUBLE :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
-	// A #GClosureMarshal function for use with signals with a single
-	// argument with an enumerated type.
-	@(link_name = "g_cclosure_marshal_VOID__ENUM")
-	g_cclosure_marshal_VOID__ENUM :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
-	// A #GClosureMarshal function for use with signals with a single
-	// argument with a flags types.
-	@(link_name = "g_cclosure_marshal_VOID__FLAGS")
-	g_cclosure_marshal_VOID__FLAGS :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
-	// A #GClosureMarshal function for use with signals with one
-	// single-precision floating point argument.
-	@(link_name = "g_cclosure_marshal_VOID__FLOAT")
-	g_cclosure_marshal_VOID__FLOAT :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
-	// A #GClosureMarshal function for use with signals with a single
-	// integer argument.
-	@(link_name = "g_cclosure_marshal_VOID__INT")
-	g_cclosure_marshal_VOID__INT :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
-	// A #GClosureMarshal function for use with signals with with a single
-	// long integer argument.
-	@(link_name = "g_cclosure_marshal_VOID__LONG")
-	g_cclosure_marshal_VOID__LONG :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
-	// A #GClosureMarshal function for use with signals with a single
-	// #GObject argument.
-	@(link_name = "g_cclosure_marshal_VOID__OBJECT")
-	g_cclosure_marshal_VOID__OBJECT :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
-	// A #GClosureMarshal function for use with signals with a single
-	// argument of type #GParamSpec.
-	@(link_name = "g_cclosure_marshal_VOID__PARAM")
-	g_cclosure_marshal_VOID__PARAM :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
-	// A #GClosureMarshal function for use with signals with a single raw
-	// pointer argument type.
-	//
-	// If it is possible, it is better to use one of the more specific
-	// functions such as g_cclosure_marshal_VOID__OBJECT() or
-	// g_cclosure_marshal_VOID__OBJECT().
-	@(link_name = "g_cclosure_marshal_VOID__POINTER")
-	g_cclosure_marshal_VOID__POINTER :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
-	// A #GClosureMarshal function for use with signals with a single string
-	// argument.
-	@(link_name = "g_cclosure_marshal_VOID__STRING")
-	g_cclosure_marshal_VOID__STRING :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
-	// A #GClosureMarshal function for use with signals with a single
-	// unsigned character argument.
-	@(link_name = "g_cclosure_marshal_VOID__UCHAR")
-	g_cclosure_marshal_VOID__UCHAR :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
-	// A #GClosureMarshal function for use with signals with with a single
-	// unsigned integer argument.
-	@(link_name = "g_cclosure_marshal_VOID__UINT")
-	g_cclosure_marshal_VOID__UINT :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
-	// A #GClosureMarshal function for use with signals with an unsigned int
-	// and a pointer as arguments.
-	@(link_name = "g_cclosure_marshal_VOID__UINT_POINTER")
-	g_cclosure_marshal_VOID__UINT_POINTER :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
-	// A #GClosureMarshal function for use with signals with a single
-	// unsigned long integer argument.
-	@(link_name = "g_cclosure_marshal_VOID__ULONG")
-	g_cclosure_marshal_VOID__ULONG :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
-	// A #GClosureMarshal function for use with signals with a single
-	// #GVariant argument.
-	@(link_name = "g_cclosure_marshal_VOID__VARIANT")
-	g_cclosure_marshal_VOID__VARIANT :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
-	// A #GClosureMarshal function for use with signals with no arguments.
-	@(link_name = "g_cclosure_marshal_VOID__VOID")
-	g_cclosure_marshal_VOID__VOID :: proc(closure: ^Closure, return_value: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
-	// A generic marshaller function implemented via
-	// [libffi](http://sourceware.org/libffi/).
-	//
-	// Normally this function is not passed explicitly to g_signal_new(),
-	// but used automatically by GLib when specifying a %NULL marshaller.
-	@(link_name = "g_cclosure_marshal_generic")
-	g_cclosure_marshal_generic :: proc(closure: ^Closure, return_gvalue: ^Value, n_param_values: c.uint, param_values: ^Value, invocation_hint: rawptr, marshal_data: rawptr) ---
 	@(link_name = "g_closure_get_type")
 	closure_get_type :: proc() -> c.size_t ---
 	// A variant of g_closure_new_simple() which stores @object in the
@@ -3517,38 +3414,6 @@ foreign lib {
 	// class pointer after g_type_class_unref() are invalid.
 	@(link_name = "g_type_class_unref")
 	type_class_unref :: proc(g_class: ^TypeClass) ---
-	@(link_name = "g_type_class_adjust_private_offset")
-	g_type_class_adjust_private_offset :: proc(g_class: rawptr, private_size_or_offset: ^c.int) ---
-	// Retrieves the type class of the given @type.
-	//
-	// This function will create the class on demand if it does not exist
-	// already.
-	//
-	// If you don't want to create the class, use g_type_class_peek() instead.
-	@(link_name = "g_type_class_get")
-	g_type_class_get :: proc(type_: c.size_t) -> ^TypeClass ---
-	// Retrieves the class for a give type.
-	//
-	// This function is essentially the same as g_type_class_get(),
-	// except that the class may have not been instantiated yet.
-	//
-	// As a consequence, this function may return %NULL if the class
-	// of the type passed in does not currently exist (hasn't been
-	// referenced before).
-	// return transfer: none, nullable: true
-	@(link_name = "g_type_class_peek")
-	g_type_class_peek :: proc(type_: c.size_t) -> ^TypeClass ---
-	// A more efficient version of g_type_class_peek() which works only for
-	// static types.
-	// return transfer: none, nullable: true
-	@(link_name = "g_type_class_peek_static")
-	g_type_class_peek_static :: proc(type_: c.size_t) -> ^TypeClass ---
-	// Increments the reference count of the class structure belonging to
-	// @type.
-	//
-	// This function will demand-create the class if it doesn't exist already.
-	@(link_name = "g_type_class_ref")
-	g_type_class_ref :: proc(type_: c.size_t) -> ^TypeClass ---
 	// return transfer: none, nullable: true
 	@(link_name = "g_type_instance_get_private")
 	type_instance_get_private :: proc(instance: ^TypeInstance, private_type: c.size_t) -> rawptr ---
@@ -3560,36 +3425,6 @@ foreign lib {
 	// return transfer: none, nullable: true
 	@(link_name = "g_type_interface_peek_parent")
 	type_interface_peek_parent :: proc(g_iface: ^TypeInterface) -> ^TypeInterface ---
-	// Adds @prerequisite_type to the list of prerequisites of @interface_type.
-	// This means that any type implementing @interface_type must also implement
-	// @prerequisite_type. Prerequisites can be thought of as an alternative to
-	// interface derivation (which GType doesn't support). An interface can have
-	// at most one instantiatable prerequisite type.
-	@(link_name = "g_type_interface_add_prerequisite")
-	g_type_interface_add_prerequisite :: proc(interface_type: c.size_t, prerequisite_type: c.size_t) ---
-	// Returns the #GTypePlugin structure for the dynamic interface
-	// @interface_type which has been added to @instance_type, or %NULL
-	// if @interface_type has not been added to @instance_type or does
-	// not have a #GTypePlugin structure. See g_type_add_interface_dynamic().
-	@(link_name = "g_type_interface_get_plugin")
-	g_type_interface_get_plugin :: proc(instance_type: c.size_t, interface_type: c.size_t) -> ^TypePlugin ---
-	// Returns the most specific instantiatable prerequisite of an
-	// interface type. If the interface type has no instantiatable
-	// prerequisite, %G_TYPE_INVALID is returned.
-	//
-	// See g_type_interface_add_prerequisite() for more information
-	// about prerequisites.
-	@(link_name = "g_type_interface_instantiatable_prerequisite")
-	g_type_interface_instantiatable_prerequisite :: proc(interface_type: c.size_t) -> c.size_t ---
-	// Returns the #GTypeInterface structure of an interface to which the
-	// passed in class conforms.
-	// return transfer: none, nullable: true
-	@(link_name = "g_type_interface_peek")
-	g_type_interface_peek :: proc(instance_class: ^TypeClass, iface_type: c.size_t) -> ^TypeInterface ---
-	// Returns the prerequisites of an interfaces type.
-	// return transfer: full, nullable: false
-	@(link_name = "g_type_interface_prerequisites")
-	g_type_interface_prerequisites :: proc(interface_type: c.size_t, n_prerequisites: ^c.uint) -> [^]c.size_t ---
 	@(link_name = "g_value_get_type")
 	value_get_type :: proc() -> c.size_t ---
 	// Copies the value of @src_value into @dest_value.
@@ -3887,18 +3722,6 @@ foreign lib {
 	// [struct@GObject.Value] structure set to `G_VALUE_INIT`.
 	@(link_name = "g_value_unset")
 	value_unset :: proc(value: ^Value) ---
-	// Checks whether a [method@GObject.Value.copy] is able to copy values of type
-	// @src_type into values of type @dest_type.
-	@(link_name = "g_value_type_compatible")
-	g_value_type_compatible :: proc(src_type: c.size_t, dest_type: c.size_t) -> b32 ---
-	// Checks whether [method@GObject.Value.transform] is able to transform values
-	// of type @src_type into values of type @dest_type.
-	//
-	// Note that for the types to be transformable, they must be compatible or a
-	// transformation function must be registered using
-	// [func@GObject.Value.register_transform_func].
-	@(link_name = "g_value_type_transformable")
-	g_value_type_transformable :: proc(src_type: c.size_t, dest_type: c.size_t) -> b32 ---
 	@(link_name = "g_value_array_get_type")
 	value_array_get_type :: proc() -> c.size_t ---
 	// Allocate and initialize a new #GValueArray, optionally preserve space

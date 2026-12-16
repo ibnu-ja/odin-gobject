@@ -2723,35 +2723,10 @@ foreign lib {
 	alignment_get_type :: proc() -> c.size_t ---
 	@(link_name = "pango_attr_type_get_type")
 	attr_type_get_type :: proc() -> c.size_t ---
-	// Fetches the attribute type name.
-	//
-	// The attribute type name is the string passed in
-	// when registering the type using
-	// [func@Pango.AttrType.register].
-	//
-	// The returned value is an interned string (see
-	// g_intern_string() for what that means) that should
-	// not be modified or freed.
-	// return transfer: none, nullable: true
-	@(link_name = "pango_attr_type_get_name")
-	pango_attr_type_get_name :: proc(type_: AttrType) -> cstring ---
-	// Allocate a new attribute type ID.
-	//
-	// The attribute type name can be accessed later
-	// by using [func@Pango.AttrType.get_name].
-	@(link_name = "pango_attr_type_register")
-	pango_attr_type_register :: proc(name: cstring) -> AttrType ---
 	@(link_name = "pango_baseline_shift_get_type")
 	baseline_shift_get_type :: proc() -> c.size_t ---
 	@(link_name = "pango_bidi_type_get_type")
 	bidi_type_get_type :: proc() -> c.size_t ---
-	// Determines the bidirectional type of a character.
-	//
-	// The bidirectional type is specified in the Unicode Character Database.
-	//
-	// A simplified version of this function is available as [func@unichar_direction].
-	@(link_name = "pango_bidi_type_for_unichar")
-	pango_bidi_type_for_unichar :: proc(ch: rune) -> BidiType ---
 	@(link_name = "pango_coverage_level_get_type")
 	coverage_level_get_type :: proc() -> c.size_t ---
 	@(link_name = "pango_direction_get_type")
@@ -2764,101 +2739,16 @@ foreign lib {
 	font_scale_get_type :: proc() -> c.size_t ---
 	@(link_name = "pango_gravity_get_type")
 	gravity_get_type :: proc() -> c.size_t ---
-	// Finds the gravity that best matches the rotation component
-	// in a `PangoMatrix`.
-	@(link_name = "pango_gravity_get_for_matrix")
-	pango_gravity_get_for_matrix :: proc(matrix_: ^Matrix) -> Gravity ---
-	// Returns the gravity to use in laying out a `PangoItem`.
-	//
-	// The gravity is determined based on the script, base gravity, and hint.
-	//
-	// If @base_gravity is %PANGO_GRAVITY_AUTO, it is first replaced with the
-	// preferred gravity of @script.  To get the preferred gravity of a script,
-	// pass %PANGO_GRAVITY_AUTO and %PANGO_GRAVITY_HINT_STRONG in.
-	@(link_name = "pango_gravity_get_for_script")
-	pango_gravity_get_for_script :: proc(script: Script, base_gravity: Gravity, hint: GravityHint) -> Gravity ---
-	// Returns the gravity to use in laying out a single character
-	// or `PangoItem`.
-	//
-	// The gravity is determined based on the script, East Asian width,
-	// base gravity, and hint,
-	//
-	// This function is similar to [func@Pango.Gravity.get_for_script] except
-	// that this function makes a distinction between narrow/half-width and
-	// wide/full-width characters also. Wide/full-width characters always
-	// stand *upright*, that is, they always take the base gravity,
-	// whereas narrow/full-width characters are always rotated in vertical
-	// context.
-	//
-	// If @base_gravity is %PANGO_GRAVITY_AUTO, it is first replaced with the
-	// preferred gravity of @script.
-	@(link_name = "pango_gravity_get_for_script_and_width")
-	pango_gravity_get_for_script_and_width :: proc(script: Script, wide: b32, base_gravity: Gravity, hint: GravityHint) -> Gravity ---
-	// Converts a `PangoGravity` value to its natural rotation in radians.
-	//
-	// Note that [method@Pango.Matrix.rotate] takes angle in degrees, not radians.
-	// So, to call [method@Pango.Matrix,rotate] with the output of this function
-	// you should multiply it by (180. / G_PI).
-	@(link_name = "pango_gravity_to_rotation")
-	pango_gravity_to_rotation :: proc(gravity: Gravity) -> c.double ---
 	@(link_name = "pango_gravity_hint_get_type")
 	gravity_hint_get_type :: proc() -> c.size_t ---
 	@(link_name = "pango_layout_deserialize_error_get_type")
 	layout_deserialize_error_get_type :: proc() -> c.size_t ---
-	@(link_name = "pango_layout_deserialize_error_quark")
-	pango_layout_deserialize_error_quark :: proc() -> glib.Quark ---
 	@(link_name = "pango_overline_get_type")
 	overline_get_type :: proc() -> c.size_t ---
 	@(link_name = "pango_render_part_get_type")
 	render_part_get_type :: proc() -> c.size_t ---
 	@(link_name = "pango_script_get_type")
 	script_get_type :: proc() -> c.size_t ---
-	// Looks up the script for a particular character.
-	//
-	// The script of a character is defined by
-	// [Unicode Standard Annex 24: Script names](http://www.unicode.org/reports/tr24/).
-	//
-	// No check is made for @ch being a valid Unicode character; if you pass
-	// in invalid character, the result is undefined.
-	//
-	// Note that while the return type of this function is declared
-	// as `PangoScript`, as of Pango 1.18, this function simply returns
-	// the return value of [func@GLib.unichar_get_script]. Callers must be
-	// prepared to handle unknown values.
-	@(link_name = "pango_script_for_unichar")
-	pango_script_for_unichar :: proc(ch: rune) -> Script ---
-	// Finds a language tag that is reasonably representative of @script.
-	//
-	// The language will usually be the most widely spoken or used language
-	// written in that script: for instance, the sample language for
-	// %PANGO_SCRIPT_CYRILLIC is ru (Russian), the sample language for
-	// %PANGO_SCRIPT_ARABIC is ar.
-	//
-	// For some scripts, no sample language will be returned because
-	// there is no language that is sufficiently representative. The
-	// best example of this is %PANGO_SCRIPT_HAN, where various different
-	// variants of written Chinese, Japanese, and Korean all use
-	// significantly different sets of Han characters and forms
-	// of shared characters. No sample language can be provided
-	// for many historical scripts as well.
-	//
-	// As of 1.18, this function checks the environment variables
-	// `PANGO_LANGUAGE` and `LANGUAGE` (checked in that order) first.
-	// If one of them is set, it is parsed as a list of language tags
-	// separated by colons or other separators. This function
-	// will return the first language in the parsed list that Pango
-	// believes may use @script for writing. This last predicate
-	// is tested using [method@Pango.Language.includes_script]. This can
-	// be used to control Pango's font selection for non-primary
-	// languages. For example, a `PANGO_LANGUAGE` enviroment variable
-	// set to "en:fa" makes Pango choose fonts suitable for Persian (fa)
-	// instead of Arabic (ar) when a segment of Arabic text is found
-	// in an otherwise non-Arabic text. The same trick can be used to
-	// choose a default language for %PANGO_SCRIPT_HAN when setting
-	// context language is not feasible.
-	// return transfer: full, nullable: true
-	@(link_name = "pango_script_get_sample_language")
-	pango_script_get_sample_language :: proc(script: Script) -> ^Language ---
 	@(link_name = "pango_stretch_get_type")
 	stretch_get_type :: proc() -> c.size_t ---
 	@(link_name = "pango_style_get_type")
@@ -2889,20 +2779,6 @@ foreign lib {
 	shape_flags_get_type :: proc() -> c.size_t ---
 	@(link_name = "pango_show_flags_get_type")
 	show_flags_get_type :: proc() -> c.size_t ---
-	// Create a new font description attribute.
-	//
-	// This attribute allows setting family, style, weight, variant,
-	// stretch, and size simultaneously.
-	// return transfer: full, nullable: false
-	@(link_name = "pango_attr_font_desc_new")
-	pango_attr_font_desc_new :: proc(desc: ^FontDescription) -> ^Attribute ---
-	// Create a new font features tag attribute.
-	//
-	// You can use this attribute to select OpenType font features like small-caps,
-	// alternative glyphs, ligatures, etc. for fonts that support them.
-	// return transfer: full, nullable: false
-	@(link_name = "pango_attr_font_features_new")
-	pango_attr_font_features_new :: proc(features: cstring) -> ^Attribute ---
 	@(link_name = "pango_attr_iterator_get_type")
 	attr_iterator_get_type :: proc() -> c.size_t ---
 	// Copy a `PangoAttrIterator`.
@@ -2941,10 +2817,6 @@ foreign lib {
 	// a signed integer are clamped to %G_MAXINT.
 	@(link_name = "pango_attr_iterator_range")
 	attr_iterator_range :: proc(iterator: ^AttrIterator, start: ^c.int, end: ^c.int) ---
-	// Create a new language tag attribute.
-	// return transfer: full, nullable: false
-	@(link_name = "pango_attr_language_new")
-	pango_attr_language_new :: proc(language: ^Language) -> ^Attribute ---
 	@(link_name = "pango_attr_list_get_type")
 	attr_list_get_type :: proc() -> c.size_t ---
 	// Create a new empty attribute list with a reference
@@ -3091,38 +2963,6 @@ foreign lib {
 	// behind @pos + @remove.
 	@(link_name = "pango_attr_list_update")
 	attr_list_update :: proc(list: ^AttrList, pos: c.int, remove: c.int, add: c.int) ---
-	// Deserializes a `PangoAttrList` from a string.
-	//
-	// This is the counterpart to [method@Pango.AttrList.to_string].
-	// See that functions for details about the format.
-	// return transfer: full, nullable: true
-	@(link_name = "pango_attr_list_from_string")
-	pango_attr_list_from_string :: proc(text: cstring) -> ^AttrList ---
-	// Create a new shape attribute.
-	//
-	// A shape is used to impose a particular ink and logical
-	// rectangle on the result of shaping a particular glyph.
-	// This might be used, for instance, for embedding a picture
-	// or a widget inside a `PangoLayout`.
-	// return transfer: full, nullable: false
-	@(link_name = "pango_attr_shape_new")
-	pango_attr_shape_new :: proc(ink_rect: ^Rectangle, logical_rect: ^Rectangle) -> ^Attribute ---
-	// Creates a new shape attribute.
-	//
-	// Like [func@Pango.AttrShape.new], but a user data pointer
-	// is also provided; this pointer can be accessed when later
-	// rendering the glyph.
-	// return transfer: full, nullable: false
-	@(link_name = "pango_attr_shape_new_with_data")
-	pango_attr_shape_new_with_data :: proc(ink_rect: ^Rectangle, logical_rect: ^Rectangle, data: rawptr, copy_func: AttrDataCopyFunc, destroy_func: glib.DestroyNotify) -> ^Attribute ---
-	// Create a new font-size attribute in fractional points.
-	// return transfer: full, nullable: false
-	@(link_name = "pango_attr_size_new")
-	pango_attr_size_new :: proc(size: c.int) -> ^Attribute ---
-	// Create a new font-size attribute in device units.
-	// return transfer: full, nullable: false
-	@(link_name = "pango_attr_size_new_absolute")
-	pango_attr_size_new_absolute :: proc(size: c.int) -> ^Attribute ---
 	@(link_name = "pango_attribute_get_type")
 	attribute_get_type :: proc() -> c.size_t ---
 	// Returns the attribute cast to `PangoAttrColor`.
@@ -3561,61 +3401,6 @@ foreign lib {
 	// The unset fields will get back to their default values.
 	@(link_name = "pango_font_description_unset_fields")
 	font_description_unset_fields :: proc(desc: ^FontDescription, to_unset: FontMask) ---
-	// Creates a new font description from a string representation.
-	//
-	// The string must have the form
-	//
-	//     [FAMILY-LIST] [STYLE-OPTIONS] [SIZE] [VARIATIONS] [FEATURES]
-	//
-	// where FAMILY-LIST is a comma-separated list of families optionally
-	// terminated by a comma, STYLE_OPTIONS is a whitespace-separated list
-	// of words where each word describes one of style, variant, weight,
-	// stretch, or gravity, and SIZE is a decimal number (size in points)
-	// or optionally followed by the unit modifier "px" for absolute size.
-	//
-	// The following words are understood as styles:
-	// "Normal", "Roman", "Oblique", "Italic".
-	//
-	// The following words are understood as variants:
-	// "Small-Caps", "All-Small-Caps", "Petite-Caps", "All-Petite-Caps",
-	// "Unicase", "Title-Caps".
-	//
-	// The following words are understood as weights:
-	// "Thin", "Ultra-Light", "Extra-Light", "Light", "Semi-Light",
-	// "Demi-Light", "Book", "Regular", "Medium", "Semi-Bold", "Demi-Bold",
-	// "Bold", "Ultra-Bold", "Extra-Bold", "Heavy", "Black", "Ultra-Black",
-	// "Extra-Black".
-	//
-	// The following words are understood as stretch values:
-	// "Ultra-Condensed", "Extra-Condensed", "Condensed", "Semi-Condensed",
-	// "Semi-Expanded", "Expanded", "Extra-Expanded", "Ultra-Expanded".
-	//
-	// The following words are understood as gravity values:
-	// "Not-Rotated", "South", "Upside-Down", "North", "Rotated-Left",
-	// "East", "Rotated-Right", "West".
-	//
-	// The following words are understood as color values:
-	// "With-Color", "Without-Color".
-	//
-	// VARIATIONS is a comma-separated list of font variations
-	// of the form @‍axis1=value,axis2=value,...
-	//
-	// FEATURES is a comma-separated list of font features of the form
-	// \#‍feature1=value,feature2=value,...
-	// The =value part can be ommitted if the value is 1.
-	//
-	// Any one of the options may be absent. If FAMILY-LIST is absent, then
-	// the family_name field of the resulting font description will be
-	// initialized to %NULL. If STYLE-OPTIONS is missing, then all style
-	// options will be set to the default values. If SIZE is missing, the
-	// size in the resulting font description will be set to 0.
-	//
-	// A typical example:
-	//
-	//     Cantarell Italic Light 15 @‍wght=200 #‍tnum=1
-	// return transfer: full, nullable: false
-	@(link_name = "pango_font_description_from_string")
-	pango_font_description_from_string :: proc(str: cstring) -> ^FontDescription ---
 	@(link_name = "pango_font_metrics_get_type")
 	font_metrics_get_type :: proc() -> c.size_t ---
 	// Gets the approximate character width for a font metrics structure.
@@ -3978,68 +3763,6 @@ foreign lib {
 	// Returns (transfer none): a string representing the language tag
 	@(link_name = "pango_language_to_string")
 	language_to_string :: proc(language: ^Language) -> cstring ---
-	// Convert a language tag to a `PangoLanguage`.
-	//
-	// The language tag must be in a RFC-3066 format. `PangoLanguage` pointers
-	// can be efficiently copied (copy the pointer) and compared with other
-	// language tags (compare the pointer.)
-	//
-	// This function first canonicalizes the string by converting it to
-	// lowercase, mapping '_' to '-', and stripping all characters other
-	// than letters and '-'.
-	//
-	// Use [func@Pango.Language.get_default] if you want to get the
-	// `PangoLanguage` for the current locale of the process.
-	// return transfer: none, nullable: true
-	@(link_name = "pango_language_from_string")
-	pango_language_from_string :: proc(language: cstring) -> ^Language ---
-	// Returns the `PangoLanguage` for the current locale of the process.
-	//
-	// On Unix systems, this is the return value is derived from
-	// `setlocale (LC_CTYPE, NULL)`, and the user can
-	// affect this through the environment variables LC_ALL, LC_CTYPE or
-	// LANG (checked in that order). The locale string typically is in
-	// the form lang_COUNTRY, where lang is an ISO-639 language code, and
-	// COUNTRY is an ISO-3166 country code. For instance, sv_FI for
-	// Swedish as written in Finland or pt_BR for Portuguese as written in
-	// Brazil.
-	//
-	// On Windows, the C library does not use any such environment
-	// variables, and setting them won't affect the behavior of functions
-	// like ctime(). The user sets the locale through the Regional Options
-	// in the Control Panel. The C library (in the setlocale() function)
-	// does not use country and language codes, but country and language
-	// names spelled out in English.
-	// However, this function does check the above environment
-	// variables, and does return a Unix-style locale string based on
-	// either said environment variables or the thread's current locale.
-	//
-	// Your application should call `setlocale(LC_ALL, "")` for the user
-	// settings to take effect. GTK does this in its initialization
-	// functions automatically (by calling gtk_set_locale()).
-	// See the setlocale() manpage for more details.
-	//
-	// Note that the default language can change over the life of an application.
-	//
-	// Also note that this function will not do the right thing if you
-	// use per-thread locales with uselocale(). In that case, you should
-	// just call pango_language_from_string() yourself.
-	@(link_name = "pango_language_get_default")
-	pango_language_get_default :: proc() -> ^Language ---
-	// Returns the list of languages that the user prefers.
-	//
-	// The list is specified by the `PANGO_LANGUAGE` or `LANGUAGE`
-	// environment variables, in order of preference. Note that this
-	// list does not necessarily include the language returned by
-	// [func@Pango.Language.get_default].
-	//
-	// When choosing language-specific resources, such as the sample
-	// text returned by [method@Pango.Language.get_sample_string],
-	// you should first try the default language, followed by the
-	// languages returned by this function.
-	// return transfer: none, nullable: true
-	@(link_name = "pango_language_get_preferred")
-	pango_language_get_preferred :: proc() -> [^]^Language ---
 	@(link_name = "pango_layout_iter_get_type")
 	layout_iter_get_type :: proc() -> c.size_t ---
 	// Determines whether @iter is on the last line of the layout.
@@ -4483,13 +4206,6 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name = "pango_tab_array_to_string")
 	tab_array_to_string :: proc(tab_array: ^TabArray) -> cstring ---
-	// Deserializes a `PangoTabArray` from a string.
-	//
-	// This is the counterpart to [method@Pango.TabArray.to_string].
-	// See that functions for details about the format.
-	// return transfer: full, nullable: true
-	@(link_name = "pango_tab_array_from_string")
-	pango_tab_array_from_string :: proc(text: cstring) -> ^TabArray ---
 	@(link_name = "pango_context_get_type")
 	context_get_type :: proc() -> c.size_t ---
 	// Creates a new `PangoContext` initialized to default values.

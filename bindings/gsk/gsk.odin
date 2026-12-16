@@ -1289,9 +1289,6 @@ foreign lib {
 	scaling_filter_get_type :: proc() -> c.size_t ---
 	@(link_name = "gsk_serialization_error_get_type")
 	serialization_error_get_type :: proc() -> c.size_t ---
-	// Registers an error quark for [class@Gsk.RenderNode] errors.
-	@(link_name = "gsk_serialization_error_quark")
-	gsk_serialization_error_quark :: proc() -> glib.Quark ---
 	@(link_name = "gsk_side_get_type")
 	side_get_type :: proc() -> c.size_t ---
 	@(link_name = "gsk_snap_direction_get_type")
@@ -1411,9 +1408,6 @@ foreign lib {
 	// Frees a component transfer.
 	@(link_name = "gsk_component_transfer_free")
 	component_transfer_free :: proc(self: ^ComponentTransfer) ---
-	// Compares two component transfers for equality.
-	@(link_name = "gsk_component_transfer_equal")
-	gsk_component_transfer_equal :: proc(self: rawptr, other: rawptr) -> b32 ---
 	@(link_name = "gsk_path_get_type")
 	path_get_type :: proc() -> c.size_t ---
 	// Returns whether two paths have identical structure.
@@ -1563,33 +1557,6 @@ foreign lib {
 	// If the resulting reference count is zero, frees the path.
 	@(link_name = "gsk_path_unref")
 	path_unref :: proc(self: ^Path) ---
-	// Constructs a path from a serialized form.
-	//
-	// The string is expected to be in (a superset of)
-	// [SVG path syntax](https://www.w3.org/TR/SVG11/paths.html#PathData),
-	// as e.g. produced by [method@Gsk.Path.to_string].
-	//
-	// A high-level summary of the syntax:
-	//
-	// - `M x y` Move to `(x, y)`
-	// - `L x y` Add a line from the current point to `(x, y)`
-	// - `Q x1 y1 x2 y2` Add a quadratic Bézier from the current point to `(x2, y2)`, with control point `(x1, y1)`
-	// - `C x1 y1 x2 y2 x3 y3` Add a cubic Bézier from the current point to `(x3, y3)`, with control points `(x1, y1)` and `(x2, y2)`
-	// - `Z` Close the contour by drawing a line back to the start point
-	// - `H x` Add a horizontal line from the current point to the given x value
-	// - `V y` Add a vertical line from the current point to the given y value
-	// - `T x2 y2` Add a quadratic Bézier, using the reflection of the previous segments' control point as control point
-	// - `S x2 y2 x3 y3` Add a cubic Bézier, using the reflection of the previous segments' second control point as first control point
-	// - `A rx ry r l s x y` Add an elliptical arc from the current point to `(x, y)` with radii rx and ry. See the SVG documentation for how the other parameters influence the arc.
-	// - `O x1 y1 x2 y2 w` Add a rational quadratic Bézier from the current point to `(x2, y2)` with control point `(x1, y1)` and weight `w`.
-	//
-	// All the commands have lowercase variants that interpret coordinates
-	// relative to the current point.
-	//
-	// The `O` command is an extension that is not supported in SVG.
-	// return transfer: full, nullable: true
-	@(link_name = "gsk_path_parse")
-	gsk_path_parse :: proc(string_: cstring) -> ^Path ---
 	@(link_name = "gsk_path_builder_get_type")
 	path_builder_get_type :: proc() -> c.size_t ---
 	// Create a new `GskPathBuilder` object.
@@ -2240,9 +2207,6 @@ foreign lib {
 	// of a cairo context from a `GskStroke`.
 	@(link_name = "gsk_stroke_to_cairo")
 	stroke_to_cairo :: proc(self: ^Stroke, cr: ^cairo.Context) ---
-	// Checks if two strokes are identical.
-	@(link_name = "gsk_stroke_equal")
-	gsk_stroke_equal :: proc(stroke1: rawptr, stroke2: rawptr) -> b32 ---
 	@(link_name = "gsk_transform_get_type")
 	transform_get_type :: proc() -> c.size_t ---
 	// Creates a new identity transform.
@@ -2475,15 +2439,6 @@ foreign lib {
 	// freed.
 	@(link_name = "gsk_transform_unref")
 	transform_unref :: proc(self: ^Transform) ---
-	// Parses a given into a transform.
-	//
-	// Strings printed via [method@Gsk.Transform.to_string]
-	// can be read in again successfully using this function.
-	//
-	// If @string does not describe a valid transform, false
-	// is returned and `NULL` is put in @out_transform.
-	@(link_name = "gsk_transform_parse")
-	gsk_transform_parse :: proc(string_: cstring, out_transform: ^^Transform) -> b32 ---
 	@(link_name = "gsk_blend_node_get_type")
 	blend_node_get_type :: proc() -> c.size_t ---
 	// Creates a `GskRenderNode` that will use @blend_mode to blend the @top

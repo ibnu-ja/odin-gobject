@@ -18520,32 +18520,14 @@ foreign lib {
 	accessible_platform_state_get_type :: proc() -> c.size_t ---
 	@(link_name = "gtk_accessible_property_get_type")
 	accessible_property_get_type :: proc() -> c.size_t ---
-	// Initializes @value with the appropriate type for the @property.
-	//
-	// This function is mostly meant for language bindings, in conjunction
-	// with gtk_accessible_update_property_value().
-	@(link_name = "gtk_accessible_property_init_value")
-	gtk_accessible_property_init_value :: proc(property: AccessibleProperty, value: ^gobject.Value) ---
 	@(link_name = "gtk_accessible_relation_get_type")
 	accessible_relation_get_type :: proc() -> c.size_t ---
-	// Initializes @value with the appropriate type for the @relation.
-	//
-	// This function is mostly meant for language bindings, in conjunction
-	// with gtk_accessible_update_relation_value().
-	@(link_name = "gtk_accessible_relation_init_value")
-	gtk_accessible_relation_init_value :: proc(relation: AccessibleRelation, value: ^gobject.Value) ---
 	@(link_name = "gtk_accessible_role_get_type")
 	accessible_role_get_type :: proc() -> c.size_t ---
 	@(link_name = "gtk_accessible_sort_get_type")
 	accessible_sort_get_type :: proc() -> c.size_t ---
 	@(link_name = "gtk_accessible_state_get_type")
 	accessible_state_get_type :: proc() -> c.size_t ---
-	// Initializes @value with the appropriate type for the @state.
-	//
-	// This function is mostly meant for language bindings, in conjunction
-	// with gtk_accessible_update_relation_state().
-	@(link_name = "gtk_accessible_state_init_value")
-	gtk_accessible_state_init_value :: proc(state: AccessibleState, value: ^gobject.Value) ---
 	@(link_name = "gtk_accessible_text_content_change_get_type")
 	accessible_text_content_change_get_type :: proc() -> c.size_t ---
 	@(link_name = "gtk_accessible_text_granularity_get_type")
@@ -18564,9 +18546,6 @@ foreign lib {
 	border_style_get_type :: proc() -> c.size_t ---
 	@(link_name = "gtk_builder_error_get_type")
 	builder_error_get_type :: proc() -> c.size_t ---
-	// Registers an error quark for [class@Gtk.Builder] errors.
-	@(link_name = "gtk_builder_error_quark")
-	gtk_builder_error_quark :: proc() -> glib.Quark ---
 	@(link_name = "gtk_buttons_type_get_type")
 	buttons_type_get_type :: proc() -> c.size_t ---
 	@(link_name = "gtk_cell_renderer_accel_mode_get_type")
@@ -18583,9 +18562,6 @@ foreign lib {
 	constraint_strength_get_type :: proc() -> c.size_t ---
 	@(link_name = "gtk_constraint_vfl_parser_error_get_type")
 	constraint_vfl_parser_error_get_type :: proc() -> c.size_t ---
-	// Registers an error quark for VFL error parsing.
-	@(link_name = "gtk_constraint_vfl_parser_error_quark")
-	gtk_constraint_vfl_parser_error_quark :: proc() -> glib.Quark ---
 	@(link_name = "gtk_content_fit_get_type")
 	content_fit_get_type :: proc() -> c.size_t ---
 	@(link_name = "gtk_corner_type_get_type")
@@ -18594,10 +18570,6 @@ foreign lib {
 	delete_type_get_type :: proc() -> c.size_t ---
 	@(link_name = "gtk_dialog_error_get_type")
 	dialog_error_get_type :: proc() -> c.size_t ---
-	// Registers an error quark for an operation that requires a dialog if
-	// necessary.
-	@(link_name = "gtk_dialog_error_quark")
-	gtk_dialog_error_quark :: proc() -> glib.Quark ---
 	@(link_name = "gtk_direction_type_get_type")
 	direction_type_get_type :: proc() -> c.size_t ---
 	@(link_name = "gtk_editable_properties_get_type")
@@ -18610,9 +18582,6 @@ foreign lib {
 	file_chooser_action_get_type :: proc() -> c.size_t ---
 	@(link_name = "gtk_file_chooser_error_get_type")
 	file_chooser_error_get_type :: proc() -> c.size_t ---
-	// Registers an error quark for `GtkFileChooser` errors.
-	@(link_name = "gtk_file_chooser_error_quark")
-	gtk_file_chooser_error_quark :: proc() -> glib.Quark ---
 	@(link_name = "gtk_filter_change_get_type")
 	filter_change_get_type :: proc() -> c.size_t ---
 	@(link_name = "gtk_filter_match_get_type")
@@ -18627,9 +18596,6 @@ foreign lib {
 	icon_size_get_type :: proc() -> c.size_t ---
 	@(link_name = "gtk_icon_theme_error_get_type")
 	icon_theme_error_get_type :: proc() -> c.size_t ---
-	// Registers an error quark for [class@Gtk.IconTheme] errors.
-	@(link_name = "gtk_icon_theme_error_quark")
-	gtk_icon_theme_error_quark :: proc() -> glib.Quark ---
 	@(link_name = "gtk_icon_view_drop_position_get_type")
 	icon_view_drop_position_get_type :: proc() -> c.size_t ---
 	@(link_name = "gtk_image_type_get_type")
@@ -18684,9 +18650,6 @@ foreign lib {
 	print_duplex_get_type :: proc() -> c.size_t ---
 	@(link_name = "gtk_print_error_get_type")
 	print_error_get_type :: proc() -> c.size_t ---
-	// Registers an error quark for `GtkPrintOperation` if necessary.
-	@(link_name = "gtk_print_error_quark")
-	gtk_print_error_quark :: proc() -> glib.Quark ---
 	@(link_name = "gtk_print_operation_action_get_type")
 	print_operation_action_get_type :: proc() -> c.size_t ---
 	@(link_name = "gtk_print_operation_result_get_type")
@@ -18703,9 +18666,6 @@ foreign lib {
 	propagation_phase_get_type :: proc() -> c.size_t ---
 	@(link_name = "gtk_recent_manager_error_get_type")
 	recent_manager_error_get_type :: proc() -> c.size_t ---
-	// Registers an error quark for [class@RecentManager] errors.
-	@(link_name = "gtk_recent_manager_error_quark")
-	gtk_recent_manager_error_quark :: proc() -> glib.Quark ---
 	@(link_name = "gtk_reduced_motion_get_type")
 	reduced_motion_get_type :: proc() -> c.size_t ---
 	@(link_name = "gtk_response_type_get_type")
@@ -18746,33 +18706,6 @@ foreign lib {
 	string_filter_match_mode_get_type :: proc() -> c.size_t ---
 	@(link_name = "gtk_svg_error_get_type")
 	svg_error_get_type :: proc() -> c.size_t ---
-	// Returns context information about what XML attribute
-	// the parsing error occurred in.
-	// return transfer: none, nullable: true
-	@(link_name = "gtk_svg_error_get_attribute")
-	gtk_svg_error_get_attribute :: proc(error_: ^glib.Error) -> cstring ---
-	// Returns context information about what XML element
-	// the parsing error occurred in.
-	// return transfer: none, nullable: true
-	@(link_name = "gtk_svg_error_get_element")
-	gtk_svg_error_get_element :: proc(error_: ^glib.Error) -> cstring ---
-	// Returns context information about the end position
-	// in the document where the parsing error occurred.
-	// return transfer: none, nullable: true
-	@(link_name = "gtk_svg_error_get_end")
-	gtk_svg_error_get_end :: proc(error_: ^glib.Error) -> ^SvgLocation ---
-	// Returns a string describing the input source that
-	// the parsing error occurred in.
-	// return transfer: none, nullable: true
-	@(link_name = "gtk_svg_error_get_input")
-	gtk_svg_error_get_input :: proc(error_: ^glib.Error) -> cstring ---
-	// Returns context information about the start position
-	// in the document where the parsing error occurred.
-	// return transfer: none, nullable: true
-	@(link_name = "gtk_svg_error_get_start")
-	gtk_svg_error_get_start :: proc(error_: ^glib.Error) -> ^SvgLocation ---
-	@(link_name = "gtk_svg_error_quark")
-	gtk_svg_error_quark :: proc() -> glib.Quark ---
 	@(link_name = "gtk_symbolic_color_get_type")
 	symbolic_color_get_type :: proc() -> c.size_t ---
 	@(link_name = "gtk_system_setting_get_type")
@@ -19029,24 +18962,6 @@ foreign lib {
 	// %FALSE is returned and @iter is invalidated.
 	@(link_name = "gtk_bitset_iter_previous")
 	bitset_iter_previous :: proc(iter: ^BitsetIter, value: ^c.uint) -> b32 ---
-	// Initializes @iter to point to @target.
-	//
-	// If @target is not found, finds the next value after it.
-	// If no value >= @target exists in @set, this function returns %FALSE.
-	@(link_name = "gtk_bitset_iter_init_at")
-	gtk_bitset_iter_init_at :: proc(iter: ^BitsetIter, set: ^Bitset, target: c.uint, value: ^c.uint) -> b32 ---
-	// Initializes an iterator for @set and points it to the first
-	// value in @set.
-	//
-	// If @set is empty, %FALSE is returned and @value is set to %G_MAXUINT.
-	@(link_name = "gtk_bitset_iter_init_first")
-	gtk_bitset_iter_init_first :: proc(iter: ^BitsetIter, set: ^Bitset, value: ^c.uint) -> b32 ---
-	// Initializes an iterator for @set and points it to the last
-	// value in @set.
-	//
-	// If @set is empty, %FALSE is returned.
-	@(link_name = "gtk_bitset_iter_init_last")
-	gtk_bitset_iter_init_last :: proc(iter: ^BitsetIter, set: ^Bitset, value: ^c.uint) -> b32 ---
 	@(link_name = "gtk_border_get_type")
 	border_get_type :: proc() -> c.size_t ---
 	// Allocates a new `GtkBorder` struct and initializes its elements to zero.
@@ -19331,14 +19246,6 @@ foreign lib {
 	// This function adds the paper size from @size to @key_file.
 	@(link_name = "gtk_paper_size_to_key_file")
 	paper_size_to_key_file :: proc(size: ^PaperSize, key_file: ^glib.KeyFile, group_name: cstring) ---
-	// Returns the name of the default paper size, which
-	// depends on the current locale.
-	@(link_name = "gtk_paper_size_get_default")
-	gtk_paper_size_get_default :: proc() -> cstring ---
-	// Creates a list of known paper sizes.
-	// return transfer: full, nullable: false
-	@(link_name = "gtk_paper_size_get_paper_sizes")
-	gtk_paper_size_get_paper_sizes :: proc(include_custom: b32) -> ^glib.List ---
 	@(link_name = "gtk_print_setup_get_type")
 	print_setup_get_type :: proc() -> c.size_t ---
 	// Returns the page setup of @setup.
@@ -20402,16 +20309,6 @@ foreign lib {
 	// a current valid path.
 	@(link_name = "gtk_tree_row_reference_valid")
 	tree_row_reference_valid :: proc(reference: ^TreeRowReference) -> b32 ---
-	// Lets a set of row reference created by
-	// gtk_tree_row_reference_new_proxy() know that the
-	// model emitted the ::row-deleted signal.
-	@(link_name = "gtk_tree_row_reference_deleted")
-	gtk_tree_row_reference_deleted :: proc(proxy: ^gobject.Object, path: ^TreePath) ---
-	// Lets a set of row reference created by
-	// gtk_tree_row_reference_new_proxy() know that the
-	// model emitted the ::row-inserted signal.
-	@(link_name = "gtk_tree_row_reference_inserted")
-	gtk_tree_row_reference_inserted :: proc(proxy: ^gobject.Object, path: ^TreePath) ---
 	// Installs a shortcut in @widget_class.
 	//
 	// Every instance created for @widget_class or its subclasses will
@@ -41011,37 +40908,6 @@ foreign lib {
 	// If @n_chars is -1, the size reverts to the default size.
 	@(link_name = "gtk_editable_set_width_chars")
 	editable_set_width_chars :: proc(editable: ^Editable, n_chars: c.int) ---
-	// Gets a property of the `GtkEditable` delegate for @object.
-	//
-	// This is helper function that should be called in the `get_property`
-	// function of your `GtkEditable` implementation, before handling your
-	// own properties.
-	@(link_name = "gtk_editable_delegate_get_property")
-	gtk_editable_delegate_get_property :: proc(object: ^gobject.Object, prop_id: c.uint, value: ^gobject.Value, pspec: ^gobject.ParamSpec) -> b32 ---
-	// Sets a property on the `GtkEditable` delegate for @object.
-	//
-	// This is a helper function that should be called in the `set_property`
-	// function of your `GtkEditable` implementation, before handling your
-	// own properties.
-	@(link_name = "gtk_editable_delegate_set_property")
-	gtk_editable_delegate_set_property :: proc(object: ^gobject.Object, prop_id: c.uint, value: ^gobject.Value, pspec: ^gobject.ParamSpec) -> b32 ---
-	// Overrides the `GtkEditable` properties for @class.
-	//
-	// This is a helper function that should be called in class_init,
-	// after installing your own properties.
-	//
-	// Note that your class must have "text", "cursor-position",
-	// "selection-bound", "editable", "width-chars", "max-width-chars",
-	// "xalign" and "enable-undo" properties for this function to work.
-	//
-	// To handle the properties in your set_property and get_property
-	// functions, you can either use [func@Gtk.Editable.delegate_set_property]
-	// and [func@Gtk.Editable.delegate_get_property] (if you are using
-	// a delegate), or remember the @first_prop offset and add it to the
-	// values in the [enum@Gtk.EditableProperties] enumeration to get the
-	// property IDs for these properties.
-	@(link_name = "gtk_editable_install_properties")
-	gtk_editable_install_properties :: proc(object_class: ^gobject.ObjectClass, first_prop: c.uint) -> c.uint ---
 	@(link_name = "gtk_file_chooser_get_type")
 	file_chooser_get_type :: proc() -> c.size_t ---
 	// Adds a 'choice' to the file chooser.
@@ -41389,10 +41255,6 @@ foreign lib {
 	// This should only be used by subclasses.
 	@(link_name = "gtk_native_unrealize")
 	native_unrealize :: proc(self: ^Native) ---
-	// Finds the `GtkNative` associated with the surface.
-	// return transfer: none, nullable: true
-	@(link_name = "gtk_native_get_for_surface")
-	gtk_native_get_for_surface :: proc(surface: ^gdk.Surface) -> ^Native ---
 	@(link_name = "gtk_orientable_get_type")
 	orientable_get_type :: proc() -> c.size_t ---
 	// Retrieves the orientation of the @orientable.

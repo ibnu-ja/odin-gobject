@@ -15,12 +15,11 @@ type_cast :: #force_inline proc "contextless" (
 	intrinsics.type_proc_return_count(TypeProc) == 1 &&
 	intrinsics.type_proc_return_type(TypeProc, 0) == c.size_t {
 	when SAFE_CAST {
-		return(
-			cast(^T)gobject.type_check_instance_cast(
-				cast(^gobject.TypeInstance)instance,
-				g_type_proc(),
-			) \
-		)
+		if instance != nil &&
+		   !gobject.type_check_instance_is_a(cast(^gobject.TypeInstance)instance, g_type_proc()) {
+			return nil
+		}
+		return cast(^T)instance
 	} else {
 		return cast(^T)instance
 	}

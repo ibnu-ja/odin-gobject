@@ -1,10 +1,13 @@
 package runtime_tests
 
+import cairo "../../bindings/cairo"
+import gio "../../bindings/gio"
 import glib "../../bindings/glib"
 import gobject "../../bindings/gobject"
 import graphene "../../bindings/graphene"
 import gst "../../bindings/gst"
 import gtk "../../bindings/gtk"
+import helper "../../helper"
 import "base:runtime"
 import "core:c"
 import "core:testing"
@@ -117,4 +120,25 @@ test_glib_variant_and_graphene_simd :: proc(t: ^testing.T) {
 	testing.expect_value(t, align_of(graphene.Simd4F), 16)
 	testing.expect_value(t, size_of(graphene.Euler), 32)
 	testing.expect_value(t, align_of(graphene.Euler), 16)
+}
+
+@(test)
+test_cairo_gio_and_helpers :: proc(t: ^testing.T) {
+	// Cairo core override: image surface create/destroy + matrix init
+	surf := cairo.image_surface_create(.ARGB32, 16, 16)
+	testing.expect(t, surf != nil, "cairo_image_surface_create returned nil")
+	cairo.surface_destroy(surf)
+
+	m: cairo.Matrix
+	cairo.matrix_init_identity(&m)
+	testing.expect_value(t, m.xx, c.double(1.0))
+	testing.expect_value(t, m.yy, c.double(1.0))
+
+	// Gio + helper.type_is / helper.type_cast
+	app := gio.application_new("org.example.OdinGirTest", gio.ApplicationFlags_DEFAULT_FLAGS)
+	testing.expect(t, app != nil, "g_application_new returned nil")
+	defer gobject.object_unref(cast(^gobject.Object)app)
+	testing.expect(t, bool(helper.type_is(app, gio.application_get_type)))
+	obj := helper.type_cast(gobject.Object, app, gobject.object_get_type)
+	testing.expect(t, obj != nil)
 }

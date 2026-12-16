@@ -1258,6 +1258,7 @@ DBusSubtreeFlags_NONE :: DBusSubtreeFlags{}
 
 // Flags used when starting a drive.
 DriveStartFlags :: distinct c.uint
+DriveStartFlags_NONE :: DriveStartFlags(0)
 
 // Flags specifying the behaviour of an attribute.
 FileAttributeInfoFlags_Flag :: enum c.int {
@@ -1389,6 +1390,7 @@ IOStreamSpliceFlags_NONE :: IOStreamSpliceFlags{}
 
 // Flags used when mounting a mount.
 MountMountFlags :: distinct c.uint
+MountMountFlags_NONE :: MountMountFlags(0)
 
 // Flags used when an unmounting a mount.
 MountUnmountFlags_Flag :: enum c.int {
@@ -1432,6 +1434,7 @@ ResourceFlags_NONE :: ResourceFlags{}
 
 // GResourceLookupFlags determine how resource path lookups are handled.
 ResourceLookupFlags :: distinct c.uint
+ResourceLookupFlags_NONE :: ResourceLookupFlags(0)
 
 // Flags used when creating a binding.
 //
@@ -1527,6 +1530,7 @@ SubprocessFlags_NONE :: SubprocessFlags{}
 
 // Flags to define future #GTestDBus behaviour.
 TestDBusFlags :: distinct c.uint
+TestDBusFlags_NONE :: TestDBusFlags(0)
 
 // A set of flags describing TLS certification validation. This can be
 // used to describe why a particular certificate was rejected (for
@@ -1577,6 +1581,7 @@ TlsCertificateFlags_VALIDATE_ALL :: TlsCertificateFlags {
 // g_tls_interaction_request_certificate_async(), and
 // g_tls_interaction_invoke_request_certificate().
 TlsCertificateRequestFlags :: distinct c.uint
+TlsCertificateRequestFlags_NONE :: TlsCertificateRequestFlags(0)
 
 // Flags for g_tls_database_lookup_certificate_for_handle(),
 // g_tls_database_lookup_certificate_issuer(),
@@ -1591,6 +1596,7 @@ TlsDatabaseLookupFlags_NONE :: TlsDatabaseLookupFlags{}
 
 // Flags for g_tls_database_verify_chain().
 TlsDatabaseVerifyFlags :: distinct c.uint
+TlsDatabaseVerifyFlags_NONE :: TlsDatabaseVerifyFlags(0)
 
 // Various flags for the password.
 TlsPasswordFlags_Flag :: enum c.int {
@@ -13095,99 +13101,6 @@ foreign lib {
 	credentials_type_get_type :: proc() -> c.size_t ---
 	@(link_name = "g_dbus_error_get_type")
 	dbus_error_get_type :: proc() -> c.size_t ---
-	// Creates a D-Bus error name to use for @error.
-	//
-	// If @error matches a registered error (see
-	// [func@Gio.DBusError.register_error]), the corresponding D-Bus error name
-	// will be returned.
-	//
-	// Otherwise the a name of the form
-	// `org.gtk.GDBus.UnmappedGError.Quark._ESCAPED_QUARK_NAME.Code_ERROR_CODE`
-	// will be used. This allows other GDBus applications to map the error
-	// on the wire back to a [type@GLib.Error] using
-	// [func@Gio.DBusError.new_for_dbus_error].
-	//
-	// This function is typically only used in object mappings to put a
-	// [type@GLib.Error] on the wire. Regular applications should not use it.
-	// return transfer: full, nullable: false
-	@(link_name = "g_dbus_error_encode_gerror")
-	g_dbus_error_encode_gerror :: proc(error_: ^glib.Error) -> cstring ---
-	// Gets the D-Bus error name used for @error, if any.
-	//
-	// This function is guaranteed to return a D-Bus error name for all
-	// [type@GLib.Error]s returned from functions handling remote method calls
-	// (for example, [method@Gio.DBusConnection.call_finish]) unless
-	// [func@Gio.DBusError.strip_remote_error] has already been used on @error.
-	// return transfer: full, nullable: true
-	@(link_name = "g_dbus_error_get_remote_error")
-	g_dbus_error_get_remote_error :: proc(error_: ^glib.Error) -> cstring ---
-	// Checks if @error represents an error received via D-Bus from a remote peer.
-	//
-	// If so, use [func@Gio.DBusError.get_remote_error] to get the name of the error.
-	@(link_name = "g_dbus_error_is_remote_error")
-	g_dbus_error_is_remote_error :: proc(error_: ^glib.Error) -> b32 ---
-	// Creates a [type@GLib.Error] based on the contents of @dbus_error_name and
-	// @dbus_error_message.
-	//
-	// Errors registered with [func@Gio.DBusError.register_error] will be looked
-	// up using @dbus_error_name and if a match is found, the error domain
-	// and code is used. Applications can use [func@Gio.DBusError.get_remote_error]
-	// to recover @dbus_error_name.
-	//
-	// If a match against a registered error is not found and the D-Bus
-	// error name is in a form as returned by [func@Gio.DBusError.encode_gerror]
-	// the error domain and code encoded in the name is used to
-	// create the [type@GLib.Error]. Also, @dbus_error_name is added to the error
-	// message such that it can be recovered with
-	// [func@Gio.DBusError.get_remote_error].
-	//
-	// Otherwise, a [type@GLib.Error] with the error code
-	// [error@Gio.IOErrorEnum.DBUS_ERROR]
-	// in the [error@Gio.IOErrorEnum] error domain is returned. Also, @dbus_error_name is
-	// added to the error message such that it can be recovered with
-	// [func@Gio.DBusError.get_remote_error].
-	//
-	// In all three cases, @dbus_error_name can always be recovered from the
-	// returned [type@GLib.Error] using the [func@Gio.DBusError.get_remote_error]
-	// function (unless [func@Gio.DBusError.strip_remote_error] hasn’t been used on
-	// the returned error).
-	//
-	// This function is typically only used in object mappings to prepare
-	// [type@GLib.Error] instances for applications. Regular applications should not
-	// use it.
-	// return transfer: full, nullable: false
-	@(link_name = "g_dbus_error_new_for_dbus_error")
-	g_dbus_error_new_for_dbus_error :: proc(dbus_error_name: cstring, dbus_error_message: cstring) -> ^glib.Error ---
-	@(link_name = "g_dbus_error_quark")
-	g_dbus_error_quark :: proc() -> glib.Quark ---
-	// Creates an association mapping between @dbus_error_name and
-	// [type@GLib.Error]s specified by @error_domain and @error_code.
-	//
-	// This is typically done in the function that returns the [type@GLib.Quark] for
-	// an error domain.
-	@(link_name = "g_dbus_error_register_error")
-	g_dbus_error_register_error :: proc(error_domain: glib.Quark, error_code: c.int, dbus_error_name: cstring) -> b32 ---
-	// Helper function for associating a [type@GLib.Error] error domain with D-Bus
-	// error names.
-	//
-	// While @quark_volatile has a `volatile` qualifier, this is a historical
-	// artifact and the argument passed to it should not be `volatile`.
-	@(link_name = "g_dbus_error_register_error_domain")
-	g_dbus_error_register_error_domain :: proc(error_domain_quark_name: cstring, quark_volatile: ^c.size_t, entries: [^]DBusErrorEntry, num_entries: c.uint) ---
-	// Looks for extra information in the error message used to recover
-	// the D-Bus error name and strips it if found.
-	//
-	// If stripped, the
-	// message field in @error will correspond exactly to what was
-	// received on the wire.
-	//
-	// This is typically used when presenting errors to the end user.
-	@(link_name = "g_dbus_error_strip_remote_error")
-	g_dbus_error_strip_remote_error :: proc(error_: ^glib.Error) -> b32 ---
-	// Destroys an association previously set up with
-	// [func@Gio.DBusError.register_error].
-	@(link_name = "g_dbus_error_unregister_error")
-	g_dbus_error_unregister_error :: proc(error_domain: glib.Quark, error_code: c.int, dbus_error_name: cstring) -> b32 ---
 	@(link_name = "g_dbus_message_byte_order_get_type")
 	dbus_message_byte_order_get_type :: proc() -> c.size_t ---
 	@(link_name = "g_dbus_message_header_field_get_type")
@@ -13230,16 +13143,10 @@ foreign lib {
 	pollable_return_get_type :: proc() -> c.size_t ---
 	@(link_name = "g_resolver_error_get_type")
 	resolver_error_get_type :: proc() -> c.size_t ---
-	// Gets the #GResolver Error Quark.
-	@(link_name = "g_resolver_error_quark")
-	g_resolver_error_quark :: proc() -> glib.Quark ---
 	@(link_name = "g_resolver_record_type_get_type")
 	resolver_record_type_get_type :: proc() -> c.size_t ---
 	@(link_name = "g_resource_error_get_type")
 	resource_error_get_type :: proc() -> c.size_t ---
-	// Gets the [struct@Gio.Resource] Error Quark.
-	@(link_name = "g_resource_error_quark")
-	g_resource_error_quark :: proc() -> glib.Quark ---
 	@(link_name = "g_socket_client_event_get_type")
 	socket_client_event_get_type :: proc() -> c.size_t ---
 	@(link_name = "g_socket_family_get_type")
@@ -13254,16 +13161,10 @@ foreign lib {
 	tls_authentication_mode_get_type :: proc() -> c.size_t ---
 	@(link_name = "g_tls_channel_binding_error_get_type")
 	tls_channel_binding_error_get_type :: proc() -> c.size_t ---
-	// Gets the TLS channel binding error quark.
-	@(link_name = "g_tls_channel_binding_error_quark")
-	g_tls_channel_binding_error_quark :: proc() -> glib.Quark ---
 	@(link_name = "g_tls_channel_binding_type_get_type")
 	tls_channel_binding_type_get_type :: proc() -> c.size_t ---
 	@(link_name = "g_tls_error_get_type")
 	tls_error_get_type :: proc() -> c.size_t ---
-	// Gets the TLS error quark.
-	@(link_name = "g_tls_error_quark")
-	g_tls_error_quark :: proc() -> glib.Quark ---
 	@(link_name = "g_tls_interaction_result_get_type")
 	tls_interaction_result_get_type :: proc() -> c.size_t ---
 	@(link_name = "g_tls_protocol_version_get_type")
@@ -13370,12 +13271,6 @@ foreign lib {
 	// the memory used is freed.
 	@(link_name = "g_dbus_annotation_info_unref")
 	dbus_annotation_info_unref :: proc(info: ^DBusAnnotationInfo) ---
-	// Looks up the value of an annotation.
-	//
-	// The cost of this function is O(n) in number of annotations.
-	// return transfer: none, nullable: true
-	@(link_name = "g_dbus_annotation_info_lookup")
-	g_dbus_annotation_info_lookup :: proc(annotations: [^]^DBusAnnotationInfo, name: cstring) -> cstring ---
 	@(link_name = "g_dbus_arg_info_get_type")
 	dbus_arg_info_get_type :: proc() -> c.size_t ---
 	// If @info is statically allocated does nothing. Otherwise increases
@@ -13639,19 +13534,6 @@ foreign lib {
 	// All implementations must henceforth have this type.
 	@(link_name = "g_io_extension_point_set_required_type")
 	io_extension_point_set_required_type :: proc(extension_point: ^IOExtensionPoint, type_: c.size_t) ---
-	// Registers @type as extension for the extension point with name
-	// @extension_point_name.
-	//
-	// If @type has already been registered as an extension for this
-	// extension point, the existing #GIOExtension object is returned.
-	@(link_name = "g_io_extension_point_implement")
-	g_io_extension_point_implement :: proc(extension_point_name: cstring, type_: c.size_t, extension_name: cstring, priority: c.int) -> ^IOExtension ---
-	// Looks up an existing extension point.
-	@(link_name = "g_io_extension_point_lookup")
-	g_io_extension_point_lookup :: proc(name: cstring) -> ^IOExtensionPoint ---
-	// Registers an extension point.
-	@(link_name = "g_io_extension_point_register")
-	g_io_extension_point_register :: proc(name: cstring) -> ^IOExtensionPoint ---
 	// Block modules with the given @basename from being loaded when
 	// this scope is used with g_io_modules_scan_all_in_directory_with_scope()
 	// or g_io_modules_load_all_in_directory_with_scope().
@@ -13694,16 +13576,6 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name = "g_resource_new_from_data")
 	resource_new_from_data :: proc(data: ^glib.Bytes, error_: ^^glib.Error) -> ^Resource ---
-	// Registers the resource with the process-global set of resources.
-	//
-	// Once a resource is registered the files in it can be accessed
-	// with the global resource lookup functions like
-	// [func@Gio.resources_lookup_data].
-	@(link_name = "g_resources_register")
-	g_resources_register :: proc(resource: ^Resource) ---
-	// Unregisters the resource from the process-global set of resources.
-	@(link_name = "g_resources_unregister")
-	g_resources_unregister :: proc(resource: ^Resource) ---
 	// Returns all the names of children at the specified @path in the resource.
 	//
 	// The return result is a `NULL` terminated list of strings which should
@@ -13773,19 +13645,6 @@ foreign lib {
 	// thread.
 	@(link_name = "g_resource_unref")
 	resource_unref :: proc(resource: ^Resource) ---
-	// Loads a binary resource bundle and creates a [struct@Gio.Resource]
-	// representation of it, allowing you to query it for data.
-	//
-	// If you want to use this resource in the global resource namespace you need
-	// to register it with [func@Gio.resources_register].
-	//
-	// If @filename is empty or the data in it is corrupt,
-	// %G_RESOURCE_ERROR_INTERNAL will be returned. If @filename doesn’t exist, or
-	// there is an error in reading it, an error from [ctor@GLib.MappedFile.new]
-	// will be returned.
-	// return transfer: full, nullable: false
-	@(link_name = "g_resource_load")
-	g_resource_load :: proc(filename: cstring, error_: ^^glib.Error) -> ^Resource ---
 	@(link_name = "g_settings_schema_get_type")
 	settings_schema_get_type :: proc() -> c.size_t ---
 	// Get the ID of @schema.
@@ -14006,22 +13865,6 @@ foreign lib {
 	// Decrease the reference count of @source, possibly freeing it.
 	@(link_name = "g_settings_schema_source_unref")
 	settings_schema_source_unref :: proc(source: ^SettingsSchemaSource) ---
-	// Gets the default system schema source.
-	//
-	// This function is not required for normal uses of #GSettings but it
-	// may be useful to authors of plugin management systems or to those who
-	// want to introspect the content of schemas.
-	//
-	// If no schemas are installed, %NULL will be returned.
-	//
-	// The returned source may actually consist of multiple schema sources
-	// from different directories, depending on which directories were given
-	// in `XDG_DATA_DIRS` and `GSETTINGS_SCHEMA_DIR`. For this reason, all
-	// lookups performed against the default source should probably be done
-	// recursively.
-	// return transfer: none, nullable: true
-	@(link_name = "g_settings_schema_source_get_default")
-	g_settings_schema_source_get_default :: proc() -> ^SettingsSchemaSource ---
 	@(link_name = "g_srv_target_get_type")
 	srv_target_get_type :: proc() -> c.size_t ---
 	// Creates a new #GSrvTarget with the given parameters.
@@ -24736,60 +24579,6 @@ foreign lib {
 	// return transfer: none, nullable: true
 	@(link_name = "g_action_get_state_type")
 	action_get_state_type :: proc(action: ^Action) -> ^glib.VariantType ---
-	// Checks if @action_name is valid.
-	//
-	// @action_name is valid if it consists only of alphanumeric characters,
-	// plus `-` and `.`.  The empty string is not a valid action name.
-	//
-	// It is an error to call this function with a non-UTF-8 @action_name.
-	// @action_name must not be `NULL`.
-	@(link_name = "g_action_name_is_valid")
-	g_action_name_is_valid :: proc(action_name: cstring) -> b32 ---
-	// Parses a detailed action name into its separate name and target
-	// components.
-	//
-	// Detailed action names can have three formats.
-	//
-	// The first format is used to represent an action name with no target
-	// value and consists of just an action name containing no whitespace
-	// nor the characters `:`, `(` or `)`.  For example: `app.action`.
-	//
-	// The second format is used to represent an action with a target value
-	// that is a non-empty string consisting only of alphanumerics, plus `-`
-	// and `.`.  In that case, the action name and target value are
-	// separated by a double colon (`::`).  For example:
-	// `app.action::target`.
-	//
-	// The third format is used to represent an action with any type of
-	// target value, including strings.  The target value follows the action
-	// name, surrounded in parens.  For example: `app.action(42)`.  The
-	// target value is parsed using [func@GLib.Variant.parse].  If a tuple-typed
-	// value is desired, it must be specified in the same way, resulting in
-	// two sets of parens, for example: `app.action((1,2,3))`.  A string
-	// target can be specified this way as well: `app.action('target')`.
-	// For strings, this third format must be used if target value is
-	// empty or contains characters other than alphanumerics, `-` and `.`.
-	//
-	// If this function returns `TRUE`, a non-`NULL` value is guaranteed to be returned
-	// in @action_name (if a pointer is passed in). A `NULL` value may still be
-	// returned in @target_value, as the @detailed_name may not contain a target.
-	//
-	// If returned, the [type@GLib.Variant] in @target_value is guaranteed to not be floating.
-	@(link_name = "g_action_parse_detailed_name")
-	g_action_parse_detailed_name :: proc(detailed_name: cstring, action_name: ^cstring, target_value: ^^glib.Variant, error_: ^^glib.Error) -> b32 ---
-	// Formats a detailed action name from @action_name and @target_value.
-	//
-	// It is an error to call this function with an invalid action name.
-	//
-	// This function is the opposite of [func@Gio.Action.parse_detailed_name].
-	// It will produce a string that can be parsed back to the @action_name
-	// and @target_value by that function.
-	//
-	// See that function for the types of strings that will be printed by
-	// this function.
-	// return transfer: full, nullable: false
-	@(link_name = "g_action_print_detailed_name")
-	g_action_print_detailed_name :: proc(action_name: cstring, target_value: ^glib.Variant) -> cstring ---
 	@(link_name = "g_action_group_get_type")
 	action_group_get_type :: proc() -> c.size_t ---
 	// Emits the [signal@Gio.ActionGroup::action-added] signal on @action_group.
@@ -25212,126 +25001,6 @@ foreign lib {
 	// Checks if the application supports reading files and directories from URIs.
 	@(link_name = "g_app_info_supports_uris")
 	app_info_supports_uris :: proc(appinfo: ^AppInfo) -> b32 ---
-	// Creates a new [iface@Gio.AppInfo] from the given information.
-	//
-	// When constructing @commandline, quote any filenames or potentially-
-	// untrusted input using [func@GLib.shell_quote], and note that the
-	// quoting rules of the `Exec` key of the
-	// [freedesktop.org Desktop Entry Specification](http://freedesktop.org/Standards/desktop-entry-spec)
-	// are applied. For example, if the @commandline contains
-	// percent-encoded URIs, the percent-character must be doubled in order to prevent it from
-	// being swallowed by `Exec` key unquoting. See
-	// [the specification](https://specifications.freedesktop.org/desktop-entry-spec/latest/ar01s07.html)
-	// for exact quoting rules.
-	// return transfer: full, nullable: false
-	@(link_name = "g_app_info_create_from_commandline")
-	g_app_info_create_from_commandline :: proc(commandline: cstring, application_name: cstring, flags: AppInfoCreateFlags, error_: ^^glib.Error) -> ^AppInfo ---
-	// Gets a list of all of the applications currently registered
-	// on this system.
-	//
-	// For desktop files, this includes applications that have
-	// [`NoDisplay=true`](https://specifications.freedesktop.org/desktop-entry-spec/latest/ar01s06.html#key-nodisplay)
-	// set or are excluded from display by means of
-	// [`OnlyShowIn`](https://specifications.freedesktop.org/desktop-entry-spec/latest/ar01s06.html#key-onlyshowin)
-	// or [`NotShowIn`](https://specifications.freedesktop.org/desktop-entry-spec/latest/ar01s06.html#key-notshowin).
-	// See [method@Gio.AppInfo.should_show].
-	//
-	// The returned list does not include applications which have the
-	// [`Hidden` key](https://specifications.freedesktop.org/desktop-entry-spec/latest/ar01s06.html#key-hidden)
-	// set.
-	// return transfer: full, nullable: false
-	@(link_name = "g_app_info_get_all")
-	g_app_info_get_all :: proc() -> ^glib.List ---
-	// Gets a list of all [iface@Gio.AppInfo]s for a given content type,
-	// including the recommended and fallback [iface@Gio.AppInfo]s. See
-	// [func@Gio.AppInfo.get_recommended_for_type] and
-	// [func@Gio.AppInfo.get_fallback_for_type].
-	// return transfer: full, nullable: false
-	@(link_name = "g_app_info_get_all_for_type")
-	g_app_info_get_all_for_type :: proc(content_type: cstring) -> ^glib.List ---
-	// Gets the default [iface@Gio.AppInfo] for a given content type.
-	// return transfer: full, nullable: true
-	@(link_name = "g_app_info_get_default_for_type")
-	g_app_info_get_default_for_type :: proc(content_type: cstring, must_support_uris: b32) -> ^AppInfo ---
-	// Asynchronously gets the default [iface@Gio.AppInfo] for a given content
-	// type.
-	@(link_name = "g_app_info_get_default_for_type_async")
-	g_app_info_get_default_for_type_async :: proc(content_type: cstring, must_support_uris: b32, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
-	// Finishes a default [iface@Gio.AppInfo] lookup started by
-	// [func@Gio.AppInfo.get_default_for_type_async].
-	//
-	// If no #[iface@Gio.AppInfo] is found, then @error will be set to
-	// [error@Gio.IOErrorEnum.NOT_FOUND].
-	// return transfer: full, nullable: false
-	@(link_name = "g_app_info_get_default_for_type_finish")
-	g_app_info_get_default_for_type_finish :: proc(result: ^AsyncResult, error_: ^^glib.Error) -> ^AppInfo ---
-	// Gets the default application for handling URIs with the given URI scheme.
-	//
-	// A URI scheme is the initial part of the URI, up to but not including the `:`.
-	// For example, `http`, `ftp` or `sip`.
-	// return transfer: full, nullable: true
-	@(link_name = "g_app_info_get_default_for_uri_scheme")
-	g_app_info_get_default_for_uri_scheme :: proc(uri_scheme: cstring) -> ^AppInfo ---
-	// Asynchronously gets the default application for handling URIs with
-	// the given URI scheme. A URI scheme is the initial part
-	// of the URI, up to but not including the `:`, e.g. `http`,
-	// `ftp` or `sip`.
-	@(link_name = "g_app_info_get_default_for_uri_scheme_async")
-	g_app_info_get_default_for_uri_scheme_async :: proc(uri_scheme: cstring, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
-	// Finishes a default [iface@Gio.AppInfo] lookup started by
-	// [func@Gio.AppInfo.get_default_for_uri_scheme_async].
-	//
-	// If no [iface@Gio.AppInfo] is found, then @error will be set to
-	// [error@Gio.IOErrorEnum.NOT_FOUND].
-	// return transfer: full, nullable: false
-	@(link_name = "g_app_info_get_default_for_uri_scheme_finish")
-	g_app_info_get_default_for_uri_scheme_finish :: proc(result: ^AsyncResult, error_: ^^glib.Error) -> ^AppInfo ---
-	// Gets a list of fallback [iface@Gio.AppInfo]s for a given content type, i.e.
-	// those applications which claim to support the given content type by MIME
-	// type subclassing and not directly.
-	// return transfer: full, nullable: false
-	@(link_name = "g_app_info_get_fallback_for_type")
-	g_app_info_get_fallback_for_type :: proc(content_type: cstring) -> ^glib.List ---
-	// Gets a list of recommended [iface@Gio.AppInfo]s for a given content type,
-	// i.e. those applications which claim to support the given content type
-	// exactly, and not by MIME type subclassing.
-	//
-	// Note that the first application of the list is the last used one, i.e.
-	// the last one for which [method@Gio.AppInfo.set_as_last_used_for_type] has
-	// been called.
-	// return transfer: full, nullable: false
-	@(link_name = "g_app_info_get_recommended_for_type")
-	g_app_info_get_recommended_for_type :: proc(content_type: cstring) -> ^glib.List ---
-	// Utility function that launches the default application registered to handle
-	// the specified uri. Synchronous I/O is done on the uri to detect the type of
-	// the file if required.
-	//
-	// The D-Bus–activated applications don’t have to be started if your application
-	// terminates too soon after this function. To prevent this, use
-	// [func@Gio.AppInfo.launch_default_for_uri_async] instead.
-	@(link_name = "g_app_info_launch_default_for_uri")
-	g_app_info_launch_default_for_uri :: proc(uri: cstring, context_: ^AppLaunchContext, error_: ^^glib.Error) -> b32 ---
-	// Async version of [func@Gio.AppInfo.launch_default_for_uri].
-	//
-	// This version is useful if you are interested in receiving error information
-	// in the case where the application is sandboxed and the portal may present an
-	// application chooser dialog to the user.
-	//
-	// This is also useful if you want to be sure that the D-Bus–activated
-	// applications are really started before termination and if you are interested
-	// in receiving error information from their activation.
-	@(link_name = "g_app_info_launch_default_for_uri_async")
-	g_app_info_launch_default_for_uri_async :: proc(uri: cstring, context_: ^AppLaunchContext, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
-	// Finishes an asynchronous launch-default-for-uri operation.
-	@(link_name = "g_app_info_launch_default_for_uri_finish")
-	g_app_info_launch_default_for_uri_finish :: proc(result: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
-	// Removes all changes to the type associations done by
-	// [method@Gio.AppInfo.set_as_default_for_type],
-	// [method@Gio.AppInfo.set_as_default_for_extension],
-	// [method@Gio.AppInfo.add_supports_type] or
-	// [method@Gio.AppInfo.remove_supports_type].
-	@(link_name = "g_app_info_reset_type_associations")
-	g_app_info_reset_type_associations :: proc(content_type: cstring) ---
 	@(link_name = "g_async_initable_get_type")
 	async_initable_get_type :: proc() -> c.size_t ---
 	// Starts asynchronous initialization of the object implementing the
@@ -25381,14 +25050,6 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name = "g_async_initable_new_finish")
 	async_initable_new_finish :: proc(initable: ^AsyncInitable, res: ^AsyncResult, error_: ^^glib.Error) -> ^gobject.Object ---
-	// Helper function for constructing #GAsyncInitable object. This is
-	// similar to g_object_newv() but also initializes the object asynchronously.
-	//
-	// When the initialization is finished, @callback will be called. You can
-	// then call g_async_initable_new_finish() to get the new object and check
-	// for any errors.
-	@(link_name = "g_async_initable_newv_async")
-	g_async_initable_newv_async :: proc(object_type: c.size_t, n_parameters: c.uint, parameters: ^gobject.Parameter, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
 	@(link_name = "g_async_result_get_type")
 	async_result_get_type :: proc() -> c.size_t ---
 	// Gets the source object from a [iface@Gio.AsyncResult].
@@ -25890,11 +25551,6 @@ foreign lib {
 	// information.
 	@(link_name = "g_dtls_client_connection_set_validation_flags")
 	dtls_client_connection_set_validation_flags :: proc(conn: ^DtlsClientConnection, flags: TlsCertificateFlags) ---
-	// Creates a new #GDtlsClientConnection wrapping @base_socket which is
-	// assumed to communicate with the server identified by @server_identity.
-	// return transfer: full, nullable: false
-	@(link_name = "g_dtls_client_connection_new")
-	g_dtls_client_connection_new :: proc(base_socket: ^DatagramBased, server_identity: ^SocketConnectable, error_: ^^glib.Error) -> ^DtlsClientConnection ---
 	@(link_name = "g_dtls_connection_get_type")
 	dtls_connection_get_type :: proc() -> c.size_t ---
 	// Close the DTLS connection. This is equivalent to calling
@@ -26158,10 +25814,6 @@ foreign lib {
 	dtls_connection_shutdown_finish :: proc(conn: ^DtlsConnection, result: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
 	@(link_name = "g_dtls_server_connection_get_type")
 	dtls_server_connection_get_type :: proc() -> c.size_t ---
-	// Creates a new #GDtlsServerConnection wrapping @base_socket.
-	// return transfer: full, nullable: false
-	@(link_name = "g_dtls_server_connection_new")
-	g_dtls_server_connection_new :: proc(base_socket: ^DatagramBased, certificate: ^TlsCertificate, error_: ^^glib.Error) -> ^DtlsServerConnection ---
 	@(link_name = "g_file_get_type")
 	file_get_type :: proc() -> c.size_t ---
 	// Gets an output stream for appending data to the file.
@@ -27596,103 +27248,6 @@ foreign lib {
 	// with g_file_unmount_mountable_with_operation().
 	@(link_name = "g_file_unmount_mountable_with_operation_finish")
 	file_unmount_mountable_with_operation_finish :: proc(file: ^File, result: ^AsyncResult, error_: ^^glib.Error) -> b32 ---
-	// Constructs a #GFile from a vector of elements using the correct
-	// separator for filenames.
-	//
-	// Using this function is equivalent to calling g_build_filenamev(),
-	// followed by g_file_new_for_path() on the result.
-	// return transfer: full, nullable: false
-	@(link_name = "g_file_new_build_filenamev")
-	g_file_new_build_filenamev :: proc(args: [^]cstring) -> ^File ---
-	// Creates a #GFile with the given argument from the command line.
-	// The value of @arg can be either a URI, an absolute path or a
-	// relative path resolved relative to the current working directory.
-	// This operation never fails, but the returned object might not
-	// support any I/O operation if @arg points to a malformed path.
-	//
-	// Note that on Windows, this function expects its argument to be in
-	// UTF-8 -- not the system code page.  This means that you
-	// should not use this function with string from argv as it is passed
-	// to main().  g_win32_get_command_line() will return a UTF-8 version of
-	// the commandline.  #GApplication also uses UTF-8 but
-	// g_application_command_line_create_file_for_arg() may be more useful
-	// for you there.  It is also always possible to use this function with
-	// #GOptionContext arguments of type %G_OPTION_ARG_FILENAME.
-	// return transfer: full, nullable: false
-	@(link_name = "g_file_new_for_commandline_arg")
-	g_file_new_for_commandline_arg :: proc(arg: cstring) -> ^File ---
-	// Creates a #GFile with the given argument from the command line.
-	//
-	// This function is similar to g_file_new_for_commandline_arg() except
-	// that it allows for passing the current working directory as an
-	// argument instead of using the current working directory of the
-	// process.
-	//
-	// This is useful if the commandline argument was given in a context
-	// other than the invocation of the current process.
-	//
-	// See also g_application_command_line_create_file_for_arg().
-	// return transfer: full, nullable: false
-	@(link_name = "g_file_new_for_commandline_arg_and_cwd")
-	g_file_new_for_commandline_arg_and_cwd :: proc(arg: cstring, cwd: cstring) -> ^File ---
-	// Constructs a #GFile for a given path. This operation never
-	// fails, but the returned object might not support any I/O
-	// operation if @path is malformed.
-	// return transfer: full, nullable: false
-	@(link_name = "g_file_new_for_path")
-	g_file_new_for_path :: proc(path: cstring) -> ^File ---
-	// Constructs a #GFile for a given URI. This operation never
-	// fails, but the returned object might not support any I/O
-	// operation if @uri is malformed or if the uri type is
-	// not supported.
-	// return transfer: full, nullable: false
-	@(link_name = "g_file_new_for_uri")
-	g_file_new_for_uri :: proc(uri: cstring) -> ^File ---
-	// Opens a file in the preferred directory for temporary files (as
-	// returned by g_get_tmp_dir()) and returns a #GFile and
-	// #GFileIOStream pointing to it.
-	//
-	// @tmpl should be a string in the GLib file name encoding
-	// containing a sequence of six 'X' characters, and containing no
-	// directory components. If it is %NULL, a default template is used.
-	//
-	// Unlike the other #GFile constructors, this will return %NULL if
-	// a temporary file could not be created.
-	// return transfer: full, nullable: false
-	@(link_name = "g_file_new_tmp")
-	g_file_new_tmp :: proc(tmpl: cstring, iostream: ^^FileIOStream, error_: ^^glib.Error) -> ^File ---
-	// Asynchronously opens a file in the preferred directory for temporary files
-	//  (as returned by g_get_tmp_dir()) as g_file_new_tmp().
-	//
-	// @tmpl should be a string in the GLib file name encoding
-	// containing a sequence of six 'X' characters, and containing no
-	// directory components. If it is %NULL, a default template is used.
-	@(link_name = "g_file_new_tmp_async")
-	g_file_new_tmp_async :: proc(tmpl: cstring, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
-	// Asynchronously creates a directory in the preferred directory for
-	// temporary files (as returned by g_get_tmp_dir()) as g_dir_make_tmp().
-	//
-	// @tmpl should be a string in the GLib file name encoding
-	// containing a sequence of six 'X' characters, and containing no
-	// directory components. If it is %NULL, a default template is used.
-	@(link_name = "g_file_new_tmp_dir_async")
-	g_file_new_tmp_dir_async :: proc(tmpl: cstring, io_priority: c.int, cancellable: ^Cancellable, callback: AsyncReadyCallback, user_data: rawptr) ---
-	// Finishes a temporary directory creation started by
-	// g_file_new_tmp_dir_async().
-	// return transfer: full, nullable: false
-	@(link_name = "g_file_new_tmp_dir_finish")
-	g_file_new_tmp_dir_finish :: proc(result: ^AsyncResult, error_: ^^glib.Error) -> ^File ---
-	// Finishes a temporary file creation started by g_file_new_tmp_async().
-	// return transfer: full, nullable: false
-	@(link_name = "g_file_new_tmp_finish")
-	g_file_new_tmp_finish :: proc(result: ^AsyncResult, iostream: ^^FileIOStream, error_: ^^glib.Error) -> ^File ---
-	// Constructs a #GFile with the given @parse_name (i.e. something
-	// given by g_file_get_parse_name()). This operation never fails,
-	// but the returned object might not support any I/O operation if
-	// the @parse_name cannot be parsed.
-	// return transfer: full, nullable: false
-	@(link_name = "g_file_parse_name")
-	g_file_parse_name :: proc(parse_name: cstring) -> ^File ---
 	@(link_name = "g_icon_get_type")
 	icon_get_type :: proc() -> c.size_t ---
 	// Checks if two icons are equal.
@@ -27728,19 +27283,6 @@ foreign lib {
 	// return transfer: full, nullable: true
 	@(link_name = "g_icon_to_string")
 	icon_to_string :: proc(icon: ^Icon) -> cstring ---
-	// Deserializes a #GIcon previously serialized using g_icon_serialize().
-	// return transfer: full, nullable: true
-	@(link_name = "g_icon_deserialize")
-	g_icon_deserialize :: proc(value: ^glib.Variant) -> ^Icon ---
-	// Generate a #GIcon instance from @str. This function can fail if
-	// @str is not valid - see g_icon_to_string() for discussion.
-	//
-	// If your application or library provides one or more #GIcon
-	// implementations you need to ensure that each #GType is registered
-	// with the type system prior to calling g_icon_new_for_string().
-	// return transfer: full, nullable: false
-	@(link_name = "g_icon_new_for_string")
-	g_icon_new_for_string :: proc(str: cstring, error_: ^^glib.Error) -> ^Icon ---
 	@(link_name = "g_initable_get_type")
 	initable_get_type :: proc() -> c.size_t ---
 	// Initializes the object implementing the interface.
@@ -27783,12 +27325,6 @@ foreign lib {
 	// instance.
 	@(link_name = "g_initable_init")
 	initable_init :: proc(initable: ^Initable, cancellable: ^Cancellable, error_: ^^glib.Error) -> b32 ---
-	// Helper function for constructing #GInitable object. This is
-	// similar to g_object_newv() but also initializes the object
-	// and returns %NULL, setting an error on failure.
-	// return transfer: full, nullable: false
-	@(link_name = "g_initable_newv")
-	g_initable_newv :: proc(object_type: c.size_t, n_parameters: c.uint, parameters: [^]gobject.Parameter, cancellable: ^Cancellable, error_: ^^glib.Error) -> ^gobject.Object ---
 	@(link_name = "g_list_model_get_type")
 	list_model_get_type :: proc() -> c.size_t ---
 	// Gets the type of the items in @list.
@@ -27863,10 +27399,6 @@ foreign lib {
 	loadable_icon_load_finish :: proc(icon: ^LoadableIcon, res: ^AsyncResult, type_: ^cstring, error_: ^^glib.Error) -> ^InputStream ---
 	@(link_name = "g_memory_monitor_get_type")
 	memory_monitor_get_type :: proc() -> c.size_t ---
-	// Gets a reference to the default #GMemoryMonitor for the system.
-	// return transfer: full, nullable: false
-	@(link_name = "g_memory_monitor_dup_default")
-	g_memory_monitor_dup_default :: proc() -> ^MemoryMonitor ---
 	@(link_name = "g_mount_get_type")
 	mount_get_type :: proc() -> c.size_t ---
 	// Checks if @mount can be ejected.
@@ -28107,15 +27639,6 @@ foreign lib {
 	// See #GNetworkMonitor:network-metered for more details.
 	@(link_name = "g_network_monitor_get_network_metered")
 	network_monitor_get_network_metered :: proc(monitor: ^NetworkMonitor) -> b32 ---
-	// Gets the default #GNetworkMonitor for the system.
-	//
-	// Some implementations complete their initialization asynchronously:
-	// properties such as #GNetworkMonitor:network-available may start at their
-	// default values and update shortly afterwards, with notify emissions, once
-	// the state is resolved from the thread-default main context of this first
-	// call.
-	@(link_name = "g_network_monitor_get_default")
-	g_network_monitor_get_default :: proc() -> ^NetworkMonitor ---
 	@(link_name = "g_pollable_input_stream_get_type")
 	pollable_input_stream_get_type :: proc() -> c.size_t ---
 	// Checks if @stream is actually pollable. Some classes may implement
@@ -28258,10 +27781,6 @@ foreign lib {
 	// changed.
 	@(link_name = "g_power_profile_monitor_get_power_saver_enabled")
 	power_profile_monitor_get_power_saver_enabled :: proc(monitor: ^PowerProfileMonitor) -> b32 ---
-	// Gets a reference to the default #GPowerProfileMonitor for the system.
-	// return transfer: full, nullable: false
-	@(link_name = "g_power_profile_monitor_dup_default")
-	g_power_profile_monitor_dup_default :: proc() -> ^PowerProfileMonitor ---
 	@(link_name = "g_proxy_get_type")
 	proxy_get_type :: proc() -> c.size_t ---
 	// Given @connection to communicate with a proxy (eg, a
@@ -28287,11 +27806,6 @@ foreign lib {
 	// g_proxy_connect() or g_proxy_connect_async().
 	@(link_name = "g_proxy_supports_hostname")
 	proxy_supports_hostname :: proc(proxy: ^Proxy) -> b32 ---
-	// Find the `gio-proxy` extension point for a proxy implementation that supports
-	// the specified protocol.
-	// return transfer: full, nullable: true
-	@(link_name = "g_proxy_get_default_for_protocol")
-	g_proxy_get_default_for_protocol :: proc(protocol: cstring) -> ^Proxy ---
 	@(link_name = "g_proxy_resolver_get_type")
 	proxy_resolver_get_type :: proc() -> c.size_t ---
 	// Checks if @resolver can be used on this system. (This is used
@@ -28327,9 +27841,6 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name = "g_proxy_resolver_lookup_finish")
 	proxy_resolver_lookup_finish :: proc(resolver: ^ProxyResolver, result: ^AsyncResult, error_: ^^glib.Error) -> [^]cstring ---
-	// Gets the default #GProxyResolver for the system.
-	@(link_name = "g_proxy_resolver_get_default")
-	g_proxy_resolver_get_default :: proc() -> ^ProxyResolver ---
 	@(link_name = "g_remote_action_group_get_type")
 	remote_action_group_get_type :: proc() -> c.size_t ---
 	// Activates the remote action.
@@ -28461,9 +27972,6 @@ foreign lib {
 	// #GTlsBackend, it means no "real" TLS backend is available.
 	@(link_name = "g_tls_backend_supports_tls")
 	tls_backend_supports_tls :: proc(backend: ^TlsBackend) -> b32 ---
-	// Gets the default #GTlsBackend for the system.
-	@(link_name = "g_tls_backend_get_default")
-	g_tls_backend_get_default :: proc() -> ^TlsBackend ---
 	@(link_name = "g_tls_client_connection_get_type")
 	tls_client_connection_get_type :: proc() -> c.size_t ---
 	// Possibly copies session state from one connection to another, for use
@@ -28548,36 +28056,10 @@ foreign lib {
 	// information.
 	@(link_name = "g_tls_client_connection_set_validation_flags")
 	tls_client_connection_set_validation_flags :: proc(conn: ^TlsClientConnection, flags: TlsCertificateFlags) ---
-	// Creates a new #GTlsClientConnection wrapping @base_io_stream (which
-	// must have pollable input and output streams) which is assumed to
-	// communicate with the server identified by @server_identity.
-	//
-	// See the documentation for #GTlsConnection:base-io-stream for restrictions
-	// on when application code can run operations on the @base_io_stream after
-	// this function has returned.
-	// return transfer: full, nullable: false
-	@(link_name = "g_tls_client_connection_new")
-	g_tls_client_connection_new :: proc(base_io_stream: ^IOStream, server_identity: ^SocketConnectable, error_: ^^glib.Error) -> ^TlsClientConnection ---
 	@(link_name = "g_tls_file_database_get_type")
 	tls_file_database_get_type :: proc() -> c.size_t ---
-	// Creates a new #GTlsFileDatabase which uses anchor certificate authorities
-	// in @anchors to verify certificate chains.
-	//
-	// The certificates in @anchors must be PEM encoded.
-	// return transfer: full, nullable: false
-	@(link_name = "g_tls_file_database_new")
-	g_tls_file_database_new :: proc(anchors: cstring, error_: ^^glib.Error) -> ^TlsFileDatabase ---
 	@(link_name = "g_tls_server_connection_get_type")
 	tls_server_connection_get_type :: proc() -> c.size_t ---
-	// Creates a new #GTlsServerConnection wrapping @base_io_stream (which
-	// must have pollable input and output streams).
-	//
-	// See the documentation for #GTlsConnection:base-io-stream for restrictions
-	// on when application code can run operations on the @base_io_stream after
-	// this function has returned.
-	// return transfer: full, nullable: false
-	@(link_name = "g_tls_server_connection_new")
-	g_tls_server_connection_new :: proc(base_io_stream: ^IOStream, certificate: ^TlsCertificate, error_: ^^glib.Error) -> ^TlsServerConnection ---
 	@(link_name = "g_volume_get_type")
 	volume_get_type :: proc() -> c.size_t ---
 	// Checks if a volume can be ejected.

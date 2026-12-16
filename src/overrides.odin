@@ -12,45 +12,47 @@ apply_overrides :: proc(r: ^Resolver) {
 			if rec.c_type == "GIConv" {
 				rec.pointer = true
 			}
-			// GCC packs GIOChannel's 6 1-bit guint flags into byte 94 after partial_write_buf[6]
-			if rec.c_type == "GIOChannel" {
-				for &f in rec.fields {
-					if f.bits > 0 && f.type_ref != nil {
-						f.type_ref.name = "guint8"
+			when ODIN_OS == .Linux && ODIN_ARCH == .amd64 {
+				// GCC packs GIOChannel's 6 1-bit guint flags into byte 94 after partial_write_buf[6]
+				if rec.c_type == "GIOChannel" {
+					for &f in rec.fields {
+						if f.bits > 0 && f.type_ref != nil {
+							f.type_ref.name = "guint8"
+						}
 					}
 				}
-			}
-			// Hidden #ifndef __GI_SCANNER__ pthread ABI padding on Linux x86_64
-			if rec.c_type == "GStaticMutex" {
-				new_fields := make([dynamic]Gir_Field, len(rec.fields) + 1, r.allocator)
-				copy(new_fields[:len(rec.fields)], rec.fields)
-				pad_t := new(Gir_Type_Ref, r.allocator)
-				pad_t^ = Gir_Type_Ref {
-					is_array   = true,
-					fixed_size = 40,
-					elem_type  = new(Gir_Type_Ref, r.allocator),
+				// Hidden #ifndef __GI_SCANNER__ pthread ABI padding on Linux x86_64
+				if rec.c_type == "GStaticMutex" {
+					new_fields := make([dynamic]Gir_Field, len(rec.fields) + 1, r.allocator)
+					copy(new_fields[:len(rec.fields)], rec.fields)
+					pad_t := new(Gir_Type_Ref, r.allocator)
+					pad_t^ = Gir_Type_Ref {
+						is_array   = true,
+						fixed_size = 40,
+						elem_type  = new(Gir_Type_Ref, r.allocator),
+					}
+					pad_t.elem_type^ = Gir_Type_Ref {
+						name = "guint8",
+					}
+					new_fields[len(rec.fields)] = Gir_Field {
+						name     = "pad",
+						type_ref = pad_t,
+					}
+					rec.fields = new_fields[:]
 				}
-				pad_t.elem_type^ = Gir_Type_Ref {
-					name = "guint8",
+				if rec.c_type == "GStaticRecMutex" {
+					new_fields := make([dynamic]Gir_Field, len(rec.fields) + 1, r.allocator)
+					copy(new_fields[:len(rec.fields)], rec.fields)
+					unused_t := new(Gir_Type_Ref, r.allocator)
+					unused_t^ = Gir_Type_Ref {
+						name = "gpointer",
+					}
+					new_fields[len(rec.fields)] = Gir_Field {
+						name     = "unused",
+						type_ref = unused_t,
+					}
+					rec.fields = new_fields[:]
 				}
-				new_fields[len(rec.fields)] = Gir_Field {
-					name     = "pad",
-					type_ref = pad_t,
-				}
-				rec.fields = new_fields[:]
-			}
-			if rec.c_type == "GStaticRecMutex" {
-				new_fields := make([dynamic]Gir_Field, len(rec.fields) + 1, r.allocator)
-				copy(new_fields[:len(rec.fields)], rec.fields)
-				unused_t := new(Gir_Type_Ref, r.allocator)
-				unused_t^ = Gir_Type_Ref {
-					name = "gpointer",
-				}
-				new_fields[len(rec.fields)] = Gir_Field {
-					name     = "unused",
-					type_ref = unused_t,
-				}
-				rec.fields = new_fields[:]
 			}
 			// Inline/missing symbols in libglib-2.0
 			for &m in rec.methods {
@@ -176,11 +178,13 @@ apply_overrides :: proc(r: ^Resolver) {
 		}
 	}
 
-	// SSE/SIMD 16-byte alignment for graphene_simd4f_t on x86_64.
-	if gr, ok := &r.repos["Graphene"]; ok {
-		for &rec in gr.namespace.records {
-			if rec.c_type == "graphene_simd4f_t" {
-				rec.align = 16
+	when ODIN_OS == .Linux && ODIN_ARCH == .amd64 {
+		// SSE/SIMD 16-byte alignment for graphene_simd4f_t on x86_64.
+		if gr, ok := &r.repos["Graphene"]; ok {
+			for &rec in gr.namespace.records {
+				if rec.c_type == "graphene_simd4f_t" {
+					rec.align = 16
+				}
 			}
 		}
 	}

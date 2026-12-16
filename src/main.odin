@@ -9,8 +9,15 @@ import "core:strings"
 
 VERSION :: "0.1.0"
 
-DEFAULT_GIR_DIR :: "ext/gir-files/linux"
+when ODIN_OS == .Windows {
+	DEFAULT_GIR_DIR :: "ext/gir-files/windows"
+} else when ODIN_OS == .Darwin {
+	DEFAULT_GIR_DIR :: "ext/gir-files/macos"
+} else {
+	DEFAULT_GIR_DIR :: "ext/gir-files/linux"
+}
 DEFAULT_OUT_DIR :: "bindings"
+DEFAULT_ABI_BINDINGS_IMPORT :: "../../bindings"
 
 DEFAULT_TARGETS :: []Gir_Include {
 	{name = "GLib", version = "2.0"},
@@ -28,13 +35,14 @@ DEFAULT_TARGETS :: []Gir_Include {
 }
 
 Options :: struct {
-	gir_dir:        [dynamic]string `args:"name=gir-dir" usage:"Directory to search for .gir files (repeatable; default: ext/gir-files/linux)."`,
-	out:            string `args:"name=out" usage:"Output directory for generated packages (default: bindings)."`,
-	emit_abi_tests: string `args:"name=emit-abi-tests" usage:"Also emit C-vs-Odin layout/constant ABI test files into <dir>."`,
-	list_defaults:  bool `args:"name=list-defaults" usage:"Print the default target list and exit."`,
-	no_fmt:         bool `args:"name=no-fmt" usage:"Skip running odinfmt on generated files."`,
-	version:        bool `args:"name=version" usage:"Print version and exit."`,
-	overflow:       [dynamic]string `usage:"Target GIR namespaces in Name-Version format."`,
+	gir_dir:             [dynamic]string `args:"name=gir-dir" usage:"Directory to search for .gir files (repeatable; default: platform ext/gir-files dir)."`,
+	out:                 string `args:"name=out" usage:"Output directory for generated packages (default: bindings)."`,
+	emit_abi_tests:      string `args:"name=emit-abi-tests" usage:"Also emit C-vs-Odin layout/constant ABI test files into <dir>."`,
+	abi_bindings_import: string `args:"name=abi-bindings-import" usage:"Relative import path from <abi-dir>/<pkg>/ to generated bindings (default: ../../bindings)."`,
+	list_defaults:       bool `args:"name=list-defaults" usage:"Print the default target list and exit."`,
+	no_fmt:              bool `args:"name=no-fmt" usage:"Skip running odinfmt on generated files."`,
+	version:             bool `args:"name=version" usage:"Print version and exit."`,
+	overflow:            [dynamic]string `usage:"Target GIR namespaces in Name-Version format."`,
 }
 
 check_odinfmt :: proc(alloc: mem.Allocator) -> bool {
@@ -73,7 +81,8 @@ main :: proc() {
 	alloc := vmem.arena_allocator(&arena)
 
 	opt := Options {
-		out = DEFAULT_OUT_DIR,
+		out                 = DEFAULT_OUT_DIR,
+		abi_bindings_import = DEFAULT_ABI_BINDINGS_IMPORT,
 	}
 	flags.parse_or_exit(&opt, os.args, .Unix)
 
@@ -173,7 +182,7 @@ main :: proc() {
 				&r,
 				ns_name,
 				opt.emit_abi_tests,
-				"../../bindings",
+				opt.abi_bindings_import,
 			)
 			if wrote {
 				abi_pkgs += 1

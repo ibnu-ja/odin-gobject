@@ -197,6 +197,23 @@ emit_bitfield :: proc(w: ^Writer, r: ^Resolver, e: Gir_Enum, used: ^map[string]b
 	writer_doc(w, e.doc)
 	if !has_single_bit {
 		writer_linef(w, "%s :: distinct c.uint", name)
+		for m in e.members {
+			uval: u64
+			if v, ok := strconv.parse_u64(m.value); ok {
+				uval = v
+			} else if sv, ok := strconv.parse_i64(m.value); ok {
+				uval = u64(u32(i32(sv)))
+			} else {
+				continue
+			}
+			mn := member_ident(m.name, r.allocator)
+			cname := fmt.aprintf("%s_%s", name, mn, allocator = r.allocator)
+			if used[cname] {
+				continue
+			}
+			used[cname] = true
+			writer_linef(w, "%s :: %s(%d)", cname, name, u32(uval))
+		}
 		writer_blank(w)
 		return
 	}

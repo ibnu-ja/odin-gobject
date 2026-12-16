@@ -100,6 +100,26 @@ emit_abi_post_headers :: proc(w: ^Writer, ns_name: string) {
 	}
 }
 
+is_abi_uint_const :: proc(k: Gir_Constant) -> bool {
+	if k.type_ref == nil || len(k.c_type) == 0 {
+		return false
+	}
+	if !is_numeric_literal(k.value) {
+		return false
+	}
+	switch k.type_ref.name {
+	case "guint64", "gulong", "gsize":
+		if _, ok := strconv.parse_u64(k.value); ok {
+			if _, ok_i := strconv.parse_i64(k.value); !ok_i {
+				return true
+			}
+		}
+		return false
+	case:
+		return false
+	}
+}
+
 is_abi_int_const :: proc(k: Gir_Constant) -> bool {
 	if k.type_ref == nil || len(k.c_type) == 0 {
 		return false
@@ -331,11 +351,46 @@ emit_abi_tests_for_ns :: proc(
 			}
 		}
 		if !has_single_bit {
+			seen_non_bit := make(map[string]bool, len(b.members), r.allocator)
+			for m in b.members {
+				if abi_skip_const(ns_name, m.c_identifier) || used_consts[m.c_identifier] {
+					continue
+				}
+				uval: u64
+				if v, ok := strconv.parse_u64(m.value); ok {
+					uval = v
+				} else if sv, ok := strconv.parse_i64(m.value); ok {
+					uval = u64(u32(i32(sv)))
+				} else {
+					continue
+				}
+				mn := member_ident(m.name, r.allocator)
+				cname := fmt.aprintf("%s_%s", bname, mn, allocator = r.allocator)
+				if seen_non_bit[cname] {
+					continue
+				}
+				seen_non_bit[cname] = true
+				used_consts[m.c_identifier] = true
+				writer_linef(
+					&cc,
+					`printf("%s = %%" PRIu64 "\n", (uint64_t)(uint32_t)(%s));`,
+					m.c_identifier,
+					m.c_identifier,
+				)
+				writer_linef(
+					&co,
+					`fmt.printf("%s = %%d\n", u64(u32(pkg.%s)))`,
+					m.c_identifier,
+					cname,
+				)
+				const_count += 1
+			}
 			continue
 		}
 		flag_name := fmt.aprintf("%s_Flag", bname, allocator = r.allocator)
 		seen_flags := make(map[string]bool, len(b.members), r.allocator)
 		seen_bits := make(map[int]bool, len(b.members), r.allocator)
+		seen_masks := make(map[string]bool, len(b.members), r.allocator)
 		for m in b.members {
 			if abi_skip_const(ns_name, m.c_identifier) || used_consts[m.c_identifier] {
 				continue
@@ -370,12 +425,43 @@ emit_abi_tests_for_ns :: proc(
 					mn,
 				)
 				const_count += 1
+			} else {
+				cname := fmt.aprintf("%s_%s", bname, mn, allocator = r.allocator)
+				if seen_masks[cname] {
+					continue
+				}
+				seen_masks[cname] = true
+				used_consts[m.c_identifier] = true
+				writer_linef(
+					&cc,
+					`printf("%s = %%" PRIu64 "\n", (uint64_t)(uint32_t)(%s));`,
+					m.c_identifier,
+					m.c_identifier,
+				)
+				writer_linef(
+					&co,
+					`fmt.printf("%s = %%d\n", u64(transmute(u32)pkg.%s))`,
+					m.c_identifier,
+					cname,
+				)
+				const_count += 1
 			}
 		}
 	}
 
 	// Integer constant checks
 	for k in ns.constants {
+		if is_abi_uint_const(k) {
+			cname := escape_ident(k.name, r.allocator)
+			if abi_skip_const(ns_name, k.c_type) || used_consts[k.c_type] {
+				continue
+			}
+			used_consts[k.c_type] = true
+			writer_linef(&cc, `printf("%s = %%" PRIu64 "\n", (uint64_t)(%s));`, k.c_type, k.c_type)
+			writer_linef(&co, `fmt.printf("%s = %%d\n", u64(pkg.%s))`, k.c_type, cname)
+			const_count += 1
+			continue
+		}
 		if !is_abi_int_const(k) {
 			continue
 		}

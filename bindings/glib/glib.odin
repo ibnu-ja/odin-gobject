@@ -12939,28 +12939,6 @@ foreign lib {
 	unicode_break_type_get_type :: proc() -> c.size_t ---
 	@(link_name = "g_unicode_script_get_type")
 	unicode_script_get_type :: proc() -> c.size_t ---
-	// Looks up the Unicode script for @iso15924.  ISO 15924 assigns four-letter
-	// codes to scripts.  For example, the code for Arabic is 'Arab'.
-	// This function accepts four letter codes encoded as a @guint32 in a
-	// big-endian fashion.  That is, the code expected for Arabic is
-	// 0x41726162 (0x41 is ASCII code for 'A', 0x72 is ASCII code for 'r', etc).
-	//
-	// See
-	// [Codes for the representation of names of scripts](http://unicode.org/iso15924/codelists.html)
-	// for details.
-	@(link_name = "g_unicode_script_from_iso15924")
-	g_unicode_script_from_iso15924 :: proc(iso15924: u32) -> UnicodeScript ---
-	// Looks up the ISO 15924 code for @script.  ISO 15924 assigns four-letter
-	// codes to scripts.  For example, the code for Arabic is 'Arab'.  The
-	// four letter codes are encoded as a @guint32 by this function in a
-	// big-endian fashion.  That is, the code returned for Arabic is
-	// 0x41726162 (0x41 is ASCII code for 'A', 0x72 is ASCII code for 'r', etc).
-	//
-	// See
-	// [Codes for the representation of names of scripts](http://unicode.org/iso15924/codelists.html)
-	// for details.
-	@(link_name = "g_unicode_script_to_iso15924")
-	g_unicode_script_to_iso15924 :: proc(script: UnicodeScript) -> u32 ---
 	@(link_name = "g_unicode_type_get_type")
 	unicode_type_get_type :: proc() -> c.size_t ---
 	@(link_name = "g_io_condition_get_type")
@@ -13191,16 +13169,6 @@ foreign lib {
 	// will be destroyed and the memory allocated will be freed.
 	@(link_name = "g_async_queue_unref_and_unlock")
 	async_queue_unref_and_unlock :: proc(queue: ^AsyncQueue) ---
-	// Creates a new asynchronous queue.
-	// return transfer: full, nullable: false
-	@(link_name = "g_async_queue_new")
-	g_async_queue_new :: proc() -> ^AsyncQueue ---
-	// Creates a new asynchronous queue and sets up a destroy notify
-	// function that is used to free any remaining queue items when
-	// the queue is destroyed after the final unref.
-	// return transfer: full, nullable: false
-	@(link_name = "g_async_queue_new_full")
-	g_async_queue_new_full :: proc(item_free_func: DestroyNotify) -> ^AsyncQueue ---
 	@(link_name = "g_bookmark_file_get_type")
 	bookmark_file_get_type :: proc() -> c.size_t ---
 	// Creates a new empty #GBookmarkFile object.
@@ -13253,7 +13221,7 @@ foreign lib {
 	// In the event the URI cannot be found, -1 is returned and
 	// @error is set to %G_BOOKMARK_FILE_ERROR_URI_NOT_FOUND.
 	@(link_name = "g_bookmark_file_get_added")
-	bookmark_file_get_added :: proc(bookmark: ^BookmarkFile, uri: cstring, error_: ^^Error) -> c.long ---
+	bookmark_file_get_added :: proc(bookmark: ^BookmarkFile, uri: cstring, error_: ^^Error) -> c.int64_t ---
 	// Gets the time the bookmark for @uri was added to @bookmark
 	//
 	// In the event the URI cannot be found, %NULL is returned and
@@ -13274,7 +13242,7 @@ foreign lib {
 	// the command line fails, an error of the %G_SHELL_ERROR domain is
 	// set and %FALSE is returned.
 	@(link_name = "g_bookmark_file_get_app_info")
-	bookmark_file_get_app_info :: proc(bookmark: ^BookmarkFile, uri: cstring, name: cstring, exec: ^cstring, count: ^c.uint, stamp: ^c.long, error_: ^^Error) -> b32 ---
+	bookmark_file_get_app_info :: proc(bookmark: ^BookmarkFile, uri: cstring, name: cstring, exec: ^cstring, count: ^c.uint, stamp: ^c.int64_t, error_: ^^Error) -> b32 ---
 	// Gets the registration information of @app_name for the bookmark for
 	// @uri.  See g_bookmark_file_set_application_info() for more information about
 	// the returned data.
@@ -13343,7 +13311,7 @@ foreign lib {
 	// In the event the URI cannot be found, -1 is returned and
 	// @error is set to %G_BOOKMARK_FILE_ERROR_URI_NOT_FOUND.
 	@(link_name = "g_bookmark_file_get_modified")
-	bookmark_file_get_modified :: proc(bookmark: ^BookmarkFile, uri: cstring, error_: ^^Error) -> c.long ---
+	bookmark_file_get_modified :: proc(bookmark: ^BookmarkFile, uri: cstring, error_: ^^Error) -> c.int64_t ---
 	// Gets the time when the bookmark for @uri was last modified.
 	//
 	// In the event the URI cannot be found, %NULL is returned and
@@ -13373,7 +13341,7 @@ foreign lib {
 	// In the event the URI cannot be found, -1 is returned and
 	// @error is set to %G_BOOKMARK_FILE_ERROR_URI_NOT_FOUND.
 	@(link_name = "g_bookmark_file_get_visited")
-	bookmark_file_get_visited :: proc(bookmark: ^BookmarkFile, uri: cstring, error_: ^^Error) -> c.long ---
+	bookmark_file_get_visited :: proc(bookmark: ^BookmarkFile, uri: cstring, error_: ^^Error) -> c.int64_t ---
 	// Gets the time the bookmark for @uri was last visited.
 	//
 	// In the event the URI cannot be found, %NULL is returned and
@@ -13448,7 +13416,7 @@ foreign lib {
 	//
 	// If no bookmark for @uri is found then it is created.
 	@(link_name = "g_bookmark_file_set_added")
-	bookmark_file_set_added :: proc(bookmark: ^BookmarkFile, uri: cstring, added: c.long) ---
+	bookmark_file_set_added :: proc(bookmark: ^BookmarkFile, uri: cstring, added: c.int64_t) ---
 	// Sets the time the bookmark for @uri was added into @bookmark.
 	//
 	// If no bookmark for @uri is found then it is created.
@@ -13483,7 +13451,7 @@ foreign lib {
 	// %G_BOOKMARK_FILE_ERROR_APP_NOT_REGISTERED.  Otherwise, if no bookmark
 	// for @uri is found, one is created.
 	@(link_name = "g_bookmark_file_set_app_info")
-	bookmark_file_set_app_info :: proc(bookmark: ^BookmarkFile, uri: cstring, name: cstring, exec: cstring, count: c.int, stamp: c.long, error_: ^^Error) -> b32 ---
+	bookmark_file_set_app_info :: proc(bookmark: ^BookmarkFile, uri: cstring, name: cstring, exec: cstring, count: c.int, stamp: c.int64_t, error_: ^^Error) -> b32 ---
 	// Sets the meta-data of application @name inside the list of
 	// applications that have registered a bookmark for @uri inside
 	// @bookmark.
@@ -13552,7 +13520,7 @@ foreign lib {
 	// modifies a bookmark also changes the modification time, except for
 	// g_bookmark_file_set_visited_date_time().
 	@(link_name = "g_bookmark_file_set_modified")
-	bookmark_file_set_modified :: proc(bookmark: ^BookmarkFile, uri: cstring, modified: c.long) ---
+	bookmark_file_set_modified :: proc(bookmark: ^BookmarkFile, uri: cstring, modified: c.int64_t) ---
 	// Sets the last time the bookmark for @uri was last modified.
 	//
 	// If no bookmark for @uri is found then it is created.
@@ -13581,7 +13549,7 @@ foreign lib {
 	// using g_bookmark_file_get_mime_type().  Changing the "visited" time
 	// does not affect the "modified" time.
 	@(link_name = "g_bookmark_file_set_visited")
-	bookmark_file_set_visited :: proc(bookmark: ^BookmarkFile, uri: cstring, visited: c.long) ---
+	bookmark_file_set_visited :: proc(bookmark: ^BookmarkFile, uri: cstring, visited: c.int64_t) ---
 	// Sets the time the bookmark for @uri was last visited.
 	//
 	// If no bookmark for @uri is found then it is created.
@@ -13601,109 +13569,8 @@ foreign lib {
 	// guaranteed to be atomic by using g_file_set_contents() internally.
 	@(link_name = "g_bookmark_file_to_file")
 	bookmark_file_to_file :: proc(bookmark: ^BookmarkFile, filename: cstring, error_: ^^Error) -> b32 ---
-	@(link_name = "g_bookmark_file_error_quark")
-	g_bookmark_file_error_quark :: proc() -> Quark ---
 	@(link_name = "g_byte_array_get_type")
 	byte_array_get_type :: proc() -> c.size_t ---
-	// Adds the given bytes to the end of the `GByteArray`.
-	// The array will grow in size automatically if necessary.
-	@(link_name = "g_byte_array_append")
-	g_byte_array_append :: proc(array: [^]u8, data: [^]u8, len_: c.uint) -> [^]u8 ---
-	// Frees the memory allocated by the `GByteArray`. If @free_segment is
-	// true it frees the actual byte data. If the reference count of
-	// @array is greater than one, the `GByteArray` wrapper is preserved but
-	// the size of @array will be set to zero.
-	// return transfer: full, nullable: true
-	@(link_name = "g_byte_array_free")
-	g_byte_array_free :: proc(array: [^]u8, free_segment: b32) -> [^]u8 ---
-	// Transfers the data from the `GByteArray` into a new immutable
-	// [struct@GLib.Bytes].
-	//
-	// The `GByteArray` is freed unless the reference count of @array is greater
-	// than one, in which the `GByteArray` wrapper is preserved but the size of
-	// @array will be set to zero.
-	//
-	// This is identical to using [ctor@GLib.Bytes.new_take] and
-	// [func@GLib.ByteArray.free] together.
-	// return transfer: full, nullable: false
-	@(link_name = "g_byte_array_free_to_bytes")
-	g_byte_array_free_to_bytes :: proc(array: [^]u8) -> ^Bytes ---
-	// Creates a new `GByteArray` with a reference count of 1.
-	// return transfer: full, nullable: false
-	@(link_name = "g_byte_array_new")
-	g_byte_array_new :: proc() -> [^]u8 ---
-	// Creates a byte array containing the @data.
-	// After this call, @data belongs to the `GByteArray` and may no longer be
-	// modified by the caller. The memory of @data has to be dynamically
-	// allocated and will eventually be freed with [func@GLib.free].
-	//
-	// Do not use it if @len is greater than [`G_MAXUINT`](types.html#guint).
-	// `GByteArray` stores the length of its data in `guint`, which may be shorter
-	// than `gsize`.
-	// return transfer: full, nullable: false
-	@(link_name = "g_byte_array_new_take")
-	g_byte_array_new_take :: proc(data: [^]u8, len_: c.size_t) -> [^]u8 ---
-	// Adds the given data to the start of the `GByteArray`.
-	// The array will grow in size automatically if necessary.
-	@(link_name = "g_byte_array_prepend")
-	g_byte_array_prepend :: proc(array: [^]u8, data: [^]u8, len_: c.uint) -> [^]u8 ---
-	// Atomically increments the reference count of @array by one.
-	// This function is thread-safe and may be called from any thread.
-	// return transfer: full, nullable: false
-	@(link_name = "g_byte_array_ref")
-	g_byte_array_ref :: proc(array: [^]u8) -> [^]u8 ---
-	// Removes the byte at the given index from a `GByteArray`.
-	// The following bytes are moved down one place.
-	@(link_name = "g_byte_array_remove_index")
-	g_byte_array_remove_index :: proc(array: [^]u8, index_: c.uint) -> [^]u8 ---
-	// Removes the byte at the given index from a `GByteArray`. The last
-	// element in the array is used to fill in the space, so this function
-	// does not preserve the order of the `GByteArray`. But it is faster
-	// than [func@GLib.ByteArray.remove_index].
-	@(link_name = "g_byte_array_remove_index_fast")
-	g_byte_array_remove_index_fast :: proc(array: [^]u8, index_: c.uint) -> [^]u8 ---
-	// Removes the given number of bytes starting at the given index from a
-	// `GByteArray`. The following elements are moved to close the gap.
-	@(link_name = "g_byte_array_remove_range")
-	g_byte_array_remove_range :: proc(array: [^]u8, index_: c.uint, length: c.uint) -> [^]u8 ---
-	// Sets the size of the `GByteArray`, expanding it if necessary.
-	@(link_name = "g_byte_array_set_size")
-	g_byte_array_set_size :: proc(array: [^]u8, length: c.uint) -> [^]u8 ---
-	// Creates a new `GByteArray` with @reserved_size bytes preallocated.
-	// This avoids frequent reallocation, if you are going to add many
-	// bytes to the array. Note however that the size of the array is still
-	// 0.
-	// return transfer: full, nullable: false
-	@(link_name = "g_byte_array_sized_new")
-	g_byte_array_sized_new :: proc(reserved_size: c.uint) -> [^]u8 ---
-	// Sorts a byte array, using @compare_func which should be a
-	// `qsort()`-style comparison function (returns less than zero for first
-	// arg is less than second arg, zero for equal, greater than zero if
-	// first arg is greater than second arg).
-	//
-	// If two array elements compare equal, their order in the sorted array
-	// is undefined. If you want equal elements to keep their order (i.e.
-	// you want a stable sort) you can write a comparison function that,
-	// if two elements would otherwise compare equal, compares them by
-	// their addresses.
-	@(link_name = "g_byte_array_sort")
-	g_byte_array_sort :: proc(array: [^]u8, compare_func: CompareFunc) ---
-	// Like [func@GLib.ByteArray.sort], but the comparison function takes an extra
-	// user data argument.
-	@(link_name = "g_byte_array_sort_with_data")
-	g_byte_array_sort_with_data :: proc(array: [^]u8, compare_func: CompareDataFunc, user_data: rawptr) ---
-	// Frees the data in the array and resets the size to zero, while
-	// the underlying array is preserved for use elsewhere and returned
-	// to the caller.
-	// return transfer: full, nullable: false
-	@(link_name = "g_byte_array_steal")
-	g_byte_array_steal :: proc(array: [^]u8, len_: ^c.size_t) -> [^]u8 ---
-	// Atomically decrements the reference count of @array by one. If the
-	// reference count drops to 0, all memory allocated by the array is
-	// released. This function is thread-safe and may be called from any
-	// thread.
-	@(link_name = "g_byte_array_unref")
-	g_byte_array_unref :: proc(array: [^]u8) ---
 	@(link_name = "g_bytes_get_type")
 	bytes_get_type :: proc() -> c.size_t ---
 	// Creates a new [struct@GLib.Bytes] from @data.
@@ -13925,9 +13792,6 @@ foreign lib {
 	// not have been called on @checksum.
 	@(link_name = "g_checksum_update")
 	checksum_update :: proc(checksum: ^Checksum, data: [^]u8, length: c.ssize_t) ---
-	// Gets the length in bytes of digests of type @checksum_type
-	@(link_name = "g_checksum_type_get_length")
-	g_checksum_type_get_length :: proc(checksum_type: ChecksumType) -> c.ssize_t ---
 	// Removes all items from the #GCompletion. The items are not freed, so if the
 	// memory was dynamically allocated, it should be freed after calling this
 	// function.
@@ -14225,7 +14089,7 @@ foreign lib {
 	//  g_date_set_time_t (date, now);
 	// ]|
 	@(link_name = "g_date_set_time_t")
-	date_set_time_t :: proc(date: ^Date, timet: c.long) ---
+	date_set_time_t :: proc(date: ^Date, timet: c.int64_t) ---
 	// Sets the value of a date from a #GTimeVal value.  Note that the
 	// @tv_usec member is ignored, because #GDate can't make use of the
 	// additional precision.
@@ -14264,87 +14128,6 @@ foreign lib {
 	// if it wasn't allocated by one of the g_date_new() variants.
 	@(link_name = "g_date_valid")
 	date_valid :: proc(date: ^Date) -> b32 ---
-	// Returns the number of days in a month, taking leap
-	// years into account.
-	@(link_name = "g_date_get_days_in_month")
-	g_date_get_days_in_month :: proc(month: DateMonth, year: DateYear) -> u8 ---
-	// Returns the number of weeks in the year, where weeks
-	// are taken to start on Monday. Will be 52 or 53. The
-	// date must be valid. (Years always have 52 7-day periods,
-	// plus 1 or 2 extra days depending on whether it's a leap
-	// year. This function is basically telling you how many
-	// Mondays are in the year, i.e. there are 53 Mondays if
-	// one of the extra days happens to be a Monday.)
-	@(link_name = "g_date_get_monday_weeks_in_year")
-	g_date_get_monday_weeks_in_year :: proc(year: DateYear) -> u8 ---
-	// Returns the number of weeks in the year, where weeks
-	// are taken to start on Sunday. Will be 52 or 53. The
-	// date must be valid. (Years always have 52 7-day periods,
-	// plus 1 or 2 extra days depending on whether it's a leap
-	// year. This function is basically telling you how many
-	// Sundays are in the year, i.e. there are 53 Sundays if
-	// one of the extra days happens to be a Sunday.)
-	@(link_name = "g_date_get_sunday_weeks_in_year")
-	g_date_get_sunday_weeks_in_year :: proc(year: DateYear) -> u8 ---
-	// Calculates the number of weeks in the year.
-	//
-	// The result depends on which day is considered the first day of the week,
-	// which varies by locale. `first_day_of_week` must be valid.
-	//
-	// The result will be either 52 or 53. Years always have 52 seven-day periods,
-	// plus one or two extra days depending on whether it’s a leap year. This
-	// function effectively calculates how many @first_day_of_week days there are in
-	// the year.
-	@(link_name = "g_date_get_weeks_in_year")
-	g_date_get_weeks_in_year :: proc(year: DateYear, first_day_of_week: DateWeekday) -> u8 ---
-	// Returns %TRUE if the year is a leap year.
-	//
-	// For the purposes of this function, leap year is every year
-	// divisible by 4 unless that year is divisible by 100. If it
-	// is divisible by 100 it would be a leap year only if that year
-	// is also divisible by 400.
-	@(link_name = "g_date_is_leap_year")
-	g_date_is_leap_year :: proc(year: DateYear) -> b32 ---
-	// Generates a printed representation of the date, in a
-	// [locale](running.html#locale)-specific way.
-	// Works just like the platform's C library strftime() function,
-	// but only accepts date-related formats; time-related formats
-	// give undefined results. Date must be valid. Unlike strftime()
-	// (which uses the locale encoding), works on a UTF-8 format
-	// string and stores a UTF-8 result.
-	//
-	// This function does not provide any conversion specifiers in
-	// addition to those implemented by the platform's C library.
-	// For example, don't expect that using g_date_strftime() would
-	// make the \%F provided by the C99 strftime() work on Windows
-	// where the C library only complies to C89.
-	@(link_name = "g_date_strftime")
-	g_date_strftime :: proc(s: cstring, slen: c.size_t, format: cstring, date: ^Date) -> c.size_t ---
-	// Returns %TRUE if the day of the month is valid (a day is valid if it's
-	// between 1 and 31 inclusive).
-	@(link_name = "g_date_valid_day")
-	g_date_valid_day :: proc(day: DateDay) -> b32 ---
-	// Returns %TRUE if the day-month-year triplet forms a valid, existing day
-	// in the range of days #GDate understands (Year 1 or later, no more than
-	// a few thousand years in the future).
-	@(link_name = "g_date_valid_dmy")
-	g_date_valid_dmy :: proc(day: DateDay, month: DateMonth, year: DateYear) -> b32 ---
-	// Returns %TRUE if the Julian day is valid. Anything greater than zero
-	// is basically a valid Julian, though there is a 32-bit limit.
-	@(link_name = "g_date_valid_julian")
-	g_date_valid_julian :: proc(julian_date: u32) -> b32 ---
-	// Returns %TRUE if the month value is valid. The 12 #GDateMonth
-	// enumeration values are the only valid months.
-	@(link_name = "g_date_valid_month")
-	g_date_valid_month :: proc(month: DateMonth) -> b32 ---
-	// Returns %TRUE if the weekday is valid. The seven #GDateWeekday enumeration
-	// values are the only valid weekdays.
-	@(link_name = "g_date_valid_weekday")
-	g_date_valid_weekday :: proc(weekday: DateWeekday) -> b32 ---
-	// Returns %TRUE if the year is valid. Any year greater than 0 is valid,
-	// though there is a 16-bit limit to what #GDate will understand.
-	@(link_name = "g_date_valid_year")
-	g_date_valid_year :: proc(year: DateYear) -> b32 ---
 	@(link_name = "g_date_time_get_type")
 	date_time_get_type :: proc() -> c.size_t ---
 	// Creates a new #GDateTime corresponding to the given date and time in
@@ -14999,20 +14782,6 @@ foreign lib {
 	// [method@GLib.Dir.close] on it.
 	@(link_name = "g_dir_unref")
 	dir_unref :: proc(dir: ^Dir) ---
-	// Creates a subdirectory in the preferred directory for temporary
-	// files (as returned by g_get_tmp_dir()).
-	//
-	// @tmpl should be a string in the GLib file name encoding containing
-	// a sequence of six 'X' characters, as the parameter to g_mkstemp().
-	// However, unlike these functions, the template should only be a
-	// basename, no directory components are allowed. If template is
-	// %NULL, a default template is used.
-	//
-	// Note that in contrast to g_mkdtemp() (and mkdtemp()) @tmpl is not
-	// modified, and might thus be a read-only literal string.
-	// return transfer: full, nullable: false
-	@(link_name = "g_dir_make_tmp")
-	g_dir_make_tmp :: proc(tmpl: cstring, error_: ^^Error) -> cstring ---
 	@(link_name = "g_error_get_type")
 	error_get_type :: proc() -> c.size_t ---
 	// Creates a new #GError; unlike g_error_new(), @message is
@@ -15041,221 +14810,8 @@ foreign lib {
 	// a certain case, your code will still work.
 	@(link_name = "g_error_matches")
 	error_matches :: proc(error_: ^Error, domain: Quark, code: c.int) -> b32 ---
-	// This function registers an extended #GError domain.
-	// @error_type_name will be duplicated. Otherwise does the same as
-	// g_error_domain_register_static().
-	@(link_name = "g_error_domain_register")
-	g_error_domain_register :: proc(error_type_name: cstring, error_type_private_size: c.size_t, error_type_init: ErrorInitFunc, error_type_copy: ErrorCopyFunc, error_type_clear: ErrorClearFunc) -> Quark ---
-	// This function registers an extended #GError domain.
-	//
-	// @error_type_name should not be freed. @error_type_private_size must
-	// be greater than 0.
-	//
-	// @error_type_init receives an initialized #GError and should then initialize
-	// the private data.
-	//
-	// @error_type_copy is a function that receives both original and a copy
-	// #GError and should copy the fields of the private error data. The standard
-	// #GError fields are already handled.
-	//
-	// @error_type_clear receives the pointer to the error, and it should free the
-	// fields of the private error data. It should not free the struct itself though.
-	//
-	// Normally, it is better to use G_DEFINE_EXTENDED_ERROR(), as it
-	// already takes care of passing valid information to this function.
-	@(link_name = "g_error_domain_register_static")
-	g_error_domain_register_static :: proc(error_type_name: cstring, error_type_private_size: c.size_t, error_type_init: ErrorInitFunc, error_type_copy: ErrorCopyFunc, error_type_clear: ErrorClearFunc) -> Quark ---
 	@(link_name = "g_hash_table_get_type")
 	hash_table_get_type :: proc() -> c.size_t ---
-	// This is a convenience function for using a #GHashTable as a set.  It
-	// is equivalent to calling g_hash_table_replace() with @key as both the
-	// key and the value.
-	//
-	// In particular, this means that if @key already exists in the hash table, then
-	// the old copy of @key in the hash table is freed and @key replaces it in the
-	// table.
-	//
-	// When a hash table only ever contains keys that have themselves as the
-	// corresponding value it is able to be stored more efficiently.  See
-	// the discussion in the section description.
-	//
-	// Starting from GLib 2.40, this function returns a boolean value to
-	// indicate whether the newly added value was already in the hash table
-	// or not.
-	@(link_name = "g_hash_table_add")
-	g_hash_table_add :: proc(hash_table: ^HashTable, key: rawptr) -> b32 ---
-	// Checks if @key is in @hash_table.
-	@(link_name = "g_hash_table_contains")
-	g_hash_table_contains :: proc(hash_table: ^HashTable, key: rawptr) -> b32 ---
-	// Destroys all keys and values in the #GHashTable and decrements its
-	// reference count by 1. If keys and/or values are dynamically allocated,
-	// you should either free them first or create the #GHashTable with destroy
-	// notifiers using g_hash_table_new_full(). In the latter case the destroy
-	// functions you supplied will be called on all keys and values during the
-	// destruction phase.
-	@(link_name = "g_hash_table_destroy")
-	g_hash_table_destroy :: proc(hash_table: ^HashTable) ---
-	// Calls the given function for key/value pairs in the #GHashTable
-	// until @predicate returns %TRUE. The function is passed the key
-	// and value of each pair, and the given @user_data parameter. The
-	// hash table may not be modified while iterating over it (you can't
-	// add/remove items).
-	//
-	// Note, that hash tables are really only optimized for forward
-	// lookups, i.e. g_hash_table_lookup(). So code that frequently issues
-	// g_hash_table_find() or g_hash_table_foreach() (e.g. in the order of
-	// once per every entry in a hash table) should probably be reworked
-	// to use additional or different data structures for reverse lookups
-	// (keep in mind that an O(n) find/foreach operation issued for all n
-	// values in a hash table ends up needing O(n*n) operations).
-	// return transfer: none, nullable: true
-	@(link_name = "g_hash_table_find")
-	g_hash_table_find :: proc(hash_table: ^HashTable, predicate: HRFunc, user_data: rawptr) -> rawptr ---
-	// Calls the given function for each of the key/value pairs in the
-	// #GHashTable.  The function is passed the key and value of each
-	// pair, and the given @user_data parameter.  The hash table may not
-	// be modified while iterating over it (you can't add/remove
-	// items). To remove all items matching a predicate, use
-	// g_hash_table_foreach_remove().
-	//
-	// The order in which g_hash_table_foreach() iterates over the keys/values in
-	// the hash table is not defined.
-	//
-	// See g_hash_table_find() for performance caveats for linear
-	// order searches in contrast to g_hash_table_lookup().
-	@(link_name = "g_hash_table_foreach")
-	g_hash_table_foreach :: proc(hash_table: ^HashTable, func: HFunc, user_data: rawptr) ---
-	// Calls the given function for each key/value pair in the
-	// #GHashTable. If the function returns %TRUE, then the key/value
-	// pair is removed from the #GHashTable. If you supplied key or
-	// value destroy functions when creating the #GHashTable, they are
-	// used to free the memory allocated for the removed keys and values.
-	//
-	// See #GHashTableIter for an alternative way to loop over the
-	// key/value pairs in the hash table.
-	@(link_name = "g_hash_table_foreach_remove")
-	g_hash_table_foreach_remove :: proc(hash_table: ^HashTable, func: HRFunc, user_data: rawptr) -> c.uint ---
-	// Calls the given function for each key/value pair in the
-	// #GHashTable. If the function returns %TRUE, then the key/value
-	// pair is removed from the #GHashTable, but no key or value
-	// destroy functions are called.
-	//
-	// See #GHashTableIter for an alternative way to loop over the
-	// key/value pairs in the hash table.
-	@(link_name = "g_hash_table_foreach_steal")
-	g_hash_table_foreach_steal :: proc(hash_table: ^HashTable, func: HRFunc, user_data: rawptr) -> c.uint ---
-	// Inserts a new key and value into a #GHashTable.
-	//
-	// If the key already exists in the #GHashTable its current
-	// value is replaced with the new value. If you supplied a
-	// @value_destroy_func when creating the #GHashTable, the old
-	// value is freed using that function. If you supplied a
-	// @key_destroy_func when creating the #GHashTable, the passed
-	// key is freed using that function.
-	//
-	// Starting from GLib 2.40, this function returns a boolean value to
-	// indicate whether the newly added value was already in the hash table
-	// or not.
-	@(link_name = "g_hash_table_insert")
-	g_hash_table_insert :: proc(hash_table: ^HashTable, key: rawptr, value: rawptr) -> b32 ---
-	// Looks up a key in a #GHashTable. Note that this function cannot
-	// distinguish between a key that is not present and one which is present
-	// and has the value %NULL. If you need this distinction, use
-	// g_hash_table_lookup_extended().
-	// return transfer: none, nullable: true
-	@(link_name = "g_hash_table_lookup")
-	g_hash_table_lookup :: proc(hash_table: ^HashTable, key: rawptr) -> rawptr ---
-	// Looks up a key in the #GHashTable, returning the original key and the
-	// associated value and a #gboolean which is %TRUE if the key was found. This
-	// is useful if you need to free the memory allocated for the original key,
-	// for example before calling g_hash_table_remove().
-	//
-	// You can actually pass %NULL for @lookup_key to test
-	// whether the %NULL key exists, provided the hash and equal functions
-	// of @hash_table are %NULL-safe.
-	@(link_name = "g_hash_table_lookup_extended")
-	g_hash_table_lookup_extended :: proc(hash_table: ^HashTable, lookup_key: rawptr, orig_key: ^rawptr, value: ^rawptr) -> b32 ---
-	// Creates a new #GHashTable like g_hash_table_new_full() with a reference
-	// count of 1.
-	//
-	// It inherits the hash function, the key equal function, the key destroy function,
-	// as well as the value destroy function, from @other_hash_table.
-	//
-	// The returned hash table will be empty; it will not contain the keys
-	// or values from @other_hash_table.
-	// return transfer: full, nullable: false
-	@(link_name = "g_hash_table_new_similar")
-	g_hash_table_new_similar :: proc(other_hash_table: ^HashTable) -> ^HashTable ---
-	// Atomically increments the reference count of @hash_table by one.
-	// This function is MT-safe and may be called from any thread.
-	// return transfer: full, nullable: false
-	@(link_name = "g_hash_table_ref")
-	g_hash_table_ref :: proc(hash_table: ^HashTable) -> ^HashTable ---
-	// Removes a key and its associated value from a #GHashTable.
-	//
-	// If the #GHashTable was created using g_hash_table_new_full(), the
-	// key and value are freed using the supplied destroy functions, otherwise
-	// you have to make sure that any dynamically allocated values are freed
-	// yourself.
-	@(link_name = "g_hash_table_remove")
-	g_hash_table_remove :: proc(hash_table: ^HashTable, key: rawptr) -> b32 ---
-	// Removes all keys and their associated values from a #GHashTable.
-	//
-	// If the #GHashTable was created using g_hash_table_new_full(),
-	// the keys and values are freed using the supplied destroy functions,
-	// otherwise you have to make sure that any dynamically allocated
-	// values are freed yourself.
-	@(link_name = "g_hash_table_remove_all")
-	g_hash_table_remove_all :: proc(hash_table: ^HashTable) ---
-	// Inserts a new key and value into a #GHashTable similar to
-	// g_hash_table_insert(). The difference is that if the key
-	// already exists in the #GHashTable, it gets replaced by the
-	// new key. If you supplied a @value_destroy_func when creating
-	// the #GHashTable, the old value is freed using that function.
-	// If you supplied a @key_destroy_func when creating the
-	// #GHashTable, the old key is freed using that function.
-	//
-	// Starting from GLib 2.40, this function returns a boolean value to
-	// indicate whether the newly added value was already in the hash table
-	// or not.
-	@(link_name = "g_hash_table_replace")
-	g_hash_table_replace :: proc(hash_table: ^HashTable, key: rawptr, value: rawptr) -> b32 ---
-	// Returns the number of elements contained in the #GHashTable.
-	@(link_name = "g_hash_table_size")
-	g_hash_table_size :: proc(hash_table: ^HashTable) -> c.uint ---
-	// Removes a key and its associated value from a #GHashTable without
-	// calling the key and value destroy functions.
-	@(link_name = "g_hash_table_steal")
-	g_hash_table_steal :: proc(hash_table: ^HashTable, key: rawptr) -> b32 ---
-	// Removes all keys and their associated values from a #GHashTable
-	// without calling the key and value destroy functions.
-	@(link_name = "g_hash_table_steal_all")
-	g_hash_table_steal_all :: proc(hash_table: ^HashTable) ---
-	// Looks up a key in the #GHashTable, stealing the original key and the
-	// associated value and returning %TRUE if the key was found. If the key was
-	// not found, %FALSE is returned.
-	//
-	// If found, the stolen key and value are removed from the hash table without
-	// calling the key and value destroy functions, and ownership is transferred to
-	// the caller of this method, as with g_hash_table_steal(). That is the case
-	// regardless whether @stolen_key or @stolen_value output parameters are
-	// requested.
-	//
-	// You can pass %NULL for @lookup_key, provided the hash and equal functions
-	// of @hash_table are %NULL-safe.
-	//
-	// The dictionary implementation optimizes for having all values identical to
-	// their keys, for example by using g_hash_table_add(). Before 2.82, when
-	// stealing both the key and the value from such a dictionary, the value was
-	// %NULL. Since 2.82, the returned value and key will be the same.
-	@(link_name = "g_hash_table_steal_extended")
-	g_hash_table_steal_extended :: proc(hash_table: ^HashTable, lookup_key: rawptr, stolen_key: ^rawptr, stolen_value: ^rawptr) -> b32 ---
-	// Atomically decrements the reference count of @hash_table by one.
-	// If the reference count drops to 0, all keys and values will be
-	// destroyed, and all memory allocated by the hash table is released.
-	// This function is MT-safe and may be called from any thread.
-	@(link_name = "g_hash_table_unref")
-	g_hash_table_unref :: proc(hash_table: ^HashTable) ---
 	// Returns the #GHashTable associated with @iter.
 	@(link_name = "g_hash_table_iter_get_hash_table")
 	hash_table_iter_get_hash_table :: proc(iter: ^HashTableIter) -> ^HashTable ---
@@ -15384,31 +14940,6 @@ foreign lib {
 	// if the second id is greater than the first.
 	@(link_name = "g_hook_compare_ids")
 	hook_compare_ids :: proc(new_hook: ^Hook, sibling: ^Hook) -> c.int ---
-	// Destroys a #GHook, given its ID.
-	@(link_name = "g_hook_destroy")
-	g_hook_destroy :: proc(hook_list: ^HookList, hook_id: c.ulong) -> b32 ---
-	// Removes one #GHook from a #GHookList, marking it
-	// inactive and calling g_hook_unref() on it.
-	@(link_name = "g_hook_destroy_link")
-	g_hook_destroy_link :: proc(hook_list: ^HookList, hook: ^Hook) ---
-	// Calls the #GHookList @finalize_hook function if it exists,
-	// and frees the memory allocated for the #GHook.
-	@(link_name = "g_hook_free")
-	g_hook_free :: proc(hook_list: ^HookList, hook: ^Hook) ---
-	// Inserts a #GHook into a #GHookList, before a given #GHook.
-	@(link_name = "g_hook_insert_before")
-	g_hook_insert_before :: proc(hook_list: ^HookList, sibling: ^Hook, hook: ^Hook) ---
-	// Inserts a #GHook into a #GHookList, sorted by the given function.
-	@(link_name = "g_hook_insert_sorted")
-	g_hook_insert_sorted :: proc(hook_list: ^HookList, hook: ^Hook, func: HookCompareFunc) ---
-	// Prepends a #GHook on the start of a #GHookList.
-	@(link_name = "g_hook_prepend")
-	g_hook_prepend :: proc(hook_list: ^HookList, hook: ^Hook) ---
-	// Decrements the reference count of a #GHook.
-	// If the reference count falls to 0, the #GHook is removed
-	// from the #GHookList and g_hook_free() is called to free it.
-	@(link_name = "g_hook_unref")
-	g_hook_unref :: proc(hook_list: ^HookList, hook: ^Hook) ---
 	// Removes all the #GHook elements from a #GHookList.
 	@(link_name = "g_hook_list_clear")
 	hook_list_clear :: proc(hook_list: ^HookList) ---
@@ -15656,11 +15187,6 @@ foreign lib {
 	// This function cannot be called on a channel with %NULL encoding.
 	@(link_name = "g_io_channel_write_unichar")
 	io_channel_write_unichar :: proc(channel: ^IOChannel, thechar: rune, error_: ^^Error) -> IOStatus ---
-	// Converts an `errno` error number to a #GIOChannelError.
-	@(link_name = "g_io_channel_error_from_errno")
-	g_io_channel_error_from_errno :: proc(en: c.int) -> IOChannelError ---
-	@(link_name = "g_io_channel_error_quark")
-	g_io_channel_error_quark :: proc() -> Quark ---
 	@(link_name = "g_key_file_get_type")
 	key_file_get_type :: proc() -> c.size_t ---
 	// Creates a new empty [struct@GLib.KeyFile] object.
@@ -16105,12 +15631,6 @@ foreign lib {
 	// memory.
 	@(link_name = "g_key_file_unref")
 	key_file_unref :: proc(key_file: ^KeyFile) ---
-	@(link_name = "g_key_file_error_quark")
-	g_key_file_error_quark :: proc() -> Quark ---
-	@(link_name = "g_list_pop_allocator")
-	g_list_pop_allocator :: proc() ---
-	@(link_name = "g_list_push_allocator")
-	g_list_push_allocator :: proc(allocator: ^Allocator) ---
 	@(link_name = "g_main_context_get_type")
 	main_context_get_type :: proc() -> c.size_t ---
 	// Creates a new [struct@GLib.MainContext] structure.
@@ -16365,42 +15885,6 @@ foreign lib {
 	// ```
 	@(link_name = "g_main_context_wakeup")
 	main_context_wakeup :: proc(context_: ^MainContext) ---
-	// Returns the global-default main context.
-	//
-	// This is the main context
-	// used for main loop functions when a main loop is not explicitly
-	// specified, and corresponds to the ‘main’ main loop. See also
-	// [func@GLib.MainContext.get_thread_default].
-	@(link_name = "g_main_context_default")
-	g_main_context_default :: proc() -> ^MainContext ---
-	// Gets the thread-default main context for this thread.
-	//
-	// Asynchronous operations that want to be able to be run in contexts other than
-	// the default one should call this method or
-	// [func@GLib.MainContext.ref_thread_default] to get a
-	// [struct@GLib.MainContext] to add their [struct@GLib.Source]s to. (Note that
-	// even in single-threaded programs applications may sometimes want to
-	// temporarily push a non-default context, so it is not safe to assume that
-	// this will always return `NULL` if you are running in the default thread.)
-	//
-	// If you need to hold a reference on the context, use
-	// [func@GLib.MainContext.ref_thread_default] instead.
-	// return transfer: none, nullable: true
-	@(link_name = "g_main_context_get_thread_default")
-	g_main_context_get_thread_default :: proc() -> ^MainContext ---
-	// Gets a reference to the thread-default [struct@GLib.MainContext] for this
-	// thread
-	//
-	// This is the same as [func@GLib.MainContext.get_thread_default], but it also
-	// adds a reference to the returned main context with [method@GLib.MainContext.ref].
-	// In addition, unlike
-	// [func@GLib.MainContext.get_thread_default], if the thread-default context
-	// is the global-default context, this will return that
-	// [struct@GLib.MainContext] (with a ref added to it) rather than returning
-	// `NULL`.
-	// return transfer: full, nullable: false
-	@(link_name = "g_main_context_ref_thread_default")
-	g_main_context_ref_thread_default :: proc() -> ^MainContext ---
 	@(link_name = "g_main_loop_get_type")
 	main_loop_get_type :: proc() -> c.size_t ---
 	// Creates a new [struct@GLib.MainLoop] structure.
@@ -17151,8 +16635,6 @@ foreign lib {
 	mem_chunk_print :: proc(mem_chunk: ^MemChunk) ---
 	@(link_name = "g_mem_chunk_reset")
 	mem_chunk_reset :: proc(mem_chunk: ^MemChunk) ---
-	@(link_name = "g_mem_chunk_info")
-	g_mem_chunk_info :: proc() ---
 	// Gets the position of the first child of a #GNode
 	// which contains the given data.
 	@(link_name = "g_node_child_index")
@@ -17208,76 +16690,6 @@ foreign lib {
 	// Unlinks a #GNode from a tree, resulting in two separate trees.
 	@(link_name = "g_node_unlink")
 	node_unlink :: proc(node: ^Node) ---
-	@(link_name = "g_node_pop_allocator")
-	g_node_pop_allocator :: proc() ---
-	@(link_name = "g_node_push_allocator")
-	g_node_push_allocator :: proc(allocator: ^Allocator) ---
-	// Function to be called when starting a critical initialization
-	// section. The argument @location must point to a static
-	// 0-initialized variable that will be set to a value other than 0 at
-	// the end of the initialization section. In combination with
-	// g_once_init_leave() and the unique address @value_location, it can
-	// be ensured that an initialization section will be executed only once
-	// during a program's life time, and that concurrent threads are
-	// blocked until initialization completed. To be used in constructs
-	// like this:
-	//
-	// |[<!-- language="C" -->
-	//   static gsize initialization_value = 0;
-	//
-	//   if (g_once_init_enter (&initialization_value))
-	//     {
-	//       gsize setup_value = 42; // initialization code here
-	//
-	//       g_once_init_leave (&initialization_value, setup_value);
-	//     }
-	//
-	//   // use initialization_value here
-	// ]|
-	//
-	// While @location has a `volatile` qualifier, this is a historical artifact and
-	// the pointer passed to it should not be `volatile`.
-	@(link_name = "g_once_init_enter")
-	g_once_init_enter :: proc(location: ^rawptr) -> b32 ---
-	@(link_name = "g_once_init_enter_impl")
-	g_once_init_enter_impl :: proc(location: ^c.size_t) -> b32 ---
-	// This functions behaves in the same way as g_once_init_enter(), but can
-	// can be used to initialize pointers (or #guintptr) instead of #gsize.
-	//
-	// |[<!-- language="C" -->
-	//   static MyStruct *interesting_struct = NULL;
-	//
-	//   if (g_once_init_enter_pointer (&interesting_struct))
-	//     {
-	//       MyStruct *setup_value = allocate_my_struct (); // initialization code here
-	//
-	//       g_once_init_leave_pointer (&interesting_struct, g_steal_pointer (&setup_value));
-	//     }
-	//
-	//   // use interesting_struct here
-	// ]|
-	@(link_name = "g_once_init_enter_pointer")
-	g_once_init_enter_pointer :: proc(location: ^rawptr) -> b32 ---
-	// Counterpart to g_once_init_enter(). Expects a location of a static
-	// 0-initialized initialization variable, and an initialization value
-	// other than 0. Sets the variable to the initialization value, and
-	// releases concurrent threads blocking in g_once_init_enter() on this
-	// initialization variable.
-	//
-	// While @location has a `volatile` qualifier, this is a historical artifact and
-	// the pointer passed to it should not be `volatile`.
-	@(link_name = "g_once_init_leave")
-	g_once_init_leave :: proc(location: ^rawptr, result: c.size_t) ---
-	// Counterpart to g_once_init_enter_pointer(). Expects a location of a static
-	// `NULL`-initialized initialization variable, and an initialization value
-	// other than `NULL`. Sets the variable to the initialization value, and
-	// releases concurrent threads blocking in g_once_init_enter_pointer() on this
-	// initialization variable.
-	//
-	// This functions behaves in the same way as g_once_init_leave(), but
-	// can be used to initialize pointers (or #guintptr) instead of #gsize.
-	@(link_name = "g_once_init_leave_pointer")
-	g_once_init_leave_pointer :: proc(location: ^rawptr, result: rawptr) ---
 	// Adds a #GOptionGroup to the @context, so that parsing with @context
 	// will recognize the options in the group. Note that this will take
 	// ownership of the @group and thus the @group should not be freed.
@@ -17621,17 +17033,6 @@ foreign lib {
 	// return transfer: full, nullable: true
 	@(link_name = "g_path_buf_to_path")
 	path_buf_to_path :: proc(buf: ^PathBuf) -> cstring ---
-	// Compares two path buffers for equality and returns `TRUE`
-	// if they are equal.
-	//
-	// The paths inside the path buffers are not going to be normalized,
-	// so `X/Y/Z/A/..`, `X/./Y/Z` and `X/Y/Z` are not going to be considered
-	// equal.
-	//
-	// This function can be passed to g_hash_table_new() as the
-	// `key_equal_func` parameter.
-	@(link_name = "g_path_buf_equal")
-	g_path_buf_equal :: proc(v1: rawptr, v2: rawptr) -> b32 ---
 	@(link_name = "g_pattern_spec_get_type")
 	pattern_spec_get_type :: proc() -> c.size_t ---
 	// Compiles a pattern to a [type@GLib.PatternSpec].
@@ -18323,79 +17724,6 @@ foreign lib {
 	// to zero, it frees all the memory associated with the regex structure.
 	@(link_name = "g_regex_unref")
 	regex_unref :: proc(regex: ^Regex) ---
-	// Checks whether @replacement is a valid replacement string
-	// (see g_regex_replace()), i.e. that all escape sequences in
-	// it are valid.
-	//
-	// If @has_references is not %NULL then @replacement is checked
-	// for pattern references. For instance, replacement text 'foo\n'
-	// does not contain references and may be evaluated without information
-	// about actual match, but '\0\1' (whole match followed by first
-	// subpattern) requires valid #GMatchInfo object.
-	@(link_name = "g_regex_check_replacement")
-	g_regex_check_replacement :: proc(replacement: cstring, has_references: ^b32, error_: ^^Error) -> b32 ---
-	@(link_name = "g_regex_error_quark")
-	g_regex_error_quark :: proc() -> Quark ---
-	// Escapes the nul characters in @string to "\x00".  It can be used
-	// to compile a regex with embedded nul characters.
-	//
-	// For completeness, @length can be -1 for a nul-terminated string.
-	// In this case the output string will be of course equal to @string.
-	// return transfer: full, nullable: false
-	@(link_name = "g_regex_escape_nul")
-	g_regex_escape_nul :: proc(string_: cstring, length: c.int) -> cstring ---
-	// Escapes the special characters used for regular expressions
-	// in @string, for instance "a.b*c" becomes "a\.b\*c". This
-	// function is useful to dynamically generate regular expressions.
-	//
-	// @string can contain nul characters that are replaced with "\0",
-	// in this case remember to specify the correct length of @string
-	// in @length.
-	// return transfer: full, nullable: false
-	@(link_name = "g_regex_escape_string")
-	g_regex_escape_string :: proc(string_: cstring, length: c.int) -> cstring ---
-	// Scans for a match in @string for @pattern.
-	//
-	// This function is equivalent to g_regex_match() but it does not
-	// require to compile the pattern with g_regex_new(), avoiding some
-	// lines of code when you need just to do a match without extracting
-	// substrings, capture counts, and so on.
-	//
-	// If this function is to be called on the same @pattern more than
-	// once, it's more efficient to compile the pattern once with
-	// g_regex_new() and then use g_regex_match().
-	@(link_name = "g_regex_match_simple")
-	g_regex_match_simple :: proc(pattern: cstring, string_: cstring, compile_options: RegexCompileFlags, match_options: RegexMatchFlags) -> b32 ---
-	// Breaks the string on the pattern, and returns an array of
-	// the tokens. If the pattern contains capturing parentheses,
-	// then the text for each of the substrings will also be returned.
-	// If the pattern does not match anywhere in the string, then the
-	// whole string is returned as the first token.
-	//
-	// This function is equivalent to g_regex_split() but it does
-	// not require to compile the pattern with g_regex_new(), avoiding
-	// some lines of code when you need just to do a split without
-	// extracting substrings, capture counts, and so on.
-	//
-	// If this function is to be called on the same @pattern more than
-	// once, it's more efficient to compile the pattern once with
-	// g_regex_new() and then use g_regex_split().
-	//
-	// As a special case, the result of splitting the empty string ""
-	// is an empty vector, not a vector containing a single string.
-	// The reason for this special case is that being able to represent
-	// an empty vector is typically more useful than consistent handling
-	// of empty elements. If you do need to represent empty elements,
-	// you'll need to check for the empty string before calling this
-	// function.
-	//
-	// A pattern that can match empty strings splits @string into
-	// separate characters wherever it matches the empty string between
-	// characters. For example splitting "ab c" using as a separator
-	// "\s*", you will get "a", "b" and "c".
-	// return transfer: full, nullable: false
-	@(link_name = "g_regex_split_simple")
-	g_regex_split_simple :: proc(pattern: cstring, string_: cstring, compile_options: RegexCompileFlags, match_options: RegexMatchFlags) -> [^]cstring ---
 	// Returns the number of tuples in a #GRelation that have the given
 	// value in the given field.
 	@(link_name = "g_relation_count")
@@ -18413,10 +17741,6 @@ foreign lib {
 	// the indexes. It is for debugging.
 	@(link_name = "g_relation_print")
 	relation_print :: proc(relation: ^Relation) ---
-	@(link_name = "g_slist_pop_allocator")
-	g_slist_pop_allocator :: proc() ---
-	@(link_name = "g_slist_push_allocator")
-	g_slist_push_allocator :: proc(allocator: ^Allocator) ---
 	// Returns the current line in the input stream (counting
 	// from 1). This is the line of the last token parsed via
 	// g_scanner_get_next_token().
@@ -18645,87 +17969,6 @@ foreign lib {
 	// iterator comes before the first.
 	@(link_name = "g_sequence_sort_iter")
 	sequence_sort_iter :: proc(seq: ^Sequence, cmp_func: SequenceIterCompareFunc, cmp_data: rawptr) ---
-	// Calls @func for each item in the range (@begin, @end) passing
-	// @user_data to the function. @func must not modify the sequence
-	// itself.
-	@(link_name = "g_sequence_foreach_range")
-	g_sequence_foreach_range :: proc(begin: ^SequenceIter, end: ^SequenceIter, func: Func, user_data: rawptr) ---
-	// Returns the data that @iter points to.
-	// return transfer: none, nullable: true
-	@(link_name = "g_sequence_get")
-	g_sequence_get :: proc(iter: ^SequenceIter) -> rawptr ---
-	// Inserts a new item just before the item pointed to by @iter.
-	@(link_name = "g_sequence_insert_before")
-	g_sequence_insert_before :: proc(iter: ^SequenceIter, data: rawptr) -> ^SequenceIter ---
-	// Moves the item pointed to by @src to the position indicated by @dest.
-	// After calling this function @dest will point to the position immediately
-	// after @src. It is allowed for @src and @dest to point into different
-	// sequences.
-	@(link_name = "g_sequence_move")
-	g_sequence_move :: proc(src: ^SequenceIter, dest: ^SequenceIter) ---
-	// Inserts the (@begin, @end) range at the destination pointed to by @dest.
-	// The @begin and @end iters must point into the same sequence. It is
-	// allowed for @dest to point to a different sequence than the one pointed
-	// into by @begin and @end.
-	//
-	// If @dest is %NULL, the range indicated by @begin and @end is
-	// removed from the sequence. If @dest points to a place within
-	// the (@begin, @end) range, the range does not move.
-	@(link_name = "g_sequence_move_range")
-	g_sequence_move_range :: proc(dest: ^SequenceIter, begin: ^SequenceIter, end: ^SequenceIter) ---
-	// Finds an iterator somewhere in the range (@begin, @end). This
-	// iterator will be close to the middle of the range, but is not
-	// guaranteed to be exactly in the middle.
-	//
-	// The @begin and @end iterators must both point to the same sequence
-	// and @begin must come before or be equal to @end in the sequence.
-	@(link_name = "g_sequence_range_get_midpoint")
-	g_sequence_range_get_midpoint :: proc(begin: ^SequenceIter, end: ^SequenceIter) -> ^SequenceIter ---
-	// Removes the item pointed to by @iter. It is an error to pass the
-	// end iterator to this function.
-	//
-	// If the sequence has a data destroy function associated with it, this
-	// function is called on the data for the removed item.
-	@(link_name = "g_sequence_remove")
-	g_sequence_remove :: proc(iter: ^SequenceIter) ---
-	// Removes all items in the (@begin, @end) range.
-	//
-	// If the sequence has a data destroy function associated with it, this
-	// function is called on the data for the removed items.
-	@(link_name = "g_sequence_remove_range")
-	g_sequence_remove_range :: proc(begin: ^SequenceIter, end: ^SequenceIter) ---
-	// Changes the data for the item pointed to by @iter to be @data. If
-	// the sequence has a data destroy function associated with it, that
-	// function is called on the existing data that @iter pointed to.
-	@(link_name = "g_sequence_set")
-	g_sequence_set :: proc(iter: ^SequenceIter, data: rawptr) ---
-	// Moves the data pointed to by @iter to a new position as indicated by
-	// @cmp_func. This
-	// function should be called for items in a sequence already sorted according
-	// to @cmp_func whenever some aspect of an item changes so that @cmp_func
-	// may return different values for that item.
-	//
-	// @cmp_func is called with two items of the @seq, and @cmp_data.
-	// It should return 0 if the items are equal, a negative value if
-	// the first item comes before the second, and a positive value if
-	// the second item comes before the first.
-	@(link_name = "g_sequence_sort_changed")
-	g_sequence_sort_changed :: proc(iter: ^SequenceIter, cmp_func: CompareDataFunc, cmp_data: rawptr) ---
-	// Like g_sequence_sort_changed(), but uses
-	// a #GSequenceIterCompareFunc instead of a #GCompareDataFunc as
-	// the compare function.
-	//
-	// @iter_cmp is called with two iterators pointing into the #GSequence that
-	// @iter points into. It should
-	// return 0 if the iterators are equal, a negative value if the first
-	// iterator comes before the second, and a positive value if the second
-	// iterator comes before the first.
-	@(link_name = "g_sequence_sort_changed_iter")
-	g_sequence_sort_changed_iter :: proc(iter: ^SequenceIter, iter_cmp: SequenceIterCompareFunc, cmp_data: rawptr) ---
-	// Swaps the items pointed to by @a and @b. It is allowed for @a and @b
-	// to point into difference sequences.
-	@(link_name = "g_sequence_swap")
-	g_sequence_swap :: proc(a: ^SequenceIter, b: ^SequenceIter) ---
 	// Returns a negative number if @a comes before @b, 0 if they are equal,
 	// and a positive number if @a comes after @b.
 	//
@@ -19236,61 +18479,6 @@ foreign lib {
 	// memory will be destroyed.
 	@(link_name = "g_source_unref")
 	source_unref :: proc(source: ^Source) ---
-	// Removes the source with the given ID from the default main context.
-	//
-	// You must
-	// use [method@GLib.Source.destroy] for sources added to a non-default main context.
-	//
-	// The ID of a [struct@GLib.Source] is given by [method@GLib.Source.get_id], or will be
-	// returned by the functions [method@GLib.Source.attach], [func@GLib.idle_add],
-	// [func@GLib.idle_add_full], [func@GLib.timeout_add],
-	// [func@GLib.timeout_add_full], [func@GLib.child_watch_add],
-	// [func@GLib.child_watch_add_full], [func@GLib.io_add_watch], and
-	// [func@GLib.io_add_watch_full].
-	//
-	// It is a programmer error to attempt to remove a non-existent source.
-	//
-	// More specifically: source IDs can be reissued after a source has been
-	// destroyed and therefore it is never valid to use this function with a
-	// source ID which may have already been removed.  An example is when
-	// scheduling an idle to run in another thread with [func@GLib.idle_add]: the
-	// idle may already have run and been removed by the time this function
-	// is called on its (now invalid) source ID.  This source ID may have
-	// been reissued, leading to the operation being performed against the
-	// wrong source.
-	@(link_name = "g_source_remove")
-	g_source_remove :: proc(tag: c.uint) -> b32 ---
-	// Removes a source from the default main loop context given the
-	// source functions and user data.
-	//
-	// If multiple sources exist with the same source functions and user data, only
-	// one will be destroyed.
-	@(link_name = "g_source_remove_by_funcs_user_data")
-	g_source_remove_by_funcs_user_data :: proc(funcs: ^SourceFuncs, user_data: rawptr) -> b32 ---
-	// Removes a source from the default main loop context given the user
-	// data for the callback.
-	//
-	// If multiple sources exist with the same user data, only one will be destroyed.
-	@(link_name = "g_source_remove_by_user_data")
-	g_source_remove_by_user_data :: proc(user_data: rawptr) -> b32 ---
-	// Sets the name of a source using its ID.
-	//
-	// This is a convenience utility to set source names from the return
-	// value of [func@GLib.idle_add], [func@GLib.timeout_add], etc.
-	//
-	// It is a programmer error to attempt to set the name of a non-existent
-	// source.
-	//
-	// More specifically: source IDs can be reissued after a source has been
-	// destroyed and therefore it is never valid to use this function with a
-	// source ID which may have already been removed.  An example is when
-	// scheduling an idle to run in another thread with [func@GLib.idle_add]: the
-	// idle may already have run and been removed by the time this function
-	// is called on its (now invalid) source ID.  This source ID may have
-	// been reissued, leading to the operation being performed against the
-	// wrong source.
-	@(link_name = "g_source_set_name_by_id")
-	g_source_set_name_by_id :: proc(tag: c.uint, name: cstring) ---
 	@(link_name = "g_static_mutex_get_mutex_impl")
 	static_mutex_get_mutex_impl :: proc(mutex: ^StaticMutex) -> ^Mutex ---
 	@(link_name = "g_gstring_get_type")
@@ -19717,40 +18905,6 @@ foreign lib {
 	// if you don't need it anymore.
 	@(link_name = "g_thread_unref")
 	thread_unref :: proc(thread: ^Thread) ---
-	@(link_name = "g_thread_error_quark")
-	g_thread_error_quark :: proc() -> Quark ---
-	// Terminates the current thread.
-	//
-	// If another thread is waiting for us using g_thread_join() then the
-	// waiting thread will be woken up and get @retval as the return value
-	// of g_thread_join().
-	//
-	// Calling g_thread_exit() with a parameter @retval is equivalent to
-	// returning @retval from the function @func, as given to g_thread_new().
-	//
-	// You must only call g_thread_exit() from a thread that you created
-	// yourself with g_thread_new() or related APIs. You must not call
-	// this function from a thread created with another threading library
-	// or or from within a #GThreadPool.
-	@(link_name = "g_thread_exit")
-	g_thread_exit :: proc(retval: rawptr) ---
-	// This function returns the #GThread corresponding to the
-	// current thread. Note that this function does not increase
-	// the reference count of the returned struct.
-	//
-	// This function will return a #GThread even for threads that
-	// were not created by GLib (i.e. those created by other threading
-	// APIs). This may be useful for thread identification purposes
-	// (i.e. comparisons) but you must not use GLib functions (such
-	// as g_thread_join()) on these threads.
-	@(link_name = "g_thread_self")
-	g_thread_self :: proc() -> ^Thread ---
-	// Causes the calling thread to voluntarily relinquish the CPU, so
-	// that other threads can run.
-	//
-	// This function is often used as a method to make busy wait less evil.
-	@(link_name = "g_thread_yield")
-	g_thread_yield :: proc() ---
 	// Frees all resources allocated for @pool.
 	//
 	// If @immediate is %TRUE, no new task is processed for @pool.
@@ -19818,43 +18972,6 @@ foreign lib {
 	// Returns the number of tasks still unprocessed in @pool.
 	@(link_name = "g_thread_pool_unprocessed")
 	thread_pool_unprocessed :: proc(pool: ^ThreadPool) -> c.uint ---
-	// This function will return the maximum @interval that a
-	// thread will wait in the thread pool for new tasks before
-	// being stopped.
-	//
-	// If this function returns 0, threads waiting in the thread
-	// pool for new work are not stopped.
-	@(link_name = "g_thread_pool_get_max_idle_time")
-	g_thread_pool_get_max_idle_time :: proc() -> c.uint ---
-	// Returns the maximal allowed number of unused threads.
-	@(link_name = "g_thread_pool_get_max_unused_threads")
-	g_thread_pool_get_max_unused_threads :: proc() -> c.int ---
-	// Returns the number of currently unused threads.
-	@(link_name = "g_thread_pool_get_num_unused_threads")
-	g_thread_pool_get_num_unused_threads :: proc() -> c.uint ---
-	// This function will set the maximum @interval that a thread
-	// waiting in the pool for new tasks can be idle for before
-	// being stopped. This function is similar to calling
-	// g_thread_pool_stop_unused_threads() on a regular timeout,
-	// except this is done on a per thread basis.
-	//
-	// By setting @interval to 0, idle threads will not be stopped.
-	//
-	// The default value is 15000 (15 seconds).
-	@(link_name = "g_thread_pool_set_max_idle_time")
-	g_thread_pool_set_max_idle_time :: proc(interval: c.uint) ---
-	// Sets the maximal number of unused threads to @max_threads.
-	// If @max_threads is -1, no limit is imposed on the number
-	// of unused threads.
-	//
-	// The default value is 8 since GLib 2.84. Previously the default value was 2.
-	@(link_name = "g_thread_pool_set_max_unused_threads")
-	g_thread_pool_set_max_unused_threads :: proc(max_threads: c.int) ---
-	// Stops all currently unused threads. This does not change the
-	// maximal number of unused threads. This function can be used to
-	// regularly stop all unused threads e.g. from g_timeout_add().
-	@(link_name = "g_thread_pool_stop_unused_threads")
-	g_thread_pool_stop_unused_threads :: proc() ---
 	// Adds the given number of microseconds to @time_. @microseconds can
 	// also be negative to decrease the value of @time_.
 	@(link_name = "g_time_val_add")
@@ -19896,25 +19013,6 @@ foreign lib {
 	// return transfer: full, nullable: true
 	@(link_name = "g_time_val_to_iso8601")
 	time_val_to_iso8601 :: proc(time_: ^TimeVal) -> cstring ---
-	// Converts a string containing an ISO 8601 encoded date and time
-	// to a #GTimeVal and puts it into @time_.
-	//
-	// @iso_date must include year, month, day, hours, minutes, and
-	// seconds. It can optionally include fractions of a second and a time
-	// zone indicator. (In the absence of any time zone indication, the
-	// timestamp is assumed to be in local time.)
-	//
-	// Any leading or trailing space in @iso_date is ignored.
-	//
-	// This function was deprecated, along with #GTimeVal itself, in GLib 2.62.
-	// Equivalent functionality is available using code like:
-	// |[
-	// GDateTime *dt = g_date_time_new_from_iso8601 (iso8601_string, NULL);
-	// gint64 time_val = g_date_time_to_unix (dt);
-	// g_date_time_unref (dt);
-	// ]|
-	@(link_name = "g_time_val_from_iso8601")
-	g_time_val_from_iso8601 :: proc(iso_date: cstring, time_: ^TimeVal) -> b32 ---
 	@(link_name = "g_time_zone_get_type")
 	time_zone_get_type :: proc() -> c.size_t ---
 	// A version of g_time_zone_new_identifier() which returns the UTC time zone
@@ -20137,24 +19235,6 @@ foreign lib {
 	// difference between this end time and the start time.
 	@(link_name = "g_timer_stop")
 	timer_stop :: proc(timer: ^Timer) ---
-	// Returns the height of a #GTrashStack.
-	//
-	// Note that execution of this function is of O(N) complexity
-	// where N denotes the number of items on the stack.
-	@(link_name = "g_trash_stack_height")
-	g_trash_stack_height :: proc(stack_p: ^^TrashStack) -> c.uint ---
-	// Returns the element at the top of a #GTrashStack
-	// which may be %NULL.
-	// return transfer: none, nullable: true
-	@(link_name = "g_trash_stack_peek")
-	g_trash_stack_peek :: proc(stack_p: ^^TrashStack) -> rawptr ---
-	// Pops a piece of memory off a #GTrashStack.
-	// return transfer: none, nullable: true
-	@(link_name = "g_trash_stack_pop")
-	g_trash_stack_pop :: proc(stack_p: ^^TrashStack) -> rawptr ---
-	// Pushes a piece of memory onto a #GTrashStack.
-	@(link_name = "g_trash_stack_push")
-	g_trash_stack_push :: proc(stack_p: ^^TrashStack, data_p: rawptr) ---
 	@(link_name = "g_tree_get_type")
 	tree_get_type :: proc() -> c.size_t ---
 	// Creates a new #GTree like g_tree_new() and allows to specify functions
@@ -20474,237 +19554,6 @@ foreign lib {
 	// return transfer: full, nullable: false
 	@(link_name = "g_uri_to_string_partial")
 	uri_to_string_partial :: proc(uri: ^Uri, flags: UriHideFlags) -> cstring ---
-	// Creates a new #GUri from the given components according to @flags.
-	//
-	// See also g_uri_build_with_user(), which allows specifying the
-	// components of the "userinfo" separately.
-	// return transfer: full, nullable: false
-	@(link_name = "g_uri_build")
-	g_uri_build :: proc(flags: UriFlags, scheme: cstring, userinfo: cstring, host: cstring, port: c.int, path: cstring, query: cstring, fragment: cstring) -> ^Uri ---
-	// Creates a new #GUri from the given components according to @flags
-	// (%G_URI_FLAGS_HAS_PASSWORD is added unconditionally). The @flags must be
-	// coherent with the passed values, in particular use `%`-encoded values with
-	// %G_URI_FLAGS_ENCODED.
-	//
-	// In contrast to g_uri_build(), this allows specifying the components
-	// of the ‘userinfo’ field separately. Note that @user must be non-%NULL
-	// if either @password or @auth_params is non-%NULL.
-	// return transfer: full, nullable: false
-	@(link_name = "g_uri_build_with_user")
-	g_uri_build_with_user :: proc(flags: UriFlags, scheme: cstring, user: cstring, password: cstring, auth_params: cstring, host: cstring, port: c.int, path: cstring, query: cstring, fragment: cstring) -> ^Uri ---
-	@(link_name = "g_uri_error_quark")
-	g_uri_error_quark :: proc() -> Quark ---
-	// Escapes arbitrary data for use in a URI.
-	//
-	// Normally all characters that are not ‘unreserved’ (i.e. ASCII
-	// alphanumerical characters plus dash, dot, underscore and tilde) are
-	// escaped. But if you specify characters in @reserved_chars_allowed
-	// they are not escaped. This is useful for the ‘reserved’ characters
-	// in the URI specification, since those are allowed unescaped in some
-	// portions of a URI.
-	//
-	// Though technically incorrect, this will also allow escaping nul
-	// bytes as `%``00`.
-	// return transfer: full, nullable: false
-	@(link_name = "g_uri_escape_bytes")
-	g_uri_escape_bytes :: proc(unescaped: [^]u8, length: c.size_t, reserved_chars_allowed: cstring) -> cstring ---
-	// Escapes a string for use in a URI.
-	//
-	// Normally all characters that are not "unreserved" (i.e. ASCII
-	// alphanumerical characters plus dash, dot, underscore and tilde) are
-	// escaped. But if you specify characters in @reserved_chars_allowed
-	// they are not escaped. This is useful for the "reserved" characters
-	// in the URI specification, since those are allowed unescaped in some
-	// portions of a URI.
-	// return transfer: full, nullable: false
-	@(link_name = "g_uri_escape_string")
-	g_uri_escape_string :: proc(unescaped: cstring, reserved_chars_allowed: cstring, allow_utf8: b32) -> cstring ---
-	// Parses @uri_string according to @flags, to determine whether it is a valid
-	// [absolute URI](#relative-and-absolute-uris), i.e. it does not need to be resolved
-	// relative to another URI using g_uri_parse_relative().
-	//
-	// If it’s not a valid URI, an error is returned explaining how it’s invalid.
-	//
-	// See g_uri_split(), and the definition of #GUriFlags, for more
-	// information on the effect of @flags.
-	@(link_name = "g_uri_is_valid")
-	g_uri_is_valid :: proc(uri_string: cstring, flags: UriFlags, error_: ^^Error) -> b32 ---
-	// Joins the given components together according to @flags to create
-	// an absolute URI string. @path may not be %NULL (though it may be the empty
-	// string).
-	//
-	// When @host is present, @path must either be empty or begin with a slash (`/`)
-	// character. When @host is not present, @path cannot begin with two slash
-	// characters (`//`). See
-	// [RFC 3986, section 3](https://tools.ietf.org/html/rfc3986#section-3).
-	//
-	// See also g_uri_join_with_user(), which allows specifying the
-	// components of the ‘userinfo’ separately.
-	//
-	// %G_URI_FLAGS_HAS_PASSWORD and %G_URI_FLAGS_HAS_AUTH_PARAMS are ignored if set
-	// in @flags.
-	// return transfer: full, nullable: false
-	@(link_name = "g_uri_join")
-	g_uri_join :: proc(flags: UriFlags, scheme: cstring, userinfo: cstring, host: cstring, port: c.int, path: cstring, query: cstring, fragment: cstring) -> cstring ---
-	// Joins the given components together according to @flags to create
-	// an absolute URI string. @path may not be %NULL (though it may be the empty
-	// string).
-	//
-	// In contrast to g_uri_join(), this allows specifying the components
-	// of the ‘userinfo’ separately. It otherwise behaves the same.
-	//
-	// %G_URI_FLAGS_HAS_PASSWORD and %G_URI_FLAGS_HAS_AUTH_PARAMS are ignored if set
-	// in @flags.
-	// return transfer: full, nullable: false
-	@(link_name = "g_uri_join_with_user")
-	g_uri_join_with_user :: proc(flags: UriFlags, scheme: cstring, user: cstring, password: cstring, auth_params: cstring, host: cstring, port: c.int, path: cstring, query: cstring, fragment: cstring) -> cstring ---
-	// Splits an URI list conforming to the text/uri-list
-	// mime type defined in RFC 2483 into individual URIs,
-	// discarding any comments. The URIs are not validated.
-	// return transfer: full, nullable: false
-	@(link_name = "g_uri_list_extract_uris")
-	g_uri_list_extract_uris :: proc(uri_list: cstring) -> [^]cstring ---
-	// Parses @uri_string according to @flags. If the result is not a
-	// valid [absolute URI](#relative-and-absolute-uris), it will be discarded, and an
-	// error returned.
-	// return transfer: full, nullable: false
-	@(link_name = "g_uri_parse")
-	g_uri_parse :: proc(uri_string: cstring, flags: UriFlags, error_: ^^Error) -> ^Uri ---
-	// Many URI schemes include one or more attribute/value pairs as part of the URI
-	// value. This method can be used to parse them into a hash table. When an
-	// attribute has multiple occurrences, the last value is the final returned
-	// value. If you need to handle repeated attributes differently, use
-	// #GUriParamsIter.
-	//
-	// The @params string is assumed to still be `%`-encoded, but the returned
-	// values will be fully decoded. (Thus it is possible that the returned values
-	// may contain `=` or @separators, if the value was encoded in the input.)
-	// Invalid `%`-encoding is treated as with the %G_URI_FLAGS_PARSE_RELAXED
-	// rules for g_uri_parse(). (However, if @params is the path or query string
-	// from a #GUri that was parsed without %G_URI_FLAGS_PARSE_RELAXED and
-	// %G_URI_FLAGS_ENCODED, then you already know that it does not contain any
-	// invalid encoding.)
-	//
-	// %G_URI_PARAMS_WWW_FORM is handled as documented for g_uri_params_iter_init().
-	//
-	// If %G_URI_PARAMS_CASE_INSENSITIVE is passed to @flags, attributes will be
-	// compared case-insensitively, so a params string `attr=123&Attr=456` will only
-	// return a single attribute–value pair, `Attr=456`. Case will be preserved in
-	// the returned attributes.
-	//
-	// If @params cannot be parsed (for example, it contains two @separators
-	// characters in a row), then @error is set and %NULL is returned.
-	// return transfer: full, nullable: false
-	@(link_name = "g_uri_parse_params")
-	g_uri_parse_params :: proc(params: cstring, length: c.ssize_t, separators: cstring, flags: UriParamsFlags, error_: ^^Error) -> ^HashTable ---
-	// Gets the scheme portion of a URI string.
-	// [RFC 3986](https://tools.ietf.org/html/rfc3986#section-3) decodes the scheme
-	// as:
-	// |[
-	// URI = scheme ":" hier-part [ "?" query ] [ "#" fragment ]
-	// ]|
-	// Common schemes include `file`, `https`, `svn+ssh`, etc.
-	// return transfer: full, nullable: true
-	@(link_name = "g_uri_parse_scheme")
-	g_uri_parse_scheme :: proc(uri: cstring) -> cstring ---
-	// Gets the scheme portion of a URI string.
-	// [RFC 3986](https://tools.ietf.org/html/rfc3986#section-3) decodes the scheme
-	// as:
-	// |[
-	// URI = scheme ":" hier-part [ "?" query ] [ "#" fragment ]
-	// ]|
-	// Common schemes include `file`, `https`, `svn+ssh`, etc.
-	//
-	// Unlike g_uri_parse_scheme(), the returned scheme is normalized to
-	// all-lowercase and does not need to be freed.
-	// return transfer: none, nullable: true
-	@(link_name = "g_uri_peek_scheme")
-	g_uri_peek_scheme :: proc(uri: cstring) -> cstring ---
-	// Parses @uri_ref according to @flags and, if it is a
-	// [relative URI](#relative-and-absolute-uris), resolves it relative to
-	// @base_uri_string. If the result is not a valid absolute URI, it will be
-	// discarded, and an error returned.
-	//
-	// (If @base_uri_string is %NULL, this just returns @uri_ref, or
-	// %NULL if @uri_ref is invalid or not absolute.)
-	// return transfer: full, nullable: false
-	@(link_name = "g_uri_resolve_relative")
-	g_uri_resolve_relative :: proc(base_uri_string: cstring, uri_ref: cstring, flags: UriFlags, error_: ^^Error) -> cstring ---
-	// Parses @uri_ref (which can be an
-	// [absolute or relative URI](#relative-and-absolute-uris)) according to @flags, and
-	// returns the pieces. Any component that doesn't appear in @uri_ref will be
-	// returned as %NULL (but note that all URIs always have a path component,
-	// though it may be the empty string).
-	//
-	// If @flags contains %G_URI_FLAGS_ENCODED, then `%`-encoded characters in
-	// @uri_ref will remain encoded in the output strings. (If not,
-	// then all such characters will be decoded.) Note that decoding will
-	// only work if the URI components are ASCII or UTF-8, so you will
-	// need to use %G_URI_FLAGS_ENCODED if they are not.
-	//
-	// Note that the %G_URI_FLAGS_HAS_PASSWORD and
-	// %G_URI_FLAGS_HAS_AUTH_PARAMS @flags are ignored by g_uri_split(),
-	// since it always returns only the full userinfo; use
-	// g_uri_split_with_user() if you want it split up.
-	@(link_name = "g_uri_split")
-	g_uri_split :: proc(uri_ref: cstring, flags: UriFlags, scheme: ^cstring, userinfo: ^cstring, host: ^cstring, port: ^c.int, path: ^cstring, query: ^cstring, fragment: ^cstring, error_: ^^Error) -> b32 ---
-	// Parses @uri_string (which must be an [absolute URI](#relative-and-absolute-uris))
-	// according to @flags, and returns the pieces relevant to connecting to a host.
-	// See the documentation for g_uri_split() for more details; this is
-	// mostly a wrapper around that function with simpler arguments.
-	// However, it will return an error if @uri_string is a relative URI,
-	// or does not contain a hostname component.
-	@(link_name = "g_uri_split_network")
-	g_uri_split_network :: proc(uri_string: cstring, flags: UriFlags, scheme: ^cstring, host: ^cstring, port: ^c.int, error_: ^^Error) -> b32 ---
-	// Parses @uri_ref (which can be an
-	// [absolute or relative URI](#relative-and-absolute-uris)) according to @flags, and
-	// returns the pieces. Any component that doesn't appear in @uri_ref will be
-	// returned as %NULL (but note that all URIs always have a path component,
-	// though it may be the empty string).
-	//
-	// See g_uri_split(), and the definition of #GUriFlags, for more
-	// information on the effect of @flags. Note that @password will only
-	// be parsed out if @flags contains %G_URI_FLAGS_HAS_PASSWORD, and
-	// @auth_params will only be parsed out if @flags contains
-	// %G_URI_FLAGS_HAS_AUTH_PARAMS.
-	@(link_name = "g_uri_split_with_user")
-	g_uri_split_with_user :: proc(uri_ref: cstring, flags: UriFlags, scheme: ^cstring, user: ^cstring, password: ^cstring, auth_params: ^cstring, host: ^cstring, port: ^c.int, path: ^cstring, query: ^cstring, fragment: ^cstring, error_: ^^Error) -> b32 ---
-	// Unescapes a segment of an escaped string as binary data.
-	//
-	// Note that in contrast to g_uri_unescape_string(), this does allow
-	// nul bytes to appear in the output.
-	//
-	// If any of the characters in @illegal_characters appears as an escaped
-	// character in @escaped_string, then that is an error and %NULL will be
-	// returned. This is useful if you want to avoid for instance having a slash
-	// being expanded in an escaped path element, which might confuse pathname
-	// handling.
-	// return transfer: full, nullable: false
-	@(link_name = "g_uri_unescape_bytes")
-	g_uri_unescape_bytes :: proc(escaped_string: cstring, length: c.ssize_t, illegal_characters: cstring, error_: ^^Error) -> ^Bytes ---
-	// Unescapes a segment of an escaped string.
-	//
-	// If any of the characters in @illegal_characters or the NUL
-	// character appears as an escaped character in @escaped_string, then
-	// that is an error and %NULL will be returned. This is useful if you
-	// want to avoid for instance having a slash being expanded in an
-	// escaped path element, which might confuse pathname handling.
-	//
-	// Note: `NUL` byte is not accepted in the output, in contrast to
-	// g_uri_unescape_bytes().
-	// return transfer: full, nullable: true
-	@(link_name = "g_uri_unescape_segment")
-	g_uri_unescape_segment :: proc(escaped_string: cstring, escaped_string_end: cstring, illegal_characters: cstring) -> cstring ---
-	// Unescapes a whole escaped string.
-	//
-	// If any of the characters in @illegal_characters or the NUL
-	// character appears as an escaped character in @escaped_string, then
-	// that is an error and %NULL will be returned. This is useful if you
-	// want to avoid for instance having a slash being expanded in an
-	// escaped path element, which might confuse pathname handling.
-	// return transfer: full, nullable: true
-	@(link_name = "g_uri_unescape_string")
-	g_uri_unescape_string :: proc(escaped_string: cstring, illegal_characters: cstring) -> cstring ---
 	// Initializes an attribute/value pair iterator.
 	//
 	// The iterator keeps pointers to the @params and @separators arguments, those
@@ -21502,100 +20351,6 @@ foreign lib {
 	// drops to 0, the memory used by the variant is freed.
 	@(link_name = "g_variant_unref")
 	variant_unref :: proc(value: ^Variant) ---
-	// Determines if a given string is a valid D-Bus object path.  You
-	// should ensure that a string is a valid D-Bus object path before
-	// passing it to g_variant_new_object_path().
-	//
-	// A valid object path starts with `/` followed by zero or more
-	// sequences of characters separated by `/` characters.  Each sequence
-	// must contain only the characters `[A-Z][a-z][0-9]_`.  No sequence
-	// (including the one following the final `/` character) may be empty.
-	@(link_name = "g_variant_is_object_path")
-	g_variant_is_object_path :: proc(string_: cstring) -> b32 ---
-	// Determines if a given string is a valid D-Bus type signature.  You
-	// should ensure that a string is a valid D-Bus type signature before
-	// passing it to g_variant_new_signature().
-	//
-	// D-Bus type signatures consist of zero or more definite #GVariantType
-	// strings in sequence.
-	@(link_name = "g_variant_is_signature")
-	g_variant_is_signature :: proc(string_: cstring) -> b32 ---
-	// Parses a #GVariant from a text representation.
-	//
-	// A single #GVariant is parsed from the content of @text.
-	//
-	// The format is described [here](gvariant-text-format.html).
-	//
-	// The memory at @limit will never be accessed and the parser behaves as
-	// if the character at @limit is the nul terminator.  This has the
-	// effect of bounding @text.
-	//
-	// If @endptr is non-%NULL then @text is permitted to contain data
-	// following the value that this function parses and @endptr will be
-	// updated to point to the first character past the end of the text
-	// parsed by this function.  If @endptr is %NULL and there is extra data
-	// then an error is returned.
-	//
-	// If @type is non-%NULL then the value will be parsed to have that
-	// type.  This may result in additional parse errors (in the case that
-	// the parsed value doesn't fit the type) but may also result in fewer
-	// errors (in the case that the type would have been ambiguous, such as
-	// with empty arrays).
-	//
-	// In the event that the parsing is successful, the resulting #GVariant
-	// is returned. It is never floating, and must be freed with
-	// [method@GLib.Variant.unref].
-	//
-	// In case of any error, %NULL will be returned.  If @error is non-%NULL
-	// then it will be set to reflect the error that occurred.
-	//
-	// Officially, the language understood by the parser is “any string
-	// produced by [method@GLib.Variant.print]”. This explicitly includes
-	// `g_variant_print()`’s annotated types like `int64 -1000`.
-	//
-	// There may be implementation specific restrictions on deeply nested values,
-	// which would result in a %G_VARIANT_PARSE_ERROR_RECURSION error. #GVariant is
-	// guaranteed to handle nesting up to at least 64 levels.
-	// return transfer: full, nullable: false
-	@(link_name = "g_variant_parse")
-	g_variant_parse :: proc(type_: ^VariantType, text: cstring, limit: cstring, endptr: ^cstring, error_: ^^Error) -> ^Variant ---
-	// Pretty-prints a message showing the context of a #GVariant parse
-	// error within the string for which parsing was attempted.
-	//
-	// The resulting string is suitable for output to the console or other
-	// monospace media where newlines are treated in the usual way.
-	//
-	// The message will typically look something like one of the following:
-	//
-	// |[
-	// unterminated string constant:
-	//   (1, 2, 3, 'abc
-	//             ^^^^
-	// ]|
-	//
-	// or
-	//
-	// |[
-	// unable to find a common type:
-	//   [1, 2, 3, 'str']
-	//    ^        ^^^^^
-	// ]|
-	//
-	// The format of the message may change in a future version.
-	//
-	// @error must have come from a failed attempt to g_variant_parse() and
-	// @source_str must be exactly the same string that caused the error.
-	// If @source_str was not nul-terminated when you passed it to
-	// g_variant_parse() then you must add nul termination before using this
-	// function.
-	// return transfer: full, nullable: false
-	@(link_name = "g_variant_parse_error_print_context")
-	g_variant_parse_error_print_context :: proc(error_: ^Error, source_str: cstring) -> cstring ---
-	@(link_name = "g_variant_parse_error_quark")
-	g_variant_parse_error_quark :: proc() -> Quark ---
-	// Same as g_variant_error_quark().
-	@(link_name = "g_variant_parser_get_error_quark")
-	g_variant_parser_get_error_quark :: proc() -> Quark ---
 	@(link_name = "g_variant_builder_get_type")
 	variant_builder_get_type :: proc() -> c.size_t ---
 	// Allocates and initialises a new #GVariantBuilder.
@@ -22055,33 +20810,6 @@ foreign lib {
 	// This function may only be used with a dictionary entry type.
 	@(link_name = "g_variant_type_value")
 	variant_type_value :: proc(type_: ^VariantType) -> ^VariantType ---
-	@(link_name = "g_variant_type_checked_")
-	g_variant_type_checked_ :: proc(type_string: cstring) -> ^VariantType ---
-	@(link_name = "g_variant_type_string_get_depth_")
-	g_variant_type_string_get_depth_ :: proc(type_string: cstring) -> c.size_t ---
-	// Checks if @type_string is a valid
-	// [GVariant type string](./struct.VariantType.html#gvariant-type-strings).
-	//
-	// This call is equivalent to calling [func@GLib.VariantType.string_scan] and
-	// confirming that the following character is a nul terminator.
-	@(link_name = "g_variant_type_string_is_valid")
-	g_variant_type_string_is_valid :: proc(type_string: cstring) -> b32 ---
-	// Scan for a single complete and valid GVariant type string in @string.
-	//
-	// The memory pointed to by @limit (or bytes beyond it) is never
-	// accessed.
-	//
-	// If a valid type string is found, @endptr is updated to point to the
-	// first character past the end of the string that was found and %TRUE
-	// is returned.
-	//
-	// If there is no valid type string starting at @string, or if the type
-	// string does not end before @limit then %FALSE is returned.
-	//
-	// For the simple case of checking if a string is a valid type string,
-	// see [func@GLib.VariantType.string_is_valid].
-	@(link_name = "g_variant_type_string_scan")
-	g_variant_type_string_scan :: proc(string_: cstring, limit: cstring, endptr: ^cstring) -> b32 ---
 	// Frees the resources allocated to a mutex with g_mutex_init().
 	//
 	// This function should not be used with a #GMutex that has been

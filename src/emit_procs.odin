@@ -157,8 +157,12 @@ emit_callable_decl :: proc(
 	ns: Gir_Namespace,
 	cb: Gir_Callable,
 	used: ^map[string]bool,
+	seen_links: ^map[string]bool,
 ) {
 	if len(cb.c_identifier) == 0 || !cb.introspectable {
+		return
+	}
+	if seen_links[cb.c_identifier] {
 		return
 	}
 	odin_name := callable_odin_name(r, ns, cb.c_identifier, cb.name)
@@ -169,6 +173,7 @@ emit_callable_decl :: proc(
 		return
 	}
 	used[odin_name] = true
+	seen_links[cb.c_identifier] = true
 
 	writer_doc(w, cb.doc)
 	if cb.return_value != nil {
@@ -197,8 +202,12 @@ emit_get_type_decl :: proc(
 	ns: Gir_Namespace,
 	c_id: string,
 	used: ^map[string]bool,
+	seen_links: ^map[string]bool,
 ) {
 	if len(c_id) == 0 || c_id == "intern" {
+		return
+	}
+	if seen_links[c_id] {
 		return
 	}
 	odin_name := callable_odin_name(r, ns, c_id, c_id)
@@ -209,6 +218,7 @@ emit_get_type_decl :: proc(
 		return
 	}
 	used[odin_name] = true
+	seen_links[c_id] = true
 	writer_linef(w, `@(link_name = "%s")`, c_id)
 	writer_linef(w, `%s :: proc() -> c.size_t ---`, odin_name)
 }
@@ -222,64 +232,66 @@ emit_namespace_procs :: proc(w: ^Writer, r: ^Resolver, ns: Gir_Namespace, used: 
 	writer_line(w, `foreign lib {`)
 	writer_indent(w)
 
+	seen_links := make(map[string]bool, 512, r.allocator)
+
 	for cb in ns.functions {
-		emit_callable_decl(w, r, ns, cb, used)
+		emit_callable_decl(w, r, ns, cb, used, &seen_links)
 	}
 	for e in ns.enums {
-		emit_get_type_decl(w, r, ns, e.glib_get_type, used)
+		emit_get_type_decl(w, r, ns, e.glib_get_type, used, &seen_links)
 		for cb in e.functions {
-			emit_callable_decl(w, r, ns, cb, used)
+			emit_callable_decl(w, r, ns, cb, used, &seen_links)
 		}
 	}
 	for b in ns.bitfields {
-		emit_get_type_decl(w, r, ns, b.glib_get_type, used)
+		emit_get_type_decl(w, r, ns, b.glib_get_type, used, &seen_links)
 		for cb in b.functions {
-			emit_callable_decl(w, r, ns, cb, used)
+			emit_callable_decl(w, r, ns, cb, used, &seen_links)
 		}
 	}
 	for rec in ns.records {
-		emit_get_type_decl(w, r, ns, rec.glib_get_type, used)
+		emit_get_type_decl(w, r, ns, rec.glib_get_type, used, &seen_links)
 		for cb in rec.constructors {
-			emit_callable_decl(w, r, ns, cb, used)
+			emit_callable_decl(w, r, ns, cb, used, &seen_links)
 		}
 		for cb in rec.methods {
-			emit_callable_decl(w, r, ns, cb, used)
+			emit_callable_decl(w, r, ns, cb, used, &seen_links)
 		}
 		for cb in rec.functions {
-			emit_callable_decl(w, r, ns, cb, used)
+			emit_callable_decl(w, r, ns, cb, used, &seen_links)
 		}
 	}
 	for u in ns.unions {
-		emit_get_type_decl(w, r, ns, u.glib_get_type, used)
+		emit_get_type_decl(w, r, ns, u.glib_get_type, used, &seen_links)
 		for cb in u.constructors {
-			emit_callable_decl(w, r, ns, cb, used)
+			emit_callable_decl(w, r, ns, cb, used, &seen_links)
 		}
 		for cb in u.methods {
-			emit_callable_decl(w, r, ns, cb, used)
+			emit_callable_decl(w, r, ns, cb, used, &seen_links)
 		}
 		for cb in u.functions {
-			emit_callable_decl(w, r, ns, cb, used)
+			emit_callable_decl(w, r, ns, cb, used, &seen_links)
 		}
 	}
 	for cl in ns.classes {
-		emit_get_type_decl(w, r, ns, cl.glib_get_type, used)
+		emit_get_type_decl(w, r, ns, cl.glib_get_type, used, &seen_links)
 		for cb in cl.constructors {
-			emit_callable_decl(w, r, ns, cb, used)
+			emit_callable_decl(w, r, ns, cb, used, &seen_links)
 		}
 		for cb in cl.methods {
-			emit_callable_decl(w, r, ns, cb, used)
+			emit_callable_decl(w, r, ns, cb, used, &seen_links)
 		}
 		for cb in cl.functions {
-			emit_callable_decl(w, r, ns, cb, used)
+			emit_callable_decl(w, r, ns, cb, used, &seen_links)
 		}
 	}
 	for iface in ns.interfaces {
-		emit_get_type_decl(w, r, ns, iface.glib_get_type, used)
+		emit_get_type_decl(w, r, ns, iface.glib_get_type, used, &seen_links)
 		for cb in iface.methods {
-			emit_callable_decl(w, r, ns, cb, used)
+			emit_callable_decl(w, r, ns, cb, used, &seen_links)
 		}
 		for cb in iface.functions {
-			emit_callable_decl(w, r, ns, cb, used)
+			emit_callable_decl(w, r, ns, cb, used, &seen_links)
 		}
 	}
 

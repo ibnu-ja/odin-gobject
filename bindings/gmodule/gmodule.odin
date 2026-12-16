@@ -97,28 +97,4 @@ foreign lib {
 	// by %G_MODULE_EXPORT. Note that a valid symbol can be %NULL.
 	@(link_name = "g_module_symbol")
 	module_symbol :: proc(module: ^Module, symbol_name: cstring, symbol: ^rawptr) -> b32 ---
-	// A portable way to build the filename of a module. The platform-specific
-	// prefix and suffix are added to the filename, if needed, and the result
-	// is added to the directory, using the correct separator character.
-	//
-	// The directory should specify the directory where the module can be found.
-	// It can be %NULL or an empty string to indicate that the module is in a
-	// standard platform-specific directory, though this is not recommended
-	// since the wrong module may be found.
-	//
-	// For example, calling g_module_build_path() on a Linux system with a
-	// @directory of `/lib` and a @module_name of "mylibrary" will return
-	// `/lib/libmylibrary.so`. On a Windows system, using `\Windows` as the
-	// directory it will return `\Windows\mylibrary.dll`.
-	// return transfer: full, nullable: false
-	@(link_name = "g_module_build_path")
-	g_module_build_path :: proc(directory: cstring, module_name: cstring) -> cstring ---
-	// Gets a string describing the last module error.
-	@(link_name = "g_module_error")
-	g_module_error :: proc() -> cstring ---
-	@(link_name = "g_module_error_quark")
-	g_module_error_quark :: proc() -> glib.Quark ---
-	// Checks if modules are supported on the current platform.
-	@(link_name = "g_module_supported")
-	g_module_supported :: proc() -> b32 ---
 }
