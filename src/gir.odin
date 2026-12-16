@@ -166,6 +166,7 @@ Gir_Record :: struct {
 	pointer:                  bool,
 	foreign_:                 bool,
 	deprecated:               bool,
+	align:                    int,
 	fields:                   []Gir_Field,
 	methods:                  []Gir_Callable,
 	constructors:             []Gir_Callable,

@@ -14,8 +14,12 @@ generate *args: build
 check:
     VERIFY_OUT=1 VERIFY_ABI=0 ./scripts/verify.sh
 
+test-abi: build
+    ./scripts/test_abi.sh
+
 test:
     VERIFY_OUT=1 VERIFY_ABI=1 ./scripts/verify.sh
+    ./scripts/test_abi.sh
     odin test helper/
     odin test tests/runtime/
 

@@ -3205,7 +3205,7 @@ HookList :: struct {
 
 // The GIConv struct wraps an iconv() conversion descriptor. It contains
 // private data and should only be accessed using the following functions.
-IConv :: struct {}
+IConv :: distinct rawptr
 
 // The `GIOChannel` data type aims to provide a portable method for
 // using file descriptors, pipes, and sockets, and integrating them
@@ -3256,13 +3256,13 @@ IOChannel :: struct {
 	encoded_read_buf:  ^String,
 	write_buf:         ^String,
 	partial_write_buf: [6]c.char,
-	_bits_0:           bit_field u32 {
-		use_buffer:     u32 | 1,
-		do_encode:      u32 | 1,
-		close_on_unref: u32 | 1,
-		is_readable:    u32 | 1,
-		is_writeable:   u32 | 1,
-		is_seekable:    u32 | 1,
+	_bits_0:           bit_field u8 {
+		use_buffer:     u8 | 1,
+		do_encode:      u8 | 1,
+		close_on_unref: u8 | 1,
+		is_readable:    u8 | 1,
+		is_writeable:   u8 | 1,
+		is_seekable:    u8 | 1,
 	},
 	reserved1:         rawptr,
 	reserved2:         rawptr,
@@ -4333,6 +4333,7 @@ StatBuf :: struct {}
 // functions.
 StaticMutex :: struct {
 	mutex: ^Mutex,
+	pad:   [40]u8,
 }
 
 // A #GStaticPrivate works almost like a #GPrivate, but it has one
@@ -4464,8 +4465,9 @@ StaticRWLock :: struct {
 // from g_static_rec_mutex_trylock(), which does nothing but returning
 // %TRUE.
 StaticRecMutex :: struct {
-	mutex: StaticMutex,
-	depth: c.uint,
+	mutex:  StaticMutex,
+	depth:  c.uint,
+	unused: rawptr,
 }
 
 // A `GString` is an object that handles the memory management of a C string.

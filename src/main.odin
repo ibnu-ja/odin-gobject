@@ -28,12 +28,13 @@ DEFAULT_TARGETS :: []Gir_Include {
 }
 
 Options :: struct {
-	gir_dir:       [dynamic]string `args:"name=gir-dir" usage:"Directory to search for .gir files (repeatable; default: ext/gir-files/linux)."`,
-	out:           string `args:"name=out" usage:"Output directory for generated packages (default: bindings)."`,
-	list_defaults: bool `args:"name=list-defaults" usage:"Print the default target list and exit."`,
-	no_fmt:        bool `args:"name=no-fmt" usage:"Skip running odinfmt on generated files."`,
-	version:       bool `args:"name=version" usage:"Print version and exit."`,
-	overflow:      [dynamic]string `usage:"Target GIR namespaces in Name-Version format."`,
+	gir_dir:        [dynamic]string `args:"name=gir-dir" usage:"Directory to search for .gir files (repeatable; default: ext/gir-files/linux)."`,
+	out:            string `args:"name=out" usage:"Output directory for generated packages (default: bindings)."`,
+	emit_abi_tests: string `args:"name=emit-abi-tests" usage:"Also emit C-vs-Odin layout/constant ABI test files into <dir>."`,
+	list_defaults:  bool `args:"name=list-defaults" usage:"Print the default target list and exit."`,
+	no_fmt:         bool `args:"name=no-fmt" usage:"Skip running odinfmt on generated files."`,
+	version:        bool `args:"name=version" usage:"Print version and exit."`,
+	overflow:       [dynamic]string `usage:"Target GIR namespaces in Name-Version format."`,
 }
 
 check_odinfmt :: proc(alloc: mem.Allocator) -> bool {
@@ -161,4 +162,31 @@ main :: proc() {
 		}
 	}
 	fmt.printf("done: %d packages generated\n", generated)
+
+	if len(opt.emit_abi_tests) > 0 {
+		_ = os.make_directory(opt.emit_abi_tests)
+		abi_pkgs := 0
+		total_layouts := 0
+		total_consts := 0
+		for ns_name in r.topo_order {
+			lc, cc, wrote := emit_abi_tests_for_ns(
+				&r,
+				ns_name,
+				opt.emit_abi_tests,
+				"../../bindings",
+			)
+			if wrote {
+				abi_pkgs += 1
+				total_layouts += lc
+				total_consts += cc
+			}
+		}
+		fmt.printf(
+			"abi tests emitted: %d packages (%d types, %d constants) -> %s\n",
+			abi_pkgs,
+			total_layouts,
+			total_consts,
+			opt.emit_abi_tests,
+		)
+	}
 }

@@ -196,7 +196,7 @@ Rect :: struct {
 	size:   Size,
 }
 
-Simd4F :: struct {
+Simd4F :: struct #align (16) {
 	x: c.float,
 	y: c.float,
 	z: c.float,

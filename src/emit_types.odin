@@ -436,7 +436,11 @@ emit_record :: proc(
 		return
 	}
 
-	writer_linef(w, "%s :: struct {{", name)
+	if rec.align > 0 {
+		writer_linef(w, "%s :: struct #align(%d) {{", name, rec.align)
+	} else {
+		writer_linef(w, "%s :: struct {{", name)
+	}
 	writer_indent(w)
 	emit_struct_fields(w, r, ns_name, rec.fields)
 	writer_dedent(w)

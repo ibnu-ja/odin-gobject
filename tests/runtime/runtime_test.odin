@@ -2,6 +2,7 @@ package runtime_tests
 
 import glib "../../bindings/glib"
 import gobject "../../bindings/gobject"
+import graphene "../../bindings/graphene"
 import gst "../../bindings/gst"
 import gtk "../../bindings/gtk"
 import "base:runtime"
@@ -101,4 +102,19 @@ test_gst_smoke_init_and_element :: proc(t: ^testing.T) {
 	elem := gst.element_factory_make("fakesrc", "odin-test-src")
 	testing.expect(t, elem != nil, "gst_element_factory_make(fakesrc) returned nil")
 	gst.object_unref(cast(^gst.Object)elem)
+}
+
+@(test)
+test_glib_variant_and_graphene_simd :: proc(t: ^testing.T) {
+	// GVariant roundtrip
+	v := glib.variant_new_int32(777)
+	testing.expect(t, v != nil, "g_variant_new_int32 returned nil")
+	defer glib.variant_unref(v)
+	testing.expect_value(t, glib.variant_get_int32(v), c.int32_t(777))
+
+	// Graphene SIMD struct ABI (16-byte aligned Simd4F)
+	testing.expect_value(t, size_of(graphene.Simd4F), 16)
+	testing.expect_value(t, align_of(graphene.Simd4F), 16)
+	testing.expect_value(t, size_of(graphene.Euler), 32)
+	testing.expect_value(t, align_of(graphene.Euler), 16)
 }
