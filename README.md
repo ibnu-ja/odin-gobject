@@ -111,11 +111,22 @@ odin build main.odin -file -out:hello_odin && ./hello_odin
 
 ## Extensions
 
-Hand-written helpers live in `extensions/` and are copied into `bindings/<pkg>/ext.odin` during generation:
+A few hand-written helpers live in `extensions/` and get copied into `bindings/<pkg>/ext.odin` when you generate bindings.
 
-- `gio`: `application_run_args(app, args := os.args)` passes `os.args` as `argc`/`argv`.
-- `gobject`: `type_is`, `type_cast` (runtime-checked in debug builds, plain cast in `-o:speed`), `register_class`, `value_init_{int,bool,string}`, `signal_connect`, `signal_connect_after`, `signal_connect_swapped`, `signal_disconnect`.
-- `glib`: `error_message` / `error_clear`, `list_next` / `slist_next` / `ptr_array_len` / `ptr_array_get`, and `create_glib_logger` / `destroy_glib_logger` routing `core:log` into GLib (`.Default_Handler` or `.Structured`).
+**`gio`**
+- `application_run_args(app, args := os.args)` — passes `os.args` as `argc`/`argv` to `g_application_run`.
+
+**`gobject`**
+- Type checks & casts: `type_is`, `type_cast` (runtime-checked in debug builds, plain cast in `-o:speed`).
+- Subclassing: `register_class`, `register_type_once` (wraps `g_once_init_enter`/`leave`).
+- Creating objects: `object_new_with_properties`, `object_new_props` (with `flags_prop`, `object_prop`).
+- Values: `value_init_int`, `value_init_bool`, `value_init_string`.
+- Signals: `signal_connect`, `signal_connect_after`, `signal_connect_swapped`, `signal_disconnect`.
+
+**`glib`**
+- Errors: `error_message`, `error_clear` (nil-safe).
+- Collections: `list_next`, `slist_next`, `ptr_array_len`, `ptr_array_get`.
+- Logging: `create_glib_logger`, `destroy_glib_logger` (routes `core:log` to GLib).
 
 ## Generating & Testing
 

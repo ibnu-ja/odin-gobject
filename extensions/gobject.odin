@@ -88,8 +88,21 @@ Prop :: struct {
 	value: Prop_Value,
 }
 
-flags_prop :: proc "contextless" (gtype: c.size_t, value: c.uint) -> Prop_Value {
+flags_prop_uint :: proc "contextless" (gtype: c.size_t, value: c.uint) -> Prop_Value {
 	return Prop_Flags{gtype = gtype, value = value}
+}
+
+flags_prop_bitset :: proc "contextless" (
+	gtype: c.size_t,
+	value: $T,
+) -> Prop_Value where intrinsics.type_is_bit_set(T) &&
+	size_of(T) == size_of(c.uint) {
+	return Prop_Flags{gtype = gtype, value = transmute(c.uint)value}
+}
+
+flags_prop :: proc {
+	flags_prop_uint,
+	flags_prop_bitset,
 }
 
 object_prop :: proc "contextless" (gtype: c.size_t, value: rawptr) -> Prop_Value {
