@@ -109,6 +109,80 @@ odin build main.odin -file -out:hello_odin && ./hello_odin
 
 ![GTK4 Hello World example](https://raw.githubusercontent.com/ibnu-ja/odin-gobject/main/assets/gtk4-example.png)
 
+If you don't have the GNOME 51 dev libraries installed on your host, create `com.example.HelloOdin.json` and build with `flatpak-builder` (requires `org.gnome.Sdk//51` and `org.freedesktop.Sdk.Extension.llvm22`):
+
+```json
+{
+	"id": "com.example.HelloOdin",
+	"runtime": "org.gnome.Platform",
+	"runtime-version": "51",
+	"sdk": "org.gnome.Sdk",
+	"sdk-extensions": ["org.freedesktop.Sdk.Extension.llvm22"],
+	"build-options": {
+		"append-path": "/usr/lib/sdk/llvm22/bin"
+	},
+	"command": "hello_odin",
+	"finish-args": [
+		"--share=ipc",
+		"--socket=wayland",
+		"--socket=fallback-x11",
+		"--device=dri"
+	],
+	"cleanup": ["/odin", "/bin/odin"],
+	"modules": [
+		{
+			"name": "odin",
+			"buildsystem": "simple",
+			"build-commands": [
+				"mkdir -p /app/odin /app/bin",
+				"cp -a . /app/odin/",
+				"ln -sf /app/odin/odin /app/bin/odin"
+			],
+			"sources": [
+				{
+					"type": "archive",
+					"only-arches": ["x86_64"],
+					"url": "https://github.com/odin-lang/Odin/releases/download/dev-2026-12/odin-linux-amd64-dev-2026-12.tar.gz",
+					"sha256": "ba6a84b22abf05827792352b859a573ddca5c25c7fd1743ca9194609b11fec01"
+				},
+				{
+					"type": "archive",
+					"only-arches": ["aarch64"],
+					"url": "https://github.com/odin-lang/Odin/releases/download/dev-2026-12/odin-linux-arm64-dev-2026-12.tar.gz",
+					"sha256": "5355be842234b095c9ba3389f41f269aa8f207046b0027de263fec18f106d935"
+				}
+			]
+		},
+		{
+			"name": "hello_odin",
+			"buildsystem": "simple",
+			"build-commands": [
+				"odin build main.odin -file -out:/app/bin/hello_odin"
+			],
+			"sources": [{ "type": "dir", "path": "." }]
+		}
+	]
+}
+```
+
+Build and run:
+
+```bash
+flatpak-builder --force-clean .flatpak-builder/build com.example.HelloOdin.json
+flatpak-builder --run .flatpak-builder/build com.example.HelloOdin.json hello_odin
+```
+
+Or install and run:
+
+```bash
+flatpak-builder --user --install --force-clean .flatpak-builder/build com.example.HelloOdin.json
+flatpak run com.example.HelloOdin
+```
+
+If `flatpak-builder` isn't installed on your host (for example, on immutable distros), replace `flatpak-builder` with `flatpak run org.flatpak.Builder` (install it first).
+
+For a full Meson + Flatpak + Blueprint template, see [odin-adw-app-template](https://github.com/ibnu-ja/odin-adw-app-template).
+
 ## Extensions
 
 A few hand-written helpers live in `extensions/` and get copied into `bindings/<pkg>/ext.odin` when you generate bindings.
