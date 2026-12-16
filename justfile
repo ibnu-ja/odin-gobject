@@ -20,7 +20,6 @@ test-abi: build
 test:
     VERIFY_OUT=1 VERIFY_ABI=1 ./scripts/verify.sh
     ./scripts/test_abi.sh
-    odin test helper/
     odin test tests/runtime/
 
 clean:

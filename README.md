@@ -1,6 +1,6 @@
 # odin-gobject
 
-**odin-gobject** generates thin C-ABI GObject Introspection bindings for Odin plus a small optional `helper/` package for common GTK/GLib/GObject patterns.
+**odin-gobject** generates thin C-ABI GObject Introspection bindings for Odin, with small hand-written extensions copied into `glib`, `gobject`, and `gio`.
 
 **Do not use in production.** These bindings are an experimental learning
 project, currently tested only on Linux `x86_64`, and breaking changes are
@@ -30,7 +30,7 @@ expected.
 
 ## Usage
 
-Either copy `bindings/` (and optionally `helper/`) into your project, or add `odin-gobject` as a git submodule:
+Either copy `bindings/` into your project, or add `odin-gobject` as a git submodule:
 
 ```bash
 git submodule add git@github.com:ibnu-ja/odin-gobject.git gobject
@@ -45,8 +45,9 @@ import "base:runtime"
 import "core:log"
 import "core:os"
 import gio "gobject/bindings/gio" // or "bindings/gio"
+import glib "gobject/bindings/glib" // or "bindings/glib"
+import gobject "gobject/bindings/gobject" // or "bindings/gobject"
 import gtk "gobject/bindings/gtk" // or "bindings/gtk"
-import helper "gobject/helper" // or "helper"
 
 App_State :: struct {
 	ctx: runtime.Context,
@@ -77,7 +78,7 @@ on_activate: gio.ApplicationActivateCallback : proc "c" (app: ^gio.Application, 
 
 	btn := gtk.button_new_with_label("Click me")
 	gtk.widget_set_halign(btn, .CENTER)
-	_ = helper.signal_connect(btn, gtk.SIGNAL_BUTTON_CLICKED, on_clicked, state)
+	_ = gobject.signal_connect(btn, gtk.SIGNAL_BUTTON_CLICKED, on_clicked, state)
 	gtk.box_append(cast(^gtk.Box)box, btn)
 
 	gtk.window_set_child(cast(^gtk.Window)win, box)
@@ -85,18 +86,18 @@ on_activate: gio.ApplicationActivateCallback : proc "c" (app: ^gio.Application, 
 }
 
 main :: proc() {
-	context.logger = helper.create_glib_logger("HelloOdin")
+	context.logger = glib.create_glib_logger("HelloOdin")
 
 	app := gtk.application_new("com.example.HelloOdin", gio.ApplicationFlags_DEFAULT_FLAGS)
 	state := App_State {
 		ctx = context,
 		app = app,
 	}
-	_ = helper.signal_connect(app, gio.SIGNAL_APPLICATION_ACTIVATE, on_activate, &state)
+	_ = gobject.signal_connect(app, gio.SIGNAL_APPLICATION_ACTIVATE, on_activate, &state)
 
 	log.info("starting app")
-	exit_code := helper.application_run(cast(^gio.Application)app)
-	helper.destroy_glib_logger(context.logger)
+	exit_code := gio.application_run_args(cast(^gio.Application)app)
+	glib.destroy_glib_logger(context.logger)
 	os.exit(int(exit_code))
 }
 ```
@@ -109,16 +110,13 @@ odin build main.odin -file -out:hello_odin && ./hello_odin
 
 ![GTK4 Hello World example](https://raw.githubusercontent.com/ibnu-ja/odin-gobject/main/assets/gtk4-example.png)
 
-## Helpers
+## Extensions
 
-Import `helper "gobject/helper"`:
+Hand-written helpers live in `extensions/` and are copied into `bindings/<pkg>/ext.odin` during generation:
 
-- `gio.odin`: `application_run(app, args := os.args)` passes `os.args` as `argc`/`argv`.
-- `gobject.odin`: `type_is`, `type_cast` (runtime-checked in debug builds, plain cast in `-o:speed`), `register_class`, and `value_init_{int,bool,string}`.
-- `signal.odin`: `signal_connect`, `signal_connect_after`, `signal_connect_swapped`, `signal_disconnect`.
-- `error.odin`: `error_message` and `error_clear` (nil-safe `^glib.Error` helpers).
-- `list.odin`: `list_next`, `slist_next`, `ptr_array_len`, `ptr_array_get` (nil-safe traversal).
-- `log.odin`: `create_glib_logger` / `destroy_glib_logger` routing `core:log` into GLib (`.Default_Handler` or `.Structured`).
+- `gio`: `application_run_args(app, args := os.args)` passes `os.args` as `argc`/`argv`.
+- `gobject`: `type_is`, `type_cast` (runtime-checked in debug builds, plain cast in `-o:speed`), `register_class`, `value_init_{int,bool,string}`, `signal_connect`, `signal_connect_after`, `signal_connect_swapped`, `signal_disconnect`.
+- `glib`: `error_message` / `error_clear`, `list_next` / `slist_next` / `ptr_array_len` / `ptr_array_get`, and `create_glib_logger` / `destroy_glib_logger` routing `core:log` into GLib (`.Default_Handler` or `.Structured`).
 
 ## Generating & Testing
 
@@ -126,7 +124,7 @@ Import `helper "gobject/helper"`:
 just build         # odin build src/ -o:speed -out:odin-gir
 just generate      # wipe bindings/ and regenerate all default packages
 just test-abi      # C-vs-Odin layout, enum, constant & bitfield checks
-just test          # verify.sh + test_abi.sh + helper/ + tests/runtime/
+just test          # verify.sh + test_abi.sh + tests/runtime/
 ```
 
 CLI options:

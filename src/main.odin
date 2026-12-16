@@ -169,6 +169,19 @@ main :: proc() {
 				}
 			}
 		}
+
+		// Copy hand-maintained package extension if present (extensions/<pkg>.odin -> <out>/<pkg>/ext.odin).
+		ext_src := fmt.aprintf("extensions/%s.odin", pkg, allocator = alloc)
+		if os.exists(ext_src) {
+			ext_bytes, rerr := os.read_entire_file(ext_src, alloc)
+			if rerr == nil {
+				dst := fmt.aprintf("%s/ext.odin", pkg_dir, allocator = alloc)
+				_ = os.write_entire_file(dst, ext_bytes)
+				if run_fmt {
+					format_file(dst, alloc)
+				}
+			}
+		}
 	}
 	fmt.printf("done: %d packages generated\n", generated)
 

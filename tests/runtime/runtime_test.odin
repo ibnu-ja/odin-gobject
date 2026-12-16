@@ -7,7 +7,6 @@ import gobject "../../bindings/gobject"
 import graphene "../../bindings/graphene"
 import gst "../../bindings/gst"
 import gtk "../../bindings/gtk"
-import helper "../../helper"
 import "base:runtime"
 import "core:c"
 import "core:testing"
@@ -134,11 +133,11 @@ test_cairo_gio_and_helpers :: proc(t: ^testing.T) {
 	testing.expect_value(t, m.xx, c.double(1.0))
 	testing.expect_value(t, m.yy, c.double(1.0))
 
-	// Gio + helper.type_is / helper.type_cast
+	// Gio + gobject.type_is / gobject.type_cast
 	app := gio.application_new("org.example.OdinGirTest", gio.ApplicationFlags_DEFAULT_FLAGS)
 	testing.expect(t, app != nil, "g_application_new returned nil")
 	defer gobject.object_unref(cast(^gobject.Object)app)
-	testing.expect(t, bool(helper.type_is(app, gio.application_get_type)))
-	obj := helper.type_cast(gobject.Object, app, gobject.object_get_type)
+	testing.expect(t, bool(gobject.type_is(app, gio.application_get_type)))
+	obj := gobject.type_cast(gobject.Object, app, gobject.object_get_type)
 	testing.expect(t, obj != nil)
 }

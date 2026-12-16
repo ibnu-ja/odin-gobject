@@ -1,7 +1,7 @@
-package helper
+package runtime_tests
 
-import glib "../bindings/glib"
-import gobject "../bindings/gobject"
+import glib "../../bindings/glib"
+import gobject "../../bindings/gobject"
 import "core:c"
 import "core:testing"
 
@@ -21,7 +21,7 @@ test_obj_init :: proc "c" (instance: ^gobject.TypeInstance, g_class: ^gobject.Ty
 
 @(test)
 test_gobject_register_class_and_values :: proc(t: ^testing.T) {
-	gtype := register_class(
+	gtype := gobject.register_class(
 		gobject.object_get_type(),
 		"OdinGirHelperTestObj",
 		Test_Obj,
@@ -32,17 +32,17 @@ test_gobject_register_class_and_values :: proc(t: ^testing.T) {
 	testing.expect(t, gtype != 0, "register_class returned 0")
 
 	v_int: gobject.Value
-	value_init_int(&v_int, 123)
+	gobject.value_init_int(&v_int, 123)
 	defer gobject.value_unset(&v_int)
 	testing.expect_value(t, gobject.value_get_int(&v_int), c.int(123))
 
 	v_bool: gobject.Value
-	value_init_bool(&v_bool, true)
+	gobject.value_init_bool(&v_bool, true)
 	defer gobject.value_unset(&v_bool)
 	testing.expect(t, bool(gobject.value_get_boolean(&v_bool)))
 
 	v_str: gobject.Value
-	value_init_string(&v_str, "odin")
+	gobject.value_init_string(&v_str, "odin")
 	defer gobject.value_unset(&v_str)
 	testing.expect_value(t, gobject.value_get_string(&v_str), cstring("odin"))
 }
@@ -50,17 +50,17 @@ test_gobject_register_class_and_values :: proc(t: ^testing.T) {
 @(test)
 test_error_and_list_helpers :: proc(t: ^testing.T) {
 	nil_err: ^glib.Error
-	testing.expect_value(t, error_message(nil_err), "")
-	error_clear(&nil_err)
+	testing.expect_value(t, glib.error_message(nil_err), "")
+	glib.error_clear(&nil_err)
 
 	q := glib.quark_from_static_string("odin-helper-test")
 	err := glib.error_new_literal(q, 7, "oops")
-	testing.expect_value(t, error_message(err), "oops")
-	error_clear(&err)
+	testing.expect_value(t, glib.error_message(err), "oops")
+	glib.error_clear(&err)
 	testing.expect(t, err == nil, "error_clear did not reset pointer")
 
-	testing.expect(t, list_next(nil) == nil)
-	testing.expect(t, slist_next(nil) == nil)
-	testing.expect_value(t, ptr_array_len(nil), 0)
-	testing.expect(t, ptr_array_get(nil, 0) == nil)
+	testing.expect(t, glib.list_next(nil) == nil)
+	testing.expect(t, glib.slist_next(nil) == nil)
+	testing.expect_value(t, glib.ptr_array_len(nil), 0)
+	testing.expect(t, glib.ptr_array_get(nil, 0) == nil)
 }

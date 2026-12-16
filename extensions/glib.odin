@@ -1,14 +1,57 @@
-package helper
+package glib
 
-import glib "../bindings/glib"
+import "base:runtime"
 import "core:c"
 import "core:fmt"
 import "core:log"
 import "core:strings"
 
+error_message :: proc(err: ^Error) -> string {
+	if err == nil || err.message == nil {
+		return ""
+	}
+	return string(err.message)
+}
+
+error_clear :: proc(err: ^^Error) {
+	if err == nil || err^ == nil {
+		return
+	}
+	error_free(err^)
+	err^ = nil
+}
+
+list_next :: proc "contextless" (l: ^List) -> ^List {
+	if l == nil {
+		return nil
+	}
+	return l.next
+}
+
+slist_next :: proc "contextless" (l: ^SList) -> ^SList {
+	if l == nil {
+		return nil
+	}
+	return l.next
+}
+
+ptr_array_len :: proc "contextless" (a: ^PtrArray) -> int {
+	if a == nil {
+		return 0
+	}
+	return int(a.len_)
+}
+
+ptr_array_get :: proc "contextless" (a: ^PtrArray, i: int) -> rawptr {
+	if a == nil || i < 0 || i >= int(a.len_) || a.pdata == nil {
+		return nil
+	}
+	return ([^]rawptr)(a.pdata)[i]
+}
+
 Glib_Log_Backend :: enum {
-	Default_Handler, // glib.log_default_handler (simple, respects G_MESSAGES_DEBUG)
-	Structured, // glib.log_structured_array (forwards CODE_FILE/CODE_LINE/CODE_FUNC to journald)
+	Default_Handler, // log_default_handler (simple, respects G_MESSAGES_DEBUG)
+	Structured, // log_structured_array (forwards CODE_FILE/CODE_LINE/CODE_FUNC to journald)
 }
 
 Glib_Logger_Config :: struct {
@@ -20,7 +63,7 @@ Glib_Logger_Config :: struct {
 	set_debug:      bool,
 	debug_enabled:  bool,
 	error_is_fatal: bool, // false -> .Error maps to LEVEL_CRITICAL; true -> LEVEL_ERROR (aborts)
-	level_map:      proc(level: log.Level) -> glib.LogLevelFlags,
+	level_map:      proc(level: log.Level) -> LogLevelFlags,
 }
 
 DEFAULT_GLIB_LOGGER_OPTS :: log.Options{.Short_File_Path, .Line, .Procedure}
@@ -37,7 +80,7 @@ Glib_Logger_Data :: struct {
 	domain:         cstring,
 	backend:        Glib_Log_Backend,
 	error_is_fatal: bool,
-	level_map:      proc(level: log.Level) -> glib.LogLevelFlags,
+	level_map:      proc(level: log.Level) -> LogLevelFlags,
 }
 
 create_glib_logger :: proc(
@@ -51,10 +94,10 @@ create_glib_logger :: proc(
 	}
 
 	if cfg.set_use_stderr {
-		glib.log_writer_default_set_use_stderr(b32(cfg.use_stderr))
+		log_writer_default_set_use_stderr(b32(cfg.use_stderr))
 	}
 	if cfg.set_debug {
-		glib.log_set_debug_enabled(b32(cfg.debug_enabled))
+		log_set_debug_enabled(b32(cfg.debug_enabled))
 	}
 
 	data := new(Glib_Logger_Data, allocator)
@@ -73,11 +116,11 @@ create_glib_logger :: proc(
 
 destroy_glib_logger :: proc(logger: log.Logger, allocator := context.allocator) {
 	if logger.data != nil {
-		free(logger.data, allocator)
+		runtime.mem_free(logger.data, allocator)
 	}
 }
 
-default_level_map :: proc(level: log.Level, error_is_fatal: bool) -> glib.LogLevelFlags {
+default_level_map :: proc(level: log.Level, error_is_fatal: bool) -> LogLevelFlags {
 	switch level {
 	case .Debug:
 		return {.LEVEL_DEBUG}
@@ -106,7 +149,7 @@ glib_logger_proc :: proc(
 		return
 	}
 
-	flags: glib.LogLevelFlags
+	flags: LogLevelFlags
 	if data.level_map != nil {
 		flags = data.level_map(level)
 	} else {
@@ -121,14 +164,14 @@ glib_logger_proc :: proc(
 		line_str := fmt.tprintf("%d", location.line)
 		c_line := strings.clone_to_cstring(line_str, context.temp_allocator)
 
-		fields := [5]glib.LogField {
+		fields := [5]LogField {
 			{key = "GLIB_DOMAIN", value = rawptr(data.domain), length = -1},
 			{key = "MESSAGE", value = rawptr(c_msg), length = -1},
 			{key = "CODE_FILE", value = rawptr(c_file), length = -1},
 			{key = "CODE_LINE", value = rawptr(c_line), length = -1},
 			{key = "CODE_FUNC", value = rawptr(c_func), length = -1},
 		}
-		glib.log_structured_array(flags, raw_data(fields[:]), c.size_t(len(fields)))
+		log_structured_array(flags, raw_data(fields[:]), c.size_t(len(fields)))
 		return
 	}
 
@@ -138,5 +181,5 @@ glib_logger_proc :: proc(
 	log.do_location_header(options, &b, location)
 	strings.write_string(&b, text)
 	c_msg := strings.clone_to_cstring(strings.to_string(b), context.temp_allocator)
-	glib.log_default_handler(data.domain, flags, c_msg, nil)
+	log_default_handler(data.domain, flags, c_msg, nil)
 }
