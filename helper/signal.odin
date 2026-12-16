@@ -62,3 +62,7 @@ signal_connect_swapped :: #force_inline proc "c" (
 		{.SWAPPED},
 	)
 }
+
+signal_disconnect :: #force_inline proc "c" (instance: rawptr, handler_id: c.ulong) {
+	gobject.signal_handler_disconnect(cast(^gobject.Object)instance, handler_id)
+}
